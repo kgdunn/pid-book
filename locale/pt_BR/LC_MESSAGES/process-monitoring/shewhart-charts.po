@@ -562,6 +562,14 @@ msgstr ""
 
 #: process-monitoring/shewhart-charts.rst
 msgid ""
+"\\alpha &= Pr\\left(\\overline{x}\\,\\,\\text{is in control, but lies outside the limits}\\right) = \\text{type I error rate}\\\\\n"
+"\\beta &= Pr\\left(\\overline{x}\\,\\,\\text{is not in control, but lies inside the limits}\\right) = \\text{type II error rate}"
+msgstr ""
+"\\alpha &= Pr\\left(\\overline{x}\\,\\,\\text{está sob controle, mas fica fora dos limites}\\right) = \\text{taxa de erro do tipo I}\\\\\n"
+"\\beta &= Pr\\left(\\overline{x}\\,\\,\\text{não está sob controle, mas fica dentro dos limites}\\right) = \\text{taxa de erro do tipo II}"
+
+#: process-monitoring/shewhart-charts.rst
+msgid ""
 "The distribution of subgroup averages before and after a shift in the mean; the part of the "
 "shifted distribution that still lies between the control limits is shaded as the type II error"
 msgstr ""
@@ -748,6 +756,10 @@ msgstr ""
 "limites com probabilidade :math:`\\beta`, e fora deles com probabilidade :math:`1 - \\beta`. O "
 "comprimento da sequência é o número de valores sorteados até o primeiro que fica fora, portanto "
 "varia de uma vez para outra, e :math:`\\text{ARL}_1` é a sua média."
+
+#: process-monitoring/shewhart-charts.rst
+msgid "How many subgroups go by before the chart signals the shift?"
+msgstr "Quantos subgrupos passam até que a carta sinalize o deslocamento?"
 
 #: process-monitoring/shewhart-charts.rst
 msgid ""

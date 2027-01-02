@@ -37,6 +37,10 @@ msgid "Background"
 msgstr "배경"
 
 #: least-squares-modelling/outliers-discrepancy-leverage-and-influence-of-the-observations.rst
+msgid "Can you move the line even more than model B does?"
+msgstr "모형 B에서보다 직선을 더 많이 움직일 수 있습니까?"
+
+#: least-squares-modelling/outliers-discrepancy-leverage-and-influence-of-the-observations.rst
 msgid ""
 "Three least squares models showing a discrepant point, an influential point, and a high-leverage "
 "point"
@@ -81,6 +85,10 @@ msgstr ""
 " 도움이 됩니다."
 
 #: least-squares-modelling/outliers-discrepancy-leverage-and-influence-of-the-observations.rst
+msgid "\\text{Leverage} \\times \\text{Discrepancy}  = \\text{Influence on the model}"
+msgstr "\\text{레버리지} \\times \\text{불일치}  = \\text{모형에 주는 영향}"
+
+#: least-squares-modelling/outliers-discrepancy-leverage-and-influence-of-the-observations.rst
 msgid "Leverage"
 msgstr "레버리지"
 
@@ -103,6 +111,16 @@ msgstr ""
 "번째 대각 원소입니다. 이 이름은 :math:`\\hat{\\mathbf{y}} = \\mathbf{H}\\mathbf{y}`\\ 이기 때문에 붙은 것이며, "
 ":math:`\\mathbf{X}`\\ 에는 절편에 해당하는 1로 된 열이 포함됩니다. 절편과 하나의 :math:`x`-변수가 있는 모형에서는 추정한 모수의 수(직선의 경우 "
 "2)를 :math:`k`\\ 라고 할 때 다음과 같이 됩니다."
+
+#: least-squares-modelling/outliers-discrepancy-leverage-and-influence-of-the-observations.rst
+msgid ""
+"h_i = \\dfrac{1}{n} + \\dfrac{\\left(x_i -\\overline{x}\\right)^2}{\\sum_{j=1}^{n}{\\left(x_j "
+"-\\overline{x}\\right)^2}} \\qquad \\text{and}\\qquad \\overline{h} = \\dfrac{k}{n}  \\qquad "
+"\\text{and}\\qquad \\dfrac{1}{n} \\leq h_i \\leq 1.0"
+msgstr ""
+"h_i = \\dfrac{1}{n} + \\dfrac{\\left(x_i -\\overline{x}\\right)^2}{\\sum_{j=1}^{n}{\\left(x_j "
+"-\\overline{x}\\right)^2}} \\qquad \\text{그리고}\\qquad \\overline{h} = \\dfrac{k}{n}  \\qquad "
+"\\text{그리고}\\qquad \\dfrac{1}{n} \\leq h_i \\leq 1.0"
 
 #: least-squares-modelling/outliers-discrepancy-leverage-and-influence-of-the-observations.rst
 msgid ""

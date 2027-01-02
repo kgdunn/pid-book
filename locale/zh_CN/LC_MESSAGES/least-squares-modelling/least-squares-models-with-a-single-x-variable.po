@@ -61,6 +61,14 @@ msgstr "最小二乘模型假定，向量 :math:`x` 中的测量值与向量 :ma
 
 #: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
 msgid ""
+"        \\mathcal{E}\\left\\{\\mathrm{y}\\right\\} &= \\beta_0 + \\beta_1 \\mathrm{x} \\\\\n"
+"        \\mathrm{y} &= \\beta_0 + \\beta_1 \\mathrm{x} + \\epsilon"
+msgstr ""
+"        \\mathcal{E}\\left\\{\\mathrm{y}\\right\\} &= \\beta_0 + \\beta_1 \\mathrm{x} \\\\\n"
+"        \\mathrm{y} &= \\beta_0 + \\beta_1 \\mathrm{x} + \\epsilon"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
 "The :math:`\\beta_0` and :math:`\\beta_1` terms are *population* parameters, which are unknown "
 "(see the :ref:`section on univariate statistics <univariate-population>`). The :math:`\\epsilon` "
 "term is a random error, different for every observation; its variance is a third unknown "
@@ -257,6 +265,20 @@ msgid ""
 msgstr ""
 "现在把第一行各项除以 :math:`n`\\ （用来估计参数的数据对的个数），并由该方程解出 |b0|\\ 。然后把它代入第二行，解出 |b1|\\ 。由此得到使 :math:`f(b_0, "
 "b_1)` 达到最小二乘最优的参数："
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"b_0 &= \\overline{\\mathrm{y}} - b_1\\overline{\\mathrm{x}} \\\\\n"
+"b_1 &= \\dfrac{ \\sum_i{\\left(x_i - \\overline{\\mathrm{x}}\\right)\\left(y_i - \\overline{\\mathrm{y}}\\right) } }{ \\sum_i{\\left( x_i - \\overline{\\mathrm{x}}\\right)^2} }"
+msgstr ""
+"b_0 &= \\overline{\\mathrm{y}} - b_1\\overline{\\mathrm{x}} \\\\\n"
+"b_1 &= \\dfrac{ \\sum_i{\\left(x_i - \\overline{\\mathrm{x}}\\right)\\left(y_i - \\overline{\\mathrm{y}}\\right) } }{ \\sum_i{\\left( x_i - \\overline{\\mathrm{x}}\\right)^2} }"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"Try to find the smallest value of the objective function. Then add an outlier: which best lines "
+"move?"
+msgstr "请试着找出目标函数的最小值。然后加入一个异常值：哪些目标函数的最佳直线会移动？"
 
 #: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
 msgid ""

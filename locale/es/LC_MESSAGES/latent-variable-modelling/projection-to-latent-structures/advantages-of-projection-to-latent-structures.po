@@ -89,6 +89,14 @@ msgstr ""
 "estas puntuaciones con la variable |y|. Matemáticamente es un proceso de dos pasos:"
 
 #: latent-variable-modelling/projection-to-latent-structures/advantages-of-projection-to-latent-structures.rst
+msgid ""
+"1.&\\qquad \\mathbf{T} = \\mathbf{XP}\\\\\n"
+"2.&\\qquad \\widehat{\\mathbf{y}} = \\mathbf{Tb} \\qquad \\text{and can be solved as}\\qquad \\mathbf{b} = \\left(\\mathbf{T'T}\\right)^{-1}\\mathbf{T'y}"
+msgstr ""
+"1.&\\qquad \\mathbf{T} = \\mathbf{XP}\\\\\n"
+"2.&\\qquad \\widehat{\\mathbf{y}} = \\mathbf{Tb} \\qquad \\text{y se puede resolver como}\\qquad \\mathbf{b} = \\left(\\mathbf{T'T}\\right)^{-1}\\mathbf{T'y}"
+
+#: latent-variable-modelling/projection-to-latent-structures/advantages-of-projection-to-latent-structures.rst
 msgid "The PLS model goes a bit further and introduces some additional advantages over PCR:"
 msgstr ""
 "El modelo PLS va un poco más allá y aporta algunas ventajas adicionales con respecto a la PCR:"

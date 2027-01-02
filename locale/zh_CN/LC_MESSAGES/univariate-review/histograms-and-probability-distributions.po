@@ -100,7 +100,7 @@ msgstr ""
 
 #: univariate-review/histograms-and-probability-distributions.rst
 msgid ""
-"The long-term sex ratio at birth 1.06:1 (boy:girl) is expected in Canada; but a newly pregnant "
+"A long-term sex ratio at birth of 1.06:1 (boy:girl) is expected in Canada; but a newly pregnant "
 "mother would not know the sex."
 msgstr "在加拿大，出生时的长期性别比预计为 1.06:1（男婴比女婴）；但刚怀孕的母亲并不知道孩子的性别。"
 
@@ -177,26 +177,26 @@ msgid ""
 msgstr "报告样本或总体中落入每一组（分辨率的每一级）的观测数："
 
 #: univariate-review/histograms-and-probability-distributions.rst
-msgid "number of metal pieces with appearance level \"acceptable\" and \"unacceptable\" are added up"
+msgid "the numbers of metal pieces with appearance level \"acceptable\" and \"unacceptable\" are added up"
 msgstr "把外观水平为“合格”和“不合格”的金属件数分别相加"
 
 #: univariate-review/histograms-and-probability-distributions.rst
-msgid "number of pieces with defect level 1, 2, 3, 4 are counted"
-msgstr "统计缺陷等级为 1、2、3、4 的件数"
+msgid "the number of pieces with each defect level (1, 2, 3, 4) is counted"
+msgstr "统计每个缺陷等级（1、2、3、4）的件数"
 
 #: univariate-review/histograms-and-probability-distributions.rst
-msgid "number of batches with yield inside each bin level are calculated"
+msgid "the number of batches with yield inside each bin level is calculated"
 msgstr "计算收率落在每一组内的批次数"
 
 #: univariate-review/histograms-and-probability-distributions.rst
-msgid "number of temperature values inside each bin level are computed"
+msgid "the number of temperature values inside each bin level is computed"
 msgstr "计算落在每一组内的温度值的个数"
 
 #: univariate-review/histograms-and-probability-distributions.rst
 msgid ""
-"Plot the number of observations in category as a bar plot. If you plot the number of observations "
-"divided by the total number of observations, :math:`N`, then you are plotting the **relative "
-"frequency**."
+"Plot the number of observations in each category as a bar plot. If you plot the number of "
+"observations divided by the total number of observations, :math:`N`, then you are plotting the "
+"**relative frequency**."
 msgstr "用条形图绘制每个类别中的观测数。如果绘制的是观测数除以观测总数 :math:`N` 的结果，那么绘制的就是\\ **相对频率**\\ 。"
 
 #: univariate-review/histograms-and-probability-distributions.rst
@@ -263,6 +263,10 @@ msgid ""
 "in a density histogram is its count, divided by :math:`N` and by the width of the bin. So the area"
 " of all the bars is 1, whatever the width."
 msgstr "组宽是一种选择，它决定了直方图能够显示什么。在密度直方图中，条形的高度等于该组的计数除以 :math:`N`\\ ，再除以组宽。因此，无论组宽是多少，所有条形的面积之和都是 1。"
+
+#: univariate-review/histograms-and-probability-distributions.rst
+msgid "Two packaging lines, 500 packages from each. Which line uses two filling machines?"
+msgstr "两条包装线，各有 500 个盒子。哪条包装线使用两台充填机？"
 
 #: univariate-review/histograms-and-probability-distributions.rst
 msgid ""

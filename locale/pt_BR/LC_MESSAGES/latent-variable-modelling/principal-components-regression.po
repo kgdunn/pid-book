@@ -190,6 +190,14 @@ msgstr ""
 
 #: latent-variable-modelling/principal-components-regression.rst
 msgid ""
+"1.&\\qquad \\mathbf{T} = \\mathbf{XP} \\qquad \\text{from the PCA model}\\\\\n"
+"2.&\\qquad \\widehat{\\mathbf{y}} = \\mathbf{Tb} \\qquad \\text{and can be solved as}\\qquad \\mathbf{b} = \\left(\\mathbf{T'T}\\right)^{-1}\\mathbf{T'y}"
+msgstr ""
+"1.&\\qquad \\mathbf{T} = \\mathbf{XP} \\qquad \\text{do modelo de PCA}\\\\\n"
+"2.&\\qquad \\widehat{\\mathbf{y}} = \\mathbf{Tb} \\qquad \\text{cuja solução é}\\qquad \\mathbf{b} = \\left(\\mathbf{T'T}\\right)^{-1}\\mathbf{T'y}"
+
+#: latent-variable-modelling/principal-components-regression.rst
+msgid ""
 "Here |y| is mean-centered, as the columns of |X| are, so the model has no intercept, and the mean "
 "of |y| is added back to a prediction. Because :math:`\\mathbf{T'T}` is diagonal, each coefficient "
 "is its own one-variable regression, :math:`b_a = \\mathbf{t}'_a\\mathbf{y} / "
@@ -231,8 +239,8 @@ msgstr ""
 "Relaxamos a suposição de que |X| é livre de erro, pois :math:`\\mathbf{X} = \\mathbf{TP' + E}`: a "
 "regressão usa apenas |T|, e o ruído fica em :math:`\\mathbf{E}`. Nós a substituímos pela suposição"
 " de que não há erro em |T|, uma suposição mais realista, pois a PCA separa o ruído da variação "
-"sistemática em |X|. Espera-se que os :math:`\\mathbf{T}\\text{'s}` tenham muito menos ruído do que"
-" os :math:`\\mathbf{X}\\text{'s}`."
+"sistemática em |X|. Espera-se que os :math:`\\mathbf{T}\\text{}` tenham muito menos ruído do que "
+"os :math:`\\mathbf{X}\\text{}`."
 
 #: latent-variable-modelling/principal-components-regression.rst
 msgid ""

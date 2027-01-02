@@ -67,6 +67,19 @@ msgstr ""
 
 #: latent-variable-modelling/principal-component-analysis/mathematical-derivation-for-pca.rst
 msgid ""
+"\\cos \\theta = \\dfrac{\\text{adjacent length}}{\\text{hypotenuse}} = \\dfrac{t_{i,1}}{\\| \\mathbf{x}_i\\|} \\qquad &\\text{and also} \\qquad \\cos \\theta = \\dfrac{\\mathbf{x}'_i \\mathbf{p}_1}{\\|\\mathbf{x}_i\\| \\|\\mathbf{p}_1\\|} \\\\\n"
+"\\dfrac{t_{i,1}}{\\| \\mathbf{x}_i\\|} &= \\dfrac{\\mathbf{x}'_i \\mathbf{p}_1}{\\|\\mathbf{x}_i\\| \\|\\mathbf{p}_1\\|} \\\\\n"
+"t_{i,1} &= \\mathbf{x}'_i \\mathbf{p}_1 \\\\\n"
+"(1 \\times 1) &= (1 \\times K)(K \\times 1)\n"
+"\n"
+msgstr ""
+"\\cos \\theta = \\dfrac{\\text{Ankathete}}{\\text{Hypotenuse}} = \\dfrac{t_{i,1}}{\\| \\mathbf{x}_i\\|} \\qquad &\\text{und auch} \\qquad \\cos \\theta = \\dfrac{\\mathbf{x}'_i \\mathbf{p}_1}{\\|\\mathbf{x}_i\\| \\|\\mathbf{p}_1\\|} \\\\\n"
+"\\dfrac{t_{i,1}}{\\| \\mathbf{x}_i\\|} &= \\dfrac{\\mathbf{x}'_i \\mathbf{p}_1}{\\|\\mathbf{x}_i\\| \\|\\mathbf{p}_1\\|} \\\\\n"
+"t_{i,1} &= \\mathbf{x}'_i \\mathbf{p}_1 \\\\\n"
+"(1 \\times 1) &= (1 \\times K)(K \\times 1)"
+
+#: latent-variable-modelling/principal-component-analysis/mathematical-derivation-for-pca.rst
+msgid ""
 "where :math:`\\| \\cdot \\|` indicates the length of the enclosed vector, and the length of the "
 "direction vector, |p1| is 1.0, by definition."
 msgstr ""

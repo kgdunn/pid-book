@@ -162,6 +162,14 @@ msgstr ""
 
 #: latent-variable-modelling/principal-components-regression.rst
 msgid ""
+"1.&\\qquad \\mathbf{T} = \\mathbf{XP} \\qquad \\text{from the PCA model}\\\\\n"
+"2.&\\qquad \\widehat{\\mathbf{y}} = \\mathbf{Tb} \\qquad \\text{and can be solved as}\\qquad \\mathbf{b} = \\left(\\mathbf{T'T}\\right)^{-1}\\mathbf{T'y}"
+msgstr ""
+"1.&\\qquad \\mathbf{T} = \\mathbf{XP} \\qquad \\text{PCA モデルから}\\\\\n"
+"2.&\\qquad \\widehat{\\mathbf{y}} = \\mathbf{Tb} \\qquad \\text{その解は}\\qquad \\mathbf{b} = \\left(\\mathbf{T'T}\\right)^{-1}\\mathbf{T'y}"
+
+#: latent-variable-modelling/principal-components-regression.rst
+msgid ""
 "Here |y| is mean-centered, as the columns of |X| are, so the model has no intercept, and the mean "
 "of |y| is added back to a prediction. Because :math:`\\mathbf{T'T}` is diagonal, each coefficient "
 "is its own one-variable regression, :math:`b_a = \\mathbf{t}'_a\\mathbf{y} / "
@@ -198,8 +206,8 @@ msgid ""
 msgstr ""
 ":math:`\\mathbf{X} = \\mathbf{TP' + E}` なので、\\ |X| に誤差がないという仮定が緩められています。回帰に使うのは |T| だけで、ノイズは "
 ":math:`\\mathbf{E}` に残ります。この仮定は、\\ |T| に誤差がないという仮定に置き換わりました。PCA は |X| "
-"の系統的な変動からノイズを分離するので、こちらのほうが現実的な仮定です。\\ :math:`\\mathbf{T}\\text{'s}` のノイズは、\\ "
-":math:`\\mathbf{X}\\text{'s}` よりずっと少ないと期待されます。"
+"の系統的な変動からノイズを分離するので、こちらのほうが現実的な仮定です。\\ :math:`\\mathbf{T}\\text{ の値}`\\ のノイズは、\\ "
+":math:`\\mathbf{X}\\text{ の値}`\\ よりずっと少ないと期待されます。"
 
 #: latent-variable-modelling/principal-components-regression.rst
 msgid ""

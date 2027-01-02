@@ -41,6 +41,10 @@ ORDINALS = "zeroth first second third fourth fifth sixth seventh eighth ninth te
 MONTHS = "- jan feb mar apr may jun jul aug sep oct nov dec".split()
 
 
+def unescaped(found: re.Match) -> str:
+    return {"n": "\n", "t": "\t"}.get(found[1], found[1])
+
+
 def messages(path: Path) -> list[tuple[str, str]]:
     """The (English, translation) pairs of a catalogue, without the header and the gaps."""
     pairs = []
@@ -48,7 +52,7 @@ def messages(path: Path) -> list[tuple[str, str]]:
         found = re.search(r'^msgid ((?:".*"\n?)+)msgstr ((?:".*"\n?)+)', block, re.M)
         if found:
             english, text = (
-                "".join(re.findall(r'"(.*)"', part)).replace('\\"', '"').replace("\\\\", "\\")
+                re.sub(r"\\(.)", unescaped, "".join(re.findall(r'"(.*)"', part)))
                 for part in found.groups()
             )
             if english and text:
@@ -56,11 +60,90 @@ def messages(path: Path) -> list[tuple[str, str]]:
     return pairs
 
 
+#: A text in an equation, and what in it is a symbol, a unit or an abbreviation and stays English.
+WORDS_OF_EQUATION = re.compile(r"\\(?:text|mathrm|textrm|textbf|textit|mbox)\s*\{")
+SYMBOL = re.compile(
+    r"[A-Z\W\d_]*|.?[A-Z]{2,}\S*|Var|Cov|Corr|RegSS|trace|Fri|Sat|pH|Temp9|df|det|tr|rank|sign|mad|var|rpm"
+    r"|[~\s]*(?:pp[bm]|seconds|mol|kg|kPa/K|J/\(mol\.K\)|Pa\.s)"
+)
+
+
+def is_equation(message: str) -> bool:
+    """Whether a message of a catalogue is an equation on its own line, and not a paragraph."""
+    return "`" not in message and bool(
+        re.search(r"\\[a-zA-Z]{2,}|\\\\", message.replace("\\ ", " "))
+    )
+
+
+def split_equation(equation: str) -> tuple[str, list[str]]:
+    """An equation without its words, and the words: those that a reader reads as text.
+
+    A subscript, a symbol, a unit and an abbreviation are part of the equation. What stands under a
+    horizontal brace is written as a subscript, but it is read as text.
+    """
+    frame, words, braces, i = "", [], [], 0
+    labelled = -1  # where the last horizontal brace ends
+    while i < len(equation):
+        found = WORDS_OF_EQUATION.match(equation, i)
+        before = equation[:i].rstrip()
+        script = before.endswith(("_", "^")) and len(before[:-1].rstrip()) != labelled
+        if found:
+            end, depth = found.end(), 1
+            while end < len(equation) and depth:
+                depth += {"{": 1, "}": -1}.get(equation[end], 0)
+                end += 1
+            inside = equation[found.end() : end - 1]
+            if (
+                script
+                or any(inside_script for inside_script, _ in braces)
+                or SYMBOL.fullmatch(inside.strip())
+            ):
+                frame += equation[i:end]
+            else:
+                frame += found[0] + "}"
+                words.append(inside)
+            i = end
+            continue
+        if equation[i] == "{" and equation[i - 1 : i] != "\\":
+            braces.append((script, before.endswith((r"\underbrace", r"\overbrace"))))
+        elif equation[i] == "}" and equation[i - 1 : i] != "\\" and braces:
+            if braces.pop()[1]:
+                labelled = i + 1
+        frame += equation[i]
+        i += 1
+    return re.sub(r"\s+", " ", frame).strip(), words
+
+
+def same_equation(english: str, text: str) -> bool:
+    """Whether two equations differ in their words only, and the words hold the same signs."""
+    (frame, words), (other, translated) = split_equation(english), split_equation(text)
+    blank = [
+        re.findall(r"\n\s*\n", part.strip()) for part in (english, text)
+    ]  # it starts a new line
+    return (
+        frame == other
+        and len(blank[0]) == len(blank[1])
+        and len(words) == len(translated)
+        and all(
+            sorted(re.findall(r"\d+|[\\$%&#_{}]", a)) == sorted(re.findall(r"\d+|[\\$%&#_{}]", b))
+            and b.strip()
+            for a, b in zip(words, translated, strict=True)
+        )
+    )
+
+
 def marks(text: str) -> list[str]:
-    """The equations, link targets, substitutions and code of a paragraph, in no particular order."""
+    """The equations, link targets, substitutions and code of a paragraph, in no particular order.
+
+    Of an equation, without its words: those are translated. Their digits stay.
+    """
     roles = []
     for role, body in ROLE.findall(text):
-        target = None if role == "math" else TARGET.search(body)  # an equation may hold "K < N"
+        if role == "math":  # it may hold "K < N"
+            frame, words = split_equation(body)
+            roles.append("".join([f"math:{frame}", *sorted(re.findall(r"\d+", " ".join(words)))]))
+            continue
+        target = TARGET.search(body)
         roles.append(f"{role}:{(target[1] if target else body).strip()}")
     return sorted(roles + SUBSTITUTION.findall(text) + LITERAL.findall(text))
 

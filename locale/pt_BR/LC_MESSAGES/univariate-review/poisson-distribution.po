@@ -126,6 +126,17 @@ msgstr ""
 "*bombas falhem neste ano?* (Monte uma tabela)"
 
 #: univariate-review/poisson-distribution.rst
+msgid ""
+":math:`\\eta = 12\\,\\frac{\\displaystyle \\text{months}}{\\displaystyle \\text{year}} \\times "
+"50\\,\\text{pumps} \\times "
+"0.01\\,\\frac{\\displaystyle\\text{failure}}{\\displaystyle\\text{month}} = "
+"6\\,\\frac{\\displaystyle\\text{pump failures}}{\\displaystyle\\text{year}}`"
+msgstr ""
+":math:`\\eta = 12\\,\\frac{\\displaystyle \\text{meses}}{\\displaystyle \\text{ano}} \\times "
+"50\\,\\text{bombas} \\times 0.01\\,\\frac{\\displaystyle\\text{falha}}{\\displaystyle\\text{mês}} "
+"= 6\\,\\frac{\\displaystyle\\text{falhas de bombas}}{\\displaystyle\\text{ano}}`"
+
+#: univariate-review/poisson-distribution.rst
 msgid "0.25% chance"
 msgstr "0,25% de chance"
 

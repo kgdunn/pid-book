@@ -128,6 +128,14 @@ msgstr ""
 
 #: data-visualization/bar-plots.rst
 msgid ""
+"\\text{Data-ink ratio} &= \\frac{\\text{total ink for data}}{\\text{total ink for graphics}}     \\\\\n"
+"&= 1 - \\text{proportion of ink that can be erased without loss of data information}"
+msgstr ""
+"\\text{数据墨水比} &= \\frac{\\text{用于数据的总墨水}}{\\text{用于图形的总墨水}}     \\\\\n"
+"&= 1 - \\text{擦除后不损失数据信息的墨水比例}"
+
+#: data-visualization/bar-plots.rst
+msgid ""
 "The heuristic is to maximize this ratio as far as possible by using the ink (pixels) for only the "
 "data."
 msgstr "经验法则是尽可能使这个比值最大，即只把墨水（像素）用于数据。"

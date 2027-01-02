@@ -85,6 +85,16 @@ msgstr ""
 
 #: least-squares-modelling/multiple-linear-regression.rst
 msgid ""
+"y_i &= b_0 + b_1 x_i + e_i \\\\\n"
+"\\overline{y} &= b_0 + b_1 \\overline{x} \\qquad \\text{because the residuals average to zero} \\\\\n"
+"y_i - \\overline{y} &= 0 +b_1(x_i - \\overline{x}) + e_i \\qquad \\text{by subtracting the previous lines from each other}"
+msgstr ""
+"y_i &= b_0 + b_1 x_i + e_i \\\\\n"
+"\\overline{y} &= b_0 + b_1 \\overline{x} \\qquad \\text{porque a média dos resíduos é zero} \\\\\n"
+"y_i - \\overline{y} &= 0 +b_1(x_i - \\overline{x}) + e_i \\qquad \\text{ao subtrair as duas linhas anteriores}"
+
+#: least-squares-modelling/multiple-linear-regression.rst
+msgid ""
 "This indicates that if we fit a model where the |x| and |y| vectors are first :index:`mean-"
 "centered <pair: mean-centering; least squares>`, i.e. let :math:`x = x_\\text{original} - "
 "\\text{mean}\\left(x_\\text{original} \\right)` and :math:`y = y_\\text{original} - "
@@ -97,8 +107,8 @@ msgid ""
 msgstr ""
 "Isso indica que, se ajustamos um modelo em que os vetores |x| e |y| são primeiro "
 ":index:`centralizados na média <pair: mean-centering; least squares>`, ou seja, :math:`x = "
-"x_\\text{original} - \\text{mean}\\left(x_\\text{original} \\right)` e :math:`y = "
-"y_\\text{original} - \\text{mean}\\left(y_\\text{original} \\right)`, ainda estimamos a mesma "
+"x_\\text{original} - \\text{média}\\left(x_\\text{original} \\right)` e :math:`y = "
+"y_\\text{original} - \\text{média}\\left(y_\\text{original} \\right)`, ainda estimamos a mesma "
 "inclinação para :math:`b_1`, mas o intercepto é zero. Tudo o que ganhamos com isso é uma "
 "simplificação da análise seguinte. Naturalmente, se você precisar saber quanto valia :math:`b_0`, "
 "pode usar o fato de que :math:`b_0 = \\overline{y} - b_1 \\overline{x}`. Nada mais muda: "
@@ -216,6 +226,10 @@ msgid ""
 msgstr ""
 "Voltando ao caso de uma única variável, mostramos, na seção em que deduzimos os :ref:`intervalos "
 "de confiança <LS-CI-for-model-parameters>` para :math:`b_0` e :math:`b_1`, que:"
+
+#: least-squares-modelling/multiple-linear-regression.rst
+msgid "\\mathcal{V}\\{b_1\\} = \\dfrac{S_E^2}{\\sum_j{\\left( x_j - \\overline{\\mathrm{x}} \\right)^2}}"
+msgstr "\\mathcal{V}\\{b_1\\} = \\dfrac{S_E^2}{\\sum_j{\\left( x_j - \\overline{\\mathrm{x}} \\right)^2}}"
 
 #: least-squares-modelling/multiple-linear-regression.rst
 msgid ""
@@ -339,6 +353,10 @@ msgstr ""
 "variáveis não correlacionadas e cresce sem limite à medida que a correlação se aproxima de "
 ":math:`+1` ou :math:`-1`. Para as seis observações acima, ele é 17,9, portanto cada erro padrão é "
 "cerca de 4 vezes o que seria se :math:`x_1` e :math:`x_2` não fossem correlacionadas."
+
+#: least-squares-modelling/multiple-linear-regression.rst
+msgid "Leave out one point at a time and refit. When does the plane move the most?"
+msgstr "Deixe de fora um ponto de cada vez e ajuste o modelo de novo. Quando o plano se move mais?"
 
 #: least-squares-modelling/multiple-linear-regression.rst
 msgid ""
@@ -719,6 +737,18 @@ msgstr ""
 
 #: least-squares-modelling/multiple-linear-regression.rst
 msgid ""
+"\\begin{array}{ll}\n"
+"        \\text{Axial impellers:} \\qquad &\\qquad y = b_0 + 0 \\\\\n"
+"        \\text{Radial impellers:} \\qquad &\\qquad y = b_0 + g\n"
+"\\end{array}"
+msgstr ""
+"\\begin{array}{ll}\n"
+"        \\text{Impelidores axiais:} \\qquad &\\qquad y = b_0 + 0 \\\\\n"
+"        \\text{Impelidores radiais:} \\qquad &\\qquad y = b_0 + g\n"
+"\\end{array}"
+
+#: least-squares-modelling/multiple-linear-regression.rst
+msgid ""
 "Now if :math:`\\beta_1 \\neq 0`, then on a plot of :math:`y` against :math:`x` the two lines are "
 "tilted, but still parallel to each other. They are parallel because the model assumes the same "
 "slope for both impellers; adding the term :math:`x d` would allow each impeller its own slope. "
@@ -743,6 +773,10 @@ msgid ""
 msgstr ""
 "As demais ferramentas de análise dos modelos de mínimos quadrados são muito úteis aqui. Por "
 "exemplo, um intervalo de confiança de 95% para a variável do impelidor poderia ter sido:"
+
+#: least-squares-modelling/multiple-linear-regression.rst
+msgid "-32 \\mu\\text{g} \\leq \\gamma \\leq 21 \\mu\\text{g}"
+msgstr "-32 \\mu\\text{g} \\leq \\gamma \\leq 21 \\mu\\text{g}"
 
 #: least-squares-modelling/multiple-linear-regression.rst
 msgid ""

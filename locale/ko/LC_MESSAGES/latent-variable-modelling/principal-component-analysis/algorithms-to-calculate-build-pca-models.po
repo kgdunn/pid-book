@@ -41,6 +41,15 @@ msgstr ""
 
 #: latent-variable-modelling/principal-component-analysis/algorithms-to-calculate-build-pca-models.rst
 msgid ""
+"\\max        \\quad & \\phi = \\mathbf{t}'_1 \\mathbf{t}_1 = \\mathbf{p}'_1\\mathbf{X}' \\mathbf{X} \\mathbf{p}_1 \\\\\n"
+"\\text{s.t.} \\quad &  \\mathbf{p}'_1 \\mathbf{p}_1 = 1\n"
+"\n"
+msgstr ""
+"\\max        \\quad & \\phi = \\mathbf{t}'_1 \\mathbf{t}_1 = \\mathbf{p}'_1\\mathbf{X}' \\mathbf{X} \\mathbf{p}_1 \\\\\n"
+"\\text{제약조건} \\quad &  \\mathbf{p}'_1 \\mathbf{p}_1 = 1"
+
+#: latent-variable-modelling/principal-component-analysis/algorithms-to-calculate-build-pca-models.rst
+msgid ""
 "This is equivalent to :math:`\\max \\,\\, \\phi = \\mathbf{p}'_1 \\mathbf{X}' \\mathbf{X} "
 "\\mathbf{p}_1 - \\lambda_1 \\left(\\mathbf{p}'_1 \\mathbf{p}_1 - 1\\right)`, because we can move "
 "the constraint into the objective function with a Lagrange multiplier, :math:`\\lambda_1`."

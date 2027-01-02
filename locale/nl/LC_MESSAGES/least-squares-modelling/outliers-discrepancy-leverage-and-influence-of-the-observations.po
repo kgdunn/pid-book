@@ -40,6 +40,10 @@ msgid "Background"
 msgstr "Achtergrond"
 
 #: least-squares-modelling/outliers-discrepancy-leverage-and-influence-of-the-observations.rst
+msgid "Can you move the line even more than model B does?"
+msgstr "Kunt u de lijn nog meer laten bewegen dan model B?"
+
+#: least-squares-modelling/outliers-discrepancy-leverage-and-influence-of-the-observations.rst
 msgid ""
 "Three least squares models showing a discrepant point, an influential point, and a high-leverage "
 "point"
@@ -94,6 +98,10 @@ msgstr ""
 "algemene formule is nuttig in de rest van deze bespreking:"
 
 #: least-squares-modelling/outliers-discrepancy-leverage-and-influence-of-the-observations.rst
+msgid "\\text{Leverage} \\times \\text{Discrepancy}  = \\text{Influence on the model}"
+msgstr "\\text{Hefboomwerking} \\times \\text{Discrepantie}  = \\text{Invloed op het model}"
+
+#: least-squares-modelling/outliers-discrepancy-leverage-and-influence-of-the-observations.rst
 msgid "Leverage"
 msgstr "Hefboomwerking"
 
@@ -119,6 +127,16 @@ msgstr ""
 "waarbij :math:`\\mathbf{X}` de kolom met enen voor het intercept bevat. Voor een model met een "
 "intercept en één :math:`x`-variabele wordt dit, met :math:`k` het aantal geschatte parameters (2 "
 "voor een rechte lijn):"
+
+#: least-squares-modelling/outliers-discrepancy-leverage-and-influence-of-the-observations.rst
+msgid ""
+"h_i = \\dfrac{1}{n} + \\dfrac{\\left(x_i -\\overline{x}\\right)^2}{\\sum_{j=1}^{n}{\\left(x_j "
+"-\\overline{x}\\right)^2}} \\qquad \\text{and}\\qquad \\overline{h} = \\dfrac{k}{n}  \\qquad "
+"\\text{and}\\qquad \\dfrac{1}{n} \\leq h_i \\leq 1.0"
+msgstr ""
+"h_i = \\dfrac{1}{n} + \\dfrac{\\left(x_i -\\overline{x}\\right)^2}{\\sum_{j=1}^{n}{\\left(x_j "
+"-\\overline{x}\\right)^2}} \\qquad \\text{en}\\qquad \\overline{h} = \\dfrac{k}{n}  \\qquad "
+"\\text{en}\\qquad \\dfrac{1}{n} \\leq h_i \\leq 1.0"
 
 #: least-squares-modelling/outliers-discrepancy-leverage-and-influence-of-the-observations.rst
 msgid ""

@@ -105,5 +105,16 @@ msgstr ""
 "台である\\ **確率は、それぞれいくらでしょうか**\\ 。（表を作成してください）"
 
 #: univariate-review/poisson-distribution.rst
+msgid ""
+":math:`\\eta = 12\\,\\frac{\\displaystyle \\text{months}}{\\displaystyle \\text{year}} \\times "
+"50\\,\\text{pumps} \\times "
+"0.01\\,\\frac{\\displaystyle\\text{failure}}{\\displaystyle\\text{month}} = "
+"6\\,\\frac{\\displaystyle\\text{pump failures}}{\\displaystyle\\text{year}}`"
+msgstr ""
+":math:`\\eta = 12\\,\\frac{\\displaystyle \\text{か月}}{\\displaystyle \\text{年}} \\times "
+"50\\,\\text{台のポンプ} \\times 0.01\\,\\frac{\\displaystyle\\text{件の故障}}{\\displaystyle\\text{月}} = "
+"6\\,\\frac{\\displaystyle\\text{件のポンプ故障}}{\\displaystyle\\text{年}}`"
+
+#: univariate-review/poisson-distribution.rst
 msgid "0.25% chance"
 msgstr "0.25% の確率"

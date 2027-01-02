@@ -149,6 +149,14 @@ msgstr ""
 
 #: data-visualization/bar-plots.rst
 msgid ""
+"\\text{Data-ink ratio} &= \\frac{\\text{total ink for data}}{\\text{total ink for graphics}}     \\\\\n"
+"&= 1 - \\text{proportion of ink that can be erased without loss of data information}"
+msgstr ""
+"\\text{Data-inktverhouding} &= \\frac{\\text{totale inkt voor gegevens}}{\\text{totale inkt voor de grafiek}}     \\\\\n"
+"&= 1 - \\text{deel van de inkt dat weg kan zonder verlies van informatie}"
+
+#: data-visualization/bar-plots.rst
+msgid ""
 "The heuristic is to maximize this ratio as far as possible by using the ink (pixels) for only the "
 "data."
 msgstr ""

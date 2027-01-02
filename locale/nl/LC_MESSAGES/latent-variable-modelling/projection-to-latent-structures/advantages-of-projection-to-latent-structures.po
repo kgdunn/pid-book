@@ -89,6 +89,14 @@ msgstr ""
 "brengen we deze scores in verband met de |y|-variabele. Wiskundig zijn dat twee stappen:"
 
 #: latent-variable-modelling/projection-to-latent-structures/advantages-of-projection-to-latent-structures.rst
+msgid ""
+"1.&\\qquad \\mathbf{T} = \\mathbf{XP}\\\\\n"
+"2.&\\qquad \\widehat{\\mathbf{y}} = \\mathbf{Tb} \\qquad \\text{and can be solved as}\\qquad \\mathbf{b} = \\left(\\mathbf{T'T}\\right)^{-1}\\mathbf{T'y}"
+msgstr ""
+"1.&\\qquad \\mathbf{T} = \\mathbf{XP}\\\\\n"
+"2.&\\qquad \\widehat{\\mathbf{y}} = \\mathbf{Tb} \\qquad \\text{met als oplossing}\\qquad \\mathbf{b} = \\left(\\mathbf{T'T}\\right)^{-1}\\mathbf{T'y}"
+
+#: latent-variable-modelling/projection-to-latent-structures/advantages-of-projection-to-latent-structures.rst
 msgid "The PLS model goes a bit further and introduces some additional advantages over PCR:"
 msgstr "Het PLS-model gaat iets verder en heeft enkele extra voordelen ten opzichte van PCR:"
 

@@ -86,6 +86,16 @@ msgstr ""
 
 #: least-squares-modelling/multiple-linear-regression.rst
 msgid ""
+"y_i &= b_0 + b_1 x_i + e_i \\\\\n"
+"\\overline{y} &= b_0 + b_1 \\overline{x} \\qquad \\text{because the residuals average to zero} \\\\\n"
+"y_i - \\overline{y} &= 0 +b_1(x_i - \\overline{x}) + e_i \\qquad \\text{by subtracting the previous lines from each other}"
+msgstr ""
+"y_i &= b_0 + b_1 x_i + e_i \\\\\n"
+"\\overline{y} &= b_0 + b_1 \\overline{x} \\qquad \\text{weil die Residuen im Mittel null sind} \\\\\n"
+"y_i - \\overline{y} &= 0 +b_1(x_i - \\overline{x}) + e_i \\qquad \\text{durch Subtraktion der beiden vorigen Zeilen}"
+
+#: least-squares-modelling/multiple-linear-regression.rst
+msgid ""
 "This indicates that if we fit a model where the |x| and |y| vectors are first :index:`mean-"
 "centered <pair: mean-centering; least squares>`, i.e. let :math:`x = x_\\text{original} - "
 "\\text{mean}\\left(x_\\text{original} \\right)` and :math:`y = y_\\text{original} - "
@@ -98,8 +108,8 @@ msgid ""
 msgstr ""
 "Das zeigt: Wenn wir ein Modell anpassen, bei dem die Vektoren |x| und |y| zuerst :index:`auf den "
 "Mittelwert zentriert <pair: mean-centering; least squares>` werden, d. h. mit :math:`x = "
-"x_\\text{original} - \\text{mean}\\left(x_\\text{original} \\right)` und :math:`y = "
-"y_\\text{original} - \\text{mean}\\left(y_\\text{original} \\right)`, dann schätzen wir für "
+"x_\\text{original} - \\text{Mittelwert}\\left(x_\\text{original} \\right)` und :math:`y = "
+"y_\\text{original} - \\text{Mittelwert}\\left(y_\\text{original} \\right)`, dann schätzen wir für "
 ":math:`b_1` weiterhin dieselbe Steigung, der Achsenabschnitt ist aber null. Der einzige Gewinn "
 "daraus ist eine Vereinfachung der folgenden Analyse. Wenn Sie wissen müssen, wie groß :math:`b_0` "
 "war, können Sie natürlich :math:`b_0 = \\overline{y} - b_1 \\overline{x}` verwenden. Sonst ändert "
@@ -219,6 +229,10 @@ msgstr ""
 "Für den Fall mit einer einzigen Variable haben wir in dem Abschnitt, in dem wir die "
 ":ref:`Konfidenzintervalle <LS-CI-for-model-parameters>` für :math:`b_0` und :math:`b_1` "
 "hergeleitet haben, gezeigt:"
+
+#: least-squares-modelling/multiple-linear-regression.rst
+msgid "\\mathcal{V}\\{b_1\\} = \\dfrac{S_E^2}{\\sum_j{\\left( x_j - \\overline{\\mathrm{x}} \\right)^2}}"
+msgstr "\\mathcal{V}\\{b_1\\} = \\dfrac{S_E^2}{\\sum_j{\\left( x_j - \\overline{\\mathrm{x}} \\right)^2}}"
 
 #: least-squares-modelling/multiple-linear-regression.rst
 msgid ""
@@ -342,6 +356,12 @@ msgstr ""
 "unkorrelierte Variablen und wächst über alle Grenzen, wenn sich die Korrelation :math:`+1` oder "
 ":math:`-1` nähert. Für die sechs Beobachtungen oben beträgt er 17,9; jeder Standardfehler ist also"
 " etwa 4-mal so groß, wie er wäre, wenn :math:`x_1` und :math:`x_2` unkorreliert wären."
+
+#: least-squares-modelling/multiple-linear-regression.rst
+msgid "Leave out one point at a time and refit. When does the plane move the most?"
+msgstr ""
+"Lassen Sie jeweils einen Punkt weg und passen Sie das Modell neu an. Wann bewegt sich die Ebene am"
+" stärksten?"
 
 #: least-squares-modelling/multiple-linear-regression.rst
 msgid ""
@@ -732,6 +752,18 @@ msgstr ""
 
 #: least-squares-modelling/multiple-linear-regression.rst
 msgid ""
+"\\begin{array}{ll}\n"
+"        \\text{Axial impellers:} \\qquad &\\qquad y = b_0 + 0 \\\\\n"
+"        \\text{Radial impellers:} \\qquad &\\qquad y = b_0 + g\n"
+"\\end{array}"
+msgstr ""
+"\\begin{array}{ll}\n"
+"        \\text{Axiale Rührer:} \\qquad &\\qquad y = b_0 + 0 \\\\\n"
+"        \\text{Radiale Rührer:} \\qquad &\\qquad y = b_0 + g\n"
+"\\end{array}"
+
+#: least-squares-modelling/multiple-linear-regression.rst
+msgid ""
 "Now if :math:`\\beta_1 \\neq 0`, then on a plot of :math:`y` against :math:`x` the two lines are "
 "tilted, but still parallel to each other. They are parallel because the model assumes the same "
 "slope for both impellers; adding the term :math:`x d` would allow each impeller its own slope. "
@@ -756,6 +788,10 @@ msgid ""
 msgstr ""
 "Auch die übrigen Analysewerkzeuge für Kleinste-Quadrate-Modelle sind hier sehr nützlich. Zum "
 "Beispiel könnte das 95-%-Konfidenzintervall für die Variable des Rührers so lauten:"
+
+#: least-squares-modelling/multiple-linear-regression.rst
+msgid "-32 \\mu\\text{g} \\leq \\gamma \\leq 21 \\mu\\text{g}"
+msgstr "-32 \\mu\\text{g} \\leq \\gamma \\leq 21 \\mu\\text{g}"
 
 #: least-squares-modelling/multiple-linear-regression.rst
 msgid ""

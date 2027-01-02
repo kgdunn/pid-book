@@ -79,6 +79,14 @@ msgstr ""
 "のデータの行列に置き換えます。次に、これらのスコアを |y| 変数に関係付けます。数学的には、次の二段階の過程です。"
 
 #: latent-variable-modelling/projection-to-latent-structures/advantages-of-projection-to-latent-structures.rst
+msgid ""
+"1.&\\qquad \\mathbf{T} = \\mathbf{XP}\\\\\n"
+"2.&\\qquad \\widehat{\\mathbf{y}} = \\mathbf{Tb} \\qquad \\text{and can be solved as}\\qquad \\mathbf{b} = \\left(\\mathbf{T'T}\\right)^{-1}\\mathbf{T'y}"
+msgstr ""
+"1.&\\qquad \\mathbf{T} = \\mathbf{XP}\\\\\n"
+"2.&\\qquad \\widehat{\\mathbf{y}} = \\mathbf{Tb} \\qquad \\text{その解は}\\qquad \\mathbf{b} = \\left(\\mathbf{T'T}\\right)^{-1}\\mathbf{T'y}"
+
+#: latent-variable-modelling/projection-to-latent-structures/advantages-of-projection-to-latent-structures.rst
 msgid "The PLS model goes a bit further and introduces some additional advantages over PCR:"
 msgstr "PLS モデルはさらに一歩進んでおり、PCR に比べて次のような利点が加わります。"
 

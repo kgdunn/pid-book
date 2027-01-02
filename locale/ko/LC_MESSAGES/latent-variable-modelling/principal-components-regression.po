@@ -166,6 +166,14 @@ msgstr ""
 
 #: latent-variable-modelling/principal-components-regression.rst
 msgid ""
+"1.&\\qquad \\mathbf{T} = \\mathbf{XP} \\qquad \\text{from the PCA model}\\\\\n"
+"2.&\\qquad \\widehat{\\mathbf{y}} = \\mathbf{Tb} \\qquad \\text{and can be solved as}\\qquad \\mathbf{b} = \\left(\\mathbf{T'T}\\right)^{-1}\\mathbf{T'y}"
+msgstr ""
+"1.&\\qquad \\mathbf{T} = \\mathbf{XP} \\qquad \\text{PCA 모형에서 얻음}\\\\\n"
+"2.&\\qquad \\widehat{\\mathbf{y}} = \\mathbf{Tb} \\qquad \\text{이고, 해는 다음과 같음}\\qquad \\mathbf{b} = \\left(\\mathbf{T'T}\\right)^{-1}\\mathbf{T'y}"
+
+#: latent-variable-modelling/principal-components-regression.rst
+msgid ""
 "Here |y| is mean-centered, as the columns of |X| are, so the model has no intercept, and the mean "
 "of |y| is added back to a prediction. Because :math:`\\mathbf{T'T}` is diagonal, each coefficient "
 "is its own one-variable regression, :math:`b_a = \\mathbf{t}'_a\\mathbf{y} / "
@@ -203,7 +211,7 @@ msgid ""
 msgstr ""
 ":math:`\\mathbf{X} = \\mathbf{TP' + E}`\\ 이므로 |X|\\ 에 오차가 없다는 가정이 완화되었습니다. 회귀는 |T|\\ 만 사용하고, 잡음은 "
 ":math:`\\mathbf{E}`\\ 에 남습니다. 이 가정 대신 |T|\\ 에 오차가 없다고 가정합니다. PCA가 |X|\\ 의 체계적인 변동에서 잡음을 분리하므로 이것이 "
-"더 현실적인 가정입니다. :math:`\\mathbf{T}\\text{'s}`\\ 의 잡음은 :math:`\\mathbf{X}\\text{'s}`\\ 보다 훨씬 적을 것으로 "
+"더 현실적인 가정입니다. :math:`\\mathbf{T}\\text{ 값}`\\ 의 잡음은 :math:`\\mathbf{X}\\text{ 값}`\\ 보다 훨씬 적을 것으로 "
 "예상됩니다."
 
 #: latent-variable-modelling/principal-components-regression.rst

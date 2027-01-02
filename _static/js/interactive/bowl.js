@@ -9,7 +9,7 @@
 // mean point. The data and the line stay where they are, and the axes slide. By itself the tool halves the slope (up the side of the valley), then raises the intercept as well (down to
 // its floor), and does the same with a steeper line. It goes round the lowest point, which it leaves to the reader.
 
-import { arrows, between, glide, measure, meter, written } from "./parts.js";
+import { arrows, between, glide, measure, meter, t, written } from "./parts.js";
 import { tour } from "./play.js";
 import { clamp, drag, fit, frame, mean, redrawOn, sum } from "./plot.js";
 
@@ -21,11 +21,11 @@ const middle = (values) => [...values].sort((a, b) => a - b)[HALF - 1];  // the 
 // Each objective: its value from the errors and the slope, and how the text and the meter name it. `even` puts it on
 // a scale on which a bowl has straight sides, for evenly spaced contours; `full` is a value that fills the bar.
 export const OBJECTIVES = {
-  squares: { button: "Squares", name: "Sum of squares", means: "Σ e²: the total area of the squares", of: (e) => sum(e.map((v) => v * v)), even: Math.sqrt, full: 200 },
-  quartic: { button: "Quartic", name: "Sum of fourth powers", means: "Σ e⁴: 16 times the total area of the squares", of: (e) => sum(e.map((v) => v ** 4)), even: (v) => v ** 0.25, full: 1e4 },
-  perpendicular: { button: "Perpendicular", name: "Sum of perpendicular distances", means: "Σ |e| / √(1 + b₁²): the shortest way from each point to the line", of: (e, b) => sum(e.map(Math.abs)) / Math.sqrt(1 + b * b), even: (v) => v, full: 36 },
-  absolute: { button: "Absolute", name: "Sum of absolute errors", means: "Σ |e|: least absolute deviations, the l-1 norm", of: (e) => sum(e.map(Math.abs)), even: (v) => v, full: 36 },
-  median: { button: "Median", name: "Median of the squared errors", means: "the middle one of the eleven e², here the brighter square", of: (e) => middle(e.map((v) => v * v)), even: Math.sqrt, full: 16 },
+  squares: { button: t("Squares"), name: t("Sum of squares"), means: t("Σ e²: the total area of the squares"), of: (e) => sum(e.map((v) => v * v)), even: Math.sqrt, full: 200 },
+  quartic: { button: t("Quartic"), name: t("Sum of fourth powers"), means: t("Σ e⁴: 16 times the total area of the squares"), of: (e) => sum(e.map((v) => v ** 4)), even: (v) => v ** 0.25, full: 1e4 },
+  perpendicular: { button: t("Perpendicular"), name: t("Sum of perpendicular distances"), means: t("Σ |e| / √(1 + b₁²): the shortest way from each point to the line"), of: (e, b) => sum(e.map(Math.abs)) / Math.sqrt(1 + b * b), even: (v) => v, full: 36 },
+  absolute: { button: t("Absolute"), name: t("Sum of absolute errors"), means: t("Σ |e|: least absolute deviations, the l-1 norm"), of: (e) => sum(e.map(Math.abs)), even: (v) => v, full: 36 },
+  median: { button: t("Median"), name: t("Median of the squared errors"), means: t("the middle one of the eleven e², here the brighter square"), of: (e) => middle(e.map((v) => v * v)), even: Math.sqrt, full: 16 },
 };
 export const value = (objective, a, b, y = Y) => OBJECTIVES[objective].of(y.map((v, i) => v - a - b * X[i]), b);
 
@@ -103,22 +103,22 @@ function paint(objective, y, centre, w, h) {
 
 export default function (stage) {
   stage.style = "--value: var(--ochre)";
-  stage.innerHTML = `<div class="pid-tool__buttons choice"><span>Objective function:</span>
-      <span class="pid-tool__group" role="group" aria-label="Objective function">${Object.entries(OBJECTIVES).map(([key, o]) => `<button type="button" data-objective="${key}">${o.button}</button>`).join("")}</span></div>
+  stage.innerHTML = `<div class="pid-tool__buttons choice"><span>${t("Objective function:")}</span>
+      <span class="pid-tool__group" role="group" aria-label="${t("Objective function")}">${Object.entries(OBJECTIVES).map(([key, o]) => `<button type="button" data-objective="${key}">${o.button}</button>`).join("")}</span></div>
     <div class="pid-tool__pair">
-      <div><div class="pid-tool__plot"><p class="pid-tool__invite" aria-hidden="true">Touch or click to take over</p>
-        <canvas class="line" tabindex="0" role="application" aria-label="Scatter plot of 11 points with a line and its errors. The arrow keys up and down raise and lower the line, left and right turn it."></canvas></div>
-        <p class="pid-tool__key"><span class="plain">A line and its errors, as the objective counts them</span></p></div>
-      <div><canvas class="bowl" role="img" aria-label="Contours of the objective function over the intercept and the slope, with the present line as a point."></canvas>
-        <p class="pid-tool__key"><span class="plain">The same line on the bowl, from above: darker is lower</span></p></div>
+      <div><div class="pid-tool__plot"><p class="pid-tool__invite" aria-hidden="true">${t("Touch or click to take over")}</p>
+        <canvas class="line" tabindex="0" role="application" aria-label="${t("Scatter plot of 11 points with a line and its errors. The arrow keys up and down raise and lower the line, left and right turn it.")}"></canvas></div>
+        <p class="pid-tool__key"><span class="plain">${t("A line and its errors, as the objective counts them")}</span></p></div>
+      <div><canvas class="bowl" role="img" aria-label="${t("Contours of the objective function over the intercept and the slope, with the present line as a point.")}"></canvas>
+        <p class="pid-tool__key"><span class="plain">${t("The same line on the bowl, from above: darker is lower")}</span></p></div>
     </div>
     <div class="pid-tool__under">
       <div>${meter("value", "", " ")}<p class="pid-tool__equation"></p></div>
-      <div><div class="pid-tool__buttons"><button type="button" class="best" aria-pressed="false">Best line</button>
-        <button type="button" class="outlier" aria-pressed="false">Add an outlier</button>
-        <button type="button" class="centre" aria-pressed="false">Use x in deviation form</button>
-        <button type="button" class="level" aria-pressed="false">Use y in deviation form</button><button type="button" class="pid-tool__play"></button></div>
-      <p class="pid-tool__hint">Drag a handle of the line, the ring on the bowl, or any data point up or down. The mark on the bar is the lowest value possible.</p></div>
+      <div><div class="pid-tool__buttons"><button type="button" class="best" aria-pressed="false">${t("Best line")}</button>
+        <button type="button" class="outlier" aria-pressed="false">${t("Add an outlier")}</button>
+        <button type="button" class="centre" aria-pressed="false">${t("Use x in deviation form")}</button>
+        <button type="button" class="level" aria-pressed="false">${t("Use y in deviation form")}</button><button type="button" class="pid-tool__play"></button></div>
+      <p class="pid-tool__hint">${t("Drag a handle of the line, the ring on the bowl, or any data point up or down. The mark on the bar is the lowest value possible.")}</p></div>
     </div>`;
   const [left, right] = ["canvas.line", "canvas.bowl"].map((s) => stage.querySelector(s)), button = (name) => stage.querySelector(`.${name}`);
   let objective = "squares", y = [...Y], ends = [4, 6.5], centre = 0, level = 0, trail = [], a, b;  // ends: the line's y at x = 4 and 14; level: 1 for y in deviation form
@@ -150,7 +150,7 @@ export default function (stage) {
     if (asked && moved()) {  // the best line before the reader moved a point
       const [b0, b1] = best(objective);
       a.line(LEFT.x.map((v) => [v, b0 + b1 * v]), c.fg, 1.75, [7, 5]);
-      a.text(LEFT.x[0], b0 + b1 * LEFT.x[0], "before", c.fg, "left", [6, 20]);
+      a.text(LEFT.x[0], b0 + b1 * LEFT.x[0], t("before"), c.fg, "left", [6, 20]);
     }
     if (centre) a.line([[centre, LEFT.y[0]], [centre, LEFT.y[1]]], c.muted, 1.5, [2, 4]);  // the axes of the deviations
     if (level) a.line([[LEFT.x[0], zero()], [LEFT.x[1], zero()]], c.muted, 1.5, [2, 4]);
@@ -175,13 +175,13 @@ export default function (stage) {
       ctx.fillStyle = "#fff"; ctx.fillText(words, px(p) + dx, py(q) + dy);
     };
     if (trail.length > 1) { b.line(trail, "#0008", 4); b.line(trail, "#fff", 1.75); }
-    for (const [words, data, align, offset] of asked ? [["best", y, "left", [13, -9]], ...(moved() ? [["before", Y, "right", [-13, 18]]] : [])] : []) {
+    for (const [which, data, align, offset] of asked ? [["best", y, "left", [13, -9]], ...(moved() ? [["before", Y, "right", [-13, 18]]] : [])] : []) {
       const [p, q] = place(best(objective, data));
-      b.dot(p, q, "#000", 6); b.dot(p, q, words === "best" ? "#fff" : "#bbb", 4.5);
-      write(p, q, words, align, offset);
+      b.dot(p, q, "#000", 6); b.dot(p, q, which === "best" ? "#fff" : "#bbb", 4.5);
+      write(p, q, which === "best" ? t("best") : t("before"), align, offset);
     }
-    write(x[1], SLOPES[0], "intercept, b₀", "right", [-5, -7]);
-    write(x[0], SLOPES[1], "slope, b₁", "left", [6, 15]);
+    write(x[1], SLOPES[0], t("intercept, b₀"), "right", [-5, -7]);
+    write(x[0], SLOPES[1], t("slope, b₁"), "left", [6, 15]);
     ctx.restore();
     const [p, q] = place([intercept(), slope()]), at = [px(clamp(p, ...x)), py(clamp(q, ...SLOPES))];
     for (const [colour, width] of [["#000", 7], ["#fff", 3.5]]) { ctx.beginPath(); ctx.arc(...at, 9, 0, 2 * Math.PI); ctx.strokeStyle = colour; ctx.lineWidth = width; ctx.stroke(); }
@@ -201,7 +201,7 @@ export default function (stage) {
     for (const k of stage.querySelectorAll("[data-objective]")) k.setAttribute("aria-pressed", k.dataset.objective === objective);
     button("best").setAttribute("aria-pressed", follow);
     button("outlier").setAttribute("aria-pressed", changed());
-    button("outlier").textContent = changed() ? "Put the data back" : "Add an outlier";
+    button("outlier").textContent = changed() ? t("Put the data back") : t("Add an outlier");
   }
   function put(v) {
     ends = v.map((e) => clamp(e, LEFT.y[0] + 0.4, LEFT.y[1] - 0.4));

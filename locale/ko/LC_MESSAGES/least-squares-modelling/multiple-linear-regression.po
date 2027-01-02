@@ -79,6 +79,16 @@ msgstr "아래의 설명을 쉽게 하기 위해 최소제곱 모형의 절편 �
 
 #: least-squares-modelling/multiple-linear-regression.rst
 msgid ""
+"y_i &= b_0 + b_1 x_i + e_i \\\\\n"
+"\\overline{y} &= b_0 + b_1 \\overline{x} \\qquad \\text{because the residuals average to zero} \\\\\n"
+"y_i - \\overline{y} &= 0 +b_1(x_i - \\overline{x}) + e_i \\qquad \\text{by subtracting the previous lines from each other}"
+msgstr ""
+"y_i &= b_0 + b_1 x_i + e_i \\\\\n"
+"\\overline{y} &= b_0 + b_1 \\overline{x} \\qquad \\text{잔차의 평균이 영이므로} \\\\\n"
+"y_i - \\overline{y} &= 0 +b_1(x_i - \\overline{x}) + e_i \\qquad \\text{앞의 두 식을 서로 뺌}"
+
+#: least-squares-modelling/multiple-linear-regression.rst
+msgid ""
 "This indicates that if we fit a model where the |x| and |y| vectors are first :index:`mean-"
 "centered <pair: mean-centering; least squares>`, i.e. let :math:`x = x_\\text{original} - "
 "\\text{mean}\\left(x_\\text{original} \\right)` and :math:`y = y_\\text{original} - "
@@ -90,8 +100,8 @@ msgid ""
 "yourself."
 msgstr ""
 "이는 |x| 벡터와 |y| 벡터를 먼저 :index:`평균 중심화 <pair: mean-centering; least squares>`\\ 하고, 즉 :math:`x = "
-"x_\\text{original} - \\text{mean}\\left(x_\\text{original} \\right)`\\ 과 :math:`y = "
-"y_\\text{original} - \\text{mean}\\left(y_\\text{original} \\right)`\\ 로 두고 모형을 적합해도 기울기 "
+"x_\\text{original} - \\text{평균}\\left(x_\\text{original} \\right)`\\ 과 :math:`y = "
+"y_\\text{original} - \\text{평균}\\left(y_\\text{original} \\right)`\\ 로 두고 모형을 적합해도 기울기 "
 ":math:`b_1`\\ 의 추정치는 같지만 절편 항은 0이 된다는 것을 나타냅니다. 이렇게 해서 얻는 것은 이후의 분석이 간단해진다는 것뿐입니다. 물론 "
 ":math:`b_0`\\ 의 값을 알아야 한다면 :math:`b_0 = \\overline{y} - b_1 \\overline{x}`\\ 라는 사실을 사용할 수 있습니다. 그 "
 "밖에는 아무것도 달라지지 않습니다. :math:`R^2, S_E, S_E(b_1)`\\ 과 다른 모든 모형의 해석은 그대로입니다. 이는 직접 쉽게 증명할 수 있습니다."
@@ -196,6 +206,10 @@ msgid ""
 msgstr ""
 "변수가 하나인 경우로 돌아가 보면, :math:`b_0`\\ 과 :math:`b_1`\\ 의 :ref:`신뢰구간 <LS-CI-for-model-parameters>`\\ 을 "
 "유도한 부분에서 다음을 보였습니다."
+
+#: least-squares-modelling/multiple-linear-regression.rst
+msgid "\\mathcal{V}\\{b_1\\} = \\dfrac{S_E^2}{\\sum_j{\\left( x_j - \\overline{\\mathrm{x}} \\right)^2}}"
+msgstr "\\mathcal{V}\\{b_1\\} = \\dfrac{S_E^2}{\\sum_j{\\left( x_j - \\overline{\\mathrm{x}} \\right)^2}}"
 
 #: least-squares-modelling/multiple-linear-regression.rst
 msgid ""
@@ -303,6 +317,10 @@ msgstr ""
 "첫 번째 인자 :math:`1/(1-r^2_{12})`\\ 은 **분산 팽창 인자**\\ (*variance inflation factor*)입니다. 상관이 없는 변수에서는 "
 "1이고, 상관계수가 :math:`+1`\\ 이나 :math:`-1`\\ 에 가까워질수록 한없이 커집니다. 위의 관측값 여섯 개에서는 17.9이므로, 각 표준오차는 "
 ":math:`x_1`\\ 과 :math:`x_2`\\ 에 상관이 없을 때의 약 4배입니다."
+
+#: least-squares-modelling/multiple-linear-regression.rst
+msgid "Leave out one point at a time and refit. When does the plane move the most?"
+msgstr "점을 하나씩 제외하고 다시 적합해 보십시오. 평면은 언제 가장 많이 움직입니까?"
 
 #: least-squares-modelling/multiple-linear-regression.rst
 msgid ""
@@ -631,6 +649,18 @@ msgstr ":math:`g`\\ 로 추정하는 모수 :math:`\\gamma`\\ 는 임펠러의 �
 
 #: least-squares-modelling/multiple-linear-regression.rst
 msgid ""
+"\\begin{array}{ll}\n"
+"        \\text{Axial impellers:} \\qquad &\\qquad y = b_0 + 0 \\\\\n"
+"        \\text{Radial impellers:} \\qquad &\\qquad y = b_0 + g\n"
+"\\end{array}"
+msgstr ""
+"\\begin{array}{ll}\n"
+"        \\text{축류 임펠러:} \\qquad &\\qquad y = b_0 + 0 \\\\\n"
+"        \\text{방사류 임펠러:} \\qquad &\\qquad y = b_0 + g\n"
+"\\end{array}"
+
+#: least-squares-modelling/multiple-linear-regression.rst
+msgid ""
 "Now if :math:`\\beta_1 \\neq 0`, then on a plot of :math:`y` against :math:`x` the two lines are "
 "tilted, but still parallel to each other. They are parallel because the model assumes the same "
 "slope for both impellers; adding the term :math:`x d` would allow each impeller its own slope. "
@@ -650,6 +680,10 @@ msgid ""
 "The rest of the analysis tools for least squares models can be used quite powerfully. For example,"
 " a 95% confidence interval for the impeller variable might have been:"
 msgstr "최소제곱 모형의 나머지 분석 도구도 매우 효과적으로 사용할 수 있습니다. 예를 들어 임펠러 변수의 95% 신뢰구간이 다음과 같았다고 합시다."
+
+#: least-squares-modelling/multiple-linear-regression.rst
+msgid "-32 \\mu\\text{g} \\leq \\gamma \\leq 21 \\mu\\text{g}"
+msgstr "-32 \\mu\\text{g} \\leq \\gamma \\leq 21 \\mu\\text{g}"
 
 #: least-squares-modelling/multiple-linear-regression.rst
 msgid ""

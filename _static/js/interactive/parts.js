@@ -1,6 +1,10 @@
 // The parts that the tools beside this file share: numbers, bars, sliders, and the keys that move a point.
 import { clamp } from "./plot.js";
 
+/** A text that the reader sees, in the language of the page; {0}, {1} stand for the values. In an edition the page
+ *  brings its texts (locale/tools.csv). Every text goes through here: tools/check_interactive.mjs looks for others. */
+export const t = (text, ...values) => (globalThis.PID_TEXT?.[text] ?? text).replace(/\{(\d)\}/g, (_, i) => values[i]);
+
 /** A number with a true minus sign, and no sign for zero; `plus` also writes the sign of a positive one. */
 export function written(v, digits = 2, plus = false) {
   const text = v.toFixed(digits), sign = Number(text);
@@ -34,7 +38,7 @@ export const slider = (id, name, { min, max, step, value }) => `
 export const notches = (id, name, places, value) => `
   <label class="pid-tool__slider notched"><span>${name}</span><output for="${id}"></output>
     <input type="range" id="${id}" min="0" max="${places.length - 1}" step="1" value="${value}">
-    <span class="pid-tool__notches" aria-hidden="true">${places.map((p) => `<i${isNaN(String(p).replace("−", "-")) ? ' class="word"' : ""}>${p}</i>`).join("")}</span></label>`;
+    <span class="pid-tool__notches" aria-hidden="true">${places.map((p) => `<i${isNaN(String(p).replace("−", "-")) ? ` class="word${p.length > 5 ? " long" : ""}"` : ""}>${p}</i>`).join("")}</span></label>`;
 
 /** The arrow keys on a canvas: move(dx, dy) in steps, up being +1; turn(-1 or 1) for Page Up and Page Down. */
 export function arrows(canvas, move, turn = null) {

@@ -19,15 +19,15 @@ msgid ""
 "parameter, :math:`p_1`, the probability of observing event 1. The probability of the second event "
 "is the difference with 1: that is :math:`p_2 = 1 - p_1`."
 msgstr ""
-"結果が二つしかないシステム（合格/不合格、すなわち *pass*/*fail*\\ 、またははい/いいえ）は、\\ :math:`p(\\text{pass}) + p(\\text{fail})"
-" = 1` という確率の原理に必ず従います。つまり、起こりうる二つの結果の確率を足すと、ちょうど一にならなければなりません。ベルヌーイ分布のパラメーターは一つだけで、事象 1 が観測される確率 "
+"結果が二つしかないシステム（合格/不合格、またははい/いいえ）は、\\ :math:`p(\\text{合格}) + p(\\text{不合格}) = 1` "
+"という確率の原理に必ず従います。つまり、起こりうる二つの結果の確率を足すと、ちょうど一にならなければなりません。ベルヌーイ分布のパラメーターは一つだけで、事象 1 が観測される確率 "
 ":math:`p_1` です。二つ目の事象の確率は、1 との差、すなわち :math:`p_2 = 1 - p_1` です。"
 
 #: univariate-review/binary-distribution-bernoulli-distribution.rst
 msgid ""
 "An example: a histogram for a system that produces 70% acceptable product, :math:`p(\\text{pass}) "
 "= 0.7`, could look like:"
-msgstr "例として、合格品を 70% の割合で生産するシステム、すなわち :math:`p(\\text{pass}) = 0.7` の場合、ヒストグラムは次のようになります。"
+msgstr "例として、合格品を 70% の割合で生産するシステム、すなわち :math:`p(\\text{合格}) = 0.7` の場合、ヒストグラムは次のようになります。"
 
 #: univariate-review/binary-distribution-bernoulli-distribution.rst
 msgid "A bar plot of the percentage of tablets in two categories: 70% pass and 30% fail."
@@ -42,7 +42,7 @@ msgid ""
 "For the above system where :math:`p(\\text{pass}) = 0.7`, what is probability of seeing the "
 "following sequential outcomes: **pass**, **pass**, **pass** (3 times in a row)?"
 msgstr ""
-"上の :math:`p(\\text{pass}) = 0.7` のシステムで、\\ **合格**\\ 、\\ **合格**\\ 、\\ **合格**\\ （3 "
+"上の :math:`p(\\text{合格}) = 0.7` のシステムで、\\ **合格**\\ 、\\ **合格**\\ 、\\ **合格**\\ （3 "
 "回連続）という結果が続けて観測される確率はいくらでしょうか。"
 
 #: univariate-review/binary-distribution-bernoulli-distribution.rst

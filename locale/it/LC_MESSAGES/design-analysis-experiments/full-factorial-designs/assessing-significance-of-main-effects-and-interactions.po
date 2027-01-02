@@ -228,6 +228,18 @@ msgstr ""
 
 #: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst
 msgid ""
+"s_0 &= 1.5 \\times \\text{median}\\left(|c_i|\\right) \\\\\n"
+"\\text{PSE} &= 1.5 \\times \\text{median}\\left\\{ |c_i| \\;:\\; |c_i| < 2.5\\, s_0 \\right\\} \\\\\n"
+"\\text{ME}  &= t_{0.975,\\, d} \\times \\text{PSE}, \\qquad\\qquad d = m/3 \\\\\n"
+"\\text{SME} &= t_{\\gamma,\\, d} \\times \\text{PSE}, \\qquad\\qquad \\gamma = \\left(1 + 0.95^{1/m}\\right)/2"
+msgstr ""
+"s_0 &= 1.5 \\times \\text{mediana}\\left(|c_i|\\right) \\\\\n"
+"\\text{PSE} &= 1.5 \\times \\text{mediana}\\left\\{ |c_i| \\;:\\; |c_i| < 2.5\\, s_0 \\right\\} \\\\\n"
+"\\text{ME}  &= t_{0.975,\\, d} \\times \\text{PSE}, \\qquad\\qquad d = m/3 \\\\\n"
+"\\text{SME} &= t_{\\gamma,\\, d} \\times \\text{PSE}, \\qquad\\qquad \\gamma = \\left(1 + 0.95^{1/m}\\right)/2"
+
+#: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst
+msgid ""
 "The :index:`pseudo standard error` (PSE) is a robust estimate of the standard error of an effect. "
 "The first median sets a rough scale, :math:`s_0`; the second median is then taken only over the "
 "effects small enough (within :math:`2.5\\, s_0`) to be plausibly noise, so that a few large, real "
@@ -554,6 +566,14 @@ msgstr ""
 "ai coefficienti, in modo che ciascun utente possa applicare il proprio livello di confidenza. "
 "Servono anche i gradi di libertà di quell'errore standard, perché il valore critico di :math:`t` "
 "dipende da essi. Per esempio,"
+
+#: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst
+msgid ""
+"\\text{Temperature coefficient}, b_T &= 11.5 \\pm 0.707\\\\\n"
+"\\text{Catalyst coefficient}, b_K &= 1.1 \\pm 0.707"
+msgstr ""
+"\\text{Coefficiente della temperatura}, b_T &= 11.5 \\pm 0.707\\\\\n"
+"\\text{Coefficiente del catalizzatore}, b_K &= 1.1 \\pm 0.707"
 
 #: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst
 msgid ""

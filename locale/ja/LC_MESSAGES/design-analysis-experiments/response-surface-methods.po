@@ -240,7 +240,7 @@ msgid ""
 "\\dfrac{x_{T,\\text{actual}} - 325}{5}` and similarly,  :math:`x_S = \\dfrac{x_{S,\\text{actual}} "
 "- 0.75}{0.25}`."
 msgstr ""
-"ここで、\\ :math:`x_T = \\dfrac{x_{T,\\text{actual}} - \\text{center}_T}{\\Delta_T / 2} = "
+"ここで、\\ :math:`x_T = \\dfrac{x_{T,\\text{actual}} - \\text{中心}_T}{\\Delta_T / 2} = "
 "\\dfrac{x_{T,\\text{actual}} - 325}{5}` であり、同様に :math:`x_S = \\dfrac{x_{S,\\text{actual}} - "
 "0.75}{0.25}` です。"
 
@@ -264,10 +264,18 @@ msgstr ""
 
 #: design-analysis-experiments/response-surface-methods.rst
 msgid ""
+"x_T &= \\displaystyle \\frac{x_{T,\\text{actual}} - \\text{center}_T}{\\Delta_T / 2} \\\\\n"
+"\\Delta x_T &= \\displaystyle \\frac{\\Delta x_{T,\\text{actual}}}{\\Delta_T / 2}"
+msgstr ""
+"x_T &= \\displaystyle \\frac{x_{T,\\text{actual}} - \\text{中心}_T}{\\Delta_T / 2} \\\\\n"
+"\\Delta x_T &= \\displaystyle \\frac{\\Delta x_{T,\\text{actual}}}{\\Delta_T / 2}"
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid ""
 "Similarly, we can increase :math:`S` by :math:`\\Delta x_S = \\text{1 unit} = 1 \\times "
 "\\Delta_S/2 = 0.5/2` = 0.25 g/L real-world units, to achieve a $134 per day profit increase."
 msgstr ""
-"同様に、\\ :math:`S` を :math:`\\Delta x_S = \\text{1 unit} = 1 \\times \\Delta_S/2 = 0.5/2` = 0.25 "
+"同様に、\\ :math:`S` を :math:`\\Delta x_S = \\text{1 単位} = 1 \\times \\Delta_S/2 = 0.5/2` = 0.25 "
 "g/L（実単位）だけ増やすと、利益が一日あたり 134 ドル増えます。"
 
 #: design-analysis-experiments/response-surface-methods.rst
@@ -322,6 +330,22 @@ msgstr "最も簡単な方法は、一方の変数の移動量を決め、それ
 #: design-analysis-experiments/response-surface-methods.rst
 msgid "So we will choose to increase :math:`\\Delta x_T = 1` coded unit, which means:"
 msgstr "そこで、コード化単位で :math:`\\Delta x_T = 1` だけ増やすことにします。これは次のことを意味します。"
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid ""
+"                                \\Delta x_T &= 1 \\\\\n"
+"                \\Delta x_{T,\\text{actual}} &= 5 \\,\\text{K} \\\\\n"
+"                                    \\Delta x_S &= \\frac{b_S}{b_T} \\Delta x_T = \\frac{134}{55} \\Delta x_T \\\\\n"
+"\\text{but we know that}\\qquad\\qquad \\Delta x_S &= \\frac{\\Delta x_{S,\\text{actual}}}{\\Delta_S / 2} \\\\\n"
+"                    \\Delta x_{S,\\text{actual}} &= \\frac{134}{55} \\times 1 \\times \\Delta_S / 2\\,\\, \\text{by equating previous 2 lines} \\\\\n"
+"                    \\Delta x_{S,\\text{actual}} &= \\frac{134}{55} \\times 1 \\times 0.5 / 2  = \\bf{0.61}\\,\\,\\text{g/L}\\\\"
+msgstr ""
+"                                \\Delta x_T &= 1 \\\\\n"
+"                \\Delta x_{T,\\text{actual}} &= 5 \\,\\text{K} \\\\\n"
+"                                    \\Delta x_S &= \\frac{b_S}{b_T} \\Delta x_T = \\frac{134}{55} \\Delta x_T \\\\\n"
+"\\text{一方、既知の式より}\\qquad\\qquad \\Delta x_S &= \\frac{\\Delta x_{S,\\text{actual}}}{\\Delta_S / 2} \\\\\n"
+"                    \\Delta x_{S,\\text{actual}} &= \\frac{134}{55} \\times 1 \\times \\Delta_S / 2\\,\\, \\text{前の 2 行を等しいとおく} \\\\\n"
+"                    \\Delta x_{S,\\text{actual}} &= \\frac{134}{55} \\times 1 \\times 0.5 / 2  = \\bf{0.61}\\,\\,\\text{g/L}\\\\"
 
 #: design-analysis-experiments/response-surface-methods.rst
 msgid ""
@@ -390,8 +414,8 @@ msgid ""
 "= 8 = (339 - 331)` K and :math:`\\text{range}_S = 0.4 = (2.17 - 1.77)` g/L, so that we can move "
 "more slowly along the surface."
 msgstr ""
-"今回は、要因計画の範囲を少し狭くして、\\ :math:`\\text{range}_T = 8 = (339 - 331)` K、\\ :math:`\\text{range}_S = 0.4 "
-"= (2.17 - 1.77)` g/L とすることにしました。曲面に沿って、よりゆっくり動けるようにするためです。"
+"今回は、要因計画の範囲を少し狭くして、\\ :math:`\\text{範囲}_T = 8 = (339 - 331)` K、\\ :math:`\\text{範囲}_S = 0.4 = "
+"(2.17 - 1.77)` g/L とすることにしました。曲面に沿って、よりゆっくり動けるようにするためです。"
 
 #: design-analysis-experiments/response-surface-methods.rst
 msgid ""
@@ -438,6 +462,18 @@ msgid ""
 msgstr ""
 "これまでと同じように、最急上昇の方向に、すなわち :math:`x_T` の方向に :math:`b_T` 単位、\\ :math:`x_S` の方向に :math:`b_S` "
 "単位だけ動きます。今回も :math:`\\Delta x_T = 1` 単位としますが、望むなら、これより小さい量や大きい量を使うこともできたことを強調しておきます。"
+
+#: design-analysis-experiments/response-surface-methods.rst
+msgid ""
+"\\frac{\\Delta x_S}{\\Delta x_T} &= \\frac{-39.25}{13.25} \\\\\n"
+"\\Delta x_S &= \\frac{-39.25}{13.25} \\times 1 = -2.96\\\\\n"
+"\\Delta x_{S, \\text{actual}} &= -2.96 \\times 0.4 /2 = -0.59\\,\\text{g/L}\\\\\n"
+"\\Delta x_{T, \\text{actual}} &= 4\\,\\text{K}\\\\"
+msgstr ""
+"\\frac{\\Delta x_S}{\\Delta x_T} &= \\frac{-39.25}{13.25} \\\\\n"
+"\\Delta x_S &= \\frac{-39.25}{13.25} \\times 1 = -2.96\\\\\n"
+"\\Delta x_{S, \\text{actual}} &= -2.96 \\times 0.4 /2 = -0.59\\,\\text{g/L}\\\\\n"
+"\\Delta x_{T, \\text{actual}} &= 4\\,\\text{K}\\\\"
 
 #: design-analysis-experiments/response-surface-methods.rst
 msgid ""
@@ -1413,7 +1449,7 @@ msgstr "応答が横ばいになり始めるまで、あるいは、プロセス
 msgid ""
 "At this point you repeat the factorial experiment from step 1, making the last best response value"
 " your new baseline. This is also a good point to reintroduce factors that you may have omitted "
-"earlier. Also, if you have a binary factor; investigate the effect of alternating its sign at this"
+"earlier. Also, if you have a binary factor, investigate the effect of alternating its sign at this"
 " point. These additional factorial experiments should also include center points."
 msgstr ""
 "ここで、手順 1 "
@@ -1551,9 +1587,9 @@ msgstr ""
 msgid ""
 "EVOP is an iterative hunt for the process optimum by making small perturbations to the system. "
 "Similar to response surface methods, once every iteration is completed, the process is moved "
-"towards the optimum. The model used to determine the move direction and levels of next operation "
-"are from full or fractional factorials, or designs that estimate curvature, like the central "
-"composite design."
+"towards the optimum. The models used to determine the move direction and the levels of the next "
+"operation are from full or fractional factorials, or designs that estimate curvature, like the "
+"central composite design."
 msgstr ""
 "EVOP "
 "は、システムに小さな変化を与えることで、プロセスの最適点を反復的に探す方法です。応答曲面法と同じように、一回の繰り返しが終わるたびに、プロセスを最適点に向けて動かします。動く方向と次の操作の水準を決めるためのモデルは、完全要因計画や一部実施要因計画、あるいは中心複合計画のような曲率を推定できる計画から得ます。"

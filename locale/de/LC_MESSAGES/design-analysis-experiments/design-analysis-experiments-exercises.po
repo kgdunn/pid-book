@@ -1674,6 +1674,24 @@ msgstr ""
 
 #: design-analysis-experiments/design-analysis-experiments-exercises.rst
 msgid ""
+"                                \\Delta x_A &= -1 \\\\\n"
+"                \\Delta x_{A,\\text{actual}} &= -10 \\,\\text{K} \\\\\n"
+"                                    \\Delta x_B &= \\frac{b_B}{b_A} \\Delta x_A = \\frac{67.5}{112} \\Delta x_A \\\\\n"
+"\\text{but we know that}\\qquad\\qquad \\Delta x_B &= \\frac{\\Delta x_{B,\\text{actual}}}{\\Delta_B / 2} \\\\\n"
+"                    \\Delta x_{B,\\text{actual}} &= \\frac{b_B}{b_A} \\Delta x_A \\times \\Delta_B / 2 \\,\\,\\text{by equating previous 2 lines}  \\\\\n"
+"                    \\Delta x_{B,\\text{actual}} &= \\frac{67.5}{112} \\times (-1) \\times 2 \\text{kg} / 2\\\\\n"
+"                    \\Delta x_{B,\\text{actual}} &= \\bf{-0.60}\\,\\,\\text{kg}\\\\"
+msgstr ""
+"                                \\Delta x_A &= -1 \\\\\n"
+"                \\Delta x_{A,\\text{actual}} &= -10 \\,\\text{K} \\\\\n"
+"                                    \\Delta x_B &= \\frac{b_B}{b_A} \\Delta x_A = \\frac{67.5}{112} \\Delta x_A \\\\\n"
+"\\text{wir wissen aber, dass}\\qquad\\qquad \\Delta x_B &= \\frac{\\Delta x_{B,\\text{actual}}}{\\Delta_B / 2} \\\\\n"
+"                    \\Delta x_{B,\\text{actual}} &= \\frac{b_B}{b_A} \\Delta x_A \\times \\Delta_B / 2 \\,\\,\\text{durch Gleichsetzen der 2 vorigen Zeilen}  \\\\\n"
+"                    \\Delta x_{B,\\text{actual}} &= \\frac{67.5}{112} \\times (-1) \\times 2 \\text{kg} / 2\\\\\n"
+"                    \\Delta x_{B,\\text{actual}} &= \\bf{-0.60}\\,\\,\\text{kg}\\\\"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
 "Note that :math:`\\Delta_B \\neq \\Delta x_B`. The former is the range for factor **B**, the "
 "latter is the amount by which we change factor **B** from the baseline. One such step from the "
 "baseline is at:"
@@ -1944,6 +1962,14 @@ msgstr ""
 "Mit einem faktoriellen :math:`2^3`-Versuchsplan in 3 Variablen (**A** = Temperatur, **B** = pH-"
 "Wert und **C** = Rührgeschwindigkeit) wurde der Umsatz :math:`y` einer chemischen Reaktion "
 "erfasst."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "**A** = :math:`\\displaystyle \\frac{\\text{temperature} - 150\\text{°C}}{10\\text{°C}}`"
+msgstr "**A** = :math:`\\displaystyle \\frac{\\text{Temperatur} - 150\\text{°C}}{10\\text{°C}}`"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "**C** = :math:`\\displaystyle \\frac{\\text{agitation rate} - 50 \\text{rpm}}{5 \\text{rpm}}`"
+msgstr "**C** = :math:`\\displaystyle \\frac{\\text{Rührgeschwindigkeit} - 50 \\text{rpm}}{5 \\text{rpm}}`"
 
 #: design-analysis-experiments/design-analysis-experiments-exercises.rst
 msgid ""

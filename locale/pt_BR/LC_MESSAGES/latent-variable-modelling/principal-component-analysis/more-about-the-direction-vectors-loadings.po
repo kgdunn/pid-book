@@ -35,6 +35,14 @@ msgstr ""
 
 #: latent-variable-modelling/principal-component-analysis/more-about-the-direction-vectors-loadings.rst
 msgid ""
+"\\text{Loadings, a $K \\times A$ matrix:}\\qquad\\qquad \\mathbf{P} = \\begin{bmatrix} \\mathbf{p}_1 & \\mathbf{p}_2 & \\ldots & \\mathbf{p}_A \\end{bmatrix}\n"
+"\n"
+msgstr ""
+"\\text{Cargas, uma matriz $K \\times A$:}\\qquad\\qquad \\mathbf{P} = \\begin{bmatrix} "
+"\\mathbf{p}_1 & \\mathbf{p}_2 & \\ldots & \\mathbf{p}_A \\end{bmatrix}"
+
+#: latent-variable-modelling/principal-component-analysis/more-about-the-direction-vectors-loadings.rst
+msgid ""
 "Once this hyperplane is mapped out, then we start to consider how each of the observations lie on "
 "this hyperplane. We start to be more and more interested in this reduced dimensional plane, "
 "because it is an :math:`A`-dimensional plane, where :math:`A` is often much smaller than "

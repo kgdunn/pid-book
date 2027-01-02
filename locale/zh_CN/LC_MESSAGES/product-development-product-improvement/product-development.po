@@ -1286,6 +1286,16 @@ msgstr ""
 
 #: product-development-product-improvement/product-development.rst
 msgid ""
+"\\mathbf{t} = \\mathbf{t}^\\star - \\lambda\\,\\mathbf{p}_h\n"
+"\\qquad\\text{where}\\qquad\n"
+"\\lambda = \\frac{\\mathbf{p}_h \\cdot \\mathbf{t}^\\star - x_h}{\\mathbf{p}_h \\cdot \\mathbf{p}_h}"
+msgstr ""
+"\\mathbf{t} = \\mathbf{t}^\\star - \\lambda\\,\\mathbf{p}_h\n"
+"\\qquad\\text{其中}\\qquad\n"
+"\\lambda = \\frac{\\mathbf{p}_h \\cdot \\mathbf{t}^\\star - x_h}{\\mathbf{p}_h \\cdot \\mathbf{p}_h}"
+
+#: product-development-product-improvement/product-development.rst
+msgid ""
 "The numerator is the amount by which the unconstrained target misses the required hardness; the "
 "correction :math:`\\lambda\\,\\mathbf{p}_h` is subtracted from the target scores to bring them "
 "onto the constraint line. The further the requested hardness is from what the target naturally "

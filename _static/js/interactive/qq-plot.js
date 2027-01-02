@@ -4,16 +4,16 @@
 // below the plot, on the same axis, and the histogram of the data beside it. The ten yields are those of the text; the
 // samples A to D have 50 values each, and the reader finds out which of them comes from a normal distribution.
 
-import { arrows, result, slider, written } from "./parts.js";
+import { arrows, result, slider, t, written } from "./parts.js";
 import { atThumb, autoplay } from "./play.js";
 import { density, inverse } from "./probability.js";
 import { clamp, frame, mean, normal, redrawOn, seeded, sum } from "./plot.js";
 
 export const YIELDS = [86.2, 85.7, 71.9, 95.3, 77.1, 71.4, 68.9, 78.9, 86.9, 78.4];
 export const X = [-4.9, 2.75], Y = [-5.6, 4.05], LEFT = -2.75, FLOOR = -3.4;  // the q-q plot itself is to the right of LEFT and above FLOOR
-const NAMES = { yields: "ten batch yields", A: "a uniform distribution: no tails", B: "a normal distribution", C: "a distribution with a long right tail", D: "a distribution with two long tails" };
+const REVEALED = { A: t("Sample A comes from a uniform distribution: no tails."), B: t("Sample B comes from a normal distribution."), C: t("Sample C comes from a distribution with a long right tail."), D: t("Sample D comes from a distribution with two long tails.") };
 /** What the tool says of a sample, before and after its distribution is revealed. */
-const says = (k, open) => k === "yields" ? "The ten batch yields of the text, standardized." : open ? `Sample ${k} comes from ${NAMES[k]}.` : `Sample ${k}: 50 standardized values. Does it come from a normal distribution?`;
+const says = (k, open) => k === "yields" ? t("The ten batch yields of the text, standardized.") : open ? REVEALED[k] : t("Sample {0}: 50 standardized values. Does it come from a normal distribution?", k);
 
 /** The values of each sample, sorted. The seed is one for which 50 values show their distribution well. */
 export function samples(seed = 26470) {
@@ -36,20 +36,20 @@ export function calculate(values) {
 }
 
 export default function (stage) {
-  const data = samples(), choices = Object.keys(data).map((k) => `<button type="button" class="choice" data-sample="${k}">${k === "yields" ? "Ten yields" : k}</button>`).join("");
+  const data = samples(), choices = Object.keys(data).map((k) => `<button type="button" class="choice" data-sample="${k}">${k === "yields" ? t("Ten yields") : k}</button>`).join("");
   stage.innerHTML = `<div class="pid-tool__buttons">${choices}</div>
-    <div class="pid-tool__plot"><p class="pid-tool__invite line" aria-hidden="true">Touch or click to take over</p>
-      <canvas data-main tabindex="0" role="application" style="aspect-ratio: var(--wide, 1.5)" aria-label="A q-q plot, with the histogram of the data at its left and the normal distribution below it. The left and right arrow keys go from point to point."></canvas>
-      ${slider("qq-point", "Point, from the smallest value to the largest", { min: 1, max: 10, step: 1, value: 1 })}</div>
+    <div class="pid-tool__plot"><p class="pid-tool__invite line" aria-hidden="true">${t("Touch or click to take over")}</p>
+      <canvas data-main tabindex="0" role="application" style="aspect-ratio: var(--wide, 1.5)" aria-label="${t("A q-q plot, with the histogram of the data at its left and the normal distribution below it. The left and right arrow keys go from point to point.")}"></canvas>
+      ${slider("qq-point", t("Point, from the smallest value to the largest"), { min: 1, max: 10, step: 1, value: 1 })}</div>
     <div class="pid-tool__under">
       <div class="pid-tool__side">
-        ${result("across", "Across: theoretical quantile", '<span class="across-sum"></span>')}
-        ${result("up", "Up: standardized value", '<span class="up-sum"></span>')}
+        ${result("across", t("Across: theoretical quantile"), '<span class="across-sum"></span>')}
+        ${result("up", t("Up: standardized value"), '<span class="up-sum"></span>')}
       </div>
       <div class="pid-tool__side">
-        <div class="pid-tool__buttons"><button type="button" class="reveal" aria-pressed="false">Reveal true distribution</button><button type="button" class="pid-tool__play"></button></div>
+        <div class="pid-tool__buttons"><button type="button" class="reveal" aria-pressed="false">${t("Reveal true distribution")}</button><button type="button" class="pid-tool__play"></button></div>
         <div class="pid-tool__stack"><p class="pid-tool__note one answer" aria-live="polite"></p>${Object.keys(data).flatMap((k) => [false, true].map((shown) => `<p class="pid-tool__note one" aria-hidden="true">${says(k, shown)}</p>`)).join("")}</div>
-        <p class="pid-tool__hint">If the data are normal, the points follow the line. Those outside the dashed 95% envelope are orange.</p>
+        <p class="pid-tool__hint">${t("If the data are normal, the points follow the line. Those outside the dashed 95% envelope are orange.")}</p>
       </div>
     </div>`;
   const canvas = stage.querySelector("canvas"), find = (s) => stage.querySelector(s), sliding = find("#qq-point"), made = Object.fromEntries(Object.entries(data).map(([k, v]) => [k, calculate(v)]));
@@ -82,15 +82,15 @@ export default function (stage) {
     // The chosen point, from its area below and its value at the left.
     plot.line([[p.z, base], [p.z, p.actual], [LEFT, p.actual]], pink, 2);
     plot.dot(LEFT, p.actual, pink, 4); plot.ring(p.z, p.actual, pink, 6);
-    plot.text(LEFT, base, `area ${p.area.toFixed(2)}`, pink, "right", [-8, -2]);
-    plot.text(LEFT, Y[1], "Standardized value", c.fg, "left", [8, 14]); plot.text((LEFT + X[1]) / 2, Y[0], "Theoretical quantile", c.fg, "center", [0, 16]);
+    plot.text(LEFT, base, t("area {0}", p.area.toFixed(2)), pink, "right", [-8, -2]);
+    plot.text(LEFT, Y[1], t("Standardized value"), c.fg, "left", [8, 14]); plot.text((LEFT + X[1]) / 2, Y[0], t("Theoretical quantile"), c.fg, "center", [0, 16]);
 
     sliding.max = m.n; sliding.value = at + 1;
-    find('[for="qq-point"]').textContent = `${at + 1} of ${m.n}`;
+    find('[for="qq-point"]').textContent = t("{0} of {1}", at + 1, m.n);
     find("output.across").textContent = written(p.z);
-    find(".across-sum").textContent = `area to its left: (${at + 1} − 0.5) / ${m.n} = ${p.area.toFixed(2)}`;
+    find(".across-sum").textContent = t("area to its left: ({0} − 0.5) / {1} = {2}", at + 1, m.n, p.area.toFixed(2));
     find("output.up").textContent = written(p.actual);
-    find(".up-sum").textContent = `number ${at + 1} of ${m.n}, from small to large`;
+    find(".up-sum").textContent = t("number {0} of {1}, from small to large", at + 1, m.n);
     find(".answer").textContent = says(name, open);
     find(".reveal").disabled = name === "yields"; find(".reveal").setAttribute("aria-pressed", open);
     for (const b of stage.querySelectorAll("[data-sample]")) b.setAttribute("aria-pressed", b.dataset.sample === name);

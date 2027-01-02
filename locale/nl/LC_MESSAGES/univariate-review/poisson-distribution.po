@@ -126,6 +126,18 @@ msgstr ""
 " 15 *pompen dit jaar uitvallen?* (Maak een tabel.)"
 
 #: univariate-review/poisson-distribution.rst
+msgid ""
+":math:`\\eta = 12\\,\\frac{\\displaystyle \\text{months}}{\\displaystyle \\text{year}} \\times "
+"50\\,\\text{pumps} \\times "
+"0.01\\,\\frac{\\displaystyle\\text{failure}}{\\displaystyle\\text{month}} = "
+"6\\,\\frac{\\displaystyle\\text{pump failures}}{\\displaystyle\\text{year}}`"
+msgstr ""
+":math:`\\eta = 12\\,\\frac{\\displaystyle \\text{maanden}}{\\displaystyle \\text{jaar}} \\times "
+"50\\,\\text{pompen} \\times "
+"0.01\\,\\frac{\\displaystyle\\text{uitval}}{\\displaystyle\\text{maand}} = "
+"6\\,\\frac{\\displaystyle\\text{uitgevallen pompen}}{\\displaystyle\\text{jaar}}`"
+
+#: univariate-review/poisson-distribution.rst
 msgid "0.25% chance"
 msgstr "0,25% kans"
 

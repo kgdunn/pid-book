@@ -131,15 +131,19 @@ msgstr ""
 "を含むか含まないかのどちらかです。"
 
 #: univariate-review/confidence-intervals.rst
+msgid "How many of the intervals miss the true mean? Change the level of confidence."
+msgstr "真の平均を含まない区間はいくつあるでしょうか。信頼水準を変えてみてください。"
+
+#: univariate-review/confidence-intervals.rst
 msgid ""
 "Three panels of 40 confidence intervals for a mean, drawn as horizontal lines one below the other,"
 " with a dashed vertical line at the true mean of 21. The intervals come from the same 40 samples, "
 "at a level of 80%, 95% and 99%. The higher the level, the wider the intervals, and the fewer of "
-"them miss the true mean: 190, 49 and 7 of 1000."
+"them miss the true mean: 7, 2 and 0 of the 40, and 190, 49 and 7 of 1000 such samples."
 msgstr ""
 "平均の信頼区間を 40 個ずつ示した三つのパネル。区間は上から下へ並ぶ水平の線で、真の平均 21 の位置は垂直の破線で描かれています。どのパネルの区間も同じ 40 "
-"個の標本から求めたもので、信頼水準は 80%、95%、99% です。信頼水準が高いほど、区間は広くなり、真の平均を含まない区間は少なくなります。その数は、1000 個のうち 190 個、49 "
-"個、7 個です。"
+"個の標本から求めたもので、信頼水準は 80%、95%、99% です。信頼水準が高いほど、区間は広くなり、真の平均を含まない区間は少なくなります。その数は、40 個のうち 7 個、2 個、0 "
+"個で、このような標本 1000 個のうちでは 190 個、49 個、7 個です。"
 
 #: univariate-review/confidence-intervals.rst
 msgid ""

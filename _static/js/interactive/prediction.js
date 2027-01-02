@@ -3,7 +3,7 @@
 // the mean of x. The naive interval, ± 2 S_E, has the first term only: its width is the same at every x. By itself
 // the tool moves away from the mean of x.
 
-import { arrows, glide, result } from "./parts.js";
+import { arrows, glide, result, t } from "./parts.js";
 import { tour } from "./play.js";
 import { clamp, drag, fit, frame, redrawOn, t95 } from "./plot.js";
 
@@ -19,32 +19,32 @@ export function calculate(x) {
 // The same from the rounded numbers that the tool prints, so that a reader who repeats the calculation gets its result.
 const rounded = (v, digits) => Number(v.toFixed(digits));
 export function shown(at) {
-  const x = rounded(at, 1), t = rounded(T, 2), se = rounded(LINE.se, 3), m = calculate(x), level = rounded(m.level, 3), tilt = rounded(m.tilt, 3);
-  return { x, t, se, level, tilt, naive: 2 * se, proper: t * Math.sqrt(se * se * (1 + level + tilt)) };
+  const x = rounded(at, 1), times = rounded(T, 2), se = rounded(LINE.se, 3), m = calculate(x), level = rounded(m.level, 3), tilt = rounded(m.tilt, 3);
+  return { x, t: times, se, level, tilt, naive: 2 * se, proper: times * Math.sqrt(se * se * (1 + level + tilt)) };
 }
 
 const RANGE = { x: [0, 20], y: [-2, 20] }, TALL = 6.5;  // rem, for a term of 1
 const fraction = (over, under) => `<span class="fraction"><span>${over}</span><span>${under}</span></span>`;
-const TERMS = [["own", "1", "constant", "the new point’s own error"], ["level", fraction("1", "n"), "constant", "the level of the line"],
-  ["tilt", fraction("(x<sub>*</sub> − x̄)²", "Σ(x<sub>j</sub> − x̄)²"), "varies with x", "the slope of the line"]];
+const TERMS = [["own", "1", t("constant"), t("the new point’s own error")], ["level", fraction("1", "n"), t("constant"), t("the level of the line")],
+  ["tilt", fraction("(x<sub>*</sub> − x̄)²", "Σ(x<sub>j</sub> − x̄)²"), t("varies with x"), t("the slope of the line")]];
 
 export default function (stage) {
   stage.className = "pid-tool__grid";
   stage.innerHTML = `<div>
-      <div class="pid-tool__plot"><p class="pid-tool__invite" aria-hidden="true">Touch or click to take over</p>
-      <canvas tabindex="0" role="application" aria-label="Scatter plot of 11 points with the fitted line, the true prediction interval, which gets wider away from the mean of x, and the naive interval, which has the same width everywhere. The left and right arrow keys move the x value of the prediction."></canvas></div>
-      <p class="pid-tool__key"><span class="solid" style="--fg: var(--accent)">true prediction interval</span> <span class="dashed" style="--fg: var(--ochre)">naive interval, ± 2 S<sub>E</sub>: the same width at every x</span></p>
+      <div class="pid-tool__plot"><p class="pid-tool__invite" aria-hidden="true">${t("Touch or click to take over")}</p>
+      <canvas tabindex="0" role="application" aria-label="${t("Scatter plot of 11 points with the fitted line, the true prediction interval, which gets wider away from the mean of x, and the naive interval, which has the same width everywhere. The left and right arrow keys move the x value of the prediction.")}"></canvas></div>
+      <p class="pid-tool__key"><span class="solid" style="--fg: var(--accent)">${t("true prediction interval")}</span> <span class="dashed" style="--fg: var(--ochre)">${t("naive interval, ± 2 S<sub>E</sub>: the same width at every x")}</span></p>
       <button type="button" class="pid-tool__play"></button>
     </div>
     <div class="pid-tool__below">
-      <p class="pid-tool__terms-title">Variance of the prediction error = S<sub>E</sub>² × the sum of three terms</p>
+      <p class="pid-tool__terms-title">${t("Variance of the prediction error = S<sub>E</sub>² × the sum of three terms")}</p>
       <div class="pid-tool__terms">${TERMS.map(([key, term, kind, name]) => `<div class="${key}"><div class="bar"><output></output><i></i></div><b>${term}</b><small class="sum"></small><small><b>${kind}</b></small><small>${name}</small></div>`).join("")}</div>
     </div>
     <div class="pid-tool__side">
       <p class="pid-tool__note one where" style="min-height: 1.5em" aria-live="polite"></p>
-      ${result("proper", "True prediction interval", '<span class="proper-sum"></span>')}
-      ${result("naive", "Naive interval", '<span class="naive-sum"></span>')}
-      <p class="pid-tool__hint">Drag the vertical line. The naive interval has the first term only.</p>
+      ${result("proper", t("True prediction interval"), '<span class="proper-sum"></span>')}
+      ${result("naive", t("Naive interval"), '<span class="naive-sum"></span>')}
+      <p class="pid-tool__hint">${t("Drag the vertical line. The naive interval has the first term only.")}</p>
     </div>`;
   const canvas = stage.querySelector("canvas"), find = (s) => stage.querySelector(s);
   let at = LINE.mx, stop = () => {}, plot;
@@ -57,7 +57,7 @@ export default function (stage) {
     plot.area([...bound(1, "proper"), ...bound(-1, "proper").reverse()], c.accent);
     ctx.globalAlpha = 1;
     plot.line([[LINE.mx, RANGE.y[0]], [LINE.mx, LINE.my]], c.muted, 1.25, [2, 4]);
-    plot.text(LINE.mx, RANGE.y[0], "mean of x", c.muted, "right", [-5, -7]);
+    plot.text(LINE.mx, RANGE.y[0], t("mean of x"), c.muted, "right", [-5, -7]);
     for (const sign of [1, -1]) { plot.line(bound(sign, "proper"), c.accent, 2.5); plot.line(bound(sign, "naive"), c.ochre, 2, [7, 5]); }
     plot.line(RANGE.x.map((v) => [v, LINE.at(v)]), c.fg, 2);
     // Both intervals at x, side by side, each with its half-width.
@@ -73,7 +73,7 @@ export default function (stage) {
     plot.ring(at, m.predicted, c.fg, 9);
 
     const away = s.x - LINE.mx;
-    find(".where").textContent = `At x = ${s.x.toFixed(1)}, ${Math.abs(away) < 0.05 ? "the mean of x" : `${Math.abs(away).toFixed(1)} from the mean of x`}`;
+    find(".where").textContent = Math.abs(away) < 0.05 ? t("At x = {0}, the mean of x", s.x.toFixed(1)) : t("At x = {0}, {1} from the mean of x", s.x.toFixed(1), Math.abs(away).toFixed(1));
     const sums = { own: "\u00a0", level: `1 / ${LINE.n}`, tilt: `${Math.abs(away).toFixed(1)}² / ${LINE.sxx.toFixed(0)}` }, values = { own: "1", level: s.level.toFixed(3), tilt: s.tilt.toFixed(3) };
     for (const [key] of TERMS) {
       find(`.${key} output`).textContent = values[key];
@@ -82,7 +82,7 @@ export default function (stage) {
     }
     for (const key of ["proper", "naive"]) find(`output.${key}`).textContent = `± ${s[key].toFixed(2)}`;
     find(".proper-sum").textContent = `${s.t} × √(${s.se}² × (1 + ${s.level.toFixed(3)} + ${s.tilt.toFixed(3)}))`;
-    find(".naive-sum").textContent = `2 × ${s.se}, constant`;
+    find(".naive-sum").textContent = t("2 × {0}, constant", s.se);
   }
   function put([v]) { at = clamp(v, 0.5, 19.5); draw(); }
   drag(canvas, {

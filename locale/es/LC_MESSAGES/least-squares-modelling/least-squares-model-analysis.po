@@ -101,6 +101,22 @@ msgstr ""
 
 #: least-squares-modelling/least-squares-model-analysis.rst
 msgid ""
+"\\begin{array}{lrcl}\n"
+"        \\text{Distance relationship:} & (y_i - \\overline{\\mathrm{y}})         &=& (\\hat{y}_i - \\overline{\\mathrm{y}}) + (y_i - \\hat{y}_i) \\\\\n"
+"        \\text{Squaring both sides:}   & (y_i - \\overline{\\mathrm{y}})^2       &=& (\\hat{y}_i - \\overline{\\mathrm{y}})^2 + 2(\\hat{y}_i - \\overline{\\mathrm{y}})(y_i - \\hat{y}_i) + (y_i - \\hat{y}_i)^2 \\\\\n"
+"        \\text{Sum and simplify:}      & \\sum{(y_i - \\overline{\\mathrm{y}})^2} &=& \\sum{(\\hat{y}_i - \\overline{\\mathrm{y}})^2} + \\sum{(y_i - \\hat{y}_i)^2} \\\\\n"
+"                                      & \\text{Total sum of squares (TSS)} &=& \\text{Regression SS (RegSS)} + \\text{Residual SS (RSS)}\n"
+"\\end{array}"
+msgstr ""
+"\\begin{array}{lrcl}\n"
+"        \\text{Relación de distancias:} & (y_i - \\overline{\\mathrm{y}})         &=& (\\hat{y}_i - \\overline{\\mathrm{y}}) + (y_i - \\hat{y}_i) \\\\\n"
+"        \\text{Al elevar al cuadrado:}   & (y_i - \\overline{\\mathrm{y}})^2       &=& (\\hat{y}_i - \\overline{\\mathrm{y}})^2 + 2(\\hat{y}_i - \\overline{\\mathrm{y}})(y_i - \\hat{y}_i) + (y_i - \\hat{y}_i)^2 \\\\\n"
+"        \\text{Al sumar y simplificar:}      & \\sum{(y_i - \\overline{\\mathrm{y}})^2} &=& \\sum{(\\hat{y}_i - \\overline{\\mathrm{y}})^2} + \\sum{(y_i - \\hat{y}_i)^2} \\\\\n"
+"                                      & \\text{Suma total de cuadrados (TSS)} &=& \\text{de la regresión (RegSS)} + \\text{de los residuos (RSS)}\n"
+"\\end{array}"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
 "In the last step the cross term sums to zero, because :math:`\\sum_i{(\\hat{y}_i e_i)} = 0` and "
 ":math:`\\sum_i{e_i} = 0` for a least squares model with an intercept."
 msgstr ""
@@ -664,6 +680,10 @@ msgstr ""
 "mientras que la relación que se estima nunca cambia."
 
 #: least-squares-modelling/least-squares-model-analysis.rst
+msgid "Get R² to 0.90 in two different ways. Which of the two models predicts better?"
+msgstr "Lleve R² a 0.90 de dos maneras distintas. ¿Cuál de los dos modelos predice mejor?"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
 msgid ""
 "Four panels from the same model, showing R-squared and the standard error moving independently"
 msgstr ""
@@ -1027,6 +1047,16 @@ msgstr ""
 
 #: least-squares-modelling/least-squares-model-analysis.rst
 msgid ""
+"\\begin{array}{lcr}\n"
+"        b_0 \\sim \\mathcal{N}(\\beta_0, \\mathcal{V}\\{b_0\\}) &\\qquad\\text{and}\\qquad& b_1 \\sim \\mathcal{N}(\\beta_1,\\mathcal{V}\\{b_1\\})\n"
+"\\end{array}"
+msgstr ""
+"\\begin{array}{lcr}\n"
+"        b_0 \\sim \\mathcal{N}(\\beta_0, \\mathcal{V}\\{b_0\\}) &\\qquad\\text{y}\\qquad& b_1 \\sim \\mathcal{N}(\\beta_1,\\mathcal{V}\\{b_1\\})\n"
+"\\end{array}"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
 "Once we know those parameters, we can create a :math:`z`-value for |b0| and |b1|, and then "
 "calculate the confidence interval for :math:`\\beta_0` and :math:`\\beta_1`. So our quest now is "
 "to calculate :math:`\\mathcal{V}\\{b_0\\}` and :math:`\\mathcal{V}\\{b_1\\}`, and we will use the "
@@ -1044,6 +1074,20 @@ msgid ""
 msgstr ""
 "Partimos de las ecuaciones que definen |b0| y |b1| :ref:`en la sección anterior "
 "<LS_eqn_define-2-LS-b0-b1-result>`, donde mostramos que:"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"\\begin{array}{rclrcl}\n"
+"        b_0 &=& \\overline{\\mathrm{y}} - b_1\\overline{\\mathrm{x}}  \\\\ \\\\\n"
+"b_1 &=& \\dfrac{ \\sum_i{\\left(x_i - \\overline{\\mathrm{x}}\\right)\\left(y_i - \\overline{\\mathrm{y}}\\right) } }{ \\sum_i{\\left( x_i - \\overline{\\mathrm{x}}\\right)^2}}\\\\ \\\\\n"
+"b_1 &=& \\sum{m_iy_i} &\\text{where} \\qquad m_i &=& \\dfrac{x_i - \\overline{\\mathrm{x}}}{\\sum_j{\\left( x_j - \\overline{\\mathrm{x}} \\right)^2}}\n"
+"\\end{array}"
+msgstr ""
+"\\begin{array}{rclrcl}\n"
+"        b_0 &=& \\overline{\\mathrm{y}} - b_1\\overline{\\mathrm{x}}  \\\\ \\\\\n"
+"b_1 &=& \\dfrac{ \\sum_i{\\left(x_i - \\overline{\\mathrm{x}}\\right)\\left(y_i - \\overline{\\mathrm{y}}\\right) } }{ \\sum_i{\\left( x_i - \\overline{\\mathrm{x}}\\right)^2}}\\\\ \\\\\n"
+"b_1 &=& \\sum{m_iy_i} &\\text{donde} \\qquad m_i &=& \\dfrac{x_i - \\overline{\\mathrm{x}}}{\\sum_j{\\left( x_j - \\overline{\\mathrm{x}} \\right)^2}}\n"
+"\\end{array}"
 
 #: least-squares-modelling/least-squares-model-analysis.rst
 msgid ""
@@ -1104,6 +1148,13 @@ msgstr ""
 
 #: least-squares-modelling/least-squares-model-analysis.rst
 msgid ""
+"Make the intervals narrower with the two sliders. How often do the intervals miss the true slope?"
+msgstr ""
+"Haga más estrechos los intervalos con los dos controles deslizantes. ¿Con qué frecuencia los "
+"intervalos dejan fuera la pendiente verdadera?"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
 "Left: 50 fitted lines around the dashed true line, close together at the mean of x and further "
 "apart at both ends. Right: the 50 confidence intervals for the slope, one above the other, with "
 "the true slope of 0.5 as a dashed vertical line. Three of the intervals, in orange, do not reach "
@@ -1127,6 +1178,20 @@ msgstr ""
 #: least-squares-modelling/least-squares-model-analysis.rst
 msgid "So we can write:"
 msgstr "Así, podemos escribir:"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"b_1 &= m_1y_1 + m_2y_2 + \\ldots + m_Ny_N \\\\\n"
+"\\mathcal{E}\\{b_1\\} &= \\mathcal{E}\\{m_1y_1\\} + \\mathcal{E}\\{m_2y_2\\} + \\ldots + \\mathcal{E}\\{m_Ny_N\\} \\\\\n"
+"\\mathcal{V}\\{b_1\\} &= m_1^2\\mathcal{V}\\{y_1\\} + m_2^2 \\mathcal{V}\\{y_2\\} + \\ldots + m_N^2\\mathcal{V}\\{y_N\\} \\\\\n"
+"\\mathcal{V}\\{b_1\\} &= \\sum_i{ \\left( \\dfrac{x_i - \\overline{\\mathrm{x}}}{\\sum_j{\\left( x_j - \\overline{\\mathrm{x}} \\right)^2}} \\right)^2   } \\mathcal{V}\\{y_i\\} \\\\\n"
+"\\mathcal{V}\\{b_1\\} &= \\dfrac{\\mathcal{V}\\{y_i\\}}{\\sum_j{\\left( x_j - \\overline{\\mathrm{x}} \\right)^2}}"
+msgstr ""
+"b_1 &= m_1y_1 + m_2y_2 + \\ldots + m_Ny_N \\\\\n"
+"\\mathcal{E}\\{b_1\\} &= \\mathcal{E}\\{m_1y_1\\} + \\mathcal{E}\\{m_2y_2\\} + \\ldots + \\mathcal{E}\\{m_Ny_N\\} \\\\\n"
+"\\mathcal{V}\\{b_1\\} &= m_1^2\\mathcal{V}\\{y_1\\} + m_2^2 \\mathcal{V}\\{y_2\\} + \\ldots + m_N^2\\mathcal{V}\\{y_N\\} \\\\\n"
+"\\mathcal{V}\\{b_1\\} &= \\sum_i{ \\left( \\dfrac{x_i - \\overline{\\mathrm{x}}}{\\sum_j{\\left( x_j - \\overline{\\mathrm{x}} \\right)^2}} \\right)^2   } \\mathcal{V}\\{y_i\\} \\\\\n"
+"\\mathcal{V}\\{b_1\\} &= \\dfrac{\\mathcal{V}\\{y_i\\}}{\\sum_j{\\left( x_j - \\overline{\\mathrm{x}} \\right)^2}}"
 
 #: least-squares-modelling/least-squares-model-analysis.rst
 msgid "where :math:`j` is an index for all data points used to build the least squares model."
@@ -1245,12 +1310,40 @@ msgstr ""
 ":math:`\\overline{\\mathrm{y}}`. Así, podemos deducir que:"
 
 #: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"\\mathcal{V}\\{b_0\\} = \\left(\\dfrac{1}{n} + \\dfrac{\\overline{\\mathrm{x}}^2}{\\sum_j{\\left( "
+"x_j - \\overline{\\mathrm{x}} \\right)^2}} \\right)\\mathcal{V}\\{y_i\\}"
+msgstr ""
+"\\mathcal{V}\\{b_0\\} = \\left(\\dfrac{1}{n} + \\dfrac{\\overline{\\mathrm{x}}^2}{\\sum_j{\\left( "
+"x_j - \\overline{\\mathrm{x}} \\right)^2}} \\right)\\mathcal{V}\\{y_i\\}"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
 msgid "**Summary of important equations**"
 msgstr "**Resumen de las ecuaciones importantes**"
 
 #: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"\\mathcal{V}\\{b_0\\} &= \\left(\\dfrac{1}{n} + \\dfrac{\\overline{\\mathrm{x}}^2}{\\sum_j{\\left( x_j - \\overline{\\mathrm{x}} \\right)^2}} \\right)\\mathcal{V}\\{y_i\\} \\\\ \\\\\n"
+"\\mathcal{V}\\{b_1\\} &= \\dfrac{\\mathcal{V}\\{y_i\\}}{\\sum_j{\\left( x_j - \\overline{\\mathrm{x}} \\right)^2}} \\\\ \\\\\n"
+"\\text{where}\\qquad \\mathcal{V}\\{y_i\\} &= \\mathcal{V}\\{e_i\\}  = \\dfrac{\\sum{e_i^2}}{n-k}, \\,\\,\\text{if there is no lack-of-fit and the y's are independent of each other}."
+msgstr ""
+"\\mathcal{V}\\{b_0\\} &= \\left(\\dfrac{1}{n} + \\dfrac{\\overline{\\mathrm{x}}^2}{\\sum_j{\\left( x_j - \\overline{\\mathrm{x}} \\right)^2}} \\right)\\mathcal{V}\\{y_i\\} \\\\ \\\\\n"
+"\\mathcal{V}\\{b_1\\} &= \\dfrac{\\mathcal{V}\\{y_i\\}}{\\sum_j{\\left( x_j - \\overline{\\mathrm{x}} \\right)^2}} \\\\ \\\\\n"
+"\\text{donde}\\qquad \\mathcal{V}\\{y_i\\} &= \\mathcal{V}\\{e_i\\}  = \\dfrac{\\sum{e_i^2}}{n-k}, \\,\\,\\text{si no hay falta de ajuste y los y son independientes entre sí}."
+
+#: least-squares-modelling/least-squares-model-analysis.rst
 msgid "For convenience we will define some short-hand notation, which is common in least squares:"
 msgstr "Por comodidad, definimos una notación abreviada, habitual en mínimos cuadrados:"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"S_E^2 &= \\mathcal{V}\\{e_i\\}  = \\mathcal{V}\\{y_i\\} = \\dfrac{\\sum{e_i^2}}{n-k} \\qquad\\qquad \\text{or}\\,\\, S_E = \\sqrt{ \\dfrac{\\sum{e_i^2}}{n-k} }\\\\\n"
+"S_E^2(b_0) &= \\mathcal{V}\\{b_0\\} = \\left(\\dfrac{1}{n} + \\dfrac{\\overline{\\mathrm{x}}^2}{\\sum_j{\\left( x_j - \\overline{\\mathrm{x}} \\right)^2}} \\right)S_E^2\\\\\n"
+"S_E^2(b_1) &= \\mathcal{V}\\{b_1\\} = \\dfrac{S_E^2}{\\sum_j{\\left( x_j - \\overline{\\mathrm{x}} \\right)^2}}"
+msgstr ""
+"S_E^2 &= \\mathcal{V}\\{e_i\\}  = \\mathcal{V}\\{y_i\\} = \\dfrac{\\sum{e_i^2}}{n-k} \\qquad\\qquad \\text{o}\\,\\, S_E = \\sqrt{ \\dfrac{\\sum{e_i^2}}{n-k} }\\\\\n"
+"S_E^2(b_0) &= \\mathcal{V}\\{b_0\\} = \\left(\\dfrac{1}{n} + \\dfrac{\\overline{\\mathrm{x}}^2}{\\sum_j{\\left( x_j - \\overline{\\mathrm{x}} \\right)^2}} \\right)S_E^2\\\\\n"
+"S_E^2(b_1) &= \\mathcal{V}\\{b_1\\} = \\dfrac{S_E^2}{\\sum_j{\\left( x_j - \\overline{\\mathrm{x}} \\right)^2}}"
 
 #: least-squares-modelling/least-squares-model-analysis.rst
 msgid ""
@@ -1305,6 +1398,16 @@ msgid ""
 msgstr ""
 "Primero calcule el valor de :math:`S_E` y los errores estándar de |b0| y |b1|. Sustitúyalos en la "
 "ecuación del intervalo de confianza y calcule:"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"S_E & = 1.237 \\\\\n"
+"S_E^2(b_1) &= \\dfrac{S_E^2}{\\sum_j{\\left( x_j - \\overline{\\mathrm{x}} \\right)^2}} = \\dfrac{1.237^2}{110} = 0.0139\\\\\n"
+"S_E^2(b_0) &= \\left(\\dfrac{1}{N} + \\dfrac{\\overline{\\mathrm{x}}^2}{\\sum_j{\\left( x_j - \\overline{\\mathrm{x}} \\right)^2}} \\right)S_E^2 = \\left(\\dfrac{1}{11} + \\dfrac{9^2}{110} \\right)1.237^2 = 1.266"
+msgstr ""
+"S_E & = 1.237 \\\\\n"
+"S_E^2(b_1) &= \\dfrac{S_E^2}{\\sum_j{\\left( x_j - \\overline{\\mathrm{x}} \\right)^2}} = \\dfrac{1.237^2}{110} = 0.0139\\\\\n"
+"S_E^2(b_0) &= \\left(\\dfrac{1}{N} + \\dfrac{\\overline{\\mathrm{x}}^2}{\\sum_j{\\left( x_j - \\overline{\\mathrm{x}} \\right)^2}} \\right)S_E^2 = \\left(\\dfrac{1}{11} + \\dfrac{9^2}{110} \\right)1.237^2 = 1.266"
 
 #: least-squares-modelling/least-squares-model-analysis.rst
 msgid "The 95% confidence interval for :math:`\\beta_0`:"
@@ -1460,6 +1563,14 @@ msgstr ""
 "valor de |x| en :math:`x_*`; como :math:`b_0 = \\overline{\\mathrm{y}} - b_1 "
 "\\overline{\\mathrm{x}}`, podemos escribir la predicción en este valor fijo de |x| como "
 ":math:`\\hat{y}_* = b_0 + b_1 x_* = \\overline{\\mathrm{y}} + b_1(x_* - \\overline{\\mathrm{x}})`."
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"\\mathcal{V}\\{\\hat{y}_*\\} &= \\mathcal{V}\\{\\overline{\\mathrm{y}}\\} + \\mathcal{V}\\{b_1(x_* - \\overline{\\mathrm{x}})\\} + 2 \\text{Cov}\\{\\overline{\\mathrm{y}}, b_1(x_* - \\overline{\\mathrm{x}})\\} \\\\\n"
+"\\mathcal{V}\\{\\hat{y}_*\\} &= \\dfrac{S_E^2}{n} + (x_* - \\overline{\\mathrm{x}})^2 S_E^2(b_1) + 0"
+msgstr ""
+"\\mathcal{V}\\{\\hat{y}_*\\} &= \\mathcal{V}\\{\\overline{\\mathrm{y}}\\} + \\mathcal{V}\\{b_1(x_* - \\overline{\\mathrm{x}})\\} + 2 \\text{Cov}\\{\\overline{\\mathrm{y}}, b_1(x_* - \\overline{\\mathrm{x}})\\} \\\\\n"
+"\\mathcal{V}\\{\\hat{y}_*\\} &= \\dfrac{S_E^2}{n} + (x_* - \\overline{\\mathrm{x}})^2 S_E^2(b_1) + 0"
 
 #: least-squares-modelling/least-squares-model-analysis.rst
 msgid ""
@@ -1635,6 +1746,14 @@ msgstr ""
 "El :ref:`intervalo simplificado <LS_naive_prediction_interval>`, :math:`\\hat{y}_* \\pm 2 S_E`, "
 "tiene solo el primer término. Su ancho es constante, aquí :math:`\\pm 2 \\times 1.237 = \\pm "
 "2.47`: no muestra que una predicción lejos del centro es más incierta que una en el centro."
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"Why does the true prediction interval get wider away from the mean of x, while the naive interval "
+"does not?"
+msgstr ""
+"¿Por qué el intervalo de predicción verdadero se ensancha al alejarse de la media de x, y el "
+"intervalo simplificado no?"
 
 #: least-squares-modelling/least-squares-model-analysis.rst
 msgid ""

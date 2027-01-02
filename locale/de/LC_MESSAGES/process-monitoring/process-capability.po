@@ -38,6 +38,14 @@ msgstr ""
 
 #: process-monitoring/process-capability.rst
 msgid ""
+"\\text{PCR} = \\frac{\\text{Upper specification limit} - \\text{Lower specification "
+"limit}}{6\\sigma} = \\frac{\\text{USL} - \\text{LSL}}{6\\sigma}"
+msgstr ""
+"\\text{PCR} = \\frac{\\text{Obere Spezifikationsgrenze} - \\text{Untere "
+"Spezifikationsgrenze}}{6\\sigma} = \\frac{\\text{USL} - \\text{LSL}}{6\\sigma}"
+
+#: process-monitoring/process-capability.rst
+msgid ""
 "Since the population standard deviation, :math:`\\sigma`, is not known, an estimate of it is used:"
 " the standard deviation of the individual measurements, for example :math:`\\overline{S}/a_n` from"
 " the :ref:`phase 1 subgroups <monitoring_shewhart_chart>`, and not the standard deviation of a "
@@ -187,6 +195,16 @@ msgstr ""
 
 #: process-monitoring/process-capability.rst
 msgid ""
+"        \\text{PCR}_\\text{k} = \\text{C}_\\text{pk} = \\min \\left( \\frac{\\text{Upper "
+"specification limit} - \\overline{\\overline{x}}}{3\\sigma};  \\frac{\\overline{\\overline{x}} - "
+"\\text{Lower specification limit}}{3\\sigma} \\right)"
+msgstr ""
+"        \\text{PCR}_\\text{k} = \\text{C}_\\text{pk} = \\min \\left( \\frac{\\text{Obere "
+"Spezifikationsgrenze} - \\overline{\\overline{x}}}{3\\sigma};  \\frac{\\overline{\\overline{x}} - "
+"\\text{Untere Spezifikationsgrenze}}{3\\sigma} \\right)"
+
+#: process-monitoring/process-capability.rst
+msgid ""
 "The |xdb| term is the actual long-run average of the process. The centre line of a Shewhart chart "
 "can be used only if it was estimated from the data, and not if it was set to a desired target. "
 "Notice that |Cpk| is a one-sided ratio, only the side closest to the specification is reported. So"
@@ -233,6 +251,10 @@ msgstr ""
 "gemessen in Schritten von :math:`3\\sigma`. Verschiebt sich der Mittelwert, so wächst der eine "
 "Abstand um so viel, wie der andere schrumpft. Ihr Mittel bleibt gleich, und dieses Mittel ist das "
 "PCR. |Cpk| ist der kleinere der beiden Werte und nimmt daher ab."
+
+#: process-monitoring/process-capability.rst
+msgid "Move the mean away from the middle. Which of PCR and Cpk changes, and why?"
+msgstr "Verschieben Sie den Mittelwert aus der Mitte. Was ändert sich, PCR oder Cpk, und warum?"
 
 #: process-monitoring/process-capability.rst
 msgid ""

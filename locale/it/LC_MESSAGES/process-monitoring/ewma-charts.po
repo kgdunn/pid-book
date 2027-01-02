@@ -165,6 +165,14 @@ msgstr ""
 
 #: process-monitoring/ewma-charts.rst
 msgid ""
+"\\hat{x}_{t} &= \\sum_{i=1}^{i=t}{w_i x_i} + (1-\\lambda)^t\\, T = w_1x_1 + w_2x_2 + \\ldots + w_tx_t + (1-\\lambda)^t\\, T \\\\\n"
+"\\text{where the weights are:} \\qquad w_i &= \\lambda (1-\\lambda)^{t-i}"
+msgstr ""
+"\\hat{x}_{t} &= \\sum_{i=1}^{i=t}{w_i x_i} + (1-\\lambda)^t\\, T = w_1x_1 + w_2x_2 + \\ldots + w_tx_t + (1-\\lambda)^t\\, T \\\\\n"
+"\\text{dove i pesi sono:} \\qquad w_i &= \\lambda (1-\\lambda)^{t-i}"
+
+#: process-monitoring/ewma-charts.rst
+msgid ""
 "which emphasizes that the estimate is a weighted sum of the raw measurements and the starting "
 "value :math:`\\hat{x}_0 = T`, with weights declining in time."
 msgstr ""
@@ -371,6 +379,10 @@ msgstr ""
 "questo."
 
 #: process-monitoring/ewma-charts.rst
+msgid "Which chart signals the shift first? Move the shift, and change its size."
+msgstr "Quale carta segnala per prima lo spostamento? Spostarlo nel tempo e cambiarne l'entità."
+
+#: process-monitoring/ewma-charts.rst
 msgid ""
 "Five time-series plots of the same 200 time steps, one below the other, each with a dashed "
 "vertical line at step 150. The first, titled Raw data (and also a Shewhart monitoring chart; "
@@ -524,6 +536,10 @@ msgstr ""
 ":math:`\\Delta(1-\\lambda)^2`. Il segnale dura soltanto pochi campioni, quindi conviene esaminare "
 "anche un solo punto fuori dai limiti. `Montgomery e Mastrangelo (1991) "
 "<https://doi.org/10.1080/00224065.1991.11979321>`__ descrivono questa carta."
+
+#: process-monitoring/ewma-charts.rst
+msgid "Nothing changes in this process. Why does the number of false alarms depend on φ?"
+msgstr "In questo processo non cambia nulla. Perché il numero di falsi allarmi dipende da φ?"
 
 #: process-monitoring/ewma-charts.rst
 msgid ""

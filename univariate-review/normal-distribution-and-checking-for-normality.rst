@@ -28,7 +28,7 @@ Imagine a case where we are throwing dice. The distributions, shown below, are o
 	:alt: Six histograms of 500 values each, all on a horizontal axis from 1 to 6: one throw of a die, and the average of two, 4, 6, 8 and 10 throws. For one throw the six bars have similar heights. As the number of throws in the average increases, the histogram becomes narrower, with its peak near 3.5, and takes the bell shape of the normal distribution.
 	:align: center
 
-As one sees from the above figures, the distribution from these averages quickly takes the shape of the so-called *normal distribution*. As :math:`M` increases, the y-axis starts to form a peak.  Try it yourself:
+As one sees from the above figures, the distribution from these averages quickly takes the shape of the so-called *normal distribution*. As :math:`M` increases, the distribution starts to form a peak.  Try it yourself:
 
 .. code-block:: python
 
@@ -98,9 +98,9 @@ examples for a while. They are adapted from Henrik Dahl, "`Teaching Independence
 
 		These sampled data will be independent.
 
--	The impurity values in the last 100 batches of product produced is shown below. Which of the 3 time sequences has independent values?
+-	The impurity values in the last 100 batches of product produced are shown below. Which of the 3 time sequences has independent values?
 
-	In chemical processes there is often a transfer from batch-to-batch: we usually use the same lot of raw materials for successive batches, the batch reactor may not have been cleaned properly between each run, and so on. It is very likely that two successive batches (:math:`k` and :math:`k+1`) are somewhat related, and less likely that batch :math:`k` and :math:`k+2` are related. In the figure below, can you tell which sequence of values are independent?
+	In chemical processes there is often a transfer from batch-to-batch: we usually use the same lot of raw materials for successive batches, the batch reactor may not have been cleaned properly between each run, and so on. It is very likely that two successive batches (:math:`k` and :math:`k+1`) are somewhat related, and less likely that batch :math:`k` and :math:`k+2` are related. In the figure below, can you tell which sequence has independent values?
 
 	.. image:: ../figures/univariate/simulate-independence.png
 		:alt: Three time-series plots of 100 batches, one below the other, labelled Sequence 1, Sequence 2 and Sequence 3, each with values between about 40 and 135 against the batch number. Sequence 1 moves in slow waves: each value lies close to the one before it. Sequence 2 jumps up and down with no visible pattern. Sequence 3 alternates: a high value is usually followed by a low value.
@@ -228,15 +228,15 @@ You might still find yourself having to refer to tables of cumulative area under
 
 	z_i = \frac{x_i - \text{mean}}{\text{standard deviation}}
 
-The values of the mean and standard deviation are either the population parameters, if known, or using the best estimate of the mean and standard deviation from the sampled data. The transformed quantity is called the :index:`z-value` (or :math:`z`-deviate).
+The values of the mean and standard deviation are either the population parameters, if known, or the best estimates of the mean and standard deviation from the sampled data. The transformed quantity is called the :index:`z-value` (or :math:`z`-deviate).
 
-For example, if our values of :math:`x_i` come from a normal distribution with mean of 34.2 and variance of 55. Then we could write :math:`x \sim \mathcal{N}(34.2, 55)`, which is short-hand notation of saying the same thing. The equivalent :math:`z`-values for these :math:`x_i` values would be: :math:`z_i = \dfrac{x_i - 34.2}{\sqrt{55}}`.
+For example, if our values of :math:`x_i` come from a normal distribution with mean of 34.2 and variance of 55, then we could write :math:`x \sim \mathcal{N}(34.2, 55)`, which is short-hand notation of saying the same thing. The equivalent :math:`z`-values for these :math:`x_i` values would be: :math:`z_i = \dfrac{x_i - 34.2}{\sqrt{55}}`.
 
 This transformation to standard form **does not change the distribution** of the original :math:`x`, it only changes the parameters of the distribution. You can easily prove to yourself that :math:`z` is normally distributed as :math:`z \sim \mathcal{N}(0.0, 1.0)`; the :index:`standard normal distribution <single: normal distribution; standard>` has mean of zero and unit variance. So statistical tables only report the area under the distribution of a :math:`z` value with mean of zero, and unit variance.
 
 This is a common statistical technique, to :index:`standardize a variable`, which we will see several times. Standardization takes our variable from :math:`x \sim \mathcal{N}(\text{some mean}, \text{some variance})` and converts it to :math:`z \sim \mathcal{N}(0.0, 1.0)`. It is just as easy to go backwards, from a given :math:`z`-value and return back to our original :math:`x`-value.
 
-The units of :math:`z` are dimensionless, no matter what the original units of :math:`x` were. Standardization also allows us to straightforwardly compare 2 variables that may have different means and spreads. For example if our company has two reactors at different locations, producing the same product. We can standardize a variable of interest, e.g. viscosity, from both reactors and then proceed to use the standardized variables to compare performance.
+The units of :math:`z` are dimensionless, no matter what the original units of :math:`x` were. Standardization also allows us to straightforwardly compare 2 variables that may have different means and spreads. For example, if our company has two reactors at different locations, producing the same product, we can standardize a variable of interest, e.g. viscosity, from both reactors and then proceed to use the standardized variables to compare performance.
 
 Consult a statistical table found in most statistical textbooks for the normal distribution, such as the one found at the :ref:`end of this chapter <univariate_statistical_tables>`. Make sure you can firstly understand how to read the table. Secondly, duplicate a few entries in the table using ``norm.cdf()``. Complete these small exercises by estimating what the rough answer should be. Use the tables first, then use ``norm.cdf()`` to get a more accurate estimate.
 
@@ -401,10 +401,10 @@ place of the 45 degree line.
 
 Keeping the :math:`y`-axis (sample quantiles) in the original units makes interpretation easier. We
 expect some departure from the reference line due to the fact that these are only a sample of data.
-However, large deviations indicates the data are not normally distributed. An error region, or
+However, large deviations indicate the data are not normally distributed. An error region, or
 confidence envelope, may be superimposed around the reference line, as in the right-hand panel.
 
-The q-q plot, quantile-quantile plot, shows the quantiles of 2 distributions against each other. In fact, we can use the horizontal axis for any distribution, it need not be the theoretical normal distribution. We might be interested if our data follow an :math:`F`-distribution then we could use the quantiles for that theoretical distribution on the horizontal axis.
+The q-q plot, quantile-quantile plot, shows the quantiles of 2 distributions against each other. In fact, we can use the horizontal axis for any distribution, it need not be the theoretical normal distribution. If we are interested in whether our data follow an :math:`F`-distribution, then we could use the quantiles for that theoretical distribution on the horizontal axis.
 
 We can use the q-q plot to compare any 2 *samples of data*, even if they have different values of :math:`N`, by calculating the quantiles for each sample at different step quantiles (e.g. 1, 2, 3, 4, 5, 10, 15, .... 95, 96, 97, 98, 99), then plot the q-q plot for the two samples. You can calculate quantiles for any sample of data using the ``np.quantile`` function. The example below draws 2000 values from an :math:`F`-distribution and plots them against the theoretical quantiles of the normal distribution.
 
