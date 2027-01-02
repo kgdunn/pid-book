@@ -387,16 +387,18 @@ const TOOLS = {
     for (const [point, across, up] of [[1, "−1.64", "−1.34"], [3, "−0.67", "−0.98"], [10, "1.64", "1.82"]]) {
       await slide(tool, "qq-point", point);
       same([await text("output.across"), await text("output.up")], [across, up], `point ${point} of the ten yields`);
-      const [value, mean, sd] = (await text(".up-sum")).match(/[\d.]+/g).map(Number);
-      check(Math.abs((value - mean) / sd - Number(up.replace("−", "-"))) < 0.011, `the printed sum of point ${point}`);
+      const [number, half, n, area] = (await text(".across-sum")).match(/[\d.]+/g).map(Number);
+      check(number === point && Math.abs((number - half) / n - area) < 0.0051, `the printed sum of point ${point}`);
     }
-    check(await tool.locator(".reveal").isDisabled(), "the ten yields have a distribution to show");
+    const reveal = tool.locator(".reveal"), ink = () => reveal.evaluate((b) => getComputedStyle(b).color), off = await ink();
+    check(await reveal.isDisabled(), "the ten yields have a distribution to show");
     const canvas = tool.locator("canvas");
     for (const [sample, distribution] of [["A", "uniform"], ["B", "normal"], ["C", "right tail"], ["D", "two long tails"]]) {
       await choose(at, `[data-sample=${sample}]`);
       check(!(await text(".answer")).includes(distribution === "normal" ? "comes from a normal" : distribution), `sample ${sample} gives its answer away`);
+      check((await reveal.isEnabled()) && (await ink()) !== off, "a button that is off looks like one that works");
       const before = await pixels(canvas);
-      await tool.locator(".reveal").click();
+      await reveal.click();
       await page.waitForTimeout(50);
       check((await text(".answer")).includes(distribution) && (await pixels(canvas)) !== before, `sample ${sample} does not show its distribution`);
     }

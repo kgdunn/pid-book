@@ -1,5 +1,6 @@
 // How a q-q plot is made, and what it shows. Each point has its place from two calculations: across, the value of z that
-// has an area of (i - 0.5) / N to its left, and up, the data value in standardized form. So the normal distribution lies
+// has an area of (i - 0.5) / N to its left, and up, the data value. Both are standardized, as in the text, and no value is
+// shown in its own units: a reader found a mixture of the two hard to follow. So the normal distribution lies
 // below the plot, on the same axis, and the histogram of the data beside it. The ten yields are those of the text; the
 // samples A to D have 50 values each, and the reader finds out which of them comes from a normal distribution.
 
@@ -9,7 +10,7 @@ import { density, inverse } from "./probability.js";
 import { clamp, frame, mean, normal, redrawOn, seeded, sum } from "./plot.js";
 
 export const YIELDS = [86.2, 85.7, 71.9, 95.3, 77.1, 71.4, 68.9, 78.9, 86.9, 78.4];
-const X = [-4.9, 2.75], Y = [-4.7, 4.05], LEFT = -2.75, FLOOR = -3.05;  // the q-q plot itself is to the right of LEFT and above FLOOR
+export const X = [-4.9, 2.75], Y = [-5.6, 4.05], LEFT = -2.75, FLOOR = -3.4;  // the q-q plot itself is to the right of LEFT and above FLOOR
 const NAMES = { yields: "ten batch yields", A: "a uniform distribution: no tails", B: "a normal distribution", C: "a distribution with a long right tail", D: "a distribution with two long tails" };
 
 /** The values of each sample, sorted. The seed is one for which 50 values show their distribution well. */
@@ -40,8 +41,8 @@ export default function (stage) {
       ${slider("qq-point", "Point, from the smallest value to the largest", { min: 1, max: 10, step: 1, value: 1 })}</div>
     <div class="pid-tool__under">
       <div class="pid-tool__side">
-        ${result("across", "Across: z with this area to its left", '<span class="across-sum"></span>')}
-        ${result("up", "Up: the standardized value", '<span class="up-sum"></span>')}
+        ${result("across", "Across: theoretical quantile", '<span class="across-sum"></span>')}
+        ${result("up", "Up: standardized value", '<span class="up-sum"></span>')}
       </div>
       <div class="pid-tool__side">
         <p class="pid-tool__note one answer" style="min-height: 3em" aria-live="polite"></p>
@@ -55,7 +56,8 @@ export default function (stage) {
   function draw() {
     const m = made[name], p = m.points[at], ticks = [-2, -1, 0, 1, 2];
     const plot = frame(canvas, { x: X, y: Y, xTicks: [], yTicks: [] }), { c, ctx, px, py } = plot, pink = getComputedStyle(canvas).getPropertyValue("--mean").trim();
-    for (const v of ticks) { plot.line([[v, Y[0]], [v, Y[1]]], c.line, 1); plot.text(v, Y[0], written(v, 0), c.muted, "center", [0, 15]); }
+    const ground = Y[0] + 17 / (py(0) - py(1));  // the lower end of the grid: below it is a line for the numbers, and one for the name of the axis
+    for (const v of ticks) { plot.line([[v, ground], [v, Y[1]]], c.line, 1); plot.text(v, ground, written(v, 0), c.muted, "center", [0, 15]); }
     for (const v of [...ticks, 3]) { plot.line([[X[0], v], [X[1], v]], c.line, 1); plot.text(X[0], v, written(v, 0), c.muted, "right", [-6, 4]); }
     // The histogram of the data, on its side, and the normal distribution: their bases are the edges of the q-q plot.
     const step = m.n > 20 ? 0.5 : 1, deep = m.n > 20 ? 1.9 / 0.55 : 1.9 / 0.6;
@@ -63,7 +65,7 @@ export default function (stage) {
       const count = m.points.filter((q) => q.actual >= low && q.actual < low + step).length, out = LEFT - Math.min((count / m.n / step) * deep, 2.1), gap = 1.5 / (py(0) - py(1));
       if (count) { ctx.globalAlpha = 0.75; plot.area([[LEFT, low + gap], [out, low + gap], [out, low + step - gap], [LEFT, low + step - gap]], c.accent); ctx.globalAlpha = 1; }
     }
-    const curve = (a, b) => Array.from({ length: 101 }, (_, i) => a + ((b - a) * i) / 100).map((v) => [v, Y[0] + 0.12 + (density(v) / density(0)) * 1.35]), base = Y[0] + 0.12;
+    const base = ground + 0.12, curve = (a, b) => Array.from({ length: 101 }, (_, i) => a + ((b - a) * i) / 100).map((v) => [v, base + (density(v) / density(0)) * 0.88 * (FLOOR - base)]);
     ctx.globalAlpha = 0.5; plot.area([[LEFT, base], ...curve(LEFT, p.z), [p.z, base]], pink); ctx.globalAlpha = 1;
     plot.line(curve(LEFT, X[1]), c.fg, 1.75);
     if (open && name !== "yields") plot.line(Array.from({ length: 161 }, (_, i) => -4 + i / 20).filter((v) => v < Y[1]).map((v) => [LEFT - population(name, m, v) * deep, v]), c.fg, 1.75);
@@ -77,14 +79,16 @@ export default function (stage) {
     // The chosen point, from its area below and its value at the left.
     plot.line([[p.z, base], [p.z, p.actual], [LEFT, p.actual]], pink, 2);
     plot.dot(LEFT, p.actual, pink, 4); plot.ring(p.z, p.actual, pink, 6);
+    plot.text(LEFT, base, `area ${p.area.toFixed(2)}`, pink, "right", [-8, -2]);
+    plot.text(LEFT, Y[1], "Standardized value", c.fg, "left", [8, 14]); plot.text((LEFT + X[1]) / 2, Y[0], "Theoretical quantile", c.fg, "center", [0, 16]);
 
     sliding.max = m.n; sliding.value = at + 1;
     find('[for="qq-point"]').textContent = `${at + 1} of ${m.n}`;
     find("output.across").textContent = written(p.z);
-    find(".across-sum").textContent = `area (${at + 1} − 0.5) / ${m.n} = ${p.area.toFixed(2)}`;
+    find(".across-sum").textContent = `area to its left: (${at + 1} − 0.5) / ${m.n} = ${p.area.toFixed(2)}`;
     find("output.up").textContent = written(p.actual);
-    find(".up-sum").textContent = `(${p.value.toFixed(1)} − ${m.mean.toFixed(1)}) / ${m.sd.toFixed(2)}`;
-    find(".answer").textContent = name === "yields" ? "The ten batch yields of the text." : open ? `Sample ${name} comes from ${NAMES[name]}.` : `Sample ${name}: 50 values. Does it come from a normal distribution?`;
+    find(".up-sum").textContent = `number ${at + 1} of ${m.n}, from small to large`;
+    find(".answer").textContent = name === "yields" ? "The ten batch yields of the text, standardized." : open ? `Sample ${name} comes from ${NAMES[name]}.` : `Sample ${name}: 50 standardized values. Does it come from a normal distribution?`;
     find(".reveal").disabled = name === "yields" || open;
     for (const b of stage.querySelectorAll("[data-sample]")) b.setAttribute("aria-pressed", b.dataset.sample === name);
   }

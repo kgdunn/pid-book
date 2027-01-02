@@ -697,7 +697,7 @@ def test_qq_plot_repeats_the_steps_of_the_text(tmp_path_factory):
         """const all = tool.samples(), at = Array.from({ length: 1201 }, (_, i) => -6 + i / 50);
         console.log(JSON.stringify(Object.fromEntries(Object.entries(all).map(([name, values]) => {
           const m = tool.calculate(values);
-          return [name, { values, ...m, area: name === "yields" ? 1 : at.reduce((s, v) => s + tool.population(name, m, v) / 50, 0) }];
+          return [name, { values, ...m, shown: m.points.every((q) => q.actual > tool.FLOOR && q.actual < tool.Y[1]), area: name === "yields" ? 1 : at.reduce((s, v) => s + tool.population(name, m, v) / 50, 0) }];
         }))));""",
     )
     steps = [[round(p[key], 2) for p in got["yields"]["points"]] for key in ("z", "actual")]
@@ -713,6 +713,7 @@ def test_qq_plot_repeats_the_steps_of_the_text(tmp_path_factory):
         mine = np.array([[p["z"], p["actual"], p["half"]] for p in sample["points"]])
         np.testing.assert_allclose(mine, np.column_stack([z, actual, half]), atol=1e-5)
         assert sample["area"] == pytest.approx(1, abs=0.03)
+        assert sample["shown"], f"a point of sample {name} lies outside the plot"
         outside[name] = int((abs(actual - z) > half).sum())
         if name != "yields":
             np.testing.assert_allclose(x, drawn[name])

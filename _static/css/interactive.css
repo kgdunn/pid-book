@@ -197,6 +197,14 @@ html[data-theme="dark"] .pid-interactive {
 	color: var(--card);
 }
 
+/* A button that does nothing at the moment has to look like it. */
+.pid-tool button:disabled {
+	border-color: var(--line);
+	color: var(--muted);
+	opacity: 0.6;
+	cursor: default;
+}
+
 /* The plot on the left, its numbers on the right; on a phone one above the other. */
 .pid-tool__grid {
 	display: grid;
