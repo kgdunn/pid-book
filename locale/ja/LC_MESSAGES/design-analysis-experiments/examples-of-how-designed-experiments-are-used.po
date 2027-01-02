@@ -1,0 +1,221 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: design-analysis-experiments/examples-of-how-designed-experiments-are-used.rst
+msgid "Usage examples"
+msgstr "活用例"
+
+#: design-analysis-experiments/examples-of-how-designed-experiments-are-used.rst
+msgid ""
+"After you complete this chapter, you will be able to answer questions such as those presented in "
+"these scenarios:"
+msgstr "この章を終えると、次のような場面で出てくる質問に答えられるようになります。"
+
+#: design-analysis-experiments/examples-of-how-designed-experiments-are-used.rst
+msgid ""
+"*Colleague*: We have this list of eight plausible factors that affect the polymer melt index (the "
+"outcome). How do we narrow down the list to a more manageable size and rank their effect on melt "
+"index?"
+msgstr ""
+"**同僚**\\ "
+"：ポリマーのメルトインデックス（応答）に影響しそうな八つの因子の一覧があります。これをもっと扱いやすい数に絞り込み、メルトインデックスへの効果の大きさで順位をつけるには、どうすればよいでしょうか。"
+
+#: design-analysis-experiments/examples-of-how-designed-experiments-are-used.rst
+msgid ""
+"*You*: Our initial screening experiments reduced the list down to three factors of interest. Now, "
+"how do we perform the rest of the experiments?"
+msgstr "**あなた**\\ ：最初のスクリーニング実験で、一覧を注目すべき三つの因子に絞り込みました。では、残りの実験はどのように行えばよいでしょうか。"
+
+#: design-analysis-experiments/examples-of-how-designed-experiments-are-used.rst
+msgid ""
+"*Manager*: Two years ago someone collected these experimental data for the effectiveness of a new "
+"chemical to treat water. What interesting results do you see in this data, and where should we "
+"operate the system to achieve water quality that meets the required standards?"
+msgstr ""
+"**上司**\\ "
+"：二年前に、水を処理する新しい薬品の有効性について、誰かがこの実験データを集めました。このデータから、どのような興味深い結果が読み取れますか。また、求められる基準を満たす水質を得るには、システムをどのような条件で運転すべきでしょうか。"
+
+#: design-analysis-experiments/examples-of-how-designed-experiments-are-used.rst
+msgid ""
+"*Colleague*: The current production settings for our food product gives us good shelf life, but "
+"the energy used is high. How can we determine other settings (factors) that give long shelf life "
+"but reduce the energy consumed?"
+msgstr ""
+"**同僚**\\ "
+"：当社の食品は、現在の製造設定で十分な保存期間が得られていますが、エネルギーの使用量が多いのです。保存期間が長く、しかもエネルギー消費を減らせるような別の設定（因子）は、どうすれば見つけられるでしょうか。"
+
+#: design-analysis-experiments/examples-of-how-designed-experiments-are-used.rst
+msgid ""
+"*Colleague*: We would like to run experiments by varying temperature and pressure, but operating "
+"at both high temperature and pressure is unsafe. How do we plan such an experiment?"
+msgstr "**同僚**\\ ：温度と圧力を変えて実験を行いたいのですが、温度と圧力の両方が高い条件での操作は安全ではありません。このような実験は、どのように計画すればよいでしょうか。"
+
+#: design-analysis-experiments/examples-of-how-designed-experiments-are-used.rst
+msgid "Here's a visual representation of the topics we will cover in this chapter."
+msgstr "この章で扱う内容を図で示します。"
+
+#: design-analysis-experiments/examples-of-how-designed-experiments-are-used.rst
+msgid ""
+"A mind map with the central topic Design and Analysis of Experiments and eight branches: "
+"Randomization; Blocking; Replicates; Factorial designs, with the sub-branches Effects, Analysis of"
+" design and Interpretation; Fractional factorials, with the sub-branches Generators, Resolution, "
+"Defining relation and Combining fractions; Course project; Response surface methods (process "
+"optimization); and Optimal designs."
+msgstr ""
+"マインドマップ。中心の主題は Design and Analysis of "
+"Experiments（実験の計画と解析）で、八つの枝がある。Randomization（ランダム化）、Blocking（ブロック化）、Replicates（反復）、Factorial "
+"designs（要因計画。下位の枝は Effects（効果）、Analysis of design（計画の解析）、Interpretation（解釈））、Fractional "
+"factorials（一部実施要因計画。下位の枝は Generators（生成子）、Resolution（分解能）、Defining relation（定義関係）、Combining "
+"fractions（一部実施の組み合わせ））、Course project（授業の課題）、Response surface methods（応答曲面法、プロセスの最適化）、Optimal "
+"designs（最適計画）である。"
+
+#: design-analysis-experiments/examples-of-how-designed-experiments-are-used.rst
+msgid "References and readings"
+msgstr "参考文献"
+
+#: design-analysis-experiments/examples-of-how-designed-experiments-are-used.rst
+msgid "Ronald A. Fisher, *The Design of Experiments*, Oliver and Boyd, Edinburgh, 1935."
+msgstr "Ronald A. Fisher, *The Design of Experiments*, Oliver and Boyd, Edinburgh, 1935."
+
+#: design-analysis-experiments/examples-of-how-designed-experiments-are-used.rst
+msgid ""
+"**Strongly recommended**: George E. P. Box, J. Stuart Hunter and William G. Hunter, *Statistics "
+"for Experimenters: Design, Innovation, and Discovery*, 2nd edition, Wiley, 2005. Chapters 5 and 6 "
+"with topics from Chapters 11, 12, 13 and 15 are the most heavily used in this chapter. ISBN "
+"978-0-471-71813-0."
+msgstr ""
+"**特にお勧めします**\\ ：George E. P. Box, J. Stuart Hunter and William G. Hunter, *Statistics for "
+"Experimenters: Design, Innovation, and Discovery*, 第 2 版, Wiley, 2005。この章で最もよく使うのは、同書の第 5 章と第 6 "
+"章、および第 11、12、13、15 章の一部の内容です。ISBN 978-0-471-71813-0."
+
+#: design-analysis-experiments/examples-of-how-designed-experiments-are-used.rst
+msgid ""
+"George Box and J. Stuart Hunter, \"The :math:`2^{k-p}` `Fractional Factorial Designs - Part I "
+"<https://doi.org/10.2307/1266725>`_\", *Technometrics*, **3**, 311-351, 1961."
+msgstr ""
+"George Box and J. Stuart Hunter, \"The :math:`2^{k-p}` `Fractional Factorial Designs - Part I "
+"<https://doi.org/10.2307/1266725>`__\", *Technometrics*, **3**, 311-351, 1961."
+
+#: design-analysis-experiments/examples-of-how-designed-experiments-are-used.rst
+msgid ""
+"George Box and J. Stuart Hunter, \"The :math:`2^{k-p}` `Fractional Factorial Designs - Part II "
+"<https://doi.org/10.2307/1266553>`_\", *Technometrics*, **3**, 449-458, 1961."
+msgstr ""
+"George Box and J. Stuart Hunter, \"The :math:`2^{k-p}` `Fractional Factorial Designs - Part II "
+"<https://doi.org/10.2307/1266553>`__\", *Technometrics*, **3**, 449-458, 1961."
+
+#: design-analysis-experiments/examples-of-how-designed-experiments-are-used.rst
+msgid ""
+"George Box, \"`Evolutionary Operation: A Method for Increasing Industrial Productivity "
+"<https://doi.org/10.2307/2985505>`_\", *Journal of the Royal Statistical Society* (Applied "
+"Statistics), **6**, 81-101, 1957."
+msgstr ""
+"George Box, \"`Evolutionary Operation: A Method for Increasing Industrial Productivity "
+"<https://doi.org/10.2307/2985505>`__\", *Journal of the Royal Statistical Society* (Applied "
+"Statistics), **6**, 81-101, 1957."
+
+#: design-analysis-experiments/examples-of-how-designed-experiments-are-used.rst
+msgid ""
+"William G. Hunter and J. R. Kittrell, \"`Evolutionary Operation: A Review "
+"<https://doi.org/10.2307/1266686>`_\", *Technometrics*, **8**, 389-397, 1966."
+msgstr ""
+"William G. Hunter and J. R. Kittrell, \"`Evolutionary Operation: A Review "
+"<https://doi.org/10.2307/1266686>`__\", *Technometrics*, **8**, 389-397, 1966."
+
+#: design-analysis-experiments/examples-of-how-designed-experiments-are-used.rst
+msgid ""
+"Heather Tye, \"`Application of Statistical Design of Experiments Methods in Drug Discovery "
+"<https://doi.org/10.1016/S1359-6446(04)03086-7>`_\", *Drug Discovery Today*, **9**, 485-491, 2004."
+msgstr ""
+"Heather Tye, \"`Application of Statistical Design of Experiments Methods in Drug Discovery "
+"<https://doi.org/10.1016/S1359-6446(04)03086-7>`__\", *Drug Discovery Today*, **9**, 485-491, "
+"2004."
+
+#: design-analysis-experiments/examples-of-how-designed-experiments-are-used.rst
+msgid ""
+"Raymond H. Myers, Douglas C. Montgomery and Christine M. Anderson-Cook, *Response Surface "
+"Methodology: Process and Product Optimization Using Designed Experiments*, Wiley, 2009. ISBN "
+"978-0-470-17446-3."
+msgstr ""
+"Raymond H. Myers, Douglas C. Montgomery and Christine M. Anderson-Cook, *Response Surface "
+"Methodology: Process and Product Optimization Using Designed Experiments*, Wiley, 2009. ISBN "
+"978-0-470-17446-3."
+
+#: design-analysis-experiments/examples-of-how-designed-experiments-are-used.rst
+msgid "Douglas C. Montgomery, *Design and Analysis of Experiments*, 8th edition, Wiley, 2013."
+msgstr "Douglas C. Montgomery, *Design and Analysis of Experiments*, 第 8 版, Wiley, 2013."
+
+#: design-analysis-experiments/examples-of-how-designed-experiments-are-used.rst
+msgid ""
+"William Hill and William Hunter, \"`A Review of Response Surface Methodology: A Literature Survey "
+"<https://doi.org/10.1080/00401706.1966.10490404>`_\", *Technometrics*, **8**, 571-590, 1966."
+msgstr ""
+"William Hill and William Hunter, \"`A Review of Response Surface Methodology: A Literature Survey "
+"<https://doi.org/10.1080/00401706.1966.10490404>`__\", *Technometrics*, **8**, 571-590, 1966."
+
+#: design-analysis-experiments/examples-of-how-designed-experiments-are-used.rst
+msgid ""
+"Owen L. Davies, `The Design and Analysis of Industrial Experiments <https://www.amazon.com/The-"
+"design-analysis-industrial-experiments/dp/B0007J7BME>`_, Chapter 11, revised 2nd edition, Hafner, "
+"1967."
+msgstr ""
+"Owen L. Davies, `The Design and Analysis of Industrial Experiments <https://www.amazon.com/The-"
+"design-analysis-industrial-experiments/dp/B0007J7BME>`__, 第 11 章, 改訂第 2 版, Hafner, 1967."
+
+#: design-analysis-experiments/examples-of-how-designed-experiments-are-used.rst
+msgid ""
+"Torbjörn Lundstedt, Elisabeth Seifert, Lisbeth Abramo, Bernt Thelin, Åsa Nyström, Jarle Pettersen "
+"and Rolf Bergman, `Experimental design and optimization "
+"<https://doi.org/10.1016/S0169-7439(98)00065-3>`_, *Chemometrics and Intelligent Laboratory "
+"Systems*, **42**, 3-40, 1998."
+msgstr ""
+"Torbjörn Lundstedt, Elisabeth Seifert, Lisbeth Abramo, Bernt Thelin, Åsa Nyström, Jarle Pettersen "
+"and Rolf Bergman, `Experimental design and optimization "
+"<https://doi.org/10.1016/S0169-7439(98)00065-3>`__, *Chemometrics and Intelligent Laboratory "
+"Systems*, **42**, 3-40, 1998."
+
+#: design-analysis-experiments/examples-of-how-designed-experiments-are-used.rst
+msgid ""
+"Peter Goos and Bradley Jones, *Optimal Design of Experiments: A Case Study Approach*, Wiley, 2011."
+" ISBN 978-0-470-74461-1."
+msgstr ""
+"Peter Goos and Bradley Jones, *Optimal Design of Experiments: A Case Study Approach*, Wiley, 2011."
+" ISBN 978-0-470-74461-1."
+
+#: design-analysis-experiments/examples-of-how-designed-experiments-are-used.rst
+msgid ""
+"Bradley Jones and Christopher J. Nachtsheim, \"`A Class of Three-Level Designs for Definitive "
+"Screening in the Presence of Second-Order Effects "
+"<https://doi.org/10.1080/00224065.2011.11917841>`_\", *Journal of Quality Technology*, **43**, "
+"1-15, 2011."
+msgstr ""
+"Bradley Jones and Christopher J. Nachtsheim, \"`A Class of Three-Level Designs for Definitive "
+"Screening in the Presence of Second-Order Effects "
+"<https://doi.org/10.1080/00224065.2011.11917841>`__\", *Journal of Quality Technology*, **43**, "
+"1-15, 2011."
+
+#: design-analysis-experiments/examples-of-how-designed-experiments-are-used.rst
+msgid ""
+"José Núñez Ares and Peter Goos, \"`Enumeration and Multicriteria Selection of Orthogonal Minimally"
+" Aliased Response Surface Designs <https://doi.org/10.1080/00401706.2018.1549103>`_\", "
+"*Technometrics*, **62**, 21-36, 2020."
+msgstr ""
+"José Núñez Ares and Peter Goos, \"`Enumeration and Multicriteria Selection of Orthogonal Minimally"
+" Aliased Response Surface Designs <https://doi.org/10.1080/00401706.2018.1549103>`__\", "
+"*Technometrics*, **62**, 21-36, 2020."
+
+#: design-analysis-experiments/examples-of-how-designed-experiments-are-used.rst
+msgid ""
+"Peter Goos, \"`OMARS Designs for Factor Screening and Response Surface Experimentation in One "
+"Step: A Review <https://doi.org/10.1002/wics.70018>`_\", *WIREs Computational Statistics*, **17**,"
+" e70018, 2025."
+msgstr ""
+"Peter Goos, \"`OMARS Designs for Factor Screening and Response Surface Experimentation in One "
+"Step: A Review <https://doi.org/10.1002/wics.70018>`__\", *WIREs Computational Statistics*, "
+"**17**, e70018, 2025."

@@ -1,0 +1,411 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid "Generators and defining relationships"
+msgstr "생성자와 정의 관계"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid ""
+"Calculating which main effects and two-factor interactions will be confounded with each other, "
+"called the :index:`confounding pattern <pair: confounding pattern; experiments>`, can be tedious "
+"for larger values of :math:`k`. Here we introduce an easy way to calculate the confounding "
+"pattern."
+msgstr ""
+"어떤 주효과와 두 요인 교호작용이 서로 교락되는지를 :index:`교락 패턴 <pair: confounding pattern; experiments>`\\ 이라고 합니다. "
+":math:`k`\\ 의 값이 크면 이를 계산하는 것이 번거로울 수 있습니다. 여기서는 교락 패턴을 쉽게 계산하는 방법을 소개합니다."
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid ""
+"Recall for the half-fraction of a :math:`2^k` factorial that the first  :math:`k-1` main factors "
+"are written down, then the final :math:`k^\\text{th}` factor is *generated* from the product of "
+"the previous :math:`k-1` factors. Consider the case of a :math:`2^4` half fraction with factors "
+"**A**, **B**, **C** and **D**. The half-fraction has :math:`\\frac{1}{2} 2^4 = 2^3 = 8` "
+"experiments, so we write this :math:`2^3` factorial in factors **A**, **B**, and **C**, then set:"
+msgstr ""
+":math:`2^k` 요인 설계의 절반 부분 설계에서는 처음 :math:`k-1`\\ 개의 요인을 먼저 적은 다음, 마지막 :math:`k^\\text{th}`\\ 번째 요인을"
+" 앞의 :math:`k-1`\\ 개 요인의 곱으로 **생성**\\ 한다는 점을 떠올리십시오. 요인이 **A**, **B**, **C**, **D**\\ 인 :math:`2^4`"
+" 절반 부분 설계를 생각해 봅시다. 이 절반 부분 설계의 실험은 :math:`\\frac{1}{2} 2^4 = 2^3 = 8`\\ 회이므로, 요인 **A**, **B**, "
+"**C**\\ 의 :math:`2^3` 요인 설계를 적은 다음 아래와 같이 놓습니다."
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid ""
+"This is called the *generating relation* for the design. Here are some rules when working with "
+"this notation:"
+msgstr "이를 이 설계의 **생성 관계**\\ 라고 합니다. 이 표기법을 사용할 때의 규칙은 다음과 같습니다."
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid ""
+"A factor multiplied by itself is the identity, or intercept column: **A** :math:`\\times` **A = "
+"I**, **B** :math:`\\times` **B = I**, etc. Think about that: if you look at the previous designs "
+"we have written out, this makes sense. Any column multiplied by itself is equal to a column of "
+"ones."
+msgstr ""
+"어떤 요인에 그 자신을 곱하면 항등원, 즉 절편 열이 됩니다: **A** :math:`\\times` **A = I**, **B** :math:`\\times` **B = "
+"I** 등. 앞에서 적은 설계를 살펴보면 이것이 이해될 것입니다. 어떤 열이든 그 자신을 곱하면 모든 원소가 1인 열이 됩니다."
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid ""
+"A factor multiplied by a column of ones is equal to itself. For example: **D** :math:`\\times` **I"
+" = D**"
+msgstr "어떤 요인에 모든 원소가 1인 열을 곱하면 그 요인 자신이 됩니다. 예: **D** :math:`\\times` **I = D**"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid ""
+"The intercept **I** is simply a column of ones, which is what the intercept column is. And for "
+"emphasis: **I** :math:`\\times` **I = I**."
+msgstr "절편 **I**\\ 는 단순히 모든 원소가 1인 열이며, 이것이 바로 절편 열입니다. 다시 강조하면 **I** :math:`\\times` **I = I**\\ 입니다."
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid ""
+"You can substitute in the *generating relation* of **D = ABC**, and like with an algebraic "
+"equation, we can multiply both sides by **D** to get **D** :math:`\\times` **D** = **ABC** "
+":math:`\\times` **D**, which simplifies to **I** = **ABCD**. Another way to get this same result "
+"is to substitute the generating relationship for **D**: **ABC** :math:`\\times` **D** =  **ABC** "
+":math:`\\times` **ABC = AABBCC = I I I = I = ABCD**."
+msgstr ""
+"**생성 관계** **D = ABC**\\ 를 대입할 수 있습니다. 대수 방정식처럼 양변에 **D**\\ 를 곱하면 **D** :math:`\\times` **D** = "
+"**ABC** :math:`\\times` **D**\\ 가 되고, 이를 정리하면 **I** = **ABCD**\\ 입니다. 같은 결과를 얻는 또 다른 방법은 **D**\\ 에"
+" 생성 관계를 대입하는 것입니다: **ABC** :math:`\\times` **D** = **ABC** :math:`\\times` **ABC = AABBCC = I I I "
+"= I = ABCD**."
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid ""
+"This last part, **I = ABCD**, is called the *defining relation* for this design. Notice that we "
+"started with the *generating relation* and simplified it by multiplying the terms in that "
+"relationship with each other. Since there were two terms, **ABC** and **D**, we multiplied them, "
+"and ended up with **I = ABCD**."
+msgstr ""
+"이 마지막 부분인 **I = ABCD**\\ 를 이 설계의 **정의 관계**\\ 라고 합니다. **생성 관계**\\ 에서 시작하여 그 관계의 항들을 서로 곱해 정리했다는 점에 "
+"주목하십시오. 항이 **ABC**\\ 와 **D**\\ 의 두 개였으므로 이 둘을 곱하여 **I = ABCD**\\ 를 얻었습니다."
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid "This is our defining relationship for this design:"
+msgstr "이 설계의 정의 관계는 다음과 같습니다."
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid ""
+"We will discuss this topic again later with more examples. The main point though is that the "
+"effects which are aliased (confounded) with each other can be found quickly by multiplying the "
+"effect we are interested in by the defining relationship. For example, if we wanted to know what "
+"the main effect **A** would be confounded with in this :math:`2^{4-1}` half fraction we should "
+"multiply **A** by the defining relationship as in"
+msgstr ""
+"이 주제는 나중에 더 많은 예제와 함께 다시 설명합니다. 핵심은, 관심 있는 효과에 정의 관계를 곱하면 서로 별칭 관계인(교락된) 효과를 빠르게 찾을 수 있다는 것입니다. 예를"
+" 들어 이 :math:`2^{4-1}` 절반 부분 설계에서 주효과 **A**\\ 가 무엇과 교락되는지 알고 싶다면, 다음과 같이 **A**\\ 에 정의 관계를 곱합니다."
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid ""
+"indicating that **A** is aliased with the 3-factor interaction **BCD**.  What is the aliasing for "
+"these effects:"
+msgstr "따라서 **A**\\ 는 3요인 교호작용 **BCD**\\ 와 별칭 관계입니다. 다음 효과의 별칭은 무엇입니까?"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid "What is main effect **B** aliased with? (*Answer*: **ACD**)"
+msgstr "주효과 **B**\\ 의 별칭은 무엇입니까? (**답**: **ACD**)"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid "What is the 2fi **AC** aliased with? (*Answer*: **BD**)"
+msgstr "두 요인 교호작용(2fi, *two-factor interaction*) **AC**\\ 의 별칭은 무엇입니까? (**답**: **BD**)"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid "**Another example**:"
+msgstr "**또 다른 예제**:"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid ""
+"Returning back to the :math:`2^{3-1}` half fraction in the :ref:`previous section <DOE-half-"
+"fractions>`, use the generating relation to verify the aliasing of main-effects and two-factor "
+"interactions derived earlier by hand."
+msgstr ""
+":ref:`앞 절 <DOE-half-fractions>`\\ 의 :math:`2^{3-1}` 절반 부분 설계로 돌아가, 앞에서 손으로 구한 주효과와 두 요인 교호작용의 별칭을 "
+"생성 관계를 사용하여 확인하십시오."
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid "First calculate the defining relationship. It is **I** = ....."
+msgstr "먼저 정의 관계를 계산합니다. **I** = ....."
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid "Aliasing for **A**? (*Answer*: **BC**)"
+msgstr "**A**\\ 의 별칭은? (**답**: **BC**)"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid "Aliasing for **B**? (*Answer*: **AC**)"
+msgstr "**B**\\ 의 별칭은? (**답**: **AC**)"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid "Aliasing for **C**? (*Answer*: **AB**: recall this is how we generated that half fraction)"
+msgstr "**C**\\ 의 별칭은? (**답**: **AB**, 이것이 그 절반 부분 설계를 생성한 방법임을 떠올리십시오)"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid "Aliasing for the intercept term, **I**? (*Answer*: **ABC**)"
+msgstr "절편 항 **I**\\ 의 별칭은? (**답**: **ABC**)"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid "**Yet another example**:"
+msgstr "**예제 하나 더**:"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid ""
+"Which aliasing (confounding) would occur if you decided for a :math:`2^{4-1}` design to generate "
+"the half-fraction by using the 2-factor interaction term **AC** rather than the 3-factor "
+"interaction term **ABC**."
+msgstr ""
+":math:`2^{4-1}` 설계에서 3요인 교호작용 항 **ABC** 대신 2요인 교호작용 항 **AC**\\ 를 사용하여 절반 부분 설계를 생성하기로 했다면, 어떤 별칭 "
+"관계(교락)가 생깁니까?"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid "First write out your generating relationship: **D** = **AC**"
+msgstr "먼저 생성 관계를 적습니다: **D** = **AC**"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid "Now calculate the defining relationship: **I** = ...."
+msgstr "이제 정의 관계를 계산합니다: **I** = ...."
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid "Aliasing for **A**? (*Answer*: **CD**)"
+msgstr "**A**\\ 의 별칭은? (**답**: **CD**)"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid "Aliasing for **B**? (*Answer*: **ABCD**)"
+msgstr "**B**\\ 의 별칭은? (**답**: **ABCD**)"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid "Aliasing for **C**? (*Answer*: **AD**)"
+msgstr "**C**\\ 의 별칭은? (**답**: **AD**)"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid ""
+"Why is this a poorer choice than using **D = ABC** to generate the half-fraction? *Answer*: the "
+"main effects of **A**, **C** and **D**, which could be important, are each aliased with a 2fi (**A"
+" = CD**, **C = AD**, **D = AC**). Had we generated the design with the usual 3fi term, **ABC**, "
+"the main effects would only be aliased with three-factor interactions (3fi)."
+msgstr ""
+"절반 부분 설계를 생성할 때 이 방법이 **D = ABC**\\ 를 사용하는 것보다 좋지 않은 선택인 이유는 무엇입니까? **답**: 중요할 수 있는 **A**, **C**, "
+"**D**\\ 의 주효과가 각각 2fi와 별칭 관계입니다(**A = CD**, **C = AD**, **D = AC**). 일반적인 세 요인 교호작용(3fi, *three-"
+"factor interaction*) 항인 **ABC**\\ 로 설계를 생성했다면, 주효과는 세 요인 교호작용(3fi)과만 별칭 관계였을 것입니다."
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid "Generating the complementary half-fraction"
+msgstr "나머지 절반 부분 설계 생성하기"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid ""
+"Returning to our example in the :ref:`previous section <DOE-half-fractions>` of a half-fraction "
+"from a full :math:`2^3` factorial, and imagine the half-fraction of 4 runs was completed. Imagine "
+"that all 3 factors showed significant effect on the outcome. Further, imagine that one of the "
+"factors actually gave a direction opposite to what was expected. This is really interesting, and "
+"unexpected new knowledge."
+msgstr ""
+"완전 :math:`2^3` 요인 설계의 절반 부분 설계를 다룬 :ref:`앞 절 <DOE-half-fractions>`\\ 의 예제로 돌아가, 4회의 실험으로 이루어진 절반 "
+"부분 설계를 마쳤다고 합시다. 3개의 요인이 모두 반응에 유의한 효과를 보였다고 합시다. 또한 요인 가운데 하나가 실제로 예상과 반대 방향의 효과를 보였다고 합시다. 이것은 "
+"매우 흥미롭고 예상하지 못한 새로운 지식입니다."
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid ""
+"The original generator was **C = AB** and the defining relation was **I = ABC**; so factor **C** "
+"was aliased with the 2fi of **AB**. If it was factor **C** that had an opposite sign, it could be "
+"due to **C**, or due to **AB**. So you wish to complete the full-factorial and run the other half "
+"fraction to find out. This will help clarify that interesting factor, because it will remove the "
+"aliasing when you then analyze all 8 data points together."
+msgstr ""
+"원래의 생성자는 **C = AB**\\ 였고 정의 관계는 **I = ABC**\\ 였으므로, 요인 **C**\\ 는 2fi **AB**\\ 와 별칭 관계였습니다. 부호가 반대인"
+" 요인이 **C**\\ 였다면, 그 원인은 **C**\\ 일 수도 있고 **AB**\\ 일 수도 있습니다. 그래서 이를 알아내기 위해 나머지 절반 부분 설계를 수행하여 완전 "
+"요인 설계를 완성하려고 합니다. 그러면 8개의 데이터 점을 모두 함께 분석할 때 별칭이 제거되므로, 이 흥미로운 요인을 명확하게 이해하는 데 도움이 됩니다."
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid ""
+"The defining relation for the complementary half-fraction is **I = -ABC**, or multiply both sides "
+"by **C** to equivalently obtain **IC = C = -AB**. This shows the complementary half fraction is in"
+" fact generated by **C = -AB**, while the original half-fraction was generated by **C = AB**. This"
+" is a general rule that applies to half-fractions."
+msgstr ""
+"나머지 절반 부분 설계의 정의 관계는 **I = -ABC**\\ 입니다. 양변에 **C**\\ 를 곱하면 이와 동등한 **IC = C = -AB**\\ 를 얻습니다. 즉, "
+"나머지 절반 부분 설계는 실제로 **C = -AB**\\ 로 생성되며, 원래의 절반 부분 설계는 **C = AB**\\ 로 생성되었습니다. 이것은 절반 부분 설계에 적용되는 "
+"일반적인 규칙입니다."
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid ""
+"Let's return to the table in the :ref:`previous section <DOE-half-fractions>` and generate the "
+"other 4 runs from that **C = -AB** generating relation:"
+msgstr ":ref:`앞 절 <DOE-half-fractions>`\\ 의 표로 돌아가, 생성 관계 **C = -AB**\\ 로 나머지 4회의 실험을 생성해 봅시다."
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid "Experiment"
+msgstr "실험"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid ""
+"A cube with factor A from left to right, factor B from bottom to top and factor C from front to "
+"back. Four corners are closed points with a response: y5 at low A, low B and low C; y6 at high A, "
+"low B and high C; y7 at low A, high B and high C; and y8 at high A, high B and low C. The other "
+"four corners are open points."
+msgstr ""
+"요인 A가 왼쪽에서 오른쪽으로, 요인 B가 아래에서 위로, 요인 C가 앞에서 뒤로 향하는 정육면체. 네 꼭짓점은 반응이 표시된 속이 찬 점입니다. y5는 A, B, C가 모두 "
+"낮을 때, y6은 A가 높고 B가 낮고 C가 높을 때, y7은 A가 낮고 B와 C가 높을 때, y8은 A와 B가 높고 C가 낮을 때입니다. 나머지 네 꼭짓점은 속이 빈 "
+"점입니다."
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid ""
+"After running these additional 4 experiments shown (in random order of course) we have a complete "
+"set of 8 runs. Analyzing the data together we can calculate the main effects and two-factor "
+"interactions without aliasing because we are back to the usual full factorial of :math:`2^3` runs."
+" Confirm it for yourself visually in the plot alongside."
+msgstr ""
+"표시된 이 4회의 실험을 (물론 무작위 순서로) 추가로 수행하면 8회의 실험이 모두 갖추어집니다. 이제 일반적인 :math:`2^3`\\ 회의 실험으로 이루어진 완전 요인 "
+"설계로 돌아왔으므로, 데이터를 함께 분석하면 별칭 없이 주효과와 두 요인 교호작용을 계산할 수 있습니다. 옆의 그림에서 눈으로 직접 확인해 보십시오."
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid ""
+"So we see that we can always complete our half-fraction by creating a complementary fraction. This"
+" complementary fraction is found by flipping the sign on the generating factor. For example, "
+"changing the sign from **C = AB** to **C = -AB**. In the illustration this is equivalent to "
+"running the 4 experiments at the closed circles."
+msgstr ""
+"이처럼 나머지 부분 설계를 만들면 언제든지 절반 부분 설계를 완성할 수 있습니다. 이 나머지 부분 설계는 생성하는 요인의 부호를 뒤집어 얻습니다. 예를 들어 **C = "
+"AB**\\ 를 **C = -AB**\\ 로 바꿉니다. 그림에서 이것은 속이 찬 원에서 4회의 실험을 수행하는 것과 같습니다."
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid "Generators: to determine confounding due to blocking"
+msgstr "생성자: 블록화로 생기는 교락을 알아내기"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid ""
+"Generators are also great for determining the blocking pattern. Consider the case, worked in the "
+":ref:`section on blocking <DOE-Blocking-and-confounding>`, where there is only enough material to "
+"run two sets of 4 experiments to complete a :math:`2^3` full factorial. Each set of 4 runs is "
+"called a block. An unintended disturbance could be introduced by running the first half-fraction "
+"on different materials to the second half-fraction. That section shows why the two blocks of "
+"experiments are intentionally confounded with the 3-factor interaction, **ABC**. So if there is an"
+" effect due to the blocks (i.e. the raw materials) or if there truly was a 3-factor interaction, "
+"it will show up as a significant coefficient for :math:`b_{ABC}`."
+msgstr ""
+"생성자는 블록화 패턴을 알아내는 데도 매우 유용합니다. :ref:`블록화 절 <DOE-Blocking-and-confounding>`\\ 에서 다룬 경우를 생각해 봅시다. "
+"재료가 4회의 실험 묶음 두 개로 :math:`2^3` 완전 요인 설계를 완성할 만큼만 있는 경우입니다. 4회의 실험으로 이루어진 각 묶음을 블록이라고 합니다. 첫 번째 절반 "
+"부분 설계와 두 번째 절반 부분 설계를 서로 다른 재료로 수행하면 의도하지 않은 외란이 생길 수 있습니다. 그 절에서는 두 실험 블록을 3요인 교호작용 **ABC**\\ 와 "
+"의도적으로 교락시키는 이유를 보여 줍니다. 따라서 블록(즉, 원재료)에서 오는 효과가 있거나 실제로 3요인 교호작용이 있으면, 이는 유의한 계수 :math:`b_{ABC}`\\"
+" 로 나타납니다."
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid ""
+"So *in general* if you run a full :math:`2^k` factorial in two blocks you should create a "
+":math:`2^{k-1}` half fraction to run as the first block, and then run the other block on the "
+"complementary half-fraction. With two blocks, confound the block effect with the highest-order "
+"interaction. Then block 1 runs will have that highest interaction factor with all negative signs, "
+"and block 2 will have all positive signs for that interaction factor, as in the :ref:`blocking "
+"example <DOE-Blocking-and-confounding>`. With more than two blocks the products of the block "
+"generators are confounded with blocks too, so the choice needs more care, as the next subsection "
+"shows."
+msgstr ""
+"따라서 **일반적으로** 완전 :math:`2^k` 요인 설계를 두 블록으로 수행한다면, :math:`2^{k-1}` 절반 부분 설계를 만들어 첫 번째 블록으로 수행하고, "
+"나머지 절반 부분 설계를 다른 블록으로 수행해야 합니다. 블록이 두 개일 때는 블록 효과를 가장 높은 차수의 교호작용과 교락시키십시오. 그러면 :ref:`블록화 예제 <DOE-"
+"Blocking-and-confounding>`\\ 에서처럼 블록 1의 실험에서는 그 최고차 교호작용의 부호가 모두 마이너스이고, 블록 2에서는 모두 플러스입니다. 블록이 세 "
+"개 이상이면 블록 생성자들의 곱도 블록과 교락되므로, 다음 소절에서 보듯이 더 신중하게 선택해야 합니다."
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid ""
+"Here are the block generators you can use when splitting a :math:`2^k` factorial in 2 blocks:"
+msgstr ":math:`2^k` 요인 설계를 2개의 블록으로 나눌 때 사용할 수 있는 블록 생성자는 다음과 같습니다."
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid "Design"
+msgstr "설계"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid "Block 1 defining relation"
+msgstr "블록 1의 정의 관계"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid "Block 2 defining relation"
+msgstr "블록 2의 정의 관계"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid "Blocking into more than two groups"
+msgstr "셋 이상의 묶음으로 블록화하기"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid ""
+"What if the disturbance has more than two levels? Suppose we must run a :math:`2^3` factorial, but"
+" there is only enough material for two experiments from each lot, so the eight runs are split "
+"across four lots. We have :math:`g = 4` groups, and we want to arrange them so that the "
+"differences between lots do the least damage."
+msgstr ""
+"외란의 수준이 세 개 이상이면 어떻게 할까요? :math:`2^3` 요인 설계를 수행해야 하지만 재료가 로트마다 두 번의 실험을 할 만큼만 있어, 여덟 번의 실험을 네 로트에 "
+"나눈다고 합시다. 묶음은 :math:`g = 4`\\ 개이며, 로트 사이의 차이가 결과를 가장 적게 해치도록 배치하려고 합니다."
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid ""
+"Find the smallest full factorial that can index the :math:`g` groups: here a :math:`2^2` "
+"factorial, with two new indicator variables **D** and **E** labelling the four lots."
+msgstr ""
+":math:`g`\\ 개의 묶음에 번호를 매길 수 있는 가장 작은 완전 요인 설계를 찾습니다. 여기서는 :math:`2^2` 요인 설계이며, 새로운 지시 변수 두 개 "
+"**D**\\ 와 **E**\\ 로 네 로트를 표시합니다."
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid "Lot of material"
+msgstr "재료의 로트"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid ""
+"It is as if we have added two new variables to the :math:`2^3` factorial: alongside the real "
+"factors **A**, **B** and **C**, the block indicators **D** and **E** record which lot was used "
+"(for lot 3, :math:`D = -1` and :math:`E = +1`). Three contrasts (weighted sums of the responses "
+"whose weights add to zero) carry the differences among the four lots: **D**, **E**, and their "
+"product **DE**. The goal is to keep those three block contrasts away from the effects we care "
+"about, and especially away from the main effects."
+msgstr ""
+"이것은 :math:`2^3` 요인 설계에 새로운 변수 두 개를 추가한 것과 같습니다. 실제 요인 **A**, **B**, **C**\\ 와 함께 블록 지시 변수 **D**\\ "
+"와 **E**\\ 가 어떤 로트를 사용했는지 기록합니다(로트 3에서는 :math:`D = -1`, :math:`E = +1`). 네 로트 사이의 차이는 세 개의 대비(가중치의 "
+"합이 0인 반응의 가중합)인 **D**, **E**\\ 와 그 곱 **DE**\\ 에 나타납니다. 목표는 이 세 블록 대비를 관심 있는 효과, 특히 주효과와 겹치지 않게 하는 "
+"것입니다."
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid ""
+"A tempting but poor choice is **D = ABC** and **E = BC**. The generators are then **I = ABCD** and"
+" **I = BCE**, and the defining relationship lists the generators and all their products, **I = "
+"ABCD = BCE = ADE** (the product **ABCD** :math:`\\times` **BCE** repeats **B** and **C**, and any "
+"letter times itself is the identity, which leaves **ADE**). The three block contrasts are "
+"therefore **D = ABC**, **E = BC**, and **DE = A**. That last one is the trouble: **DE = A** means "
+"the difference between the lots is confounded with the main effect of **A**. If the lots happen to"
+" differ, that difference is indistinguishable from a real **A** effect, and a main effect is what "
+"we least want to lose."
+msgstr ""
+"쉽게 떠오르지만 좋지 않은 선택은 **D = ABC**\\ 와 **E = BC**\\ 입니다. 이때 생성자는 **I = ABCD**\\ 와 **I = BCE**\\ 이고, 정의"
+" 관계는 생성자와 그 모든 곱을 나열한 **I = ABCD = BCE = ADE**\\ 입니다(곱 **ABCD** :math:`\\times` **BCE**\\ 에는 "
+"**B**\\ 와 **C**\\ 가 두 번 나오며, 같은 글자끼리 곱하면 항등원이 되므로 **ADE**\\ 가 남습니다). 따라서 세 블록 대비는 **D = ABC**, **E"
+" = BC**, **DE = A**\\ 입니다. 문제는 마지막 대비입니다. **DE = A**\\ 는 로트 사이의 차이가 **A**\\ 의 주효과와 교락된다는 뜻입니다. 로트가"
+" 서로 다르면 그 차이를 실제 **A** 효과와 구별할 수 없는데, 주효과는 우리가 가장 잃고 싶지 않은 것입니다."
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid ""
+"A better choice is **D = AB** and **E = AC** (any two distinct two-factor interactions will do). "
+"The generators are **I = ABD** and **I = ACE**, giving the defining relationship **I = ABD = ACE ="
+" BCDE** (the product **ABD** :math:`\\times` **ACE** repeats **A**, which cancels to the identity,"
+" leaving **BCDE**). Now the three block contrasts are **D = AB**, **E = AC**, and **DE = BC**, all"
+" two-factor interactions. No main effect is confounded with a block; the price of blocking falls "
+"entirely on the three two-factor interactions **AB**, **AC** and **BC**, which is usually "
+"acceptable."
+msgstr ""
+"더 나은 선택은 **D = AB**\\ 와 **E = AC**\\ 입니다(서로 다른 두 요인 교호작용이면 어떤 두 개든 됩니다). 생성자는 **I = ABD**\\ 와 **I "
+"= ACE**\\ 이고, 정의 관계는 **I = ABD = ACE = BCDE**\\ 입니다(곱 **ABD** :math:`\\times` **ACE**\\ 에는 **A**\\"
+" 가 두 번 나오며, 이것이 항등원으로 소거되어 **BCDE**\\ 가 남습니다). 이제 세 블록 대비는 **D = AB**, **E = AC**, **DE = BC**\\ 로"
+" 모두 두 요인 교호작용입니다. 어떤 주효과도 블록과 교락되지 않습니다. 블록화의 대가는 전부 세 개의 두 요인 교호작용 **AB**, **AC**, **BC**\\ 에서 "
+"치르며, 이는 보통 받아들일 만합니다."
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid ""
+"Rather than search for the best assignment by trial and error, you can read it from a table, such "
+"as Table 5A.1 (page 221) in the second edition of Box, Hunter and Hunter, which lists the "
+"generators to use for each combination of factor count and block size. For this example you would "
+"use the row with :math:`k = 3` and a block size of 2. The same reference (page 219) works a larger"
+" case: a 64-run experiment split into 8 blocks of 8 runs."
+msgstr ""
+"가장 좋은 배정을 시행착오로 찾는 대신 표에서 읽을 수 있습니다. 예를 들어 Box, Hunter, Hunter의 책 두 번째 판에 있는 표 5A.1(221쪽)은 요인 수와 "
+"블록 크기의 각 조합에 사용할 생성자를 보여 줍니다. 이 예제에서는 :math:`k = 3`\\ 이고 블록 크기가 2인 행을 사용합니다. 같은 책(219쪽)에서는 더 큰 예인 "
+"64회의 실험을 8회씩 8개의 블록으로 나누는 경우를 다룹니다."

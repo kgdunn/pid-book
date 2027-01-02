@@ -1,0 +1,44 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: design-analysis-experiments/full-factorial-designs/index.rst
+msgid "Full factorial designs"
+msgstr "完全要因計画"
+
+#: design-analysis-experiments/full-factorial-designs/index.rst
+msgid ""
+"In this section we learn how, and why, we should change more than one variable at a time. We will "
+"use factorial designs because"
+msgstr "この節では、二つ以上の変数を同時に変える方法と、そうすべき理由を学びます。要因計画を使うのは、次の理由からです。"
+
+#: design-analysis-experiments/full-factorial-designs/index.rst
+msgid "We can visually interpret these designs, and see where to run future experiments;"
+msgstr "計画を視覚的に解釈でき、今後どこで実験を行えばよいかが分かります。"
+
+#: design-analysis-experiments/full-factorial-designs/index.rst
+msgid "These designs require relatively few experiments per factor studied; and"
+msgstr "この計画では、調べる因子一つあたりの実験回数が比較的少なくて済みます。"
+
+#: design-analysis-experiments/full-factorial-designs/index.rst
+msgid "They are often building blocks for more complex designs."
+msgstr "より複雑な計画を組み立てる土台になることがよくあります。"
+
+#: design-analysis-experiments/full-factorial-designs/index.rst
+msgid ""
+"Most often we have two or more factors that affect our response variable, :math:`y`. In this "
+"section we consider the case when these factors are at two levels. Some examples would be to "
+"operate at low or high pH, select long operating times or short operating times, use catalyst A or"
+" B and use mixing system A or B. The general guidance is to choose the low and high values at the "
+"edges of normal operation. It is **not** wise to use the minimum and maximum values that each "
+"factor could possibly have; they will likely be too extreme."
+msgstr ""
+"多くの場合、応答変数 :math:`y` に影響する因子は二つ以上あります。この節では、これらの因子がそれぞれ二つの水準をとる場合を考えます。たとえば、低い pH か高い pH "
+"で操作する、操作時間を長くするか短くする、触媒 A か B を使う、混合システム A か B "
+"を使う、といった場合です。一般的な指針は、低い値と高い値を通常の操作範囲の端に選ぶことです。各因子がとりうる最小値と最大値を使うのは、賢明では\\ **ありません**\\ "
+"。極端すぎる値になる可能性が高いからです。"

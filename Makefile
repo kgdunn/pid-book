@@ -111,6 +111,8 @@ html:
 	$(SPHINXBUILD) -b html $(ALLSPHINXOPTS) $(BUILDDIR)/html
 	$(SPHINXBUILD) -b text $(ALLSPHINXOPTS) $(BUILDDIR)/text
 	cp -R $(BUILDDIR)/text/* $(BUILDDIR)/html/_sources/
+	# The pages that exist in other languages: _build/html/es/ and so on.
+	uv run python tools/build_translations.py $(BUILDDIR)/html
 	# With html_file_suffix="" Sphinx emits extensionless pages that
 	# Pagefind's default **/*.html glob misses. --glob "**" indexes all
 	# files; Pagefind skips non-HTML content automatically. Sphinx's own

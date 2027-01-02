@@ -636,3 +636,26 @@ figure.pid-chapter-map object {
 	   backdrop behind the embedded document on the dark page. */
 	color-scheme: normal;
 }
+
+/* The row of links between the languages a page exists in, and the line that says a page is a
+   trial translation. See my-extensions/translations.py. */
+.pid-languages {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+    margin-bottom: 1rem;
+    font-size: 0.95em;
+}
+.pid-languages > * {
+    padding: 0.35rem 0;
+}
+.pid-languages [aria-current] {
+    font-weight: 700;
+    border-bottom: 2px solid var(--pst-color-primary);
+}
+.pid-translation-notice {
+    padding: 0.6rem 0.9rem;
+    border-left: 3px solid var(--pst-color-primary);
+    background: var(--pst-color-surface);
+    font-size: 0.9em;
+}

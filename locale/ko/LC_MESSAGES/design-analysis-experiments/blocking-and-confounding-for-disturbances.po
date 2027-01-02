@@ -1,0 +1,279 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: design-analysis-experiments/blocking-and-confounding-for-disturbances.rst
+msgid "Blocking and confounding for disturbances"
+msgstr "외란에 대한 블록화와 교락"
+
+#: design-analysis-experiments/blocking-and-confounding-for-disturbances.rst
+msgid "Characterization of disturbances"
+msgstr "외란의 특성 파악"
+
+#: design-analysis-experiments/blocking-and-confounding-for-disturbances.rst
+msgid ""
+"External disturbances will always have an effect on our response variable, :math:`y`. Operators, "
+"ambient conditions, physical equipment, lab analyses, and time-dependent effects (catalyst "
+"deactivation, fouling), will impact the response. This is why it is crucial to :ref:`randomize "
+"<DOE-randomization>` the order of experiments: so that these **unknown, unmeasurable, and "
+"uncontrollable** disturbances cannot systematically affect the response."
+msgstr ""
+"외부 외란은 항상 반응 변수 :math:`y`\\ 에 영향을 줍니다. 작업자, 주변 조건, 물리적 장비, 실험실 분석, 시간에 따른 효과(촉매 비활성화, 오염물 침착)가 반응에"
+" 영향을 미칩니다. 그래서 실험 순서를 :ref:`무작위화 <DOE-randomization>`\\ 하는 것이 매우 중요합니다. 그러면 이러한 **알려지지 않고, 측정할 수 "
+"없고, 제어할 수 없는** 외란이 반응에 체계적으로 영향을 줄 수 없습니다."
+
+#: design-analysis-experiments/blocking-and-confounding-for-disturbances.rst
+msgid ""
+"However, certain disturbances are **known, or controllable, or measurable**. For these cases we "
+"perform pairing and blocking. We have already discussed pairing in the :ref:`univariate section "
+"<univariate_paired_tests>`: pairing is when two experiments are run on the same subject and we "
+"analyze the differences in the two response values, rather than the actual response values. If the"
+" effect of the disturbance has the same magnitude on both experiments, then that disturbance will "
+"cancel out when calculating the difference. The magnitude of the disturbance is expected to be "
+"different between paired experiments, but is expected to be the same within the two values of the "
+"pair."
+msgstr ""
+"그러나 어떤 외란은 **알려져 있거나, 제어할 수 있거나, 측정할 수 있습니다**. 이런 경우에는 짝짓기와 블록화를 사용합니다. 짝짓기는 이미 :ref:`일변량 절 "
+"<univariate_paired_tests>`\\ 에서 설명했습니다. 짝짓기란 같은 대상에서 두 번 실험하고, 실제 반응값 대신 두 반응값의 차이를 분석하는 것입니다. 외란의"
+" 효과가 두 실험에서 같은 크기라면, 차이를 계산할 때 그 외란은 상쇄됩니다. 외란의 크기는 쌍마다 다를 것으로 예상하지만, 한 쌍의 두 값에서는 같을 것으로 예상합니다."
+
+#: design-analysis-experiments/blocking-and-confounding-for-disturbances.rst
+msgid ""
+"Blocking is slightly different: blocking is a special way of running the experiment so that the "
+"disturbance actually does affect the response, but we construct the experiment so that this effect"
+" is not misleading."
+msgstr "블록화는 조금 다릅니다. 블록화는 외란이 실제로 반응에 영향을 주지만, 그 효과가 결론을 그르치지 않도록 실험을 구성하여 수행하는 특별한 방법입니다."
+
+#: design-analysis-experiments/blocking-and-confounding-for-disturbances.rst
+msgid ""
+"Finally, a disturbance can be characterized as a **controlled disturbance**, in which case it "
+"isn't a disturbance anymore, as it is held constant for all experiments, and its effect cancels "
+"out. But it might be important to investigate  the controlled disturbance, especially if the "
+"system is operated later on when this disturbance is at a different level."
+msgstr ""
+"끝으로 외란이 **제어된 외란**\\ 인 경우가 있습니다. 이 경우 모든 실험에서 외란을 일정하게 유지하여 그 효과가 상쇄되므로 더 이상 외란이 아닙니다. 그러나 제어된 외란을"
+" 조사하는 것이 중요할 수도 있습니다. 특히 나중에 이 외란이 다른 수준일 때 시스템을 운전한다면 그렇습니다."
+
+#: design-analysis-experiments/blocking-and-confounding-for-disturbances.rst
+msgid "Blocking and confounding"
+msgstr "블록화와 교락"
+
+#: design-analysis-experiments/blocking-and-confounding-for-disturbances.rst
+msgid ""
+"It is common for known, or controllable or measurable factors to have an effect on the response. "
+"However these disturbance factors might not be of interest to us during the experiment. Cases are:"
+msgstr ""
+"알려져 있거나 제어할 수 있거나 측정할 수 있는 요인이 반응에 영향을 주는 경우는 흔합니다. 그러나 이러한 외란 요인은 실험에서 우리의 관심 대상이 아닐 수 있습니다. 다음과 "
+"같은 경우가 있습니다."
+
+#: design-analysis-experiments/blocking-and-confounding-for-disturbances.rst
+msgid ""
+"*Known and measurable, not controlled*: Reactor vessel A is known to achieve a slightly better "
+"response, on average, than reactor B. However both reactors must be used to complete the "
+"experiments in the short time available."
+msgstr ""
+"**알려져 있고 측정할 수 있지만 제어하지 않는 경우**: 반응기 A의 반응이 반응기 B보다 평균적으로 조금 더 좋다고 알려져 있습니다. 그러나 주어진 짧은 시간 안에 실험을 "
+"마치려면 두 반응기를 모두 사용해야 합니다."
+
+#: design-analysis-experiments/blocking-and-confounding-for-disturbances.rst
+msgid ""
+"*Known, but not measurable nor controlled*: There is not enough material to perform all "
+":math:`2^3` runs, there is only enough for 4 runs. The impurity in either the first batch (batch "
+"1) for 4 experiments, or the second batch (batch 2) for the other 4 runs will be different, and "
+"might either increase or decrease the response variable (we don't know the effect it will have)."
+msgstr ""
+"**알려져 있지만 측정할 수도 제어할 수도 없는 경우**: 재료가 :math:`2^3`\\ 회의 실험을 모두 수행하기에는 부족하고 4회의 실험을 할 만큼만 있습니다. 4회의 "
+"실험에 사용하는 첫 번째 배치(배치 1)와 나머지 4회의 실험에 사용하는 두 번째 배치(배치 2)의 불순물은 서로 다르며, 이것이 반응 변수를 높이거나 낮출 수 있습니다(어떤 "
+"효과가 있을지는 알지 못합니다)."
+
+#: design-analysis-experiments/blocking-and-confounding-for-disturbances.rst
+msgid ""
+"*Known, measurable and controlled*: Reactor vessel A and B have a known, measurable effect on the "
+"output, :math:`y`. To control for this effect we perform all experiments in either reactor A or B,"
+" to prevent the reactor effect from :index:`confounding` (confusing) our results."
+msgstr ""
+"**알려져 있고, 측정할 수 있고, 제어하는 경우**: 반응기 A와 B는 출력 :math:`y`\\ 에 알려져 있고 측정할 수 있는 효과가 있습니다. 이 효과를 제어하기 위해 "
+"모든 실험을 반응기 A 또는 B 가운데 하나에서만 수행합니다. 그러면 반응기 효과가 우리의 결과와 :index:`교락 <confounding>`\\ 되는(뒤섞이는) 것을 막을 "
+"수 있습니다."
+
+#: design-analysis-experiments/blocking-and-confounding-for-disturbances.rst
+msgid ""
+"Cube showing a two-level, three-factor factorial split into two blocks on the ABC interaction"
+msgstr "ABC 교호작용에 따라 두 블록으로 나눈 두 수준, 세 요인 설계를 보여 주는 정육면체"
+
+#: design-analysis-experiments/blocking-and-confounding-for-disturbances.rst
+msgid ""
+"In this section then we will deal with disturbances that are known, but their effect may or may "
+"not be measurable. We will also assume that we cannot control that disturbance, but we would like "
+"to minimize its effect."
+msgstr ""
+"이 절에서는 알려진 외란을 다룹니다. 그 효과는 측정할 수 있는 경우도 있고 측정할 수 없는 경우도 있습니다. 또한 그 외란을 제어할 수는 없지만 그 효과를 최소화하고 싶다고 "
+"가정합니다."
+
+#: design-analysis-experiments/blocking-and-confounding-for-disturbances.rst
+msgid ""
+"For example, if we don't have enough material for all :math:`2^3` runs, but only enough for 4 "
+"runs, the question is how to arrange the 2 sets of 4 runs so that the known, but unmeasurable "
+"disturbance from the impurity has the least effect on our results and interpretation of the 3 "
+"factors."
+msgstr ""
+"예를 들어 :math:`2^3`\\ 회의 실험을 모두 하기에는 재료가 부족하고 4회의 실험을 할 만큼만 있다고 합시다. 불순물에서 오는 외란은 알려져 있지만 측정할 수 "
+"없습니다. 이 외란이 결과와 3개 요인의 해석에 미치는 영향을 가장 작게 하려면, 4회씩의 실험 2묶음을 어떻게 배치해야 할까요?"
+
+#: design-analysis-experiments/blocking-and-confounding-for-disturbances.rst
+msgid ""
+"Our approach is to intentionally *confound*  the effect of the disturbance with an effect that is "
+"expected to be the least significant. The :math:`A \\times B \\times C` interaction term is almost"
+" always going to be small for many systems, so we will split the runs that the first 4 are run at "
+"the low level of :math:`ABC` and the other four at the high level, as illustrated."
+msgstr ""
+"우리의 방법은 외란의 효과를 가장 유의하지 않을 것으로 예상되는 효과와 의도적으로 **교락**\\ 시키는 것입니다. 많은 시스템에서 :math:`A \\times B "
+"\\times C` 교호작용 항은 거의 항상 작습니다. 따라서 그림과 같이 처음 4회의 실험은 :math:`ABC`\\ 의 낮은 수준에서, 나머지 네 개는 높은 수준에서 "
+"수행하도록 실험을 나눕니다."
+
+#: design-analysis-experiments/blocking-and-confounding-for-disturbances.rst
+msgid ""
+"Each group of 4 runs is called a *block* and the process of creating these 2 blocks is called "
+":index:`blocking <pair: blocking; experiments>`. The experiments within each block must be run in "
+"random order."
+msgstr ""
+"4회의 실험으로 이루어진 각 묶음을 **블록**\\ 이라고 하며, 이 2개의 블록을 만드는 과정을 :index:`블록화 <pair: blocking; "
+"experiments>`\\ 라고 합니다. 각 블록 안의 실험은 무작위 순서로 수행해야 합니다."
+
+#: design-analysis-experiments/blocking-and-confounding-for-disturbances.rst
+msgid "Experiment"
+msgstr "실험"
+
+#: design-analysis-experiments/blocking-and-confounding-for-disturbances.rst
+msgid "Response, :math:`y`"
+msgstr "반응, :math:`y`"
+
+#: design-analysis-experiments/blocking-and-confounding-for-disturbances.rst
+msgid "|-| (batch 1)"
+msgstr "|-| (배치 1)"
+
+#: design-analysis-experiments/blocking-and-confounding-for-disturbances.rst
+msgid "|+| (batch 2)"
+msgstr "|+| (배치 2)"
+
+#: design-analysis-experiments/blocking-and-confounding-for-disturbances.rst
+msgid ""
+"If the raw material has a significant effect on the response variable, then we will not be able to"
+" tell whether it was due to the :math:`A \\times B \\times C` interaction, or due to the raw "
+"material, since :math:`\\hat{\\beta}_{ABC} \\rightarrow \\underbrace{\\text{ABC "
+"interaction}}_{\\text{expected to be small}} + \\text{raw material effect}`."
+msgstr ""
+"원재료가 반응 변수에 유의한 효과를 준다면, 그 효과가 :math:`A \\times B \\times C` 교호작용 때문인지 원재료 때문인지 구별할 수 없습니다. "
+":math:`\\hat{\\beta}_{ABC} \\rightarrow \\underbrace{\\text{ABC interaction}}_{\\text{expected to "
+"be small}} + \\text{raw material effect}`\\ 이기 때문입니다."
+
+#: design-analysis-experiments/blocking-and-confounding-for-disturbances.rst
+msgid ""
+"But the small loss due to this confusion of effects, is the gain that we can still estimate the "
+"main effects and two-factor interactions without bias, provided the effect of the disturbance is "
+"constant. Let's see how we get this result by denoting :math:`\\widetilde{y}_i` as a :math:`y` "
+"response from the first batch of materials and let :math:`\\mathring{y}_i` denote a response from "
+"the second batch."
+msgstr ""
+"그러나 효과가 이렇게 뒤섞이는 것은 작은 손실이며, 그 대신 외란의 효과가 일정하다면 주효과와 두 요인 교호작용을 여전히 편향 없이 추정할 수 있습니다. 첫 번째 재료 배치에서"
+" 얻은 :math:`y` 반응을 :math:`\\widetilde{y}_i`\\ 로, 두 번째 배치에서 얻은 반응을 :math:`\\mathring{y}_i`\\ 로 나타내고 "
+"이 결과가 어떻게 나오는지 살펴봅시다."
+
+#: design-analysis-experiments/blocking-and-confounding-for-disturbances.rst
+msgid ""
+"Each estimate is the corresponding column of :math:`\\pm 1` signs applied to the responses. A "
+":index:`contrast <pair: contrast; experiments>` is a weighted sum of the responses in which the "
+"weights add to zero. Each main effect and each interaction of a two-level factorial is a contrast,"
+" with weights from its column of plus and minus signs, which holds as many plus signs as minus "
+"signs. Writing :math:`\\widetilde{y}` for a batch 1 response and :math:`\\mathring{y}` for a batch"
+" 2 response, the seven contrasts, :math:`c_A` to :math:`c_{ABC}`, are:"
+msgstr ""
+"각 추정치는 해당하는 열의 :math:`\\pm 1` 부호를 반응에 적용하여 얻습니다. :index:`대비 <pair: contrast; experiments>`\\ 는 "
+"가중치의 합이 0인 반응의 가중합입니다. 두 수준 요인 설계의 각 주효과와 각 교호작용은 대비이며, 그 가중치는 해당하는 열의 플러스 부호와 마이너스 부호입니다. 이 열에는 "
+"플러스 부호와 마이너스 부호의 수가 같습니다. 배치 1의 반응을 :math:`\\widetilde{y}`\\ 로, 배치 2의 반응을 :math:`\\mathring{y}`\\ "
+"로 쓰면 :math:`c_A`\\ 부터 :math:`c_{ABC}`\\ 까지의 일곱 대비는 다음과 같습니다."
+
+#: design-analysis-experiments/blocking-and-confounding-for-disturbances.rst
+msgid ""
+"Each coefficient is its contrast divided by 8, the number of runs: :math:`\\hat{\\beta}_A = c_A / "
+"8`, and likewise for the other six."
+msgstr "각 계수는 그 대비를 실험 횟수인 8로 나눈 것입니다. 즉, :math:`\\hat{\\beta}_A = c_A / 8`\\ 이며 나머지 여섯 개도 마찬가지입니다."
+
+#: design-analysis-experiments/blocking-and-confounding-for-disturbances.rst
+msgid ""
+"Now imagine the :math:`y` response was raised by :math:`g` units for every batch 1 experiment and "
+"by :math:`h` units for every batch 2 experiment. The bias this adds to a contrast is :math:`g` "
+"times the sum of that contrast's signs on the batch 1 runs, plus :math:`h` times the sum of its "
+"signs on the batch 2 runs. Take :math:`c_A`: its batch 1 runs are 1, 4, 6, 7 with signs :math:`-, "
+"+, +, -` which sum to zero, and its batch 2 runs are 2, 3, 5, 8 with signs :math:`+, -, -, +` "
+"which also sum to zero, so the bias is :math:`0 \\cdot g + 0 \\cdot h = 0`. The same holds for "
+"every main effect and every two-factor interaction: each is orthogonal to the :math:`ABC` column "
+"that defines the blocks, so its signs balance within each batch and the biases :math:`g` and "
+":math:`h` cancel exactly."
+msgstr ""
+"이제 :math:`y` 반응이 배치 1의 모든 실험에서 :math:`g` 단위만큼, 배치 2의 모든 실험에서 :math:`h` 단위만큼 높아졌다고 합시다. 이것이 대비에 더하는"
+" 편향은, :math:`g`\\ 에 배치 1 실험에 대한 그 대비의 부호의 합을 곱한 값과 :math:`h`\\ 에 배치 2 실험에 대한 부호의 합을 곱한 값을 더한 것입니다."
+" :math:`c_A`\\ 를 봅시다. 배치 1의 실험은 1, 4, 6, 7이고 그 부호 :math:`-, +, +, -`\\ 의 합은 0입니다. 배치 2의 실험은 2, 3, "
+"5, 8이고 그 부호 :math:`+, -, -, +`\\ 의 합도 0입니다. 따라서 편향은 :math:`0 \\cdot g + 0 \\cdot h = 0`\\ 입니다. 모든 "
+"주효과와 모든 두 요인 교호작용에서도 마찬가지입니다. 각 효과는 블록을 정의하는 :math:`ABC` 열과 직교하므로, 각 배치 안에서 부호가 균형을 이루고 편향 "
+":math:`g`\\ 와 :math:`h`\\ 는 정확히 상쇄됩니다."
+
+#: design-analysis-experiments/blocking-and-confounding-for-disturbances.rst
+msgid ""
+"The :math:`ABC` contrast is the exception. By construction batch 1 is the four runs with "
+":math:`ABC = -1` and batch 2 the four with :math:`ABC = +1`, so :math:`c_{ABC}` has all :math:`-1`"
+" signs on batch 1 and all :math:`+1` on batch 2. Its bias is :math:`(-4)g + (+4)h = 4(h - g)`, "
+"which is a bias of :math:`(h - g)/2` on the coefficient :math:`\\hat{\\beta}_{ABC}`: the whole "
+"batch-to-batch difference lands on :math:`\\hat{\\beta}_{ABC}`, which is why the block is "
+"confounded with the three-factor interaction and nowhere else. This is exactly the outcome we "
+"wanted: the disturbance is quarantined in the one effect we expected to be negligible, leaving all"
+" the main effects and two-factor interactions clean."
+msgstr ""
+":math:`ABC` 대비는 예외입니다. 설계를 만든 방법에 따라 배치 1은 :math:`ABC = -1`\\ 인 네 실험이고 배치 2는 :math:`ABC = +1`\\ 인 "
+"네 실험이므로, :math:`c_{ABC}`\\ 의 부호는 배치 1에서 모두 :math:`-1`\\ 이고 배치 2에서 모두 :math:`+1`\\ 입니다. 그 편향은 "
+":math:`(-4)g + (+4)h = 4(h - g)`\\ 이며, 계수 :math:`\\hat{\\beta}_{ABC}`\\ 에서는 :math:`(h - g)/2`\\ 의 "
+"편향이 됩니다. 배치 사이의 차이 전체가 :math:`\\hat{\\beta}_{ABC}`\\ 에 들어가므로, 블록은 세 요인 교호작용과만 교락되고 다른 효과와는 교락되지 "
+"않습니다. 이것이 바로 우리가 원한 결과입니다. 외란은 무시할 수 있을 것으로 예상한 하나의 효과에만 들어가고, 모든 주효과와 두 요인 교호작용에는 섞이지 않습니다."
+
+#: design-analysis-experiments/blocking-and-confounding-for-disturbances.rst
+msgid ""
+"Another way to view this problem is that the first batch of materials and the second batch of "
+"materials can be represented by a new variable, called :math:`D` with value of :math:`D_{-} =` "
+"batch 1 and :math:`D_{+} =` batch 2. Batch 1 holds the runs with :math:`ABC = -1` and batch 2 the "
+"runs with :math:`ABC = +1`, so this new factor is generated from the other three: **D = ABC**."
+msgstr ""
+"이 문제는 다른 방식으로도 볼 수 있습니다. 첫 번째 재료 배치와 두 번째 재료 배치를 새로운 변수 :math:`D`\\ 로 나타내고, 그 값을 :math:`D_{-} =` "
+"배치 1, :math:`D_{+} =` 배치 2로 하는 것입니다. 배치 1에는 :math:`ABC = -1`\\ 인 실험이, 배치 2에는 :math:`ABC = +1`\\ 인 "
+"실험이 있으므로, 이 새로운 요인은 다른 세 요인에서 생성됩니다: **D = ABC**."
+
+#: design-analysis-experiments/blocking-and-confounding-for-disturbances.rst
+msgid ""
+"Representing the batch by the single column **D = ABC** relies on an :index:`additive block effect"
+" <pair: additive block effect; experiments>`: the batch raises or lowers every response in its "
+"block by the same amount (:math:`g` in batch 1, :math:`h` in batch 2), whatever the settings of "
+"**A**, **B** and **C**, so the block does not interact with the factors. If the impurity in batch "
+"2 also changed how strongly **A** acts, that change is an interaction of **A** with **D**, and "
+"since **AD = A** :math:`\\times` **ABC = BC**, it is confounded with the **BC** interaction. A "
+"large **BC** estimate from this blocked design can then be the batch changing the effect of **A**,"
+" rather than an interaction between **B** and **C**."
+msgstr ""
+"배치를 하나의 열 **D = ABC**\\ 로 나타내는 것은 :index:`가법적 블록 효과 <pair: additive block effect; experiments>`\\ "
+"를 전제로 합니다. 즉, **A**, **B**, **C**\\ 의 설정과 관계없이 배치가 그 블록의 모든 반응을 같은 양만큼(배치 1에서는 :math:`g`, 배치 2에서는 "
+":math:`h`) 높이거나 낮춘다는 것이며, 따라서 블록은 요인과 교호작용을 하지 않습니다. 배치 2의 불순물이 **A**\\ 가 작용하는 강도까지 바꾸었다면, 그 변화는 "
+"**A**\\ 와 **D**\\ 의 교호작용입니다. **AD = A** :math:`\\times` **ABC = BC**\\ 이므로 이 교호작용은 **BC** 교호작용과 "
+"교락됩니다. 그러면 이 블록화된 설계에서 **BC**\\ 의 추정치가 크게 나온 것은 **B**\\ 와 **C** 사이의 교호작용이 아니라 배치가 **A**\\ 의 효과를 바꾼"
+" 것 때문일 수 있습니다."
+
+#: design-analysis-experiments/blocking-and-confounding-for-disturbances.rst
+msgid ""
+"The case of more than two blocks is addressed in the section on :ref:`blocking into more than two "
+"groups <kg-blocking-into-more-than-two-blocks>`. For example, what should we do if we have to run "
+"a :math:`2^3` factorial but with only enough material for 2 experiments at a time?"
+msgstr ""
+"블록이 세 개 이상인 경우는 :ref:`셋 이상의 묶음으로 블록화하기 <kg-blocking-into-more-than-two-blocks>` 절에서 다룹니다. 예를 들어 "
+":math:`2^3` 요인 설계를 수행해야 하지만 한 번에 2회의 실험을 할 재료만 있다면 어떻게 해야 할까요?"

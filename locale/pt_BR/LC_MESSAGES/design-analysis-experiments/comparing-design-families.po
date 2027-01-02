@@ -1,0 +1,1052 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: pt_BR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "An omnibus comparison across design families"
+msgstr "Uma comparação geral entre famílias de planejamentos"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"The :ref:`two-design comparison <DOE-dsd-omars-comparison>` made its point on a narrow contest. "
+"Widen it now to the six families a practitioner would actually shortlist for **five** factors on "
+"the same main-effects-and-quadratic model (eleven terms: an intercept, five linear, and five pure "
+"quadratic, with no two-factor interactions): a full :math:`2^5` factorial, a resolution-V "
+":math:`2^{5-1}` fractional factorial, a :ref:`central composite design "
+"<DOE_central_composite_designs>`, a :ref:`Box-Behnken design <DOE-box-behnken-designs>`, a "
+":ref:`definitive screening design <DOE-definitive-screening-designs>`, and an :ref:`OMARS design "
+"<DOE-omars-designs>`. The run counts differ, and we do not pad them to match: comparing designs at"
+" their natural sizes is the whole point. Every design here is confined to the coded range "
+":math:`[-1, 1]` on each factor, so the contest is like-for-like on one fixed experimental region. "
+"The fuller second-order story, with all the two-factor interactions, is where *strong* OMARS "
+"designs and composite designs really compete: Goos (2025) calls an OMARS design strong when its "
+"two-factor interactions are also orthogonal to one another and to the quadratic effects. The "
+"comparison below holds to main-effects-and-quadratics so it lines up with the rest of the chapter."
+" Holding the two-factor interactions out is an assumption: if they are in fact present, they bias "
+"the eleven estimated coefficients by the :ref:`alias matrix <DOE-alias-bias>`, and the table below"
+" records how large that bias can be for each design."
+msgstr ""
+"A :ref:`comparação de dois planejamentos <DOE-dsd-omars-comparison>` tirou a sua conclusão em um "
+"caso restrito. Agora a ampliamos para as seis famílias que quem realiza experimentos consideraria "
+"na prática para **cinco** fatores com o mesmo modelo de efeitos principais e termos quadráticos "
+"(onze termos: um intercepto, cinco lineares e cinco quadráticos puros, sem interações de dois "
+"fatores): um planejamento fatorial completo :math:`2^5`, um planejamento fatorial fracionário "
+":math:`2^{5-1}` de resolução V, um :ref:`planejamento composto central "
+"<DOE_central_composite_designs>`, um :ref:`planejamento de Box-Behnken <DOE-box-behnken-designs>`,"
+" um :ref:`planejamento de triagem definitiva <DOE-definitive-screening-designs>` e um "
+":ref:`planejamento OMARS <DOE-omars-designs>`. Os números de ensaios são diferentes, e não "
+"acrescentamos ensaios para igualá-los: comparar os planejamentos nos seus tamanhos naturais é "
+"justamente o objetivo. Aqui, todos os planejamentos se limitam ao intervalo codificado :math:`[-1,"
+" 1]` em cada fator, de modo que a comparação é feita em igualdade de condições, em uma mesma "
+"região experimental fixa. O caso mais amplo de segunda ordem, com todas as interações de dois "
+"fatores, é onde os planejamentos OMARS *fortes* e os planejamentos compostos realmente competem: "
+"Goos (2025) chama um planejamento OMARS de forte quando as suas interações de dois fatores também "
+"são ortogonais entre si e aos efeitos quadráticos. A comparação a seguir se limita aos efeitos "
+"principais e aos termos quadráticos para ficar de acordo com o restante do capítulo. Deixar de "
+"fora as interações de dois fatores é uma suposição: se elas de fato estiverem presentes, "
+"introduzem um viés nos onze coeficientes estimados, de acordo com a :ref:`matriz de alias <DOE-"
+"alias-bias>`, e a tabela a seguir registra o tamanho que esse viés pode ter em cada planejamento."
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "Can the design fit the model?"
+msgstr "O planejamento consegue ajustar o modelo?"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"Start with the question that decides whether a design belongs in the contest at all: can it even "
+"fit the model?"
+msgstr ""
+"Comece com a pergunta que decide se um planejamento deve sequer entrar na comparação: ele consegue"
+" ajustar o modelo?"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "Which designs can fit the five-factor main-effects-and-quadratic model."
+msgstr ""
+"Quais planejamentos conseguem ajustar o modelo de efeitos principais e termos quadráticos com "
+"cinco fatores."
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "Design (5 factors)"
+msgstr "Planejamento (5 fatores)"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "Runs"
+msgstr "Ensaios"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "Fits the 11-term model?"
+msgstr "Ajusta o modelo de 11 termos?"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "Residual degrees of freedom"
+msgstr "Graus de liberdade residuais"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "Full factorial, :math:`2^5` + 2 centre"
+msgstr "Fatorial completo, :math:`2^5` + 2 centrais"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "no (rank 7)"
+msgstr "não (posto 7)"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "27, reduced model only"
+msgstr "27, só no modelo reduzido"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "Fractional, :math:`2^{5-1}` + 2 centre"
+msgstr "Fracionário, :math:`2^{5-1}` + 2 centrais"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "11, reduced model only"
+msgstr "11, só no modelo reduzido"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "CCD, face-centred"
+msgstr "CCD, de face centrada"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "yes"
+msgstr "sim"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "Box-Behnken"
+msgstr "Box-Behnken"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"Both two-level factorials fail outright, and adding centre points does not rescue them. At two "
+"levels every :math:`x_i^2` column equals 1, and at the centre it equals 0, so all five quadratic "
+"columns are *identical*: the eleven-term model collapses to rank 7 (the intercept, five linear "
+"terms, and a single lumped curvature direction). The centre runs still earn their place, they "
+"supply an estimate of :math:`\\sigma^2`, a few residual degrees of freedom, a check on between-run"
+" drift, and a one-degree-of-freedom test for *overall* curvature, but they cannot tell the five "
+"quadratics apart. That single curvature signal is precisely the cue to augment the factorial with "
+"axial runs, which is how the face-centred composite design in the same table is born. The four "
+"remaining designs are full rank and carry the comparison from here."
+msgstr ""
+"Os dois planejamentos fatoriais em dois níveis não conseguem ajustá-lo, e acrescentar pontos "
+"centrais não resolve o problema. Em dois níveis, toda coluna :math:`x_i^2` é igual a 1, e no "
+"centro é igual a 0, de modo que as cinco colunas quadráticas são *idênticas*: o modelo de onze "
+"termos se reduz a posto 7 (o intercepto, cinco termos lineares e uma única direção conjunta de "
+"curvatura). Os ensaios centrais continuam sendo úteis: fornecem uma estimativa de "
+":math:`\\sigma^2`, alguns graus de liberdade residuais, uma verificação da deriva entre ensaios e "
+"um teste com um grau de liberdade para a curvatura *global*, mas não conseguem distinguir os cinco"
+" termos quadráticos uns dos outros. Esse único sinal de curvatura é precisamente a indicação para "
+"ampliar o planejamento fatorial com ensaios axiais, e é assim que surge o planejamento composto de"
+" face centrada da mesma tabela. Os quatro planejamentos restantes têm posto completo, e a "
+"comparação segue com eles."
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "Power to detect an effect"
+msgstr "Poder para detectar um efeito"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"**Lead with power, because it is what the experiment is for.** The figure below reads off the four"
+" designs' ability to flag a true effect of one noise standard deviation (:math:`\\delta = "
+"\\sigma`) at :math:`\\alpha = 0.05`."
+msgstr ""
+"**Comece pelo poder, porque o experimento serve para isso.** A figura a seguir mostra a capacidade"
+" dos quatro planejamentos de detectar um efeito verdadeiro de um desvio padrão do ruído "
+"(:math:`\\delta = \\sigma`) com :math:`\\alpha = 0.05`."
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"The four response-surface designs are built once here and reused for the table and the FDS panels "
+"that follow. ``process_improve`` builds the Box-Behnken design and the DSD directly, builds the "
+"face-centred CCD on a resolution-V half-fraction cube with ``cube=\"fractional\"`` (the standard "
+"five-factor CCD; the library's default cube is the full factorial), and builds the OMARS design "
+"with ``generate_omars``. We ask it for a twenty-five-run, five-factor member on the main-effects-"
+"and-quadratic model, selected for precision (A-optimality); the definitive screening design is the"
+" minimal member of the same foldover family, and the twenty-four design runs are folded around one"
+" centre run. It has the defining OMARS property, main effects orthogonal to every second-order "
+"term, which the library's ``is_omars`` verifier confirms. This is one member of a large family: "
+"the :ref:`OMARS catalogue <DOE-omars-designs>` holds many twenty-five-run members that place their"
+" runs differently and so score differently on the metrics below, and the generator returns the one"
+" its A-optimality search settles on."
+msgstr ""
+"Os quatro planejamentos de superfície de resposta são construídos aqui uma só vez e reutilizados "
+"na tabela e nos gráficos FDS que vêm depois. O ``process_improve`` constrói diretamente o "
+"planejamento de Box-Behnken e o DSD, constrói o CCD de face centrada sobre um cubo que é uma meia "
+"fração de resolução V com ``cube=\"fractional\"`` (o CCD usual para cinco fatores; o cubo padrão "
+"da biblioteca é o planejamento fatorial completo) e constrói o planejamento OMARS com "
+"``generate_omars``. Pedimos a ele um membro de vinte e cinco ensaios e cinco fatores no modelo de "
+"efeitos principais e termos quadráticos, selecionado pela precisão (A-otimalidade); o planejamento"
+" de triagem definitiva é o membro mínimo da mesma família de planejamentos dobrados, e os vinte e "
+"quatro ensaios do planejamento são dobrados em torno de um ensaio central. Ele tem a propriedade "
+"que define os planejamentos OMARS, efeitos principais ortogonais a todos os termos de segunda "
+"ordem, confirmada pelo verificador ``is_omars`` da biblioteca. Este é um membro de uma família "
+"grande: o :ref:`catálogo OMARS <DOE-omars-designs>` contém muitos membros de vinte e cinco ensaios"
+" que distribuem os seus ensaios de maneira diferente e, portanto, têm valores diferentes nas "
+"métricas a seguir, e o gerador devolve aquele em que termina a sua busca pela A-otimalidade."
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"The designs are not padded with centre runs to equalise the comparison. The Box-Behnken design has"
+" six (the canonical 46-run design is forty design runs plus six centre runs) and the face-centred "
+"CCD has six, against one each for the definitive screening and OMARS designs. Six is more than the"
+" face-centred CCD needs for prediction: :ref:`Montgomery <DOE_references>` (section 11.4.2 of the "
+"eighth edition) gives two or three centre runs as sufficient for that design, and notes that more "
+"are sometimes run to estimate the experimental error. The centre runs set the pure-error degrees "
+"of freedom and steady the prediction variance near the centre of the region. In practice one might"
+" add two or three further centre runs for a firmer estimate of the noise; here each design is held"
+" to the count just given."
+msgstr ""
+"Não se acrescentam ensaios centrais aos planejamentos para igualar a comparação. O planejamento de"
+" Box-Behnken tem seis (o planejamento canônico de 46 ensaios são quarenta ensaios do planejamento "
+"mais seis ensaios centrais) e o CCD de face centrada tem seis, contra um em cada um dos "
+"planejamentos de triagem definitiva e OMARS. Seis é mais do que o CCD de face centrada precisa "
+"para a predição: :ref:`Montgomery <DOE_references>` (seção 11.4.2 da oitava edição) considera dois"
+" ou três ensaios centrais suficientes para esse planejamento e observa que, às vezes, se realizam "
+"mais para estimar o erro experimental. Os ensaios centrais determinam os graus de liberdade do "
+"erro puro e estabilizam a variância de predição perto do centro da região. Na prática, poderiam "
+"ser acrescentados mais dois ou três ensaios centrais para uma estimativa mais firme do ruído; "
+"aqui, cada planejamento é mantido no número que acabamos de dar."
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"One consequence is worth keeping in view when reading the table: the six-versus-one difference in "
+"centre runs is itself part of the contrast, not a controlled-for constant. The extra centre "
+"replication lowers the larger designs' prediction variance near the centre and adds residual "
+"degrees of freedom, so some of that advantage comes from the replication rather than from where "
+"the non-centre points are placed."
+msgstr ""
+"Vale a pena ter em mente uma consequência ao ler a tabela: a diferença de seis para um nos ensaios"
+" centrais faz parte, ela mesma, do contraste; não é uma constante controlada. A replicação "
+"adicional no centro reduz a variância de predição dos planejamentos maiores perto do centro e "
+"acrescenta graus de liberdade residuais, de modo que parte dessa vantagem vem da replicação, e não"
+" de onde estão os pontos não centrais."
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"The power comes from ``evaluate_design``, given the eleven-term model as an explicit formula so "
+"the library scores exactly this model and not the full second-order one:"
+msgstr ""
+"O poder vem de ``evaluate_design``, que recebe o modelo de onze termos como uma fórmula explícita,"
+" para que a biblioteca avalie exatamente esse modelo, e não o modelo de segunda ordem completo:"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"Grouped bars of the power to detect a one-sigma main effect and a one-sigma quadratic effect, for "
+"each of the four response-surface designs"
+msgstr ""
+"Barras agrupadas do poder para detectar um efeito principal de um sigma e um efeito quadrático de "
+"um sigma, para cada um dos quatro planejamentos de superfície de resposta"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"Power to detect a one-sigma main effect and a one-sigma quadratic effect, for the four response-"
+"surface designs on the five-factor model. Power broadly rises with the number of runs, and "
+"curvature is the harder target."
+msgstr ""
+"Poder para detectar um efeito principal de um sigma e um efeito quadrático de um sigma, para os "
+"quatro planejamentos de superfície de resposta no modelo de cinco fatores. Em geral, o poder "
+"aumenta com o número de ensaios, e a curvatura é mais difícil de detectar."
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"The thirteen-run DSD is visibly underpowered: a :math:`0.42` chance on a one-sigma main effect and"
+" only :math:`0.15` on a quadratic of the same size. The run-richer designs all reach :math:`0.96` "
+"or more on main effects, and the Box-Behnken design, the largest at forty-six runs, has the "
+"strongest chance on curvature at :math:`0.82`, with the twenty-five-run OMARS design next at "
+":math:`0.53`. Power broadly rewards the larger designs, though not strictly in run order: on "
+"curvature the twenty-five-run OMARS design is ahead of the thirty-two-run CCD. That is the "
+"practical reading, and exactly what an efficiency score that normalises out the number of runs "
+"would have hidden."
+msgstr ""
+"O DSD de treze ensaios tem um poder claramente insuficiente: uma probabilidade de :math:`0.42` "
+"para um efeito principal de um sigma e de apenas :math:`0.15` para um efeito quadrático do mesmo "
+"tamanho. Os planejamentos com mais ensaios chegam todos a :math:`0.96` ou mais nos efeitos "
+"principais, e o planejamento de Box-Behnken, o maior, com quarenta e seis ensaios, tem a maior "
+"probabilidade para a curvatura, :math:`0.82`, seguido pelo planejamento OMARS de vinte e cinco "
+"ensaios, com :math:`0.53`. Em geral, o poder favorece os planejamentos maiores, embora não "
+"estritamente na ordem do número de ensaios: na curvatura, o planejamento OMARS de vinte e cinco "
+"ensaios fica à frente do CCD de trinta e dois ensaios. Essa é a leitura prática, e exatamente o "
+"que uma medida de eficiência que normaliza pelo número de ensaios teria escondido."
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"One caveat in the definitive screening design's favour, since its numbers look stark. A DSD is "
+"built on an assumption of effect sparsity, not for this nearly saturated eleven-term fit, which "
+"leaves two residual degrees of freedom: its design intent (Jones and Nachtsheim, 2011) is to "
+"project onto the few factors that turn out to be active and estimate their quadratics cleanly, "
+"rather than to test all five quadratics at once on thirteen runs. Held to the full model here it "
+"is being asked for more than it was built to give; the comparison keeps it on the same model as "
+"the others to make that trade-off visible, not to mark it a poor design."
+msgstr ""
+"Uma ressalva a favor do planejamento de triagem definitiva, já que os seus números parecem muito "
+"baixos. Um DSD se baseia em uma suposição de esparsidade dos efeitos e não foi feito para este "
+"ajuste quase saturado de onze termos, que deixa dois graus de liberdade residuais: o seu propósito"
+" (Jones e Nachtsheim, 2011) é projetar-se sobre os poucos fatores que se mostrarem ativos e "
+"estimar com clareza os seus termos quadráticos, e não testar todos os cinco termos quadráticos de "
+"uma vez com treze ensaios. Aqui, com o modelo completo, pede-se a ele mais do que aquilo para que "
+"foi construído; a comparação o mantém no mesmo modelo que os outros para tornar visível esse "
+"compromisso, não para classificá-lo como um planejamento ruim."
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "Quality metrics for the four designs"
+msgstr "Métricas de qualidade dos quatro planejamentos"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "Quality metrics for the four response-surface designs (five factors)."
+msgstr "Métricas de qualidade dos quatro planejamentos de superfície de resposta (cinco fatores)."
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "Metric (arrow shows the preferred direction)"
+msgstr "Métrica (a seta mostra a direção preferida)"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ":math:`\\uparrow` Power, main effect at :math:`\\delta = \\sigma`"
+msgstr ":math:`\\uparrow` Poder, efeito principal com :math:`\\delta = \\sigma`"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "0.97"
+msgstr "0,97"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "0.98"
+msgstr "0,98"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "0.96"
+msgstr "0,96"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "0.42"
+msgstr "0,42"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ":math:`\\uparrow` Power, quadratic at :math:`\\delta = \\sigma`"
+msgstr ":math:`\\uparrow` Poder, efeito quadrático com :math:`\\delta = \\sigma`"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "0.82"
+msgstr "0,82"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "0.32"
+msgstr "0,32"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "0.53"
+msgstr "0,53"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "0.15"
+msgstr "0,15"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ":math:`\\downarrow` Average prediction variance, :math:`\\sigma^2` units"
+msgstr ":math:`\\downarrow` Variância de predição média, em unidades de :math:`\\sigma^2`"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "0.18"
+msgstr "0,18"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "0.31"
+msgstr "0,31"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "0.29"
+msgstr "0,29"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "0.71"
+msgstr "0,71"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ":math:`\\downarrow` Maximum prediction variance, :math:`\\sigma^2` units"
+msgstr ":math:`\\downarrow` Variância de predição máxima, em unidades de :math:`\\sigma^2`"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "0.84"
+msgstr "0,84"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "0.80"
+msgstr "0,80"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "1.07"
+msgstr "1,07"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ":math:`\\downarrow` Maximum scaled prediction variance :math:`G`"
+msgstr ":math:`\\downarrow` Variância de predição escalonada máxima :math:`G`"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "38.8"
+msgstr "38,8"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "25.5"
+msgstr "25,5"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "13.2"
+msgstr "13,2"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "13.9"
+msgstr "13,9"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ":math:`\\downarrow` Summed coefficient variance :math:`A`"
+msgstr ":math:`\\downarrow` Soma das variâncias dos coeficientes :math:`A`"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "1.05"
+msgstr "1,05"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "2.39"
+msgstr "2,39"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "1.61"
+msgstr "1,61"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "3.70"
+msgstr "3,70"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ":math:`\\uparrow\\ E`, smallest eigenvalue of :math:`\\mathbf{X}^T\\mathbf{X}`"
+msgstr ":math:`\\uparrow\\ E`, menor autovalor de :math:`\\mathbf{X}^T\\mathbf{X}`"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "2.54"
+msgstr "2,54"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "2.00"
+msgstr "2,00"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "2.64"
+msgstr "2,64"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "0.85"
+msgstr "0,85"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ":math:`\\downarrow` Maximum :math:`|r|` among model terms"
+msgstr ":math:`\\downarrow` Máximo de :math:`|r|` entre os termos do modelo"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "0.75"
+msgstr "0,75"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "0.13"
+msgstr "0,13"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ":math:`\\downarrow` Maximum VIF"
+msgstr ":math:`\\downarrow` VIF máximo"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "1.20"
+msgstr "1,20"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "3.20"
+msgstr "3,20"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "1.21"
+msgstr "1,21"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ":math:`\\downarrow` Maximum alias :math:`|\\mathbf{A}|`, omitted interactions"
+msgstr ":math:`\\downarrow` Alias máximo :math:`|\\mathbf{A}|`, interações omitidas"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "0.00"
+msgstr "0,00"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "0.77"
+msgstr "0,77"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "1.09"
+msgstr "1,09"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ":math:`\\uparrow` D-optimal information :math:`|\\mathbf{X}^T\\mathbf{X}|^{1/p}`"
+msgstr ":math:`\\uparrow` Informação D-ótima :math:`|\\mathbf{X}^T\\mathbf{X}|^{1/p}`"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "14.0"
+msgstr "14,0"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "8.97"
+msgstr "8,97"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "10.0"
+msgstr "10,0"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "5.19"
+msgstr "5,19"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ":math:`\\uparrow` D-efficiency, per run (explained below the table)"
+msgstr ":math:`\\uparrow` D-eficiência, por ensaio (explicada abaixo da tabela)"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "30.5%"
+msgstr "30,5%"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "28.0%"
+msgstr "28,0%"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "40.1%"
+msgstr "40,1%"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "39.9%"
+msgstr "39,9%"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"Let's focus on the last row first. Recall what D-efficiency measures: it takes the determinant of "
+"the information matrix :math:`\\mathbf{X}^T\\mathbf{X}`, raises it to the power :math:`1/p` to put"
+" it on a per-coefficient scale, and then divides by the run count :math:`N`, reported as a "
+"percentage. Dividing by :math:`N` measures information *per experiment*, not total information, "
+"and that single normalisation flips the ranking. One more point on the scale: for this absolute "
+"percentage, 100% would be a hypothetical orthogonal design (:math:`|\\mathbf{X}^T\\mathbf{X}| = "
+"N^p`), not the D-optimal design. That ceiling is out of reach for a model with pure-quadratic "
+"terms on the coded cube, since the squared columns cannot be made orthogonal to the intercept, "
+"which is why even the strongest designs here sit near 30 to 40%. (A separate *relative* "
+"D-efficiency convention instead takes the D-optimal design as 100%, so it is worth checking which "
+"one a given package reports.)"
+msgstr ""
+"Vejamos primeiro a última linha. Lembre-se do que a D-eficiência mede: ela toma o determinante da "
+"matriz de informação :math:`\\mathbf{X}^T\\mathbf{X}`, eleva-o à potência :math:`1/p` para colocá-"
+"lo em uma escala por coeficiente e depois o divide pelo número de ensaios :math:`N`, expresso como"
+" porcentagem. Dividir por :math:`N` mede a informação *por experimento*, não a informação total, e"
+" essa única normalização inverte a classificação. Mais uma observação sobre a escala: nesta "
+"porcentagem absoluta, 100% seria um planejamento ortogonal hipotético "
+"(:math:`|\\mathbf{X}^T\\mathbf{X}| = N^p`), não o planejamento D-ótimo. Esse máximo está fora do "
+"alcance de um modelo com termos quadráticos puros no cubo codificado, pois as colunas ao quadrado "
+"não podem ser tornadas ortogonais ao intercepto; é por isso que mesmo os planejamentos com os "
+"maiores valores aqui ficam perto de 30 a 40%. (Uma outra convenção, a da D-eficiência *relativa*, "
+"toma o planejamento D-ótimo como 100%, portanto vale a pena verificar qual das duas um determinado"
+" programa informa.)"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"A small example shows the two conventions side by side, on three factors of its own: a face-"
+"centred central composite design with one centre run, and a D-optimal design with the same fifteen"
+" runs, both for the full quadratic model. With equal run counts, the relative D-efficiency of one "
+"design against the other is the ratio of their absolute D-efficiencies."
+msgstr ""
+"Um pequeno exemplo mostra as duas convenções lado a lado, com três fatores próprios: um "
+"planejamento composto central de face centrada com um ensaio central e um planejamento D-ótimo com"
+" os mesmos quinze ensaios, ambos para o modelo quadrático completo. Com números de ensaios iguais,"
+" a D-eficiência relativa de um planejamento em relação ao outro é a razão entre as suas "
+"D-eficiências absolutas."
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"On the absolute scale both designs sit near 45%, because no quadratic design on the cube reaches "
+"the orthogonal ceiling. On the relative scale the composite design reaches 97.3% of the best "
+"design that fifteen runs allow for this model. The absolute number compares designs on a fixed "
+"scale that no quadratic design attains; the relative number says how much a different choice of "
+"the same number of runs could gain."
+msgstr ""
+"Na escala absoluta, os dois planejamentos ficam perto de 45%, porque nenhum planejamento "
+"quadrático no cubo atinge o máximo ortogonal. Na escala relativa, o planejamento composto chega a "
+"97,3% do melhor planejamento que quinze ensaios permitem para este modelo. O número absoluto "
+"compara os planejamentos em uma escala fixa cujo máximo nenhum planejamento quadrático atinge; o "
+"número relativo diz quanto outra escolha do mesmo número de ensaios poderia ganhar."
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"The two D rows make this concrete. The **unscaled** D-optimal information "
+":math:`|\\mathbf{X}^T\\mathbf{X}|^{1/p}` puts the Box-Behnken design highest at :math:`14.0` and "
+"the thirteen-run DSD lowest at :math:`5.19`, the ranking the real-unit rows broadly agree on. "
+"Divide that same determinant through by the run count and the row directly beneath it tells a "
+"different story: per-run D-efficiency puts the twenty-five-run OMARS and the thirteen-run DSD "
+"highest, at :math:`40.1\\,\\%` and :math:`39.9\\,\\%`, ahead of the forty-six-run Box-Behnken at "
+":math:`30.5\\,\\%`. The number is not wrong; it is answering a different question. Dividing by the"
+" run count measures information per experiment, so a design that spends few experiments scores "
+"well on this row even when, like the DSD, it carries the least total information and the weakest "
+"power. Scaled prediction variance carries the same concern, and for the same reason it has been "
+"questioned in the design literature (Anderson-Cook, Borror and Montgomery, 2009, and its published"
+" discussion; Goos and Núñez Ares, 2025)."
+msgstr ""
+"As duas linhas D tornam isso concreto. A informação D-ótima **não escalonada** "
+":math:`|\\mathbf{X}^T\\mathbf{X}|^{1/p}` coloca o planejamento de Box-Behnken como o mais alto, "
+"com :math:`14.0`, e o DSD de treze ensaios como o mais baixo, com :math:`5.19`, a classificação "
+"com que as linhas em unidades reais concordam de modo geral. Divida esse mesmo determinante pelo "
+"número de ensaios, e a linha logo abaixo dá outra leitura: a D-eficiência por ensaio coloca o "
+"OMARS de vinte e cinco ensaios e o DSD de treze ensaios nas posições mais altas, com "
+":math:`40.1\\,\\%` e :math:`39.9\\,\\%`, à frente do Box-Behnken de quarenta e seis ensaios, com "
+":math:`30.5\\,\\%`. O número não está errado; ele responde a outra pergunta. Dividir pelo número "
+"de ensaios mede a informação por experimento, de modo que um planejamento que gasta poucos "
+"experimentos obtém um bom valor nesta linha mesmo quando, como o DSD, contém a menor informação "
+"total e tem o menor poder. A variância de predição escalonada levanta a mesma preocupação e, pelo "
+"mesmo motivo, foi questionada na literatura sobre planejamentos (Anderson-Cook, Borror e "
+"Montgomery, 2009, e a sua discussão publicada; Goos e Núñez Ares, 2025)."
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"The quantities in real units, the average **unscaled prediction variance** in :math:`\\sigma^2`, "
+"the summed coefficient variance :math:`A`, and the power on curvature, all favour the larger Box-"
+"Behnken design, which is the reading that matches what the experiments can actually deliver."
+msgstr ""
+"As quantidades em unidades reais, isto é, a **variância de predição não escalonada** média em "
+":math:`\\sigma^2`, a soma das variâncias dos coeficientes :math:`A` e o poder para a curvatura, "
+"favorecem todas o planejamento de Box-Behnken, que é maior, e essa é a leitura que corresponde ao "
+"que os experimentos podem de fato oferecer."
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"The two maximum-variance rows are maxima over the whole cube, searched for as in the :ref:`running"
+" comparison <DOE-worst-case-search>`: for three of these designs the maximum sits inside a face of"
+" the cube, where neither the sample nor the vertices land."
+msgstr ""
+"As duas linhas de variância máxima são máximos em todo o cubo, buscados como na :ref:`comparação "
+"anterior <DOE-worst-case-search>`: para três desses planejamentos, o máximo fica dentro de uma "
+"face do cubo, onde não caem nem a amostra nem os vértices."
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"The two rows report the worst case under each scaling, and they disagree most for the designs at "
+"the extremes of run count. In real :math:`\\sigma^2` units the thirteen-run DSD has the highest "
+"maximum (:math:`1.07`), the worst single-point prediction at the bench, while the OMARS design has"
+" the lowest (:math:`0.53`). The scaled maximum :math:`G`, which multiplies the worst-case variance"
+" by the run count, moves the DSD from worst to nearly best: it sits at :math:`13.9`, just above "
+"the OMARS design's :math:`13.2`, while the forty-six-run Box-Behnken, with a moderate unscaled "
+"maximum of :math:`0.84`, has the highest :math:`G` at :math:`38.8`. The reversal for the DSD and "
+"the Box-Behnken is the same per-run normalisation seen in the two D rows: information is divided "
+"by the run count and variance is multiplied by it, and either way the scaling rewards the design "
+"that spends fewer experiments. Read the unscaled maximum for the variance obtained at the bench, "
+"and the scaled :math:`G` to compare worst cases per experiment."
+msgstr ""
+"As duas linhas informam o pior caso em cada escala, e discordam mais nos planejamentos com os "
+"números de ensaios extremos. Em unidades reais de :math:`\\sigma^2`, o DSD de treze ensaios tem o "
+"maior máximo (:math:`1.07`), a pior predição em um único ponto no laboratório, enquanto o "
+"planejamento OMARS tem o menor (:math:`0.53`). O máximo escalonado :math:`G`, que multiplica a "
+"variância do pior caso pelo número de ensaios, leva o DSD de pior a quase melhor: ele fica em "
+":math:`13.9`, logo acima dos :math:`13.2` do planejamento OMARS, enquanto o Box-Behnken de "
+"quarenta e seis ensaios, com um máximo não escalonado moderado de :math:`0.84`, tem o maior "
+":math:`G`, com :math:`38.8`. A inversão entre o DSD e o Box-Behnken é a mesma normalização por "
+"ensaio vista nas duas linhas D: a informação é dividida pelo número de ensaios e a variância é "
+"multiplicada por ele e, nos dois casos, a escala favorece o planejamento que gasta menos "
+"experimentos. Leia o máximo não escalonado para conhecer a variância obtida no laboratório, e o "
+":math:`G` escalonado para comparar os piores casos por experimento."
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "Aliasing from the omitted interactions"
+msgstr "Alias devidos às interações omitidas"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"The alias row makes the cost of the reduced model explicit. The model fits no two-factor "
+"interactions, so any that are present bias the coefficients we keep, by the :ref:`alias matrix "
+"<DOE-alias-bias>`. The Box-Behnken and composite designs hold that bias at zero on this model "
+"(:math:`|\\mathbf{A}| = 0`): their quadratics are balanced against the omitted interactions, so a "
+"present interaction leaves the fitted coefficients untouched. The definitive screening and OMARS "
+"designs instead protect the main effects, whose alias is zero, but let a present interaction shift"
+" a quadratic by up to :math:`0.77` times the interaction's coefficient here for the OMARS design "
+"and :math:`1.09` times for the definitive screening design, and the intercept by up to "
+":math:`0.70` and :math:`0.43` times. Whether that matters is a question about the system rather "
+"than the design: it is the price of setting the interactions aside, and it is why a follow-up "
+"design is run once a screening study has flagged the active factors."
+msgstr ""
+"A linha do alias torna explícito o custo do modelo reduzido. O modelo não ajusta nenhuma interação"
+" de dois fatores, de modo que as que estiverem presentes introduzem um viés nos coeficientes que "
+"mantemos, de acordo com a :ref:`matriz de alias <DOE-alias-bias>`. Os planejamentos de Box-Behnken"
+" e composto mantêm esse viés em zero neste modelo (:math:`|\\mathbf{A}| = 0`): os seus termos "
+"quadráticos estão balanceados em relação às interações omitidas, de modo que uma interação "
+"presente não altera os coeficientes ajustados. Os planejamentos de triagem definitiva e OMARS, por"
+" sua vez, protegem os efeitos principais, cujo alias é zero, mas permitem que uma interação "
+"presente desloque um termo quadrático em até :math:`0.77` vez o coeficiente da interação, aqui, no"
+" planejamento OMARS, e em até :math:`1.09` vez no planejamento de triagem definitiva, e o "
+"intercepto em até :math:`0.70` e :math:`0.43` vez. Se isso importa é uma pergunta sobre o sistema,"
+" não sobre o planejamento: é o preço de deixar as interações de lado, e é por isso que se realiza "
+"um planejamento de acompanhamento depois que um estudo de triagem identificou os fatores ativos."
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"The pattern is easier to see than to tabulate. The figure below shows the absolute alias matrix "
+"for each design as a heatmap, the eleven fitted terms down the rows and the ten omitted two-factor"
+" interactions across the columns:"
+msgstr ""
+"O padrão é mais fácil de ver do que de pôr em uma tabela. A figura a seguir mostra a matriz de "
+"alias em valor absoluto de cada planejamento como um mapa de calor, com os onze termos ajustados "
+"nas linhas e as dez interações de dois fatores omitidas nas colunas:"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "Absolute alias-matrix heatmaps for the four candidate designs"
+msgstr "Mapas de calor da matriz de alias em valor absoluto para os quatro planejamentos candidatos"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"Absolute alias matrix :math:`|\\mathbf{A}|` for the four designs (rows: the eleven fitted terms; "
+"columns: the ten omitted two-factor interactions). The Box-Behnken and composite designs hold "
+"every entry at zero on this model; the OMARS and definitive screening designs keep the main-effect"
+" rows at zero and carry the bias on the intercept and quadratic rows, up to :math:`0.77` and "
+":math:`1.09` respectively, both on a quadratic."
+msgstr ""
+"Matriz de alias em valor absoluto :math:`|\\mathbf{A}|` dos quatro planejamentos (linhas: os onze "
+"termos ajustados; colunas: as dez interações de dois fatores omitidas). Os planejamentos de Box-"
+"Behnken e composto mantêm todos os elementos em zero neste modelo; os planejamentos OMARS e de "
+"triagem definitiva mantêm em zero as linhas dos efeitos principais e concentram o viés nas linhas "
+"do intercepto e dos termos quadráticos, até :math:`0.77` e :math:`1.09`, respectivamente, ambos em"
+" um termo quadrático."
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"The same entanglement can also be shown as a correlation, which has no direction. The figure below"
+" shows the absolute correlation among the twenty model-effect columns, in three blocks separated "
+"by lines: the five main effects, the five quadratics, and the ten two-factor interactions the "
+"model leaves out. Pearson correlation centres each column, so the quadratics' positive mean does "
+"not inflate the values:"
+msgstr ""
+"A mesma mistura também pode ser mostrada como uma correlação, que não tem direção. A figura a "
+"seguir mostra a correlação em valor absoluto entre as vinte colunas de efeitos, em três blocos "
+"separados por linhas: os cinco efeitos principais, os cinco termos quadráticos e as dez interações"
+" de dois fatores que o modelo deixa de fora. A correlação de Pearson centra cada coluna, de modo "
+"que a média positiva dos termos quadráticos não infla os valores:"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "Absolute correlation colour maps among model-effect columns for the four designs"
+msgstr ""
+"Mapas de cores da correlação em valor absoluto entre as colunas de efeitos dos quatro "
+"planejamentos"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"Absolute correlation among the twenty model-effect columns, in three blocks (the main effects, the"
+" quadratics, and the two-factor interactions the model omits), separated by lines. The main-effect"
+" block is orthogonal to everything for every design. The main-effect and quadratic blocks are the "
+"fitted terms, so their worst off-diagonal is the table's maximum :math:`|r|` row (:math:`0.15`, "
+":math:`0.75`, :math:`0.31`, :math:`0.13`); the stronger correlations, :math:`0.83` for the OMARS "
+"design and :math:`0.50` for the definitive screening design, sit in the blocks that involve the "
+"omitted interactions, the same aliasing the matrix above measures."
+msgstr ""
+"Correlação em valor absoluto entre as vinte colunas de efeitos, em três blocos (os efeitos "
+"principais, os termos quadráticos e as interações de dois fatores que o modelo omite), separados "
+"por linhas. O bloco dos efeitos principais é ortogonal a tudo em todos os planejamentos. Os blocos"
+" dos efeitos principais e dos termos quadráticos são os termos ajustados, portanto o seu maior "
+"valor fora da diagonal é a linha do máximo de :math:`|r|` da tabela (:math:`0.15`, :math:`0.75`, "
+":math:`0.31`, :math:`0.13`); as correlações mais fortes, :math:`0.83` no planejamento OMARS e "
+":math:`0.50` no planejamento de triagem definitiva, estão nos blocos que envolvem as interações "
+"omitidas, os mesmos alias que a matriz acima mede."
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "What the table compares"
+msgstr "O que a tabela compara"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"It is worth being clear about what the table compares. The model is already settled: we have "
+"committed to the eleven-term main-effects-plus-quadratics model and are comparing point-placement "
+"strategies, the designs, for estimating its coefficients and predicting from it. The criteria "
+"split along exactly that line. For *estimation*, the determinant criterion :math:`D` (unscaled and"
+" per run) and the summed coefficient variance :math:`A` summarise the whole parameter set, and "
+":math:`E`-optimality adds the worst single coefficient direction, the smallest eigenvalue of "
+":math:`\\mathbf{X}^T\\mathbf{X}`. It is the coefficient-space counterpart to the maximum "
+"prediction variance; like :math:`A` and the prediction rows it places the DSD clearly last "
+"(:math:`E = 0.85`), though at the top it ranks the OMARS design marginally above the Box-Behnken "
+"(:math:`2.64` versus :math:`2.54`). For *prediction*, the average and maximum prediction variance "
+"are the working analogues of :math:`I`- and :math:`G`-optimality. A model-discrimination criterion"
+" such as :math:`T`-optimality has no place here: it is defined only against a second, rival model,"
+" measuring the lack of fit of one against the other, so once a single model is settled there is no"
+" rival curve to be far from."
+msgstr ""
+"Vale a pena deixar claro o que a tabela compara. O modelo já está decidido: adotamos o modelo de "
+"onze termos, com efeitos principais e termos quadráticos, e comparamos estratégias de "
+"posicionamento dos pontos, isto é, os planejamentos, para estimar os seus coeficientes e fazer "
+"predições com ele. Os critérios se dividem exatamente dessa forma. Para a *estimação*, o critério "
+"do determinante :math:`D` (não escalonado e por ensaio) e a soma das variâncias dos coeficientes "
+":math:`A` resumem todo o conjunto de parâmetros, e a :math:`E`-otimalidade acrescenta a pior "
+"direção individual dos coeficientes, o menor autovalor de :math:`\\mathbf{X}^T\\mathbf{X}`. Ela é,"
+" no espaço dos coeficientes, a contrapartida da variância de predição máxima; como :math:`A` e as "
+"linhas de predição, coloca o DSD claramente em último lugar (:math:`E = 0.85`), embora no topo "
+"coloque o planejamento OMARS ligeiramente acima do Box-Behnken (:math:`2.64` contra :math:`2.54`)."
+" Para a *predição*, a variância de predição média e a máxima são, na prática, os análogos da "
+":math:`I`-otimalidade e da :math:`G`-otimalidade. Um critério de discriminação entre modelos, como"
+" a :math:`T`-otimalidade, não tem lugar aqui: ele só é definido em relação a um segundo modelo, "
+"rival, e mede a falta de ajuste de um em relação ao outro; portanto, uma vez decidido um único "
+"modelo, não há curva rival da qual se afastar."
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"Two design-specific cautions sit alongside this. The composite design here is **face-centred** "
+"(axial runs at :math:`\\pm 1`) so that it stays on the same :math:`[-1, 1]` region as the others; "
+"a rotatable CCD would place those runs at :math:`\\pm 2`, scoring much better only by quietly "
+"spending experiments on a region twice as wide, which is not a fair comparison and explains the "
+"face-centred design's weaker curvature precision (its :math:`|r| = 0.75` and VIF of :math:`3.20`)."
+" And the families overlap: a face-centred composite design built on a resolution-V fraction is "
+"itself a strong OMARS design (its two-factor interactions are orthogonal to one another and to the"
+" quadratic effects), while a definitive screening design is a special case within the OMARS "
+"family, so think of these as a spectrum."
+msgstr ""
+"Duas observações sobre planejamentos específicos acompanham isso. O planejamento composto aqui é "
+"**de face centrada** (ensaios axiais em :math:`\\pm 1`), para que fique na mesma região "
+":math:`[-1, 1]` que os outros; um CCD rotacionável colocaria esses ensaios em :math:`\\pm 2` e "
+"obteria valores muito melhores apenas por gastar experimentos em uma região duas vezes mais larga,"
+" o que não é uma comparação justa e explica a menor precisão da curvatura do planejamento de face "
+"centrada (o seu :math:`|r| = 0.75` e o VIF de :math:`3.20`). Além disso, as famílias se sobrepõem:"
+" um planejamento composto de face centrada construído sobre uma fração de resolução V é, ele "
+"próprio, um planejamento OMARS forte (as suas interações de dois fatores são ortogonais entre si e"
+" aos efeitos quadráticos), enquanto um planejamento de triagem definitiva é um caso especial "
+"dentro da família OMARS; portanto, pense neles como um espectro."
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "Two views of prediction variance"
+msgstr "Duas visões da variância de predição"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"The two views of prediction variance are worth seeing side by side, because the scaling by run "
+"count is exactly what leaves out the cost of running too few experiments."
+msgstr ""
+"Vale a pena ver lado a lado as duas visões da variância de predição, porque a escala pelo número "
+"de ensaios é exatamente o que deixa de fora o custo de realizar poucos experimentos."
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"Reusing the four designs and the ``fds`` helper, the two panels are the same curves on the two "
+"scales:"
+msgstr ""
+"Reutilizando os quatro planejamentos e a função auxiliar ``fds``, os dois gráficos mostram as "
+"mesmas curvas nas duas escalas:"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"Two panels of fraction-of-design-space curves for the four response-surface designs: prediction "
+"variance scaled by the run count on the left, unscaled on the right"
+msgstr ""
+"Dois gráficos com curvas da fração do espaço de planejamento para os quatro planejamentos de "
+"superfície de resposta: à esquerda, a variância de predição escalonada pelo número de ensaios; à "
+"direita, a não escalonada"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"FDS curves for the four response-surface designs, scaled (left) and unscaled (right). Scaling by "
+"the run count lowers the small DSD's curve; in real :math:`\\sigma^2` units the DSD curve is the "
+"highest and the larger Box-Behnken design's is the lowest over most of the region."
+msgstr ""
+"Curvas FDS dos quatro planejamentos de superfície de resposta, escalonadas (à esquerda) e não "
+"escalonadas (à direita). O escalonamento pelo número de ensaios abaixa a curva do DSD, que é "
+"pequeno; em unidades reais de :math:`\\sigma^2`, a curva do DSD é a mais alta, e a do planejamento"
+" de Box-Behnken, que é maior, é a mais baixa na maior parte da região."
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"Within either panel the rule from before still holds: a low and flat curve is what you want, and "
+"the right tail shows the worst case the sample found. The two panels differ only in how they put "
+"the designs on a common footing. The left panel is scaled, normalised by the number of runs, so it"
+" compares the designs per experiment; on that footing the thirteen-run DSD curve sits among the "
+"rest rather than far above them, and the lowest right tail belongs to the OMARS design. The "
+"table's :math:`G`, the maximum over the whole cube, puts it at :math:`13.2`, with the DSD just "
+"behind at :math:`13.9`. The right panel is unscaled, in real :math:`\\sigma^2` units, so it "
+"compares the variance actually obtained at the bench; there the DSD curve is the highest and the "
+"forty-six-run Box-Behnken the lowest over most of the region. The two views answer different "
+"questions, and they diverge because adding runs lowers the variance you obtain while leaving the "
+"per-run figure roughly fixed."
+msgstr ""
+"Em cada um dos gráficos, a regra anterior continua valendo: o que se quer é uma curva baixa e "
+"plana, e a cauda direita mostra o pior caso que a amostra encontrou. Os dois gráficos diferem "
+"apenas em como colocam os planejamentos em uma base comum. O gráfico da esquerda é escalonado, "
+"normalizado pelo número de ensaios, de modo que compara os planejamentos por experimento; nessa "
+"base, a curva do DSD de treze ensaios fica entre as demais, e não muito acima delas, e a cauda "
+"direita mais baixa é a do planejamento OMARS. O :math:`G` da tabela, o máximo em todo o cubo, dá a"
+" ele o valor :math:`13.2`, com o DSD logo atrás, com :math:`13.9`. O gráfico da direita é não "
+"escalonado, em unidades reais de :math:`\\sigma^2`, de modo que compara a variância efetivamente "
+"obtida no laboratório; ali, a curva do DSD é a mais alta e a do Box-Behnken de quarenta e seis "
+"ensaios, a mais baixa na maior parte da região. As duas visões respondem a perguntas diferentes, e"
+" divergem porque acrescentar ensaios diminui a variância obtida, mas deixa o valor por ensaio "
+"aproximadamente fixo."
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "A checklist for choosing among designs"
+msgstr "Uma lista de verificação para escolher entre planejamentos"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "Let the purpose of the experiment set the priorities."
+msgstr "Deixe que o propósito do experimento defina as prioridades."
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"**Screening** (which factors and effects matter): prioritise the power to detect a main effect, "
+"keep the correlations among any terms you might promote into the model low, and insist on a few "
+"residual degrees of freedom so that you can actually test significance. A saturated design with "
+"zero residual degrees of freedom fits its own data exactly and leaves *nothing* to estimate "
+":math:`\\sigma^2` with: no standard errors, no :math:`t`- or :math:`F`-tests, no power. Favour "
+"D-optimality here."
+msgstr ""
+"**Triagem** (quais fatores e efeitos importam): dê prioridade ao poder para detectar um efeito "
+"principal, mantenha baixas as correlações entre os termos que talvez venham a entrar no modelo e "
+"exija alguns graus de liberdade residuais, para que seja de fato possível testar a significância. "
+"Um planejamento saturado, com zero graus de liberdade residuais, ajusta exatamente os seus "
+"próprios dados e não deixa *nada* com que estimar :math:`\\sigma^2`: não há erros padrão, nem "
+"testes :math:`t` ou :math:`F`, nem poder. Aqui, prefira a D-otimalidade."
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"**Optimization / response surfaces** (map the surface and find the optimum): lead with the FDS "
+"plot and I-optimality (the average prediction variance over the region), then quadratic "
+"estimability, then how the design behaves when projected onto the subset of factors that turn out "
+"to be active. Favour a design whose FDS curve is low and flat."
+msgstr ""
+"**Otimização / superfícies de resposta** (mapear a superfície e encontrar o ótimo): comece pelo "
+"gráfico FDS e pela I-otimalidade (a variância de predição média na região), depois a "
+"estimabilidade dos termos quadráticos e depois o comportamento do planejamento quando projetado no"
+" subconjunto de fatores que se mostrarem ativos. Prefira um planejamento cuja curva FDS seja baixa"
+" e plana."
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"Two rules of thumb close the loop. First, use **D for estimation and I for prediction**; they "
+"frequently disagree, so choose by what you will actually do with the model. Second, **compare "
+"D-efficiency only between designs of the same number of runs**: across different run counts it "
+"gives the larger design no credit for its extra runs, so a small design can score as high as a "
+"large one that estimates and predicts more precisely. Judge larger-versus-smaller on the "
+"quantities that carry real units: average coefficient variance, prediction variance, power, and "
+"the number of residual degrees of freedom."
+msgstr ""
+"Duas regras práticas encerram o assunto. Primeiro, use **D para a estimação e I para a predição**;"
+" com frequência elas discordam, portanto escolha de acordo com o que você realmente fará com o "
+"modelo. Segundo, **compare a D-eficiência somente entre planejamentos com o mesmo número de "
+"ensaios**: entre números de ensaios diferentes, ela não dá ao planejamento maior nenhum crédito "
+"pelos seus ensaios adicionais, de modo que um planejamento pequeno pode ter um valor tão alto "
+"quanto um grande que estima e prediz com mais precisão. Para comparar um planejamento maior com um"
+" menor, use as quantidades que têm unidades reais: a variância média dos coeficientes, a variância"
+" de predição, o poder e o número de graus de liberdade residuais."
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"Read the whole comparison as an illustration of the process, not as a ranking of the design "
+"families. The table orders these particular designs on one model and one region; it is not a claim"
+" that a family is best. That is clearest for the OMARS row: the catalogue holds many OMARS designs"
+" for five factors, of different run sizes and aliasing trade-offs, and the twenty-five-run design "
+"here is just the one the generator's A-optimality search returns, so its numbers describe that "
+"member rather than OMARS designs as a class. Change the member, the model, or the region and the "
+"rows shift. What carries from one study to the next is the method, building the information matrix"
+" and reading precision, separability, bias, and power from it."
+msgstr ""
+"Leia toda a comparação como uma ilustração do procedimento, não como uma classificação das "
+"famílias de planejamentos. A tabela ordena estes planejamentos em particular, em um modelo e em "
+"uma região; ela não afirma que uma família seja a melhor. Isso fica mais claro na linha do OMARS: "
+"o catálogo contém muitos planejamentos OMARS para cinco fatores, com diferentes números de ensaios"
+" e compromissos de alias, e o planejamento de vinte e cinco ensaios usado aqui é apenas o que a "
+"busca pela A-otimalidade do gerador devolve, de modo que os seus números descrevem esse membro, e "
+"não os planejamentos OMARS como classe. Mude o membro, o modelo ou a região, e as linhas mudam. O "
+"que passa de um estudo para o seguinte é o método: construir a matriz de informação e ler nela a "
+"precisão, a separabilidade, o viés e o poder."
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"`Factorial <https://factori.al/>`__, the designed-experiments app, builds this kind of comparison "
+"in the browser for other factors and models: it generates each design the factor count allows and "
+"reports the :ref:`nine measures <DOE-omars-metric-choice>`, with FDS curves and correlation colour"
+" maps."
+msgstr ""
+"O `Factorial <https://factori.al/>`__, o aplicativo de planejamento de experimentos, constrói esse"
+" tipo de comparação no navegador para outros fatores e modelos: ele gera cada planejamento que o "
+"número de fatores permite e informa as :ref:`nove medidas <DOE-omars-metric-choice>`, com curvas "
+"FDS e mapas de cores das correlações."
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "**Readings**"
+msgstr "**Leituras**"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"Box, Hunter and Hunter, *Statistics for Experimenters*, 2nd edition, for the factorial and "
+"response-surface groundwork."
+msgstr ""
+"Box, Hunter e Hunter, *Statistics for Experimenters*, 2ª edição, para os fundamentos dos "
+"planejamentos fatoriais e das superfícies de resposta."
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"Myers, Montgomery and Anderson-Cook, *Response Surface Methodology*, for prediction variance, the "
+"scaled prediction variance, and FDS plots."
+msgstr ""
+"Myers, Montgomery e Anderson-Cook, *Response Surface Methodology*, para a variância de predição, a"
+" variância de predição escalonada e os gráficos FDS."
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"Anderson-Cook, Borror and Montgomery, \"Response surface design evaluation and comparison\", "
+"*Journal of Statistical Planning and Inference*, **139**, 629--641, 2009 "
+"(`doi:10.1016/j.jspi.2008.04.004 <https://doi.org/10.1016/j.jspi.2008.04.004>`__), and its "
+"published discussion, for the fraction-of-design-space comparison and the case for judging designs"
+" on prediction variance."
+msgstr ""
+"Anderson-Cook, Borror e Montgomery, \"Response surface design evaluation and comparison\", "
+"*Journal of Statistical Planning and Inference*, **139**, 629--641, 2009 "
+"(`doi:10.1016/j.jspi.2008.04.004 <https://doi.org/10.1016/j.jspi.2008.04.004>`__), e a sua "
+"discussão publicada, para a comparação com base na fração do espaço de planejamento e os "
+"argumentos para avaliar os planejamentos pela variância de predição."
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"Goos and Núñez Ares, \"Response to Letter to the Editor\", *Technometrics*, **67**, 189--191, 2025"
+" (`doi:10.1080/00401706.2024.2379849 <https://doi.org/10.1080/00401706.2024.2379849>`__), on why "
+"absolute efficiencies and scaled prediction variance mislead when designs differ in run size, and "
+"why power and unscaled prediction variance are the comparisons that hold up."
+msgstr ""
+"Goos e Núñez Ares, \"Response to Letter to the Editor\", *Technometrics*, **67**, 189--191, 2025 "
+"(`doi:10.1080/00401706.2024.2379849 <https://doi.org/10.1080/00401706.2024.2379849>`__), sobre por"
+" que as eficiências absolutas e a variância de predição escalonada enganam quando os planejamentos"
+" têm números de ensaios diferentes, e por que o poder e a variância de predição não escalonada são"
+" as comparações que continuam válidas."
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"Goos and Jones, *Optimal Design of Experiments: A Case Study Approach*, for the information-matrix"
+" view of the optimality criteria."
+msgstr ""
+"Goos e Jones, *Optimal Design of Experiments: A Case Study Approach*, para a visão dos critérios "
+"de otimalidade a partir da matriz de informação."
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"Jones and Nachtsheim, \"A Class of Three-Level Designs for Definitive Screening in the Presence of"
+" Second-Order Effects\", *Journal of Quality Technology*, **43**, 1--15, 2011 "
+"(`doi:10.1080/00224065.2011.11917841 <https://doi.org/10.1080/00224065.2011.11917841>`__), for the"
+" effect-sparsity and projection rationale behind definitive screening designs."
+msgstr ""
+"Jones e Nachtsheim, \"A Class of Three-Level Designs for Definitive Screening in the Presence of "
+"Second-Order Effects\", *Journal of Quality Technology*, **43**, 1--15, 2011 "
+"(`doi:10.1080/00224065.2011.11917841 <https://doi.org/10.1080/00224065.2011.11917841>`__), para a "
+"justificativa dos planejamentos de triagem definitiva com base na esparsidade dos efeitos e na "
+"projeção."
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"Núñez Ares and Goos, \"Enumeration and Multicriteria Selection of Orthogonal Minimally Aliased "
+"Response Surface Designs\", *Technometrics*, **62**, 21--36, 2020 "
+"(`doi:10.1080/00401706.2018.1549103 <https://doi.org/10.1080/00401706.2018.1549103>`__), and the "
+"review by Goos, \"OMARS designs for factor screening and response surface experimentation in one "
+"step: A review\", *WIREs Computational Statistics*, **17**, e70018, 2025 (`doi:10.1002/wics.70018 "
+"<https://doi.org/10.1002/wics.70018>`__), for the OMARS family used in the comparison above."
+msgstr ""
+"Núñez Ares e Goos, \"Enumeration and Multicriteria Selection of Orthogonal Minimally Aliased "
+"Response Surface Designs\", *Technometrics*, **62**, 21--36, 2020 "
+"(`doi:10.1080/00401706.2018.1549103 <https://doi.org/10.1080/00401706.2018.1549103>`__), e a "
+"revisão de Goos, \"OMARS designs for factor screening and response surface experimentation in one "
+"step: A review\", *WIREs Computational Statistics*, **17**, e70018, 2025 (`doi:10.1002/wics.70018 "
+"<https://doi.org/10.1002/wics.70018>`__), para a família OMARS usada na comparação acima."

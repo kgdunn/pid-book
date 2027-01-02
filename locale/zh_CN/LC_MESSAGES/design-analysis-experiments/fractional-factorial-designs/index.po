@@ -1,0 +1,85 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: design-analysis-experiments/fractional-factorial-designs/index.rst
+msgid "Generators, defining-relationships, and blocking"
+msgstr "生成元、定义关系与划分区组"
+
+#: design-analysis-experiments/fractional-factorial-designs/index.rst
+msgid "Fractional factorial designs"
+msgstr "部分析因设计"
+
+#: design-analysis-experiments/fractional-factorial-designs/index.rst
+msgid ""
+"When there are many factors that we have identified as being potentially important, then the "
+":math:`2^k` runs required for a full factorial can quickly become large and too costly to "
+"implement."
+msgstr "当我们确定有许多因子都可能重要时，完全析因设计所需的 :math:`2^k` 次实验很快就会变得很多，实施起来成本过高。"
+
+#: design-analysis-experiments/fractional-factorial-designs/index.rst
+msgid ""
+"For example, you are responsible for a cell-culture bioreactor at a pharmaceutical company and "
+"there is a drive to minimize the production of an inhibiting by-product. Variables thought to be "
+"related with this by-product are: two types of **T** = temperature profile (:math:`T_{-}`: a slow "
+"ramp over time or :math:`T_{+}` a fast initial ramp then constant temperature), the **D** = "
+"dissolved oxygen at a low and high level, the **A** = agitation rate at a slow and faster speed, "
+"**P** = pH at a low and high level, and two blends of **S** = substrate type. These five factors, "
+"at two levels, require :math:`2^5 = 32` runs. It would take almost a year to collect the data at "
+"all the combinations of **T**, **D**, **A**, **P** and **S** if each experiment requires 10 days "
+"(typical in this industry), and if parallel reactors are not available."
+msgstr ""
+"例如，您在一家制药公司负责一台细胞培养生物反应器，公司希望尽量减少一种具有抑制作用的副产物的生成。被认为与这种副产物有关的变量有：\\ **T** = 温度曲线，共两种（\\ "
+":math:`T_{-}`\\ ：随时间缓慢升温；\\ :math:`T_{+}`\\ ：起初快速升温，然后保持恒温）；\\ **D** = 溶解氧，分低水平和高水平；\\ **A** = "
+"搅拌速率，分较慢和较快；\\ **P** = pH，分低水平和高水平；\\ **S** = 底物类型，共两种混合物。这五个因子各取两个水平，需要 :math:`2^5 = 32` "
+"次实验。如果每次实验需要 10 天（这在该行业中很典型），而且没有可以并行使用的反应器，那么收集 **T**\\ 、\\ **D**\\ 、\\ **A**\\ 、\\ **P** 和 **S**"
+" 所有组合的数据几乎需要一年时间。"
+
+#: design-analysis-experiments/fractional-factorial-designs/index.rst
+msgid ""
+"Furthermore, we are probably interested in only the 5 main effects and 10 two-factor interactions "
+"(2fi). The remaining 10 three-factor interactions, 5 four-factor interactions, a single five-"
+"factor interaction are likely not too important either, at least initially. A full factorial would"
+" estimate 32 effects, even if we are likely only interested in at most 16 of them (5 main effects "
+"+ 10 of the 2fi's + 1 intercept)."
+msgstr ""
+"此外，我们感兴趣的很可能只是 5 个主效应和 10 个二因子交互作用（2fi，\\ *two-factor interaction*\\ ）。其余的 10 个三因子交互作用、5 "
+"个四因子交互作用和一个五因子交互作用很可能也不太重要，至少在开始阶段如此。完全析因设计会估计 32 个效应，而我们感兴趣的很可能最多只有其中的 16 个（5 个主效应 + 10 个 2fi + 1"
+" 个截距）。"
+
+#: design-analysis-experiments/fractional-factorial-designs/index.rst
+msgid ""
+"Running a half fraction, or quarter fraction, of the full set will allow us to estimate the main "
+"effects and two-factor interactions (2fi) in many cases, at the expense of *confounding* the "
+"higher interactions. [We will explain exactly what is meant by that term *confounding* later on, "
+"but for now you can interpret it as 'confused with']."
+msgstr ""
+"在许多情况下，只做全部实验的半分式或四分之一分式，就可以估计主效应和二因子交互作用（2fi），代价是高阶交互作用会发生\\ **混杂**\\ （\\ *confounding*\\ "
+"）。（后面会准确解释“混杂”这一术语的含义，目前您可以把它理解为“与……混淆在一起”。）"
+
+#: design-analysis-experiments/fractional-factorial-designs/index.rst
+msgid ""
+"For many real systems it is the main effects that are mostly of interest, and at most two-factor "
+"interactions. Three-factor interactions are active much less often than main effects and two-"
+"factor interactions, and are seldom of practical significance. As such, we are willing to let "
+"these interactions be confounded (confused) with other effects."
+msgstr ""
+"对于许多实际系统，我们最关心的是主效应，最多再加上二因子交互作用。与主效应和二因子交互作用相比，三因子交互作用活跃的情况要少得多，而且很少具有实际意义。因此，我们愿意让这些交互作用与其他效应混杂（混淆）在一起。"
+
+#: design-analysis-experiments/fractional-factorial-designs/index.rst
+msgid ""
+"So let's move into this section where we show how to construct and analyze these "
+":index:`fractional factorials <pair: fractional factorial; experiments>`, which are tremendously "
+"useful when :index:`screening <pair: screening designs; experiments>` many variables - especially "
+"for a first-pass at experimenting on a new system. They are used when you, as the experimenter, "
+"suspect that you have more factors on your list than are actually needed. Which ones can you "
+"eliminate?"
+msgstr ""
+"本节将说明如何构造和分析这些\\ :index:`部分析因设计 <pair: fractional factorial; experiments>`\\ 。在\\ :index:`筛选 "
+"<pair: screening designs; experiments>`\\ "
+"许多变量时，它们非常有用，尤其是在对一个新系统进行第一轮实验时。当您作为实验者，怀疑自己列出的因子多于实际需要的因子时，就可以使用这类设计。哪些因子可以排除呢？"

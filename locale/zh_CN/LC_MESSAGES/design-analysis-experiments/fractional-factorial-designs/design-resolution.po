@@ -1,0 +1,252 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: design-analysis-experiments/fractional-factorial-designs/design-resolution.rst
+msgid "Design resolution"
+msgstr "设计的分辨度"
+
+#: design-analysis-experiments/fractional-factorial-designs/design-resolution.rst
+msgid ""
+"The :index:`resolution <pair: design resolution; experiments>` of a design is given by the length "
+"of the shortest word in the defining relation. We normally write the resolution as a subscript to "
+"the factorial design using Roman numerals. Some examples:"
+msgstr ""
+"设计的\\ :index:`分辨度 <pair: design resolution; experiments>`\\ "
+"由定义关系中最短的字的长度给出。分辨度通常用罗马数字写成析因设计的下标。例如："
+
+#: design-analysis-experiments/fractional-factorial-designs/design-resolution.rst
+msgid ""
+"The :math:`2^{7-4}` *example 1* in the previous section had  the shortest word of 3 characters, so"
+" this would be called a :math:`2^{7-4}_\\text{III}` design. Main effects were confounded with "
+"2-factor interactions in that example."
+msgstr ""
+"上一节\\ **示例 1** 的 :math:`2^{7-4}` 设计，最短的字有 3 个字母，因此称为 :math:`2^{7-4}_\\text{III}` 设计。在该示例中，主效应与 2 "
+"因子交互作用混杂。"
+
+#: design-analysis-experiments/fractional-factorial-designs/design-resolution.rst
+msgid ""
+"The :math:`2^{8-4}` *example 2* had the shortest word of 4 characters, so this would be a "
+":math:`2^{8-4}_\\text{IV}` design. Main effects were confounded with 3-factor interactions."
+msgstr "**示例 2** 的 :math:`2^{8-4}` 设计，最短的字有 4 个字母，因此是 :math:`2^{8-4}_\\text{IV}` 设计。主效应与 3 因子交互作用混杂。"
+
+#: design-analysis-experiments/fractional-factorial-designs/design-resolution.rst
+msgid ""
+"Finally, imagine the case of :math:`2^{5-1}`, in other words a half-fraction design. The first "
+"four factors are written in the standard factorial way, but the fifth factor is generated from **E"
+" = ABCD**. So its defining relation is  **I = ABCDE**, where the shortest word, not counting the "
+"intercept, is 5 characters - it is a :math:`2^{5-1}_{\\text{V}}` design. You can verify for "
+"yourself that main effects will be confounded with 4-factor interactions in this design."
+msgstr ""
+"最后，设想 :math:`2^{5-1}` 的情况，也就是半分式设计。前四个因子按标准的析因方式写出，第五个因子则由 **E = ABCD** 生成。因此，其定义关系为 **I = "
+"ABCDE**\\ ，其中最短的字（不计截距）有 5 个字母，所以它是 :math:`2^{5-1}_{\\text{V}}` 设计。您可以自己验证，在该设计中主效应将与 4 因子交互作用混杂。"
+
+#: design-analysis-experiments/fractional-factorial-designs/design-resolution.rst
+msgid ""
+"You can consider the resolution of a design to be an indication of how clearly the effects can be "
+"separated in a design. The higher the resolution, the lower the degree of confounding: this is "
+"desirable. Within reason, always aim for a higher resolution design given your experimental "
+"budget, but also accept a lower resolution, at least initially, in order to test for more factors."
+" We will discuss this further in the section on :ref:`screening designs <DOE-saturated-screening-"
+"designs>`."
+msgstr ""
+"可以把设计的分辨度看作一个指标，它表示设计中的各个效应能够被分开的清晰程度。分辨度越高，混杂程度越低，这正是我们所希望的。在合理的范围内，应始终在实验预算允许时争取较高的分辨度；但也可以接受较低的分辨度，至少在开始阶段如此，以便检验更多的因子。我们将在\\"
+" :ref:`筛选设计 <DOE-saturated-screening-designs>`\\ 一节中进一步讨论这一点。"
+
+#: design-analysis-experiments/fractional-factorial-designs/design-resolution.rst
+msgid ""
+"You can interpret the resolution index as follows: let main effects = 1, two-factor interactions ="
+" 2, three-factor interactions = 3, *etc*. Then subtract this number from the resolution index to "
+"show how that effect is aliased. Consider a resolution IV design, since :math:`4-1=3`, it "
+"indicates that main effects are aliased with 3fi, but not with two-factor interactions; and "
+":math:`4-2 = 2` indicates that 2fi are aliased with each other. Here is a summary:"
+msgstr ""
+"分辨度的数值可以这样理解：令主效应 = 1，二因子交互作用 = 2，三因子交互作用 = 3，依此类推。然后用分辨度的数值减去这个数，就可以知道该效应与哪类效应互为别名。以分辨度为 IV "
+"的设计为例：由于 :math:`4-1=3`\\ ，主效应与 3fi（三因子交互作用）互为别名，但与二因子交互作用不互为别名；而 :math:`4-2 = 2` 表示各个 "
+"2fi（二因子交互作用）之间互为别名。总结如下："
+
+#: design-analysis-experiments/fractional-factorial-designs/design-resolution.rst
+msgid "Resolution III designs: are good for screening"
+msgstr "分辨度为 III 的设计：适合筛选"
+
+#: design-analysis-experiments/fractional-factorial-designs/design-resolution.rst
+msgid ""
+"Are excellent for initial screening: to separate out the important factors from the many potential"
+" factors. To identify important variables that can be studied in the next experiments."
+msgstr "非常适合初步筛选：从许多可能的因子中分离出重要的因子，找出可以在后续实验中研究的重要变量。"
+
+#: design-analysis-experiments/fractional-factorial-designs/design-resolution.rst
+msgid "Main effects are not confounded with each other."
+msgstr "各主效应之间不混杂。"
+
+#: design-analysis-experiments/fractional-factorial-designs/design-resolution.rst
+msgid "Main effects are aliased with two-factor interactions (:math:`3 - 1 = 2`)."
+msgstr "主效应与二因子交互作用互为别名（\\ :math:`3 - 1 = 2`\\ ）。"
+
+#: design-analysis-experiments/fractional-factorial-designs/design-resolution.rst
+msgid "Two-factor interactions are aliased with main effects (:math:`3 - 2 = 1`)."
+msgstr "二因子交互作用与主效应互为别名（\\ :math:`3 - 2 = 1`\\ ）。"
+
+#: design-analysis-experiments/fractional-factorial-designs/design-resolution.rst
+msgid "Resolution IV designs: are good for characterizing"
+msgstr "分辨度为 IV 的设计：适合表征"
+
+#: design-analysis-experiments/fractional-factorial-designs/design-resolution.rst
+msgid ""
+"Most useful for characterizing (learning about and understanding) a system, both the main effects "
+"and the interactions, since:"
+msgstr "最适合用来表征（了解和理解）一个系统，包括主效应和交互作用，因为："
+
+#: design-analysis-experiments/fractional-factorial-designs/design-resolution.rst
+msgid ""
+"Interactions are very interesting in many systems, since they go beyond just the main effects and "
+"can improve your process even more (or sometimes take away from it too!)."
+msgstr "在许多系统中，交互作用很值得关注，因为它们提供了主效应之外的东西，可以使过程得到进一步的改进（有时也会使过程变差！）。"
+
+#: design-analysis-experiments/fractional-factorial-designs/design-resolution.rst
+msgid "Main effects are not aliased with two-factor interactions either (:math:`4-1=3`)."
+msgstr "主效应与二因子交互作用也不互为别名（\\ :math:`4-1=3`\\ ）。"
+
+#: design-analysis-experiments/fractional-factorial-designs/design-resolution.rst
+msgid "Main effects are aliased with three-factor interactions though (:math:`4-1=3`)."
+msgstr "不过，主效应与三因子交互作用互为别名（\\ :math:`4-1=3`\\ ）。"
+
+#: design-analysis-experiments/fractional-factorial-designs/design-resolution.rst
+msgid "Two-factor interactions are still aliased with each other though (:math:`4-2=2`)."
+msgstr "不过，二因子交互作用彼此之间仍然互为别名（\\ :math:`4-2=2`\\ ）。"
+
+#: design-analysis-experiments/fractional-factorial-designs/design-resolution.rst
+msgid "Resolution V designs: are good for optimizing"
+msgstr "分辨度为 V 的设计：适合优化"
+
+#: design-analysis-experiments/fractional-factorial-designs/design-resolution.rst
+msgid ""
+"For optimizing a process, learning about complex effects, and developing high-accuracy predictive "
+"models, since:"
+msgstr "用于优化过程、了解复杂的效应以及建立高精度的预测模型，因为："
+
+#: design-analysis-experiments/fractional-factorial-designs/design-resolution.rst
+msgid "Main effects are not aliased with two-factor interactions."
+msgstr "主效应与二因子交互作用不互为别名。"
+
+#: design-analysis-experiments/fractional-factorial-designs/design-resolution.rst
+msgid "Two-factor interactions are not aliased with each other either."
+msgstr "二因子交互作用彼此之间也不互为别名。"
+
+#: design-analysis-experiments/fractional-factorial-designs/design-resolution.rst
+msgid "But two-factor interactions are aliased with three-factor interactions (:math:`5-2=3`)."
+msgstr "但是，二因子交互作用与三因子交互作用互为别名（\\ :math:`5-2=3`\\ ）。"
+
+#: design-analysis-experiments/fractional-factorial-designs/design-resolution.rst
+msgid ""
+"The above guidance about using resolution IV and V designs for characterization and optimization "
+"is fairly general - there are many cases where a satisfactory optimization can be performed with a"
+" resolution IV experiment. A two-level design of any resolution cannot estimate the squared terms,"
+" so locating an optimum on a curved surface needs the second-order designs of the :ref:`response "
+"surface section <DOE_central_composite_designs>`."
+msgstr ""
+"以上关于用分辨度为 IV 和 V 的设计进行表征和优化的指导是相当笼统的：在许多情况下，用分辨度为 IV "
+"的实验就可以完成令人满意的优化。无论分辨度是多少，二水平设计都无法估计平方项，因此，要在弯曲的曲面上找到最优点，需要使用\\ :ref:`响应曲面一节 "
+"<DOE_central_composite_designs>`\\ 中的二阶设计。"
+
+#: design-analysis-experiments/fractional-factorial-designs/design-resolution.rst
+msgid ""
+":ref:`Plackett-Burman designs <kg-plackett-burman>` are another two-level screening family. "
+":ref:`Definitive screening designs <DOE-definitive-screening-designs>` use three levels, so they "
+"screen and also detect curvature. The :ref:`central composite <DOE_central_composite_designs>` and"
+" :ref:`Box-Behnken <DOE-box-behnken-designs>` designs, which fit the full quadratic model, are "
+"covered with response surface methods."
+msgstr ""
+":ref:`Plackett-Burman 设计 <kg-plackett-burman>`\\ 是另一类二水平筛选设计。\\ :ref:`确定性筛选设计 <DOE-definitive-"
+"screening-designs>`\\ 使用三个水平，因此既能筛选，也能检测弯曲。\\ :ref:`中心复合设计 <DOE_central_composite_designs>`\\ 和 "
+":ref:`Box-Behnken 设计 <DOE-box-behnken-designs>`\\ 可以拟合完整的二次模型，将与响应曲面方法一起介绍。"
+
+#: design-analysis-experiments/fractional-factorial-designs/design-resolution.rst
+msgid ""
+"You can use the following table to visualize the trade-off between design resolution, the number "
+"of factors (:math:`k`), the number of runs required, and the aliasing pattern. The table is "
+"adapted from the text by  Box, Hunter and Hunter (2nd edition, p 272), and (1st edition, p 410)."
+msgstr ""
+"您可以用下表直观地了解设计分辨度、因子个数（\\ :math:`k`\\ ）、所需实验次数与别名模式之间的权衡。该表改编自 Box、Hunter 和 Hunter 的著作（第 2 版第 272 "
+"页，第 1 版第 410 页）。"
+
+#: design-analysis-experiments/fractional-factorial-designs/design-resolution.rst
+msgid ""
+"A table of two-level designs, with the number of factors, k, from 3 to 9 in the columns and the "
+"number of runs, 4, 8, 16, 32 and 64, in the rows. Arrows mark increasing cost down the rows, and "
+"increasing information about additional factors, with lower resolution and greater aliasing, along"
+" the columns. With 4 runs: 3 factors in a resolution III half fraction, C = AB. With 8 runs: 3 "
+"factors in a full factorial; 4 factors at resolution IV, D = ABC; 5 factors at resolution III, D ="
+" AB and E = AC; 6 factors at resolution III, adding F = BC; 7 factors at resolution III, adding G "
+"= ABC. With 16 runs: 3 factors twice over; 4 factors in a full factorial; 5 factors at resolution "
+"V, E = ABCD; 6 factors at resolution IV, E = ABC and F = ABD; 7 factors at resolution IV, adding G"
+" = ACD; 8 factors at resolution IV, adding H = BCD; 9 factors at resolution III. With 32 runs: 5 "
+"factors in a full factorial; 6 factors at resolution VI, F = ABCDE; 7 factors at resolution IV, F "
+"= ABC and G = ABDE; 8 factors at resolution IV, F = ABC, G = ABD and H = ACDE; 9 factors at "
+"resolution IV. With 64 runs: 6 factors in a full factorial; 7 factors at resolution VII, G = "
+"ABCDEF; 8 factors at resolution V, G = ABCD and H = ABEF; 9 factors at resolution IV. Each "
+"generator can take a plus or a minus sign."
+msgstr ""
+"二水平设计表，各列为因子个数 k，从 3 到 9；各行为实验次数 4、8、16、32 和 64。箭头表示：沿行向下，成本增加；横向逐列前进，可以获得更多因子的信息，但分辨度降低，别名增多。4 "
+"次实验时：3 个因子为分辨度 III 的半分式设计，C = AB。8 次实验时：3 个因子为完全析因设计；4 个因子的分辨度为 IV，D = ABC；5 个因子的分辨度为 III，D = AB，E"
+" = AC；6 个因子的分辨度为 III，再加上 F = BC；7 个因子的分辨度为 III，再加上 G = ABC。16 次实验时：3 个因子，整个设计做两遍；4 个因子为完全析因设计；5 "
+"个因子的分辨度为 V，E = ABCD；6 个因子的分辨度为 IV，E = ABC，F = ABD；7 个因子的分辨度为 IV，再加上 G = ACD；8 个因子的分辨度为 IV，再加上 H = "
+"BCD；9 个因子的分辨度为 III。32 次实验时：5 个因子为完全析因设计；6 个因子的分辨度为 VI，F = ABCDE；7 个因子的分辨度为 IV，F = ABC，G = ABDE；8 "
+"个因子的分辨度为 IV，F = ABC，G = ABD，H = ACDE；9 个因子的分辨度为 IV。64 次实验时：6 个因子为完全析因设计；7 个因子的分辨度为 VII，G = "
+"ABCDEF；8 个因子的分辨度为 V，G = ABCD，H = ABEF；9 个因子的分辨度为 IV。每个生成元都可以取正号或负号。"
+
+#: design-analysis-experiments/fractional-factorial-designs/design-resolution.rst
+msgid ""
+"With :ref:`the code below <DOE-trade-off-table-in-code>`, ``process_improve`` gives the trade-off "
+"for up to 50 factors in 64 or 128 runs. From 256 runs up, a cell with 12 factors or more shows "
+"``?``, because the minimum-aberration generators for it are not stored."
+msgstr ""
+"使用\\ :ref:`下面的代码 <DOE-trade-off-table-in-code>`\\ ，\\ ``process_improve`` 可以给出 64 次或 128 次实验、最多 50"
+" 个因子的权衡情况。从 256 次实验开始，因子数为 12 个或更多的单元格显示 ``?``\\ ，因为没有存储相应的最小低阶混杂（\\ *minimum aberration*\\ ）生成元。"
+
+#: design-analysis-experiments/fractional-factorial-designs/design-resolution.rst
+msgid "Generating the trade-off table"
+msgstr "生成权衡表"
+
+#: design-analysis-experiments/fractional-factorial-designs/design-resolution.rst
+msgid ""
+"The table is also computed, rather than read off the page, by ``process_improve``. The generators "
+"in each cell are those of the *minimum-aberration* design: for each candidate set of generators "
+"the defining relation is worked out, the lengths of its words are counted, and the set that has "
+"the fewest short words is kept. Where there are too many candidate sets to score, the design comes"
+" from a stored table, checked against the published minimum-aberration designs. The cells agree "
+"with :ref:`the printed table <DOE_design_trade_off_BHH_272>`."
+msgstr ""
+"该表不仅可以从书页上查阅，也可以由 ``process_improve`` 计算得到。每个单元格中的生成元来自\\ **最小低阶混杂**\\ "
+"设计：对每一组候选生成元，求出其定义关系，统计其中各个字的长度，并保留短字最少的那一组。如果候选组太多，无法逐一评分，则设计取自一张已存储的表，该表已与已发表的最小低阶混杂设计核对过。各单元格与\\"
+" :ref:`印刷的表格 <DOE_design_trade_off_BHH_272>`\\ 一致。"
+
+#: design-analysis-experiments/fractional-factorial-designs/design-resolution.rst
+msgid ""
+"Two things follow from having the table as code rather than as an image. The first is that it can "
+"be widened past the edge of a printed page: ``trade_off_table(runs=(8, 16, 32), factors=range(3, "
+"12))`` carries it out to eleven factors. The second is that a single cell can be asked for its "
+"details, which the image can only summarise as a resolution:"
+msgstr ""
+"这张表是代码而不是图像，由此带来两点。第一，它可以扩展到印刷页面的边界之外：\\ ``trade_off_table(runs=(8, 16, 32), factors=range(3, "
+"12))`` 可以把它扩展到十一个因子。第二，可以查询单个单元格的详细信息，而图像只能把它概括为一个分辨度："
+
+#: design-analysis-experiments/fractional-factorial-designs/design-resolution.rst
+msgid ""
+"Read those two alias chains against the resolution. This is a :math:`2^{7-3}_\\text{IV}` design, "
+"so :math:`4 - 1 = 3` says the main effect **A** is aliased with three-factor interactions and not "
+"with any two-factor interaction, which is what the report prints; and :math:`4 - 2 = 2` says the "
+"two-factor interactions are aliased with each other, which is why the chain for **AB** opens with "
+"**CE** and **DF**. Passing ``display=False`` returns the same information as an object whose "
+"fields (``label``, ``resolution``, ``generators``, ``defining_relation``, ``aliases``) can be read"
+" in code."
+msgstr ""
+"请对照分辨度来看这两条别名链。这是一个 :math:`2^{7-3}_\\text{IV}` 设计，因此 :math:`4 - 1 = 3` 说明主效应 **A** "
+"与三因子交互作用互为别名，而不与任何二因子交互作用互为别名，这正是报告所打印的内容；\\ :math:`4 - 2 = 2` 说明二因子交互作用彼此互为别名，这就是 **AB** 的别名链以 "
+"**CE** 和 **DF** 开头的原因。传入 ``display=False`` 会把同样的信息作为一个对象返回，该对象的各个字段（\\ ``label``\\ 、\\ "
+"``resolution``\\ 、\\ ``generators``\\ 、\\ ``defining_relation``\\ 、\\ ``aliases``\\ ）可以在代码中读取。"

@@ -1,0 +1,131 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: design-analysis-experiments/fractional-factorial-designs/half-fractions.rst
+msgid "Half fractions"
+msgstr "半分の一部実施"
+
+#: design-analysis-experiments/fractional-factorial-designs/half-fractions.rst
+msgid ""
+"A half fraction has :math:`\\frac{1}{2}2^k = 2^{k-1}` runs. But which half of the runs do we omit?"
+" Let's use an example of a :math:`2^3` full factorial which has 8 experiments. The half-fraction "
+"would have 4 runs. Since 4 runs can be represented by a :math:`2^2` factorial, we start by writing"
+" down the usual :math:`2^2` factorial for any 2 factors (we will use **A** and **B** in this "
+"example, but you can use any 2 factors). Now create the :math:`3^\\text{rd}` factor as the product"
+" of the first two, **C** = **AB**."
+msgstr ""
+"半分の一部実施では、実験は :math:`\\frac{1}{2}2^k = 2^{k-1}` 回です。では、どの半分の実験を省けばよいのでしょうか。8 回の実験からなる :math:`2^3` "
+"完全要因計画を例に考えます。半分の一部実施では、実験は 4 回になります。4 回の実験は :math:`2^2` 要因計画で表せるので、まず、任意の 2 因子について通常の :math:`2^2`"
+" 要因計画を書き出します（この例では **A** と **B** を使いますが、どの 2 因子でもかまいません）。次に、三番目（\\ :math:`3^\\text{rd}`\\ "
+"）の因子を、最初の二つの因子の積 **C** = **AB** として作ります。"
+
+#: design-analysis-experiments/fractional-factorial-designs/half-fractions.rst
+msgid "Experiment"
+msgstr "実験"
+
+#: design-analysis-experiments/fractional-factorial-designs/half-fractions.rst
+msgid ""
+"So this is our half-factorial designed experiment in 3 factors, but it only requires 4 experiments"
+" as shown by the open points in the figure. The experiments given by the solid points are not run."
+msgstr "これが 3 因子の半分の一部実施要因計画です。必要な実験は、図の白丸で示した 4 回だけです。黒丸で示した実験は行いません。"
+
+#: design-analysis-experiments/fractional-factorial-designs/half-fractions.rst
+msgid "Cube showing the four runs of a half-fraction in three factors"
+msgstr "三因子の半分の一部実施における四回の実験を示す立方体"
+
+#: design-analysis-experiments/fractional-factorial-designs/half-fractions.rst
+msgid ""
+"What have we lost by running only half of the full factorial? Let's write out the full design and "
+"matrix of all interactions, then construct the :math:`\\mathbf{X}` matrix for the least squares "
+"model."
+msgstr ""
+"完全要因計画の半分しか実施しないことで、何が失われるのでしょうか。計画全体とすべての交互作用の行列を書き出し、最小二乗モデルの行列 :math:`\\mathbf{X}` を作ってみましょう。"
+
+#: design-analysis-experiments/fractional-factorial-designs/half-fractions.rst
+msgid "Intercept"
+msgstr "切片"
+
+#: design-analysis-experiments/fractional-factorial-designs/half-fractions.rst
+msgid ""
+"Before even constructing the :math:`\\mathbf{X}`-matrix, you can see that **A=BC**, and that "
+"**B=AC** and **C=AB** (this last association was intentional), and intercept **I=ABC**."
+msgstr ""
+"行列 :math:`\\mathbf{X}` を作る前でも、\\ **A=BC**\\ 、\\ **B=AC**\\ 、\\ **C=AB**\\ "
+"（最後の関係は意図的に決めたものです）、そして切片について **I=ABC** であることが分かります。"
+
+#: design-analysis-experiments/fractional-factorial-designs/half-fractions.rst
+msgid "The least squares model would be:"
+msgstr "最小二乗モデルは次のようになります。"
+
+#: design-analysis-experiments/fractional-factorial-designs/half-fractions.rst
+msgid ""
+"The :math:`\\mathbf{X}` matrix is not :ref:`orthogonal <DOE_orthogonality>` anymore, because one "
+"or more columns are exactly identical to another column, also known as :index:`collinearity`. "
+"Notice that 4 of the columns are the same as the other 4: we have perfect collinearity between 4 "
+"pairs of columns. Also note this system is underdetermined as there are more unknowns than "
+"equations."
+msgstr ""
+"行列 :math:`\\mathbf{X}` は、もはや\\ :ref:`直交 <DOE_orthogonality>`\\ "
+"していません。一つ以上の列が、別の列とまったく同じだからです。これは\\ :index:`共線性 <collinearity>`\\ とも呼ばれます。4 本の列がほかの 4 "
+"本の列と同じであることに注目してください。つまり、4 組の列の間に完全な共線性があります。また、未知数の数が式の数より多いので、この連立方程式は劣決定です。"
+
+#: design-analysis-experiments/fractional-factorial-designs/half-fractions.rst
+msgid ""
+"For these reasons the least squares model cannot be solved by inverting the "
+":math:`\\mathbf{X}^T\\mathbf{X}` matrix. Prove it to yourself by using this code:"
+msgstr "このため、行列 :math:`\\mathbf{X}^T\\mathbf{X}` の逆行列を使って最小二乗モデルを解くことはできません。次のコードで確かめてみてください。"
+
+#: design-analysis-experiments/fractional-factorial-designs/half-fractions.rst
+msgid ""
+"To resolve this problem we can reformulate the model to obtain independent columns, grouping "
+"together the columns which are identical. There are now 4 equations and 4 unknowns:"
+msgstr "この問題を解決するには、同じ列どうしをまとめてモデルを書き直し、互いに独立な列にします。これで、式が 4 本、未知数が 4 個になります。"
+
+#: design-analysis-experiments/fractional-factorial-designs/half-fractions.rst
+msgid ""
+"Writing it this way clearly shows how the main effects and two-factor interactions are "
+"*confounded*."
+msgstr "このように書くと、主効果と二因子交互作用がどのように\\ **交絡**\\ （\\ *confounded*\\ ）しているかがよく分かります。"
+
+#: design-analysis-experiments/fractional-factorial-designs/half-fractions.rst
+msgid ""
+":math:`b_A + b_{BC} = \\widehat{\\beta}_A \\rightarrow` **A + BC** : this implies the fitted "
+"coefficient :math:`\\widehat{\\beta}_A` estimates the sum of the **A** main effect and the **BC** "
+"interaction"
+msgstr ""
+":math:`b_A + b_{BC} = \\widehat{\\beta}_A \\rightarrow` **A + BC**\\ ：これは、当てはめで得た係数 "
+":math:`\\widehat{\\beta}_A` が、\\ **A** の主効果と **BC** 交互作用の和を推定していることを意味します"
+
+#: design-analysis-experiments/fractional-factorial-designs/half-fractions.rst
+msgid ""
+"It means we cannot separate, for example, the effect of the **BC** interaction from the main "
+"effect of **A**: the least-squares coefficient is a sum of both these effects. Similarly for the "
+"other pairs. This is why we say the factor **A** is :index:`confounded` with the two-factor "
+"interaction **BC**. Factor **B** is confounded with **AC**, and factor **C** is confounded with "
+"**AB**. Also the intercept is not a pure estimate of the intercept; it is confounded with the "
+"3-factor interaction **ABC**."
+msgstr ""
+"たとえば、\\ **BC** 交互作用の効果と **A** の主効果を分離することはできません。最小二乗の係数は、この二つの効果の和だからです。ほかの組についても同様です。そのため、因子 "
+"**A** は二因子交互作用 **BC** と\\ :index:`交絡している <confounded>`\\ と言います。因子 **B** は **AC** と、因子 **C** は "
+"**AB** と交絡しています。また、切片も純粋な切片の推定値ではなく、3 因子交互作用 **ABC** と交絡しています。"
+
+#: design-analysis-experiments/fractional-factorial-designs/half-fractions.rst
+msgid ""
+"This is what we have lost by running a half-fraction: the benefit of doing fewer experiments is "
+"paid by the price of confounding within the factors we estimate."
+msgstr "これが、半分の一部実施によって失われるものです。実験回数が少なくて済む代わりに、推定する因子の間に交絡が生じます。"
+
+#: design-analysis-experiments/fractional-factorial-designs/half-fractions.rst
+msgid ""
+"We introduce the terminology that **A** is an :index:`alias <pair: aliasing; experiments>` for "
+"**BC**, similarly that **B** is an alias for **AC**, *etc*, because we cannot separate these "
+"aliased effects."
+msgstr ""
+"ここで、\\ **A** は **BC** の\\ :index:`別名 <pair: aliasing; experiments>`\\ である、という用語を導入します。同様に、\\ **B**"
+" は **AC** の別名である、などと言います。別名の関係にあるこれらの効果は、分離できないからです。"

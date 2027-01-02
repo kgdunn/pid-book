@@ -1,0 +1,208 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst
+msgid "Analysis by least squares modelling"
+msgstr "최소제곱 모형화를 이용한 분석"
+
+#: design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst
+msgid ""
+"Let's review the :ref:`original system (the one with little interaction) <DOE-two-level-"
+"factorials>` and analyze the experimental data using a least squares model. We represent the "
+"original data here, with the baseline conditions:"
+msgstr ""
+":ref:`원래의 시스템(교호작용이 거의 없는 시스템) <DOE-two-level-factorials>`\\ 을 다시 살펴보고, 최소제곱 모형을 사용하여 실험 데이터를 분석해 "
+"봅시다. 원래의 데이터를 기준 조건과 함께 다시 나타내면 다음과 같습니다."
+
+#: design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst
+msgid "Experiment"
+msgstr "실험"
+
+#: design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst
+msgid "Baseline"
+msgstr "기준점"
+
+#: design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst
+msgid ""
+":factorial:`conversion`, the designed-experiments app, opens these four runs with their results, "
+"and fits this least squares model to them."
+msgstr "실험계획 앱인 :factorial:`conversion`\\ 은 이 네 번의 실험을 결과와 함께 열고, 이 최소제곱 모형을 적합합니다."
+
+#: design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst
+msgid ""
+"It is standard practice to represent the data from designed experiments in a centered and scaled "
+"form: :math:`\\dfrac{\\text{variable} - \\text{center point}}{\\text{range}/2}`. This gives the "
+"following values:"
+msgstr ""
+"계획된 실험의 데이터는 중심화하고 척도화한 형태인 :math:`\\dfrac{\\text{variable} - \\text{center "
+"point}}{\\text{range}/2}`\\ 로 나타내는 것이 일반적입니다(변수에서 중심점을 뺀 값을 범위의 절반으로 나눈 것입니다). 그러면 다음 값을 얻습니다."
+
+#: design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst
+msgid ""
+"Similarly, :math:`T_{+} = +1` and :math:`S_{+} = +1`, while the center points (baseline "
+"experiment) would be :math:`T_{0} = 0` and :math:`S_{0} = 0`."
+msgstr ""
+"마찬가지로 :math:`T_{+} = +1`, :math:`S_{+} = +1`\\ 이고, 중심점(기준점 실험)은 :math:`T_{0} = 0`, :math:`S_{0} = "
+"0`\\ 입니다."
+
+#: design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst
+msgid "We will propose a least squares model that describes this system:"
+msgstr "이 시스템을 나타내는 최소제곱 모형으로 다음을 제안합니다."
+
+#: design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst
+msgid ""
+"We have four parameters to estimate and four data points. This means when we fit the model to the "
+"data, we will have no residual error, because there are no degrees of freedom left. If we had "
+"replicate experiments, we would have degrees of freedom to estimate the error, but more on that "
+"later. Writing the above equation for each observation,"
+msgstr ""
+"추정할 모수가 네 개이고 데이터 점도 네 개입니다. 따라서 모형을 데이터에 적합하면 남는 자유도가 없으므로 잔차 오차가 없습니다. 반복실험이 있다면 오차를 추정할 자유도가 "
+"생기지만, 이에 대해서는 나중에 다룹니다. 각 관측값에 대해 위의 식을 쓰면 다음과 같습니다."
+
+#: design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst
+msgid ""
+"Where the last line is a more compact representation. Notice then that the :ref:`matrices from "
+"linear regression <LS_multiple_X_MLR>` are:"
+msgstr "마지막 줄은 더 간결한 표현입니다. 그러면 :ref:`선형 회귀의 행렬 <LS_multiple_X_MLR>`\\ 은 다음과 같습니다."
+
+#: design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst
+msgid ""
+"Some things to note are (1) the :index:`orthogonality` of the columns of :math:`\\mathbf{X}` and "
+"(2) the interpretation of these coefficients."
+msgstr "주목할 점은 (1) :math:`\\mathbf{X}`\\ 의 열들의 :index:`직교성 <orthogonality>`\\ 과 (2) 이 계수들의 해석입니다."
+
+#: design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst
+msgid ""
+"Note how the :math:`\\mathbf{X}^T\\mathbf{X}` matrix has only zeros on the off-diagonals: it "
+"indicates that the columns of :math:`\\mathbf{X}` are orthogonal to each other and confirms, "
+"algebraically, what we knew intuitively. The change we made in temperature, :math:`T`, was "
+"independent of the changes we made in substrate concentration, :math:`S`. This means that we can "
+"separately calculate *and interpret* the slope coefficients in the model."
+msgstr ""
+":math:`\\mathbf{X}^T\\mathbf{X}` 행렬의 비대각 원소가 모두 0이라는 점에 주목하십시오. 이는 :math:`\\mathbf{X}`\\ 의 열들이 서로 "
+"직교한다는 뜻이며, 직관적으로 알고 있던 것을 대수적으로 확인해 줍니다. 온도 :math:`T`\\ 의 변화는 기질 농도 :math:`S`\\ 의 변화와 독립적이었습니다. "
+"따라서 모형의 기울기 계수를 따로따로 계산하고 **해석**\\ 할 수 있습니다."
+
+#: design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst
+msgid ""
+"What is the interpretation of, for example, :math:`b_T = -5`?  Recall, from the section on "
+":ref:`linear regression interpretation <MLR_coefficient_interpretation>`, that it is the effect of"
+" increasing the temperature by **1 unit**. In this case, the :math:`x_T` variable has been "
+"normalized, but this slope coefficient represents the effect of changing :math:`x_T` from 0 to 1, "
+"which in the original units of the variables is a change from 346 to 354 K, that is, an 8 K "
+"increase in temperature. It equally well represents the effect of changing :math:`x_T` from "
+":math:`-1` to 0: a change from 338 K to 346 K decreases conversion by 5%. Because the model has an"
+" interaction term, this holds at the baseline substrate level, :math:`x_S = 0`; at another "
+"substrate level the slope is :math:`b_T + b_{TS}x_S`."
+msgstr ""
+"예를 들어 :math:`b_T = -5`\\ 는 어떻게 해석할까요? :ref:`선형 회귀의 해석 <MLR_coefficient_interpretation>`\\ 에 대한 절에서"
+" 보았듯이, 이것은 온도를 **1 단위** 높였을 때의 효과입니다. 여기서는 변수 :math:`x_T`\\ 가 정규화되어 있으므로, 이 기울기 계수는 :math:`x_T`\\ "
+"를 0에서 1로 바꾸었을 때의 효과를 나타냅니다. 변수의 원래 단위로는 346 K에서 354 K로의 변화, 즉 온도를 8 K 높이는 것입니다. 이 계수는 "
+":math:`x_T`\\ 를 :math:`-1`\\ 에서 0으로 바꾸었을 때의 효과도 똑같이 나타냅니다. 338 K에서 346 K로 바꾸면 전환율이 5% 낮아집니다. 모형에 "
+"교호작용 항이 있으므로 이 해석은 기준 기질 수준인 :math:`x_S = 0`\\ 에서 성립합니다. 다른 기질 수준에서 기울기는 :math:`b_T + b_{TS}x_S`\\"
+" 입니다."
+
+#: design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst
+msgid ""
+"Similarly, the slope coefficient for :math:`b_S = -3` represents the expected decrease in "
+"conversion when :math:`S` is increased from 1.50 g/L to 1.75 g/L."
+msgstr "마찬가지로 기울기 계수 :math:`b_S = -3`\\ 은 :math:`S`\\ 를 1.50 g/L에서 1.75 g/L로 높였을 때 예상되는 전환율의 감소를 나타냅니다."
+
+#: design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst
+msgid ""
+"Now contrast these numbers with those in the :ref:`graphical analysis done previously <DOE-two-"
+"level-factorials-main-effects>` and repeated below. They are the same, as long as we are careful "
+"to interpret them as the change over **half the range**."
+msgstr ""
+"이제 이 숫자들을 :ref:`앞에서 수행한 그림을 이용한 분석 <DOE-two-level-factorials-main-effects>`\\ 의 숫자와 비교해 보십시오. 그 "
+"그림을 아래에 다시 나타냈습니다. **범위의 절반**\\ 에 걸친 변화로 주의해서 해석하면 숫자는 서로 같습니다."
+
+#: design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst
+msgid ""
+"A square with the conversion at each corner, for temperature T at 338 K and 354 K on the "
+"horizontal axis and substrate concentration S at 1.25 and 1.75 g/L on the vertical axis: 69 at low"
+" T and low S, 60 at high T and low S, 64 at low T and high S, and 53 at high T and high S. Two "
+"ovals join the values at each temperature, and a note gives the effect of substrate concentration:"
+" 53 - 60 = -7 and 64 - 69 = -5, an average of -6% per 0.5 g/L, or -3% per 0.25 g/L. Two ovals join"
+" the values at each concentration, and a note gives the effect of temperature: 53 - 64 = -11 and "
+"60 - 69 = -9, an average of -10% per 16 K, or -5% per 8 K."
+msgstr ""
+"각 꼭짓점에 전환율을 표시한 정사각형. 가로축은 온도 T로 338 K와 354 K이고, 세로축은 기질 농도 S로 1.25 g/L와 1.75 g/L입니다. 전환율은 T와 S가 "
+"모두 낮을 때 69, T가 높고 S가 낮을 때 60, T가 낮고 S가 높을 때 64, T와 S가 모두 높을 때 53입니다. 두 개의 타원이 각 온도에서의 값을 묶고 있으며, "
+"메모에 기질 농도의 효과가 적혀 있습니다: 53 - 60 = -7과 64 - 69 = -5, 평균은 0.5 g/L당 -6%, 즉 0.25 g/L당 -3%. 또 다른 두 개의 "
+"타원이 각 농도에서의 값을 묶고 있으며, 메모에 온도의 효과가 적혀 있습니다: 53 - 64 = -11과 60 - 69 = -9, 평균은 16 K당 -10%, 즉 8 K당 "
+"-5%."
+
+#: design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst
+msgid ""
+"The 61.5 term in the least squares model is the expected conversion at the baseline conditions. "
+"Notice from the least squares equations how it is just the average of the four experimental "
+"values: no run at the center is among the values the model was fitted to. The baseline itself was "
+"run in the :ref:`one-at-a-time example <DOE-COST-approach>`, and gave approximately 63%. With a "
+"single baseline run, that gap of 1.5 is consistent with the slight curvature of the surface "
+"plotted in the previous section, but does not establish it."
+msgstr ""
+"최소제곱 모형의 61.5 항은 기준 조건에서 예상되는 전환율입니다. 최소제곱 식에서 이 항이 네 실험값의 평균일 뿐이라는 점에 주목하십시오. 모형을 적합한 값에는 중심점에서 "
+"수행한 실험이 없습니다. 기준점 자체는 :ref:`한 번에 한 요인씩 바꾸는 예제 <DOE-COST-approach>`\\ 에서 실험했으며, 약 63%의 전환율을 얻었습니다. "
+"기준점 실험이 한 번뿐이므로, 1.5의 이 차이는 앞 절에서 그린 표면의 약한 곡률과 부합하지만 곡률이 있음을 입증하지는 않습니다."
+
+#: design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst
+msgid ""
+"Let's return to the :ref:`system with high interaction <DOE-two-level-factorials-interaction-"
+"effects>` where the four outcome values in standard order were 77, 79, 81 and 89. Looking back, "
+"the baseline operation was :math:`T` = 395 K and :math:`S = \\frac{1.25 + 0.5}{2}` = 0.875 g/L; "
+"you should prove to yourself that the least squares model is"
+msgstr ""
+"표준 순서로 네 반응값이 77, 79, 81, 89였던 :ref:`교호작용이 큰 시스템 <DOE-two-level-factorials-interaction-effects>`\\"
+" 으로 돌아갑시다. 이 시스템의 기준 운전 조건은 :math:`T` = 395 K, :math:`S = \\frac{1.25 + 0.5}{2}` = 0.875 g/L였습니다. "
+"최소제곱 모형이 다음과 같다는 것을 직접 확인해 보십시오."
+
+#: design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst
+msgid ""
+"The interaction term can now be readily interpreted: it adds 1.5 units of conversion when "
+"temperature and substrate concentration are at the same level (both high or both low), and "
+"subtracts 1.5 units when they are at opposite levels. It is half the interaction of 3 calculated "
+"by hand in the previous section, because a coefficient is the change over half the range. If "
+":math:`T` is at the high level and :math:`S` is at the low level, then the least squares model "
+"shows that conversion is expected at :math:`81.5 + 2.5 - 3.5 - 1.5 = 79`. The interaction term has"
+" *decreased* conversion by 1.5 units."
+msgstr ""
+"이제 교호작용 항을 쉽게 해석할 수 있습니다. 온도와 기질 농도가 같은 수준일 때(둘 다 높거나 둘 다 낮을 때)는 전환율에 1.5 단위를 더하고, 서로 반대 수준일 때는 "
+"1.5 단위를 뺍니다. 이 값은 앞 절에서 손으로 계산한 교호작용 3의 절반입니다. 계수는 범위의 절반에 걸친 변화이기 때문입니다. :math:`T`\\ 가 높은 수준이고 "
+":math:`S`\\ 가 낮은 수준이면, 최소제곱 모형에서 예상되는 전환율은 :math:`81.5 + 2.5 - 3.5 - 1.5 = 79`\\ 입니다. 교호작용 항이 전환율을"
+" 1.5 단위 **낮춘** 것입니다."
+
+#: design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst
+msgid "Nonlinear response surface with the fitted least-squares surface below it"
+msgstr "비선형 반응 표면과 그 아래에 있는 적합된 최소제곱 표면"
+
+#: design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst
+msgid ""
+"Finally, out of interest, the nonlinear surface that was used to generate the experimental data "
+"for the interacting system is shaded in the illustration. In practice we never know what this "
+"surface looks like, but we estimate it with the least squares surface, which appears as the grid "
+"below the nonlinear surface (the figure's legend calls it a plane). Because of the interaction "
+"term this fitted surface is not a plane: it is twisted. The corners of the box are outer levels at"
+" which we ran the factorial experiments."
+msgstr ""
+"끝으로 참고를 위해, 교호작용이 있는 시스템의 실험 데이터를 만드는 데 사용한 비선형 표면을 그림에 음영으로 나타냈습니다. 실제로는 이 표면이 어떤 모양인지 결코 알 수 "
+"없지만, 최소제곱 표면으로 추정합니다. 이 최소제곱 표면은 비선형 표면 아래에 격자로 나타나 있습니다(그림의 범례에서는 이를 평면이라고 부릅니다). 교호작용 항이 있으므로 이 "
+"적합된 표면은 평면이 아니라 비틀려 있습니다. 상자의 꼭짓점은 요인 설계의 실험을 수행한 바깥쪽 수준입니다."
+
+#: design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst
+msgid ""
+"The fitted surface passes exactly through the four corner values, because we have used the four "
+"values to estimate four model parameters. There are no degrees of freedom left, and the model's "
+"residuals are therefore zero. Obviously, the linear model will be less accurate away from the "
+"corner points when the true system is nonlinear, but it is a useful model over the region in which"
+" we will use it later in the :ref:`section on response surface methods <DOE-RSM>`."
+msgstr ""
+"네 값을 사용하여 네 모형 모수를 추정했으므로, 적합된 표면은 네 꼭짓점의 값을 정확히 지납니다. 남는 자유도가 없으므로 모형의 잔차는 모두 0입니다. 실제 시스템이 비선형이면"
+" 선형 모형은 당연히 꼭짓점에서 멀어질수록 덜 정확해집니다. 그러나 나중에 :ref:`반응 표면 방법 절 <DOE-RSM>`\\ 에서 이 모형을 사용할 영역에서는 유용한 "
+"모형입니다."

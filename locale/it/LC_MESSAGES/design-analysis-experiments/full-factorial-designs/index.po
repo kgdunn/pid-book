@@ -1,0 +1,51 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: it\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: design-analysis-experiments/full-factorial-designs/index.rst
+msgid "Full factorial designs"
+msgstr "Piani fattoriali completi"
+
+#: design-analysis-experiments/full-factorial-designs/index.rst
+msgid ""
+"In this section we learn how, and why, we should change more than one variable at a time. We will "
+"use factorial designs because"
+msgstr ""
+"In questa sezione si impara come, e perché, si dovrebbe cambiare più di una variabile alla volta. "
+"Useremo i piani fattoriali perché"
+
+#: design-analysis-experiments/full-factorial-designs/index.rst
+msgid "We can visually interpret these designs, and see where to run future experiments;"
+msgstr ""
+"è possibile interpretare visivamente questi piani e vedere dove eseguire gli esperimenti "
+"successivi;"
+
+#: design-analysis-experiments/full-factorial-designs/index.rst
+msgid "These designs require relatively few experiments per factor studied; and"
+msgstr "questi piani richiedono relativamente pochi esperimenti per ogni fattore studiato; e"
+
+#: design-analysis-experiments/full-factorial-designs/index.rst
+msgid "They are often building blocks for more complex designs."
+msgstr "spesso sono gli elementi di base con cui si costruiscono piani più complessi."
+
+#: design-analysis-experiments/full-factorial-designs/index.rst
+msgid ""
+"Most often we have two or more factors that affect our response variable, :math:`y`. In this "
+"section we consider the case when these factors are at two levels. Some examples would be to "
+"operate at low or high pH, select long operating times or short operating times, use catalyst A or"
+" B and use mixing system A or B. The general guidance is to choose the low and high values at the "
+"edges of normal operation. It is **not** wise to use the minimum and maximum values that each "
+"factor could possibly have; they will likely be too extreme."
+msgstr ""
+"Nella maggior parte dei casi ci sono due o più fattori che influiscono sulla variabile di "
+"risposta, :math:`y`. In questa sezione si considera il caso in cui questi fattori sono a due "
+"livelli. Alcuni esempi sono: operare a pH basso o alto, scegliere tempi di funzionamento lunghi o "
+"brevi, usare il catalizzatore A o B e usare il sistema di miscelazione A o B. L'indicazione "
+"generale è di scegliere i valori basso e alto ai limiti del normale funzionamento. **Non** è "
+"opportuno usare i valori minimo e massimo che ciascun fattore potrebbe assumere: probabilmente "
+"saranno troppo estremi."

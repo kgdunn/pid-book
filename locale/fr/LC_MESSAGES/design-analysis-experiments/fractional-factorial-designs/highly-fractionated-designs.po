@@ -1,0 +1,461 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid "Highly fractionated designs: beyond half-fractions"
+msgstr "Plans hautement fractionnés : au-delà des demi-fractions"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid ""
+"Running a half-fraction of a :math:`2^k` factorial is not the only way to reduce the number of "
+"runs. In general, we can run a :math:`2^{k-p}` fractional factorial. A system with :math:`2^{k-1}`"
+" runs is called a *half fraction*, while a :math:`2^{k-2}` design is a quarter fraction, and so "
+"on."
+msgstr ""
+"Réaliser une demi-fraction d'un plan factoriel :math:`2^k` n'est pas la seule façon de réduire le "
+"nombre d'essais. En général, nous pouvons réaliser un plan factoriel fractionnaire "
+":math:`2^{k-p}`. Un système de :math:`2^{k-1}` essais s'appelle une *demi-fraction*, tandis qu'un "
+"plan :math:`2^{k-2}` est une fraction d'un quart, et ainsi de suite."
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid ""
+"The purpose of a fractionated design is to reduce the number of experiments when your budget - or "
+"time - does not allow you to complete a full factorial. Also, the full factorial is often not "
+"required, especially when :math:`k` is greater than about 4, since the higher-order interaction "
+"terms are almost always insignificant. If we have a budget - or time - for only 8 experiments, "
+"then our options are to run a:"
+msgstr ""
+"Le but d'un plan fractionné est de réduire le nombre d'expériences lorsque votre budget, ou le "
+"temps, ne vous permet pas de réaliser un plan factoriel complet. De plus, le plan factoriel "
+"complet n'est souvent pas nécessaire, surtout lorsque :math:`k` est supérieur à environ 4, car les"
+" termes d'interaction d'ordre supérieur sont presque toujours non significatifs. Si nous n'avons "
+"le budget, ou le temps, que pour 8 expériences, nos options sont de réaliser :"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid ":math:`2^3` full factorial on **3 factors**"
+msgstr "un plan factoriel complet :math:`2^3` avec **3 facteurs**"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid ":math:`2^{4-1}` half fraction, investigating **4 factors**"
+msgstr "une demi-fraction :math:`2^{4-1}`, qui étudie **4 facteurs**"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid ":math:`2^{5-2}` quarter fraction looking at the effects of **5 factors**"
+msgstr "une fraction d'un quart :math:`2^{5-2}`, qui examine les effets de **5 facteurs**"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid ":math:`2^{6-3}` fractional factorial with **6 factors**, or a"
+msgstr "un plan factoriel fractionnaire :math:`2^{6-3}` avec **6 facteurs**, ou"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid ":math:`2^{7-4}` fractional factorial with **7 factors**."
+msgstr "un plan factoriel fractionnaire :math:`2^{7-4}` avec **7 facteurs**."
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid ""
+"At the early stages of our work we might prefer to screen many factors, :math:`k = "
+"6~\\text{or}~7`, accepting a very complex confounding pattern, because we are uncertain which "
+"factors actually affect our response. Later, as we are optimizing our process, particularly as we "
+"approach an optimum, the two-factor interactions and the curvature (squared) terms become "
+"comparable in size with the main effects. These must then be estimated free of aliasing: the "
+"interactions with a full factorial, or with a fraction that keeps the main effects and two-factor "
+"interactions clear of one another (a resolution V design, defined in the section on :ref:`design "
+"resolution <DOE-design-resolution>`), and the curvature with a :ref:`response surface design "
+"<DOE_central_composite_designs>`. But by then we have hopefully identified much fewer factors "
+":math:`k` than what we started off with."
+msgstr ""
+"Au début de notre travail, nous pourrions préférer le criblage de nombreux facteurs, :math:`k = "
+"6~\\text{or}~7`, en acceptant un schéma de confusion très complexe, parce que nous ne savons pas "
+"avec certitude quels facteurs influencent réellement notre réponse. Plus tard, lorsque nous "
+"optimisons notre procédé, et en particulier lorsque nous approchons d'un optimum, les interactions"
+" à deux facteurs et les termes de courbure (au carré) deviennent d'une taille comparable à celle "
+"des effets principaux. Il faut alors les estimer sans alias : les interactions, avec un plan "
+"factoriel complet, ou avec une fraction qui garde séparés les effets principaux et les "
+"interactions à deux facteurs (un plan de résolution V, défini dans la section sur la "
+":ref:`résolution d'un plan <DOE-design-resolution>`), et la courbure, avec un :ref:`plan de "
+"surface de réponse <DOE_central_composite_designs>`. Mais à ce stade, nous aurons, espérons-le, "
+"identifié beaucoup moins de facteurs :math:`k` qu'au départ."
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid ""
+"So this section is concerned with the trade-offs as we go from a full factorial with :math:`2^k` "
+"runs to a highly fractionated factorial, :math:`2^{k-p}`."
+msgstr ""
+"Cette section traite donc des compromis à faire lorsque l'on passe d'un plan factoriel complet de "
+":math:`2^k` essais à un plan factoriel hautement fractionné, :math:`2^{k-p}`."
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid "*Example 1*"
+msgstr "*Exemple 1*"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid "You have identified 7 factors that affect your response."
+msgstr "Vous avez identifié 7 facteurs qui influencent votre réponse."
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid "What is the smallest number of runs that can be performed to screen for the main effects?"
+msgstr ""
+"Quel est le plus petit nombre d'essais que l'on peut réaliser pour le criblage des effets "
+"principaux ?"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid ""
+"A :math:`2^{7-p}` fractional factorial would have 64 (:math:`p=1`), 32 (:math:`p=2`), 16 "
+"(:math:`p=3`), or 8 (:math:`p=4`) runs. The last case is the smallest number that can be used to "
+"estimate the intercept and 7 main effects (8 data points, 8 unknowns)."
+msgstr ""
+"Un plan factoriel fractionnaire :math:`2^{7-p}` aurait 64 (:math:`p=1`), 32 (:math:`p=2`), 16 "
+"(:math:`p=3`) ou 8 (:math:`p=4`) essais. Le dernier cas est le plus petit nombre qui permette "
+"d'estimer l'ordonnée à l'origine et 7 effets principaux (8 données, 8 inconnues)."
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid ""
+"What would be the generators and defining relation for this :math:`2^{7-4} = 8` run experiment and"
+" what is the aliasing structure?"
+msgstr ""
+"Quels seraient les générateurs et la relation de définition de cette expérience à :math:`2^{7-4} ="
+" 8` essais, et quelle est la structure d'alias ?"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid ""
+"Assign **A**, **B**, ... **G** as the 7 factor names. Since there are 8 runs, start by writing out"
+" the first 3 factors, **A**, **B**, and **C**, in the usual full factorial layout for these "
+":math:`2^3 = 8` runs."
+msgstr ""
+"Donnez aux 7 facteurs les noms **A**, **B**, ... **G**. Comme il y a 8 essais, commencez par "
+"écrire les 3 premiers facteurs, **A**, **B** et **C**, dans la disposition habituelle d'un plan "
+"factoriel complet pour ces :math:`2^3 = 8` essais."
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid ""
+"Next we assign the remaining factors to the highest-possible interaction terms from these 3 "
+"factors. Since we've already assigned **A**, **B** and **C** we only have to assign the other 4 "
+"factors, **D**, **E**, **F**, and **G**. Pick the 4 interaction terms that we are least interested"
+" in. In this particular example, we have to use all (saturate) the interaction terms."
+msgstr ""
+"Nous attribuons ensuite les facteurs restants aux termes d'interaction d'ordre le plus élevé "
+"possible de ces 3 facteurs. Comme nous avons déjà attribué **A**, **B** et **C**, il ne reste qu'à"
+" attribuer les 4 autres facteurs, **D**, **E**, **F** et **G**. Choisissez les 4 termes "
+"d'interaction qui nous intéressent le moins. Dans cet exemple particulier, nous devons utiliser "
+"tous les termes d'interaction (saturer le plan)."
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid "Record the experimental results for :math:`y` in the last column."
+msgstr "Notez les résultats expérimentaux de :math:`y` dans la dernière colonne."
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid "Experiment"
+msgstr "Expérience"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid "77.1"
+msgstr "77,1"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid "68.9"
+msgstr "68,9"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid "75.5"
+msgstr "75,5"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid "72.5"
+msgstr "72,5"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid "67.9"
+msgstr "67,9"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid "68.5"
+msgstr "68,5"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid "71.5"
+msgstr "71,5"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid "63.7"
+msgstr "63,7"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid ""
+"So the 4 generators we used to create, or generate, the experimental design are **I = ABD**, **I ="
+" ACE**, **I = BCF** and **I = ABCG**. The generator terms such as **ABD** and **ACE** are called "
+"*\"words\"*."
+msgstr ""
+"Les 4 générateurs que nous avons utilisés pour créer, ou générer, le plan d'expériences sont donc "
+"**I = ABD**, **I = ACE**, **I = BCF** et **I = ABCG**. Les termes des générateurs, tels que "
+"**ABD** et **ACE**, s'appellent des *\"mots\"*."
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid ""
+"The *defining relationship* is a sequence of :index:`words <pair: words; experiments>` which are "
+"all equal to **I**. The :index:`defining relation <pair: defining relationship; experiments>` is "
+"found from the product of all possible generator combinations, and then simplified to be written "
+"as **I = ....**."
+msgstr ""
+"La *relation de définition* est une suite de :index:`mots <pair: words; experiments>` qui sont "
+"tous égaux à **I**. La :index:`relation de définition <pair: defining relationship; experiments>` "
+"s'obtient à partir du produit de toutes les combinaisons possibles de générateurs, puis elle est "
+"simplifiée pour s'écrire **I = ....**."
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid ""
+"The rule is that a :math:`2^{k-p}` factorial design is produced by :math:`p` generators and has a "
+"defining relationship of :math:`2^p` words. So in this example there are :math:`p = 4` generators "
+"and :math:`2^p = 2^4 = 16` words in our defining relation. They are:"
+msgstr ""
+"La règle est qu'un plan factoriel :math:`2^{k-p}` est produit par :math:`p` générateurs et a une "
+"relation de définition de :math:`2^p` mots. Dans cet exemple, il y a donc :math:`p = 4` "
+"générateurs et :math:`2^p = 2^4 = 16` mots dans notre relation de définition. Ce sont :"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid "Intercept:      **I** [1]"
+msgstr "Ordonnée à l'origine : **I** [1]"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid "Each generator combined with **I**:      **I = ABD = ACE = BCF = ABCG** [2,3,4,5]"
+msgstr "Chaque générateur combiné avec **I**\\  : **I = ABD = ACE = BCF = ABCG** [2, 3, 4, 5]"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid "Two combinations of generators: **I = BCDE = ACDF = CDG = ABEF = BEG = AFG** [6 to 11]"
+msgstr "Combinaisons de deux générateurs : **I = BCDE = ACDF = CDG = ABEF = BEG = AFG** [6 à 11]"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid "Three combinations of generators:       **I = DEF = ADEG = CEFG = BDFG** [12 to 15]"
+msgstr "Combinaisons de trois générateurs : **I = DEF = ADEG = CEFG = BDFG** [12 à 15]"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid "Four combinations of generators: **I = ABCDEFG** [16]"
+msgstr "Combinaison de quatre générateurs : **I = ABCDEFG** [16]"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid ""
+"The 16 words in the defining relationship are written as: **I = ABD = ACE = BCF = ABCG = BCDE = "
+"ACDF = CDG = ABEF = BEG = AFG = DEF = ADEG = CEFG = BDFG = ABCDEFG**. The shortest length word, "
+"not counting the intercept, has 3 letters. We will refer to this later as the :ref:`design's "
+"resolution <DOE-design-resolution>`."
+msgstr ""
+"Les 16 mots de la relation de définition s'écrivent ainsi : **I = ABD = ACE = BCF = ABCG = BCDE = "
+"ACDF = CDG = ABEF = BEG = AFG = DEF = ADEG = CEFG = BDFG = ABCDEFG**. Le mot le plus court, sans "
+"compter l'ordonnée à l'origine, a 3 lettres. Nous y ferons référence plus loin sous le nom de "
+":ref:`résolution du plan <DOE-design-resolution>`."
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid ""
+"The aliasing or confounding pattern for any desired effect can be calculated by multiplying the "
+"defining relationship by that effect. Let's take **A** as an example, below, and multiply it by "
+"the 16 words in the defining relation:"
+msgstr ""
+"Le schéma d'alias, ou de confusion, de n'importe quel effet se calcule en multipliant la relation "
+"de définition par cet effet. Prenons **A** comme exemple ci-dessous, et multiplions-le par les 16 "
+"mots de la relation de définition :"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid ""
+"**AI = BD = CE = ABCF = BCG = ABCDE = CDF = ACDG = BEF = ABEG = FG = ADEF = DEG = ACEFG = ABDFG = "
+"BCDEFG**. So our factor **A** estimate is not just factor **A**, it is also a combined estimate "
+"of:"
+msgstr ""
+"**AI = BD = CE = ABCF = BCG = ABCDE = CDF = ACDG = BEF = ABEG = FG = ADEF = DEG = ACEFG = ABDFG = "
+"BCDEFG**. Notre estimation du facteur **A** n'est donc pas seulement le facteur **A**, c'est aussi"
+" une estimation combinée de :"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid ""
+"So by performing 8 runs instead of the full :math:`2^7`, we confound the main effects with a large"
+" number of 2-factor and higher interaction terms. In particular, the main effect of **A** is "
+"confounded here with the **BD**, **CE** and **FG** two-factor interactions. Any 3 and higher-order"
+" interaction confounding is usually not of interest."
+msgstr ""
+"Ainsi, en réalisant 8 essais au lieu des :math:`2^7` essais du plan complet, nous confondons les "
+"effets principaux avec un grand nombre de termes d'interaction à 2 facteurs et d'ordre supérieur. "
+"En particulier, l'effet principal de **A** est ici confondu avec les interactions à deux facteurs "
+"**BD**, **CE** et **FG**. La confusion avec les interactions d'ordre 3 et supérieur ne présente "
+"généralement pas d'intérêt."
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid ""
+"Listed below are all the aliases for the main effects, reporting only the two-factor interactions."
+" The bold words indicate the confounding that was intentionally created when we set up the design."
+msgstr ""
+"Voici la liste de tous les alias des effets principaux, en n'indiquant que les interactions à deux"
+" facteurs. Les mots en gras indiquent la confusion créée volontairement lors de la construction du"
+" plan."
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid ""
+":math:`\\widehat{\\beta}_0 \\rightarrow` I + all 15 words of the defining relation, none of them a"
+" two-factor interaction"
+msgstr ""
+":math:`\\widehat{\\beta}_0 \\rightarrow` I + les 15 mots de la relation de définition, dont aucun "
+"n'est une interaction à deux facteurs"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid ""
+"If this confounding pattern is not suitable, for example, if you expect interaction **BG** to be "
+"important but also main effect **E**, then choose a different set of generators before running the"
+" experiment. Or more simply, reassign your variables (temperature, pressure, pH, agitation, *etc*)"
+" to different letters of **A**, **B**, *etc* to obtain another, hopefully more desirable, "
+"confounding relationship."
+msgstr ""
+"Si ce schéma de confusion ne convient pas, par exemple si vous vous attendez à ce que "
+"l'interaction **BG** soit importante, mais aussi l'effet principal **E**, choisissez un autre "
+"ensemble de générateurs avant de réaliser l'expérience. Ou, plus simplement, réattribuez vos "
+"variables (température, pression, pH, agitation, *etc.*) à des lettres différentes (**A**, **B**, "
+"*etc.*) pour obtenir une autre relation de confusion, si possible plus souhaitable."
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid "*Example 2*"
+msgstr "*Exemple 2*"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid ""
+"From a cause-and-effect analysis, flowcharts, brainstorming session, expert opinions, operator "
+"opinions, and information from suppliers you might determine that there are 8 factors that could "
+"impact an important response variable. Rather than running :math:`2^8 = 256` experiments, you can "
+"run :math:`2^{8-4} = 16` experiments. (Note: you cannot have fewer experiments: :math:`2^{8-5} = "
+"8` runs are not sufficient to estimate the intercept and 8 main effects)."
+msgstr ""
+"À partir d'une analyse de causes et effets, de diagrammes de flux, d'une séance de remue-méninges,"
+" d'avis d'experts, d'avis d'opérateurs et d'informations venant des fournisseurs, vous pourriez "
+"établir que 8 facteurs sont susceptibles d'influencer une variable de réponse importante. Plutôt "
+"que de réaliser :math:`2^8 = 256` expériences, vous pouvez en réaliser :math:`2^{8-4} = 16`. "
+"(Remarque : il ne peut pas y avoir moins d'expériences : :math:`2^{8-5} = 8` essais ne suffisent "
+"pas pour estimer l'ordonnée à l'origine et 8 effets principaux.)"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid ""
+"So the :math:`2^{8-4}` factorial will have :math:`2^4` runs. Assign the first 4 factors to **A**, "
+"**B**, **C** and **D** in the usual full factorial manner to create these 16 runs, then assign the"
+" remaining 4 factors to the three-factor interactions:"
+msgstr ""
+"Le plan factoriel :math:`2^{8-4}` aura donc :math:`2^4` essais. Attribuez les 4 premiers facteurs "
+"à **A**, **B**, **C** et **D** de la façon habituelle d'un plan factoriel complet pour créer ces "
+"16 essais, puis attribuez les 4 facteurs restants aux interactions à trois facteurs :"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid "**E** = **ABC**, or **I = ABCE**"
+msgstr "**E** = **ABC**, soit **I = ABCE**"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid "**F** = **ABD**, or **I = ABDF**"
+msgstr "**F** = **ABD**, soit **I = ABDF**"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid "**G** = **BCD**, or **I = BCDG**"
+msgstr "**G** = **BCD**, soit **I = BCDG**"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid "**H** = **ACD**, or **I = ACDH**"
+msgstr "**H** = **ACD**, soit **I = ACDH**"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid ""
+"So by multiplying all combinations of the words we obtain the complete defining relationship. We "
+"expect :math:`p=4` generators and :math:`2^p=16` words in the defining relationship."
+msgstr ""
+"En multipliant toutes les combinaisons des mots, nous obtenons la relation de définition complète."
+" Nous attendons :math:`p=4` générateurs et :math:`2^p=16` mots dans la relation de définition."
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid ""
+"Two at a time: **I = ABCE** :math:`\\times` **ABDF = CDEF**, **I = ABCE** :math:`\\times` **BCDG ="
+" ADEG**, *etc*"
+msgstr ""
+"Deux à la fois : **I = ABCE** :math:`\\times` **ABDF = CDEF**, **I = ABCE** :math:`\\times` **BCDG"
+" = ADEG**, *etc.*"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid "Three at a time: **I = ABCE** :math:`\\times` **ABDF** :math:`\\times` **BCDG = BEFG**, *etc*"
+msgstr "Trois à la fois : **I = ABCE** :math:`\\times` **ABDF** :math:`\\times` **BCDG = BEFG**, *etc.*"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid ""
+"Four at a time: **I = ABCE** :math:`\\times` **ABDF** :math:`\\times` **BCDG** :math:`\\times` "
+"**ACDH = ABCDEFGH**."
+msgstr ""
+"Quatre à la fois : **I = ABCE** :math:`\\times` **ABDF** :math:`\\times` **BCDG** :math:`\\times` "
+"**ACDH = ABCDEFGH**."
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid ""
+"The defining relationship is **I = ABCE = ABDF = BCDG = ACDH = CDEF = ADEG = ... = ABCDEFGH**, and"
+" the shortest word, not counting the intercept, has 4 characters. We will refer to this later as "
+"the :ref:`design's resolution <DOE-design-resolution>`."
+msgstr ""
+"La relation de définition est **I = ABCE = ABDF = BCDG = ACDH = CDEF = ADEG = ... = ABCDEFGH**, et"
+" le mot le plus court, sans compter l'ordonnée à l'origine, a 4 caractères. Nous y ferons "
+"référence plus loin sous le nom de :ref:`résolution du plan <DOE-design-resolution>`."
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid ""
+"Next we can calculate all aliases of the main effects. So for **A = IA = BCE = BDF = ABCDG = CDH ="
+" ACDEF = DEG = ... = BCDEFGH**, indicating that A will be confounded with **BCE + BDF + ABCDG + "
+"...**. In this example none of the main effects have been aliased with two-factor interactions. "
+"The aliasing is only with 3-factor and higher interaction terms."
+msgstr ""
+"Nous pouvons ensuite calculer tous les alias des effets principaux. Ainsi, **A = IA = BCE = BDF = "
+"ABCDG = CDH = ACDEF = DEG = ... = BCDEFGH**, ce qui indique que A sera confondu avec **BCE + BDF +"
+" ABCDG + ...**. Dans cet exemple, aucun des effets principaux n'est un alias d'interactions à deux"
+" facteurs. Ils ne sont des alias que de termes d'interaction à 3 facteurs et d'ordre supérieur."
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid "Summary"
+msgstr "Résumé"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid ""
+"It is tedious and error prone to calculate the aliasing structure by hand, so computer software is"
+" useful in this case. For the :math:`2^{7-4}` system of Example 1, this code prints the generators"
+" and the alias chains that were derived there by hand:"
+msgstr ""
+"Calculer la structure d'alias à la main est fastidieux et source d'erreurs ; un logiciel est donc "
+"utile dans ce cas. Pour le système :math:`2^{7-4}` de l'exemple 1, ce code affiche les générateurs"
+" et les chaînes d'alias qui y ont été obtenus à la main :"
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid ""
+"The section on :ref:`generating the trade-off table <DOE-trade-off-table-in-code>` explains what "
+"the function reports."
+msgstr ""
+"La section qui montre comment :ref:`générer le tableau des compromis <DOE-trade-off-table-in-"
+"code>` explique ce que la fonction indique."
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid ""
+"The choice of generators is not unique and other choices may lead to a different, more preferable "
+"confounding pattern. But it is often easier to use the letters **A, B, C**, *etc*, then just "
+"reassign the factors to the letters to achieve the \"least-worst\" confounding for your situation."
+msgstr ""
+"Le choix des générateurs n'est pas unique, et d'autres choix peuvent conduire à un schéma de "
+"confusion différent et préférable. Mais il est souvent plus facile d'utiliser les lettres **A, B, "
+"C**, *etc.*, puis de simplement réattribuer les facteurs aux lettres pour obtenir la confusion "
+"\"la moins mauvaise\" dans votre situation."
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid ""
+"In general, a :math:`2^{k-p}` factorial design is produced by :math:`p` generators and has a "
+"defining relationship of :math:`2^p` words."
+msgstr ""
+"En général, un plan factoriel :math:`2^{k-p}` est produit par :math:`p` générateurs et a une "
+"relation de définition de :math:`2^p` mots."
+
+#: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst
+msgid ""
+"There is a quick way to calculate if main effects will be confounded with 2fi or 3fi without "
+"having to go through the process shown in this section. This is described next when we look at "
+":ref:`design resolution <DOE-design-resolution>`."
+msgstr ""
+"Il existe un moyen rapide de calculer si les effets principaux seront confondus avec des 2fi "
+"(*two-factor interactions*) ou des 3fi (*three-factor interactions*) sans passer par la démarche "
+"présentée dans cette section. Il est décrit ensuite, lorsque nous abordons la :ref:`résolution "
+"d'un plan <DOE-design-resolution>`."

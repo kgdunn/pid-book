@@ -1,0 +1,1057 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "A worked OMARS study: four factors on a fed-batch bioreactor"
+msgstr "OMARS による研究の実例：流加培養バイオリアクターでの四つの因子"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"The :ref:`OMARS trade-off table <DOE-omars-trade-off-table>` says what each run count makes "
+"estimable, and the :ref:`staged analysis <DOE-analysing-economical-designs>` says how to fit the "
+"result. Neither says what the runs are worth. This section runs a study end to end on a process "
+"whose true behaviour is known, so the answer can be given in the units a team budgets in: grams "
+"per litre of product, and weeks of bioreactor time."
+msgstr ""
+":ref:`OMARS のトレードオフ表 <DOE-omars-trade-off-table>`\\ からは、それぞれの実験回数で何が推定可能になるかが分かり、\\ :ref:`段階的分析 "
+"<DOE-analysing-economical-designs>`\\ "
+"からは、得られた結果にモデルをどう当てはめるかが分かります。しかし、その実験にどれだけの価値があるかは、どちらからも分かりません。この節では、真の挙動が分かっているプロセスで、一つの研究を最初から最後まで実施します。そのため、チームが予算を立てるときに使う単位、すなわち製品の濃度（一リットルあたりのグラム数）とバイオリアクターを使う週数で、答えを示すことができます。"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"The process is a cell-culture bioreactor like the one met in :ref:`Fractional factorial designs "
+"<DOE-fractional-factorials>`, where a run takes ten days and a full factorial in five factors "
+"\"would take almost a year ... if parallel reactors are not available\". Parallel reactors are now"
+" the normal way such studies are run. A multi-parallel mini-bioreactor system such as the "
+"Sartorius Ambr 250 high throughput holds 12 or 24 single-use vessels of 100 to 250 mL under "
+"individual control. The batches inoculated and run together on such a system form one *parallel "
+"run*. On a 24-vessel system, thirty batches need two parallel runs: about three and a half weeks "
+"of bioreactor time, or six to seven weeks from thawing the cell bank to the last titer result once"
+" the seed train and the assays are counted. That is the calendar the run counts below are measured"
+" against."
+msgstr ""
+"対象のプロセスは、\\ :ref:`一部実施要因計画 <DOE-fractional-factorials>`\\ "
+"で取り上げたものと同じような細胞培養バイオリアクターです。そこでは、一回の実験に十日かかり、五つの因子の完全要因計画には「並行して使える反応器がなければ……ほぼ一年かかる」と述べました。現在では、このような研究は並行して使える反応器で行うのが普通です。Sartorius"
+" Ambr 250 high throughput のような多連並列型の小型バイオリアクターシステムは、100 から 250 mL のシングルユース容器を 12 個または 24 "
+"個備え、それぞれを個別に制御します。このようなシステムで、一緒に播種し、一緒に運転する一組のバッチを、\\ **並行バッチ群**\\ （\\ *parallel run*\\ ）と呼びます。24 "
+"個の容器をもつシステムでは、三十のバッチに二つの並行バッチ群が必要です。バイオリアクターを使う期間は約三週間半で、種培養と分析も含めると、セルバンクの解凍から最後の力価の結果が出るまで六、七週間になります。以下の実験回数は、この日程に照らして考えます。"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"The simulator is ``process_improve.simulation.batch``, a ten-day fed-batch bioreactor with growth "
+"following the cardinal temperature and pH model of Rosso et al. (1995), production following "
+"Luedeking and Piret (1959), an oxygen-transfer ceiling, hypothermic growth arrest, and substrate-"
+"coupled production. Its kinetics are fixed and documented, so the true optimum is computable and "
+"every recovered result can be scored against it. The noise the study faces is the simulator's own,"
+" with its within-batch disturbance set to 0.7 of the default."
+msgstr ""
+"シミュレーターは ``process_improve.simulation.batch`` で、十日間の流加培養（\\ *fed-batch*\\ ）バイオリアクターを模擬します。増殖は "
+"Rosso ら（1995）のカーディナル温度・pH モデル（\\ *cardinal temperature and pH model*\\ ）に、生産は Luedeking と "
+"Piret（1959）に従います。さらに、酸素移動の上限、低温による増殖停止、基質と連動した生産も含みます。動力学は固定されていて文書化されているので、真の最適点を計算でき、得られた結果をすべてそれと比べて採点できます。この研究で扱うノイズはシミュレーター自体のもので、バッチ内の外乱は既定値の"
+" 0.7 倍に設定しています。"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "The process and the question"
+msgstr "プロセスと問い"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"The current recipe grows the culture at 36.8 °C, starts a temperature downshift on day 2.75 that "
+"takes 1.5 days to reach a production hold at 30 °C, holds pH at 7.1 throughout, and feeds at a "
+"constant 0.055 L/day per litre of starting volume. The downshift is a programmed ramp; many "
+"processes step the setpoint instead. The feed runs from inoculation, so over ten days it adds 40% "
+"to 70% of the starting volume across the range studied; vessels started at 140 mL finish at no "
+"more than 238 mL, within the 250 mL working limit. Titer, the product concentration at harvest, "
+"runs 7 to 8 g/L, which is typical of an intensified fed-batch process seeded at a high cell "
+"density. The team wants to know whether the hold temperature, the timing of the downshift, the pH "
+"and the feed rate should move, and by how much."
+msgstr ""
+"現在のレシピでは、36.8 °C で細胞を培養し、2.75 日目に降温を始めて、1.5 日かけて生産期の保持温度 30 °C まで下げます。pH は終始 7.1 に保ち、初期液量 一リットルあたり"
+" 0.055 "
+"L/日の一定の速度で流加します。降温はプログラムに従って徐々に行いますが、設定値を一段で切り替えるプロセスも多くあります。流加は播種時から始めるので、調べる範囲では、十日間で初期液量の 40% "
+"から 70% が加わります。140 mL で始めた容器でも、終了時の液量は 238 mL 以下で、使用上の上限 250 mL に収まります。力価、すなわち回収時の製品濃度は 7 から 8 g/L "
+"です。これは、高い細胞密度で播種する強化型の流加培養プロセスとしては典型的な値です。チームが知りたいのは、保持温度、降温の時期、pH、供給速度を変えるべきか、変えるとすればどれだけかということです。"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"Four factors, one response. Their ranges are what a process engineer would choose around a running"
+" recipe, and the centre of each is the current setting:"
+msgstr "因子は四つ、応答は一つです。範囲は、プロセス技術者が現在使っているレシピの周りで選ぶようなもので、それぞれの中心が現在の設定です。"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "Factor"
+msgstr "因子"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "Low"
+msgstr "低"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "Centre"
+msgstr "中心"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "High"
+msgstr "高"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "Production hold temperature, °C"
+msgstr "生産期の保持温度、°C"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "Temperature downshift, day"
+msgstr "降温日、日"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "pH setpoint"
+msgstr "pH の設定値"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "Feed rate, L/day per litre"
+msgstr "供給速度、一リットルあたり L/日"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"Every figure in this section is reproducible with ``process_improve``. Each block imports what it "
+"needs and reuses variables from the blocks before it, so paste them in order."
+msgstr ""
+"この節の図はすべて ``process_improve`` で再現できます。各ブロックは必要なものをインポートし、それより前のブロックの変数を再利用するので、順番どおりに貼り付けてください。"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"Twenty replicate batches at the current recipe give 7.477 g/L with a standard deviation of 0.2308 "
+"g/L, a coefficient of variation of 3.1%. That is the noise every effect below is measured against."
+" It is measured at the current recipe only: the least squares fits below, and the power "
+"calculation that closes this section, take it to be the same at every setting in the region. The "
+"response is analysed as log titer, because the kinetics are multiplicative: a change that scales "
+"titer by a fixed fraction becomes a fixed difference on the log scale."
+msgstr ""
+"現在のレシピで二十の反復バッチを行うと、平均は 7.477 g/L、標準偏差は 0.2308 g/L、変動係数は 3.1% "
+"になります。以下の効果はすべて、このノイズと比べて評価します。このノイズは、現在のレシピだけで測定したものです。以下の最小二乗の当てはめと、この節の最後の検出力の計算では、ノイズが領域内のどの設定でも同じであると仮定します。応答は力価の対数として解析します。動力学が乗法的だからです。力価を一定の割合で変える変化は、対数の尺度では一定の差になります。"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"Two plots side by side. Left, the temperature setpoint through a ten-day batch for the current "
+"recipe and all four combinations of the low and high hold temperature and downshift day. Right, "
+"for twenty replicate batches at the current recipe, the titer minus that of the same batch with no"
+" disturbance, against day."
+msgstr ""
+"左右に並べた二つの図。左は、現在のレシピと、低い・高い保持温度と降温日の四つの組み合わせすべてについて、十日間のバッチでの温度の設定値。右は、現在のレシピでの二十の反復バッチについて、外乱のない同じバッチの力価を差し引いた力価を、日数に対して示したもの。"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"The current recipe, and what one run of it gives. Left: the temperature setpoint through the ten-"
+"day batch, with all four combinations of the low and high hold temperature and downshift day in "
+"grey; pH is held at 7.1 throughout. Right: for each of the twenty replicate batches, each with its"
+" own disturbance draw, the titer minus that of the same batch with no disturbance. The departures "
+"build through the growth phase and the ramp, and their spread at harvest is the 0.2308 g/L "
+"standard deviation the study measures its effects against."
+msgstr ""
+"現在のレシピと、そのレシピでの一回の実験から得られるもの。左：十日間のバッチでの温度の設定値。低い・高い保持温度と降温日の四つの組み合わせすべてを灰色で示す。pH は終始 7.1 "
+"に保つ。右：それぞれに個別の外乱を発生させた二十の反復バッチについて、外乱のない同じバッチの力価を差し引いた力価。ずれは増殖期と降温の間に積み重なり、回収時のばらつきが標準偏差 0.2308 "
+"g/L である。この研究では、効果をこの値と比べて評価する。"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "Choosing the run count"
+msgstr "実験回数を選ぶ"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"The four-factor column of the :ref:`trade-off table <DOE-omars-trade-off-table>` offers ``Quad`` "
+"from 10 runs and ``Full`` from 21, with the Box-Behnken design at 27. The team has no reason to "
+"expect the interactions to be absent, and the downshift timing and hold temperature are the sort "
+"of pair that plausibly interact, so the study needs ``Full``: every two-factor interaction in the "
+"model. That leaves any size from 21 runs, the frontier, upwards. The upcoming section :ref:`What "
+"the run count buys <DOE-omars-study-fewer-runs>` compares sizes from 13 to 31 runs. For now we "
+"study 27 runs, the size of the Box-Behnken design, and add three centre runs, for thirty batches "
+"in two parallel runs."
+msgstr ""
+":ref:`トレードオフ表 <DOE-omars-trade-off-table>`\\ の四因子の列では、10 回から ``Quad``\\ 、21 回から ``Full`` となり、27 回に"
+" Box-Behnken 計画があります。交互作用がないと考える理由はチームにはなく、降温の時期と保持温度は、交互作用があっても不思議ではない組み合わせです。したがって、この研究には "
+"``Full``\\ 、すなわちすべての二因子交互作用を含むモデルが必要です。そうすると、推定可能性の境界である 21 回以上であれば、どの大きさでも選べます。この後の\\ "
+":ref:`実験回数によって得られるもの <DOE-omars-study-fewer-runs>`\\ では、13 回から 31 回までの大きさを比較します。ここでは、Box-Behnken "
+"計画と同じ大きさの 27 回を調べることにし、中心点の実験を三回加えて、三十のバッチを二つの並行バッチ群で行います。"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"The four-factor column of the OMARS trade-off table drawn as a row of cells from 9 to 31 runs: "
+"Satd at 9, Quad from 11 to 19, Full from 21, the Box-Behnken design at 27, and blank cells beyond "
+"it."
+msgstr ""
+"OMARS のトレードオフ表の四因子の列を、9 回から 31 回までのセルを横に並べて描いたもの。9 回は Satd、11 回から 19 回は Quad、21 回からは Full、27 回に "
+"Box-Behnken 計画があり、その先は空白のセル。"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"The four-factor column of the OMARS trade-off table, at every odd run count from the nine-run "
+"definitive screening design to 31 runs. Each cell names the largest model that run count makes "
+"estimable and the error degrees of freedom left to test it. The outlined cell at 21 runs is the "
+"estimability frontier, the first at which every two-factor interaction can be estimated. The Box-"
+"Behnken design at 27 runs closes the column, since every larger run count repeats ``Full`` with "
+"more degrees of freedom."
+msgstr ""
+"OMARS のトレードオフ表の四因子の列を、九回の決定的スクリーニング計画から 31 "
+"回まで、すべての奇数の実験回数について示したもの。各セルは、その実験回数で推定可能になる最大のモデルと、それを検定するために残る誤差の自由度を示す。枠で囲んだ 21 "
+"回のセルが推定可能性の境界で、すべての二因子交互作用を推定できる最初の回数である。27 回の Box-Behnken 計画が列の最後になる。それより実験回数を増やしても、自由度が増えるだけで、\\"
+" ``Full`` が繰り返されるからである。"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "Building the campaign"
+msgstr "実験シリーズを組む"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"The 27 runs are thirteen half-rows, their thirteen sign-flipped copies, and one centre run. The "
+"two parallel runs are weeks apart, so anything that differs between them, a new lot of feed medium"
+" in this study, moves the titer of every batch in the second parallel run. Each parallel run is "
+"therefore a *block*, a group of runs that share conditions the study does not control, and the "
+"design is run in two blocks. The shift between them must not be confused with a factor effect, and"
+" a foldover makes that easy to arrange: keep each half-row with its sign-flipped copy in the same "
+"block, and every main effect sums to zero within each block, whichever way the pairs are divided."
+msgstr ""
+"この 27 "
+"回の実験は、半計画の十三の行、その符号を反転した十三の写し、一回の中心点の実験からなります。二つの並行バッチ群は数週間離れているので、両者の間で異なるもの、この研究では流加培地の新しいロットによって、二つ目の並行バッチ群のすべてのバッチの力価が変わります。そのため、それぞれの並行バッチ群は\\"
+" **ブロック**\\ "
+"、すなわち研究では制御しない条件を共有する実験のまとまりであり、計画は二つのブロックに分けて実施します。ブロック間のずれが因子の効果と混同されてはなりませんが、折り重ねを使えば、これは簡単に実現できます。半計画の各行と、その符号を反転した写しを、同じブロックに入れておけばよいのです。そうすれば、対をどのように分けても、どの主効果も各ブロックの中での和がゼロになります。"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"The second-order columns do not sum to zero within a block, so the split of the thirteen pairs "
+"into seven and six is chosen to keep the block indicator as nearly uncorrelated with the "
+"quadratics and interactions as it can be. There are 1716 ways to choose seven pairs from thirteen;"
+" all are tried."
+msgstr ""
+"二次の項の列は、ブロックの中での和がゼロになりません。そこで、十三の対を七つと六つに分けるときは、ブロックの指示変数と二乗項や交互作用との相関ができるだけ小さくなるように選びます。十三の対から七つを選ぶ方法は"
+" 1716 通りあり、そのすべてを試します。"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"Three centre runs are added so that each parallel run carries two, placed about a third and two "
+"thirds of the way through its run order rather than together. The run order within a parallel run "
+"is otherwise random."
+msgstr ""
+"中心点の実験を三回加えて、それぞれの並行バッチ群に二回ずつ入るようにします。二回はまとめて置かず、実験順序のおよそ三分の一と三分の二の位置に置きます。それ以外の実験の順序は、並行バッチ群の中でランダムです。"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"The first parallel run holds sixteen batches and the second fourteen. Both fit a 24-vessel system "
+"with room to spare."
+msgstr "一つ目の並行バッチ群には十六、二つ目には十四のバッチが入ります。どちらも、24 個の容器をもつシステムに余裕をもって収まります。"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"A grid of thirty columns and four rows, one column per batch in run order and one row per factor, "
+"each cell coloured by the factor's level. A heavy line separates the sixteen batches of the first "
+"parallel run from the fourteen of the second, and runs 6, 12, 22 and 26 are outlined as the centre"
+" runs."
+msgstr ""
+"三十列四行の格子。列は実験順に並べたバッチ、行は因子で、各セルはその因子の水準で色分けしてある。太い線が、一つ目の並行バッチ群の十六のバッチと、二つ目の十四のバッチを分けている。実験 "
+"6、12、22、26 は、中心点の実験として枠で囲んである。"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"The thirty batches in run order, one column each, with the level of every factor as its fill. The "
+"heavy line is the change from the first parallel run to the second, and with it the change of "
+"feed-medium lot. The outlined columns, runs 6, 12, 22 and 26, are the centre runs, two in each "
+"parallel run and spread through its order. The pair split keeps each foldover pair in one parallel"
+" run, which the grid does not show."
+msgstr ""
+"三十のバッチを実験順に一列ずつ並べ、各因子の水準を塗り色で示したもの。太い線は、一つ目の並行バッチ群から二つ目への切り替わりで、流加培地のロットもここで変わる。枠で囲んだ列、すなわち実験 "
+"6、12、22、26 "
+"は中心点の実験で、各並行バッチ群に二回ずつ、実験順序の中で離して置いてある。対の分け方により、どの折り重ね対も一つの並行バッチ群の中に収まっているが、この格子には示していない。"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "Running it"
+msgstr "実験を行う"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"The second parallel run draws on a new lot of feed medium. It passed release testing, but it "
+"supports lower productivity, as trace-element differences between lots can. The simulator "
+"represents this as 12% less substrate in the feed, which is larger than typical lot-to-lot "
+"variation, so that the shift is clear. Nothing else changes between the parallel runs. Each batch "
+"gets its own disturbance draw."
+msgstr ""
+"二つ目の並行バッチ群では、流加培地の新しいロットを使います。このロットは出荷試験に合格していますが、支えられる生産性が低くなっています。ロット間の微量元素の違いによって、このようなことが起こりえます。シミュレーターでは、これを供給液中の基質が"
+" 12% "
+"少ないこととして表します。これは通常のロット間の変動よりも大きく、ずれがはっきり分かるようにするためです。並行バッチ群の間で、ほかに変わるものはありません。外乱は、バッチごとに個別に発生させます。"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"The titer ranges from 4.056 to 9.085 g/L across the thirty batches, against 7.477 g/L at the "
+"current recipe: the region is wide enough that some settings are clearly worse and some clearly "
+"better than what the team runs today. The four centre points, at runs 6, 12, 22 and 26, average "
+"7.536 g/L in the first parallel run and 6.716 g/L in the second."
+msgstr ""
+"三十のバッチの力価は 4.056 から 9.085 g/L の範囲にあり、現在のレシピでは 7.477 g/L "
+"です。領域は十分に広く、チームが現在使っている設定より明らかに悪い設定も、明らかに良い設定もあります。実験 6、12、22、26 の四つの中心点の平均は、一つ目の並行バッチ群で 7.536 "
+"g/L、二つ目で 6.716 g/L です。"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"Titer at harvest against feed rate, one plot per parallel run, the first in blue and the second in"
+" orange, with the mean at each feed level as a short bar and the centre runs drawn as stars."
+msgstr "回収時の力価を供給速度に対して示した、並行バッチ群ごとの図。一つ目は青、二つ目はオレンジ色で、供給速度の各水準での平均を短い横線で、中心点の実験を星印で示す。"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"Titer at harvest against the feed rate, one plot per parallel run. The short bars are the mean of "
+"the design runs at each feed level; the other three factors vary within each group, which is most "
+"of the scatter around the bars. The centre runs, drawn as stars, are the only batches at identical"
+" settings in both parallel runs, and their means differ by 0.820 g/L. The grey line is the mean of"
+" the twenty replicate batches at the current recipe, 7.477 g/L."
+msgstr ""
+"回収時の力価を供給速度に対して示した、並行バッチ群ごとの図。短い横線は、供給速度の各水準での計画点の実験の平均である。各グループの中ではほかの三つの因子が変わっており、横線の周りのばらつきの大部分はそれによるものである。星印で示した中心点の実験は、両方の並行バッチ群で設定がまったく同じである唯一のバッチで、その平均には"
+" 0.820 g/L の差がある。灰色の線は、現在のレシピでの二十の反復バッチの平均 7.477 g/L である。"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "The shift between the parallel runs"
+msgstr "並行バッチ群の間のずれ"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"The centre points suggest the second parallel run gave lower titers, but four points on two "
+"degrees of freedom cannot say so with any confidence. The design as a whole can. A least-squares "
+"fit of log titer on a parallel-run indicator and the four main effects estimates the shift from "
+"all thirty runs, and because whole foldover pairs were kept together, the main effects and the "
+"parallel-run indicator are exactly orthogonal, so neither steals from the other."
+msgstr ""
+"中心点を見ると、二つ目の並行バッチ群の力価のほうが低いようですが、自由度が二つの四点だけでは、確信をもってそうは言えません。計画全体を使えば、それが可能になります。並行バッチ群の指示変数と四つの主効果からなるモデルを、力価の対数に最小二乗で当てはめると、三十回の実験すべてからずれを推定できます。また、折り重ね対を分けずにまとめておいたので、主効果と並行バッチ群の指示変数は完全に直交し、一方の推定がもう一方に影響することはありません。"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"The second parallel run gave titers 0.1470 log units lower, a titer 13.7% below the first, with a "
+"standard error of 0.06611: a *t* of 2.223 on 24 degrees of freedom. The four centre points on "
+"their own give a similar *t*, 2.587, and a *p*-value of 0.12, because they have two degrees of "
+"freedom to judge it on. The *t* ratio is of similar size in both; only the thirty-run fit has the "
+"degrees of freedom to call it. The shift is subtracted from the second parallel run's responses, "
+"and the rest of the analysis works on the adjusted values."
+msgstr ""
+"二つ目の並行バッチ群の力価は、対数の単位で 0.1470 低く、力価では一つ目より 13.7% 低くなりました。標準誤差は 0.06611 で、自由度 24 に対して *t* は 2.223 "
+"です。四つの中心点だけでも、\\ *t* は 2.587 とほぼ同じですが、判断に使える自由度が二つしかないため、\\ *p* 値は 0.12 です。\\ *t* "
+"比の大きさはどちらも同程度ですが、判定するだけの自由度があるのは、三十回の実験による当てはめだけです。このずれを二つ目の並行バッチ群の応答から差し引き、以後の解析には調整後の値を使います。"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"This two-step adjustment is an approximation, in two ways. The shift is estimated from a model "
+"with no second-order terms, and the parallel-run indicator, although orthogonal to the main "
+"effects, is correlated with those terms (0.22 at most), so the estimate takes up part of them. The"
+" adjustment also uses one degree of freedom that the fits of the adjusted values do not count. "
+"Fitting the indicator as a sixteenth term of the full second-order model gives a shift of 0.1340 "
+"and 14 degrees of freedom for error, one fewer than the :ref:`staged analysis <DOE-omars-study-"
+"staged-analysis>` below counts at each step. In the one-step fit below, the same five coefficients"
+" have intervals that exclude zero with the indicator in the model."
+msgstr ""
+"この二段階の調整は、二つの点で近似です。第一に、ずれは二次の項を含まないモデルから推定しています。並行バッチ群の指示変数は、主効果とは直交しますが、二次の項とは相関がある（最大で "
+"0.22）ので、推定値にはその一部が含まれます。第二に、この調整は自由度を一つ使いますが、調整後の値への当てはめでは、それを数えていません。指示変数を完全な二次モデルの十六番目の項として当てはめると、ずれは"
+" 0.1340、誤差の自由度は 14 になります。これは、下の\\ :ref:`段階的分析 <DOE-omars-study-staged-analysis>`\\ "
+"で各段階に数える自由度より一つ少ない値です。下で行う一段階の当てはめに指示変数を加えても、区間がゼロを含まないのは同じ五つの係数です。"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"Subtracting one number treats the lot change as the same at every setting. The simulator, with "
+"every disturbance switched off, shows what it really was at each of the thirty settings:"
+msgstr ""
+"一つの数を差し引くことは、ロットの変更の影響がどの設定でも同じであるとみなすことです。外乱をすべて切ったシミュレーターで計算すると、三十の設定のそれぞれで、その影響が実際にはどれだけであったかが分かります。"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"The weaker lot lowered log titer by between 0.007656 and 0.1302, depending on the settings. The "
+"estimate of 0.1470 is within one standard error of the average of 0.09574, and the part of the lot"
+" effect that varies with the settings stays in the residuals of the analysis."
+msgstr ""
+"性能の低いロットによって、力価の対数は、設定に応じて 0.007656 から 0.1302 低下しました。推定値 0.1470 は、平均の 0.09574 "
+"から標準誤差一つ分以内にあります。ロットの影響のうち設定によって変わる部分は、解析の残差に残ります。"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"This is the practical reason to build a block into a design rather than to hope a few replicates "
+"will reveal one afterwards. Keeping each foldover pair within one block is the scheme Jones and "
+"Nachtsheim (2016) proposed for definitive screening designs, and it makes the blocks orthogonal to"
+" the main effects. Núñez Ares and Goos (2023), cited in :ref:`the introduction to OMARS designs "
+"<DOE-omars-designs>`, do not keep every pair together: they arrange the blocks to be orthogonal to"
+" the main effects and as close as possible to orthogonal to the quadratics and interactions, so "
+"those effects are estimated more precisely."
+msgstr ""
+"後から少数の反復でブロックの影響が見つかることを期待するのではなく、ブロックを計画に組み込んでおくのは、実務上このような理由があるからです。各折り重ね対を一つのブロックに収める方法は、Jones "
+"と Nachtsheim（2016）が決定的スクリーニング計画のために提案したもので、ブロックは主効果と直交します。\\ :ref:`OMARS 計画の紹介 <DOE-omars-"
+"designs>`\\ で引用した Núñez Ares と "
+"Goos（2023）は、すべての対を一緒に置くことはしません。ブロックが主効果と直交し、二乗項や交互作用ともできるだけ直交に近くなるように配置するので、それらの効果をより精密に推定できます。"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "The staged analysis"
+msgstr "段階的分析"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"At thirty runs the full second-order model, fifteen terms, can be fitted in one step, with fifteen"
+" degrees of freedom for error (fourteen once the estimated shift is counted). The :ref:`staged "
+"analysis <DOE-analysing-economical-designs>` takes a route that also works at the sizes where the "
+"full model cannot be fitted at all, and it pools the inactive terms into the error estimate as it "
+"goes, which gives it more degrees of freedom to test the second-order terms with."
+msgstr ""
+"三十回の実験があれば、十五項からなる完全な二次モデルを一段階で当てはめることができ、誤差の自由度は十五になります（推定したずれを数えると十四）。\\ :ref:`段階的分析 <DOE-"
+"analysing-economical-designs>`\\ "
+"の手順は、完全なモデルをまったく当てはめられない大きさの計画でも使えます。また、進めながら有効でない項を誤差の推定値に併合するので、二次の項を検定するための自由度が多くなります。"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"One main effect is declared active, the feed rate. The hold temperature's linear effect has a "
+"*p*-value of 0.3976, not because the hold temperature does not matter, but because the region "
+"straddles its optimum, so the response goes up and then down across the range and the linear term "
+"is small. pH, which has no linear effect in this process, has a *p*-value of 0.7741. The three "
+"inactive main effects are pooled into the error, which rises from fifteen to eighteen degrees of "
+"freedom."
+msgstr ""
+"有効と判定された主効果は一つ、供給速度です。保持温度の線形の効果の *p* 値は 0.3976 "
+"です。これは保持温度が重要でないからではなく、領域がその最適点をまたいでいるからです。範囲全体で応答が上がってから下がるため、線形項が小さくなります。このプロセスでは線形の効果がない pH の "
+"*p* 値は、0.7741 です。有効でない三つの主効果を誤差に併合すると、誤差の自由度は十五から十八に増えます。"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"The gate on the second-order terms then opens, *p* = 0.00039, and the search selects three of the "
+"ten: the hold-temperature quadratic and the interactions of hold temperature with the downshift "
+"day and the feed rate."
+msgstr ""
+"次に、二次の項全体の検定が有意（\\ *p* = "
+"0.00039）となるので、探索に進みます。探索では、十個の項のうち三つが選ばれます。保持温度の二乗項、保持温度と降温日の交互作用、保持温度と供給速度の交互作用です。"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"Fourteen coefficients of the full second-order model on log titer, drawn as points with 95% "
+"intervals, grouped as main effects, quadratics and two-factor interactions. Four are filled, the "
+"terms the staged analysis selects: feed rate, the hold-temperature quadratic and the interactions "
+"of hold temperature with downshift day and feed rate."
+msgstr ""
+"力価の対数についての完全な二次モデルの十四個の係数を、95% "
+"の区間を付けた点で描き、主効果、二乗項、二因子交互作用に分けて示したもの。塗りつぶした四つは、段階的分析で選ばれた項、すなわち、供給速度、保持温度の二乗項、保持温度と降温日の交互作用、保持温度と供給速度の交互作用である。"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"The full second-order model fitted in one step to the thirty adjusted log titers: the fourteen "
+"coefficients besides the intercept, with their 95% intervals on fifteen residual degrees of "
+"freedom. The filled terms are the four the staged analysis selects, and all four have intervals "
+"that exclude zero. A fifth interval also excludes zero, the downshift-day by feed-rate "
+"interaction, which the staged analysis does not select; the process does have that interaction, as"
+" :ref:`the model that generated the data <DOE-omars-study-true-model>` lists."
+msgstr ""
+"調整後の三十の力価の対数に一段階で当てはめた完全な二次モデル。切片を除く十四個の係数と、十五の残差自由度に基づく 95% "
+"の区間を示す。塗りつぶした項は、段階的分析で選ばれた四つで、四つとも区間がゼロを含まない。ゼロを含まない区間はもう一つあり、降温日と供給速度の交互作用であるが、段階的分析では選ばれない。\\ "
+":ref:`データを生成したモデル <DOE-omars-study-true-model>`\\ に示すように、このプロセスには実際にこの交互作用がある。"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "The heredity option changes the result here."
+msgstr "ここでは、遺伝性の設定によって結果が変わります。"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"Strong heredity admits a second-order term only if its parent main effects are active. Only the "
+"feed rate qualifies, so it offers the feed-rate quadratic alone, and discards the hold-temperature"
+" quadratic and both hold-temperature interactions. The search then declares the feed-rate "
+"quadratic active, although the one-step fit gives it no support (*p* = 0.79): its column is "
+"correlated at 0.66 with the hold-temperature quadratic's, so it takes up part of that curvature."
+msgstr ""
+"強い遺伝性では、親の主効果が有効な場合にだけ、二次の項をモデルに入れます。条件を満たすのは供給速度だけなので、候補になるのは供給速度の二乗項だけで、保持温度の二乗項と、保持温度を含む二つの交互作用は除かれます。その結果、一段階の当てはめでは裏付けられない（\\"
+" *p* = 0.79）にもかかわらず、供給速度の二乗項が有効と判定されます。この項の列は、保持温度の二乗項の列との相関が 0.66 あり、その曲率の一部を取り込んでしまうからです。"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"The hold temperature's optimum lies near the centre of its range, so its linear effect is small "
+"and the rule discards the terms that locate the optimum. Goos et al. (2026) report the opposite "
+"case, in which the search without heredity admitted an interaction the process engineers judged "
+"spurious, so the :ref:`staged workflow <DOE-analysing-economical-designs>` can be run under both "
+"settings and the models compared."
+msgstr ""
+"保持温度の最適点は範囲の中心付近にあるので、線形の効果が小さく、この規則によって、最適点の位置を決める項が除かれてしまいます。Goos "
+"ら（2026）は逆の例を報告しています。遺伝性を求めない探索で、プロセス技術者が見せかけのものと判断した交互作用が入った例です。したがって、\\ :ref:`段階的な手順 <DOE-"
+"analysing-economical-designs>`\\ を両方の設定で実行し、得られたモデルを比べるとよいでしょう。"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "The recommended recipe, against the truth"
+msgstr "推奨されたレシピと真の値の比較"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"The selected model has five terms: the intercept, one main effect, one quadratic and two "
+"interactions. It is refitted, and its maximum found over the region by refining the best point of "
+"a grid, moving only the factors the model mentions: the hold temperature, the downshift day and "
+"the feed rate. pH, which the model does not mention, stays at 7.1."
+msgstr ""
+"選ばれたモデルには五つの項があります。切片、主効果一つ、二乗項一つ、交互作用二つです。このモデルを当てはめ直し、領域全体での最大値を、格子の中の最良の点から出発して細かく探索します。動かすのは、モデルに含まれる因子、すなわち保持温度、降温日、供給速度だけです。モデルに含まれない"
+" pH は 7.1 のままにします。"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"The model recommends a hold at 30.64 °C, the downshift starting on day 2.0, pH left at 7.1 and the"
+" feed at 0.070 L/day per litre, and predicts 8.872 g/L there. Two of the three settings it moves "
+"are at the edge of the region. The feed rate at its top is what the data say, a strong positive "
+"main effect with no feed-rate curvature in the selected model. The downshift day reaches its lower"
+" edge through its interaction with hold temperature, with no downshift-day curvature in the model "
+"to stop it. A recommendation on a boundary means the fitted model has no turning point in that "
+"direction inside the region; it does not show that the process has none."
+msgstr ""
+"モデルが推奨するのは、保持温度 30.64 °C、降温の開始 2.0 日目、pH は 7.1 のまま、供給速度は 一リットルあたり 0.070 L/日で、そこでの予測値は 8.872 g/L "
+"です。動かした三つの設定のうち二つは、領域の境界にあります。供給速度が最も高い値になるのは、データが示すとおりです。正の主効果が強く、選ばれたモデルには供給速度の曲率がありません。降温日は、保持温度との交互作用を通じて下の境界に達します。モデルには、それを止める降温日の曲率がないからです。推奨値が境界にあるということは、当てはめたモデルでは、その方向の転換点が領域の内側にないことを意味します。プロセスに転換点がないことを示すものではありません。"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"That the selected model has no feed-rate curvature is partly a property of the simulator. From "
+"about day 4 its culture runs short of substrate:"
+msgstr "選ばれたモデルに供給速度の曲率がないことは、一部はシミュレーターの性質によるものです。4 日目ごろから、培養液中の基質が不足します。"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"That is against 5.000 g/L at inoculation, so within this range more feed raises the titer. A "
+"process whose glucose is controlled at a setpoint would usually show curvature in the feed rate."
+msgstr ""
+"播種時には 5.000 g/L なので、これと比べると非常に少なく、この範囲では供給を増やすと力価が上がります。グルコースを設定値に制御しているプロセスであれば、通常、供給速度に曲率が現れます。"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"The simulator settles what the data could not. With every disturbance switched off, the true titer"
+" at any recipe is a single number."
+msgstr "データでは決められなかったことも、シミュレーターを使えば分かります。外乱をすべて切ると、どのレシピでも、真の力価は一つの数値に定まります。"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "Recipe"
+msgstr "レシピ"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "True titer, g/L"
+msgstr "真の力価、g/L"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "Gain over current"
+msgstr "現在のレシピからの増加量"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "Current"
+msgstr "現在のレシピ"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "Recommended by the study"
+msgstr "この研究が推奨するレシピ"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "True best in the region"
+msgstr "領域内での真の最良のレシピ"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"The study captured 1.169 g/L of the 2.006 g/L that was available, 58%. The feed rate and pH are "
+"right. The downshift day moved in the right direction, earlier than today's 2.75, but past the "
+"true optimum at 2.62 to the edge of the region, and the hold is about 1.1 °C warmer than the best."
+" Raising the feed rate alone, from today's recipe, gives 8.635 g/L, so the moves in hold "
+"temperature and downshift day add nothing to the gain."
+msgstr ""
+"この研究は、得ることのできた 2.006 g/L の増加量のうち 1.169 g/L、すなわち 58% を実現しました。供給速度と pH は正しい値です。降温日は、現在の 2.75 "
+"より早くするという正しい方向に動きましたが、2.62 にある真の最適点を通り越して、領域の境界まで進みました。保持温度は、最良の値より約 1.1 °C "
+"高くなっています。現在のレシピから供給速度だけを上げると 8.635 g/L になるので、保持温度と降温日を動かしたことは、力価の増加にまったく寄与していません。"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"The shortfall comes from the hold temperature and the downshift day together, not from either one."
+" Moving only the downshift day to its best value lowers the titer to 8.007 g/L, and moving only "
+"the hold temperature lowers it to 7.149 g/L: an early downshift suits a warm hold, so the "
+"recommendation sits at the early end of the ridge the interaction draws. The model places it there"
+" because it has no downshift-day curvature to say where along the ridge the peak lies."
+msgstr ""
+"不足分は、保持温度と降温日のどちらか一方ではなく、両者が合わさって生じています。降温日だけを最良の値に動かすと力価は 8.007 g/L に下がり、保持温度だけを動かすと 7.149 g/L "
+"に下がります。早い降温には高めの保持温度が適しているので、推奨されたレシピは、交互作用が作る尾根の、降温の早い側の端にあります。モデルがレシピをそこに置くのは、降温日の曲率がなく、尾根のどこに頂点があるかを示せないからです。"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"The recommended hold is also warmer than the crest of that ridge. With the downshift on day 2.0, "
+"the true titer peaks at a hold of 30.22 °C, at 9.157 g/L, and falls away more steeply below that "
+"hold than above it, as the contour maps below show. A quadratic is symmetric about its peak, so "
+"fitted to that lopsided shape it places the peak on the side where the response falls slowly."
+msgstr ""
+"推奨された保持温度は、その尾根の頂上よりも高くなっています。降温を 2.0 日目に始める場合、真の力価は保持温度 30.22 °C で最大の 9.157 g/L "
+"になります。下の等高線図が示すように、それより低い温度では、高い温度よりも急に下がります。二次式は頂点の両側で対称なので、このように偏った形に当てはめると、応答がゆるやかに下がる側に頂点が置かれます。"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"Goos et al. (2026) refit a selected model with the main effect of every factor that appears in one"
+" of its second-order terms, a convention called model marginality. Here that adds the hold-"
+"temperature and downshift-day main effects to the five terms:"
+msgstr ""
+"Goos ら（2026）は、選ばれたモデルの二次の項に現れるすべての因子の主効果を加えて、モデルを当てはめ直しています。この約束は、モデルの周辺性（\\ *model marginality*\\"
+" ）と呼ばれます。ここでは、五つの項に、保持温度と降温日の主効果が加わります。"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"The two models agree on the feed rate and pH. They disagree on the downshift day, and with it the "
+"hold: the marginal model sends the downshift to the late edge, day 3.5, with the cooler hold a "
+"late downshift suits, 29.80 °C, and the true titer there is 8.097 g/L. Neither model has the "
+"downshift-day curvature, so the small downshift-day main effect, which the staged analysis did not"
+" find significant, decides which edge the recommendation takes. The models agree on the settings "
+"the data determine and disagree on the one setting the study did not resolve."
+msgstr ""
+"二つのモデルは、供給速度と pH では一致します。一致しないのは降温日で、それに伴って保持温度も異なります。周辺性を満たすモデルでは、降温は遅い側の境界である 3.5 "
+"日目になり、遅い降温に適した低めの保持温度 29.80 °C になります。そこでの真の力価は 8.097 g/L "
+"です。どちらのモデルにも降温日の曲率がないので、推奨値がどちらの境界になるかは、降温日の小さな主効果によって決まります。段階的分析では、この主効果は有意ではありませんでした。二つのモデルは、データによって定まる設定では一致し、この研究では決着がつかなかった一つの設定で一致しません。"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"Two contour maps of titer over hold temperature and downshift day at pH 7.1 and a feed rate of "
+"0.070 litres per day per litre of starting volume. Left, the five-term fitted model. Right, the "
+"true response with no disturbance. Both mark the current recipe, the recommended recipe and the "
+"true best."
+msgstr ""
+"pH 7.1、供給速度が初期液量 一リットルあたり一日 0.070 "
+"リットルのときの、保持温度と降温日に対する力価の二つの等高線図。左は五項の当てはめたモデル、右は外乱のない真の応答。どちらの図にも、現在のレシピ、推奨されたレシピ、真の最良のレシピを示してある。"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"Titer over hold temperature and downshift day, with pH at 7.1 and the feed rate at 0.070 L/day per"
+" litre, which is where the recommendation puts both. Left: the five-term model the staged analysis"
+" selected, back-transformed from log titer. Right: the simulator with every disturbance switched "
+"off. The circle is the current recipe, the square the recipe the study recommends, and the star "
+"the true best in the region. The fitted model has no downshift-day curvature, so its best "
+"downshift day sits on the edge of the region; the true response has an interior optimum at day "
+"2.62. Along the bottom edge, day 2.0, the true titer rises steeply to its crest near 30.2 °C and "
+"falls slowly beyond it, and the square sits on the slow side."
+msgstr ""
+"保持温度と降温日に対する力価。pH は 7.1、供給速度は 一リットルあたり 0.070 "
+"L/日で、どちらも推奨値である。左：段階的分析で選ばれた五項のモデルを、力価の対数から逆変換したもの。右：外乱をすべて切ったシミュレーター。丸印は現在のレシピ、四角は研究が推奨するレシピ、星印は領域内での真の最良のレシピである。当てはめたモデルには降温日の曲率がないので、最良の降温日は領域の境界にある。真の応答の最適点は領域の内側、2.62"
+" 日目にある。下の境界、すなわち 2.0 日目に沿って見ると、真の力価は 30.2 °C 付近の頂上まで急に上がり、それを越えるとゆるやかに下がる。四角は、そのゆるやかな側にある。"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"The four centre points supply a pure-error estimate and a test of whether the five-term model is "
+"adequate."
+msgstr "四つの中心点から、純誤差の推定値が得られ、五項のモデルが十分かどうかを検定できます。"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"The lack-of-fit *F* is 5.568, with a *p*-value of 0.1632: not significant at 5%, on two degrees of"
+" freedom of pure error, one within each parallel run, although the model does leave out real "
+"effects, as :ref:`the model that generated the data <DOE-omars-study-true-model>` lists. A team "
+"that wanted this test to be more sensitive would run more centre points, or accept, as here, that "
+"it is a check rather than a verdict."
+msgstr ""
+"当てはまりの悪さの *F* は 5.568、\\ *p* 値は 0.1632 で、5% では有意ではありません。純誤差の自由度は、各並行バッチ群の中の一つずつ、合わせて二つです。ただし、\\ "
+":ref:`データを生成したモデル <DOE-omars-study-true-model>`\\ "
+"に示すように、このモデルには実在する効果が抜けています。この検定の感度を高めたいチームは、中心点の実験を増やすか、ここでのように、これは確認のためのもので最終的な判定ではないと受け入れることになります。"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "How close the study came to the true process"
+msgstr "研究結果は真のプロセスにどれだけ近かったか"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"Each setting's distance from the true optimum in its own units, and the titer's, then the fit set "
+"against the best second-order approximation of the undisturbed process:"
+msgstr "各設定と真の最適点との差をそれぞれの単位で、さらに力価の差を示し、続いて、当てはめの結果を、外乱のないプロセスの最良の二次近似と比べます。"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"Feed rate and pH are exact, the hold is 1.11 °C too warm and the downshift 0.62 day too early; the"
+" titer ends 0.84 g/L short of the best, 8.9%. All ten real terms get the right sign, and the five "
+"whose intervals exclude zero in the effects figure are all real, so the study declared nothing the"
+" process does not have. The miss that moves the recipe is the downshift-day curvature, estimated "
+"at an eighth of its size, which sends the downshift to the edge of the region."
+msgstr ""
+"供給速度と pH は正確で、保持温度は 1.11 °C 高く、降温は 0.62 日早すぎます。力価は最良の値より 0.84 g/L、すなわち 8.9% "
+"低くなります。実在する十個の項すべてで符号が正しく、効果の図で区間がゼロを含まない五つの項はすべて実在するものです。したがって、この研究は、プロセスに存在しないものを有効と判定してはいません。レシピをずらした見落としは降温日の曲率で、実際の大きさの八分の一と推定されたため、降温が領域の境界まで動きました。"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"Estimating that curvature correctly would not have closed the gap. The best second-order "
+"approximation has every term at its true size, yet the recipe at its maximum captures 52% of the "
+"gain available, less than the study's 58%. Within this region the true peak is too narrow and "
+"lopsided for a quadratic to place, so the form of the model, more than the data, limits the "
+"recommendation."
+msgstr ""
+"この曲率を正しく推定していても、差は埋まらなかったでしょう。最良の二次近似ではどの項も真の大きさになっていますが、その最大値でのレシピが実現するのは、得られる増加量の 52% で、この研究の "
+"58% を下回ります。この領域では、真の頂点は幅が狭くて偏った形をしているので、二次式ではその位置を捉えられません。したがって、推奨値を制限しているのは、データよりもむしろモデルの形です。"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "What the run count buys"
+msgstr "実験回数によって得られるもの"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"Thirty batches in six to seven weeks is a real cost, and the question a team will ask is whether "
+"seventeen, or thirteen, would have done, and whether a few more runs would have paid for "
+"themselves. The simulator can answer it, because a study can be rerun at every size with fresh "
+"disturbance draws, and each rerun scored the same way: follow the recipe the fitted model "
+"recommends, and read the true titer there. A campaign that declares no effect active keeps the "
+"current recipe and gains nothing."
+msgstr ""
+"六、七週間で三十のバッチを行うには、相応の費用がかかります。チームが問うのは、十七回、あるいは十三回で足りたのではないか、また、さらに数回増やせば費用に見合ったのではないか、ということです。シミュレーターを使えば、この問いに答えられます。どの大きさでも、新しく発生させた外乱で研究をやり直し、毎回同じ方法で採点できるからです。すなわち、当てはめたモデルが推奨するレシピに従い、そこでの真の力価を読み取ります。有効な効果が一つもないと判定した実験シリーズでは、現在のレシピのままとし、増加量はゼロとします。"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"These campaigns are simpler than the study above. Each design is run as generated, without blocks "
+"and without added centre runs: the OMARS designs hold one centre run, and the two classical "
+"designs hold three. The designs of 13 and 17 runs are generated for a model with main effects and "
+"quadratics, because an OMARS design in four factors needs 21 runs to estimate the full second-"
+"order model; the larger ones are generated for that model."
+msgstr ""
+"ここでの実験シリーズは、上の研究よりも単純です。どの計画も、ブロックに分けず、中心点の実験も追加せずに、生成したまま実施します。中心点の実験は、OMARS "
+"計画では一回、二つの古典的な計画では三回です。13 回と 17 回の計画は、主効果と二乗項のモデルに対して生成します。四因子の OMARS 計画で完全な二次モデルを推定するには、21 "
+"回の実験が必要だからです。それより大きい計画は、完全な二次モデルに対して生成します。"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"Two plots, one above the other, sharing a run-count axis. Upper: titer gained over the current "
+"recipe for OMARS designs of 13 to 31 runs and for the 27-run Box-Behnken and central composite "
+"designs, showing the median, the 10th to 90th percentile band and the worst case over two hundred "
+"campaigns each. Lower: the percentage of those campaigns in which the feed-rate main effect, the "
+"hold-temperature by downshift-day interaction and the hold-temperature quadratic were declared "
+"active."
+msgstr ""
+"実験回数の軸を共有する、上下に並べた二つの図。上：13 回から 31 回の OMARS 計画と、27 回の Box-Behnken "
+"計画および中心複合計画について、現在のレシピからの力価の増加量を、二百の実験シリーズの中央値、10 から 90 "
+"パーセンタイルの帯、最悪の場合で示す。下：それらの実験シリーズのうち、供給速度の主効果、保持温度と降温日の交互作用、保持温度の二乗項が有効と判定された割合（パーセント）。"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"What each design size buys, over two hundred simulated campaigns per design. Upper plot: the line "
+"is the median gain in titer at the recipe each campaign recommends, the band runs from the 10th to"
+" the 90th percentile, and the marks below are the worst campaign of the two hundred. The dashed "
+"line is the 2.006 g/L that was available. Lower plot: the percentage of the same campaigns in "
+"which the staged analysis declared each of three of the real effects active. The Box-Behnken and "
+"face-centred central composite designs, both 27 runs, are placed beside the 27-run OMARS in both "
+"plots."
+msgstr ""
+"計画の大きさごとに得られるもの。計画ごとに二百の実験シリーズを模擬した。上の図：線は、各実験シリーズが推奨するレシピでの力価の増加量の中央値、帯は 10 パーセンタイルから 90 "
+"パーセンタイルまで、その下の印は二百のうちで最悪の実験シリーズを示す。破線は、得ることのできた 2.006 g/L "
+"である。下の図：同じ実験シリーズのうち、段階的分析が、三つの実在する効果のそれぞれを有効と判定した割合（パーセント）。どちらも 27 回の Box-Behnken "
+"計画と面心中心複合計画を、両方の図で、27 回の OMARS 計画の隣に置いてある。"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"Gain in titer over the current recipe at each campaign's recommended recipe, and how often three "
+"real effects were declared, over two hundred campaigns per design."
+msgstr "各実験シリーズが推奨するレシピでの、現在のレシピからの力価の増加量と、三つの実在する効果が有効と判定された頻度。計画ごとに二百の実験シリーズ。"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "Design"
+msgstr "計画"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "Median gain, g/L"
+msgstr "増加量の中央値、g/L"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "10th percentile, g/L"
+msgstr "10 パーセンタイル、g/L"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "Worst, g/L"
+msgstr "最悪、g/L"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "Feed rate, %"
+msgstr "供給速度、%"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "Hold x downshift, %"
+msgstr "保持温度 × 降温日、%"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "Hold curvature, %"
+msgstr "保持温度の曲率、%"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "OMARS, 13 runs"
+msgstr "OMARS、13 回"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "OMARS, 17 runs"
+msgstr "OMARS、17 回"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "OMARS, 21 runs"
+msgstr "OMARS、21 回"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "OMARS, 27 runs"
+msgstr "OMARS、27 回"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "OMARS, 31 runs"
+msgstr "OMARS、31 回"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "Box-Behnken, 27 runs"
+msgstr "Box-Behnken、27 回"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "Face-centred central composite, 27 runs"
+msgstr "面心中心複合計画、27 回"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"**13 and 17 runs**, and the 27-run Box-Behnken design, lose the most in their worst campaign. At "
+"13 runs the feed rate is seldom found, so the median campaign gains nothing, and a campaign that "
+"finds only interactions follows them to an edge of the region. At 17 runs the feed rate is found, "
+"but a design that finds it without the hold-temperature curvature sends the hold to an edge of the"
+" region."
+msgstr ""
+"**13 回と 17 回**\\ の計画、および 27 回の Box-Behnken 計画は、最悪の実験シリーズでの損失が最も大きくなります。13 "
+"回では、供給速度はめったに見つからないので、中央値の実験シリーズでは増加量がなく、交互作用だけを見つけた実験シリーズでは、それに従って領域の境界まで進みます。17 "
+"回では供給速度は見つかりますが、保持温度の曲率を見つけずに供給速度だけを見つけた場合、保持温度が領域の境界まで動きます。"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"**The feed rate** is declared more often at 17 runs than at 21 or 27. The main effects are tested "
+"against an error estimate that is about half as large at 17 runs, so the same effect stands out "
+"more."
+msgstr ""
+"**供給速度**\\ は、21 回や 27 回よりも 17 回のほうが、有効と判定される頻度が高くなります。主効果は誤差の推定値と比べて検定しますが、17 "
+"回ではその推定値が約半分なので、同じ効果がより目立つからです。"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"**21 runs**, the frontier, fits the full model but finds the hold-temperature curvature in only "
+"half of the campaigns; its variance factor for that term is the largest of the three ``Full`` "
+"sizes. Without the curvature, the interaction pairs a cold hold with a late downshift, which gains"
+" nearly as much as the median campaign at 27 runs."
+msgstr ""
+"**21 回**\\ は推定可能性の境界で、完全なモデルを当てはめられますが、保持温度の曲率が見つかるのは実験シリーズの半分だけです。この項の分散の倍率は、三つの ``Full`` "
+"の大きさの中で最大です。曲率がない場合、交互作用によって低い保持温度と遅い降温が組み合わされ、27 回の計画による中央値の実験シリーズとほぼ同じ増加量が得られます。"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"**27 and 31 runs** find all three effects in 85% of campaigns or more; the four extra runs raise "
+"the lower tail but not the median, which the form of the model limits."
+msgstr ""
+"**27 回と 31 回**\\ では、三つの効果のどれも、85% "
+"以上の実験シリーズで見つかります。四回多く実験すると、分布の下側の端は改善しますが、中央値は上がりません。中央値は、モデルの形によって制限されているからです。"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"**The campaign of the worked study** gained 1.169 g/L, more than nine out of ten of the 27-run "
+"campaigns here. The median 27-run campaign gains 46% of what was available, not 58%."
+msgstr ""
+"**この節で示した研究の実験シリーズ**\\ では、1.169 g/L の増加が得られました。これは、ここでの 27 回の計画による実験シリーズの九割以上を上回ります。27 "
+"回の計画による中央値の実験シリーズが実現するのは、得られる増加量の 58% ではなく 46% です。"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"**Box-Behnken** has the highest median but finds the interaction in 41% of campaigns; missing it "
+"leaves the hold and the downshift at today's settings, so the median campaign raises only the feed"
+" rate, which here does better than moving them. Its 10th percentile is the lowest of the three "
+"27-run designs."
+msgstr ""
+"**Box-Behnken** 計画は、中央値が最も高いのですが、交互作用が見つかるのは実験シリーズの 41% "
+"です。見つからない場合、保持温度と降温日は現在の設定のままになるので、中央値の実験シリーズは供給速度だけを上げます。ここでは、そのほうが、保持温度と降温日を動かすよりも良い結果になります。10 "
+"パーセンタイルは、27 回の三つの計画の中で最も低くなります。"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "**Face-centred central composite** is close to the 27-run OMARS design throughout."
+msgstr "**面心中心複合計画**\\ は、どの点でも 27 回の OMARS 計画に近い結果です。"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"The variance factor of the hold-temperature quadratic, the diagonal entry of "
+":math:`(\\mathbf{X}^T\\mathbf{X})^{-1}` for that term, at the three ``Full`` sizes:"
+msgstr ""
+"保持温度の二乗項の分散の倍率、すなわち :math:`(\\mathbf{X}^T\\mathbf{X})^{-1}` のその項に対応する対角要素は、三つの ``Full`` "
+"の大きさで次のようになります。"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "The model that generated the data"
+msgstr "データを生成したモデル"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"The simulator's kinetics are documented in ``process_improve.simulation.batch``. Three features "
+"shaped this study:"
+msgstr "シミュレーターの動力学は ``process_improve.simulation.batch`` に記載されています。この研究の結果を左右した特徴は三つあります。"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"**Hold temperature:** an optimum near 29.5 °C. A warmer hold spends feed on residual growth; a "
+"colder one arrests growth before enough biomass is built. Industrial processes more often settle "
+"between 31 and 33 °C."
+msgstr ""
+"**保持温度：**\\ 最適点は 29.5 °C 付近です。保持温度が高いと、供給した基質が残存する増殖に使われます。低いと、十分な細胞量ができる前に増殖が止まります。工業プロセスでは、31 から"
+" 33 °C に落ち着くことのほうが多くなります。"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"**Downshift day:** interacts with the hold. A cold hold favours a late downshift, a warm hold an "
+"early one."
+msgstr "**降温日：**\\ 保持温度と交互作用があります。保持温度が低い場合は遅い降温が、高い場合は早い降温が適しています。"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"**pH:** symmetric about 7.1, so no linear effect and no linear-by-linear interaction; its "
+"curvature depends on the other factors."
+msgstr "**pH：**\\ 7.1 を中心に対称なので、線形の効果も、線形と線形の交互作用もありません。曲率はほかの因子によって変わります。"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"Each batch's disturbance is an autocorrelated multiplier on growth and production, at 0.7 of the "
+"simulator's default, and the lot change is a 12% cut in feed substrate. From thirty batches the "
+"analysis:"
+msgstr ""
+"各バッチの外乱は、増殖と生産に掛かる、自己相関をもつ乗数で、シミュレーターの既定値の 0.7 倍です。ロットの変更は、供給液中の基質を 12% "
+"減らすことで表しています。三十のバッチからの解析の結果は、次のとおりです。"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"**found** the feed rate, the hold-temperature curvature, and the hold temperature's interactions "
+"with the downshift day and the feed rate;"
+msgstr "供給速度、保持温度の曲率、保持温度と降温日の交互作用、保持温度と供給速度の交互作用を\\ **見つけました**\\ 。"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "**correctly declared** no pH main effect;"
+msgstr "pH の主効果がないことを\\ **正しく判定しました**\\ 。"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"**missed** the downshift-day curvature, which sent the downshift to the edge of the region, the "
+"downshift-day by feed-rate interaction, and four smaller terms: the hold-temperature and "
+"downshift-day main effects and the curvature in pH and in the feed rate."
+msgstr ""
+"降温日の曲率、降温日と供給速度の交互作用、および四つの小さな項を\\ **見落としました**\\ "
+"。降温日の曲率の見落としにより、降温は領域の境界まで動きました。四つの小さな項は、保持温度と降温日の主効果、pH の曲率、供給速度の曲率です。"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "How each result traces back to the OMARS properties"
+msgstr "それぞれの結果と OMARS の性質との関係"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"Each result of this study follows from a property set out in :ref:`OMARS designs <DOE-omars-"
+"designs>`, and the miss that moved the recipe follows from the model rather than the design. Two "
+"checks make that concrete: the feed-rate estimate in the one-step, staged and marginal fits, and "
+"the power of a 5% *F*-test in the one-step fit to detect the true downshift-day curvature, against"
+" the error the analysis measures and against the replicate noise alone. The staged analysis tests "
+"the second-order terms differently, at 20% on a pooled error, so this power describes the one-step"
+" fit and not the procedure that missed the term."
+msgstr ""
+"この研究の結果はどれも、\\ :ref:`OMARS 計画 <DOE-omars-designs>`\\ "
+"で説明した性質から導かれます。一方、レシピをずらした見落としは、計画ではなくモデルから生じています。二つの確認で、このことを具体的に示します。一つは、一段階の当てはめ、段階的分析による当てはめ、周辺性を満たす当てはめでの、供給速度の推定値です。もう一つは、一段階の当てはめでの"
+" 5% の *F* 検定が真の降温日の曲率を検出する検出力で、解析で測った誤差を使う場合と、反復によるノイズだけを使う場合を比べます。段階的分析では、二次の項を別の方法で、併合した誤差に対して "
+"20% で検定します。したがって、この検出力は一段階の当てはめについてのもので、この項を見落とした手順についてのものではありません。"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "In this study"
+msgstr "この研究での結果"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "The property, from :ref:`OMARS designs <DOE-omars-designs>`"
+msgstr ":ref:`OMARS 計画 <DOE-omars-designs>`\\ で説明した性質"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "27 runs fit all fifteen terms with 12 error degrees of freedom"
+msgstr "27 回の実験で十五項すべてを当てはめられ、誤差の自由度は 12 になる"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"A foldover with one centre run fits the full model from :math:`k^2 + k + 1 = 21` runs; 27 runs is "
+"the ``Full df=12`` cell (:ref:`estimability frontier <DOE-omars-estimability-frontier>`)"
+msgstr ""
+"中心点の実験が一回の折り重ね計画では、\\ :math:`k^2 + k + 1 = 21` 回から完全なモデルを当てはめられる。27 回は ``Full df=12`` のセルである（\\ "
+":ref:`推定可能性の境界 <DOE-omars-estimability-frontier>`\\ ）"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "Foldover pairs kept in one block leave the block orthogonal to every main effect"
+msgstr "折り重ね対を一つのブロックに収めると、ブロックはすべての主効果と直交する"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"The two runs of a foldover pair differ only in sign (:ref:`foldover pairs <DOE-omars-estimability-"
+"frontier>`)"
+msgstr "折り重ね対の二つの実験は、符号だけが異なる（\\ :ref:`折り重ね対 <DOE-omars-estimability-frontier>`\\ ）"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "The feed-rate estimate is the same, 0.1018, in all three fits"
+msgstr "供給速度の推定値は、三つの当てはめのすべてで同じ 0.1018 になる"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"Main effects are orthogonal to every second-order term (:ref:`OMARS designs <DOE-omars-designs>`)"
+msgstr "主効果はすべての二次の項と直交する（\\ :ref:`OMARS 計画 <DOE-omars-designs>`\\ ）"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "Strong heredity drops the hold-temperature terms"
+msgstr "強い遺伝性では、保持温度を含む項が除かれる"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"Heredity can drop the terms that locate an optimum (:ref:`analysis <DOE-analysing-economical-"
+"designs>`)"
+msgstr "遺伝性によって、最適点の位置を決める項が除かれることがある（\\ :ref:`解析 <DOE-analysing-economical-designs>`\\ ）"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "The 13- and 17-run designs find the hold x downshift interaction less often"
+msgstr "13 回と 17 回の計画では、保持温度と降温日の交互作用が見つかる頻度が低い"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"In a ``Quad`` cell only :math:`h - k` interactions, two and four here, can join the model "
+"(:ref:`reading the table <DOE-omars-reading-the-table>`)"
+msgstr ""
+"``Quad`` のセルでは、モデルに入れられる交互作用は :math:`h - k` 個だけで、ここではそれぞれ二つと四つである（\\ :ref:`表の読み方 <DOE-omars-"
+"reading-the-table>`\\ ）"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "The downshift-day curvature is missed"
+msgstr "降温日の曲率が見落とされる"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "Power for a stated effect size (:ref:`nine measures <DOE-omars-metric-choice>`)"
+msgstr "指定した効果量に対する検出力（\\ :ref:`九つの尺度 <DOE-omars-metric-choice>`\\ ）"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"The miss that moved the recipe comes from the model, not the design. A second-order model cannot "
+"follow the simulator exactly, so the error the analysis measures, 0.1030 on the log scale, is more"
+" than three times the replicate noise, 0.03070. That lowers the power of the one-step test to find"
+" the downshift-day curvature from 0.997 to 0.290."
+msgstr ""
+"レシピをずらした見落としは、計画ではなくモデルから生じています。二次モデルはシミュレーターに正確には従えないので、解析で測った誤差は対数の尺度で 0.1030 となり、反復によるノイズ "
+"0.03070 の三倍を超えます。そのため、一段階の当てはめでの検定が降温日の曲率を見つける検出力は、0.997 から 0.290 に下がります。"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "**Readings**"
+msgstr "**参考文献**"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"Rosso, L., Lobry, J. R., Bajard, S. and Flandrois, J. P.: \"Convenient model to describe the "
+"combined effects of temperature and pH on microbial growth\", *Applied and Environmental "
+"Microbiology*, **61**, 610--616, 1995."
+msgstr ""
+"Rosso, L., Lobry, J. R., Bajard, S. and Flandrois, J. P.: \"Convenient model to describe the "
+"combined effects of temperature and pH on microbial growth\", *Applied and Environmental "
+"Microbiology*, **61**, 610--616, 1995."
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"Luedeking, R. and Piret, E. L.: \"A kinetic study of the lactic acid fermentation\", *Journal of "
+"Biochemical and Microbiological Technology and Engineering*, **1**, 393--412, 1959."
+msgstr ""
+"Luedeking, R. and Piret, E. L.: \"A kinetic study of the lactic acid fermentation\", *Journal of "
+"Biochemical and Microbiological Technology and Engineering*, **1**, 393--412, 1959."
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"Goos, P., Núñez Ares, J., Hameed, M.S.I. and Lanzerath, M.: \"An application of a mixed-level "
+"OMARS design to a polymerization experiment\", *Quality Engineering*, 2026. "
+"`doi:10.1080/08982112.2026.2698477 <https://doi.org/10.1080/08982112.2026.2698477>`__"
+msgstr ""
+"Goos, P., Núñez Ares, J., Hameed, M.S.I. and Lanzerath, M.: \"An application of a mixed-level "
+"OMARS design to a polymerization experiment\", *Quality Engineering*, 2026. "
+"`doi:10.1080/08982112.2026.2698477 <https://doi.org/10.1080/08982112.2026.2698477>`__"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"Jones, B. and Nachtsheim, C.J.: \"Blocking schemes for definitive screening designs\", "
+"*Technometrics*, **58**, 74--83, 2016."
+msgstr ""
+"Jones, B. and Nachtsheim, C.J.: \"Blocking schemes for definitive screening designs\", "
+"*Technometrics*, **58**, 74--83, 2016."

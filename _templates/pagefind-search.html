@@ -1,7 +1,7 @@
 <div role="search" class="sidebar-search-container">
-  <link rel="preload" href="{{ pathto('pagefind/pagefind.js', 1) }}" as="script" crossorigin>
-  <link rel="stylesheet" href="{{ pathto('pagefind/pagefind-ui.css', 1) }}" />
-  <script src="{{ pathto('pagefind/pagefind-ui.js', 1) }}"></script>
+  <link rel="preload" href="{{ pathto(pid_to_book ~ 'pagefind/pagefind.js', 1) }}" as="script" crossorigin>
+  <link rel="stylesheet" href="{{ pathto(pid_to_book ~ 'pagefind/pagefind-ui.css', 1) }}" />
+  <script src="{{ pathto(pid_to_book ~ 'pagefind/pagefind-ui.js', 1) }}"></script>
   <div id="pagefind-search"></div>
   <script>
     window.addEventListener('DOMContentLoaded', function () {

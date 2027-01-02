@@ -1,0 +1,424 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid "Using two levels for two or more factors"
+msgstr "对两个或更多因子使用两个水平"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid ""
+"Let's take a look at the mechanics of factorial designs by using our previous example where the "
+"conversion, :math:`y`, is affected by two factors: temperature, :math:`T`, and substrate "
+"concentration, :math:`S`."
+msgstr "让我们用前面的例子来看看析因设计的具体做法。在该例中，转化率 :math:`y` 受两个因子影响：温度 :math:`T` 和底物浓度 :math:`S`\\ 。"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid ""
+"The range over which they will be varied is given in the table. This range was identified by the "
+"process operators as being sufficient to actually show a difference in the conversion, but not so "
+"large as to move the system to a totally different operating regime (that's because we will fit a "
+"linear model to the data)."
+msgstr "它们的变化范围列在表中。过程操作人员认为，这个范围足以实际显示出转化率的差异，但又不至于大到使系统进入完全不同的操作状态（这是因为我们将对数据拟合线性模型）。"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid "Factor"
+msgstr "因子"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid "Low level, |-|"
+msgstr "低水平，\\ |-|"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid "High level, |+|"
+msgstr "高水平，\\ |+|"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid "Temperature, :math:`T`"
+msgstr "温度，\\ :math:`T`"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid "Substrate level, :math:`S`"
+msgstr "底物水平，\\ :math:`S`"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid "Write down the factors that will be varied: :math:`T` and :math:`S`."
+msgstr "写下要改变的因子：\\ :math:`T` 和 :math:`S`\\ 。"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid ""
+"Write down the coded runs in standard order, also called :index:`Yates order`, which alternates "
+"the sign of the first variable the fastest and the last variable the slowest. By convention we "
+"start all runs at their low levels and finish off with all factors at their high levels. There "
+"will be :math:`2^k` runs, where :math:`k` is the number of variables in the design and the "
+":math:`2` refers to the number of levels for each factor. In this case, :math:`2^2 = 4` "
+"experiments (runs). **We perform the actual experiments in random order**, but always write the "
+"table in this standard order."
+msgstr ""
+"按标准顺序写下编码后的各次实验。标准顺序也称为 :index:`Yates 顺序 <Yates order>`\\ "
+"，其中第一个变量的符号交替得最快，最后一个变量的符号交替得最慢。按照惯例，从所有因子都处于低水平的实验开始，到所有因子都处于高水平的实验结束。共有 :math:`2^k` 次实验，其中 "
+":math:`k` 是设计中变量的个数，\\ :math:`2` 是每个因子的水平数。本例共有 :math:`2^2 = 4` 次实验。\\ **实际进行实验时采用随机顺序**\\ "
+"，但表格总是按这种标准顺序书写。"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid "Experiment"
+msgstr "实验"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid ""
+"Add an additional column to the table for the response variable. The response variable is a "
+"quantitative value, :math:`y`, which in this case is the conversion measured as a percentage."
+msgstr "在表中为响应变量增加一列。响应变量是一个定量的值 :math:`y`\\ ，在本例中是以百分比表示的转化率。"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid "Order"
+msgstr "顺序"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid ""
+"Experiments were performed in random order; in this case, we happened to run experiment 4 first "
+"and experiment 3 last."
+msgstr "实验按随机顺序进行；在本例中，碰巧最先做的是实验 4，最后做的是实验 3。"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid ""
+":factorial:`conversion`, the designed-experiments app, opens these four runs with their results, "
+"in the order they were run."
+msgstr "实验设计应用 :factorial:`conversion` 会按实际进行的顺序打开这四次实验及其结果。"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid ""
+"For simple systems you can visualize the design and results :ref:`as shown in the following figure"
+" <DOE-fig-Cube-plot>`. This is known as a :index:`cube plot`."
+msgstr "对于简单的系统，可以\\ :ref:`如下图所示 <DOE-fig-Cube-plot>`\\ ，把设计和结果直观地表示出来。这种图称为\\ :index:`立方图 <cube plot>`\\ 。"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid "Cube plot of a two-factor, two-level factorial design"
+msgstr "二因子二水平析因设计的立方图"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid "Analysis of a factorial design: main effects"
+msgstr "析因设计的分析：主效应"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid ""
+"The first step is to calculate the :index:`main effect` of each variable. By convention, an effect"
+" is the outcome at the high level minus the outcome at the low level. So the interpretation of a "
+"main effect is by how much the outcome, :math:`y`, is adjusted when changing the variable."
+msgstr ""
+"第一步是计算每个变量的\\ :index:`主效应 <main effect>`\\ 。按照惯例，效应等于高水平下的响应减去低水平下的响应。因此，主效应的含义是：改变该变量时，响应 "
+":math:`y` 会变化多少。"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid ""
+"Consider the two runs where :math:`S` is at the |-| level for both experiments 1 and 2. The only "
+"change between these two runs is the **temperature**, so the temperature effect is :math:`\\Delta "
+"y_{T \\mid S-} = 60-69 = -9\\%\\,\\,\\text{per}\\,\\,(354-338)~\\text{K}`, that is, a "
+":math:`-9\\%` change in the conversion outcome per :math:`+16~\\text{K}` change in the "
+"temperature. The subscript names the factor that was changed and the level at which the other "
+"factor was held, and the change is in percentage points of conversion (from 69% to 60%), here and "
+"in the rest of this section."
+msgstr ""
+"考虑 :math:`S` 处于 |-| 水平的两次实验，即实验 1 和实验 2。这两次实验之间唯一的变化是\\ **温度**\\ ，因此温度效应为 :math:`\\Delta y_{T "
+"\\mid S-} = 60-69 = -9\\%\\,\\,\\text{per}\\,\\,(354-338)~\\text{K}`\\ ，也就是说，温度每变化 "
+":math:`+16~\\text{K}`\\ ，转化率变化 :math:`-9\\%`\\ "
+"。下标表示所改变的因子，以及另一个因子所保持的水平。在此处和本节的其余部分，变化量都以转化率的百分点表示（从 69% 到 60%）。"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid ""
+"Runs 3 and 4 both have :math:`S` at the |+| level. Again, the only change is in the "
+"**temperature**: :math:`\\Delta y_{T \\mid S+} = 53-64 = -11\\%` per :math:`+16~\\text{K}`. So we "
+"now have two temperature effects, and the average of them is a :math:`-10\\%` change in conversion"
+" per :math:`+16~\\text{K}` change in temperature."
+msgstr ""
+"实验 3 和实验 4 中，\\ :math:`S` 都处于 |+| 水平。同样，唯一的变化是\\ **温度**\\ ：\\ :math:`\\Delta y_{T \\mid S+} = "
+"53-64 = -11\\%`\\ ，对应每 :math:`+16~\\text{K}` 的变化。这样就有了两个温度效应，它们的平均值是：温度每变化 :math:`+16~\\text{K}`\\"
+" ，转化率变化 :math:`-10\\%`\\ 。"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid ""
+"We can perform a similar calculation for the main effect of substrate concentration, :math:`S`, by"
+" comparing experiments 1 and 3: :math:`\\Delta y_{S \\mid T-} = 64-69 = "
+"-5\\%\\,\\,\\text{per}\\,\\,0.5\\,\\text{g/L}`, while experiments 2 and 4 give :math:`\\Delta y_{S"
+" \\mid T+} = 53-60 = -7\\%` per :math:`0.5\\,\\text{g/L}`. So the average main effect for "
+":math:`S` is a :math:`-6\\%` change in conversion for every :math:`0.5\\,\\text{g/L}` change in "
+"substrate concentration. You should use the following :ref:`graphical method <DOE-fig-Calculate-"
+"main-effects>` when calculating main effects from a cube plot by hand."
+msgstr ""
+"底物浓度 :math:`S` 的主效应可以用类似的方法计算：比较实验 1 和实验 3，得到 :math:`\\Delta y_{S \\mid T-} = 64-69 = "
+"-5\\%\\,\\,\\text{per}\\,\\,0.5\\,\\text{g/L}`\\ ；比较实验 2 和实验 4，得到 :math:`\\Delta y_{S \\mid T+} = "
+"53-60 = -7\\%`\\ ，对应每 :math:`0.5\\,\\text{g/L}` 的变化。因此，\\ :math:`S` 的平均主效应是：底物浓度每变化 "
+":math:`0.5\\,\\text{g/L}`\\ ，转化率变化 :math:`-6\\%`\\ 。根据立方图手工计算主效应时，应使用下面的\\ :ref:`图形方法 <DOE-fig-"
+"Calculate-main-effects>`\\ 。"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid ""
+"A square with the conversion at each corner, for temperature T at 338 K and 354 K on the "
+"horizontal axis and substrate concentration S at 1.25 and 1.75 g/L on the vertical axis: 69 at low"
+" T and low S, 60 at high T and low S, 64 at low T and high S, and 53 at high T and high S. Two "
+"ovals join the values at each temperature, and a note gives the effect of substrate concentration:"
+" 53 - 60 = -7 and 64 - 69 = -5, an average of -6% per 0.5 g/L, or -3% per 0.25 g/L. Two ovals join"
+" the values at each concentration, and a note gives the effect of temperature: 53 - 64 = -11 and "
+"60 - 69 = -9, an average of -10% per 16 K, or -5% per 8 K."
+msgstr ""
+"一个正方形，每个角上标有转化率；横轴为温度 T，取 338 K 和 354 K，纵轴为底物浓度 S，取 1.25 g/L 和 1.75 g/L：T 低、S 低时为 69，T 高、S 低时为 "
+"60，T 低、S 高时为 64，T 高、S 高时为 53。两个椭圆分别圈出每个温度下的数值，旁边的注释给出底物浓度的效应：53 - 60 = -7 和 64 - 69 = -5，平均为每 0.5 "
+"g/L 变化 -6%，即每 0.25 g/L 变化 -3%。另外两个椭圆分别圈出每个浓度下的数值，旁边的注释给出温度的效应：53 - 64 = -11 和 60 - 69 = -9，平均为每 16"
+" K 变化 -10%，即每 8 K 变化 -5%。"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid ""
+"This visual summary is a very effective method of seeing how the system responds to the two "
+"variables. We can see the gradients in the system and the likely region where we can perform the "
+"next experiments to improve the reactor's conversion."
+msgstr "这种直观的汇总图可以非常有效地显示系统如何响应这两个变量。从中可以看到系统的梯度，以及为了提高反应器的转化率，接下来的实验可能应该在哪个区域进行。"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid ""
+"The following surface plot illustrates the true, but unknown, surface from which our measurements "
+"are taken. Notice the slight curvature on the edges of each face. The main effects estimated above"
+" are a linear approximation of the conversion over the region spanned by the factorial."
+msgstr "下面的曲面图显示了真实但未知的曲面，我们的测量值就取自这个曲面。请注意每个面的边缘都有轻微的弯曲。上面估计的主效应，是在析因设计所覆盖的区域内对转化率的线性近似。"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid "True response surface with slight curvature over the factorial region"
+msgstr "析因设计区域上略有弯曲的真实响应曲面"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid ""
+"An :index:`interaction plot` is an :ref:`alternative way to visualize these main effects <DOE-fig-"
+"Interaction-plot-example>`. Use this method when you don't have computer software to draw the "
+"surfaces. We will discuss interaction plots more in the next section. Here is an illustration of "
+"one such plot for a system with little interaction."
+msgstr ""
+":index:`交互作用图 <interaction plot>`\\ 是\\ :ref:`直观表示这些主效应的另一种方式 <DOE-fig-Interaction-plot-"
+"example>`\\ 。没有计算机软件来绘制曲面时，可以使用这种方法。下一节将更多地讨论交互作用图。这里给出一个交互作用很小的系统的交互作用图。"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid ""
+"An interaction plot titled Effect on conversion, in two panels. In the left panel the conversion "
+"is plotted against temperature, from its low to its high level: one line falls from 69 at "
+"experiment 1 to 60 at experiment 2, and the other falls from 64 at experiment 3 to 53 at "
+"experiment 4. In the right panel the conversion is plotted against substrate concentration: one "
+"line falls from 69 at experiment 1 to 64 at experiment 3, and the other falls from 60 at "
+"experiment 2 to 53 at experiment 4. In each panel the two lines are nearly parallel."
+msgstr ""
+"一幅交互作用图，标题为 Effect on conversion（对转化率的影响），分为两个子图。左侧子图中，转化率对温度作图，温度从低水平到高水平：一条线从实验 1 的 69 降到实验 2 的 "
+"60，另一条线从实验 3 的 64 降到实验 4 的 53。右侧子图中，转化率对底物浓度作图：一条线从实验 1 的 69 降到实验 3 的 64，另一条线从实验 2 的 60 降到实验 4 的 "
+"53。每个子图中的两条线都几乎平行。"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid "Analysis of a factorial design: interaction effects"
+msgstr "析因设计的分析：交互作用效应"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid ""
+"We expect in many real systems that the effect of temperature, :math:`T`, for example, is "
+"different at other levels of substrate concentration, :math:`S`. It is quite plausible for a "
+"catalytic reactor that the temperature effect on conversion is much greater if the substrate "
+"concentration, :math:`S`, is also high, while at low values of :math:`S`, the temperature effect "
+"is smaller."
+msgstr ""
+"在许多实际系统中，我们预期某个因子的效应（例如温度 :math:`T` 的效应）在底物浓度 :math:`S` 取其他水平时会有所不同。对于催化反应器，很可能出现这样的情况：如果底物浓度 "
+":math:`S` 也较高，温度对转化率的效应就大得多；而当 :math:`S` 的值较低时，温度效应较小。"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid ""
+"We call this result an *interaction*, when the effect of one factor is different at different "
+"levels of the other factors. Let's give a practical, everyday example: assume your hands are "
+"covered with dirt or oil. We know that if you wash your hands with cold water, it will take longer"
+" to clean them than washing with hot water. So let factor **A** be the temperature of the water; "
+"factor **A** has a significant effect on the time taken to clean your hands."
+msgstr ""
+"当一个因子的效应在其他因子的不同水平下不同时，我们把这种结果称为\\ **交互作用**\\ "
+"。举一个日常生活中的实际例子：假设您的手上沾满了泥土或油污。我们知道，用冷水洗手比用热水洗手需要更长的时间才能洗干净。因此，设因子 **A** 为水温；因子 **A** "
+"对洗净双手所需的时间有显著的效应。"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid ""
+"Consider the case when washing your hands with cold water. If you use soap with cold water, it "
+"will take less time to clean your hands than if you did not use soap. It is clear that factor "
+"**B**, the categorical factor of using no soap vs some soap, will reduce the time to clean your "
+"hands."
+msgstr "考虑用冷水洗手的情况。如果用冷水时加上肥皂，洗净双手所需的时间会比不用肥皂时短。显然，因子 **B**\\ ，即不用肥皂与用一些肥皂这个分类因子，会缩短洗净双手的时间。"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid ""
+"Now consider the case when washing your hands with hot water. Suppose that soap saves 20 seconds "
+"with cold water but 40 seconds with hot water. The effect of soap then depends on the temperature "
+"of the water, and we say there is an interaction between using soap and the temperature of the "
+"water. Had soap saved 20 seconds at both temperatures there would be no interaction, even though "
+"hot water with soap would still be the fastest combination. This is an example of an interaction "
+"that works to help us reach the objective faster."
+msgstr ""
+"现在考虑用热水洗手的情况。假设用冷水时，肥皂能节省 20 秒，而用热水时能节省 40 秒。这时，肥皂的效应取决于水温，我们就说使用肥皂与水温之间存在交互作用。如果在两种水温下肥皂都节省 20 "
+"秒，就没有交互作用，尽管热水加肥皂仍然是最快的组合。这个例子中的交互作用，有助于我们更快地达到目标。"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid ""
+"The effect of hot water enhances the effect of soap. Conversely, the effect of soap is enhanced by"
+" using hot water. So symmetry means that if soap interacts with water temperature, then we also "
+"know that water temperature interacts with soap."
+msgstr "热水的效应增强了肥皂的效应。反过来，使用热水也使肥皂的效应得到增强。因此，对称性意味着，如果肥皂与水温有交互作用，那么我们也就知道水温与肥皂有交互作用。"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid ""
+"In summary, interaction means the effect of one factor depends on the level of the other factor. "
+"In this example, that implies the effect of soap is different, depending on if we use cold water "
+"or hot water. Interactions are also symmetrical. The soap’s effect is enhanced by hot water, and "
+"the hot water’s effect is enhanced by soap."
+msgstr "总之，交互作用是指一个因子的效应取决于另一个因子的水平。在本例中，这意味着肥皂的效应因使用冷水还是热水而不同。交互作用也是对称的：热水增强了肥皂的效应，肥皂也增强了热水的效应。"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid ""
+"Let's use a :ref:`different system here to illustrate <DOE-fig-interaction-example-contour-plot>` "
+"interaction effects, but still using :math:`T` and :math:`S` as the variables being changed and "
+"keeping the response variable, :math:`y`, as the conversion, shown by the contour lines."
+msgstr ""
+"这里用一个\\ :ref:`不同的系统来说明 <DOE-fig-interaction-example-contour-plot>`\\ 交互作用效应，但所改变的变量仍是 :math:`T` 和 "
+":math:`S`\\ ，响应变量 :math:`y` 仍是转化率，用等高线表示。"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid "Contour plot of a two-factor system that shows interaction"
+msgstr "显示交互作用的二因子系统的等高线图"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid ""
+":factorial:`conversion-interaction`, the designed-experiments app, opens these four runs with "
+"their results."
+msgstr "实验设计应用 :factorial:`conversion-interaction` 会打开这四次实验及其结果。"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid "The effect of temperature for this system, at each level of :math:`S`, is"
+msgstr "在 :math:`S` 的每个水平下，该系统的温度效应为"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid ":math:`\\Delta y_{T \\mid S-} = 79 - 77 = 2\\%` per 10 K"
+msgstr ":math:`\\Delta y_{T \\mid S-} = 79 - 77 = 2\\%`\\ ，每 10 K"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid ":math:`\\Delta y_{T \\mid S+} = 89 - 81 = 8\\%` per 10 K"
+msgstr ":math:`\\Delta y_{T \\mid S+} = 89 - 81 = 8\\%`\\ ，每 10 K"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid "which means that the temperature main effect, the average of the two, is 5% per 10 K."
+msgstr "这意味着温度主效应，即两者的平均值，为每 10 K 变化 5%。"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid ""
+"Notice how different the temperature effect is at the low and high levels of :math:`S`. So their "
+"average, the main effect, is an incomplete description of the system. There is some other aspect "
+"to the system that we have not captured."
+msgstr "请注意，在 :math:`S` 的低水平和高水平下，温度效应的差别很大。因此，它们的平均值，即主效应，并不能完整地描述该系统。系统的另一个方面还没有反映出来。"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid "Similarly, the effect of substrate concentration, at each level of :math:`T`, is"
+msgstr "同样，在 :math:`T` 的每个水平下，底物浓度的效应为"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid ":math:`\\Delta y_{S \\mid T-} = 81 - 77 = 4\\%` per 0.75 g/L"
+msgstr ":math:`\\Delta y_{S \\mid T-} = 81 - 77 = 4\\%`\\ ，每 0.75 g/L"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid ":math:`\\Delta y_{S \\mid T+} = 89 - 79 = 10\\%` per 0.75 g/L"
+msgstr ":math:`\\Delta y_{S \\mid T+} = 89 - 79 = 10\\%`\\ ，每 0.75 g/L"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid ""
+"which gives the substrate concentration main effect, the average of the two, as 7% per 0.75 g/L."
+msgstr "由此得到底物浓度的主效应，即两者的平均值，为每 0.75 g/L 变化 7%。"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid ""
+"The data may also be visualized using an :ref:`interaction plot <DOE-fig-interaction-plot-with-"
+"interaction>` here, showing a higher degree of interaction."
+msgstr "这里也可以用\\ :ref:`交互作用图 <DOE-fig-interaction-plot-with-interaction>`\\ 来直观地表示数据，图中显示出较强的交互作用。"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid ""
+"An interaction plot titled Effect on conversion, in two panels. In the left panel the conversion "
+"is plotted against temperature, from its low to its high level: one line rises from 77 at "
+"experiment 1 to 79 at experiment 2, and the other rises from 81 at experiment 3 to 89 at "
+"experiment 4. In the right panel the conversion is plotted against substrate concentration: one "
+"line rises from 77 at experiment 1 to 81 at experiment 3, and the other rises from 79 at "
+"experiment 2 to 89 at experiment 4. In each panel the two lines are not parallel: the second line "
+"is steeper."
+msgstr ""
+"一幅交互作用图，标题为 Effect on conversion（对转化率的影响），分为两个子图。左侧子图中，转化率对温度作图，温度从低水平到高水平：一条线从实验 1 的 77 升到实验 2 的 "
+"79，另一条线从实验 3 的 81 升到实验 4 的 89。右侧子图中，转化率对底物浓度作图：一条线从实验 1 的 77 升到实验 3 的 81，另一条线从实验 2 的 79 升到实验 4 的 "
+"89。每个子图中的两条线都不平行：第二条线更陡。"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid ""
+"The lack of parallel lines is a clear indication of interaction. The temperature effect is "
+"stronger at high levels of :math:`S`, and the effect of :math:`S` on conversion is also greater at"
+" high levels of temperature. What is missing is an interaction term, given by the product of "
+"temperature and substrate. We represent this as  :math:`T \\times S` and call it the temperature-"
+"substrate interaction term."
+msgstr ""
+"线不平行，清楚地表明存在交互作用。在 :math:`S` 的高水平下，温度效应更强；在温度的高水平下，\\ :math:`S` "
+"对转化率的效应也更大。所缺少的是一个交互作用项，它由温度与底物的乘积给出。我们把它表示为 :math:`T \\times S`\\ ，称为温度与底物的交互作用项。"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid ""
+"This interaction term should be zero for systems with no interaction, which implies the lines are "
+"parallel in the interaction plot. Such systems will have roughly the same effect of :math:`T` at "
+"both low and high values of :math:`S` (and in between). So then, a good way to quantify "
+"interaction is by how different the effect of one factor is at the high and low levels of the "
+"other factor in the interaction. The interaction *must* also be symmetrical: if :math:`T` "
+"interacts with :math:`S`, then :math:`S` interacts with :math:`T` by the same amount."
+msgstr ""
+"对于没有交互作用的系统，这个交互作用项应为零，这意味着交互作用图中的线是平行的。在这类系统中，无论 :math:`S` 的值是低还是高（以及介于两者之间），\\ :math:`T` "
+"的效应都大致相同。因此，量化交互作用的一个好方法是：看一个因子的效应，在交互作用中另一个因子的高水平和低水平下相差多少。交互作用也\\ **必须**\\ 是对称的：如果 :math:`T` 与 "
+":math:`S` 有交互作用，那么 :math:`S` 与 :math:`T` 也有同样大小的交互作用。"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid ""
+"We can quantify the interaction of our current example in this way. For the :math:`T` interaction "
+"with :math:`S`:"
+msgstr "可以用这种方法量化当前例子中的交互作用。对于 :math:`T` 与 :math:`S` 的交互作用："
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid "Change in conversion due to :math:`T` at high :math:`S`: :math:`89 - 81 = +8`"
+msgstr "在 :math:`S` 的高水平下，\\ :math:`T` 引起的转化率变化：\\ :math:`89 - 81 = +8`"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid "Change in conversion due to :math:`T` at low :math:`S`: :math:`79 - 77 = +2`"
+msgstr "在 :math:`S` 的低水平下，\\ :math:`T` 引起的转化率变化：\\ :math:`79 - 77 = +2`"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid "The half difference: :math:`[+8 - (+2)]/2 = \\bf{3}`"
+msgstr "差值的一半：\\ :math:`[+8 - (+2)]/2 = \\bf{3}`"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid "For the :math:`S` interaction with :math:`T`,"
+msgstr "对于 :math:`S` 与 :math:`T` 的交互作用："
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid "Change in conversion due to :math:`S` at high :math:`T`: :math:`89 - 79 = +10`"
+msgstr "在 :math:`T` 的高水平下，\\ :math:`S` 引起的转化率变化：\\ :math:`89 - 79 = +10`"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid "Change in conversion due to :math:`S` at low :math:`T`: :math:`81 - 77 = +4`"
+msgstr "在 :math:`T` 的低水平下，\\ :math:`S` 引起的转化率变化：\\ :math:`81 - 77 = +4`"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid "The half difference: :math:`[+10 - (+4)]/2 = \\bf{3}`"
+msgstr "差值的一半：\\ :math:`[+10 - (+4)]/2 = \\bf{3}`"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid ""
+"A large, positive interaction term indicates that each factor increases conversion by a greater "
+"amount when the other factor is at its high level."
+msgstr "较大的正交互作用项表明，当另一个因子处于高水平时，每个因子使转化率增加的幅度更大。"
+
+#: design-analysis-experiments/full-factorial-designs/using-two-levels-for-two-or-more-factors.rst
+msgid ""
+"We will get an improved appreciation for interpreting main effects and the interaction effect when"
+" we consider the analysis in the form of a linear, least squares model."
+msgstr "当我们用线性最小二乘模型的形式来进行分析时，就会更好地理解如何解释主效应和交互作用效应。"

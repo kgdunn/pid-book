@@ -1,0 +1,172 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: design-analysis-experiments/general-approach-for-experimentation.rst
+msgid "General approach for experimentation"
+msgstr "実験の一般的な進め方"
+
+#: design-analysis-experiments/general-approach-for-experimentation.rst
+msgid ""
+"We complete this section with some guidance for experimentation in general. The main point is that"
+" experiments are never run in one go. You will always have more questions after the first round. "
+"Box, Hunter and Hunter (*Statistics for Experimenters*, 2nd edition, Wiley, 2005) provide two "
+"pieces of guidance on this:"
+msgstr ""
+"この節の最後に、実験全般についての指針をいくつか示します。最も大切なのは、実験が一度で終わることは決してないという点です。最初の一連の実験が終わると、必ずさらに多くの疑問が出てきます。Box、Hunter、Hunter（\\"
+" *Statistics for Experimenters*\\ 、第 2 版、Wiley、2005）は、これについて二つの指針を示しています。"
+
+#: design-analysis-experiments/general-approach-for-experimentation.rst
+msgid ""
+"\"The best time to plan an experiment is after you've done it\", a remark that they credit to R. "
+"A. Fisher. You will discover things from the previous experiment that you wish you had considered "
+"the first time around."
+msgstr ""
+"「実験を計画する最良の時期は、その実験を終えた後である」。著者らは、この言葉を R. A. Fisher "
+"のものとしています。前の実験から、最初のときに考慮しておけばよかったと思うことが見つかるものです。"
+
+#: design-analysis-experiments/general-approach-for-experimentation.rst
+msgid ""
+"For the above reason, and as a rough rule, spend only about 25% of your time and budget on your "
+"first group of experiments. Keep some time aside to add more experiments and learn more about the "
+"system."
+msgstr "このような理由から、大まかな目安として、最初の一群の実験に使う時間と予算は全体の約 25% にとどめます。実験を追加してシステムについてさらに学ぶための時間を残しておいてください。"
+
+#: design-analysis-experiments/general-approach-for-experimentation.rst
+msgid ""
+"Three principles underpin the design of any experiment: randomization, replication, and blocking. "
+":ref:`Randomization <DOE-randomization>` runs the experiments in random order, so that unmeasured "
+"disturbances show up as noise rather than biasing a particular factor. Replication repeats one or "
+"more factor-level combinations, which gives a *model-independent* estimate of the noise (the "
+":ref:`pure error <DOE-lack-of-fit>`), separate from the residuals of any fitted model. "
+":ref:`Blocking <DOE_blocking_section>` groups the runs so that a known nuisance source of "
+"variation, such as a change of raw-material batch or a passage of time, is absorbed by a block "
+"effect instead of contaminating the factor effects. Replicates that fall in different blocks also "
+"differ by the block effect, so pure error comes only from replicates within the same block."
+msgstr ""
+"どのような実験の計画も、三つの原則に支えられています。ランダム化、反復、ブロック化です。\\ :ref:`ランダム化 <DOE-randomization>`\\ "
+"では、ランダムな順序で実験を行います。こうすると、測定されていない外乱は、特定の因子を偏らせるのではなく、ノイズとして現れます。反復では、一つ以上の因子水準の組み合わせをもう一度実施します。これにより、当てはめたモデルの残差とは別に、\\"
+" **モデルに依存しない**\\ ノイズの推定値（\\ :ref:`純誤差 <DOE-lack-of-fit>`\\ ）が得られます。\\ :ref:`ブロック化 "
+"<DOE_blocking_section>`\\ "
+"では、実験をいくつかの組に分けます。こうすると、原料バッチの切り替えや時間の経過のように、既知ではあるが調べる対象ではない変動要因が、因子の効果に混ざらず、ブロック効果に吸収されます。異なるブロックに入った反復どうしには、ブロック効果による差も含まれます。そのため、純誤差は同じブロック内の反復からしか得られません。"
+
+#: design-analysis-experiments/general-approach-for-experimentation.rst
+msgid ""
+"The **first phase** is usually *screening*. Screening designs are used when developing new "
+"products and tremendous uncertainty exists; or sometimes when a system is operating so poorly that"
+" one receives the go-ahead to manipulate the operating conditions wide enough to potentially upset"
+" the process, but learn from it."
+msgstr ""
+"**第一段階**\\ は、通常は\\ **スクリーニング**\\ "
+"です。スクリーニング計画は、新製品の開発で不確実性が非常に大きいときに使います。また、システムの運転状態が非常に悪いため、プロセスを乱すおそれがあるほど広く操作条件を変え、そこから学ぶことが認められた場合に使うこともあります。"
+
+#: design-analysis-experiments/general-approach-for-experimentation.rst
+msgid ""
+"The ranges for each factor may also be uncertain; this is a perfect opportunity to identify "
+"suitable ranges for each factor."
+msgstr "各因子の範囲も、はっきりしないことがあります。これは、各因子の適切な範囲を見つける絶好の機会です。"
+
+#: design-analysis-experiments/general-approach-for-experimentation.rst
+msgid ""
+"You also learn how to run the experiment on this system, as the operating protocol isn't always "
+"certain ahead of time. It is advisable to choose your first experiment to be the center point, "
+"since the first experiment will often \"fail\" for a variety of reasons (you discover that you "
+"need more equipment midway, you realize the protocol isn't sufficient, *etc*). Since the center "
+"point is not required to analyze the data, it is worth using that first run to learn about your "
+"system. If successful though, that center point run can be included in the least squares model."
+msgstr ""
+"このシステムでの実験の進め方も学べます。操作手順は、前もって確定しているとは限らないからです。最初の実験には中心点を選ぶことをお勧めします。最初の実験は、さまざまな理由で「失敗」することが多いからです（途中で装置が足りないことに気づく、手順が不十分だと分かる、など）。中心点はデータの解析に必須ではないので、この最初の実験をシステムについて学ぶために使う価値があります。うまくいった場合には、その中心点の実験を最小二乗モデルに含めることもできます。"
+
+#: design-analysis-experiments/general-approach-for-experimentation.rst
+msgid ""
+"Include as many factors into as few runs as possible. Use a saturated, resolution III design, or a"
+" Plackett and Burman design."
+msgstr "できるだけ少ない実験回数に、できるだけ多くの因子を含めます。分解能 III の飽和計画、または Plackett-Burman 計画を使います。"
+
+#: design-analysis-experiments/general-approach-for-experimentation.rst
+msgid ""
+"Main effects will be aliased with two-factor interactions, but this is a preliminary investigation"
+" to isolate the important effects."
+msgstr "主効果は二因子交互作用と別名の関係になりますが、これは重要な効果を見つけ出すための予備的な調査です。"
+
+#: design-analysis-experiments/general-approach-for-experimentation.rst
+msgid ""
+"When curvature or interactions are expected among a few active factors, a :ref:`definitive "
+"screening design <DOE-definitive-screening-designs>` or an :ref:`OMARS design <DOE-omars-designs>`"
+" is an alternative: it screens at three levels and keeps the main effects unaliased with the two-"
+"factor interactions, for more runs."
+msgstr ""
+"少数の有効な因子の間に曲率や交互作用が予想される場合は、\\ :ref:`決定的スクリーニング計画 <DOE-definitive-screening-designs>`\\ または "
+":ref:`OMARS 計画 <DOE-omars-designs>`\\ "
+"という選択肢もあります。実験回数は多くなりますが、三水準でスクリーニングを行い、主効果が二因子交互作用と別名の関係にならないようにできます。"
+
+#: design-analysis-experiments/general-approach-for-experimentation.rst
+msgid "The **second phase** is to add *sequential experiments* to the previous experiments."
+msgstr "**第二段階**\\ では、それまでの実験に\\ **逐次実験**\\ を追加します。"
+
+#: design-analysis-experiments/general-approach-for-experimentation.rst
+msgid ""
+"Use the concept of foldover: switching the sign of the factor of interest to learn more about a "
+"single factor, or switch all signs to increase the design's resolution."
+msgstr "折り重ねの考え方を使います。一つの因子についてさらに知るには、その因子の符号を反転させます。計画の分解能を上げるには、すべての符号を反転させます。"
+
+#: design-analysis-experiments/general-approach-for-experimentation.rst
+msgid ""
+"If you had a prior screening experiment, use the concept of projectivity in the important factors "
+"to limit the number of additional experiments required."
+msgstr "すでにスクリーニング実験を行っている場合は、重要な因子について射影性の考え方を使い、追加で必要な実験の回数を抑えます。"
+
+#: design-analysis-experiments/general-approach-for-experimentation.rst
+msgid ""
+"Move to quarter and half-fractions of higher resolution, to better understand the main effects and"
+" 2-factor interactions."
+msgstr "主効果と 2 因子交互作用をよりよく理解するために、分解能がより高い、四分の一や半分の一部実施要因計画に進みます。"
+
+#: design-analysis-experiments/general-approach-for-experimentation.rst
+msgid ""
+"Or let an :ref:`optimal design <DOE-optimal-designs>` algorithm choose the runs to add to the ones"
+" already made."
+msgstr "あるいは、すでに行った実験に追加する実験を、\\ :ref:`最適計画 <DOE-optimal-designs>`\\ のアルゴリズムに選ばせます。"
+
+#: design-analysis-experiments/general-approach-for-experimentation.rst
+msgid ""
+"The **third phase** is to start *optimizing* by exploring the response surface using the important"
+" variables discovered in the prior phases."
+msgstr "**第三段階**\\ では、それまでの段階で見つかった重要な変数を使って応答曲面を調べ、\\ **最適化**\\ を始めます。"
+
+#: design-analysis-experiments/general-approach-for-experimentation.rst
+msgid ""
+"Use full or half-fraction factorials to estimate the direction of steepest ascent or descent."
+msgstr "完全要因計画、または半分の一部実施要因計画を使って、最急上昇または最急降下の方向を推定します。"
+
+#: design-analysis-experiments/general-approach-for-experimentation.rst
+msgid ""
+"Once you approach the optimum, then second order effects and curvature must be added to locate the"
+" optimum."
+msgstr "最適点に近づいたら、最適点の位置を突き止めるために、二次の効果と曲率を加えなければなりません。"
+
+#: design-analysis-experiments/general-approach-for-experimentation.rst
+msgid ""
+"If the first phase used a definitive screening or OMARS design, its runs may already support a "
+"second-order model in the active factors."
+msgstr "第一段階で決定的スクリーニング計画または OMARS 計画を使った場合は、その実験だけで、有効な因子についての二次モデルをすでに推定できることがあります。"
+
+#: design-analysis-experiments/general-approach-for-experimentation.rst
+msgid ""
+"The **fourth phase** is to *maintain the process optimum* using the concepts of evolutionary "
+"operation (EVOP)."
+msgstr "**第四段階**\\ では、進化的操業（EVOP）の考え方を使って、\\ **プロセスを最適点に維持します**\\ 。"
+
+#: design-analysis-experiments/general-approach-for-experimentation.rst
+msgid ""
+"Where the process allows small deliberate changes, an EVOP program helps to track the optimum as "
+"raw materials change, as fouling and catalyst deactivation take place, and as other slow moving "
+"disturbances have an effect."
+msgstr ""
+"小さな変化を意図的に加えることがプロセス上許される場合、EVOP "
+"プログラムは最適点の追跡に役立ちます。最適点は、原料の変化、汚れの付着や触媒の失活、そのほかのゆっくり変化する外乱の影響を受けて動くからです。"

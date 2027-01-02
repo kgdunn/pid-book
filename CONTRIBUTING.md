@@ -121,6 +121,7 @@ pid-book/
 ├── design-analysis-experiments/              Ch 5
 ├── latent-variable-modelling/                Ch 6
 ├── product-development-product-improvement/  Ch 7
+├── locale/                                   Translated pages, one catalogue per page and language
 ├── my-extensions/                            Custom Sphinx extensions
 │                                             (youtube)
 ├── _static/                                  Custom CSS and favicon (sphinx-book-theme)
@@ -254,6 +255,25 @@ the directive, just before the figure, or the PDF loses it. To add a tool:
 Every drag also works with the arrow keys, a tool fits a 375 px phone, and it loads nothing from
 another site. The plan, with the test that decides whether a tool is worth building, is
 [issue 543](https://github.com/kgdunn/pid-book/issues/543).
+
+## Translations
+
+A page in another language is a catalogue: `locale/es/LC_MESSAGES/<page>.po` pairs each English
+paragraph of `<page>.rst` with its Spanish text. Equations, code and figures stay in the RST file.
+
+- `make html` builds each language that has catalogues into its own folder: `_build/html/es/` is
+  served at `/pid/es/`. A page that exists in more than one language gets a row of links between
+  them, and links to pages without a translation lead to the English book.
+- When the English of a paragraph changes, the translated page shows that paragraph in English
+  until the catalogue has the new text. `make gettext` writes the current English to
+  `_build/locale/`.
+- To add a page, copy its `.pot` file from `_build/locale/` to `locale/<language>/LC_MESSAGES/`
+  with the ending `.po`, and fill in the translations. To add a language, add it to `EDITIONS` in
+  `my-extensions/translations.py` as well.
+- `locale/terms.csv` lists the Spanish and French word for each statistical term. Use it for every
+  page, and add a term that it lacks.
+- `tests/test_translations.py` checks that each translated paragraph keeps the equations, links and
+  numbers of the English one.
 
 ## RST style notes
 

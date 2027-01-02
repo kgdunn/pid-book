@@ -1,0 +1,453 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst
+msgid "Experiments with a single variable at two levels"
+msgstr "一つの変数を二水準で変える実験"
+
+#: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst
+msgid ""
+"This is the simplest type of experiment. It involves an outcome variable, :math:`y`, and one input"
+" variable, :math:`x`. The :math:`x`-variable could be a continuous numeric one, such as "
+"temperature, or discrete, such as yes/no, on/off, A/B. This type of experiment could be used to "
+"answer questions such as the following:"
+msgstr ""
+"これは最も単純な種類の実験です。一つの応答変数 :math:`y` と一つの入力変数 :math:`x` を扱います。変数 :math:`x` "
+"は、温度のような連続的な数値変数でも、はい/いいえ、オン/オフ、A/B のような離散的な変数でもかまいません。この種の実験は、次のような問いに答えるために使えます。"
+
+#: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst
+msgid "Has the reaction yield increased when using catalyst A or B?"
+msgstr "触媒 A または B を使ったとき、反応の収率は上がったか。"
+
+#: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst
+msgid "Does the concrete's strength improve when adding a particular binder or not?"
+msgstr "特定の結合材を加えると、コンクリートの強度は向上するか。"
+
+#: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst
+msgid ""
+"Does the plastic's stretchability improve when extruded at various temperatures (a low or high "
+"temperature)?"
+msgstr "さまざまな温度（低温または高温）で押し出したとき、プラスチックの伸びやすさは向上するか。"
+
+#: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst
+msgid ""
+"We can perform several runs (experiments) at level A, and some runs at level B. These runs are "
+"randomized (i.e. do not perform all the A runs, and then the B runs). We strive to hold all other "
+"disturbance variables constant so we pick up only the A-to-B effect. Disturbances are any "
+"variables that might affect :math:`y` but, for whatever reason, we don't wish to quantify. If we "
+"cannot control the disturbance, then at least we can use :ref:`pairing <univariate_paired_tests>` "
+"and :ref:`blocking <DOE_blocking_section>`. Pairing is blocking with blocks of size two: the two "
+"runs of a pair are made under the same level of the disturbance, so its effect cancels in their "
+"difference. Blocking generalizes this to larger groups, and it is used even when there is only a "
+"single factor of interest."
+msgstr ""
+"水準 A で何回かの実験を行い、水準 B でも何回かの実験を行います。これらの実験はランダム化します（つまり、A の実験をすべて行ってから B の実験を行う、ということはしません）。A から B "
+"への変化の効果だけを捉えるために、ほかの外乱変数はすべて一定に保つよう努めます。外乱とは、\\ :math:`y` "
+"に影響する可能性があるものの、何らかの理由で定量化しない変数のことです。外乱を制御できない場合でも、少なくとも\\ :ref:`対応づけ（ペアリング） "
+"<univariate_paired_tests>`\\ と\\ :ref:`ブロック化 <DOE_blocking_section>`\\ "
+"を使うことができます。対応づけとは、大きさが二のブロックによるブロック化です。対になる二つの実験は外乱が同じ水準のもとで行われるため、その影響は両者の差をとると打ち消し合います。ブロック化は、これをより大きな組に一般化したもので、関心のある因子が一つしかない場合にも使われます。"
+
+#: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst
+msgid "Recap of group-to-group differences"
+msgstr "群間の差の復習"
+
+#: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst
+msgid ""
+"We have already seen in the :ref:`univariate statistics section <univariate-group-to-group-"
+"differences-no-reference-set>` how to analyze this sort of data. We first calculate a pooled "
+"variance, then a :math:`z`-value, and finally a confidence interval based on this :math:`z`. "
+"Please refer back to that section to review the important assumptions we have to make to arrive at"
+" this equation:"
+msgstr ""
+"この種のデータの解析方法は、\\ :ref:`一変量統計の節 <univariate-group-to-group-differences-no-reference-set>`\\ "
+"ですでに見ました。まずプールした分散を計算し、次に :math:`z` 値を、最後にこの :math:`z` "
+"に基づく信頼区間を計算します。次の式を導くために必要な重要な仮定については、その節に戻って確認してください。"
+
+#: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst
+msgid ""
+"We keep the symbol :math:`z` here to match the univariate section, but because the pooled variance"
+" :math:`s_P^2` is *estimated* from the data (rather than known), this statistic is strictly "
+":math:`t`-distributed, not standard normal. That is why the critical value :math:`c_t` and the "
+"degrees of freedom :math:`n_A + n_B - 2` come from the :math:`t`-distribution."
+msgstr ""
+"一変量の節に合わせて、ここでも記号 :math:`z` を使います。しかし、プールした分散 :math:`s_P^2` は（既知ではなく）データから\\ **推定した**\\ "
+"ものなので、厳密には、この統計量は標準正規分布ではなく :math:`t` 分布に従います。そのため、臨界値 :math:`c_t` と自由度 :math:`n_A + n_B - 2` は "
+":math:`t` 分布のものを使います。"
+
+#: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst
+msgid ""
+"We consider the effect of changing from condition A to condition B to be a *statistically* "
+"significant effect when this confidence interval does not span zero. However, the width of this "
+"interval and how symmetrically it spans zero can cause us to come to a different, *practical* "
+"conclusion. In other words, we override the narrow statistical conclusion based on the richer "
+"information we can infer from the width of the confidence interval and the variance of the "
+"process."
+msgstr ""
+"この信頼区間がゼロを含まないとき、条件 A から条件 B に変えたときの効果は\\ **統計的に**\\ "
+"有意であると考えます。しかし、区間の幅や、ゼロをどの程度対称にまたいでいるかによっては、異なる\\ **実用上の**\\ "
+"結論に至ることがあります。言い換えると、信頼区間の幅とプロセスの分散から読み取れるより豊かな情報に基づいて、狭い意味での統計的な結論を覆すのです。"
+
+#: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst
+msgid "How many runs at each level?"
+msgstr "各水準で何回の実験を行うか"
+
+#: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst
+msgid ""
+"The recap above pooled the two groups into a single variance, :math:`s_P^2`, which already assumes"
+" the spread at level A equals the spread at level B. Before running the experiment, there is a "
+"planning question hiding inside that assumption: if the budget allows a fixed total of :math:`N` "
+"runs, how many should be measured at level A and how many at level B?"
+msgstr ""
+"上の復習では、二つの群を一つの分散 :math:`s_P^2` にプールしました。これは、水準 A のばらつきが水準 B "
+"のばらつきと等しいことをすでに仮定しています。実験を行う前に、この仮定の中には計画上の問いが隠れています。予算で認められる実験の総数が :math:`N` 回と決まっている場合、水準 A "
+"で何回、水準 B で何回測定すべきでしょうか。"
+
+#: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst
+msgid ""
+"Write :math:`n_A` for the number of runs at level A and :math:`n_B = N - n_A` for the number at "
+"level B. Keeping the two variances separate, the estimated difference :math:`\\overline{x}_B - "
+"\\overline{x}_A` has variance"
+msgstr ""
+"水準 A での実験回数を :math:`n_A`\\ 、水準 B での実験回数を :math:`n_B = N - n_A` とします。二つの分散を別々に扱うと、推定された差 "
+":math:`\\overline{x}_B - \\overline{x}_A` の分散は次のようになります。"
+
+#: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst
+msgid ""
+"where :math:`\\sigma_A^2` and :math:`\\sigma_B^2` are the variances of a single run at each level."
+" A precise experiment makes this variance small, so the way we split the budget is itself a design"
+" choice. The function below computes the variance for every whole-run split of a budget, together "
+"with the *efficiency*: the smallest variance in the table divided by the variance of a given "
+"split, written as a percentage. The efficiency says how precise a split is relative to the best "
+"split of the same budget."
+msgstr ""
+"ここで、\\ :math:`\\sigma_A^2` と :math:`\\sigma_B^2` "
+"は、各水準での一回の実験の分散です。精度のよい実験ではこの分散が小さくなるので、予算をどう配分するかは、それ自体が計画上の選択です。下の関数は、ある予算について、整数回の実験への配分をすべて取り上げ、それぞれの分散と\\"
+" **効率**\\ を計算します。効率とは、表の中で最小の分散を、ある配分の分散で割り、パーセントで表したものです。効率は、同じ予算での最良の配分に比べて、ある配分の精度がどの程度かを示します。"
+
+#: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst
+msgid ""
+"When the two levels have the same variance, :math:`\\sigma_A^2 = \\sigma_B^2 = \\sigma^2`, and a "
+"run at either level costs the same, the variance is smallest when the runs are divided evenly. The"
+" first call above, with :math:`\\sigma^2 = 1` and :math:`N = 12`, gives:"
+msgstr ""
+"二つの水準の分散が等しく（\\ :math:`\\sigma_A^2 = \\sigma_B^2 = \\sigma^2`\\ "
+"）、どちらの水準でも一回の実験の費用が同じであれば、分散が最小になるのは実験を均等に分けたときです。上の最初の呼び出しでは :math:`\\sigma^2 = 1`\\ 、\\ :math:`N"
+" = 12` とし、次の結果が得られます。"
+
+#: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst
+msgid "Runs at A"
+msgstr "A の実験回数"
+
+#: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst
+msgid "Runs at B"
+msgstr "B の実験回数"
+
+#: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst
+msgid "Variance"
+msgstr "分散"
+
+#: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst
+msgid "Efficiency"
+msgstr "効率"
+
+#: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst
+msgid ""
+"The balanced 6-and-6 split is best, matching the even division that most people would reach for. "
+"The penalty for a modest imbalance is small: a 5-and-7 split is still 97.2% efficient. The value "
+"of :math:`\\sigma^2` does not change any of this. Doubling it doubles every variance in the table "
+"and leaves the efficiencies, and so the best split, unchanged."
+msgstr ""
+"最良なのは 6 回と 6 回の均等な配分で、ほとんどの人が選ぶ等分と一致します。わずかな不均等による損失は小さく、5 回と 7 回の配分でも効率は 97.2% です。\\ "
+":math:`\\sigma^2` の値は、この結果に影響しません。値を二倍にすると、表の分散はすべて二倍になりますが、効率は変わらず、したがって最良の配分も変わりません。"
+
+#: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst
+msgid ""
+"If the two levels do not have the same variance, the even split is no longer best. Suppose level B"
+" is nine times as variable as level A, so :math:`\\sigma_A^2 = 1` and :math:`\\sigma_B^2 = 9`. The"
+" second call above, over the same :math:`N = 12` runs, gives:"
+msgstr ""
+"二つの水準の分散が異なる場合、均等な配分はもはや最良ではありません。水準 B の分散が水準 A の九倍、すなわち :math:`\\sigma_A^2 = 1`\\ 、\\ "
+":math:`\\sigma_B^2 = 9` であるとします。上の二番目の呼び出しでは、同じ :math:`N = 12` 回の実験について、次の結果が得られます。"
+
+#: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst
+msgid ""
+"Now the best split is 3 runs at level A and 9 at level B, and the balanced split has fallen to "
+"80.0% efficiency. The extra runs at level B offset its larger variance, keeping the term "
+":math:`\\sigma_B^2 / n_B` from dominating the sum. With equal costs the variance is smallest when "
+"the runs are shared in proportion to the standard deviations, :math:`n_A : n_B = \\sigma_A : "
+"\\sigma_B`, which places 3 and 9 runs here."
+msgstr ""
+"今度は、最良の配分は水準 A で 3 回、水準 B で 9 回となり、均等な配分の効率は 80.0% に下がりました。水準 B の実験を増やすことで、その大きな分散を補い、\\ "
+":math:`\\sigma_B^2 / n_B` の項が和の大部分を占めないようにしています。費用が等しい場合、分散が最小になるのは、実験を標準偏差に比例して :math:`n_A : n_B "
+"= \\sigma_A : \\sigma_B` のように配分したときで、ここでは 3 回と 9 回になります。"
+
+#: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst
+msgid ""
+"Cost can move the split away from even in the same way. Suppose the two levels have the same "
+"variance, but a run at level A costs twice as much as a run at level B, and the budget is fixed at"
+" a total cost of 24, so that :math:`2 n_A + n_B = 24`. The third call above finds that the "
+"variance is smallest with 7 runs at level A and 10 at level B: an unbalanced design whose total "
+"run count is not even. Combining both effects, the variance is smallest when"
+msgstr ""
+"費用によっても、同じように最良の配分が均等からずれることがあります。二つの水準の分散は等しいものの、水準 A での一回の実験の費用が水準 B の二倍で、予算が総費用 24 "
+"に固定されているとします。すなわち :math:`2 n_A + n_B = 24` です。上の三番目の呼び出しから、分散が最小になるのは水準 A で 7 回、水準 B で 10 "
+"回のときだと分かります。これは不均等な計画で、実験の総数も偶数ではありません。二つの影響を合わせると、分散が最小になるのは次の場合です。"
+
+#: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst
+msgid ""
+"where :math:`c_A` and :math:`c_B` are the cost of a single run at each level. The general "
+"principle is to place more runs where the variance is larger and where the runs are cheaper. For "
+"an even number of runs, the even split is best when :math:`\\sigma_A^2 / c_A = \\sigma_B^2 / c_B`,"
+" of which equal variances and equal costs is the common case. This allocation question, and the "
+"case study that motivates it, is treated in the opening chapter of :ref:`Goos and Jones "
+"<DOE_references>`."
+msgstr ""
+"ここで、\\ :math:`c_A` と :math:`c_B` "
+"は、各水準での一回の実験の費用です。一般的な原則は、分散が大きいところと、実験の費用が安いところに、より多くの実験を割り当てることです。実験の総数が偶数の場合、均等な配分が最良になるのは "
+":math:`\\sigma_A^2 / c_A = \\sigma_B^2 / c_B` "
+"のときで、分散も費用も等しい場合がその一般的な例です。この配分の問題と、そのきっかけとなった事例研究は、\\ :ref:`Goos と Jones <DOE_references>` "
+"の著書の最初の章で扱われています。"
+
+#: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst
+msgid ""
+"In practice the two variances are seldom known before the experiment, whereas the two costs "
+"usually are. The balanced split stayed at least 80% efficient across every case above, so it is a "
+"reasonable default when nothing is known about the variances. When a cost difference is known, the"
+" split that accounts for it can be chosen deliberately."
+msgstr ""
+"実際には、二つの費用は普通は分かっていますが、二つの分散が実験の前に分かっていることはめったにありません。均等な配分の効率は、上のどの場合でも 80% "
+"以上でした。そのため、分散について何も分からないときには、均等な配分が妥当な標準の選択になります。費用の差が分かっているときは、それを考慮した配分を意図的に選ぶことができます。"
+
+#: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst
+msgid "Using linear least squares models"
+msgstr "線形の最小二乗モデルを使う"
+
+#: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst
+msgid ""
+"There's another interesting way that you can analyze data from an A versus B set of tests and get "
+"the identical result to the methods we showed in the section where :ref:`we made group-to-group "
+"comparisons <univariate-group-to-group-differences-no-reference-set>`. In this method, instead of "
+"using a :math:`t`-test, we use a least squares model of the form:"
+msgstr ""
+"A と B を比べる一連の試験のデータを解析する、もう一つの興味深い方法があります。この方法では、\\ :ref:`群間の比較を行った節 <univariate-group-to-group-"
+"differences-no-reference-set>`\\ で示した方法とまったく同じ結果が得られます。\\ :math:`t` 検定の代わりに、次の形の最小二乗モデルを使います。"
+
+#: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst
+msgid ""
+"where :math:`y_i` is the response variable and :math:`d_i` is an indicator variable. For example, "
+":math:`d_i = 0` when using condition A and :math:`d_i=1` for condition B. Build this linear model,"
+" and then examine the *confidence interval* for the coefficient :math:`g`. The code below compares"
+" reactors TK104 and TK107 from :ref:`the carbon dioxide exercise in the univariate section "
+"<univariate-CO2-question>` both ways: first with the pooled variance, then with the least squares "
+"model:"
+msgstr ""
+"ここで、\\ :math:`y_i` は応答変数、\\ :math:`d_i` は指示変数です。たとえば、条件 A を使うときは :math:`d_i = 0`\\ 、条件 B では "
+":math:`d_i=1` とします。この線形モデルを作り、係数 :math:`g` の\\ **信頼区間**\\ を調べます。下のコードは、\\ :ref:`一変量の節の二酸化炭素の演習問題 "
+"<univariate-CO2-question>`\\ にある反応器 TK104 と TK107 を、両方の方法で比較します。最初はプールした分散を使い、次に最小二乗モデルを使います。"
+
+#: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst
+msgid ""
+"Comparing TK104 and TK107, the first method gives :math:`z = 1.4056` and the 95% confidence "
+"interval is :math:`-21.4 \\leq \\mu_{107} - \\mu_{104}\\leq 119.6`. Similarly, when coding "
+":math:`d_i = 0` for reactor TK104 and :math:`d_i = 1` for reactor TK107, we get the least squares "
+"confidence interval for parameter :math:`g`: :math:`-21.4 \\leq g \\leq 119.6`. This is a little "
+"surprising, because the first method creates a pooled variance and calculates a :math:`z`-value "
+"and then a confidence interval. The least squares method builds a linear model, and then "
+"calculates the confidence interval from the standard error of :math:`g`, which it estimates from "
+"the model's residuals."
+msgstr ""
+"TK104 と TK107 を比較すると、第一の方法では :math:`z = 1.4056` となり、95% 信頼区間は :math:`-21.4 \\leq \\mu_{107} - "
+"\\mu_{104}\\leq 119.6` です。同様に、反応器 TK104 を :math:`d_i = 0`\\ 、反応器 TK107 を :math:`d_i = 1` "
+"とコード化すると、パラメーター :math:`g` の最小二乗による信頼区間は :math:`-21.4 \\leq g \\leq 119.6` "
+"となります。これは少し意外なことです。第一の方法では、プールした分散を求め、\\ :math:`z` "
+"値を計算し、それから信頼区間を計算します。一方、最小二乗法では、線形モデルを作り、モデルの残差から推定した :math:`g` の標準誤差を使って信頼区間を計算するからです。"
+
+#: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst
+msgid ""
+"Both methods give identical results, but by very different routes. Both also treat the two "
+"reactors' values as independent groups. Each row of this data set is in fact one lot of raw "
+"material split between the reactors, a pairing that the :ref:`section on randomization <DOE-"
+"randomization>` returns to."
+msgstr ""
+"二つの方法は、まったく異なる道筋をたどりながら、同じ結果を与えます。どちらの方法も、二つの反応器の値を独立した群として扱っています。しかし実際には、このデータセットの各行は、一つのロットの原料を二つの反応器に分けて使ったもので、対になっています。この点は\\"
+" :ref:`ランダム化の節 <DOE-randomization>`\\ で改めて取り上げます。"
+
+#: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst
+msgid "The importance of randomization"
+msgstr "ランダム化の重要性"
+
+#: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst
+msgid ""
+"We :ref:`emphasized in a previous section <univariate-group-to-group-differences-no-reference-"
+"set>` that experiments must be performed in random order, so that unmeasured and uncontrolled "
+"disturbances are not systematically aligned with the change we are testing. The disturbances still"
+" act, but their influence then appears as noise and not as a false effect."
+msgstr ""
+":ref:`前の節で強調した <univariate-group-to-group-differences-no-reference-set>`\\ "
+"ように、実験はランダムな順序で行わなければなりません。測定も制御もされていない外乱が、調べている変化と系統的に重ならないようにするためです。外乱はそれでも作用しますが、その影響は偽の効果としてではなく、ノイズとして現れます。"
+
+#: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst
+msgid ""
+"The concept of randomization was elegantly described in an example by Fisher in Chapter 2 of his "
+"book, :ref:`The Design of Experiments <DOE_references>`. A lady claims that she can taste the "
+"difference in a cup of tea when the milk is added after the tea or when the tea is added after the"
+" milk. By setting up :math:`N` cups of tea that contain either the milk first (M) or the tea first"
+" (T), the lady is asked to taste these :math:`N` cups and make her assessment. Fisher shows that "
+"if the experiments are performed in random order, the actual set of decisions made by the lady are"
+" just one of many possible outcomes. He calculates all possibilities (we show how below), and then"
+" he calculates the probability of the lady's actual set of decisions being due to chance alone. If"
+" the lady has test score values better than by random chance, then there is a reasonable claim the"
+" lady is reliable."
+msgstr ""
+"ランダム化の考え方は、Fisher の著書\\ :ref:`『The Design of Experiments』 <DOE_references>`\\ の第 2 "
+"章にある例で、見事に説明されています。ある婦人が、紅茶の後にミルクを入れたのか、ミルクの後に紅茶を入れたのか、味の違いが分かると主張します。ミルクが先（M、\\ *milk*\\ "
+"）か紅茶が先（T、\\ *tea*\\ ）のどちらかである紅茶を :math:`N` 杯用意し、婦人にこの :math:`N` 杯を味わって判定してもらいます。Fisher "
+"は、実験をランダムな順序で行えば、婦人が実際に下した一連の判定は、起こりうる多くの結果の一つにすぎないことを示しました。Fisher "
+"はすべての可能性を計算し（計算方法は下で示します）、次に、婦人の実際の一連の判定が偶然だけによる確率を計算します。婦人の得点が偶然による場合よりもよければ、婦人の判定は信頼できると主張する合理的な根拠があります。"
+
+#: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst
+msgid ""
+"Let's take a look at a more engineering-oriented example. We :ref:`previously considered "
+"<univariate-CO2-question>` the brittleness of a material made in either TK104 or TK107. Each lot "
+"of raw material was split between the reactors, so each row of that data set is a matched pair. To"
+" show the mechanics of a reference set for two independent groups, we first ignore the pairing and"
+" treat the values from each reactor as a separate sample; the pairing is taken up after the "
+"figure. Let's call them case A (TK104) and case B (TK107) so the notation is more general. We "
+"collected 20 brittleness values from TK104 and 23 values from TK107. We will only use the first 8 "
+"values from TK104 and the first 9 values from TK107 (you will see why soon):"
+msgstr ""
+"もう少し工学寄りの例を見てみましょう。\\ :ref:`前に取り上げた <univariate-CO2-question>`\\ 、TK104 または TK107 "
+"で製造した材料の脆さを考えます。原料の各ロットは二つの反応器に分けて使われたので、このデータセットの各行は対になっています。独立した二つの群についての参照集合の仕組みを示すために、まず対応を無視して、各反応器の値を別々の標本として扱います。対応については図の後で取り上げます。表記を一般的にするために、ケース"
+" A（TK104）とケース B（TK107）と呼ぶことにします。脆さの値は、TK104 から 20 個、TK107 から 23 個集めました。ここでは、TK104 の最初の 8 個と TK107 "
+"の最初の 9 個だけを使います（理由はすぐに分かります）。"
+
+#: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst
+msgid "**Case A**"
+msgstr "**ケース A**"
+
+#: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst
+msgid "**Case B**"
+msgstr "**ケース B**"
+
+#: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst
+msgid ""
+"Fisher's insight was to create one long vector of these outcomes (length of vector = :math:`n_A + "
+"n_B`) and randomly assign \"A\" to :math:`n_A` of the values and \"B\" to :math:`n_B` of the "
+"values. One can show that there are :math:`\\dfrac{(n_A + n_B)!}{n_A! n_B!}` possible "
+"combinations. For example, if :math:`n_A=8` and :math:`n_B = 9`, then the number of unique ways to"
+" split these 17 experiments into two groups of 8 (A) and 9 (B) is 24,310 ways. For example, one "
+"way is BABB ABBA ABAB BAAB A, and you would therefore assign the experimental values accordingly "
+"(B = 254, A = 440, B = 501, B = 368, A = 697, etc.)."
+msgstr ""
+"Fisher の着想は、これらの応答の値を一つの長いベクトル（ベクトルの長さ = :math:`n_A + n_B`\\ ）にまとめ、そのうちの :math:`n_A` 個の値に「A」を、\\ "
+":math:`n_B` 個の値に「B」をランダムに割り当てることでした。可能な組み合わせは :math:`\\dfrac{(n_A + n_B)!}{n_A! n_B!}` "
+"通りあることを示せます。たとえば、\\ :math:`n_A=8`\\ 、\\ :math:`n_B = 9` の場合、これら 17 回の実験を 8 回（A）と 9 "
+"回（B）の二つの群に分ける方法は 24,310 通りあります。その一つは BABB ABBA ABAB BAAB A で、この場合はそれに従って実験値を割り当てます（B = 254、A = "
+"440、B = 501、B = 368、A = 697、など）。"
+
+#: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst
+msgid ""
+"Only one of the 24,310 sequences will correspond to the actual data printed in the above table. "
+"Although all the other realizations are possible, they are fictitious. We do this because the null"
+" hypothesis, the statement a test takes as true until the data give evidence against it, is that "
+"there is no difference between A and B. Values in the table could have come from either system."
+msgstr ""
+"24,310 "
+"通りの並びのうち、上の表に示した実際のデータに対応するのは一つだけです。ほかの実現例はすべて起こりうるものですが、架空のものです。このようにするのは、帰無仮説（データがそれに反する証拠を示すまで、検定が正しいとみなす命題）が、A"
+" と B の間に差はないというものだからです。表の値は、どちらのシステムから得られたものであってもおかしくないことになります。"
+
+#: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst
+msgid ""
+"So for each of the 24,310 realizations, we calculate the difference of the averages, "
+":math:`\\overline{y}_B - \\overline{y}_A`, and plot a histogram of these differences. This is "
+"shown below, together with a vertical line indicating the actual realization in the table. There "
+"are 4956 splits that had a greater difference than the one actually realized; that is, 79.6% of "
+"the splits had a difference no greater than it."
+msgstr ""
+"そこで、24,310 通りの実現例のそれぞれについて、平均の差 :math:`\\overline{y}_B - \\overline{y}_A` "
+"を計算し、これらの差のヒストグラムを描きます。これを下の図に示します。縦線は、表にある実際の実現例を示しています。実際に得られた差よりも大きな差になる分け方は 4956 "
+"通りありました。つまり、分け方の 79.6% では、差がそれ以下でした。"
+
+#: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst
+msgid ""
+"Had we used a formal test of differences where we pooled the variances, we would have found a "
+":math:`z`-value of 0.8435, and the probability of a value no greater than that, using the "
+":math:`t`-distribution with :math:`n_A + n_B - 2 = 15` degrees of freedom, would be 79.4%. See how"
+" close they agree?"
+msgstr ""
+"分散をプールした正式な差の検定を使うと、\\ :math:`z` 値は 0.8435 となり、自由度 :math:`n_A + n_B - 2 = 15` の :math:`t` "
+"分布を使うと、値がそれ以下になる確率は 79.4% です。両者が非常に近いことが分かります。"
+
+#: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst
+msgid ""
+"You can build the reference distribution yourself; enumerating all 24,310 splits takes under a "
+"second:"
+msgstr "参照分布は、ご自身で作ることができます。24,310 通りの分け方をすべて列挙しても、一秒もかかりません。"
+
+#: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst
+msgid "Histogram of the average B-minus-A difference over all randomization permutations"
+msgstr "すべてのランダム化の並べ替えについての、B から A を引いた平均の差のヒストグラム"
+
+#: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst
+msgid ""
+"The figure shows the differences in the averages, :math:`\\overline{y}_B - \\overline{y}_A`, for "
+"the 24,310 realizations. The vertical line represents the difference in the average for the one "
+"particular set of numbers we measured in the experiment. The smooth curve is the "
+":math:`t`-distribution with 15 degrees of freedom, scaled to the 24,310 splits, so that the two "
+"ways of judging the result can be compared directly."
+msgstr ""
+"図は、24,310 通りの実現例についての平均の差 :math:`\\overline{y}_B - \\overline{y}_A` "
+"を示しています。縦線は、実験で測定した特定の一組の数値についての平均の差を表します。滑らかな曲線は自由度 15 の :math:`t` "
+"分布で、結果を判断する二つの方法を直接比較できるように、24,310 通りの分け方に合わせてスケーリングしてあります。"
+
+#: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst
+msgid ""
+"Recall that independence is required to calculate the :math:`z`-value for the average difference "
+"and compare it against the :math:`t`-distribution. Randomizing the runs is what justifies using "
+"the :math:`t`-distribution as an approximation to this reference distribution. Without "
+"randomization, these :math:`z`-values and confidence intervals may be misleading."
+msgstr ""
+"平均の差の :math:`z` 値を計算し、それを :math:`t` 分布と比べるには、独立性が必要であることを思い出してください。この参照分布の近似として :math:`t` "
+"分布を使うことを正当化するのが、実験のランダム化です。ランダム化をしなければ、これらの :math:`z` 値と信頼区間は誤解を招くおそれがあります。"
+
+#: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst
+msgid ""
+"The two cases here are not independent groups, though. The first 8 values of each case come from "
+"the same 8 lots of raw material, and case B is the higher of the two in every one of those pairs. "
+"For matched pairs the reference set is built from the 8 differences, B minus A: if there is no "
+"difference between the reactors, each difference is as likely to be negative as positive, which "
+"gives :math:`2^8 = 256` assignments of signs. The observed average difference, 60.4, is the "
+"largest of the 256, a probability of 0.4%, where the unpaired reference set has 20.4% of its "
+"splits beyond the observed one. The variation from lot to lot is large compared with the "
+"difference between the reactors, and the :ref:`paired analysis <univariate_paired_tests>` removes "
+"it."
+msgstr ""
+"ただし、ここでの二つのケースは独立した群ではありません。各ケースの最初の 8 個の値は、同じ 8 ロットの原料から得られたもので、どの対でもケース B "
+"のほうが高い値になっています。対になったデータでは、参照集合は B から A を引いた 8 "
+"個の差から作ります。反応器の間に差がなければ、それぞれの差が負になる可能性と正になる可能性は等しいので、符号の割り当ては :math:`2^8 = 256` 通りになります。観測された平均の差 "
+"60.4 は 256 通りの中で最大であり、その確率は 0.4% です。一方、対応を考えない参照集合では、分け方の 20.4% "
+"が観測された差を上回ります。ロット間の変動は反応器間の差に比べて大きく、\\ :ref:`対応のある解析 <univariate_paired_tests>`\\ はその変動を取り除きます。"
+
+#: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst
+msgid ""
+"The reason we prefer using the :math:`t`-distribution approach over randomization is that "
+"formulating all random combinations and then calculating all the average differences as shown here"
+" quickly becomes impractical. The complete dataset has 20 values from group A and 23 values from "
+"group B, which can be split in 960,566,918,220 ways. Enumerating them in Python takes about 3.5 "
+"seconds per million combinations on a current machine, so the full set would take around 40 days "
+"of computing, against a fraction of a second for the :math:`t`-distribution result. In practice "
+"the splits are sampled and not enumerated: the 100,000 random splits of the 17 values in the code "
+"give 79.4%, against 79.6% from all 24,310."
+msgstr ""
+"ランダム化よりも :math:`t` "
+"分布による方法を好むのは、ここで示したように、ランダムな組み合わせをすべて作り、平均の差をすべて計算することが、すぐに現実的でなくなるからです。完全なデータセットには、群 A の値が 20 個、群"
+" B の値が 23 個あり、分け方は 960,566,918,220 通りです。現在のコンピュータで Python を使って列挙すると、百万通りの組み合わせあたり約 3.5 "
+"秒かかるので、全体では約 40 日の計算時間が必要です。これに対して、\\ :math:`t` "
+"分布の結果は一秒もかからずに得られます。実際には、分け方をすべて列挙するのではなく、抽出します。コードで 17 個の値について行った 100,000 通りのランダムな分け方では 79.4% "
+"となり、24,310 通りすべてでは 79.6% です。"

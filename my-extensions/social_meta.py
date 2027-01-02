@@ -24,7 +24,8 @@ author), which search engines use to describe the result.
 
 After the build
 ---------------
-``sitemap.xml`` in the output directory, with the address of every page.
+``sitemap.xml`` in the output directory, with the address of every page, those of the editions in
+other languages included. The English build writes it; the others add none of their own.
 
 Every address is absolute, built from Sphinx's ``html_baseurl``; without it the extension adds
 nothing, because a preview cannot follow a relative image link. Nothing here runs in the
@@ -40,6 +41,8 @@ from pathlib import Path
 from typing import Any
 
 from docutils import nodes
+
+from .translations import translated_pages
 
 HTML_BUILDERS = {"html", "dirhtml"}
 DESCRIPTION_LIMIT = 200  # characters; previews show about this much
@@ -194,7 +197,8 @@ def _add_tags(app, pagename: str, templatename: str, context: dict, doctree) -> 
         title=title,
         summary=summary,
         url=base + app.builder.get_target_uri(pagename),
-        image_url=base + image if image else "",
+        # An edition in another language uses the English book's images (see translations.py).
+        image_url=getattr(app, "pid_book", base) + image if image else "",
         image_alt=alt,
         image_size=tuple(config.social_meta_image_size),
         site_name=config.html_title,
@@ -209,7 +213,10 @@ def _write_sitemap(app, exception: Exception | None) -> None:
     base = _base_url(app)
     if exception is not None or app.builder.name not in HTML_BUILDERS or not base:
         return
+    if app.config.language != "en":
+        return
     urls = [base + app.builder.get_target_uri(docname) for docname in sorted(app.env.found_docs)]
+    urls += [base + page for page in translated_pages(app.srcdir)]
     Path(app.outdir, "sitemap.xml").write_text(sitemap(urls), encoding="utf-8")
 
 

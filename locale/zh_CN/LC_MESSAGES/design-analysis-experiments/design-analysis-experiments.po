@@ -1,0 +1,211 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: design-analysis-experiments/design-analysis-experiments.rst
+msgid "Coursera students"
+msgstr "Coursera 学员"
+
+#: design-analysis-experiments/design-analysis-experiments.rst
+msgid ""
+"If you are using this chapter with the `Coursera MOOC <https://yint.org/experiments>`_ (massive "
+"open online course), then we wish to welcome you and want to let you know that this chapter is one"
+" part of a larger book. The cross-references in this chapter will point you to the other chapters,"
+" where background knowledge is provided."
+msgstr ""
+"如果您是配合 `Coursera MOOC <https://yint.org/experiments>`__\\ "
+"（大规模开放在线课程）使用本章，欢迎您，并请您了解：本章是一本更完整的书的一部分。本章中的交叉引用会指向其他各章，那里提供了背景知识。"
+
+#: design-analysis-experiments/design-analysis-experiments.rst
+msgid ""
+"This chapter was written for engineers originally, but you will see the examples are very general "
+"and can be applied to any other systems."
+msgstr "本章最初是为工程师编写的，但您会看到，其中的例子非常通用，可以应用于任何其他系统。"
+
+#: design-analysis-experiments/design-analysis-experiments.rst
+msgid ""
+"You can safely skip over the section on :ref:`DOE_expts_with_single_variable`; that section is not"
+" covered in the MOOC. You can also initially skip the section on "
+":ref:`DOE_learning_about_systems`, but make sure you come back and read it."
+msgstr ""
+"您可以放心跳过\\ :ref:`DOE_expts_with_single_variable`\\ 一节，MOOC 中没有讲授该节内容。您一开始也可以跳过\\ "
+":ref:`DOE_learning_about_systems`\\ 一节，但请务必回过头来阅读。"
+
+#: design-analysis-experiments/design-analysis-experiments.rst
+msgid "Design and analysis of experiments in context"
+msgstr "实验设计与分析的背景"
+
+#: design-analysis-experiments/design-analysis-experiments.rst
+msgid ""
+"This chapter will take a totally different approach to learning about and understanding systems in"
+" general, not only (chemical) engineering systems. The systems we could apply this to could be as "
+"straightforward as growing plants or perfecting your favourite recipe at home. Or they may be as "
+"complex as the entire production line in a large factory producing multiple products and shipping "
+"them to customers."
+msgstr ""
+"本章将采用一种完全不同的方式来学习和理解一般的系统，而不仅仅是（化学）工程系统。适用的系统可以很简单，例如种植植物，或者在家中完善您最喜欢的食谱；也可以很复杂，例如一家大型工厂的整条生产线，它生产多种产品并发运给客户。"
+
+#: design-analysis-experiments/design-analysis-experiments.rst
+msgid ""
+"In order to learn about a system, we have to disturb it and change it. This is to ensure cause and"
+" effect. If we do not intentionally change the system, we are only guessing, or using our "
+"intuition. To disturb the system, we change several factors. When we make these changes, we say "
+"that we have \"run an experiment\"."
+msgstr ""
+"要了解一个系统，就必须扰动它、改变它。这是为了确保得到的是因果关系。如果不是有意地改变系统，我们就只是在猜测，或者凭直觉行事。为了扰动系统，我们会改变若干个因子。做出这些改变时，我们就说“进行了一次实验”。"
+
+#: design-analysis-experiments/design-analysis-experiments.rst
+msgid ""
+"In this chapter we learn the best way to intentionally disturb the system to learn more about it. "
+"We will use some of the tools of :ref:`least squares modelling <SECTION-least-squares-modelling>`,"
+" :ref:`visualization <SECTION-data-visualization>` and :ref:`univariate statistics <SECTION-"
+"univariate-review>` that were described in earlier chapters. Where necessary, we will refer back "
+"to those earlier sections."
+msgstr ""
+"本章将学习如何以最好的方式有意地扰动系统，从而更多地了解它。我们会用到前面各章介绍过的一些工具，包括\\ :ref:`最小二乘建模 <SECTION-least-squares-"
+"modelling>`\\ 、\\ :ref:`可视化 <SECTION-data-visualization>`\\ 和\\ :ref:`单变量统计 <SECTION-univariate-"
+"review>`\\ 。必要时，我们会引用前面的那些章节。"
+
+#: design-analysis-experiments/design-analysis-experiments.rst
+msgid "Terminology"
+msgstr "术语"
+
+#: design-analysis-experiments/design-analysis-experiments.rst
+msgid "The area of designed experiments uses specific terminology."
+msgstr "设计实验这一领域使用专门的术语。"
+
+#: design-analysis-experiments/design-analysis-experiments.rst
+msgid "Every experiment has these two components:"
+msgstr "每个实验都有以下两个组成部分："
+
+#: design-analysis-experiments/design-analysis-experiments.rst
+msgid "An *outcome*: the result or the *response* from an experiment."
+msgstr "**响应**\\ （\\ *response*\\ ，也称 *outcome*\\ ）：实验得到的结果。"
+
+#: design-analysis-experiments/design-analysis-experiments.rst
+msgid ""
+"One or more factors: a *factor* is the thing you can change to influence the outcome. Factors are "
+"also called *variables*."
+msgstr "一个或多个因子：\\ **因子**\\ （\\ *factor*\\ ）是您可以改变、从而影响响应的事物。因子也称为\\ **变量**\\ （\\ *variable*\\ ）。"
+
+#: design-analysis-experiments/design-analysis-experiments.rst
+msgid ""
+"An important aspect about the outcome is that it is always measurable--in some way. In other "
+"words, after you finish the experiment, you must have some measurement."
+msgstr "关于响应，很重要的一点是：它总是能够以某种方式测量。换句话说，实验结束后，您必须得到某种测量结果。"
+
+#: design-analysis-experiments/design-analysis-experiments.rst
+msgid ""
+"Let's use an example of growing plants. The outcome of growing a plant might be the height of the "
+"plant, or the average width of the leaves, or the number of flowers on the plant. These are "
+"numeric measurements, also called quantitative measurements. Qualitative measurements are also "
+"possible. For example, perhaps the outcome is the colour of the flower: light red, red, or dark "
+"red. A qualitative outcome might also be a description of what happened, for example, *pass* or "
+"*fail*."
+msgstr ""
+"以种植植物为例。种植一株植物的响应可以是植株的高度、叶片的平均宽度，或者植株上花朵的数量。这些都是数值测量，也称为定量测量。也可以是定性测量。例如，响应可以是花的颜色：浅红、红或深红。定性的响应也可以是对所发生情况的描述，例如\\"
+" **合格**\\ 或\\ **不合格**\\ 。"
+
+#: design-analysis-experiments/design-analysis-experiments.rst
+msgid ""
+"An experiment can have an *objective*, which combines an outcome and the need to adjust that "
+"outcome. For example, you may want to maximize the height of the plant. Most often you want to "
+"maximize or minimize the outcome as your objective. Sometimes, though, you want the outcome to be "
+"*the same* even though you are changing factors. For example, you might want to change a recipe "
+"for your favourite pastry to be gluten-free but keep the taste the same as the original recipe. "
+"Your outcome is taste, and your objective is \"the same\"."
+msgstr ""
+"实验可以有一个\\ **目标**\\ （\\ *objective*\\ "
+"），它把响应与调整该响应的需要结合在一起。例如，您可能希望使植株的高度最大化。最常见的目标是使响应最大化或最小化。不过，有时您希望在改变因子的同时，响应\\ **保持不变**\\ "
+"。例如，您可能想把自己最喜欢的糕点配方改成无麸质的，但味道要与原配方相同。这时，响应是味道，而目标是“保持不变”。"
+
+#: design-analysis-experiments/design-analysis-experiments.rst
+msgid ""
+"Every experiment always has an outcome. Not every experiment has to have an objective, but usually"
+" we have an objective in our mind."
+msgstr "每个实验总会有一个响应。并不是每个实验都必须有目标，但通常我们心中都有一个目标。"
+
+#: design-analysis-experiments/design-analysis-experiments.rst
+msgid ""
+"Another term we will use is factors. In the plant example, you could have changed three factors:"
+msgstr "我们将使用的另一个术语是因子。在植物的例子中，您可能改变了三个因子："
+
+#: design-analysis-experiments/design-analysis-experiments.rst
+msgid "The amount of water that you give the plant each day"
+msgstr "每天给植物浇水的量"
+
+#: design-analysis-experiments/design-analysis-experiments.rst
+msgid "The amount of fertilizer that you give the plant each week"
+msgstr "每周给植物施肥的量"
+
+#: design-analysis-experiments/design-analysis-experiments.rst
+msgid "The type of soil you use, A or B"
+msgstr "所用土壤的类型，A 或 B"
+
+#: design-analysis-experiments/design-analysis-experiments.rst
+msgid ""
+"All experiments must have at least one factor that is changed. We distinguish between two types of"
+" factors: *numeric factors* and *categorical factors*."
+msgstr ""
+"所有实验都必须至少有一个被改变的因子。我们区分两类因子：\\ **数值因子**\\ （\\ *numeric factor*\\ ）和\\ **分类因子**\\ （\\ *categorical "
+"factor*\\ ）。"
+
+#: design-analysis-experiments/design-analysis-experiments.rst
+msgid ""
+"Numeric factors are quantified by measuring, such as giving 15 mL of water or 30 mL of water to "
+"the plant each day. An important point about numerical variables is that there is some order to "
+"them. 15 mL of water is less than 30 mL of water. Another name for this type of factor is a "
+"quantitative factor."
+msgstr ""
+"数值因子通过测量来量化，例如每天给植物浇 15 mL 或 30 mL 的水。数值变量的一个要点是，它们有一定的顺序：15 mL 的水少于 30 mL 的水。这类因子的另一个名称是定量因子。"
+
+#: design-analysis-experiments/design-analysis-experiments.rst
+msgid ""
+"Categorical factors usually take on a limited number of values. For example, soil type A or soil "
+"type B could be used to grow the plants. Categorical variables have no implicit ordering. You "
+"could have switched the names of soil A and soil B around. Categorical variables and qualitative "
+"variables can be used as synonyms."
+msgstr ""
+"分类因子通常只取有限的几个值。例如，可以用 A 型土壤或 B 型土壤来种植植物。分类变量没有内在的顺序。您完全可以把土壤 A 和土壤 B 的名称对调。分类变量和定性变量可以作为同义词使用。"
+
+#: design-analysis-experiments/design-analysis-experiments.rst
+msgid ""
+"Some categorical factors can be replaced by a numeric factor, when one underlying quantity "
+"explains the difference between the categories. For example: no water vs some water (categorical) "
+"can be converted to 0 mL and 40 mL (now it is numeric). In the case of soil A vs soil B it might "
+"be that soil A contains a higher level of nutrients in total than soil B, so a numeric version of "
+"this factor could be measured as nutrient load."
+msgstr ""
+"当某个内在的量可以解释各类别之间的差异时，有些分类因子可以用数值因子代替。例如，不浇水与浇一些水（分类）可以转换为 0 mL 与 40 mL（此时就是数值的）。对于土壤 A 与土壤 B，可能是土壤"
+" A 的养分总含量高于土壤 B，因此这个因子的数值形式可以用养分负荷来衡量。"
+
+#: design-analysis-experiments/design-analysis-experiments.rst
+msgid ""
+"If you were working in the area of marketing, you might try three different colours of background "
+"in your advertising poster. Background colour is then a single categorical factor that takes three"
+" values: the three colours."
+msgstr "如果您从事市场营销工作，可能会在广告海报中尝试三种不同的背景颜色。这时，背景颜色是一个分类因子，它取三个值，即这三种颜色。"
+
+#: design-analysis-experiments/design-analysis-experiments.rst
+msgid "Experiments often have both numeric and categorical factors."
+msgstr "实验中常常既有数值因子，又有分类因子。"
+
+#: design-analysis-experiments/design-analysis-experiments.rst
+msgid ""
+"When we perform an experiment, we call it a run. If we perform eight experiments, we can say "
+"\"there are eight runs\" in the set of experiments."
+msgstr "在英文中，所进行的每一次实验称为一个 *run*\\ 。如果我们进行了八个实验，就可以说这组实验“共有八次实验”（\\ *there are eight runs*\\ ）。"
+
+#: design-analysis-experiments/design-analysis-experiments.rst
+msgid ""
+"A *level* is one of the values, or categories, at which a factor is set in the experiment: a two-"
+"level factor is run at two values or two categories. An *effect* is the change in the outcome when"
+" a factor is moved from one of its levels to the other."
+msgstr ""
+"**水平**\\ （\\ *level*\\ ）是实验中因子所设定的某个值或某个类别：二水平因子在两个值或两个类别下进行实验。\\ **效应**\\ （\\ *effect*\\ "
+"）是因子从一个水平变到另一个水平时响应的变化。"

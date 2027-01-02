@@ -1,0 +1,474 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: it\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid "Generators and defining relationships"
+msgstr "Generatori e relazioni di definizione"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid ""
+"Calculating which main effects and two-factor interactions will be confounded with each other, "
+"called the :index:`confounding pattern <pair: confounding pattern; experiments>`, can be tedious "
+"for larger values of :math:`k`. Here we introduce an easy way to calculate the confounding "
+"pattern."
+msgstr ""
+"Calcolare quali effetti principali e interazioni a due fattori saranno confusi tra loro, cioè lo "
+":index:`schema di confondimento <pair: confounding pattern; experiments>`, può essere laborioso "
+"per valori più grandi di :math:`k`. Qui si presenta un modo facile di calcolare lo schema di "
+"confondimento."
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid ""
+"Recall for the half-fraction of a :math:`2^k` factorial that the first  :math:`k-1` main factors "
+"are written down, then the final :math:`k^\\text{th}` factor is *generated* from the product of "
+"the previous :math:`k-1` factors. Consider the case of a :math:`2^4` half fraction with factors "
+"**A**, **B**, **C** and **D**. The half-fraction has :math:`\\frac{1}{2} 2^4 = 2^3 = 8` "
+"experiments, so we write this :math:`2^3` factorial in factors **A**, **B**, and **C**, then set:"
+msgstr ""
+"Si ricordi che, nella mezza frazione di un piano fattoriale :math:`2^k`, si scrivono i primi "
+":math:`k-1` fattori principali, e poi l'ultimo fattore, il :math:`k^\\text{th}`, è *generato* dal "
+"prodotto dei :math:`k-1` fattori precedenti. Consideriamo il caso di una mezza frazione "
+":math:`2^4` con i fattori **A**, **B**, **C** e **D**. La mezza frazione ha :math:`\\frac{1}{2} "
+"2^4 = 2^3 = 8` esperimenti, quindi si scrive questo piano fattoriale :math:`2^3` nei fattori "
+"**A**, **B** e **C**, e poi si pone:"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid ""
+"This is called the *generating relation* for the design. Here are some rules when working with "
+"this notation:"
+msgstr ""
+"Questa si chiama *relazione generatrice* del piano. Ecco alcune regole per lavorare con questa "
+"notazione:"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid ""
+"A factor multiplied by itself is the identity, or intercept column: **A** :math:`\\times` **A = "
+"I**, **B** :math:`\\times` **B = I**, etc. Think about that: if you look at the previous designs "
+"we have written out, this makes sense. Any column multiplied by itself is equal to a column of "
+"ones."
+msgstr ""
+"Un fattore moltiplicato per sé stesso è l'identità, o colonna dell'intercetta: **A** "
+":math:`\\times` **A = I**, **B** :math:`\\times` **B = I**, ecc. Basta riflettere sui piani "
+"scritti in precedenza per vedere che ciò ha senso. Qualsiasi colonna moltiplicata per sé stessa è "
+"uguale a una colonna di uno."
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid ""
+"A factor multiplied by a column of ones is equal to itself. For example: **D** :math:`\\times` **I"
+" = D**"
+msgstr ""
+"Un fattore moltiplicato per una colonna di uno è uguale a sé stesso. Per esempio: **D** "
+":math:`\\times` **I = D**"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid ""
+"The intercept **I** is simply a column of ones, which is what the intercept column is. And for "
+"emphasis: **I** :math:`\\times` **I = I**."
+msgstr ""
+"L'intercetta **I** è semplicemente una colonna di uno, cioè proprio ciò che è la colonna "
+"dell'intercetta. E per sottolinearlo: **I** :math:`\\times` **I = I**."
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid ""
+"You can substitute in the *generating relation* of **D = ABC**, and like with an algebraic "
+"equation, we can multiply both sides by **D** to get **D** :math:`\\times` **D** = **ABC** "
+":math:`\\times` **D**, which simplifies to **I** = **ABCD**. Another way to get this same result "
+"is to substitute the generating relationship for **D**: **ABC** :math:`\\times` **D** =  **ABC** "
+":math:`\\times` **ABC = AABBCC = I I I = I = ABCD**."
+msgstr ""
+"Si può sostituire la *relazione generatrice* **D = ABC** e, come in un'equazione algebrica, si "
+"possono moltiplicare entrambi i membri per **D** per ottenere **D** :math:`\\times` **D** = "
+"**ABC** :math:`\\times` **D**, che si semplifica in **I** = **ABCD**. Un altro modo di ottenere lo"
+" stesso risultato è sostituire **D** con la relazione generatrice: **ABC** :math:`\\times` **D** ="
+" **ABC** :math:`\\times` **ABC = AABBCC = I I I = I = ABCD**."
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid ""
+"This last part, **I = ABCD**, is called the *defining relation* for this design. Notice that we "
+"started with the *generating relation* and simplified it by multiplying the terms in that "
+"relationship with each other. Since there were two terms, **ABC** and **D**, we multiplied them, "
+"and ended up with **I = ABCD**."
+msgstr ""
+"Quest'ultima parte, **I = ABCD**, si chiama *relazione di definizione* di questo piano. Si noti "
+"che si è partiti dalla *relazione generatrice* e la si è semplificata moltiplicando tra loro i "
+"termini di quella relazione. Poiché c'erano due termini, **ABC** e **D**, li si è moltiplicati, "
+"arrivando a **I = ABCD**."
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid "This is our defining relationship for this design:"
+msgstr "Questa è la relazione di definizione di questo piano:"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid ""
+"We will discuss this topic again later with more examples. The main point though is that the "
+"effects which are aliased (confounded) with each other can be found quickly by multiplying the "
+"effect we are interested in by the defining relationship. For example, if we wanted to know what "
+"the main effect **A** would be confounded with in this :math:`2^{4-1}` half fraction we should "
+"multiply **A** by the defining relationship as in"
+msgstr ""
+"L'argomento sarà ripreso più avanti con altri esempi. Il punto principale, però, è che gli effetti"
+" che sono alias (confusi) tra loro si possono trovare rapidamente moltiplicando l'effetto di "
+"interesse per la relazione di definizione. Per esempio, se si volesse sapere con che cosa sarebbe "
+"confuso l'effetto principale **A** in questa mezza frazione :math:`2^{4-1}`, si dovrebbe "
+"moltiplicare **A** per la relazione di definizione, come in"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid ""
+"indicating that **A** is aliased with the 3-factor interaction **BCD**.  What is the aliasing for "
+"these effects:"
+msgstr ""
+"il che indica che **A** è un alias dell'interazione a 3 fattori **BCD**. Quali sono gli alias di "
+"questi effetti:"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid "What is main effect **B** aliased with? (*Answer*: **ACD**)"
+msgstr "Di che cosa è alias l'effetto principale **B**? (*Risposta*: **ACD**)"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid "What is the 2fi **AC** aliased with? (*Answer*: **BD**)"
+msgstr ""
+"Di che cosa è alias la 2fi (*two-factor interaction*, interazione a due fattori) **AC**? "
+"(*Risposta*: **BD**)"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid "**Another example**:"
+msgstr "**Un altro esempio**:"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid ""
+"Returning back to the :math:`2^{3-1}` half fraction in the :ref:`previous section <DOE-half-"
+"fractions>`, use the generating relation to verify the aliasing of main-effects and two-factor "
+"interactions derived earlier by hand."
+msgstr ""
+"Tornando alla mezza frazione :math:`2^{3-1}` della :ref:`sezione precedente <DOE-half-fractions>`,"
+" usare la relazione generatrice per verificare gli alias degli effetti principali e delle "
+"interazioni a due fattori ricavati prima a mano."
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid "First calculate the defining relationship. It is **I** = ....."
+msgstr "Calcolare prima la relazione di definizione. È **I** = ....."
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid "Aliasing for **A**? (*Answer*: **BC**)"
+msgstr "Alias di **A**? (*Risposta*: **BC**)"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid "Aliasing for **B**? (*Answer*: **AC**)"
+msgstr "Alias di **B**? (*Risposta*: **AC**)"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid "Aliasing for **C**? (*Answer*: **AB**: recall this is how we generated that half fraction)"
+msgstr ""
+"Alias di **C**? (*Risposta*: **AB**: si ricordi che quella mezza frazione è stata generata così)"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid "Aliasing for the intercept term, **I**? (*Answer*: **ABC**)"
+msgstr "Alias del termine dell'intercetta, **I**? (*Risposta*: **ABC**)"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid "**Yet another example**:"
+msgstr "**Ancora un altro esempio**:"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid ""
+"Which aliasing (confounding) would occur if you decided for a :math:`2^{4-1}` design to generate "
+"the half-fraction by using the 2-factor interaction term **AC** rather than the 3-factor "
+"interaction term **ABC**."
+msgstr ""
+"Quali alias (confondimento) si avrebbero se, per un piano :math:`2^{4-1}`, si decidesse di "
+"generare la mezza frazione usando il termine di interazione a 2 fattori **AC** anziché il termine "
+"di interazione a 3 fattori **ABC**?"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid "First write out your generating relationship: **D** = **AC**"
+msgstr "Scrivere prima la relazione generatrice: **D** = **AC**"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid "Now calculate the defining relationship: **I** = ...."
+msgstr "Calcolare ora la relazione di definizione: **I** = ...."
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid "Aliasing for **A**? (*Answer*: **CD**)"
+msgstr "Alias di **A**? (*Risposta*: **CD**)"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid "Aliasing for **B**? (*Answer*: **ABCD**)"
+msgstr "Alias di **B**? (*Risposta*: **ABCD**)"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid "Aliasing for **C**? (*Answer*: **AD**)"
+msgstr "Alias di **C**? (*Risposta*: **AD**)"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid ""
+"Why is this a poorer choice than using **D = ABC** to generate the half-fraction? *Answer*: the "
+"main effects of **A**, **C** and **D**, which could be important, are each aliased with a 2fi (**A"
+" = CD**, **C = AD**, **D = AC**). Had we generated the design with the usual 3fi term, **ABC**, "
+"the main effects would only be aliased with three-factor interactions (3fi)."
+msgstr ""
+"Perché questa è una scelta peggiore rispetto all'uso di **D = ABC** per generare la mezza "
+"frazione? *Risposta*: gli effetti principali di **A**, **C** e **D**, che potrebbero essere "
+"importanti, sono ciascuno un alias di una 2fi (**A = CD**, **C = AD**, **D = AC**). Se si fosse "
+"generato il piano con il consueto termine 3fi, **ABC**, gli effetti principali sarebbero alias "
+"soltanto di interazioni a tre fattori (3fi, dall'inglese *three-factor interactions*)."
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid "Generating the complementary half-fraction"
+msgstr "Generare la mezza frazione complementare"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid ""
+"Returning to our example in the :ref:`previous section <DOE-half-fractions>` of a half-fraction "
+"from a full :math:`2^3` factorial, and imagine the half-fraction of 4 runs was completed. Imagine "
+"that all 3 factors showed significant effect on the outcome. Further, imagine that one of the "
+"factors actually gave a direction opposite to what was expected. This is really interesting, and "
+"unexpected new knowledge."
+msgstr ""
+"Torniamo all'esempio della :ref:`sezione precedente <DOE-half-fractions>`, una mezza frazione di "
+"un piano fattoriale completo :math:`2^3`, e immaginiamo che la mezza frazione di 4 prove sia stata"
+" completata. Immaginiamo che tutti e 3 i fattori abbiano mostrato un effetto significativo sulla "
+"risposta. Immaginiamo inoltre che uno dei fattori abbia dato in realtà una direzione opposta a "
+"quella attesa. Si tratta di una conoscenza nuova, molto interessante e inattesa."
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid ""
+"The original generator was **C = AB** and the defining relation was **I = ABC**; so factor **C** "
+"was aliased with the 2fi of **AB**. If it was factor **C** that had an opposite sign, it could be "
+"due to **C**, or due to **AB**. So you wish to complete the full-factorial and run the other half "
+"fraction to find out. This will help clarify that interesting factor, because it will remove the "
+"aliasing when you then analyze all 8 data points together."
+msgstr ""
+"Il generatore originale era **C = AB** e la relazione di definizione era **I = ABC**; il fattore "
+"**C** era quindi un alias della 2fi **AB**. Se è stato il fattore **C** ad avere il segno opposto,"
+" ciò potrebbe essere dovuto a **C** oppure ad **AB**. Per scoprirlo si vuole quindi completare il "
+"piano fattoriale completo ed eseguire l'altra mezza frazione. Questo aiuterà a chiarire quel "
+"fattore interessante, perché eliminerà gli alias quando si analizzeranno insieme tutti gli 8 dati."
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid ""
+"The defining relation for the complementary half-fraction is **I = -ABC**, or multiply both sides "
+"by **C** to equivalently obtain **IC = C = -AB**. This shows the complementary half fraction is in"
+" fact generated by **C = -AB**, while the original half-fraction was generated by **C = AB**. This"
+" is a general rule that applies to half-fractions."
+msgstr ""
+"La relazione di definizione della mezza frazione complementare è **I = -ABC**; oppure si "
+"moltiplicano entrambi i membri per **C** per ottenere, in modo equivalente, **IC = C = -AB**. Ciò "
+"mostra che la mezza frazione complementare è in effetti generata da **C = -AB**, mentre la mezza "
+"frazione originale era generata da **C = AB**. Questa è una regola generale che vale per le mezze "
+"frazioni."
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid ""
+"Let's return to the table in the :ref:`previous section <DOE-half-fractions>` and generate the "
+"other 4 runs from that **C = -AB** generating relation:"
+msgstr ""
+"Torniamo alla tabella della :ref:`sezione precedente <DOE-half-fractions>` e generiamo le altre 4 "
+"prove da quella relazione generatrice **C = -AB**:"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid "Experiment"
+msgstr "Esperimento"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid ""
+"A cube with factor A from left to right, factor B from bottom to top and factor C from front to "
+"back. Four corners are closed points with a response: y5 at low A, low B and low C; y6 at high A, "
+"low B and high C; y7 at low A, high B and high C; and y8 at high A, high B and low C. The other "
+"four corners are open points."
+msgstr ""
+"Un cubo con il fattore A da sinistra a destra, il fattore B dal basso verso l'alto e il fattore C "
+"dal davanti verso il fondo. Quattro vertici sono punti pieni con una risposta: y5 ad A basso, B "
+"basso e C basso; y6 ad A alto, B basso e C alto; y7 ad A basso, B alto e C alto; e y8 ad A alto, B"
+" alto e C basso. Gli altri quattro vertici sono punti vuoti."
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid ""
+"After running these additional 4 experiments shown (in random order of course) we have a complete "
+"set of 8 runs. Analyzing the data together we can calculate the main effects and two-factor "
+"interactions without aliasing because we are back to the usual full factorial of :math:`2^3` runs."
+" Confirm it for yourself visually in the plot alongside."
+msgstr ""
+"Dopo aver eseguito questi 4 esperimenti aggiuntivi mostrati (in ordine casuale, naturalmente) si "
+"ha un insieme completo di 8 prove. Analizzando i dati insieme, si possono calcolare gli effetti "
+"principali e le interazioni a due fattori senza alias, perché si è tornati al consueto piano "
+"fattoriale completo di :math:`2^3` prove. Lo si può confermare visivamente nel grafico a fianco."
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid ""
+"So we see that we can always complete our half-fraction by creating a complementary fraction. This"
+" complementary fraction is found by flipping the sign on the generating factor. For example, "
+"changing the sign from **C = AB** to **C = -AB**. In the illustration this is equivalent to "
+"running the 4 experiments at the closed circles."
+msgstr ""
+"Si vede quindi che è sempre possibile completare la mezza frazione creando una frazione "
+"complementare. Questa frazione complementare si trova invertendo il segno del fattore generatore. "
+"Per esempio, cambiando il segno da **C = AB** a **C = -AB**. Nell'illustrazione ciò equivale a "
+"eseguire i 4 esperimenti nei cerchi pieni."
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid "Generators: to determine confounding due to blocking"
+msgstr "Generatori: per determinare il confondimento dovuto alla suddivisione in blocchi"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid ""
+"Generators are also great for determining the blocking pattern. Consider the case, worked in the "
+":ref:`section on blocking <DOE-Blocking-and-confounding>`, where there is only enough material to "
+"run two sets of 4 experiments to complete a :math:`2^3` full factorial. Each set of 4 runs is "
+"called a block. An unintended disturbance could be introduced by running the first half-fraction "
+"on different materials to the second half-fraction. That section shows why the two blocks of "
+"experiments are intentionally confounded with the 3-factor interaction, **ABC**. So if there is an"
+" effect due to the blocks (i.e. the raw materials) or if there truly was a 3-factor interaction, "
+"it will show up as a significant coefficient for :math:`b_{ABC}`."
+msgstr ""
+"I generatori sono molto utili anche per determinare lo schema di suddivisione in blocchi. "
+"Consideriamo il caso, svolto nella :ref:`sezione sulla suddivisione in blocchi <DOE-Blocking-and-"
+"confounding>`, in cui c'è materiale sufficiente soltanto per eseguire due gruppi di 4 esperimenti "
+"per completare un piano fattoriale completo :math:`2^3`. Ogni gruppo di 4 prove si chiama blocco. "
+"Un disturbo involontario potrebbe essere introdotto eseguendo la prima mezza frazione con "
+"materiali diversi da quelli della seconda. Quella sezione mostra perché i due blocchi di "
+"esperimenti sono intenzionalmente confusi con l'interazione a 3 fattori, **ABC**. Quindi, se c'è "
+"un effetto dovuto ai blocchi (cioè alle materie prime) o se c'era davvero un'interazione a 3 "
+"fattori, comparirà come un coefficiente significativo per :math:`b_{ABC}`."
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid ""
+"So *in general* if you run a full :math:`2^k` factorial in two blocks you should create a "
+":math:`2^{k-1}` half fraction to run as the first block, and then run the other block on the "
+"complementary half-fraction. With two blocks, confound the block effect with the highest-order "
+"interaction. Then block 1 runs will have that highest interaction factor with all negative signs, "
+"and block 2 will have all positive signs for that interaction factor, as in the :ref:`blocking "
+"example <DOE-Blocking-and-confounding>`. With more than two blocks the products of the block "
+"generators are confounded with blocks too, so the choice needs more care, as the next subsection "
+"shows."
+msgstr ""
+"Quindi, *in generale*, se si esegue un piano fattoriale completo :math:`2^k` in due blocchi, si "
+"dovrebbe creare una mezza frazione :math:`2^{k-1}` da eseguire come primo blocco, e poi eseguire "
+"l'altro blocco con la mezza frazione complementare. Con due blocchi, confondere l'effetto di "
+"blocco con l'interazione di ordine più alto. Le prove del blocco 1 avranno allora tutti segni "
+"negativi per quel fattore di interazione di ordine più alto, e il blocco 2 avrà tutti segni "
+"positivi per lo stesso fattore di interazione, come nell':ref:`esempio di suddivisione in blocchi "
+"<DOE-Blocking-and-confounding>`. Con più di due blocchi, anche i prodotti dei generatori dei "
+"blocchi sono confusi con i blocchi, quindi la scelta richiede più attenzione, come mostra la "
+"prossima sottosezione."
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid ""
+"Here are the block generators you can use when splitting a :math:`2^k` factorial in 2 blocks:"
+msgstr ""
+"Ecco i generatori dei blocchi che si possono usare quando si suddivide un piano fattoriale "
+":math:`2^k` in 2 blocchi:"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid "Design"
+msgstr "Piano"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid "Block 1 defining relation"
+msgstr "Relazione di definizione del blocco 1"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid "Block 2 defining relation"
+msgstr "Relazione di definizione del blocco 2"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid "Blocking into more than two groups"
+msgstr "Suddivisione in più di due blocchi"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid ""
+"What if the disturbance has more than two levels? Suppose we must run a :math:`2^3` factorial, but"
+" there is only enough material for two experiments from each lot, so the eight runs are split "
+"across four lots. We have :math:`g = 4` groups, and we want to arrange them so that the "
+"differences between lots do the least damage."
+msgstr ""
+"E se il disturbo ha più di due livelli? Si supponga di dover eseguire un piano fattoriale "
+":math:`2^3`, ma di avere materiale sufficiente soltanto per due esperimenti da ogni lotto, così "
+"che le otto prove sono ripartite tra quattro lotti. Ci sono :math:`g = 4` gruppi, e si vuole "
+"disporli in modo che le differenze tra i lotti facciano il minor danno possibile."
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid ""
+"Find the smallest full factorial that can index the :math:`g` groups: here a :math:`2^2` "
+"factorial, with two new indicator variables **D** and **E** labelling the four lots."
+msgstr ""
+"Trovare il più piccolo piano fattoriale completo che possa indicizzare i :math:`g` gruppi: qui un "
+"piano fattoriale :math:`2^2`, con due nuove variabili indicatrici, **D** ed **E**, che "
+"identificano i quattro lotti."
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid "Lot of material"
+msgstr "Lotto di materiale"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid ""
+"It is as if we have added two new variables to the :math:`2^3` factorial: alongside the real "
+"factors **A**, **B** and **C**, the block indicators **D** and **E** record which lot was used "
+"(for lot 3, :math:`D = -1` and :math:`E = +1`). Three contrasts (weighted sums of the responses "
+"whose weights add to zero) carry the differences among the four lots: **D**, **E**, and their "
+"product **DE**. The goal is to keep those three block contrasts away from the effects we care "
+"about, and especially away from the main effects."
+msgstr ""
+"È come se si fossero aggiunte due nuove variabili al piano fattoriale :math:`2^3`: accanto ai "
+"fattori reali **A**, **B** e **C**, gli indicatori di blocco **D** ed **E** registrano quale lotto"
+" è stato usato (per il lotto 3, :math:`D = -1` ed :math:`E = +1`). Tre contrasti (somme pesate "
+"delle risposte in cui la somma dei pesi è zero) contengono le differenze tra i quattro lotti: "
+"**D**, **E** e il loro prodotto **DE**. L'obiettivo è tenere questi tre contrasti di blocco "
+"lontani dagli effetti che interessano, e soprattutto lontani dagli effetti principali."
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid ""
+"A tempting but poor choice is **D = ABC** and **E = BC**. The generators are then **I = ABCD** and"
+" **I = BCE**, and the defining relationship lists the generators and all their products, **I = "
+"ABCD = BCE = ADE** (the product **ABCD** :math:`\\times` **BCE** repeats **B** and **C**, and any "
+"letter times itself is the identity, which leaves **ADE**). The three block contrasts are "
+"therefore **D = ABC**, **E = BC**, and **DE = A**. That last one is the trouble: **DE = A** means "
+"the difference between the lots is confounded with the main effect of **A**. If the lots happen to"
+" differ, that difference is indistinguishable from a real **A** effect, and a main effect is what "
+"we least want to lose."
+msgstr ""
+"Una scelta che sembra attraente ma non è buona è **D = ABC** ed **E = BC**. I generatori sono "
+"allora **I = ABCD** e **I = BCE**, e la relazione di definizione elenca i generatori e tutti i "
+"loro prodotti, **I = ABCD = BCE = ADE** (il prodotto **ABCD** :math:`\\times` **BCE** ripete **B**"
+" e **C**, e qualsiasi lettera moltiplicata per sé stessa è l'identità, il che lascia **ADE**). I "
+"tre contrasti di blocco sono quindi **D = ABC**, **E = BC** e **DE = A**. Il problema è "
+"quest'ultimo: **DE = A** significa che la differenza tra i lotti è confusa con l'effetto "
+"principale di **A**. Se i lotti differiscono, quella differenza non si può distinguere da un "
+"effetto reale di **A**, e un effetto principale è ciò che meno si vuole perdere."
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid ""
+"A better choice is **D = AB** and **E = AC** (any two distinct two-factor interactions will do). "
+"The generators are **I = ABD** and **I = ACE**, giving the defining relationship **I = ABD = ACE ="
+" BCDE** (the product **ABD** :math:`\\times` **ACE** repeats **A**, which cancels to the identity,"
+" leaving **BCDE**). Now the three block contrasts are **D = AB**, **E = AC**, and **DE = BC**, all"
+" two-factor interactions. No main effect is confounded with a block; the price of blocking falls "
+"entirely on the three two-factor interactions **AB**, **AC** and **BC**, which is usually "
+"acceptable."
+msgstr ""
+"Una scelta migliore è **D = AB** ed **E = AC** (vanno bene due interazioni a due fattori "
+"qualsiasi, purché distinte). I generatori sono **I = ABD** e **I = ACE**, e danno la relazione di "
+"definizione **I = ABD = ACE = BCDE** (il prodotto **ABD** :math:`\\times` **ACE** ripete **A**, "
+"che si annulla nell'identità, lasciando **BCDE**). Ora i tre contrasti di blocco sono **D = AB**, "
+"**E = AC** e **DE = BC**, tutti interazioni a due fattori. Nessun effetto principale è confuso con"
+" un blocco; il prezzo della suddivisione in blocchi ricade interamente sulle tre interazioni a due"
+" fattori **AB**, **AC** e **BC**, il che di solito è accettabile."
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid ""
+"Rather than search for the best assignment by trial and error, you can read it from a table, such "
+"as Table 5A.1 (page 221) in the second edition of Box, Hunter and Hunter, which lists the "
+"generators to use for each combination of factor count and block size. For this example you would "
+"use the row with :math:`k = 3` and a block size of 2. The same reference (page 219) works a larger"
+" case: a 64-run experiment split into 8 blocks of 8 runs."
+msgstr ""
+"Invece di cercare l'assegnazione migliore per tentativi, la si può leggere in una tabella, come la"
+" Tabella 5A.1 (pagina 221) della seconda edizione di Box, Hunter e Hunter, che elenca i generatori"
+" da usare per ogni combinazione di numero di fattori e dimensione del blocco. Per questo esempio "
+"si userebbe la riga con :math:`k = 3` e dimensione del blocco 2. Lo stesso riferimento (pagina "
+"219) svolge un caso più grande: un esperimento di 64 prove suddiviso in 8 blocchi di 8 prove."

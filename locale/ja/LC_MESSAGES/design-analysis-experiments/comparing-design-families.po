@@ -1,0 +1,732 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "An omnibus comparison across design families"
+msgstr "計画の種類全体にわたる総合比較"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"The :ref:`two-design comparison <DOE-dsd-omars-comparison>` made its point on a narrow contest. "
+"Widen it now to the six families a practitioner would actually shortlist for **five** factors on "
+"the same main-effects-and-quadratic model (eleven terms: an intercept, five linear, and five pure "
+"quadratic, with no two-factor interactions): a full :math:`2^5` factorial, a resolution-V "
+":math:`2^{5-1}` fractional factorial, a :ref:`central composite design "
+"<DOE_central_composite_designs>`, a :ref:`Box-Behnken design <DOE-box-behnken-designs>`, a "
+":ref:`definitive screening design <DOE-definitive-screening-designs>`, and an :ref:`OMARS design "
+"<DOE-omars-designs>`. The run counts differ, and we do not pad them to match: comparing designs at"
+" their natural sizes is the whole point. Every design here is confined to the coded range "
+":math:`[-1, 1]` on each factor, so the contest is like-for-like on one fixed experimental region. "
+"The fuller second-order story, with all the two-factor interactions, is where *strong* OMARS "
+"designs and composite designs really compete: Goos (2025) calls an OMARS design strong when its "
+"two-factor interactions are also orthogonal to one another and to the quadratic effects. The "
+"comparison below holds to main-effects-and-quadratics so it lines up with the rest of the chapter."
+" Holding the two-factor interactions out is an assumption: if they are in fact present, they bias "
+"the eleven estimated coefficients by the :ref:`alias matrix <DOE-alias-bias>`, and the table below"
+" records how large that bias can be for each design."
+msgstr ""
+":ref:`二つの計画の比較 <DOE-dsd-omars-comparison>`\\ では、狭い範囲の比較で要点を示しました。ここでは、実務者が\\ **五つ**\\ "
+"の因子に対して実際に候補に挙げる六種類の計画に範囲を広げ、同じ主効果と二乗項のモデル（切片一つ、線形項五つ、純粋な二乗項五つの計十一項で、二因子交互作用は含まない）で比較します。対象は、\\ "
+":math:`2^5` 完全要因計画、分解能 V の :math:`2^{5-1}` 一部実施要因計画、\\ :ref:`中心複合計画 "
+"<DOE_central_composite_designs>`\\ 、\\ :ref:`Box-Behnken 計画 <DOE-box-behnken-designs>`\\ 、\\ "
+":ref:`決定的スクリーニング計画 <DOE-definitive-screening-designs>`\\ 、\\ :ref:`OMARS 計画 <DOE-omars-designs>`\\"
+" "
+"です。実験回数は計画によって異なりますが、実験を加えて回数をそろえることはしません。それぞれの計画を本来の大きさのまま比べることこそが、ここでの目的だからです。どの計画も、各因子をコード化した範囲"
+" :math:`[-1, 1]` に限っているので、同じ一つの固定された実験領域での、条件をそろえた比較になります。二因子交互作用をすべて含む完全な二次モデルを考えると、\\ **強い** "
+"OMARS 計画と複合計画が実際に競合するようになります。Goos（2025）は、二因子交互作用どうしが直交し、さらに二次効果とも直交する OMARS "
+"計画を、強い計画と呼んでいます。以下の比較は、この章のほかの部分にそろえて、主効果と二乗項に限ります。二因子交互作用を除くことは一つの仮定です。実際に交互作用が存在すれば、十一個の係数の推定値に、\\"
+" :ref:`別名行列 <DOE-alias-bias>`\\ を通して偏りが生じます。その偏りがどれだけ大きくなりうるかを、下の表に計画ごとに示します。"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "Can the design fit the model?"
+msgstr "計画でモデルを当てはめられるか"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"Start with the question that decides whether a design belongs in the contest at all: can it even "
+"fit the model?"
+msgstr "まず、その計画がそもそも比較の対象になるかどうかを決める問いから始めます。その計画で、このモデルを当てはめることができるでしょうか。"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "Which designs can fit the five-factor main-effects-and-quadratic model."
+msgstr "五因子の主効果と二乗項のモデルを当てはめられる計画。"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "Design (5 factors)"
+msgstr "計画（5 因子）"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "Runs"
+msgstr "実験回数"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "Fits the 11-term model?"
+msgstr "11 項のモデルを当てはめられるか"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "Residual degrees of freedom"
+msgstr "残差自由度"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "Full factorial, :math:`2^5` + 2 centre"
+msgstr "完全要因計画、\\ :math:`2^5` + 中心点 2 回"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "no (rank 7)"
+msgstr "いいえ（階数 7）"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "27, reduced model only"
+msgstr "27、縮小したモデルのみ"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "Fractional, :math:`2^{5-1}` + 2 centre"
+msgstr "一部実施要因計画、\\ :math:`2^{5-1}` + 中心点 2 回"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "11, reduced model only"
+msgstr "11、縮小したモデルのみ"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "CCD, face-centred"
+msgstr "面心 CCD"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "yes"
+msgstr "はい"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "Box-Behnken"
+msgstr "Box-Behnken"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"Both two-level factorials fail outright, and adding centre points does not rescue them. At two "
+"levels every :math:`x_i^2` column equals 1, and at the centre it equals 0, so all five quadratic "
+"columns are *identical*: the eleven-term model collapses to rank 7 (the intercept, five linear "
+"terms, and a single lumped curvature direction). The centre runs still earn their place, they "
+"supply an estimate of :math:`\\sigma^2`, a few residual degrees of freedom, a check on between-run"
+" drift, and a one-degree-of-freedom test for *overall* curvature, but they cannot tell the five "
+"quadratics apart. That single curvature signal is precisely the cue to augment the factorial with "
+"axial runs, which is how the face-centred composite design in the same table is born. The four "
+"remaining designs are full rank and carry the comparison from here."
+msgstr ""
+"二つの二水準の要因計画では、このモデルをまったく当てはめることができず、中心点を加えても解決しません。二つの水準では :math:`x_i^2` の列はどれも 1 に等しく、中心点では 0 "
+"に等しいので、五つの二乗項の列は\\ **同一**\\ になります。その結果、十一項のモデルの階数は "
+"7（切片、五つの線形項、ひとまとめになった一つの曲率の方向）に下がります。それでも、中心点の実験には価値があります。\\ :math:`\\sigma^2` "
+"の推定値、いくらかの残差自由度、実験間のドリフトの確認、そして\\ **全体としての**\\ "
+"曲率についての自由度一の検定が得られるからです。しかし、五つの二乗項を区別することはできません。この一つの曲率の信号こそ、軸点の実験で要因計画を拡張する合図であり、同じ表にある面心複合計画は、このようにして作られます。残りの四つの計画は階数が落ちていないので、ここからはこの四つを比較します。"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "Power to detect an effect"
+msgstr "効果を検出する検出力"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"**Lead with power, because it is what the experiment is for.** The figure below reads off the four"
+" designs' ability to flag a true effect of one noise standard deviation (:math:`\\delta = "
+"\\sigma`) at :math:`\\alpha = 0.05`."
+msgstr ""
+"**最初に検出力を見ます。実験の目的はそこにあるからです。**\\ 下の図から、ノイズの標準偏差一つ分の大きさ（\\ :math:`\\delta = \\sigma`\\ ）の真の効果を、\\ "
+":math:`\\alpha = 0.05` で検出する能力を、四つの計画について読み取れます。"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"The four response-surface designs are built once here and reused for the table and the FDS panels "
+"that follow. ``process_improve`` builds the Box-Behnken design and the DSD directly, builds the "
+"face-centred CCD on a resolution-V half-fraction cube with ``cube=\"fractional\"`` (the standard "
+"five-factor CCD; the library's default cube is the full factorial), and builds the OMARS design "
+"with ``generate_omars``. We ask it for a twenty-five-run, five-factor member on the main-effects-"
+"and-quadratic model, selected for precision (A-optimality); the definitive screening design is the"
+" minimal member of the same foldover family, and the twenty-four design runs are folded around one"
+" centre run. It has the defining OMARS property, main effects orthogonal to every second-order "
+"term, which the library's ``is_omars`` verifier confirms. This is one member of a large family: "
+"the :ref:`OMARS catalogue <DOE-omars-designs>` holds many twenty-five-run members that place their"
+" runs differently and so score differently on the metrics below, and the generator returns the one"
+" its A-optimality search settles on."
+msgstr ""
+"四つの応答曲面計画は、ここで一度だけ作成し、後に続く表と FDS の図でも使います。\\ ``process_improve`` は、Box-Behnken 計画と DSD を直接作成します。面心"
+" CCD は、\\ ``cube=\"fractional\"`` を指定して、分解能 V の半分の一部実施を立方体部分として作成します（これが標準的な五因子の CCD "
+"です。ライブラリーの既定では、立方体部分は完全要因計画です）。OMARS 計画は ``generate_omars`` "
+"で作成します。ここでは、主効果と二乗項のモデルに対する五因子、二十五回の計画を、精度（A "
+"最適性）で選ぶように指定しています。決定的スクリーニング計画は、同じ折り重ねによるファミリーの最小の計画です。この OMARS "
+"計画では、二十四回の計画点の実験が、一回の中心点の実験をはさんで折り重ねられています。主効果がすべての二次の項と直交するという、OMARS を定義する性質があり、ライブラリーの検証関数 "
+"``is_omars`` でもそれを確認しています。これは大きなファミリーの中の一つにすぎません。\\ :ref:`OMARS カタログ <DOE-omars-designs>`\\ "
+"には二十五回の計画が数多くあり、実験の配置が異なるので、以下の尺度での得点も異なります。生成関数が返すのは、A 最適性による探索が行き着いた一つの計画です。"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"The designs are not padded with centre runs to equalise the comparison. The Box-Behnken design has"
+" six (the canonical 46-run design is forty design runs plus six centre runs) and the face-centred "
+"CCD has six, against one each for the definitive screening and OMARS designs. Six is more than the"
+" face-centred CCD needs for prediction: :ref:`Montgomery <DOE_references>` (section 11.4.2 of the "
+"eighth edition) gives two or three centre runs as sufficient for that design, and notes that more "
+"are sometimes run to estimate the experimental error. The centre runs set the pure-error degrees "
+"of freedom and steady the prediction variance near the centre of the region. In practice one might"
+" add two or three further centre runs for a firmer estimate of the noise; here each design is held"
+" to the count just given."
+msgstr ""
+"比較の条件をそろえるために中心点の実験を加えることは、していません。中心点の実験は、Box-Behnken 計画では六回（標準的な 46 "
+"回の計画は、四十回の計画点の実験と六回の中心点の実験からなります）、面心 CCD でも六回ですが、決定的スクリーニング計画と OMARS 計画ではそれぞれ一回です。六回という数は、予測のために面心"
+" CCD が必要とする回数を超えています。\\ :ref:`Montgomery <DOE_references>`\\ （第八版の 11.4.2 "
+"節）は、この計画では中心点の実験は二、三回で十分だとし、実験誤差を推定するためにもっと多く行うこともあると述べています。中心点の実験は、純誤差の自由度を決め、領域の中心付近の予測分散を安定させます。実際には、ノイズをより確かに推定するために、中心点の実験をさらに二、三回加えることもあるでしょう。ここでは、各計画とも上に示した回数のままにします。"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"One consequence is worth keeping in view when reading the table: the six-versus-one difference in "
+"centre runs is itself part of the contrast, not a controlled-for constant. The extra centre "
+"replication lowers the larger designs' prediction variance near the centre and adds residual "
+"degrees of freedom, so some of that advantage comes from the replication rather than from where "
+"the non-centre points are placed."
+msgstr ""
+"その結果として、表を読むときに心に留めておくべきことが一つあります。中心点の実験が六回か一回かという違いは、それ自体がこの対比の一部であり、一定に制御された条件ではありません。中心点の反復が多いと、大きい計画では中心付近の予測分散が下がり、残差自由度が増えます。したがって、その優位性の一部は、中心点以外の点の配置ではなく、反復によるものです。"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"The power comes from ``evaluate_design``, given the eleven-term model as an explicit formula so "
+"the library scores exactly this model and not the full second-order one:"
+msgstr "検出力は ``evaluate_design`` で求めます。十一項のモデルを明示的な式で与えるので、ライブラリーは、完全な二次モデルではなく、まさにこのモデルを評価します。"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"Grouped bars of the power to detect a one-sigma main effect and a one-sigma quadratic effect, for "
+"each of the four response-surface designs"
+msgstr "四つの応答曲面計画のそれぞれについて、標準偏差一つ分の主効果と標準偏差一つ分の二次効果を検出する検出力を示す、グループ化した棒グラフ"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"Power to detect a one-sigma main effect and a one-sigma quadratic effect, for the four response-"
+"surface designs on the five-factor model. Power broadly rises with the number of runs, and "
+"curvature is the harder target."
+msgstr "五因子のモデルに対する四つの応答曲面計画の、標準偏差一つ分の主効果と標準偏差一つ分の二次効果を検出する検出力。検出力はおおむね実験回数とともに高くなり、曲率のほうが検出しにくい。"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"The thirteen-run DSD is visibly underpowered: a :math:`0.42` chance on a one-sigma main effect and"
+" only :math:`0.15` on a quadratic of the same size. The run-richer designs all reach :math:`0.96` "
+"or more on main effects, and the Box-Behnken design, the largest at forty-six runs, has the "
+"strongest chance on curvature at :math:`0.82`, with the twenty-five-run OMARS design next at "
+":math:`0.53`. Power broadly rewards the larger designs, though not strictly in run order: on "
+"curvature the twenty-five-run OMARS design is ahead of the thirty-two-run CCD. That is the "
+"practical reading, and exactly what an efficiency score that normalises out the number of runs "
+"would have hidden."
+msgstr ""
+"十三回の DSD は、明らかに検出力が不足しています。標準偏差一つ分の主効果を検出する確率は :math:`0.42` で、同じ大きさの二次効果では :math:`0.15` "
+"しかありません。実験回数の多い計画は、どれも主効果について :math:`0.96` 以上に達します。曲率を検出する確率が最も高いのは、四十六回で最大の Box-Behnken 計画の "
+":math:`0.82` で、次が二十五回の OMARS 計画の :math:`0.53` "
+"です。検出力はおおむね大きい計画ほど高くなりますが、厳密に実験回数の順というわけではありません。曲率については、二十五回の OMARS 計画が三十二回の CCD "
+"を上回っています。これが実用的な読み方であり、実験回数の影響を正規化で除いてしまう効率の得点では、まさにこの点が見えなくなっていたでしょう。"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"One caveat in the definitive screening design's favour, since its numbers look stark. A DSD is "
+"built on an assumption of effect sparsity, not for this nearly saturated eleven-term fit, which "
+"leaves two residual degrees of freedom: its design intent (Jones and Nachtsheim, 2011) is to "
+"project onto the few factors that turn out to be active and estimate their quadratics cleanly, "
+"rather than to test all five quadratics at once on thirteen runs. Held to the full model here it "
+"is being asked for more than it was built to give; the comparison keeps it on the same model as "
+"the others to make that trade-off visible, not to mark it a poor design."
+msgstr ""
+"決定的スクリーニング計画の数値はかなり低く見えるので、この計画のために注意点を一つ述べておきます。DSD "
+"は効果のスパース性を仮定して作られており、残差自由度が二つしか残らない、ほぼ飽和した十一項の当てはめのために作られたものではありません。この計画の意図（Jones and Nachtsheim, "
+"2011）は、有効だと分かった少数の因子に射影し、それらの二次効果を明確に推定することであり、十三回の実験で五つの二次効果を一度に検定することではありません。ここで完全なモデルを当てはめさせるのは、本来の目的を超えた要求です。この比較でほかの計画と同じモデルを使っているのは、そのトレードオフを見えるようにするためであり、DSD"
+" を劣った計画とみなすためではありません。"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "Quality metrics for the four designs"
+msgstr "四つの計画の品質尺度"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "Quality metrics for the four response-surface designs (five factors)."
+msgstr "四つの応答曲面計画（五因子）の品質尺度。"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "Metric (arrow shows the preferred direction)"
+msgstr "尺度（矢印は望ましい方向）"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ":math:`\\uparrow` Power, main effect at :math:`\\delta = \\sigma`"
+msgstr ":math:`\\uparrow` 検出力、主効果、\\ :math:`\\delta = \\sigma`"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ":math:`\\uparrow` Power, quadratic at :math:`\\delta = \\sigma`"
+msgstr ":math:`\\uparrow` 検出力、二次効果、\\ :math:`\\delta = \\sigma`"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ":math:`\\downarrow` Average prediction variance, :math:`\\sigma^2` units"
+msgstr ":math:`\\downarrow` 平均予測分散、\\ :math:`\\sigma^2` 単位"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ":math:`\\downarrow` Maximum prediction variance, :math:`\\sigma^2` units"
+msgstr ":math:`\\downarrow` 最大予測分散、\\ :math:`\\sigma^2` 単位"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ":math:`\\downarrow` Maximum scaled prediction variance :math:`G`"
+msgstr ":math:`\\downarrow` 最大スケール化予測分散 :math:`G`"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ":math:`\\downarrow` Summed coefficient variance :math:`A`"
+msgstr ":math:`\\downarrow` 係数の分散の和 :math:`A`"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ":math:`\\uparrow\\ E`, smallest eigenvalue of :math:`\\mathbf{X}^T\\mathbf{X}`"
+msgstr ":math:`\\uparrow\\ E`\\ 、\\ :math:`\\mathbf{X}^T\\mathbf{X}` の最小の固有値"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ":math:`\\downarrow` Maximum :math:`|r|` among model terms"
+msgstr ":math:`\\downarrow` モデルの項の間の最大 :math:`|r|`"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ":math:`\\downarrow` Maximum VIF"
+msgstr ":math:`\\downarrow` 最大 VIF"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ":math:`\\downarrow` Maximum alias :math:`|\\mathbf{A}|`, omitted interactions"
+msgstr ":math:`\\downarrow` 省略した交互作用による最大の別名 :math:`|\\mathbf{A}|`"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ":math:`\\uparrow` D-optimal information :math:`|\\mathbf{X}^T\\mathbf{X}|^{1/p}`"
+msgstr ":math:`\\uparrow` D 最適の情報量 :math:`|\\mathbf{X}^T\\mathbf{X}|^{1/p}`"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ":math:`\\uparrow` D-efficiency, per run (explained below the table)"
+msgstr ":math:`\\uparrow` D 効率、実験一回あたり（表の下で説明）"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"Let's focus on the last row first. Recall what D-efficiency measures: it takes the determinant of "
+"the information matrix :math:`\\mathbf{X}^T\\mathbf{X}`, raises it to the power :math:`1/p` to put"
+" it on a per-coefficient scale, and then divides by the run count :math:`N`, reported as a "
+"percentage. Dividing by :math:`N` measures information *per experiment*, not total information, "
+"and that single normalisation flips the ranking. One more point on the scale: for this absolute "
+"percentage, 100% would be a hypothetical orthogonal design (:math:`|\\mathbf{X}^T\\mathbf{X}| = "
+"N^p`), not the D-optimal design. That ceiling is out of reach for a model with pure-quadratic "
+"terms on the coded cube, since the squared columns cannot be made orthogonal to the intercept, "
+"which is why even the strongest designs here sit near 30 to 40%. (A separate *relative* "
+"D-efficiency convention instead takes the D-optimal design as 100%, so it is worth checking which "
+"one a given package reports.)"
+msgstr ""
+"まず最後の行に注目しましょう。D 効率が何を測るかを思い出してください。情報行列 :math:`\\mathbf{X}^T\\mathbf{X}` の行列式を取り、\\ :math:`1/p` "
+"乗して係数一つあたりの尺度にし、それを実験回数 :math:`N` で割って、百分率で表したものです。\\ :math:`N` で割ると、情報の総量ではなく、\\ **実験一回あたり**\\ "
+"の情報を測ることになり、この一度の正規化だけで順位が逆転します。この尺度について、もう一つ補足します。この絶対的な百分率で 100% にあたるのは、D 最適計画ではなく、仮想的な直交計画（\\ "
+":math:`|\\mathbf{X}^T\\mathbf{X}| = N^p`\\ "
+"）です。コード化した立方体の上で純粋な二乗項を含むモデルを扱う場合、二乗の列を切片と直交させることはできないので、この上限には届きません。ここで最も優れた計画でも 30 から 40% "
+"付近にとどまるのは、そのためです。（これとは別に、D 最適計画を 100% とする\\ **相対** D "
+"効率という約束もあるので、使っているパッケージがどちらを報告しているかを確かめておくとよいでしょう。）"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"A small example shows the two conventions side by side, on three factors of its own: a face-"
+"centred central composite design with one centre run, and a D-optimal design with the same fifteen"
+" runs, both for the full quadratic model. With equal run counts, the relative D-efficiency of one "
+"design against the other is the ratio of their absolute D-efficiencies."
+msgstr ""
+"小さな例を使うと、二つの約束を並べて比べることができます。この例には独自の三つの因子があります。一つは中心点の実験が一回の面心中心複合計画、もう一つは同じ十五回の D "
+"最適計画で、どちらも完全な二次モデルに対するものです。実験回数が等しいので、一方の計画に対するもう一方の計画の相対 D 効率は、両者の絶対 D 効率の比になります。"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"On the absolute scale both designs sit near 45%, because no quadratic design on the cube reaches "
+"the orthogonal ceiling. On the relative scale the composite design reaches 97.3% of the best "
+"design that fifteen runs allow for this model. The absolute number compares designs on a fixed "
+"scale that no quadratic design attains; the relative number says how much a different choice of "
+"the same number of runs could gain."
+msgstr ""
+"絶対的な尺度では、どちらの計画も 45% 付近です。立方体の上では、直交の上限に達する二次計画はないからです。相対的な尺度では、複合計画は、このモデルに対して十五回の実験で実現できる最良の計画の "
+"97.3% に達します。絶対的な数値は、どの二次計画も上限に届かない固定された尺度の上で計画を比べるものです。相対的な数値は、同じ回数の実験を別の選び方にしたとき、どれだけ改善できるかを表します。"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"The two D rows make this concrete. The **unscaled** D-optimal information "
+":math:`|\\mathbf{X}^T\\mathbf{X}|^{1/p}` puts the Box-Behnken design highest at :math:`14.0` and "
+"the thirteen-run DSD lowest at :math:`5.19`, the ranking the real-unit rows broadly agree on. "
+"Divide that same determinant through by the run count and the row directly beneath it tells a "
+"different story: per-run D-efficiency puts the twenty-five-run OMARS and the thirteen-run DSD "
+"highest, at :math:`40.1\\,\\%` and :math:`39.9\\,\\%`, ahead of the forty-six-run Box-Behnken at "
+":math:`30.5\\,\\%`. The number is not wrong; it is answering a different question. Dividing by the"
+" run count measures information per experiment, so a design that spends few experiments scores "
+"well on this row even when, like the DSD, it carries the least total information and the weakest "
+"power. Scaled prediction variance carries the same concern, and for the same reason it has been "
+"questioned in the design literature (Anderson-Cook, Borror and Montgomery, 2009, and its published"
+" discussion; Goos and Núñez Ares, 2025)."
+msgstr ""
+"D に関する二つの行を見ると、このことが具体的に分かります。\\ **スケール化していない** D 最適の情報量 :math:`|\\mathbf{X}^T\\mathbf{X}|^{1/p}` "
+"では、Box-Behnken 計画が :math:`14.0` で最も高く、十三回の DSD が :math:`5.19` "
+"で最も低くなります。この順位は、実単位の行ともおおむね一致します。同じ行列式を実験回数で割ると、すぐ下の行が示すように、結果は変わります。実験一回あたりの D 効率では、二十五回の OMARS "
+"計画と十三回の DSD が :math:`40.1\\,\\%` と :math:`39.9\\,\\%` で最も高く、四十六回の Box-Behnken 計画の "
+":math:`30.5\\,\\%` を上回ります。この数値は間違いではなく、別の問いに答えているのです。実験回数で割ると実験一回あたりの情報を測ることになるので、DSD "
+"のように情報の総量が最も少なく検出力が最も弱い計画でも、使う実験が少なければ、この行の得点は高くなります。スケール化予測分散にも同じ懸念があり、同じ理由から、実験計画の文献で疑問が示されています（Anderson-"
+"Cook, Borror and Montgomery, 2009 とそれに付された討論、Goos and Núñez Ares, 2025）。"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"The quantities in real units, the average **unscaled prediction variance** in :math:`\\sigma^2`, "
+"the summed coefficient variance :math:`A`, and the power on curvature, all favour the larger Box-"
+"Behnken design, which is the reading that matches what the experiments can actually deliver."
+msgstr ""
+"実単位の量、すなわち :math:`\\sigma^2` を単位とする平均の\\ **スケール化していない予測分散**\\ 、係数の分散の和 :math:`A`\\ 、曲率の検出力は、どれも大きい"
+" Box-Behnken 計画のほうが優れています。これは、それぞれの実験から実際に得られるものに合った読み方です。"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"The two maximum-variance rows are maxima over the whole cube, searched for as in the :ref:`running"
+" comparison <DOE-worst-case-search>`: for three of these designs the maximum sits inside a face of"
+" the cube, where neither the sample nor the vertices land."
+msgstr ""
+"最大分散の二つの行は、立方体全体での最大値で、\\ :ref:`一貫して使っている比較 <DOE-worst-case-search>`\\ "
+"と同じ方法で探索したものです。四つのうち三つの計画では、最大値は立方体の面の内部にあり、無作為に抽出した点も頂点もそこには当たりません。"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"The two rows report the worst case under each scaling, and they disagree most for the designs at "
+"the extremes of run count. In real :math:`\\sigma^2` units the thirteen-run DSD has the highest "
+"maximum (:math:`1.07`), the worst single-point prediction at the bench, while the OMARS design has"
+" the lowest (:math:`0.53`). The scaled maximum :math:`G`, which multiplies the worst-case variance"
+" by the run count, moves the DSD from worst to nearly best: it sits at :math:`13.9`, just above "
+"the OMARS design's :math:`13.2`, while the forty-six-run Box-Behnken, with a moderate unscaled "
+"maximum of :math:`0.84`, has the highest :math:`G` at :math:`38.8`. The reversal for the DSD and "
+"the Box-Behnken is the same per-run normalisation seen in the two D rows: information is divided "
+"by the run count and variance is multiplied by it, and either way the scaling rewards the design "
+"that spends fewer experiments. Read the unscaled maximum for the variance obtained at the bench, "
+"and the scaled :math:`G` to compare worst cases per experiment."
+msgstr ""
+"この二つの行は、それぞれのスケールでの最悪の場合を示します。両者の食い違いが最も大きいのは、実験回数が両端にある計画です。実際の :math:`\\sigma^2` 単位では、十三回の DSD "
+"の最大値が最も高く（\\ :math:`1.07`\\ ）、実際の実験での一点の予測としては最悪になります。一方、OMARS 計画の最大値は最も低くなります（\\ :math:`0.53`\\ "
+"）。スケール化した最大値 :math:`G` は、最悪の場合の分散に実験回数を掛けたもので、DSD を最下位からほぼ最上位に移します。DSD の値は :math:`13.9` で、OMARS "
+"計画の :math:`13.2` をわずかに上回るだけです。四十六回の Box-Behnken 計画では、スケール化していない最大値は :math:`0.84` で中程度ですが、\\ "
+":math:`G` は :math:`38.8` で最も高くなります。DSD と Box-Behnken 計画のこの逆転は、D "
+"に関する二つの行で見たのと同じ、実験一回あたりの正規化によるものです。情報は実験回数で割り、分散には実験回数を掛けます。どちらの場合も、このスケール化は、使う実験の少ない計画に有利に働きます。実際の実験で得られる分散を知りたいときは、スケール化していない最大値を見てください。実験一回あたりで最悪の場合を比べたいときは、スケール化した"
+" :math:`G` を見てください。"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "Aliasing from the omitted interactions"
+msgstr "省略した交互作用による別名関係"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"The alias row makes the cost of the reduced model explicit. The model fits no two-factor "
+"interactions, so any that are present bias the coefficients we keep, by the :ref:`alias matrix "
+"<DOE-alias-bias>`. The Box-Behnken and composite designs hold that bias at zero on this model "
+"(:math:`|\\mathbf{A}| = 0`): their quadratics are balanced against the omitted interactions, so a "
+"present interaction leaves the fitted coefficients untouched. The definitive screening and OMARS "
+"designs instead protect the main effects, whose alias is zero, but let a present interaction shift"
+" a quadratic by up to :math:`0.77` times the interaction's coefficient here for the OMARS design "
+"and :math:`1.09` times for the definitive screening design, and the intercept by up to "
+":math:`0.70` and :math:`0.43` times. Whether that matters is a question about the system rather "
+"than the design: it is the price of setting the interactions aside, and it is why a follow-up "
+"design is run once a screening study has flagged the active factors."
+msgstr ""
+"別名の行を見ると、縮小したモデルの代償がはっきり分かります。このモデルは二因子交互作用を一つも当てはめないので、交互作用が存在すれば、残した係数に\\ :ref:`別名行列 <DOE-alias-"
+"bias>`\\ を通して偏りが生じます。Box-Behnken 計画と複合計画では、このモデルでの偏りはゼロに保たれます（\\ :math:`|\\mathbf{A}| = 0`\\ "
+"）。二乗項が省略した交互作用と釣り合っているので、交互作用が存在しても、当てはめた係数は影響を受けません。決定的スクリーニング計画と OMARS "
+"計画では、代わりに主効果が守られ、その別名はゼロです。しかし、交互作用が存在すると二乗項の係数がずれ、そのずれは、ここでは、交互作用の係数に対して OMARS 計画で最大 :math:`0.77`"
+" 倍、決定的スクリーニング計画で最大 :math:`1.09` 倍になります。切片のずれは、それぞれ最大 :math:`0.70` 倍と :math:`0.43` "
+"倍です。これが問題になるかどうかは、計画ではなく、対象とするシステムによって決まります。これは交互作用を除いたことの代償であり、スクリーニングの研究で有効な因子が分かった後に、追加の計画を実施する理由でもあります。"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"The pattern is easier to see than to tabulate. The figure below shows the absolute alias matrix "
+"for each design as a heatmap, the eleven fitted terms down the rows and the ten omitted two-factor"
+" interactions across the columns:"
+msgstr ""
+"このパターンは、表にするより図で見るほうが分かりやすくなります。下の図は、各計画の別名行列の絶対値をヒートマップで示したものです。行は当てはめた十一の項、列は省略した十個の二因子交互作用です。"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "Absolute alias-matrix heatmaps for the four candidate designs"
+msgstr "四つの候補の計画について、別名行列の絶対値を示すヒートマップ"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"Absolute alias matrix :math:`|\\mathbf{A}|` for the four designs (rows: the eleven fitted terms; "
+"columns: the ten omitted two-factor interactions). The Box-Behnken and composite designs hold "
+"every entry at zero on this model; the OMARS and definitive screening designs keep the main-effect"
+" rows at zero and carry the bias on the intercept and quadratic rows, up to :math:`0.77` and "
+":math:`1.09` respectively, both on a quadratic."
+msgstr ""
+"四つの計画の別名行列の絶対値 :math:`|\\mathbf{A}|`\\ （行：当てはめた十一の項、列：省略した十個の二因子交互作用）。Box-Behnken "
+"計画と複合計画では、このモデルに対するすべての要素がゼロである。OMARS 計画と決定的スクリーニング計画では、主効果の行がゼロに保たれ、偏りは切片と二乗項の行に現れる。最大値はそれぞれ "
+":math:`0.77` と :math:`1.09` で、どちらも二乗項の行にある。"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"The same entanglement can also be shown as a correlation, which has no direction. The figure below"
+" shows the absolute correlation among the twenty model-effect columns, in three blocks separated "
+"by lines: the five main effects, the five quadratics, and the ten two-factor interactions the "
+"model leaves out. Pearson correlation centres each column, so the quadratics' positive mean does "
+"not inflate the values:"
+msgstr ""
+"同じ絡み合いは、方向をもたない相関としても表せます。下の図は、モデルの効果を表す二十の列の間の相関の絶対値を、線で区切った三つの部分に分けて示しています。五つの主効果、五つの二乗項、モデルに含めない十個の二因子交互作用です。Pearson"
+" の相関では各列を中心化するので、二乗項の列の平均が正であっても、そのために値が大きくなることはありません。"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "Absolute correlation colour maps among model-effect columns for the four designs"
+msgstr "四つの計画について、モデルの効果の列の間の相関の絶対値を示すカラーマップ"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"Absolute correlation among the twenty model-effect columns, in three blocks (the main effects, the"
+" quadratics, and the two-factor interactions the model omits), separated by lines. The main-effect"
+" block is orthogonal to everything for every design. The main-effect and quadratic blocks are the "
+"fitted terms, so their worst off-diagonal is the table's maximum :math:`|r|` row (:math:`0.15`, "
+":math:`0.75`, :math:`0.31`, :math:`0.13`); the stronger correlations, :math:`0.83` for the OMARS "
+"design and :math:`0.50` for the definitive screening design, sit in the blocks that involve the "
+"omitted interactions, the same aliasing the matrix above measures."
+msgstr ""
+"モデルの効果を表す二十の列の間の相関の絶対値を、線で区切った三つの部分（主効果、二乗項、モデルで省略した二因子交互作用）に分けて示したもの。主効果の部分は、どの計画でも、ほかのすべてと直交している。主効果と二乗項の部分は当てはめた項なので、その非対角要素の最大値が、表の最大"
+" :math:`|r|` の行の値（\\ :math:`0.15`\\ 、\\ :math:`0.75`\\ 、\\ :math:`0.31`\\ 、\\ :math:`0.13`\\ "
+"）になる。より強い相関、すなわち OMARS 計画の :math:`0.83` と決定的スクリーニング計画の :math:`0.50` "
+"は、省略した交互作用を含む部分にあり、上の行列が測っているのと同じ別名関係である。"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "What the table compares"
+msgstr "この表が比べているもの"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"It is worth being clear about what the table compares. The model is already settled: we have "
+"committed to the eleven-term main-effects-plus-quadratics model and are comparing point-placement "
+"strategies, the designs, for estimating its coefficients and predicting from it. The criteria "
+"split along exactly that line. For *estimation*, the determinant criterion :math:`D` (unscaled and"
+" per run) and the summed coefficient variance :math:`A` summarise the whole parameter set, and "
+":math:`E`-optimality adds the worst single coefficient direction, the smallest eigenvalue of "
+":math:`\\mathbf{X}^T\\mathbf{X}`. It is the coefficient-space counterpart to the maximum "
+"prediction variance; like :math:`A` and the prediction rows it places the DSD clearly last "
+"(:math:`E = 0.85`), though at the top it ranks the OMARS design marginally above the Box-Behnken "
+"(:math:`2.64` versus :math:`2.54`). For *prediction*, the average and maximum prediction variance "
+"are the working analogues of :math:`I`- and :math:`G`-optimality. A model-discrimination criterion"
+" such as :math:`T`-optimality has no place here: it is defined only against a second, rival model,"
+" measuring the lack of fit of one against the other, so once a single model is settled there is no"
+" rival curve to be far from."
+msgstr ""
+"この表が何を比べているのかを、はっきりさせておきます。モデルはすでに決まっています。十一項の主効果と二乗項のモデルを使うと決めたうえで、その係数を推定し、それを使って予測するための点の配置のしかた、すなわち計画を比べているのです。基準は、まさにこの線に沿って分かれます。\\"
+" **推定**\\ については、行列式の基準 :math:`D`\\ （スケール化していないものと実験一回あたりのもの）と係数の分散の和 :math:`A` が、パラメーター全体を要約します。\\"
+" :math:`E` 最適性は、これに、最も推定の悪い係数の方向、すなわち :math:`\\mathbf{X}^T\\mathbf{X}` "
+"の最小の固有値を加えます。これは、最大予測分散に対応する、係数の空間での量です。\\ :math:`A` や予測の行と同じく、DSD を明らかに最下位とします（\\ :math:`E = "
+"0.85`\\ ）。ただし上位では、OMARS 計画を Box-Behnken 計画よりわずかに上に置きます（\\ :math:`2.64` と :math:`2.54`\\ ）。\\ "
+"**予測**\\ については、平均予測分散と最大予測分散が、それぞれ :math:`I` 最適性と :math:`G` 最適性に実用上対応する量です。\\ :math:`T` "
+"最適性のようなモデル判別の基準は、ここでは使えません。この基準は、競合する二つ目のモデルがある場合にだけ定義され、一方のモデルのもう一方に対する当てはまりの悪さを測るものです。モデルを一つに決めた後では、離れるべき相手となる競合モデルの曲線がありません。"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"Two design-specific cautions sit alongside this. The composite design here is **face-centred** "
+"(axial runs at :math:`\\pm 1`) so that it stays on the same :math:`[-1, 1]` region as the others; "
+"a rotatable CCD would place those runs at :math:`\\pm 2`, scoring much better only by quietly "
+"spending experiments on a region twice as wide, which is not a fair comparison and explains the "
+"face-centred design's weaker curvature precision (its :math:`|r| = 0.75` and VIF of :math:`3.20`)."
+" And the families overlap: a face-centred composite design built on a resolution-V fraction is "
+"itself a strong OMARS design (its two-factor interactions are orthogonal to one another and to the"
+" quadratic effects), while a definitive screening design is a special case within the OMARS "
+"family, so think of these as a spectrum."
+msgstr ""
+"これに加えて、個々の計画についての注意点が二つあります。ここでの複合計画は\\ **面心**\\ （軸点の実験が :math:`\\pm 1`\\ ）で、ほかの計画と同じ領域 "
+":math:`[-1, 1]` に収まるようにしています。回転可能な CCD では、これらの実験を :math:`\\pm 2` "
+"に置きます。その場合、得点はずっと良くなりますが、それは二倍の幅の領域に実験を使っているからにすぎず、公平な比較にはなりません。このことは、面心の計画で曲率の精度が低い理由でもあります（\\ "
+":math:`|r| = 0.75`\\ 、VIF は :math:`3.20`\\ ）。また、計画の種類どうしは重なり合っています。分解能 V "
+"の一部実施に基づいて作った面心複合計画は、それ自体が強い OMARS 計画です（二因子交互作用どうしが直交し、二次効果とも直交します）。一方、決定的スクリーニング計画は、OMARS "
+"ファミリーの中の特別な場合です。したがって、これらは連続した一つの並びと考えてください。"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "Two views of prediction variance"
+msgstr "予測分散の二つの見方"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"The two views of prediction variance are worth seeing side by side, because the scaling by run "
+"count is exactly what leaves out the cost of running too few experiments."
+msgstr "予測分散の二つの見方は、並べて見る価値があります。実験回数によるスケール化では、実験が少なすぎることの代償が、まさに抜け落ちてしまうからです。"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"Reusing the four designs and the ``fds`` helper, the two panels are the same curves on the two "
+"scales:"
+msgstr "四つの計画と補助関数 ``fds`` を再び使います。二つの図は、同じ曲線を二つの尺度で示したものです。"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"Two panels of fraction-of-design-space curves for the four response-surface designs: prediction "
+"variance scaled by the run count on the left, unscaled on the right"
+msgstr "四つの応答曲面計画の、計画空間の割合を示す曲線の二つの図。左は実験回数でスケール化した予測分散、右はスケール化していない予測分散"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"FDS curves for the four response-surface designs, scaled (left) and unscaled (right). Scaling by "
+"the run count lowers the small DSD's curve; in real :math:`\\sigma^2` units the DSD curve is the "
+"highest and the larger Box-Behnken design's is the lowest over most of the region."
+msgstr ""
+"四つの応答曲面計画の FDS 曲線。左はスケール化したもの、右はスケール化していないもの。実験回数でスケール化すると、小さい DSD の曲線は低くなる。実際の :math:`\\sigma^2` "
+"単位では、DSD の曲線が最も高く、領域の大部分で、大きい Box-Behnken 計画の曲線が最も低い。"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"Within either panel the rule from before still holds: a low and flat curve is what you want, and "
+"the right tail shows the worst case the sample found. The two panels differ only in how they put "
+"the designs on a common footing. The left panel is scaled, normalised by the number of runs, so it"
+" compares the designs per experiment; on that footing the thirteen-run DSD curve sits among the "
+"rest rather than far above them, and the lowest right tail belongs to the OMARS design. The "
+"table's :math:`G`, the maximum over the whole cube, puts it at :math:`13.2`, with the DSD just "
+"behind at :math:`13.9`. The right panel is unscaled, in real :math:`\\sigma^2` units, so it "
+"compares the variance actually obtained at the bench; there the DSD curve is the highest and the "
+"forty-six-run Box-Behnken the lowest over most of the region. The two views answer different "
+"questions, and they diverge because adding runs lowers the variance you obtain while leaving the "
+"per-run figure roughly fixed."
+msgstr ""
+"どちらの図でも、前に述べた規則が成り立ちます。低くて平らな曲線が望ましく、右端は、抽出した点の中で見つかった最悪の場合を示します。二つの図の違いは、計画を共通の土台に載せる方法だけです。左の図はスケール化したもので、実験回数で正規化しているので、実験一回あたりで計画を比べています。この土台では、十三回の"
+" DSD の曲線は、ほかの曲線よりはるかに上ではなく、その間に入り、右端が最も低いのは OMARS 計画です。立方体全体での最大値である表の :math:`G` では、OMARS 計画は "
+":math:`13.2` で、DSD が :math:`13.9` ですぐ後に続きます。右の図はスケール化していないもので、実際の :math:`\\sigma^2` "
+"単位なので、実際の実験で本当に得られる分散を比べています。そこでは DSD の曲線が最も高く、領域の大部分で四十六回の Box-Behnken "
+"計画が最も低くなります。二つの見方は異なる問いに答えています。両者が食い違うのは、実験を増やすと、得られる分散は小さくなるのに、実験一回あたりの値はほぼ一定のままだからです。"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "A checklist for choosing among designs"
+msgstr "計画を選ぶためのチェックリスト"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "Let the purpose of the experiment set the priorities."
+msgstr "優先順位は、実験の目的に応じて決めます。"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"**Screening** (which factors and effects matter): prioritise the power to detect a main effect, "
+"keep the correlations among any terms you might promote into the model low, and insist on a few "
+"residual degrees of freedom so that you can actually test significance. A saturated design with "
+"zero residual degrees of freedom fits its own data exactly and leaves *nothing* to estimate "
+":math:`\\sigma^2` with: no standard errors, no :math:`t`- or :math:`F`-tests, no power. Favour "
+"D-optimality here."
+msgstr ""
+"**スクリーニング**\\ "
+"（どの因子と効果が重要か）：主効果を検出する検出力を優先し、モデルに加える可能性のある項の間の相関を低く保ち、実際に有意性を検定できるように、残差自由度を必ずいくつか残します。残差自由度がゼロの飽和計画は、自身のデータに完全に当てはまり、\\"
+" :math:`\\sigma^2` を推定するためのものが\\ **何も**\\ 残りません。標準誤差も、\\ :math:`t` 検定や :math:`F` "
+"検定も、検出力も得られません。ここでは D 最適性が適しています。"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"**Optimization / response surfaces** (map the surface and find the optimum): lead with the FDS "
+"plot and I-optimality (the average prediction variance over the region), then quadratic "
+"estimability, then how the design behaves when projected onto the subset of factors that turn out "
+"to be active. Favour a design whose FDS curve is low and flat."
+msgstr ""
+"**最適化 / 応答曲面**\\ （曲面を描き、最適点を見つける）：まず FDS プロットと I "
+"最適性（領域全体での平均予測分散）を見ます。次に二次効果の推定可能性、さらに、有効だと分かった因子の組に射影したときに計画がどう振る舞うかを見ます。FDS 曲線が低くて平らな計画が適しています。"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"Two rules of thumb close the loop. First, use **D for estimation and I for prediction**; they "
+"frequently disagree, so choose by what you will actually do with the model. Second, **compare "
+"D-efficiency only between designs of the same number of runs**: across different run counts it "
+"gives the larger design no credit for its extra runs, so a small design can score as high as a "
+"large one that estimates and predicts more precisely. Judge larger-versus-smaller on the "
+"quantities that carry real units: average coefficient variance, prediction variance, power, and "
+"the number of residual degrees of freedom."
+msgstr ""
+"最後に、経験則を二つ挙げます。第一に、\\ **推定には D を、予測には I を**\\ 使います。両者はしばしば食い違うので、モデルを実際に何に使うかによって選んでください。第二に、\\ "
+"**D 効率は、実験回数が同じ計画の間でだけ比べます**\\ 。実験回数が異なる場合、D "
+"効率は、大きい計画が追加で行った実験をまったく評価しません。そのため、推定も予測もより精密な大きい計画と、小さい計画の得点が同じくらい高くなることがあります。大きい計画と小さい計画の比較は、実単位をもつ量、すなわち係数の平均分散、予測分散、検出力、残差自由度の数で判断してください。"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"Read the whole comparison as an illustration of the process, not as a ranking of the design "
+"families. The table orders these particular designs on one model and one region; it is not a claim"
+" that a family is best. That is clearest for the OMARS row: the catalogue holds many OMARS designs"
+" for five factors, of different run sizes and aliasing trade-offs, and the twenty-five-run design "
+"here is just the one the generator's A-optimality search returns, so its numbers describe that "
+"member rather than OMARS designs as a class. Change the member, the model, or the region and the "
+"rows shift. What carries from one study to the next is the method, building the information matrix"
+" and reading precision, separability, bias, and power from it."
+msgstr ""
+"この比較全体は、計画の種類の順位付けではなく、手順を示す例として読んでください。この表は、一つのモデルと一つの領域について、これらの特定の計画を順序付けたもので、ある種類の計画が最良だと主張するものではありません。それが最もはっきり表れるのは"
+" OMARS の行です。カタログには、実験回数も別名関係のトレードオフも異なる五因子の OMARS 計画が数多くあります。ここで使った二十五回の計画は、生成関数の A "
+"最適性による探索が返した一つにすぎません。したがって、その数値はこの計画を表すもので、OMARS "
+"計画全体を表すものではありません。計画、モデル、領域のどれかを変えれば、各行の値も変わります。ある研究から次の研究へ引き継げるのは方法です。つまり、情報行列を作り、そこから精度、分離可能性、偏り、検出力を読み取ることです。"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"`Factorial <https://factori.al/>`__, the designed-experiments app, builds this kind of comparison "
+"in the browser for other factors and models: it generates each design the factor count allows and "
+"reports the :ref:`nine measures <DOE-omars-metric-choice>`, with FDS curves and correlation colour"
+" maps."
+msgstr ""
+"実験計画アプリ `Factorial <https://factori.al/>`__ "
+"を使うと、この種の比較を、ほかの因子やモデルについてブラウザー上で行えます。因子の数に対して可能な計画をすべて生成し、\\ :ref:`九つの尺度 <DOE-omars-metric-"
+"choice>`\\ を、FDS 曲線および相関のカラーマップとともに報告します。"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "**Readings**"
+msgstr "**参考文献**"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"Box, Hunter and Hunter, *Statistics for Experimenters*, 2nd edition, for the factorial and "
+"response-surface groundwork."
+msgstr "Box, Hunter and Hunter, *Statistics for Experimenters*, 2nd edition。要因計画と応答曲面の基礎について。"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"Myers, Montgomery and Anderson-Cook, *Response Surface Methodology*, for prediction variance, the "
+"scaled prediction variance, and FDS plots."
+msgstr ""
+"Myers, Montgomery and Anderson-Cook, *Response Surface Methodology*\\ 。予測分散、スケール化予測分散、FDS "
+"プロットについて。"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"Anderson-Cook, Borror and Montgomery, \"Response surface design evaluation and comparison\", "
+"*Journal of Statistical Planning and Inference*, **139**, 629--641, 2009 "
+"(`doi:10.1016/j.jspi.2008.04.004 <https://doi.org/10.1016/j.jspi.2008.04.004>`__), and its "
+"published discussion, for the fraction-of-design-space comparison and the case for judging designs"
+" on prediction variance."
+msgstr ""
+"Anderson-Cook, Borror and Montgomery, \"Response surface design evaluation and comparison\", "
+"*Journal of Statistical Planning and Inference*, **139**, 629--641, 2009（\\ "
+"`doi:10.1016/j.jspi.2008.04.004 <https://doi.org/10.1016/j.jspi.2008.04.004>`__\\ "
+"）とそれに付された討論。計画空間の割合による比較と、予測分散で計画を評価する根拠について。"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"Goos and Núñez Ares, \"Response to Letter to the Editor\", *Technometrics*, **67**, 189--191, 2025"
+" (`doi:10.1080/00401706.2024.2379849 <https://doi.org/10.1080/00401706.2024.2379849>`__), on why "
+"absolute efficiencies and scaled prediction variance mislead when designs differ in run size, and "
+"why power and unscaled prediction variance are the comparisons that hold up."
+msgstr ""
+"Goos and Núñez Ares, \"Response to Letter to the Editor\", *Technometrics*, **67**, 189--191, "
+"2025（\\ `doi:10.1080/00401706.2024.2379849 <https://doi.org/10.1080/00401706.2024.2379849>`__\\ "
+"）。実験回数の異なる計画では、絶対効率とスケール化予測分散がなぜ誤解を招くのか、また、なぜ検出力とスケール化していない予測分散による比較が妥当なのかについて。"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"Goos and Jones, *Optimal Design of Experiments: A Case Study Approach*, for the information-matrix"
+" view of the optimality criteria."
+msgstr "Goos and Jones, *Optimal Design of Experiments: A Case Study Approach*\\ 。情報行列から見た最適性の基準について。"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"Jones and Nachtsheim, \"A Class of Three-Level Designs for Definitive Screening in the Presence of"
+" Second-Order Effects\", *Journal of Quality Technology*, **43**, 1--15, 2011 "
+"(`doi:10.1080/00224065.2011.11917841 <https://doi.org/10.1080/00224065.2011.11917841>`__), for the"
+" effect-sparsity and projection rationale behind definitive screening designs."
+msgstr ""
+"Jones and Nachtsheim, \"A Class of Three-Level Designs for Definitive Screening in the Presence of"
+" Second-Order Effects\", *Journal of Quality Technology*, **43**, 1--15, 2011（\\ "
+"`doi:10.1080/00224065.2011.11917841 <https://doi.org/10.1080/00224065.2011.11917841>`__\\ "
+"）。決定的スクリーニング計画の背後にある、効果のスパース性と射影の考え方について。"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"Núñez Ares and Goos, \"Enumeration and Multicriteria Selection of Orthogonal Minimally Aliased "
+"Response Surface Designs\", *Technometrics*, **62**, 21--36, 2020 "
+"(`doi:10.1080/00401706.2018.1549103 <https://doi.org/10.1080/00401706.2018.1549103>`__), and the "
+"review by Goos, \"OMARS designs for factor screening and response surface experimentation in one "
+"step: A review\", *WIREs Computational Statistics*, **17**, e70018, 2025 (`doi:10.1002/wics.70018 "
+"<https://doi.org/10.1002/wics.70018>`__), for the OMARS family used in the comparison above."
+msgstr ""
+"Núñez Ares and Goos, \"Enumeration and Multicriteria Selection of Orthogonal Minimally Aliased "
+"Response Surface Designs\", *Technometrics*, **62**, 21--36, 2020（\\ "
+"`doi:10.1080/00401706.2018.1549103 <https://doi.org/10.1080/00401706.2018.1549103>`__\\ ）、および Goos"
+" による総説 \"OMARS designs for factor screening and response surface experimentation in one step: A "
+"review\", *WIREs Computational Statistics*, **17**, e70018, 2025（\\ `doi:10.1002/wics.70018 "
+"<https://doi.org/10.1002/wics.70018>`__\\ ）。上の比較で使った OMARS ファミリーについて。"
