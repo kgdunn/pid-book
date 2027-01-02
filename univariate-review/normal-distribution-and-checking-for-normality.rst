@@ -453,8 +453,8 @@ The way in which the points leave the line shows how the data differ from the no
 		:align: center
 		:alt: Histograms, and q-q plots below them, of four samples of 50 standardized values. A, uniform: the points form an S, above the line at the left end and below it at the right end. B, normal: the points follow the line, and all of them lie inside the envelope. C, long right tail: the points form a curve that lies above the line at both ends and below it in the middle. D, two long tails: the points lie below the line at the left end and above it at the right end.
 
-		Four samples of 50 values. The band around each line is the 95% confidence envelope, and the
-		points outside it are orange.
+		Four samples of 50 values. The dashed lines show the 95% confidence envelope, and the points
+		outside it are orange.
 
 Introduction to confidence intervals from the normal distribution
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

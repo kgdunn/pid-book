@@ -47,7 +47,7 @@ export default function (stage) {
       <div class="pid-tool__side">
         <p class="pid-tool__note one answer" style="min-height: 3em" aria-live="polite"></p>
         <div class="pid-tool__buttons"><button type="button" class="reveal">Show the distribution</button><button type="button" class="pid-tool__play"></button></div>
-        <p class="pid-tool__hint">If the data are normal, the points follow the line. The band is the 95% envelope: orange points lie outside it.</p>
+        <p class="pid-tool__hint">If the data are normal, the points follow the line. Those outside the dashed 95% envelope are orange.</p>
       </div>
     </div>`;
   const canvas = stage.querySelector("canvas"), find = (s) => stage.querySelector(s), sliding = find("#qq-point"), made = Object.fromEntries(Object.entries(data).map(([k, v]) => [k, calculate(v)]));
@@ -73,7 +73,8 @@ export default function (stage) {
     ctx.save();
     ctx.beginPath(); ctx.rect(px(LEFT), py(Y[1]), px(X[1]) - px(LEFT), py(FLOOR) - py(Y[1])); ctx.clip();
     ctx.globalAlpha = 0.13; plot.area([...m.points.map((q) => [q.z, q.z + q.half]), ...[...m.points].reverse().map((q) => [q.z, q.z - q.half])], c.accent); ctx.globalAlpha = 1;
-    plot.line([[-4, -4], [4, 4]], c.fg, 1.5, [6, 4]);
+    for (const side of [1, -1]) plot.line(m.points.map((q) => [q.z, q.z + side * q.half]), c.ochre, 1.5, [6, 4]);  // dashed, as in the figures of the text
+    plot.line([[-4, -4], [4, 4]], c.fg, 1.25);
     for (const q of m.points) plot.dot(q.z, q.actual, Math.abs(q.actual - q.z) > q.half ? c.ochre : c.accent, m.n > 20 ? 4 : 5);
     ctx.restore();
     // The chosen point, from its area below and its value at the left.
