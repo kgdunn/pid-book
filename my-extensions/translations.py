@@ -26,6 +26,8 @@ from functools import cache
 from pathlib import Path
 from typing import NamedTuple
 
+from docutils import nodes
+
 
 class Edition(NamedTuple):
     """One language of the book."""
@@ -301,8 +303,23 @@ def _prepare(app) -> None:
         app.config.html_baseurl += EDITIONS[language].folder
         app.builder.search = False  # Pagefind indexes every edition; Sphinx's own index is English
         link_to_english(app.builder, app.pid_editions[language])
-        # Words in an equation take the font of the page: the one for equations has no ç, ã or 规.
-        app.config.mathjax3_config = {"chtml": {"mtextInheritFont": True}}
+
+
+# The words of an equation, without its subscripts and superscripts.
+WORDS = re.compile(r"(?<![_^])(?<![_^]\{)\\text\{[^{}$]*\}")
+
+
+def _accented_words(app, doctree, docname: str) -> None:
+    """Draw the words of an equation in one font: the one for equations has no ç or é, and shows them smaller.
+
+    It is a font that every device has. MathJax measures a word at once, when the font of the page may
+    still be on its way.
+    """
+    for node in doctree.findall(lambda n: isinstance(n, (nodes.math, nodes.math_block))):
+        equation = node.astext()
+        if re.search(r"[À-ÖØ-öø-ÿŒœ]", equation):
+            serif = r"\\style{font-family: Times New Roman, Times, serif}{\g<0>}"
+            node.children = [nodes.Text(WORDS.sub(serif, equation))]
 
 
 def _add_links(app, pagename: str, templatename: str, context: dict, doctree) -> None:
@@ -325,5 +342,6 @@ def _add_links(app, pagename: str, templatename: str, context: dict, doctree) ->
 
 def setup(app):
     app.connect("builder-inited", _prepare)
+    app.connect("doctree-resolved", _accented_words)
     app.connect("html-page-context", _add_links)
     return {"version": "1.0", "parallel_read_safe": True, "parallel_write_safe": True}

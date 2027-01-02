@@ -13,6 +13,8 @@ from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
+from docutils import nodes
+from docutils.utils import new_document
 from translation_checks import (
     MARKUP,
     image_texts,
@@ -85,6 +87,19 @@ def test_the_words_of_an_equation_may_change_and_nothing_else():
     assert split_equation(label)[1] == ["expected to be small"]
     assert marks(r"a :math:`\text{size of 3}`") == marks(r"o :math:`\text{tamanho de 3}`")
     assert marks(r"a :math:`\text{size of 3}`") != marks(r"o :math:`\text{tamanho de 4}`")
+
+
+def test_the_words_of_an_equation_with_an_accent_share_one_font():
+    english = r"\text{PCR}_\text{new} = \frac{\text{limit}}{x_{\text{new}}}"
+    french = r"\text{PCR}_\text{new} = \frac{\text{limite supérieure}}{x_{\text{new}}}"
+    doctree = new_document("page")
+    doctree += [nodes.math_block("", english), nodes.math_block("", french)]
+    translations._accented_words(None, doctree, "page")
+    serif = r"\style{font-family: Times New Roman, Times, serif}"
+    assert doctree[0].astext() == english
+    assert doctree[1].astext() == french.replace(r"\text{PCR}", serif + r"{\text{PCR}}").replace(
+        r"\text{limite supérieure}", serif + r"{\text{limite supérieure}}"
+    )
 
 
 def test_an_equation_with_a_smaller_than_sign_is_compared_whole():

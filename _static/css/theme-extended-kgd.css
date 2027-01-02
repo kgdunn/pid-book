@@ -659,3 +659,8 @@ figure.pid-chapter-map object {
     background: var(--pst-color-surface);
     font-size: 0.9em;
 }
+
+/* Beside a floated picture with little room left, an equation goes below it instead of shrinking to a few letters. */
+div.math {
+    min-width: min(100%, 24rem);
+}
