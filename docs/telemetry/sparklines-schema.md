@@ -60,6 +60,8 @@ Examples:
 | `https://learnche.org/pid/data-visualization/` | `data-visualization/index` |
 | `https://learnche.org/pid/privacy` | `privacy` |
 | `https://learnche.org/pid/preface/index` | `preface/index` |
+| `https://learnche.org/pid/es/preface/index` | `es/preface/index` (each language has its own key) |
+| `https://learnche.org/pid/es/` | `es/index` (the consumer adds it to `es/contents`) |
 
 Rules the producer follows (see `normalise_pagename` in
 [`build-sparklines.py`](../../scripts/server/build-sparklines.py)):

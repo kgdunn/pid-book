@@ -39,6 +39,8 @@ NUMBERS = {
 DECADES = {"20 世纪 20 年代": "1920"}  # Chinese counts a decade within its century
 #: Languages that write the months, and many numbers that English spells out, in digits.
 DIGITS_FOR_WORDS = ("zh_CN", "ja", "ko")
+MILLION = re.compile(r"(\d+(?:\.\d+)?) million")
+TEN_THOUSAND = re.compile(r"(\d+(?:\.\d+)?) ?[万만]")
 WORDS = (
     "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen "
     "sixteen seventeen eighteen nineteen twenty"
@@ -97,6 +99,10 @@ def spelled_out(english: str) -> set[str]:
 
 def same_numbers(english: str, text: str, language: str) -> bool:
     """Whether a translation has the numbers of the English, written as its language writes them."""
+    english = re.sub(r"(?<=\d) (?=\d{3}(?!\d))", ",", english)  # 18 743 is one number
+    if language in DIGITS_FOR_WORDS and MILLION.search(english):  # 8 million is 800 万
+        english = MILLION.sub(lambda found: f"{float(found[1]) * 1e6:.0f}", english)
+        text = TEN_THOUSAND.sub(lambda found: f"{float(found[1]) * 1e4:.0f}", text)
     expected, got = Counter(numbers(english, "en")), Counter(numbers(text, language))
     if language in DIGITS_FOR_WORDS:
         allowed = spelled_out(english)
@@ -147,6 +153,38 @@ def test_a_number_that_english_spells_out_may_be_in_digits_where_that_is_usual()
     assert not same_numbers(english, "2010년 1월 05일의 실험 8회에서 63%를 얻었습니다.", "ko")
     assert not same_numbers(english, "2010년 1월 05일의 실험 9회에서 얻었습니다.", "ko")
     assert not same_numbers(english, "Die 9 Läufe vom 05. Januar 2010 ergaben 63 %.", "de")
+
+
+#: An image's description (``:alt:``), with its continuation lines; and the markup it cannot hold.
+IMAGE_TEXT = re.compile(r":alt: (.*(?:\n[ \t]+(?!:)\S.*)*)")
+MARKUP = re.compile(r"\*|``|\\ |:\w+:`")
+
+
+def image_texts(page: str) -> set[str]:
+    source = (ROOT / f"{page}.rst").read_text(encoding="utf-8")
+    return {re.sub(r"\s+", " ", text).strip() for text in IMAGE_TEXT.findall(source)}
+
+
+@pytest.mark.parametrize(("language", "path"), CATALOGUES)
+def test_an_image_description_has_no_markup(language, path):
+    folder = ROOT / "locale" / language / "LC_MESSAGES"
+    texts = image_texts(path.relative_to(folder).with_suffix("").as_posix())
+    for english, text in messages(path):
+        if re.sub(r"\s+", " ", english).strip() in texts and not MARKUP.search(english):
+            assert not MARKUP.search(text), text
+
+
+def test_eight_million_is_counted_in_ten_thousands_in_chinese_japanese_and_korean():
+    assert same_numbers("nearly 8 million vehicles", "近 800 万辆", "zh_CN")
+    assert same_numbers("nearly 8 million vehicles", "800만 대 가까이", "ko")
+    assert not same_numbers("nearly 8 million vehicles", "近 80 万辆", "zh_CN")
+    assert same_numbers("only component 2", "성분 2만", "ko")  # 만 also means only
+
+
+def test_a_space_between_thousands_makes_one_number():
+    assert same_numbers("the 18 743 samples", "die 18.743 Messwerte", "de")
+    assert same_numbers("the 18 743 samples", "18,743 個のサンプル", "ja")
+    assert not same_numbers("the 18 743 samples", "die 18,743 Messwerte", "de")
 
 
 def test_the_row_of_links_leads_from_each_edition_to_the_others():
@@ -240,6 +278,8 @@ def test_the_reading_time_is_translated_whole(language):
 def test_every_text_that_a_script_asks_for_is_in_the_table():
     asked = set()
     for script in (ROOT / "_static" / "js").glob("*.js"):
-        asked |= set(re.findall(r'\bt\((?:open \? )?"([^"]+)"', script.read_text(encoding="utf-8")))
-    assert len(asked) > 15
+        asked |= set(
+            re.findall(r'\bt\(\s*(?:open \? )?"([^"]+)"', script.read_text(encoding="utf-8"))
+        )
+    assert len(asked) > 40
     assert asked <= set(INTERFACE["es"].script)

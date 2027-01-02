@@ -261,7 +261,7 @@ msgstr ""
 "Há muito menos necessidade de recorrer à seleção de variáveis de |X|; a abordagem geral é usar a "
 "matriz |X| inteira para ajustar o modelo de PCA. Na verdade, usamos as colunas correlacionadas de "
 "|X| para estabilizar a solução da PCA, de maneira muito semelhante a como dados adicionais "
-"melhoram a estimativa de uma média (lembre-se do teorema do limite central)."
+"melhoram a estimativa de uma média (lembre-se do teorema central do limite)."
 
 #: latent-variable-modelling/principal-components-regression.rst
 msgid ""

@@ -40,6 +40,14 @@
   var cfg = window.__PID_TELEMETRY || {};
   if (!cfg.gc) return;
 
+  // In an edition in another language the page brings its texts (locale/interface.csv).
+  function t(text) {
+    var values = arguments;
+    return ((window.PID_TEXT && window.PID_TEXT[text]) || text).replace(/\{(\d)\}/g, function (_, i) {
+      return values[+i + 1];
+    });
+  }
+
   // -------------------------------------------------------------------
   // Front-end display window.
   //
@@ -135,11 +143,24 @@
   function dense(series, days) {
     var at = {};
     (series || []).forEach(function (p) {
-      at[p[0]] = p[1] | 0;
+      at[p[0]] = (at[p[0]] || 0) + (p[1] | 0);
     });
     return days.map(function (d) {
       return at[d] || 0;
     });
+  }
+
+  // A page has one key per language: stats, es/stats, pt-br/stats. Readers are
+  // shown the reads of all its languages together, here and in the sidebar.
+  // folderOf() is the part that names the language ("" for English), pageOf()
+  // the page. An edition's start address, /pid/es/, shows its contents page.
+  function folderOf(key) {
+    return (/^[a-z]{2}(-[a-z]{2})?\//.exec(key) || [""])[0];
+  }
+  function pageOf(key) {
+    var folder = folderOf(key);
+    var page = key.slice(folder.length);
+    return folder && page === "index" ? "contents" : page;
   }
 
   // The indexes of the days in `totals` with under 30% of the usual reads,
@@ -166,10 +187,11 @@
     return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
   }
 
-  // "14 Nov" from "2026-11-14", in the reader's locale. No year: the days
-  // shown span less than one.
+  // "14 Nov" from "2026-11-14", in the reader's locale, or in the language of
+  // an edition. No year: the days shown span less than one.
+  var locale = window.PID_TEXT ? document.documentElement.lang : undefined;
   function formatDay(iso, weekday) {
-    return new Date(iso + "T00:00:00Z").toLocaleDateString(undefined, {
+    return new Date(iso + "T00:00:00Z").toLocaleDateString(locale, {
       weekday: weekday ? "short" : undefined,
       day: "numeric",
       month: "short",
@@ -198,8 +220,8 @@
           // have since been removed.
           if (!cfg.pages) return data;
           var book = {};
-          cfg.pages.forEach(function (name) {
-            if (Object.prototype.hasOwnProperty.call(data, name)) book[name] = data[name];
+          Object.keys(data).forEach(function (key) {
+            if (cfg.pages.indexOf(folderOf(key) + pageOf(key)) >= 0) book[key] = data[key];
           });
           return book;
         });
@@ -380,7 +402,11 @@
         // Every page is drawn over the same days, so that two pages
         // compare against the same date range.
         var days = displayDays(data);
-        var values = dense(data[pageKey], days);
+        var reads = [];
+        Object.keys(data).forEach(function (key) {
+          if (pageOf(key) === pageOf(pageKey)) reads = reads.concat(data[key] || []);
+        });
+        var values = dense(reads, days);
         var total = values.reduce(function (a, v) {
           return a + v;
         }, 0);
@@ -388,7 +414,7 @@
         if (!total) return;
         mount.innerHTML = sparkSvg(days.length, sparkPaths(values, scaleTop(values)));
         if (totalEl) {
-          var totalText = total.toLocaleString() + " reads";
+          var totalText = t("{0} reads", total.toLocaleString());
           totalEl.textContent = totalText;
           // While the pointer is on the chart, the heading reads that day.
           onHover(mount, days.length, function (i) {
@@ -425,8 +451,9 @@
 
   // 4b. Stats page. Runs only where stats.rst put #pid-stats-daily. That
   // mount gets the daily-totals chart with its two-handle window slider.
-  // Four more mounts describe the window the slider selects:
+  // Five more mounts describe the window the slider selects:
   //   #pid-stats-summary  big-number cards
+  //   #pid-stats-languages  the reads in each language, on the English page only
   //   #pid-stats-movers   the pages whose reads changed most
   //   #pid-stats-top      the most-read pages
   //   #pid-stats-bottom   the least-read pages
@@ -434,14 +461,14 @@
     var daily = document.getElementById("pid-stats-daily");
     if (!daily) return;
     var mounts = {};
-    ["summary", "movers", "top", "bottom"].forEach(function (k) {
+    ["summary", "languages", "movers", "top", "bottom"].forEach(function (k) {
       mounts[k] = document.getElementById("pid-stats-" + k);
     });
 
     function note(text) {
       return '<p style="color:#777"><em>' + text + "</em></p>";
     }
-    // stats.rst ships the four mounts hidden, so a page whose data never
+    // stats.rst ships those mounts hidden, so a page whose data never
     // arrives shows its headings and the note in #pid-stats-daily, not
     // empty boxes. A mount is revealed when it is first filled.
     function fill(el, html) {
@@ -451,7 +478,7 @@
     }
     function showEmpty() {
       daily.innerHTML = note(
-        "Statistics aren't available yet. The nightly aggregator may not have run, or this is a local build."
+        t("Statistics aren't available yet. The nightly aggregator may not have run, or this is a local build.")
       );
     }
 
@@ -460,26 +487,45 @@
         var days = displayDays(data);
         var n = days.length;
 
-        // Every page with a read on those days, and the book's daily totals.
+        // The book's daily totals, and the same for each page (its languages
+        // added together) and for each language, that had a read on those days.
         var site = days.map(function () {
           return 0;
         });
-        var pages = [];
-        Object.keys(data).forEach(function (name) {
-          var values = dense(data[name], days);
-          var total = 0;
+        var here = folderOf((document.getElementById("pid-sparkline") || { dataset: {} }).dataset.page || "");
+        var byPage = {};
+        var byLanguage = {};
+        function add(group, name, label, href, values) {
+          var one = (group[name] = group[name] || { name: label, href: href, values: [], total: 0 });
           values.forEach(function (v, i) {
-            total += v;
+            one.values[i] = (one.values[i] || 0) + v;
+            one.total += v;
+          });
+        }
+        Object.keys(data).forEach(function (key) {
+          var values = dense(data[key], days);
+          var folder = folderOf(key);
+          var name = pageOf(key);
+          // The row leads to the page in the language of this page, if there is one.
+          var url = ((cfg.pages || []).indexOf(here + name) < 0 ? "" : here) + name;
+          add(byPage, name, name, "/pid/" + url.replace(/\/index$/, "/"), values);
+          add(byLanguage, folder, (cfg.languages || {})[folder] || folder, "/pid/" + folder, values);
+          values.forEach(function (v, i) {
             site[i] += v;
           });
-          if (!total) return;
-          pages.push({
-            name: name,
-            values: values,
-            total: total,
-            spark: sparkPaths(values, scaleTop(values)),
-          });
         });
+        function listOf(group) {
+          return Object.keys(group)
+            .map(function (name) {
+              group[name].spark = sparkPaths(group[name].values, scaleTop(group[name].values));
+              return group[name];
+            })
+            .filter(function (one) {
+              return one.total;
+            });
+        }
+        var pages = listOf(byPage);
+        var languages = listOf(byLanguage);
         if (!pages.length) {
           showEmpty();
           return;
@@ -493,12 +539,12 @@
         // Name each day drawn off the scale, with its reads, under the chart.
         var offDays = days
           .map(function (iso, i) {
-            return site[i] > top ? formatDay(iso) + " (" + site[i].toLocaleString() + " reads)" : "";
+            return site[i] > top ? formatDay(iso) + " (" + t("{0} reads", site[i].toLocaleString()) + ")" : "";
           })
           .filter(Boolean);
         var offNote = offDays.length
-          ? '<p class="pid-stats-offnote"><span class="pid-stats-offdot"></span> Off the scale: ' +
-            offDays.join(", ") + ".</p>"
+          ? '<p class="pid-stats-offnote"><span class="pid-stats-offdot"></span> ' +
+            t("Off the scale: {0}.", offDays.join(", ")) + "</p>"
           : "";
 
         // Warnings above the chart: days that are probably missing from the
@@ -519,36 +565,32 @@
           else runs.push([i, i]);
         });
         var when = runs.map(function (r) {
-          return formatDay(days[r[0]]) + (r[1] > r[0] ? " to " + formatDay(days[r[1]]) : "");
+          return r[1] > r[0] ? t("{0} to {1}", formatDay(days[r[0]]), formatDay(days[r[1]])) : formatDay(days[r[0]]);
         });
         var warnings = when.length
           ? warning(
-              "Days probably missing from the data",
-              (when.length > 1 ? when.slice(0, -1).join(", ") + " and " : "") + when[when.length - 1] +
-                ": under 30% of the usual daily reads (the median of the 28 normal days before). " +
-                "A drop that large means the server logs for those days were probably not read, " +
-                "so the chart and the figures below undercount them."
+              t("Days probably missing from the data"),
+              t("{0}: under 30% of the usual daily reads (the median of the 28 normal days before). A drop that large means the server logs for those days were probably not read, so the chart and the figures below undercount them.", when.join("; "))
             )
           : "";
         var behind = Math.floor((Date.now() - Date.parse(days[n - 1] + "T00:00:00Z")) / 864e5);
         if (behind > 2) {
           warnings += warning(
-            "These figures are out of date",
-            "The newest day shown is " + formatDay(days[n - 1]) + ", " + behind +
-              " days ago. The nightly update of the data has stopped."
+            t("These figures are out of date"),
+            t("The newest day shown is {0}, {1} days ago. The nightly update of the data has stopped.", formatDay(days[n - 1]), behind)
           );
         }
 
         var ticks = "";
-        for (var t = 0; t <= top; t += step) {
+        for (var mark = 0; mark <= top; mark += step) {
           ticks +=
-            '<div class="pid-stats-tick" style="bottom:' + (t / top) * 100 + '%"><span>' +
-            t.toLocaleString() + "</span></div>";
+            '<div class="pid-stats-tick" style="bottom:' + (mark / top) * 100 + '%"><span>' +
+            mark.toLocaleString() + "</span></div>";
         }
         var months = "";
         days.forEach(function (iso, i) {
           if (iso.slice(8) !== "01") return;
-          var label = new Date(iso + "T00:00:00Z").toLocaleDateString(undefined, {
+          var label = new Date(iso + "T00:00:00Z").toLocaleDateString(locale, {
             month: "short",
             year: iso.slice(5, 7) === "01" ? "numeric" : undefined,
             timeZone: "UTC",
@@ -563,11 +605,11 @@
           .map(function (d) {
             return (
               '<button type="button" class="btn btn-sm btn-outline-secondary" data-days="' + d + '">' +
-              (d < n ? d + " days" : "All") + "</button>"
+              (d < n ? t("{0} days", d) : t("All")) + "</button>"
             );
           })
           .join("");
-        var edge = '<input type="range" min="0" max="' + (n - 1) + '" aria-label="Edge of the window of days">';
+        var edge = '<input type="range" min="0" max="' + (n - 1) + '" aria-label="' + escapeHtml(t("Edge of the window of days")) + '">';
         daily.innerHTML =
           warnings +
           '<div class="pid-stats-bar"><span class="pid-stats-presets">' + presets + "</span>" +
@@ -586,7 +628,7 @@
         var windowText = "";
 
         // Describe the days a..b (indexes into `days`, inclusive) in the
-        // chart, the summary and the three tables.
+        // chart, the summary and the tables.
         function select(a, b) {
           var inside = b - a + 1; // days in the window
           var outside = n - inside; // the other days: what the window is compared with
@@ -601,8 +643,8 @@
             : "";
 
           windowText =
-            (a === b ? formatDay(days[a]) : formatDay(days[a]) + " to " + formatDay(days[b])) +
-            " (" + inside + (inside === 1 ? " day)" : " days)");
+            (a === b ? formatDay(days[a]) : t("{0} to {1}", formatDay(days[a]), formatDay(days[b]))) +
+            " (" + (inside === 1 ? t("{0} day", 1) : t("{0} days", inside)) + ")";
           readout.textContent = windowText;
           [].forEach.call(buttons, function (btn) {
             var active = b === n - 1 && inside === +btn.getAttribute("data-days");
@@ -616,17 +658,20 @@
           // up to the change of the book.
           var reads = 0;
           var expected = 0;
-          var rows = pages.map(function (p) {
+          function measure(p) {
             var r = { page: p, reads: 0 };
             for (var i = a; i <= b; i++) r.reads += p.values[i];
             r.expected = outside ? ((p.total - r.reads) * inside) / outside : 0;
             r.change = r.reads - r.expected;
+            return r;
+          }
+          var rows = pages.map(measure);
+          rows.forEach(function (r) {
             reads += r.reads;
             expected += r.expected;
-            return r;
           });
           function percent(got, usual) {
-            return usual ? signed((got / usual - 1) * 100) + "%" : "from 0";
+            return usual ? signed((got / usual - 1) * 100) + "%" : t("from 0");
           }
 
           function card(number, label) {
@@ -637,29 +682,27 @@
           }
           fill(
             mounts.summary,
-            card(reads.toLocaleString(), "reads") +
-              card(rows.filter(function (r) { return r.reads; }).length, "pages read") +
-              card(inside, inside === 1 ? "day" : "days") +
+            card(reads.toLocaleString(), t("reads")) +
+              card(rows.filter(function (r) { return r.reads; }).length, t("pages read")) +
+              card(inside, inside === 1 ? t("day") : t("days")) +
               (outside
-                ? card(percent(reads, expected), "reads per day, against the other " + outside + " days")
-                : card("&ndash;", "no other days to compare with"))
+                ? card(percent(reads, expected), t("reads per day, against the other {0} days", outside))
+                : card("&ndash;", t("no other days to compare with")))
           );
 
-          function table(list) {
+          function table(list, heading) {
             return (
               '<table class="pid-stats-table"><thead><tr><th class="pid-stats-rank">#</th>' +
-              '<th>Page</th><th class="pid-stats-trend">Daily reads</th>' +
-              '<th class="pid-stats-count">Reads</th>' +
-              (outside ? '<th class="pid-stats-count pid-stats-change">Change</th>' : "") +
+              "<th>" + heading + '</th><th class="pid-stats-trend">' + t("Daily reads") + "</th>" +
+              '<th class="pid-stats-count">' + t("Reads") + "</th>" +
+              (outside ? '<th class="pid-stats-count pid-stats-change">' + t("Change") + "</th>" : "") +
               "</tr></thead><tbody>" +
               list
                 .map(function (r, i) {
-                  // Sphinx pagename to URL: an /index page is its directory.
-                  var href = "/pid/" + r.page.name.replace(/\/index$/, "/");
                   return (
                     '<tr><td class="pid-stats-rank">' + (i + 1) + "</td>" +
                     // <wbr>: a long name wraps after a slash before it wraps inside a word.
-                    '<td><a href="' + escapeHtml(href) + '">' +
+                    '<td><a href="' + escapeHtml(r.page.href) + '">' +
                     escapeHtml(r.page.name).replace(/\//g, "/<wbr>") + "</a></td>" +
                     '<td class="pid-stats-trend">' + sparkSvg(n, rowBand + r.page.spark) + "</td>" +
                     '<td class="pid-stats-count">' + r.reads.toLocaleString() + "</td>" +
@@ -675,21 +718,22 @@
             );
           }
 
+          function mostRead(x, y) {
+            return y.reads - x.reads;
+          }
+          if (!here) fill(mounts.languages, table(languages.map(measure).sort(mostRead), "Language"));
           var movers = rows
             .filter(function (r) { return Math.round(r.change); })
             .sort(function (x, y) { return Math.abs(y.change) - Math.abs(x.change); });
           fill(
             mounts.movers,
             !outside
-              ? note("Narrow the window to see which pages changed against the other days.")
+              ? note(t("Narrow the window to see which pages changed against the other days."))
               : movers.length
-                ? table(movers.slice(0, 10))
-                : note("No page is more than half a read from what its other days predict.")
+                ? table(movers.slice(0, 10), t("Page"))
+                : note(t("No page is more than half a read from what its other days predict."))
           );
-          fill(
-            mounts.top,
-            table(rows.slice().sort(function (x, y) { return y.reads - x.reads; }).slice(0, 20))
-          );
+          fill(mounts.top, table(rows.slice().sort(mostRead).slice(0, 20), t("Page")));
           // Pages level on reads in the window are ordered by their reads
           // on all the days, so a short window still lists the pages that
           // are read least in general.
@@ -699,7 +743,8 @@
               rows
                 .slice()
                 .sort(function (x, y) { return x.reads - y.reads || x.page.total - y.page.total; })
-                .slice(0, 10)
+                .slice(0, 10),
+              t("Page")
             )
           );
         }
@@ -730,7 +775,7 @@
           cursor.style.display = i < 0 ? "none" : "";
           cursor.style.left = (i / (n - 1 || 1)) * 100 + "%";
           readout.textContent =
-            i < 0 ? windowText : formatDay(days[i], true) + ": " + site[i].toLocaleString() + " reads";
+            i < 0 ? windowText : formatDay(days[i], true) + ": " + t("{0} reads", site[i].toLocaleString());
         });
         setEdges(0, n - 1);
       })
