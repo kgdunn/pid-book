@@ -501,6 +501,10 @@ html[data-theme="dark"] .pid-interactive {
 	height: 1.9rem;
 }
 
+.pid-tool__notches .long:last-child {  /* in a translation: it ends at its mark, or it would stick out */
+	align-items: flex-end;
+}
+
 /* Room for the longest sentence, so that the page below does not move as the sentence changes. */
 .pid-tool .pid-tool__note {
 	min-height: 6em;
