@@ -1,0 +1,319 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-the-residuals.rst
+msgid "Interpreting the residuals"
+msgstr "잔차의 해석"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-the-residuals.rst
+msgid ""
+"We consider three summaries of the residuals: one for each row of |X|, called the squared "
+"prediction error (SPE); one for each column of |X|, called :math:`R^2_k`; and finally one for the "
+"entire matrix |X|, usually just called :math:`R^2` for the model."
+msgstr ""
+"잔차를 요약하는 세 가지 방법을 살펴봅니다. 하나는 |X|\\ 의 행마다 하나씩 있는 값으로 제곱예측오차(SPE, *squared prediction error*)라고 하고, "
+"하나는 |X|\\ 의 열마다 하나씩 있는 값으로 :math:`R^2_k`\\ 라고 하며, 마지막 하나는 행렬 |X| 전체에 대한 값으로 보통 모형의 :math:`R^2`\\ "
+"이라고만 부릅니다."
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-the-residuals.rst
+msgid "Residuals for each observation: the squared prediction error"
+msgstr "각 관측값의 잔차: 제곱예측오차"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-the-residuals.rst
+msgid ""
+"We have already introduced the :ref:`squared prediction error geometrically "
+"<LVM_geometric_predictions>`. We showed in that section that the residual vector between the "
+"actual observation and the model plane is given by:"
+msgstr ""
+":ref:`제곱예측오차는 이미 기하학적으로 <LVM_geometric_predictions>` 소개했습니다. 그 절에서 실제 관측값과 모형 평면 사이의 잔차 벡터가 다음과 "
+"같음을 보였습니다."
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-the-residuals.rst
+msgid "Turning this last equation around we have:"
+msgstr "이 마지막 식을 이항하여 정리하면 다음과 같습니다."
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-the-residuals.rst
+msgid "Or in general, for the whole data set"
+msgstr "일반적으로 데이터 집합 전체에 대해서는 다음과 같습니다."
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-the-residuals.rst
+msgid ""
+"This shows that each observation (row in |X|) can be split and interpreted in two portions: a "
+"vector on-the-plane, :math:`\\mathbf{t}'_i \\mathbf{P}'`, and a vector perpendicular to the plane,"
+" :math:`\\mathbf{e}'_{i,A}`. This residual portion, a vector, can be reduced to a single number, a"
+" distance value called SPE, as :ref:`previously described <LVM_geometric_predictions>`."
+msgstr ""
+"이 식은 각 관측값(|X|\\ 의 행)을 두 부분으로 나누어 해석할 수 있음을 보여 줍니다. 하나는 평면 위의 벡터 :math:`\\mathbf{t}'_i "
+"\\mathbf{P}'`\\ 이고, 다른 하나는 평면에 수직인 벡터 :math:`\\mathbf{e}'_{i,A}`\\ 입니다. 벡터인 이 잔차 부분은 :ref:`앞에서 설명한"
+" 것처럼 <LVM_geometric_predictions>` 하나의 숫자, 즉 SPE라고 하는 거리 값으로 줄일 수 있습니다."
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-the-residuals.rst
+msgid ""
+"Three matrices in a row: X minus X-hat equals E. Row i is marked in each matrix, and an arrow "
+"leads from E to a column vector labelled SPE, in which entry i is marked."
+msgstr ""
+"한 줄로 놓인 세 행렬: X 빼기 X-hat은 E. 각 행렬에 행 i가 표시되어 있고, E에서 SPE라고 표시된 열 벡터로 화살표가 이어지며, 그 벡터에 항목 i가 표시되어 "
+"있습니다."
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-the-residuals.rst
+msgid ""
+"An observation in |X| that has :math:`\\text{SPE}_i = 0` is exactly on the plane and follows the "
+"model structure exactly; this is the smallest SPE value possible. For a given data set we have a "
+"distribution of SPE values. We can calculate a limit below which we expect to find a certain "
+"fraction of the data, e.g. a 95% limit. The squared SPE values are approximately distributed as "
+":math:`g\\,\\chi^2_h`, a chi-squared distribution with :math:`h` degrees of freedom scaled by "
+":math:`g`, where :math:`g = v/(2m)` and :math:`h = 2m^2/v` are found from the mean :math:`m` and "
+"the variance :math:`v` of the squared SPE values of the model-building data. The 95% limit for SPE"
+" is the square root of the 95th percentile of that distribution; the ``spe_limit`` method of a "
+"fitted model in ``process_improve`` returns it."
+msgstr ""
+":math:`\\text{SPE}_i = 0`\\ 인 |X|\\ 의 관측값은 정확히 평면 위에 있고 모형의 구조를 정확히 따릅니다. 이것이 가능한 가장 작은 SPE 값입니다. "
+"주어진 데이터 집합에는 SPE 값의 분포가 있습니다. 데이터의 일정한 비율이 그 아래에 있을 것으로 예상하는 한계, 예를 들어 95% 한계를 계산할 수 있습니다. SPE 값의 "
+"제곱은 근사적으로 :math:`g\\,\\chi^2_h`, 즉 자유도가 :math:`h`\\ 인 카이제곱분포를 :math:`g`\\ 로 척도화한 분포를 따릅니다. 여기서 "
+":math:`g = v/(2m)`\\ 과 :math:`h = 2m^2/v`\\ 는 모형 구축 데이터의 SPE 제곱값의 평균 :math:`m`\\ 과 분산 :math:`v`\\ "
+"에서 구합니다. SPE의 95% 한계는 그 분포의 95번째 백분위수의 제곱근이며, ``process_improve``\\ 에서 적합된 모형의 ``spe_limit`` 메서드가 "
+"이 값을 반환합니다."
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-the-residuals.rst
+msgid ""
+"The most convenient way to visualize these SPE values is as a sequence plot, or a line plot, where"
+" the :math:`y`-axis has a lower limit of 0.0, and the 95% and/or 99% SPE limit is also shown. "
+"Remember that we would expect 5 out of 100 points to naturally fall above the 95% limit."
+msgstr ""
+"이 SPE 값들을 시각화하는 가장 편리한 방법은 순서 그림, 즉 선 그림입니다. :math:`y`-축의 하한은 0.0으로 하고, 95%와 99% SPE 한계 가운데 하나 또는 "
+"둘 모두를 함께 나타냅니다. 점 100개 가운데 5개는 자연스럽게 95% 한계 위에 있을 것으로 예상한다는 점을 기억하십시오."
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-the-residuals.rst
+msgid ""
+"If we find an observation that has a large squared prediction error, i.e. the observation is far "
+"off the model plane, then we say this observation is *inconsistent with the model*. For example, "
+"if you have data from a chemical process, taken over several days, your first 300 observations "
+"show SPE values mostly below the limit, with no pattern. Then on the 4th day you notice a "
+"persistent trend upwards in SPE values: this indicates that those observations are inconsistent "
+"with the model. Something in the process, or in its sensors, has changed, as reflected in the data"
+" captured during that time."
+msgstr ""
+"제곱예측오차가 큰 관측값, 즉 모형 평면에서 멀리 떨어진 관측값이 발견되면, 이 관측값은 **모형과 일치하지 않는다**\\ 고 말합니다. 예를 들어 화학 공정에서 며칠 동안 "
+"얻은 데이터가 있는데, 처음 300개 관측값의 SPE 값은 대부분 한계 아래에 있고 아무 패턴이 없습니다. 그러다가 4일째에 SPE 값이 계속 올라가는 추세가 보입니다. 이는 "
+"그 관측값들이 모형과 일치하지 않음을 나타냅니다. 그 기간에 얻은 데이터에 나타나듯이 공정이나 그 센서에 무언가 변화가 있었던 것입니다."
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-the-residuals.rst
+msgid ""
+"We would like to know why, specifically which variable(s) in |X|, are most related with this "
+"deviation off the model plane. As we did in the section on :ref:`interpreting scores "
+"<LVM_interpreting_scores>`, we can generate a contribution plot."
+msgstr ""
+"우리는 그 이유, 구체적으로 |X|\\ 의 어느 변수가 모형 평면에서 벗어난 이 편차와 가장 관련이 깊은지 알고 싶습니다. :ref:`스코어의 해석 "
+"<LVM_interpreting_scores>`\\ 에 대한 절에서와 마찬가지로 기여도 그림을 만들 수 있습니다."
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-the-residuals.rst
+msgid ""
+"Dropping the :math:`A` subscript for convenience we can write the :math:`1 \\times K` vector as:"
+msgstr "편의상 아래 첨자 :math:`A`\\ 를 생략하면 이 :math:`1 \\times K` 벡터를 다음과 같이 쓸 수 있습니다."
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-the-residuals.rst
+msgid ""
+"The SPE is the square root of the sum of the squares of these :math:`K` terms, so a residual "
+"contribution plot, most conveniently shown as a bar chart of these :math:`K` terms, indicates "
+"which of the original :math:`K` variable(s) are most associated with the deviation off the model "
+"plane. We say that the *correlation structure among these variables has been broken*. This is "
+"because PCA provides a model of the correlation structure in the data table. When an observation "
+"has a large residual, then that observation is said to break the correlation structure, and is "
+"inconsistent with the model."
+msgstr ""
+"SPE는 이 :math:`K`\\ 개 항의 제곱을 모두 더한 값의 제곱근입니다. 따라서 잔차 기여도 그림은 원래 변수 :math:`K`\\ 개 가운데 어느 것이 모형 평면에서 "
+"벗어난 편차와 가장 관련이 깊은지 나타냅니다. 이 그림은 :math:`K`\\ 개 항의 막대 그림으로 나타내는 것이 가장 편리합니다. 이때 **이 변수들 사이의 상관 구조가 "
+"깨졌다**\\ 고 말합니다. PCA는 데이터 표에 있는 상관 구조의 모형을 제공하기 때문입니다. 관측값의 잔차가 크면, 그 관측값은 상관 구조를 깨뜨리며 모형과 일치하지 "
+"않는다고 말합니다."
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-the-residuals.rst
+msgid ""
+"Looking back at the :ref:`room-temperature example <LVM_room_temperature_example>`: if we fit a "
+"model with one component, then the residual distance, shown with the 95% limit, appears as "
+"follows:"
+msgstr ""
+":ref:`실내 온도의 예 <LVM_room_temperature_example>`\\ 로 돌아가 봅시다. 성분이 하나인 모형을 적합하면 잔차 거리는 다음과 같으며, 95% "
+"한계도 함께 나타냈습니다."
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-the-residuals.rst
+msgid ""
+"The SPE of each of the 144 observations, with the 95% limit at 2.09. Most values lie between 0 and"
+" 1.5. Observations 51 to 60 lie above the limit, or just below it, and the largest, 3.4, is "
+"labelled observation 51. Observation 131 is the only other one above the limit."
+msgstr ""
+"관측값 144개 각각의 SPE와 2.09에 있는 95% 한계. 대부분의 값은 0과 1.5 사이에 있습니다. 관측값 51부터 60까지는 한계 위에 있거나 한계 바로 아래에 "
+"있으며, 가장 큰 값인 3.4에는 관측값 51이라고 표시되어 있습니다. 그 밖에 한계 위에 있는 것은 관측값 131뿐입니다."
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-the-residuals.rst
+msgid ""
+"Using the `raw data for this example <https://openmv.net/info/room-temperature>`_, shown below, "
+"can you explain why we see those unusual points in the SPE plot around time 50 to 60?"
+msgstr ""
+"아래에 나타낸 `이 예의 원자료 <https://openmv.net/info/room-temperature>`__\\ 를 사용하여, SPE 그림의 시점 50에서 60 부근에 왜"
+" 이런 비정상적인 점들이 보이는지 설명할 수 있습니까?"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-the-residuals.rst
+msgid "Four thermometer readings over three days, one panel per corner of the room"
+msgstr "3일 동안의 온도계 네 개의 측정값. 방의 모서리마다 패널이 하나씩 있습니다."
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-the-residuals.rst
+msgid ""
+"A contribution plot and the raw data answer this question together: the contributions show which "
+"variables no longer agree with each other, and the raw data show which of them changed. Take "
+"observation 51, which has the largest SPE."
+msgstr ""
+"기여도 그림과 원자료를 함께 보면 이 질문에 답할 수 있습니다. 기여도는 어느 변수들이 더 이상 서로 일치하지 않는지 보여 주고, 원자료는 그 가운데 어느 것이 변했는지 보여 "
+"줍니다. SPE가 가장 큰 관측값 51을 살펴봅시다."
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-the-residuals.rst
+msgid ""
+"Two panels. Left, a bar plot of the SPE contributions of observation 51: front left -2.0, front "
+"right -1.4, back left 1.7 and back right 1.7. Right, the raw temperatures of observations 39 to "
+"68, with a dotted line at observation 51. All four lie between 293 and 297 kelvin at first. The "
+"two front corners then drop to about 290 to 291 kelvin at observation 51, stay near 292 to 293 "
+"kelvin, and return to the back corners at observation 61. The two back corners stay between 296 "
+"and 298 kelvin throughout that period."
+msgstr ""
+"두 패널. 왼쪽: 관측값 51의 SPE 기여도 막대 그림으로, 앞 왼쪽은 -2.0, 앞 오른쪽은 -1.4, 뒤 왼쪽은 1.7, 뒤 오른쪽은 1.7입니다. 오른쪽: 관측값 "
+"39부터 68까지의 원자료 온도이며, 관측값 51에 점선이 있습니다. 처음에는 네 온도가 모두 293과 297 켈빈 사이에 있습니다. 그다음 앞쪽 두 모서리가 관측값 51에서 "
+"약 290에서 291 켈빈으로 떨어지고, 292에서 293 켈빈 부근에 머물다가, 관측값 61에서 뒤쪽 모서리와 같은 수준으로 돌아옵니다. 뒤쪽 두 모서리는 그 기간 내내 "
+"296과 298 켈빈 사이에 머뭅니다."
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-the-residuals.rst
+msgid ""
+"The contributions to the SPE of observation 51 (left), and the raw temperatures around it (right; "
+"solid lines for the left corners, dashed for the right). All four contributions are large, but "
+"only the front of the room changed."
+msgstr ""
+"관측값 51의 SPE에 대한 기여도(왼쪽)와 그 부근의 원자료 온도(오른쪽, 왼쪽 모서리는 실선, 오른쪽 모서리는 파선). 기여도 네 개가 모두 크지만, 변한 것은 방의 "
+"앞쪽뿐입니다."
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-the-residuals.rst
+msgid ""
+"The front corners lie below the values that the model predicts, and the back corners above them: "
+"the front and the back of the room no longer agree. The raw data show why. From observation 50 to "
+"51 the front corners fell by about 3 K, while the back corners changed by 0.5 K."
+msgstr ""
+"앞쪽 모서리는 모형이 예측한 값보다 낮고 뒤쪽 모서리는 그보다 높습니다. 즉 방의 앞쪽과 뒤쪽이 더 이상 일치하지 않습니다. 원자료를 보면 그 이유를 알 수 있습니다. 관측값 "
+"50에서 51 사이에 앞쪽 모서리는 약 3 K 떨어졌지만, 뒤쪽 모서리는 0.5 K 변했습니다."
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-the-residuals.rst
+msgid ""
+"The back corners have large contributions although nothing unusual happened there, because the "
+"model has one score for the whole room. The cold front pulls that score down, so the model "
+"predicts a colder back than was measured. In general, a variable that did not change can have a "
+"large contribution when the variables it is correlated with did. Use the contribution plot to find"
+" which variables to look at, and the raw data to find which of them changed."
+msgstr ""
+"뒤쪽 모서리에서는 비정상적인 일이 없었는데도 기여도가 큽니다. 모형에는 방 전체에 대한 스코어가 하나뿐이기 때문입니다. 차가운 앞쪽이 그 스코어를 끌어내리므로, 모형은 뒤쪽의 "
+"온도를 측정값보다 낮게 예측합니다. 일반적으로 어떤 변수가 변하지 않았더라도, 그 변수와 상관된 변수들이 변했다면 기여도가 클 수 있습니다. 어느 변수들을 살펴봐야 하는지는 "
+"기여도 그림으로 찾고, 그 가운데 어느 것이 변했는지는 원자료로 찾으십시오."
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-the-residuals.rst
+msgid ""
+"Finally, the SPE value summarizes the size of the residual vector in one number. As such, it is "
+"sometimes used to colour-code  score plots, as can be done with any third variable (see the "
+"section on :ref:`score plots <LVM_interpreting_scores>`).  Another interesting way people "
+"sometimes display SPE is to plot a 3D data cloud, with :math:`\\mathbf{t}_1` and "
+":math:`\\mathbf{t}_2`, and use the SPE values on the third axis. This gives a fairly complete "
+"picture of the major dimensions in the model: the explained variation on-the-plane, given by "
+":math:`\\mathbf{t}_1` and :math:`\\mathbf{t}_2`, and the residual distance off-the-plane, "
+"summarized by SPE."
+msgstr ""
+"마지막으로, SPE 값은 잔차 벡터의 크기를 하나의 숫자로 요약합니다. 따라서 다른 세 번째 변수와 마찬가지로 스코어 그림의 점을 색으로 구분하는 데 사용하기도 "
+"합니다(:ref:`스코어 그림 <LVM_interpreting_scores>`\\ 에 대한 절 참조). SPE를 표시하는 또 다른 흥미로운 방법은 "
+":math:`\\mathbf{t}_1`\\ 과 :math:`\\mathbf{t}_2`\\ 를 두 축으로 하고 SPE 값을 세 번째 축으로 하는 3D 데이터 구름을 그리는 "
+"것입니다. 이 그림은 모형의 주요 차원을 상당히 완전하게 보여 줍니다. 평면 위에서 설명된 변동은 :math:`\\mathbf{t}_1`\\ 과 "
+":math:`\\mathbf{t}_2`\\ 로, 평면에서 떨어진 잔차 거리는 SPE로 요약됩니다."
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-the-residuals.rst
+msgid "Residuals for each column"
+msgstr "각 열의 잔차"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-the-residuals.rst
+msgid ""
+"Using the residual matrix :math:`\\mathbf{E} = \\mathbf{X} - \\mathbf{T} \\mathbf{P}' = "
+"\\mathbf{X} - \\widehat{\\mathbf{X}}`, we can calculate the residuals for each column in the "
+"original matrix. This is summarized by the :math:`R^2` value for each column in |X| and gives an "
+"indication of how well the PCA model describes the data from that column."
+msgstr ""
+"잔차 행렬 :math:`\\mathbf{E} = \\mathbf{X} - \\mathbf{T} \\mathbf{P}' = \\mathbf{X} - "
+"\\widehat{\\mathbf{X}}`\\ 을 사용하면 원래 행렬에 있는 각 열의 잔차를 계산할 수 있습니다. 이를 |X|\\ 의 각 열에 대한 :math:`R^2` 값으로"
+" 요약하며, 이 값은 PCA 모형이 그 열의 데이터를 얼마나 잘 설명하는지 나타냅니다."
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-the-residuals.rst
+msgid ""
+"Three matrices in a row: X minus X-hat equals E. Column k is marked in each matrix, and an arrow "
+"leads from the column e_k of E to R-squared for variable k."
+msgstr "한 줄로 놓인 세 행렬: X 빼기 X-hat은 E. 각 행렬에 열 k가 표시되어 있고, E의 열 e_k에서 변수 k의 R 제곱으로 화살표가 이어집니다."
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-the-residuals.rst
+msgid ""
+"In the section on :ref:`least squares modelling <SECTION-least-squares-modelling>`, the "
+":math:`R^2` number was shown to be the ratio between the variance remaining in the residuals over "
+"the total variances we started off with, subtracted from 1.0. Using the notation in the previous "
+"illustration:"
+msgstr ""
+":ref:`최소제곱 모형화 <SECTION-least-squares-modelling>`\\ 에 대한 절에서, :math:`R^2`\\ 은 처음에 있던 전체 분산에 대한 잔차에"
+" 남은 분산의 비를 1.0에서 뺀 값임을 보였습니다. 앞 그림의 표기법을 사용하면 다음과 같습니다."
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-the-residuals.rst
+msgid ""
+"The :math:`R^2_k` value for each variable cannot decrease when a component is added to the model, "
+"and it increases for the variables that have a non-zero loading in that component. The minimum "
+"value is 0.0 when there are no components (since :math:`\\widehat{\\mathbf{x}}_k = \\mathbf{0}`), "
+"and the maximum value is 1.0, when the maximum number of components have been added (and "
+":math:`\\widehat{\\mathbf{x}}_k = \\mathbf{x}_k`, or :math:`\\mathbf{e}_k = \\mathbf{0}`). This "
+"latter extreme is usually not reached, because such a model would be fitting the noise inherent in"
+" :math:`\\mathbf{x}_k` as well."
+msgstr ""
+"모형에 성분을 추가할 때 각 변수의 :math:`R^2_k` 값은 줄어들 수 없으며, 그 성분에서 로딩이 0이 아닌 변수에서는 늘어납니다. 최솟값은 성분이 없을 때의 "
+"0.0이고(:math:`\\widehat{\\mathbf{x}}_k = \\mathbf{0}`\\ 이기 때문입니다), 최댓값은 성분을 최대 개수까지 추가했을 때의 "
+"1.0입니다(이때 :math:`\\widehat{\\mathbf{x}}_k = \\mathbf{x}_k`, 즉 :math:`\\mathbf{e}_k = "
+"\\mathbf{0}`\\ 입니다). 보통은 최댓값에 도달하지 않습니다. 그런 모형은 :math:`\\mathbf{x}_k`\\ 에 본래 있는 잡음까지 적합하게 되기 "
+"때문입니다."
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-the-residuals.rst
+msgid ""
+"The :math:`R^2` values for each column can be visualized as a bar plot for dissimilar variables "
+"(chemical process data), or as a line plot if there are many similar variables that have a logical"
+" left-to-right relationship, such as the case with :ref:`spectral variables "
+"<lvm_spectral_data_example>` (wavelengths)."
+msgstr ""
+"각 열의 :math:`R^2` 값은, 변수들이 서로 다른 종류이면(화학 공정 데이터) 막대 그림으로 시각화할 수 있습니다. :ref:`스펙트럼 변수 "
+"<lvm_spectral_data_example>`\\ (파장)의 경우처럼 왼쪽에서 오른쪽으로 논리적인 순서가 있는 비슷한 변수가 많으면 선 그림으로 시각화할 수 있습니다."
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-the-residuals.rst
+msgid "Residuals for the whole matrix X"
+msgstr "행렬 X 전체의 잔차"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-the-residuals.rst
+msgid ""
+"Finally, we can calculate an :math:`R^2` value for the entire matrix |X|. This is the ratio of the"
+" variance of |X| we can explain with the model to the variance initially present in |X|."
+msgstr ""
+"마지막으로 행렬 |X| 전체에 대한 :math:`R^2` 값을 계산할 수 있습니다. 이것은 처음에 |X|\\ 에 있던 분산에 대한, 모형으로 설명할 수 있는 |X|\\ 의 "
+"분산의 비입니다."
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-the-residuals.rst
+msgid ""
+"The variance of a general matrix, :math:`\\mathbf{G}`, is taken as the sum of squares of every "
+"element in :math:`\\mathbf{G}`. The example in the next section illustrates how to interpret these"
+" residuals. The smallest value of  :math:`R^2` value is :math:`R^2_{a=0} = 0.0` when there are no "
+"components. After the first component is added we can calculate :math:`R^2_{a=1}`. Then after "
+"fitting a second component we get :math:`R^2_{a=2}`. Since each component is extracting new "
+"information from |X|, we know that :math:`0 = R^2_{a=0} < R^2_{a=1} < R^2_{a=2} < \\ldots < "
+"R^2_{a=A} \\leq 1.0`. The value 1.0 is reached only if every component is extracted, :math:`A = "
+"\\min(N-1, K)` for mean-centered data."
+msgstr ""
+"일반적인 행렬 :math:`\\mathbf{G}`\\ 의 분산은 :math:`\\mathbf{G}`\\ 에 있는 모든 원소의 제곱합으로 합니다. 다음 절의 예는 이 잔차들을 "
+"해석하는 방법을 보여 줍니다. :math:`R^2` 값의 최솟값은 성분이 없을 때의 :math:`R^2_{a=0} = 0.0`\\ 입니다. 첫 번째 성분을 추가하면 "
+":math:`R^2_{a=1}`\\ 을 계산할 수 있습니다. 그다음 두 번째 성분을 적합하면 :math:`R^2_{a=2}`\\ 를 얻습니다. 각 성분은 |X|\\ 에서 새로운"
+" 정보를 추출하므로 :math:`0 = R^2_{a=0} < R^2_{a=1} < R^2_{a=2} < \\ldots < R^2_{a=A} \\leq 1.0`\\ 임을 알 수 "
+"있습니다. 값 1.0에는 모든 성분을 추출했을 때에만 도달하며, 평균 중심화한 데이터에서는 :math:`A = \\min(N-1, K)`\\ 입니다."

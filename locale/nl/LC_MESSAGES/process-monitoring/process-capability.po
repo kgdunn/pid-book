@@ -1,0 +1,264 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: nl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: process-monitoring/process-capability.rst
+msgid "Process capability"
+msgstr "Procescapabiliteit"
+
+#: process-monitoring/process-capability.rst
+msgid ""
+"This section is not about a particular monitoring chart, but is relevant to the topic of process "
+"monitoring."
+msgstr ""
+"Deze paragraaf gaat niet over een bepaalde regelkaart, maar is wel van belang voor het onderwerp "
+"procesbewaking."
+
+#: process-monitoring/process-capability.rst
+msgid "Centered processes"
+msgstr "Gecentreerde processen"
+
+#: process-monitoring/process-capability.rst
+msgid ""
+"Purchasers of your product may request a :index:`process capability ratio` (PCR) for each of the "
+"quality attributes of your product. For example, your plastic product is characterized by its melt"
+" flow rate and melting point. A PCR value can be calculated for either property, using the "
+"definition below:"
+msgstr ""
+"Afnemers van uw product kunnen voor elk van de kwaliteitskenmerken van uw product om een "
+":index:`procescapabiliteitsindex <process capability ratio>` (PCR, Engels *process capability "
+"ratio*) vragen. Uw kunststofproduct wordt bijvoorbeeld gekenmerkt door zijn smeltindex en zijn "
+"smeltpunt. Voor elk van deze eigenschappen kan een PCR-waarde worden berekend met de onderstaande "
+"definitie:"
+
+#: process-monitoring/process-capability.rst
+msgid ""
+"Since the population standard deviation, :math:`\\sigma`, is not known, an estimate of it is used:"
+" the standard deviation of the individual measurements, for example :math:`\\overline{S}/a_n` from"
+" the :ref:`phase 1 subgroups <monitoring_shewhart_chart>`, and not the standard deviation of a "
+"subgroup mean, :math:`\\overline{S}/(a_n\\sqrt{n})`. Note that the :index:`lower specification "
+"limit` (LSL) and :index:`upper specification limit` (USL) are **not the same** as the lower "
+"control limit (LCL) and upper control limit (UCL) as were calculated for the Shewhart chart. The "
+"LSL and USL are the tolerance limits required by your customers, or set from your internal "
+"specifications."
+msgstr ""
+"Omdat de standaardafwijking van de populatie, :math:`\\sigma`, niet bekend is, wordt er een "
+"schatting van gebruikt: de standaardafwijking van de afzonderlijke metingen, bijvoorbeeld "
+":math:`\\overline{S}/a_n` uit de :ref:`subgroepen van fase 1 <monitoring_shewhart_chart>`, en niet"
+" de standaardafwijking van een subgroepgemiddelde, :math:`\\overline{S}/(a_n\\sqrt{n})`. Let op: "
+"de :index:`onderste specificatiegrens <lower specification limit>` (LSL) en de :index:`bovenste "
+"specificatiegrens <upper specification limit>` (USL) zijn **niet hetzelfde** als de onderste "
+"regelgrens (LCL) en de bovenste regelgrens (UCL) die voor de Shewhart-kaart zijn berekend. De LSL "
+"en USL zijn de tolerantiegrenzen die uw klanten eisen, of die uit uw interne specificaties volgen."
+
+#: process-monitoring/process-capability.rst
+msgid "Interpretation of the PCR:"
+msgstr "Interpretatie van de PCR:"
+
+#: process-monitoring/process-capability.rst
+msgid "assumes the property of interest follows a normal distribution"
+msgstr "veronderstelt dat de betreffende eigenschap een normale verdeling volgt"
+
+#: process-monitoring/process-capability.rst
+msgid ""
+"assumes the process is centered (i.e. your long term mean is halfway between the upper and lower "
+"specification limits)"
+msgstr ""
+"veronderstelt dat het proces gecentreerd is (d.w.z. dat uw gemiddelde op lange termijn halverwege "
+"de bovenste en onderste specificatiegrens ligt)"
+
+#: process-monitoring/process-capability.rst
+msgid "assumes the PCR value was calculated when the process was stable"
+msgstr "veronderstelt dat de PCR-waarde is berekend toen het proces stabiel was"
+
+#: process-monitoring/process-capability.rst
+msgid ""
+"The PCR compares the width of the specifications, :math:`\\text{USL} - \\text{LSL}`, with the "
+":index:`process width`, :math:`6\\sigma`. Let's see what that means by taking a look at a process "
+"with PCR=0.5 and then PCR=2.0. In the first case :math:`\\text{USL} - \\text{LSL} = 3\\sigma`. "
+"Since the interpretation of PCR assumes a :index:`centered process`, we can draw a diagram as "
+"shown below:"
+msgstr ""
+"De PCR vergelijkt de breedte van de specificaties, :math:`\\text{USL} - \\text{LSL}`, met de "
+":index:`procesbreedte <process width>`, :math:`6\\sigma`. Wat dat betekent, zien we aan een proces"
+" met eerst PCR=0,5 en daarna PCR=2,0. In het eerste geval is :math:`\\text{USL} - \\text{LSL} = "
+"3\\sigma`. Omdat de interpretatie van de PCR uitgaat van een :index:`gecentreerd proces <centered "
+"process>`, kunnen we het volgende diagram tekenen:"
+
+#: process-monitoring/process-capability.rst
+msgid ""
+"A normal distribution curve of the viscosity, in centipoise, titled Process capability ratio = "
+"0.5. The curve is centred at 80 and spreads from about 50 to 110. Vertical lines mark the lower "
+"specification limit, LSL = 65, and the upper specification limit, USL = 95. Part of each tail of "
+"the curve lies outside the two limits."
+msgstr ""
+"Een normale verdelingscurve van de viscositeit, in centipoise, met de titel Process capability "
+"ratio = 0.5 (procescapabiliteitsindex). De curve is gecentreerd op 80 en loopt van ongeveer 50 tot"
+" 110. Verticale lijnen markeren de onderste specificatiegrens, LSL = 65, en de bovenste "
+"specificatiegrens, USL = 95. Een deel van elke staart van de curve ligt buiten de twee grenzen."
+
+#: process-monitoring/process-capability.rst
+msgid ""
+"The diagram is from a process with mean of 80 and where LSL=65 and USL=95. These specifications "
+"are fixed, set by our production guidelines. If the process variation is :math:`\\sigma = 10`, "
+"then this implies that PCR=0.5. Assuming further that our production is centered at the mean of "
+"80, we can calculate how much defective product is produced in the shaded region of the plot. "
+"Assuming a normal distribution:"
+msgstr ""
+"Het diagram hoort bij een proces met een gemiddelde van 80, waarbij LSL=65 en USL=95. Deze "
+"specificaties liggen vast; ze worden bepaald door onze productierichtlijnen. Als de procesvariatie"
+" :math:`\\sigma = 10` is, dan volgt daaruit dat PCR=0,5. Als we verder aannemen dat onze productie"
+" gecentreerd is op het gemiddelde van 80, kunnen we berekenen hoeveel defect product er in het "
+"gearceerde gebied van de grafiek wordt gemaakt. Uitgaande van een normale verdeling:"
+
+#: process-monitoring/process-capability.rst
+msgid ":math:`z` for LSL = :math:`(65 - 80)/10 = -1.5`"
+msgstr ":math:`z` voor LSL = :math:`(65 - 80)/10 = -1.5`"
+
+#: process-monitoring/process-capability.rst
+msgid ":math:`z` for USL = :math:`(95 - 80)/10 = 1.5`"
+msgstr ":math:`z` voor USL = :math:`(95 - 80)/10 = 1.5`"
+
+#: process-monitoring/process-capability.rst
+msgid ""
+"Shaded area probability = ``norm.cdf(-1.5) + (1 - norm.cdf(1.5))`` = 13.4% of production is out of"
+" the specification limits."
+msgstr ""
+"Kans van het gearceerde gebied = ``norm.cdf(-1.5) + (1 - norm.cdf(1.5))`` = 13,4% van de productie"
+" valt buiten de specificatiegrenzen."
+
+#: process-monitoring/process-capability.rst
+msgid ""
+"Contrast this to the case where PCR = 2.0 for the same system. To achieve that level of process "
+"capability, using the *same upper and lower specifications* we have to  reduce the standard "
+"deviation by a factor of 4, down to :math:`\\sigma = 2.5`.  The figure below illustrates that "
+"almost no off-specification product is produced for a centered process at PCR = 2.0. There is a "
+"width of :math:`12 \\sigma` units from the LSL to the USL, giving the process location (mean) "
+"ample room to drift left or right while creating very little additional off-specification product."
+msgstr ""
+"Vergelijk dit met het geval waarin PCR = 2,0 voor hetzelfde systeem. Om die procescapabiliteit te "
+"bereiken met *dezelfde bovenste en onderste specificatie*, moeten we de standaardafwijking met een"
+" factor 4 verkleinen, tot :math:`\\sigma = 2.5`. De onderstaande figuur laat zien dat een "
+"gecentreerd proces met PCR = 2,0 bijna geen product buiten de specificatie maakt. De afstand van "
+"de LSL tot de USL is :math:`12 \\sigma` eenheden. Daardoor heeft de locatie van het proces (het "
+"gemiddelde) veel ruimte om naar links of rechts te verschuiven, terwijl er heel weinig extra "
+"product buiten de specificatie ontstaat."
+
+#: process-monitoring/process-capability.rst
+msgid ""
+"A normal distribution curve of the viscosity, in centipoise, titled Process capability ratio = 2. "
+"The curve is centred at 80 and spreads from about 72 to 88. Vertical lines mark the lower "
+"specification limit, LSL = 65, and the upper specification limit, USL = 95. The whole curve lies "
+"well inside the two limits."
+msgstr ""
+"Een normale verdelingscurve van de viscositeit, in centipoise, met de titel Process capability "
+"ratio = 2 (procescapabiliteitsindex). De curve is gecentreerd op 80 en loopt van ongeveer 72 tot "
+"88. Verticale lijnen markeren de onderste specificatiegrens, LSL = 65, en de bovenste "
+"specificatiegrens, USL = 95. De hele curve ligt ruim binnen de twee grenzen."
+
+#: process-monitoring/process-capability.rst
+msgid ""
+"You will probably come across the terminology C\\ :sub:`p`, especially when dealing with 6 sigma "
+"programs. This is the same as PCR for a centered process."
+msgstr ""
+"Waarschijnlijk komt u de term C\\ :sub:`p` tegen, vooral bij 6-sigmaprogramma's. Voor een "
+"gecentreerd proces is dit hetzelfde als de PCR."
+
+#: process-monitoring/process-capability.rst
+msgid "Uncentered processes"
+msgstr "Niet-gecentreerde processen"
+
+#: process-monitoring/process-capability.rst
+msgid ""
+"Processes are not very often centered between their upper and lower specification limits. So a "
+"measure of process capability for an uncentered process is defined:"
+msgstr ""
+"Processen zijn niet vaak gecentreerd tussen hun bovenste en onderste specificatiegrens. Daarom is "
+"er een maat voor de procescapabiliteit van een niet-gecentreerd proces gedefinieerd:"
+
+#: process-monitoring/process-capability.rst
+msgid ""
+"The |xdb| term is the actual long-run average of the process. The centre line of a Shewhart chart "
+"can be used only if it was estimated from the data, and not if it was set to a desired target. "
+"Notice that |Cpk| is a one-sided ratio, only the side closest to the specification is reported. So"
+" even an excellent process with C\\ :sub:`p` = 2.0 that is running off-center will have a lower "
+"|Cpk|."
+msgstr ""
+"De term |xdb| is het werkelijke gemiddelde van het proces op lange termijn. De middellijn van een "
+"Shewhart-kaart kan alleen worden gebruikt als die uit de gegevens is geschat, en niet als die op "
+"een gewenste streefwaarde is ingesteld. Merk op dat |Cpk| een eenzijdige index is: alleen de kant "
+"die het dichtst bij de specificatie ligt, wordt gerapporteerd. Dus zelfs een uitstekend proces met"
+" C\\ :sub:`p` = 2,0 dat niet gecentreerd draait, heeft een lagere |Cpk|."
+
+#: process-monitoring/process-capability.rst
+msgid ""
+"It is the |Cpk| value that is requested by your customer. Values of 1.33 are usually a minimum "
+"requirement, while 1.67 and higher are requested for health and safety-critical applications. A "
+"value of |Cpk| :math:`\\geq 2.0` is termed a six-sigma process, because the distance from the "
+"current operating point, |xdb|, to the closest specification is at least :math:`6\\sigma` units."
+msgstr ""
+"Het is de |Cpk|-waarde waar uw klant om vraagt. Waarden van 1,33 zijn meestal een minimumeis, "
+"terwijl 1,67 en hoger worden gevraagd voor toepassingen die kritisch zijn voor gezondheid en "
+"veiligheid. Een proces met een |Cpk|-waarde :math:`\\geq 2.0` wordt een six-sigmaproces genoemd, "
+"omdat de afstand van het huidige werkpunt, |xdb|, tot de dichtstbijzijnde specificatie minstens "
+":math:`6\\sigma` eenheden is."
+
+#: process-monitoring/process-capability.rst
+msgid ""
+"You can calculate that a shift of :math:`1.5\\sigma` from process center will introduce only 3.4 "
+":index:`defects per million`. This shift would reduce your |Cpk| from 2.0 to 1.5."
+msgstr ""
+"U kunt berekenen dat een verschuiving van :math:`1.5\\sigma` vanuit het midden van het proces "
+"slechts 3,4 :index:`defecten per miljoen <defects per million>` veroorzaakt. Door deze "
+"verschuiving zou uw |Cpk| dalen van 2,0 naar 1,5."
+
+#: process-monitoring/process-capability.rst
+msgid ""
+"Both terms of |Cpk| are a distance, from the mean to one of the specification limits, measured in "
+"steps of :math:`3\\sigma`. If the mean moves, one distance grows by as much as the other shrinks. "
+"Their average stays the same, and that average is the PCR. |Cpk| is the smaller of the two, so it "
+"falls."
+msgstr ""
+"Beide termen van |Cpk| zijn een afstand, van het gemiddelde tot een van de specificatiegrenzen, "
+"gemeten in stappen van :math:`3\\sigma`. Als het gemiddelde verschuift, groeit de ene afstand "
+"evenveel als de andere krimpt. Hun gemiddelde blijft gelijk, en dat gemiddelde is de PCR. |Cpk| is"
+" de kleinste van de twee en daalt dus."
+
+#: process-monitoring/process-capability.rst
+msgid ""
+"Two normal distributions of the viscosity between the same specification limits, 65 and 95 cP, "
+"both with a standard deviation of 5. Left, the mean is 80: the distance to each limit is 15 / 15 ="
+" 1.00, so PCR and Cpk are both 1.00, and 0.3% of the production lies outside the limits. Right, "
+"the mean is 87: the distance to the lower limit is 22 / 15 = 1.47 and to the upper limit 8 / 15 = "
+"0.53. The PCR is still 1.00, Cpk is 0.53, and 5.5% lies outside, all of it above the upper limit."
+msgstr ""
+"Twee normale verdelingen van de viscositeit tussen dezelfde specificatiegrenzen, 65 en 95 cP, "
+"beide met een standaardafwijking van 5. Links is het gemiddelde 80: de afstand tot elke grens is "
+"15 / 15 = 1,00, dus PCR en Cpk zijn beide 1,00, en 0,3% van de productie ligt buiten de grenzen. "
+"Rechts is het gemiddelde 87: de afstand tot de ondergrens is 22 / 15 = 1,47 en tot de bovengrens 8"
+" / 15 = 0,53. De PCR is nog steeds 1,00, Cpk is 0,53, en 5,5% ligt buiten de grenzen, allemaal "
+"boven de bovengrens."
+
+#: process-monitoring/process-capability.rst
+msgid ""
+"The same spread, :math:`\\sigma = 5`, with the mean in the middle and at 87. Each step of a ruler "
+"is :math:`3\\sigma`. The PCR is 1.0 in both cases, while |Cpk| falls from 1.0 to 0.53."
+msgstr ""
+"Dezelfde spreiding, :math:`\\sigma = 5`, met het gemiddelde in het midden en op 87. Elke stap van "
+"een liniaal is :math:`3\\sigma`. De PCR is in beide gevallen 1,0, terwijl |Cpk| daalt van 1,0 naar"
+" 0,53."
+
+#: process-monitoring/process-capability.rst
+msgid ""
+"It must be emphasized that |Cpk| and C\\ :sub:`p` numbers are only useful for a process which is "
+"stable. Furthermore the assumption of normally distributed samples is also required to interpret "
+"the |Cpk| value."
+msgstr ""
+"De waarden van |Cpk| en C\\ :sub:`p` zijn nadrukkelijk alleen nuttig voor een proces dat stabiel "
+"is. Om de |Cpk|-waarde te interpreteren is bovendien de aanname van normaal verdeelde waarden "
+"nodig."

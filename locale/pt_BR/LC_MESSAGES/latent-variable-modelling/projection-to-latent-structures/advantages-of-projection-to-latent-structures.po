@@ -1,0 +1,171 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: pt_BR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: latent-variable-modelling/projection-to-latent-structures/advantages-of-projection-to-latent-structures.rst
+msgid "Advantages of the projection to latent structures (PLS) method"
+msgstr "Vantagens do método de projeção em estruturas latentes (PLS)"
+
+#: latent-variable-modelling/projection-to-latent-structures/advantages-of-projection-to-latent-structures.rst
+msgid ""
+"So for predictive uses, a PLS model is very similar to :ref:`principal component regression "
+"<LVM_PCR>` (PCR) models. And PCR models were a big improvement over using multiple linear "
+"regression (MLR). In brief, :ref:`PCR was shown to have these advantages "
+"<PCR_advantages_over_MLR>`:"
+msgstr ""
+"Para fins de predição, um modelo de PLS é muito semelhante aos modelos de :ref:`regressão por "
+"componentes principais <LVM_PCR>` (PCR). E os modelos de PCR foram uma grande melhoria em relação "
+"ao uso da regressão linear múltipla (MLR). Em resumo, :ref:`mostramos que a PCR tem estas "
+"vantagens <PCR_advantages_over_MLR>`:"
+
+#: latent-variable-modelling/projection-to-latent-structures/advantages-of-projection-to-latent-structures.rst
+msgid ""
+"It handles the correlation among variables in |X| by building a PCA model first, then using those "
+"orthogonal scores, |T|, instead of |X| in an ordinary multiple linear regression. This prevents us"
+" from having to resort to variable selection."
+msgstr ""
+"Ela lida com a correlação entre as variáveis de |X| construindo primeiro um modelo de PCA e usando"
+" depois esses escores ortogonais, |T|, em vez de |X|, em uma regressão linear múltipla comum. Isso"
+" evita ter de recorrer à seleção de variáveis."
+
+#: latent-variable-modelling/projection-to-latent-structures/advantages-of-projection-to-latent-structures.rst
+msgid "It extracts these scores |T| even if there are missing values in |X|."
+msgstr "Ela extrai esses escores |T| mesmo que haja valores faltantes em |X|."
+
+#: latent-variable-modelling/projection-to-latent-structures/advantages-of-projection-to-latent-structures.rst
+msgid ""
+"We reduce, but don't remove, the severity of the assumption in MLR that the predictors, |T| in "
+"this case, are noise-free. This is because the PCA scores are less noisy than the raw data |X|."
+msgstr ""
+"Reduzimos, mas não eliminamos, a gravidade da suposição da MLR de que os preditores, |T| neste "
+"caso, são livres de ruído. Isso ocorre porque os escores da PCA têm menos ruído do que os dados "
+"brutos |X|."
+
+#: latent-variable-modelling/projection-to-latent-structures/advantages-of-projection-to-latent-structures.rst
+msgid ""
+"With MLR we require that :math:`N > K` (number of observations is greater than the number of "
+"variables), but with PCR this is reduced to :math:`N > A`, and since :math:`A \\ll K` this "
+"requirement is often true, especially for spectral data sets."
+msgstr ""
+"Na MLR, exigimos que :math:`N > K` (o número de observações é maior que o número de variáveis), "
+"mas na PCR isso se reduz a :math:`N > A`; como :math:`A \\ll K`, essa exigência costuma ser "
+"satisfeita, especialmente em conjuntos de dados espectrais."
+
+#: latent-variable-modelling/projection-to-latent-structures/advantages-of-projection-to-latent-structures.rst
+msgid ""
+"We get the great benefit of a consistency check on the raw data, using SPE and |T2| from PCA, "
+"before moving to the second prediction step."
+msgstr ""
+"Temos a grande vantagem de uma verificação de consistência dos dados brutos, com o SPE e o |T2| da"
+" PCA, antes de passar para a segunda etapa, a da predição."
+
+#: latent-variable-modelling/projection-to-latent-structures/advantages-of-projection-to-latent-structures.rst
+msgid "An important point is that PCR is a two-step process:"
+msgstr "Um ponto importante é que a PCR é um processo em duas etapas:"
+
+#: latent-variable-modelling/projection-to-latent-structures/advantages-of-projection-to-latent-structures.rst
+msgid ""
+"Two block diagrams. Multiple linear regression: the N by K matrix X leads, by MLR, to the N by 1 "
+"vector y. Principal component regression: X leads, by PCA, to the N by A score matrix T, which "
+"leads, by MLR, to y."
+msgstr ""
+"Dois diagramas de blocos. Regressão linear múltipla: a matriz X, N por K, leva, por MLR, ao vetor "
+"y, N por 1. Regressão por componentes principais: X leva, por PCA, à matriz de escores T, N por A,"
+" que leva, por MLR, a y."
+
+#: latent-variable-modelling/projection-to-latent-structures/advantages-of-projection-to-latent-structures.rst
+msgid ""
+"In other words, we replace the :math:`N \\times K` matrix of raw data with a smaller :math:`N "
+"\\times A` matrix of data that summarizes the original |X| matrix. Then we relate these scores to "
+"the |y| variable. Mathematically it is a two-step process:"
+msgstr ""
+"Em outras palavras, substituímos a matriz :math:`N \\times K` de dados brutos por uma matriz de "
+"dados menor, :math:`N \\times A`, que resume a matriz |X| original. Em seguida, relacionamos esses"
+" escores com a variável |y|. Matematicamente, é um processo em duas etapas:"
+
+#: latent-variable-modelling/projection-to-latent-structures/advantages-of-projection-to-latent-structures.rst
+msgid "The PLS model goes a bit further and introduces some additional advantages over PCR:"
+msgstr ""
+"O modelo de PLS vai um pouco mais longe e traz algumas vantagens adicionais em relação à PCR:"
+
+#: latent-variable-modelling/projection-to-latent-structures/advantages-of-projection-to-latent-structures.rst
+msgid ""
+"A single PLS model can be built for multiple, correlated |Y| variables. The PLS model uses all the"
+" |Y|-variables, and the correlation among them, to find its components; in PCR the components are "
+"found from |X| alone, and only the regression on the scores is repeated for each column in |Y|."
+msgstr ""
+"Um único modelo de PLS pode ser construído para várias variáveis |Y| correlacionadas. O modelo de "
+"PLS usa todas as variáveis |Y|, e a correlação entre elas, para encontrar os seus componentes; na "
+"PCR, os componentes são encontrados apenas a partir de |X|, e somente a regressão sobre os escores"
+" é repetida para cada coluna de |Y|."
+
+#: latent-variable-modelling/projection-to-latent-structures/advantages-of-projection-to-latent-structures.rst
+msgid ""
+"Like PCR, the PLS model assumes that there is error in |X|; it also models |Y| with a residual of "
+"its own."
+msgstr ""
+"Assim como a PCR, o modelo de PLS supõe que há erro em |X|; ele também modela |Y| com um resíduo "
+"próprio."
+
+#: latent-variable-modelling/projection-to-latent-structures/advantages-of-projection-to-latent-structures.rst
+msgid ""
+"PLS is more efficient than PCR in two ways: with PCR, one or more of the score columns in |T| may "
+"only have a small correlation with |Y|, so these scores are needlessly calculated. Or as is more "
+"common, we have to extract many PCA components, going beyond the level of what would normally be "
+"calculated (essentially over fitting the PCA model), in order to capture sufficient predictive "
+"columns in |T|. This augments the size of the PCR model, and makes interpretation harder, which is"
+" already strained by the two-step modelling required for PCR."
+msgstr ""
+"A PLS é mais eficiente que a PCR em dois aspectos. Na PCR, uma ou mais das colunas de escores em "
+"|T| podem ter apenas uma pequena correlação com |Y|, de modo que esses escores são calculados "
+"desnecessariamente. Ou, como é mais comum, temos de extrair muitos componentes da PCA, além do "
+"nível que normalmente seria calculado (essencialmente, um sobreajuste do modelo de PCA), para "
+"captar colunas preditivas suficientes em |T|. Isso aumenta o tamanho do modelo de PCR e dificulta "
+"a interpretação, já prejudicada pela modelagem em duas etapas que a PCR exige."
+
+#: latent-variable-modelling/projection-to-latent-structures/advantages-of-projection-to-latent-structures.rst
+msgid ""
+"Similar to PCA, the basis for PCR, we have that PLS also extracts sequential components, but it "
+"does so using the data in both |X| *and* |Y|. So it can be seen to be very similar to PCR, but "
+"that it calculates the model in one go. From the last point just mentioned, it is not surprising "
+"that PLS often requires fewer components than PCR to achieve the same level of prediction."
+msgstr ""
+"Assim como a PCA, que é a base da PCR, a PLS também extrai componentes em sequência, mas o faz "
+"usando os dados de |X| *e* de |Y|. Portanto, ela pode ser vista como muito semelhante à PCR, com a"
+" diferença de que calcula o modelo de uma só vez. Pelo ponto que acabamos de mencionar, não "
+"surpreende que a PLS muitas vezes exija menos componentes que a PCR para atingir o mesmo nível de "
+"predição."
+
+#: latent-variable-modelling/projection-to-latent-structures/advantages-of-projection-to-latent-structures.rst
+msgid ""
+"We will get into the details shortly, but as a starting approximation, you can visualize PLS as a "
+"method that extracts a single set of scores, |T|, from both |X| and |Y| simultaneously."
+msgstr ""
+"Entraremos nos detalhes em breve, mas, como aproximação inicial, você pode imaginar a PLS como um "
+"método que extrai um único conjunto de escores, |T|, de |X| e |Y| simultaneamente."
+
+#: latent-variable-modelling/projection-to-latent-structures/advantages-of-projection-to-latent-structures.rst
+msgid ""
+"The blocks of a PLS model. On the left: X, with N rows and K columns; its scores T, with N rows "
+"and A columns; and its weights W', with A rows and K columns. On the right: Y, with N rows and M "
+"columns; its scores U, with N rows and A columns; and its weights C', with A rows and M columns."
+msgstr ""
+"Os blocos de um modelo de PLS. À esquerda: X, com N linhas e K colunas; os seus escores T, com N "
+"linhas e A colunas; e os seus pesos W', com A linhas e K colunas. À direita: Y, com N linhas e M "
+"colunas; os seus escores U, com N linhas e A colunas; e os seus pesos C', com A linhas e M "
+"colunas."
+
+#: latent-variable-modelling/projection-to-latent-structures/advantages-of-projection-to-latent-structures.rst
+msgid ""
+"From an engineering point of view this is quite a satisfying interpretation. After all, the "
+"variables we chose to be in |X| and in |Y| come from the same system. That system is driven (moved"
+" around) by the *same underlying latent variables*."
+msgstr ""
+"Do ponto de vista da engenharia, essa é uma interpretação bastante satisfatória. Afinal, as "
+"variáveis que escolhemos colocar em |X| e em |Y| vêm do mesmo sistema. Esse sistema é conduzido "
+"(movimentado) pelas *mesmas variáveis latentes subjacentes*."

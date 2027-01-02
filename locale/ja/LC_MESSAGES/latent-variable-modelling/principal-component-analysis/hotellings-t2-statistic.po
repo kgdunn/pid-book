@@ -1,0 +1,277 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
+msgid "Hotelling's T²"
+msgstr "ホテリングの T²"
+
+#: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
+msgid ""
+"The final quantity from a PCA model that we need to consider is called Hotelling's |T2| value. "
+"Some PCA models will have many components, :math:`A`, so an initial screening of these components "
+"using score scatterplots will require reviewing :math:`A(A-1)/2` scatterplots. The |T2| value for "
+"the :math:`i^\\text{th}` observation is defined as:"
+msgstr ""
+"PCA モデルについて考えておくべき最後の量は、ホテリングの |T2| と呼ばれる値です。PCA モデルの中には成分の数 :math:`A` "
+"が多いものがあり、スコアの散布図を使ってこれらの成分を最初に調べるには、\\ :math:`A(A-1)/2` 枚の散布図を見る必要があります。\\ :math:`i^\\text{th}` "
+"番目の観測の |T2| の値は、次のように定義されます。"
+
+#: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
+msgid ""
+"where the :math:`s_a^2` values are constants: :math:`s_a^2` is the variance of the "
+":math:`a^\\text{th}` score, calculated from the :math:`N` observations used to build the model, "
+"with :math:`N-1` in the denominator. The easiest interpretation is that |T2| is a scalar number "
+"that summarizes all the score values. Some other properties regarding |T2|:"
+msgstr ""
+"ここで :math:`s_a^2` の値は定数です。\\ :math:`s_a^2` は :math:`a^\\text{th}` 番目のスコアの分散で、モデルの構築に使った :math:`N` "
+"個の観測から、分母を :math:`N-1` として計算します。最も簡単な解釈は、\\ |T2| はすべてのスコアの値を要約した一つのスカラーである、というものです。\\ |T2| "
+"には、ほかに次のような性質があります。"
+
+#: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
+msgid "It is a positive number, greater than or equal to zero."
+msgstr "ゼロ以上の正の数です。"
+
+#: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
+msgid ""
+"It is a squared distance, measured within the (hyper)plane from its center to the projection of "
+"the observation, with each score first divided by its standard deviation, so that every component "
+"counts equally."
+msgstr "（超）平面の中で、その中心から観測の射影までを測った二乗距離です。各スコアをあらかじめその標準偏差で割るので、どの成分も同じ重みで数えられます。"
+
+#: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
+msgid ""
+"An observation that projects onto the model's center (usually the observation where every value is"
+" at the mean), has :math:`T^2 = 0`."
+msgstr "モデルの中心に射影される観測（通常は、すべての値が平均にある観測）では、\\ :math:`T^2 = 0` です。"
+
+#: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
+msgid ""
+"The limit for |T2| depends on which observations it judges. Below the 95% limit we expect, under "
+"normal conditions, to find 95% of the observations. For a model built from :math:`N` observations "
+"with :math:`A` components, the 95% limit for a new observation, one not used to build the model, "
+"comes from the :math:`F`-distribution:"
+msgstr ""
+"|T2| の限界は、どの観測を判定するかによって異なります。通常の条件では、観測の 95% が 95% 限界を下回ると予想されます。\\ :math:`N` 個の観測から構築した、\\ "
+":math:`A` 個の成分をもつモデルの場合、新しい観測、つまりモデルの構築に使っていない観測に対する 95% 限界は、\\ :math:`F` 分布から得られます。"
+
+#: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
+msgid ""
+"where :math:`F_{0.95}(A, N-A)` is the 95th percentile of the :math:`F`-distribution with :math:`A`"
+" and :math:`N-A` degrees of freedom. The 95% limit for one of the :math:`N` observations used to "
+"build the model comes from the beta distribution, and is smaller:"
+msgstr ""
+"ここで :math:`F_{0.95}(A, N-A)` は、自由度が :math:`A` と :math:`N-A` の :math:`F` 分布の 95 "
+"パーセンタイルです。モデルの構築に使った :math:`N` 個の観測の一つに対する 95% 限界は、ベータ分布から得られ、これより小さくなります。"
+
+#: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
+msgid ""
+"where :math:`B_{0.95}(a, b)` is the 95th percentile of the beta distribution with shape parameters"
+" :math:`a` and :math:`b`. Tracy, Young and Mason give both in \"Multivariate control charts for "
+"individual observations\", *Journal of Quality Technology*, **24** (2), 88-95, 1992. The section "
+"on :ref:`why a new observation needs a wider limit <LVM-Hotellings-T2-judged-rows>` explains the "
+"difference. The 460 tablets in the figure below were used to build the model, so they are drawn "
+"against the beta limit, at 95% and at 99%. The model has three components, so |T2| and both limits"
+" in the figure are for :math:`A=3`."
+msgstr ""
+"ここで :math:`B_{0.95}(a, b)` は、形状パラメーターが :math:`a` と :math:`b` のベータ分布の 95 "
+"パーセンタイルです。Tracy、Young、Mason は、次の論文でこの両方を示しています。\"Multivariate control charts for individual "
+"observations\", *Journal of Quality Technology*, **24** (2), 88-95, 1992。両者の違いは、\\ "
+":ref:`新しい観測にはなぜより広い限界が必要か <LVM-Hotellings-T2-judged-rows>`\\ の節で説明します。下の図の 460 "
+"個の錠剤はモデルの構築に使ったものなので、ベータ分布による 95% と 99% の限界とともに描いています。このモデルには三つの成分があるので、図の |T2| と二つの限界は、どちらも "
+":math:`A=3` に対するものです。"
+
+#: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
+msgid "Hotelling's T-squared per tablet against the 95% and 99% limits"
+msgstr "各錠剤のホテリングの T² と、95% および 99% の限界"
+
+#: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
+msgid ""
+"It is useful to consider the case when :math:`A=2`, and fix the |T2| value at its 95% limit, for "
+"example, call that :math:`T^2_{A=2, 0.95}`. Using the definition for |T2|:"
+msgstr ""
+":math:`A=2` の場合を考え、\\ |T2| の値をたとえば 95% 限界に固定してみると役に立ちます。この値を :math:`T^2_{A=2, 0.95}` と呼びます。\\ |T2|"
+" の定義を使うと、次のようになります。"
+
+#: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
+msgid ""
+"On a scatterplot of :math:`t_1` vs :math:`t_2` for all observations, this would be the equation of"
+" an ellipse, centered at the origin. You will often see this ellipse shown on :math:`t_a` vs "
+":math:`t_b` scatterplots of the scores. For a model with two components, points inside this "
+"elliptical region are below the 95% limit for |T2|. For a model with more components, the ellipse "
+"judges only the two scores that are plotted."
+msgstr ""
+"すべての観測について :math:`t_1` と :math:`t_2` の散布図を描くと、これは原点を中心とする楕円の方程式になります。スコアの :math:`t_a` と "
+":math:`t_b` の散布図には、この楕円がよく描かれています。成分が二つのモデルでは、この楕円の領域の内側にある点は、\\ |T2| の 95% "
+"限界を下回っています。成分がそれより多いモデルでは、楕円が判定するのは、図に描かれた二つのスコアだけです。"
+
+#: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
+msgid ""
+"The same principle holds for :math:`A>2`, except the ellipse becomes an ellipsoid (think of a "
+"rugby-ball shaped object for :math:`A=3`). The general interpretation is that if a point is within"
+" this ellipsoid, then it is also below the |T2| limit, if |T2| were to be plotted on a line."
+msgstr ""
+"同じ原理は :math:`A>2` の場合にも成り立ちますが、楕円は楕円体になります（\\ :math:`A=3` "
+"の場合は、ラグビーボールの形をした物体を思い浮かべてください）。一般的な解釈は次のとおりです。ある点がこの楕円体の内側にあれば、\\ |T2| を折れ線でプロットしたときにも、\\ |T2| "
+"の限界を下回ります。"
+
+#: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
+msgid "Score plot of the tablet spectra with the 95% and 99% T-squared ellipses for two components"
+msgstr "錠剤のスペクトルのスコアプロットと、二つの成分に対する 95% および 99% の T² の楕円"
+
+#: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
+msgid "Why a new observation needs a wider T² limit"
+msgstr "新しい観測にはなぜより広い T² の限界が必要か"
+
+#: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
+msgid ""
+"A new observation needs a wider |T2| limit than an observation used to build the model, because "
+"the :math:`N` observations that build the model also set the centre and the spread that |T2| is "
+"measured against. Each of them takes part in both estimates, and a new observation takes part in "
+"neither."
+msgstr ""
+"新しい観測には、モデルの構築に使った観測よりも広い |T2| の限界が必要です。モデルを構築する :math:`N` 個の観測は、\\ |T2| "
+"を測る基準となる中心と広がりも決めているからです。これらの観測はそれぞれ両方の推定に加わっていますが、新しい観測はどちらにも加わっていません。"
+
+#: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
+msgid ""
+"**The centre.** The model's centre is the average of the :math:`N` observations, so the variance "
+"of an observation's deviation from it is :math:`\\sigma^2(N-1)/N` for one of them, and "
+":math:`\\sigma^2(N+1)/N` for a new one."
+msgstr ""
+"**中心。**\\ モデルの中心は :math:`N` 個の観測の平均です。そのため、中心からの観測の偏差の分散は、そのうちの一つの観測については "
+":math:`\\sigma^2(N-1)/N`\\ 、新しい観測については :math:`\\sigma^2(N+1)/N` です。"
+
+#: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
+msgid ""
+"**The spread.** The score variances :math:`s_a^2` are estimated from the same :math:`N` "
+"observations, so an observation far out along a component raises that component's variance, which "
+"pulls its own |T2| back."
+msgstr ""
+"**広がり。**\\ スコアの分散 :math:`s_a^2` は、同じ :math:`N` "
+"個の観測から推定します。そのため、ある成分に沿って遠く離れた観測は、その成分の分散を大きくし、その結果、自分自身の |T2| を引き下げます。"
+
+#: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
+msgid ""
+"As a result, the |T2| of an observation used to build the model can never exceed "
+":math:`(N-1)^2/N`, and it follows the scaled beta distribution. Nothing bounds the |T2| of a new "
+"observation, which follows the heavier tail of the :math:`F`-distribution. For the two limits to "
+"flag the same 5% of observations, the limit for a new observation has to be the larger one."
+msgstr ""
+"その結果、モデルの構築に使った観測の |T2| は :math:`(N-1)^2/N` を超えることがなく、スケーリングしたベータ分布に従います。新しい観測の |T2| "
+"には上界がなく、より裾の重い :math:`F` 分布に従います。二つの限界がどちらも観測の 5% を検出するためには、新しい観測に対する限界のほうが大きくなければなりません。"
+
+#: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
+msgid ""
+"For a model of :math:`N = 10` observations with :math:`A = 2` components, no observation used to "
+"build it can have a |T2| above :math:`9^2/10 = 8.1`. The 95% limit for those observations is 4.66,"
+" and for a new observation it is 11.04."
+msgstr ""
+":math:`N = 10` 個の観測から構築した、\\ :math:`A = 2` 個の成分をもつモデルでは、構築に使った観測の |T2| が :math:`9^2/10 = 8.1` "
+"を超えることはありません。95% 限界は、これらの観測に対しては 4.66、新しい観測に対しては 11.04 です。"
+
+#: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
+msgid ""
+"A third limit, :math:`A(N-1)/(N-A) \\, F_{0.95}(A, N-A)`, is often drawn for the observations used"
+" to build the model. It is the limit for an observation measured against a known centre and a "
+"spread estimated from other observations, so it lies close to the limit for a new observation: "
+"10.03 for the model of 10 observations. That is more than 8.1, the largest |T2| any of those 10 "
+"observations can have, so this limit can never flag one of them."
+msgstr ""
+"モデルの構築に使った観測に対して、第三の限界 :math:`A(N-1)/(N-A) \\, F_{0.95}(A, N-A)` "
+"もよく描かれます。これは、既知の中心と、ほかの観測から推定した広がりを基準にして測る観測に対する限界です。そのため、新しい観測に対する限界に近い値になり、10 個の観測によるモデルでは 10.03"
+" です。これは、その 10 個の観測のどれかが取りうる最大の |T2| である 8.1 より大きいので、この限界がそれらの観測を検出することは決してありません。"
+
+#: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
+msgid ""
+"The code below computes the three 95% limits, and the largest |T2| of an observation used to build"
+" the model, for three model sizes:"
+msgstr "次のコードは、三つのモデルの大きさについて、三つの 95% 限界と、モデルの構築に使った観測の最大の |T2| を計算します。"
+
+#: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
+msgid ""
+"The 95% limits for |T2|, and the largest |T2| that an observation used to build the model can "
+"have."
+msgstr "|T2| の 95% 限界と、モデルの構築に使った観測が取りうる最大の |T2|\\ 。"
+
+#: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
+msgid "Model"
+msgstr "モデル"
+
+#: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
+msgid "Observation used to build the model (beta)"
+msgstr "モデルの構築に使った観測（ベータ分布）"
+
+#: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
+msgid "New observation (:math:`F`)"
+msgstr "新しい観測（\\ :math:`F` 分布）"
+
+#: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
+msgid "Largest |T2| of an observation used to build the model"
+msgstr "モデルの構築に使った観測の最大の |T2|"
+
+#: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
+msgid ""
+"Drawn against :math:`N` for :math:`A = 2`, the three limits show where the third one falls below "
+"the largest |T2| an observation used to build the model can have:"
+msgstr ""
+":math:`A = 2` の場合について、\\ :math:`N` を横軸にして三つの限界を描くと、モデルの構築に使った観測が取りうる最大の |T2| "
+"を、第三の限界がどこで下回るかが分かります。"
+
+#: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
+msgid ""
+"The three 95% limits for T-squared with two components, against the number of observations from 4 "
+"to 30, with the largest T-squared an observation used to build the model can have; the middle "
+"limit lies above that bound up to 11 observations."
+msgstr ""
+"成分が二つの場合の T² の三つの 95% 限界を、4 から 30 までの観測の数に対して描いた図。モデルの構築に使った観測が取りうる最大の T² も示しています。観測の数が 11 "
+"までは、中間の限界がこの上界より上にあります。"
+
+#: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
+msgid ""
+"The three 95% limits for |T2| of a two-component model, against the number of observations "
+":math:`N` used to build it, with the largest |T2| one of those observations can have (dotted). Up "
+"to :math:`N = 11` the :math:`A(N-1)/(N-A) \\, F` limit lies above that bound, so it cannot flag "
+"any of them. As :math:`N` grows, the three limits approach each other."
+msgstr ""
+"成分が二つのモデルの |T2| に対する三つの 95% 限界を、モデルの構築に使った観測の数 :math:`N` に対して描いた図。その観測の一つが取りうる最大の |T2| "
+"も示しています（点線）。\\ :math:`N = 11` までは、\\ :math:`A(N-1)/(N-A) \\, F` の限界がこの上界より上にあるため、どの観測も検出できません。\\ "
+":math:`N` が大きくなるにつれて、三つの限界は互いに近づきます。"
+
+#: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
+msgid ""
+"The beta and :math:`F` limits are exact when the :math:`A` scores are a fixed set of normally "
+"distributed variables. The scores of a PCA or PLS model are not fixed: the loadings that define "
+"them are calculated from the same :math:`N` observations. For these scores both limits are "
+"approximations, which improve as :math:`N` grows, and the beta limit still respects the bound "
+":math:`(N-1)^2/N`. The components are chosen to have the largest variance among the :math:`N` "
+"observations, so :math:`s_a^2` overstates the variance a new observation has along them, and the "
+":math:`F` limit for a new observation is somewhat too wide when :math:`N` is small."
+msgstr ""
+"ベータ分布と :math:`F` 分布による限界が正確に成り立つのは、\\ :math:`A` 個のスコアが、正規分布に従う固定された変数の組である場合です。PCA や PLS "
+"のモデルのスコアは固定されていません。スコアを定義するローディングは、同じ :math:`N` 個の観測から計算されるからです。これらのスコアに対しては、どちらの限界も近似であり、\\ "
+":math:`N` が大きくなるほど近似が良くなります。その場合も、ベータ分布による限界は上界 :math:`(N-1)^2/N` を超えません。成分は、\\ :math:`N` "
+"個の観測の中での分散が最大になるように選ばれるため、\\ :math:`s_a^2` は、新しい観測がその成分に沿ってもつ分散を過大に評価します。そのため、\\ :math:`N` "
+"が小さいときには、新しい観測に対する :math:`F` 分布の限界はやや広すぎます。"
+
+#: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
+msgid ""
+"In ``process_improve``, every function that returns or draws a |T2| limit "
+"(``hotellings_t2_limit``, ``ellipse_coordinates``, ``score_plot``, ``t2_plot`` and "
+"``detect_outliers``) takes the argument ``judged_rows``, which says which observations the limit "
+"judges. ``judged_rows=\"fitted\"`` gives the beta limit, for the observations the model was fitted"
+" to, such as the points of a score plot or the values in ``hotellings_t2_``. "
+"``judged_rows=\"new\"`` gives the :math:`F` limit, for observations the model was not fitted to, "
+"such as those projected with ``diagnose``. Every example in this book passes one of the two."
+msgstr ""
+"``process_improve`` では、\\ |T2| の限界を返す、または描く関数（\\ ``hotellings_t2_limit``\\ 、\\ "
+"``ellipse_coordinates``\\ 、\\ ``score_plot``\\ 、\\ ``t2_plot``\\ 、\\ ``detect_outliers``\\ "
+"）はすべて、引数 ``judged_rows`` を受け取ります。この引数は、限界がどの観測を判定するのかを指定します。\\ ``judged_rows=\"fitted\"`` "
+"はベータ分布の限界を返します。これは、スコアプロットの点や ``hotellings_t2_`` の値のように、モデルの当てはめに使った観測に対するものです。\\ "
+"``judged_rows=\"new\"`` は :math:`F` 分布の限界を返します。これは、\\ ``diagnose`` "
+"で射影した観測のように、モデルの当てはめに使っていない観測に対するものです。本書のすべての例では、この二つのどちらかを渡しています。"

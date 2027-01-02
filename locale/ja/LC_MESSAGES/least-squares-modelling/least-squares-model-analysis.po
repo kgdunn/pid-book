@@ -1,0 +1,1726 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "Least squares model analysis"
+msgstr "最小二乗モデルの分析"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"Once we have fitted the |b0| and |b1| terms using the data and the equations from :ref:`the prior "
+"section <LS_eqn_define-2-LS-b0-b1-result>`, it is of interest to know how well the model "
+"performed. That is what this section is about. In particular:"
+msgstr ""
+"データと\\ :ref:`前の節 <LS_eqn_define-2-LS-b0-b1-result>`\\ の式を使って |b0| と |b1| "
+"の項を当てはめたら、次に知りたいのは、モデルの性能がどの程度かということです。この節ではそれを扱います。具体的には次のとおりです。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "Analysis of variance: breaking down the data's variability into components"
+msgstr "分散分析：データのばらつきを成分に分ける"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "Confidence intervals for the model parameters, :math:`\\beta_0` and :math:`\\beta_1`"
+msgstr "モデルのパラメーター :math:`\\beta_0` と :math:`\\beta_1` の信頼区間"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "Prediction error estimates for the :math:`y`-variable"
+msgstr "変数 :math:`y` の予測誤差の推定値"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "We will also take a look at the interpretation of the software output."
+msgstr "ソフトウェアの出力の読み方も見ていきます。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"For the second and third parts, and for the p-value attached to the F-statistic in the first, we "
+"need to make a few assumptions about the data, and if the data follow those assumptions, then we "
+"can derive confidence intervals for the model parameters and prediction intervals for the "
+":math:`y`-variable."
+msgstr ""
+"二つ目と三つ目の部分、そして一つ目の部分で F 統計量に付いている p "
+"値については、データについていくつかの仮定を置く必要があります。データがその仮定を満たしていれば、モデルのパラメーターの信頼区間と、変数 :math:`y` の予測区間を導くことができます。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "The variance breakdown"
+msgstr "分散の分解"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"Recall that :ref:`variability <univariate-about-variability>` is what makes our data interesting. "
+"Without variance (i.e. just flat lines) we would have nothing to do. The :index:`analysis of "
+"variance` is just a tool to show how much variability in the :math:`y`-variable is explained by:"
+msgstr ""
+"データを興味深いものにしているのは\\ :ref:`ばらつき <univariate-about-variability>`\\ "
+"であることを思い出してください。分散がなければ（つまり平らな線だけであれば）、何もすることがありません。\\ :index:`分散分析 <analysis of variance>`\\ は、変数"
+" :math:`y` のばらつきのどれだけが、次のそれぞれによって説明されるかを示す道具にすぎません。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "Doing nothing (no model: this implies :math:`\\hat{y} = \\overline{y}`)"
+msgstr "何もしない（モデルなし：これは :math:`\\hat{y} = \\overline{y}` を意味する）"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "The model (:math:`\\hat{y}_i = b_0 + b_1 x_i`)"
+msgstr "モデル（\\ :math:`\\hat{y}_i = b_0 + b_1 x_i`\\ ）"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "How much variance is left over in the errors, :math:`e_i`"
+msgstr "誤差 :math:`e_i` に残っている分散の量"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"These components must add up to the total variance we started with. By definition, the variance is"
+" computed about a mean, so the \"doing nothing\" case explains no variance: its prediction is the "
+"mean itself. So the total variance in vector :math:`y` is the sum of the other two components: the"
+" variance captured by the model, and the variance left in the errors. We show this next."
+msgstr ""
+"これらの成分を足し合わせると、最初にあった全体の分散にならなければなりません。定義により、分散は平均の周りで計算されるので、「何もしない」場合は分散をまったく説明しません。その予測は平均そのものだからです。したがって、ベクトル"
+" :math:`y` の全体の分散は、残る二つの成分、すなわちモデルが捉えた分散と、誤差に残った分散の和です。次にこのことを示します。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"Using the accompanying figure, we see that geometrically, at any fixed value of :math:`x_i`, that "
+"any :math:`y` value above or below the least squares line, call it :math:`y_i` and shown with a "
+"circle, must obey the distance relationship:"
+msgstr ""
+"添えた図を使うと、幾何学的に次のことが分かります。固定した任意の値 :math:`x_i` において、最小二乗直線の上または下にある任意の :math:`y` の値（これを :math:`y_i`"
+" と呼び、丸印で示します）は、次の距離の関係を満たさなければなりません。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"In the last step the cross term sums to zero, because :math:`\\sum_i{(\\hat{y}_i e_i)} = 0` and "
+":math:`\\sum_i{e_i} = 0` for a least squares model with an intercept."
+msgstr ""
+"最後の段階で、交差項の和はゼロになります。切片をもつ最小二乗モデルでは、\\ :math:`\\sum_i{(\\hat{y}_i e_i)} = 0` かつ "
+":math:`\\sum_i{e_i} = 0` だからです。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"Geometric breakdown of the distance from y to the mean of y into a model component and a residual "
+"component"
+msgstr "y から y の平均までの距離を、モデルの成分と残差の成分に幾何学的に分解した図"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"The total sum of squares (TSS) measures the total variation in the vector of :math:`y`-data. This "
+"is broken down into two components: the sum of squares due to regression, :math:`\\sum "
+"\\left(\\hat{y}_i - \\overline{y}\\right)^2`, called RegSS, and the sum of squares of the "
+"residuals (RSS), :math:`\\sum e_i^2 = e^T e`."
+msgstr ""
+"全平方和（TSS、\\ *total sum of squares*\\ ）は、\\ :math:`y` のデータのベクトルの全変動を測ります。これは二つの成分に分解されます。回帰による平方和 "
+":math:`\\sum \\left(\\hat{y}_i - \\overline{y}\\right)^2`\\ （RegSS と呼びます）と、残差平方和（RSS）\\ "
+":math:`\\sum e_i^2 = e^T e` です。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"It is convenient to write these sums of squares in table form, called an Analysis of Variance "
+"(:index:`ANOVA`) table:"
+msgstr "これらの平方和は、分散分析（\\ :index:`ANOVA <ANOVA>`\\ ）表と呼ばれる表の形に書くと便利です。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "Type of variance"
+msgstr "分散の種類"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "Distance"
+msgstr "距離"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "Degrees of freedom"
+msgstr "自由度"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "Mean square"
+msgstr "平均平方"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "Regression"
+msgstr "回帰"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ":math:`k-1` (:math:`k=2` in the examples so far)"
+msgstr ":math:`k-1`\\ （これまでの例では :math:`k=2`\\ ）"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "RegSS"
+msgstr "RegSS"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "Error"
+msgstr "誤差"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "Total"
+msgstr "全体"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"Here :math:`k` is the number of parameters estimated in the model, so :math:`k = 2` for the model "
+":math:`\\hat{y}_i = b_0 + b_1 x_i`. The degrees of freedom follow from the distances in the second"
+" column. The total row uses :math:`n-1`, not :math:`n`, because the :math:`n` distances :math:`y_i"
+" - \\overline{y}` are computed from the estimated mean :math:`\\overline{y}`, which removes one "
+"degree of freedom (:ref:`seen earlier <univariate-variance>` when estimating a variance). The "
+"error row uses :math:`n-k`, since :math:`k` parameters were estimated to compute the "
+":math:`\\hat{y}_i`. The regression row gets the difference, :math:`(n-1) - (n-k) = k-1`, which is "
+"the number of predictor terms in the model (one, for a straight line). The degrees of freedom of "
+"the regression and error rows add up to the total row, as do the sums of squares."
+msgstr ""
+"ここで :math:`k` は、モデルで推定するパラメーターの数です。したがって、モデル :math:`\\hat{y}_i = b_0 + b_1 x_i` では :math:`k = 2` "
+"です。自由度は、二列目の距離から決まります。全体の行で :math:`n` ではなく :math:`n-1` を使うのは、\\ :math:`n` 個の距離 :math:`y_i - "
+"\\overline{y}` を、推定した平均 :math:`\\overline{y}` から計算しているため、自由度が一つ減るからです（分散の推定のところで\\ :ref:`すでに見ました "
+"<univariate-variance>`\\ ）。誤差の行で :math:`n-k` を使うのは、\\ :math:`\\hat{y}_i` を計算するために :math:`k` "
+"個のパラメーターを推定したからです。回帰の行は、その差の :math:`(n-1) - (n-k) = k-1` "
+"となり、これはモデルの予測項の数です（直線の場合は一つ）。回帰の行と誤差の行の自由度を足すと全体の行の自由度になり、平方和についても同じです。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "The ratio of the two mean squares in the last column is called the :math:`F`-statistic:"
+msgstr "最後の列の二つの平均平方の比を、\\ :math:`F` 統計量と呼びます。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"It compares the variance explained by the model against the variance left in the residuals. A "
+"value of :math:`F_0` near 1.0 says the model explains about as much per degree of freedom as the "
+"noise; a large :math:`F_0` says the model explains far more than could be expected from noise. "
+"Software packages report this number, together with the two degrees of freedom used to compute it,"
+" and a p-value; we will point it out in the software output :ref:`later in this section <LS-"
+"software-output>`."
+msgstr ""
+"これは、モデルによって説明される分散を、残差に残った分散と比較するものです。\\ :math:`F_0` の値が 1.0 "
+"に近ければ、自由度一つあたりで見て、モデルが説明する量はノイズと同程度です。\\ :math:`F_0` "
+"の値が大きければ、モデルは、ノイズから予想されるよりはるかに多くを説明しています。ソフトウェアは、この値を、その計算に使った二つの自由度と p "
+"値とともに報告します。ソフトウェアの出力のどこにあるかは、\\ :ref:`この節の後のほう <LS-software-output>`\\ で示します。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "Interpreting the standard error"
+msgstr "標準誤差の解釈"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"The term :math:`S_E^2 = \\text{RSS}/(n-k)` is one way of quantifying the model's performance. The "
+"value :math:`S_E = \\sqrt{\\text{RSS}/(n-k)} = \\sqrt{(e^Te)/(n-k)}` is called the "
+":index:`standard error`. It is really just the standard deviation of the error term, accounting "
+"correctly for the degrees of freedom. It carries the units of the |y|-variable, so it can be "
+"compared directly against the accuracy that the application requires."
+msgstr ""
+":math:`S_E^2 = \\text{RSS}/(n-k)` の項は、モデルの性能を数量化する一つの方法です。\\ :math:`S_E = "
+"\\sqrt{\\text{RSS}/(n-k)} = \\sqrt{(e^Te)/(n-k)}` の値を\\ :index:`標準誤差 <standard error>`\\ "
+"と呼びます。これは実のところ、自由度を正しく考慮に入れた、誤差項の標準偏差です。単位は変数 |y| と同じなので、用途が求める正確さと直接比較できます。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"*Example*: Assume we have a model for predicting batch yield in kilograms from |x| = raw material "
+"purity, what does a standard error of 3.4 kg imply?"
+msgstr "**例**\\ ：\\ |x| = 原料の純度から、キログラム単位のバッチの収率を予測するモデルがあるとします。標準誤差が 3.4 kg であることは、何を意味するでしょうか。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"*Answer*: Recall if the assumption of normally distributed errors is correct, then this value of "
+"3.4 kg indicates that about two thirds of the yield prediction errors will lie within :math:`\\pm "
+"3.4` kg, and that 95% of the prediction errors will lie within :math:`\\pm 2 \\times 3.4` kg. We "
+"will quantify the prediction interval more precisely, but the standard error is a good "
+"approximation for the error of |y|."
+msgstr ""
+"**答え**\\ ：誤差が正規分布に従うという仮定が正しければ、この 3.4 kg という値は、収率の予測誤差の約三分の二が :math:`\\pm 3.4` kg の範囲に入り、95% が "
+":math:`\\pm 2 \\times 3.4` kg の範囲に入ることを示しています。予測区間は後でより正確に数量化しますが、標準誤差は |y| の誤差の良い近似です。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "Exercise"
+msgstr "練習問題"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "For two extreme cases:"
+msgstr "次の二つの極端な場合を考えます。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+":math:`y_i = e_i`, i.e. where :math:`b_0 = 0` and :math:`b_1 = 0`. In other words, our :math:`y_i`"
+" measurements are just random noise."
+msgstr ""
+":math:`y_i = e_i`\\ 、すなわち :math:`b_0 = 0` かつ :math:`b_1 = 0` の場合。言い換えると、測定値 :math:`y_i` "
+"はランダムなノイズにすぎません。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+":math:`y_i = b_0 + b_1 x_i + e_i`, for any values of :math:`b_0` and :math:`b_1`, that model fits "
+"the data perfectly, with no residuals."
+msgstr ""
+":math:`y_i = b_0 + b_1 x_i + e_i` で、\\ :math:`b_0` と :math:`b_1` の値は任意とし、モデルがデータに完全に当てはまり、残差がない場合。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "Do the following in the space below:"
+msgstr "下の余白で、次のことをしてください。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "draw a generic plot"
+msgstr "概略の図を描く"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "create an ANOVA table with fake values"
+msgstr "架空の値を使って ANOVA 表を作る"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "write down the value of the ratio :math:`\\dfrac{\\text{RegSS}}{\\text{TSS}}`"
+msgstr "比 :math:`\\dfrac{\\text{RegSS}}{\\text{TSS}}` の値を書く"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"also write down what happens to :math:`F_0 = \\dfrac{\\text{RegSS}/(k-1)}{\\text{RSS}/(n-k)}`, the"
+" ratio of the two mean squares, in each case"
+msgstr "二つの平均平方の比 :math:`F_0 = \\dfrac{\\text{RegSS}/(k-1)}{\\text{RSS}/(n-k)}` が、それぞれの場合にどうなるかも書く"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "From this exercise we learn that:"
+msgstr "この練習問題から、次のことが分かります。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"The null model (:math:`y_i = e_i`) has ratio :math:`\\dfrac{\\text{RegSS}}{\\text{TSS}} = 0` when "
+":math:`b_1` is exactly zero. For measured noise the fitted slope is small but not exactly zero, so"
+" the ratio is small but not zero, about :math:`(k-1)/(n-1)` on average, and :math:`F_0` averages "
+"about 1."
+msgstr ""
+":math:`b_1` がちょうどゼロのとき、ヌルモデル（\\ :math:`y_i = e_i`\\ ）の比は "
+":math:`\\dfrac{\\text{RegSS}}{\\text{TSS}} = 0` "
+"です。実際に測定したノイズでは、当てはめた傾きは小さいものの、ちょうどゼロにはなりません。そのため、この比は小さいもののゼロではなく、平均すると約 :math:`(k-1)/(n-1)` "
+"になり、\\ :math:`F_0` は平均すると約 1 になります。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"Models where the fit is perfect have :math:`\\text{RSS} = 0`, so the ratio "
+":math:`\\dfrac{\\text{RegSS}}{\\text{TSS}} = 1` and :math:`F_0` grows without bound. This ratio is"
+" called :math:`R^2`, and we will see why it is called that next."
+msgstr ""
+"完全に当てはまるモデルでは :math:`\\text{RSS} = 0` なので、比は :math:`\\dfrac{\\text{RegSS}}{\\text{TSS}} = 1` "
+"となり、\\ :math:`F_0` は限りなく大きくなります。この比を :math:`R^2` と呼びます。そう呼ばれる理由は次に示します。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "Derivation of :math:`R^2`"
+msgstr ":math:`R^2` の導出"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"As introduced by example in the previous part, :math:`R^2 = \\dfrac{\\text{RegSS}}{\\text{TSS}} = "
+"\\dfrac{\\sum_i{ \\left(\\hat{y}_i - \\overline{\\mathrm{y}}\\right)^2}}{\\sum_i{ \\left(y_i - "
+"\\overline{\\mathrm{y}}\\right)^2}}`: simply the ratio between the variation we can explain with "
+"the model (RegSS) and the total variation we started off with (TSS). We can also write that "
+":math:`R^2 = 1-\\dfrac{\\text{RSS}}{\\text{TSS}}`, based on the fact that TSS = RegSS + RSS."
+msgstr ""
+"前の部分で例を使って紹介したように、\\ :math:`R^2 = \\dfrac{\\text{RegSS}}{\\text{TSS}} = \\dfrac{\\sum_i{ "
+"\\left(\\hat{y}_i - \\overline{\\mathrm{y}}\\right)^2}}{\\sum_i{ \\left(y_i - "
+"\\overline{\\mathrm{y}}\\right)^2}}` です。これは、モデルで説明できる変動（RegSS）と、最初にあった全変動（TSS）の比にすぎません。TSS = RegSS"
+" + RSS であることから、\\ :math:`R^2 = 1-\\dfrac{\\text{RSS}}{\\text{TSS}}` と書くこともできます。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"From the above ratios it is straightforward to see that if :math:`R^2 = 0`, it requires that "
+":math:`\\hat{y}_i = \\overline{\\mathrm{y}}`: we are predicting just a flat line, the mean of the "
+"|y| data. On the other extreme, an :math:`R^2 = 1` implies that :math:`\\hat{y}_i = y_i`, we have "
+"perfect predictions for every data point."
+msgstr ""
+"上の比から、\\ :math:`R^2 = 0` であれば :math:`\\hat{y}_i = \\overline{\\mathrm{y}}` "
+"でなければならないことがすぐに分かります。つまり、平らな線、すなわち |y| のデータの平均を予測しているだけです。もう一方の極端な場合、\\ :math:`R^2 = 1` は "
+":math:`\\hat{y}_i = y_i` を意味し、すべてのデータ点を完全に予測できています。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"The nomenclature :math:`R^2` comes from the fact that, for a model with a single |x|-variable, it "
+"is the square of the correlation between |x| and |y|. (In the general case, with several "
+"|x|-variables, :math:`R^2` is the square of the correlation between |y| and :math:`\\hat{y}`.) "
+"Recall from the :ref:`correlation section <LS_correlation>` that"
+msgstr ""
+":math:`R^2` という名前は、変数 |x| が一つのモデルでは、\\ |x| と |y| の相関係数の二乗になることに由来します。（変数 |x| が複数ある一般の場合には、\\ "
+":math:`R^2` は |y| と :math:`\\hat{y}` の相関係数の二乗です。）\\ :ref:`相関の節 <LS_correlation>`\\ "
+"で見た、次の式を思い出してください。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"and can range in value from :math:`-1` to :math:`+1`. The :math:`R^2` ranges from 0 to +1, and is "
+"the square of :math:`r(x,y)`. :math:`R^2` is just a way to tell how far we are between predicting "
+"a flat line (no variation) and the extreme of being able to predict the model building data, "
+":math:`y_i`, exactly."
+msgstr ""
+"この値は :math:`-1` から :math:`+1` までの範囲をとります。\\ :math:`R^2` は 0 から +1 までの範囲をとり、\\ :math:`r(x,y)` "
+"の二乗です。\\ :math:`R^2` は、平らな線（変動なし）を予測する場合と、モデルの構築に使ったデータ :math:`y_i` "
+"を正確に予測できる場合という両極端の間の、どこにいるかを示すものにすぎません。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"The :math:`R^2` value is likely well known to anyone that has encountered least squares before. It"
+" is most widely used as an answer to the question \"*how good is my model*\". You have likely said"
+" or heard something like this before:"
+msgstr ""
+":math:`R^2` の値は、最小二乗法に触れたことのある人ならおそらく誰でも知っているでしょう。最もよく使われるのは、「\\ **このモデルはどれだけ良いのか**\\ "
+"」という問いへの答えとしてです。次のような言葉を、言ったり聞いたりしたことがあるはずです。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "\"the :math:`R^2` value is really high, 90%, so this is a good model\"."
+msgstr "「\\ :math:`R^2` の値は 90% と非常に高いので、これは良いモデルだ。」"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "\"Wow, that's a really low :math:`R^2`, this model can't be right - it's no good\"."
+msgstr "「この :math:`R^2` はとても低い。このモデルが正しいはずはない。役に立たない。」"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"The next two subsections take that question apart: first what the :math:`R^2` value is measuring, "
+"and then which quantity answers the question you actually had in mind."
+msgstr "続く二つの小節では、この問いを分けて考えます。最初に :math:`R^2` の値が何を測っているのかを、次に、本当に知りたかった問いに答えるのはどの量なのかを説明します。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "Two properties of :math:`R^2`"
+msgstr ":math:`R^2` の二つの性質"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"Two properties of :math:`R^2` mark out what it can and cannot report on. Both are for the "
+"straight-line model with an intercept, :math:`\\hat{y}_i = b_0 + b_1 x_i`, fitted by least "
+"squares."
+msgstr ""
+":math:`R^2` の二つの性質から、この値が何を示すことができ、何を示すことができないかが分かります。どちらも、最小二乗法で当てはめた、切片をもつ直線モデル "
+":math:`\\hat{y}_i = b_0 + b_1 x_i` についてのものです。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"**The value is unchanged when the roles of the two variables are swapped.** Both the numerator and"
+" the denominator of :math:`r(x,y)` are symmetric in the two variables, so regressing |y| on |x| "
+"and regressing |x| on |y| return the same :math:`R^2`, even though the two models have different "
+"slopes and intercepts. Using the :ref:`11-point example <LS-class-example>` from this section:"
+msgstr ""
+"**二つの変数の役割を入れ替えても、値は変わりません。**\\ :math:`r(x,y)` の分子と分母は、どちらも二つの変数について対称です。したがって、\\ |y| を |x| "
+"に回帰しても、\\ |x| を |y| に回帰しても、二つのモデルの傾きと切片は異なるのに、同じ :math:`R^2` が得られます。この節の\\ :ref:`11 点の例 <LS-class-"
+"example>`\\ を使うと、次のようになります。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"Drawing both lines on the same axes, :ref:`in the figure below <LS_R2_symmetry_figure>`, shows "
+"what the two models are doing differently. Each minimizes a different set of distances: vertical "
+"distances to the line when predicting |y| from |x|, and horizontal distances when predicting |x| "
+"from |y|. Both lines pass through :math:`(\\overline{x}, \\overline{y})`, and both report "
+":math:`R^2 = 0.6665`."
+msgstr ""
+"両方の直線を同じ軸の上に描くと（\\ :ref:`下の図 <LS_R2_symmetry_figure>`\\ "
+"）、二つのモデルの違いが分かります。それぞれが、異なる距離の組を最小にしています。\\ |x| から |y| を予測するときは直線までの縦方向の距離、\\ |y| から |x| "
+"を予測するときは横方向の距離です。どちらの直線も :math:`(\\overline{x}, \\overline{y})` を通り、どちらも :math:`R^2 = 0.6665` "
+"を報告します。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "Two least squares lines on one scatter plot, both reporting the same R-squared"
+msgstr "一つの散布図に描いた二本の最小二乗直線。どちらも同じ R² を報告する"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"The 11-point example with both least squares lines drawn. The solid line predicts |y| from |x| and"
+" minimizes the vertical distances; the dashed line predicts |x| from |y| and minimizes the "
+"horizontal ones. The slopes are 0.500 and 0.750 (the second rewritten in these axes), and both "
+"models report :math:`R^2 = 0.6665`."
+msgstr ""
+"11 点の例に、両方の最小二乗直線を描いたもの。実線は |x| から |y| を予測し、縦方向の距離を最小にする。破線は |y| から |x| を予測し、横方向の距離を最小にする。傾きは "
+"0.500 と 0.750（二つ目はこの図の軸に合わせて書き直した値）で、どちらのモデルも :math:`R^2 = 0.6665` を報告する。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"**The value can be calculated before the model is fitted.** The last line of that code shows it: "
+":math:`R^2 = r(x,y)^2`, and the correlation is computed from the raw data columns alone. It does "
+"not require the slope, the intercept, or the residuals. This is not a coincidence of these "
+"particular numbers; it is what :math:`r(x,y)`, and therefore :math:`R^2`, is defined to measure: "
+"the strength of the *linear association* between two sequences of numbers."
+msgstr ""
+"**モデルを当てはめる前に、値を計算できます。**\\ 上のコードの最後の行がこれを示しています。\\ :math:`R^2 = r(x,y)^2` "
+"であり、相関係数は生データの列だけから計算されます。傾きも、切片も、残差も必要ありません。これは、この例の数値でたまたまそうなったのではありません。\\ :math:`r(x,y)` "
+"が、したがって :math:`R^2` が、定義によって測っているもの、すなわち二つの数の列の間の\\ **線形の関連**\\ の強さなのです。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "Two boundaries on that second property are worth stating:"
+msgstr "二つ目の性質については、二つの限界を述べておく必要があります。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"With more than one |x|-variable, :math:`R^2` is the square of the correlation between |y| and "
+":math:`\\hat{y}`, so the model does have to be fitted first."
+msgstr "変数 |x| が二つ以上ある場合、\\ :math:`R^2` は |y| と :math:`\\hat{y}` の相関係数の二乗なので、先にモデルを当てはめる必要があります。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"The two expressions :math:`\\text{RegSS}/\\text{TSS}` and :math:`1 - \\text{RSS}/\\text{TSS}` "
+"agree only for a least squares fit with an intercept, evaluated on the same data used to fit it. "
+"Applied to new data the second expression is the one that is reported, and it can fall below zero:"
+" that happens when the model's predictions on the new data have larger squared errors than simply "
+"using :math:`\\overline{y}` of the new data."
+msgstr ""
+"二つの式 :math:`\\text{RegSS}/\\text{TSS}` と :math:`1 - \\text{RSS}/\\text{TSS}` "
+"が一致するのは、切片をもつ最小二乗の当てはめを、当てはめに使ったのと同じデータで評価した場合だけです。新しいデータに適用する場合に報告されるのは二つ目の式で、この値はゼロより小さくなることがあります。それは、新しいデータに対するモデルの予測の二乗誤差が、単に新しいデータの"
+" :math:`\\overline{y}` を使った場合よりも大きいときに起こります。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"A third property, that :math:`R^2` on the building data cannot decrease when a term is added to "
+"the model, is shown in the :ref:`MLR section <LS_R2_never_decreases>`. It is the reason the "
+":index:`adjusted R-squared <single: adjusted R-squared>` is sometimes reported instead, dividing "
+"each sum of squares by its degrees of freedom:"
+msgstr ""
+"三つ目の性質は、モデルに項を加えても、モデル構築データに対する :math:`R^2` は減ることがないというもので、\\ :ref:`MLR の節 "
+"<LS_R2_never_decreases>`\\ で示します。代わりに\\ :index:`自由度調整済み R² <single: adjusted R-squared>`\\ "
+"が報告されることがあるのは、このためです。これは、それぞれの平方和をその自由度で割ったものです。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"where :math:`k=2` for the case of estimating a model :math:`\\hat{y}_i = b_0 + b_1 x_i`, as there "
+"are 2 parameters."
+msgstr "ここで、モデル :math:`\\hat{y}_i = b_0 + b_1 x_i` を推定する場合は、パラメーターが 2 個あるので :math:`k=2` です。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "Matching the metric to the purpose of the model"
+msgstr "モデルの目的に指標を合わせる"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"There are two common reasons for building a linear model, and each has a metric that reports on it"
+" directly:"
+msgstr "線形モデルを作る理由としてよくあるものは二つあり、それぞれに、直接それを表す指標があります。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"**To learn about the system**, by interpreting the slope or the intercept. Here the "
+":ref:`confidence interval for that coefficient <LS-CI-for-model-parameters>` is the matching "
+"quantity. A rate constant reported as :math:`k = 0.81 \\pm 0.26\\,\\text{s}^{-1}` and the same "
+"rate constant reported as :math:`k = 0.81 \\pm 0.68\\,\\text{s}^{-1}` support quite different "
+"conclusions, and the interval is in units of :math:`\\text{s}^{-1}`, which is what the reactor "
+"design calculation requires."
+msgstr ""
+"**システムについて学ぶこと**\\ 。傾きや切片を解釈することによって学びます。この場合に合う量は、\\ :ref:`その係数の信頼区間 <LS-CI-for-model-"
+"parameters>`\\ です。\\ :math:`k = 0.81 \\pm 0.26\\,\\text{s}^{-1}` と報告された速度定数と、\\ :math:`k = 0.81 "
+"\\pm 0.68\\,\\text{s}^{-1}` と報告された同じ速度定数とでは、裏づけられる結論が大きく異なります。また、この区間の単位は :math:`\\text{s}^{-1}` "
+"であり、これは反応器の設計計算に必要なものです。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"**To predict a new** :math:`y` **value**. Here the matching quantities are the :ref:`standard "
+"error <standard-error-section>`, :math:`S_E`, and the :ref:`prediction interval <LS-prediction-"
+"interval>`. Both are in the units of |y|: a prediction interval states the range, in kilograms or "
+"kPa, in which the next observation is expected to fall, and an :math:`R^2` of 0.78 does not."
+msgstr ""
+"**新しい** :math:`y` **の値を予測すること**\\ 。この場合に合う量は、\\ :ref:`標準誤差 <standard-error-section>` :math:`S_E` "
+"と\\ :ref:`予測区間 <LS-prediction-interval>`\\ です。どちらも単位は |y| と同じです。予測区間は、次の観測が入ると予想される範囲をキログラムや kPa "
+"で示しますが、0.78 という :math:`R^2` は示しません。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"The :math:`S_E` calculated on the building data is a within-sample number. The standard deviation "
+"of the residuals on :ref:`testing data <LS_test_set_predictions_with_sklearn>`, or from cross-"
+"validation when no testing data can be set aside, is the same quantity computed on observations "
+"the model has not seen."
+msgstr ""
+"モデル構築データについて計算した :math:`S_E` は、標本内の値です。\\ :ref:`テストデータ <LS_test_set_predictions_with_sklearn>`\\ "
+"についての残差の標準偏差、またはテストデータを取り分けられない場合に交差検証から得た残差の標準偏差は、同じ量を、モデルがまだ見ていない観測について計算したものです。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"A higher :math:`R^2` does correspond to a narrower confidence interval and a smaller standard "
+"error, and for the single-|x| model the connection is exact. Writing :math:`z = b_1 / S_E(b_1)`, "
+"which carries the sign of the slope, for the ratio reported in the software output, and "
+":math:`s_y` for the standard deviation of the :math:`y`-data:"
+msgstr ""
+":math:`R^2` が高いことは、確かに、信頼区間が狭く標準誤差が小さいことに対応します。\\ |x| が一つのモデルでは、この関係は厳密に成り立ちます。ソフトウェアの出力で報告される比を "
+":math:`z = b_1 / S_E(b_1)`\\ （傾きと同じ符号をもちます）、\\ :math:`y` のデータの標準偏差を :math:`s_y` と書くと、次のようになります。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "where :math:`k = 2` for the straight-line model, so :math:`n-k = 9` in the example below."
+msgstr "ここで、直線モデルでは :math:`k = 2` なので、下の例では :math:`n-k = 9` です。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"Both relationships are *relative*. The first fixes the width of the slope's confidence interval as"
+" a fraction of the slope itself: at :math:`R^2 = 0.6665` and :math:`n = 11` we get :math:`z = "
+"4.24`, and with :math:`c_t = 2.26` the interval half-width is :math:`c_t/z = 53\\%` of "
+":math:`b_1`, matching the :math:`0.233 \\leq \\beta_1 \\leq 0.767` interval calculated in the "
+":ref:`subsection on confidence intervals for the coefficients <LS-CI-for-model-parameters>` below."
+" The second fixes :math:`S_E` as a fraction of the spread of the |y|-data: the same :math:`R^2` "
+"gives a standard error of 0.3 kPa on data with :math:`s_y = 0.5` kPa, and 3 kPa on data with "
+":math:`s_y = 5` kPa. That is why no threshold on :math:`R^2`, agreed ahead of time, can tell you "
+"whether a model is adequate: what counts as an acceptable :math:`S_E` is set by the application, "
+"not by the variance ratio."
+msgstr ""
+"この二つの関係は、どちらも\\ **相対的**\\ なものです。一つ目の関係は、傾きの信頼区間の幅を、傾きそのものに対する割合として定めます。\\ :math:`R^2 = 0.6665`\\ "
+"、\\ :math:`n = 11` のとき :math:`z = 4.24` となり、\\ :math:`c_t = 2.26` とすると、区間の幅の半分は :math:`b_1` の "
+":math:`c_t/z = 53\\%` です。これは、下の\\ :ref:`係数の信頼区間についての小節 <LS-CI-for-model-parameters>`\\ で計算する区間 "
+":math:`0.233 \\leq \\beta_1 \\leq 0.767` と一致します。二つ目の関係は、\\ :math:`S_E` を、\\ |y| "
+"のデータの広がりに対する割合として定めます。同じ :math:`R^2` でも、\\ :math:`s_y = 0.5` kPa のデータでは標準誤差は 0.3 kPa、\\ :math:`s_y"
+" = 5` kPa のデータでは 3 kPa になります。そのため、あらかじめ決めた :math:`R^2` のしきい値では、モデルが十分かどうかを判断できません。許容できる "
+":math:`S_E` を決めるのは用途であって、分散の比ではないのです。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"The :ref:`distillation tower model <LS_residuals_and_R2_with_sklearn>` built later in this section"
+" gives a worked instance: :math:`R^2 = 0.781` with :math:`s_y = 6.25` kPa produces :math:`S_E = "
+"2.94` kPa. Whether a spread of roughly :math:`\\pm 6` kPa on a predicted vapour pressure is usable"
+" is a question about the process, and the 0.781 by itself does not answer it."
+msgstr ""
+"この節の後のほうで作る\\ :ref:`蒸留塔のモデル <LS_residuals_and_R2_with_sklearn>`\\ が、その実例です。\\ :math:`s_y = 6.25` "
+"kPa で :math:`R^2 = 0.781` のとき、\\ :math:`S_E = 2.94` kPa となります。蒸気圧の予測値に約 :math:`\\pm 6` kPa "
+"の広がりがあっても使えるかどうかは、プロセスについての問題であり、0.781 という値だけでは答えられません。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"One further point about the range of the data: :math:`R^2` depends on how widely the |x|-values "
+"were sampled. Collect data over a narrow band of |x|, and the TSS shrinks while the residual "
+"variance stays where it is, so :math:`R^2` drops even though the underlying relationship, the "
+"slope, and :math:`S_E` are unchanged. Two :math:`R^2` values from different data sets are "
+"therefore not comparable, while two :math:`S_E` values, in the units of |y|, are."
+msgstr ""
+"データの範囲について、もう一つ述べておきます。\\ :math:`R^2` は、\\ |x| の値をどれだけ広い範囲で取ったかによって変わります。\\ |x| "
+"の狭い帯の中でデータを集めると、TSS は小さくなりますが、残差の分散はそのままです。そのため、元になる関係、傾き、\\ :math:`S_E` が変わらなくても、\\ :math:`R^2` "
+"は下がります。したがって、異なるデータセットから得た二つの :math:`R^2` の値は比較できませんが、\\ |y| の単位で表した二つの :math:`S_E` の値は比較できます。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"Both effects can be shown together by simulating from a single model, :math:`y = 5 + 1.0 x + e`, "
+"and changing only two things: the size of the error, and how widely |x| was sampled. In the "
+":ref:`four panels below <LS_R2_versus_SE_figure>`, :math:`R^2` runs from 0.60 to 0.97 while the "
+"relationship being estimated never changes."
+msgstr ""
+"一つのモデル :math:`y = 5 + 1.0 x + e` からシミュレーションを行い、誤差の大きさと、\\ |x| "
+"を取る範囲の広さという二つだけを変えると、両方の影響を一緒に示すことができます。\\ :ref:`下の四つの図 <LS_R2_versus_SE_figure>`\\ "
+"では、推定している関係はまったく変わらないのに、\\ :math:`R^2` は 0.60 から 0.97 まで変わります。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"Four panels from the same model, showing R-squared and the standard error moving independently"
+msgstr "同じモデルから得た四つの図。R² と標準誤差が別々に変化することを示す"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"Four data sets simulated from :math:`y = 5 + 1.0 x + e`. The errors are scaled so that the "
+"realised standard error is exactly 1.0 kg in the top row and exactly 2.0 kg in the bottom row, and"
+" the two shaded panels, top right and bottom left, report the same :math:`R^2` of 0.90."
+msgstr ""
+":math:`y = 5 + 1.0 x + e` からシミュレーションで作った四つのデータセット。実際に得られる標準誤差が、上の段ではちょうど 1.0 kg、下の段ではちょうど 2.0 kg "
+"になるように、誤差の大きさを調整してある。右上と左下の、背景に色をつけた二つの図は、同じ 0.90 の :math:`R^2` を報告する。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "There are three comparisons to make in the figure:"
+msgstr "この図では、三つの比較ができます。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"**Along a row**, the prediction error is identical in the two panels while :math:`R^2` changes: "
+"0.97 and 0.90 in the top row, 0.90 and 0.60 in the bottom row. The panels differ only in the range"
+" of |x| that was sampled, so :math:`R^2` has moved with no change in how accurately either model "
+"predicts."
+msgstr ""
+"**横に並んだ図の比較**\\ ：二つの図で予測誤差は同じですが、\\ :math:`R^2` は変わります。上の段では 0.97 と 0.90、下の段では 0.90 と 0.60 "
+"です。二つの図の違いは、\\ |x| を取った範囲だけです。つまり、どちらのモデルも予測の正確さは変わらないのに、\\ :math:`R^2` が動いています。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"**Down a column**, the range of |x| is held the same and the size of the error is what differs: "
+"doubling the error takes :math:`R^2` from 0.97 to 0.90 on the left, and from 0.90 to 0.60 on the "
+"right. This is the comparison in which :math:`R^2` moves for the reason usually attached to it."
+msgstr ""
+"**縦に並んだ図の比較**\\ ：\\ |x| の範囲は同じで、違うのは誤差の大きさです。誤差を二倍にすると、\\ :math:`R^2` は、左では 0.97 から 0.90 に、右では "
+"0.90 から 0.60 に下がります。この比較では、\\ :math:`R^2` は、普通そう考えられているとおりの理由で動いています。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"**Across the two shaded panels**, top right and bottom left, :math:`R^2` is 0.90 in both, and the "
+"prediction error in one is twice that in the other: :math:`S_E` = 1.0 kg against 2.0 kg."
+msgstr ""
+"**背景に色をつけた二つの図の比較**\\ ：右上と左下の図では、\\ :math:`R^2` はどちらも 0.90 ですが、一方の予測誤差はもう一方の二倍です。\\ :math:`S_E` = "
+"1.0 kg に対して 2.0 kg です。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"The slope is recovered in all four panels, between 0.96 and 1.00 kg per unit of |x|. The quantity "
+"to report when the purpose is to learn about the system is unaffected by either change."
+msgstr ""
+"傾きは四つの図のすべてで正しく求められていて、\\ |x| の一単位あたり 0.96 から 1.00 kg "
+"の間にあります。システムについて学ぶことが目的の場合に報告すべき量は、どちらの変更にも影響されません。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"Both of the first two comparisons follow from what the ratio contains. :math:`R^2` is the share of"
+" the variation in |y| that the model accounts for, and the variation in |y| grows as the "
+"|x|-values are spread further apart. There are then two ways to raise it: reduce the error, or "
+"sample |x| over a wider range. Only the first changes what the model can predict. Read this way, "
+":math:`R^2` reports whether the range of |x| was wide enough for the trend to stand out against "
+"the error, which is a question about how the data were collected, rather than reporting how large "
+"the prediction error is."
+msgstr ""
+"最初の二つの比較の結果は、どちらも、この比に何が含まれているかから分かります。\\ :math:`R^2` は、\\ |y| の変動のうちモデルが説明する割合であり、\\ |y| の変動は、\\ "
+"|x| の値が広く散らばるほど大きくなります。したがって、これを高くする方法は二つあります。誤差を減らすことと、\\ |x| "
+"をより広い範囲で取ることです。モデルの予測能力が変わるのは、一つ目の方法だけです。このように見ると、\\ :math:`R^2` が示しているのは、傾向が誤差に対してはっきり見えるほど |x| "
+"の範囲が広かったかどうかです。これはデータの集め方についての問いであり、予測誤差の大きさを示しているのではありません。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"The standard error is not open to that second reading. It is in kilograms here, and it stays at "
+"1.0 kg or 2.0 kg whether |x| was sampled over the full range or over the middle half of it, which "
+"is what makes it comparable between two data sets."
+msgstr ""
+"標準誤差には、このような二つ目の読み方はありません。ここでは単位はキログラムで、\\ |x| を範囲全体で取っても、その中央の半分だけで取っても、1.0 kg または 2.0 kg "
+"のまま変わりません。二つのデータセットの間で比較できるのは、このためです。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"Two consequences follow for practical work. A model built on data from a narrow operating window "
+"will report a low :math:`R^2` even when the measurements are precise, which is a common situation "
+"with routine process data. Widening the range covered by an experiment raises :math:`R^2` on its "
+"own, with no change in the prediction error."
+msgstr ""
+"このことから、実務について二つのことが言えます。狭い運転範囲のデータから作ったモデルは、測定が精密であっても低い :math:`R^2` "
+"を報告します。これは日常のプロセスデータではよくあることです。また、実験で調べる範囲を広げると、予測誤差は変わらなくても、それだけで :math:`R^2` は高くなります。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"This leaves :math:`R^2` with a clear and narrower reading: it reports how strongly |x| and |y| are"
+" linearly associated, on the data in hand. That is a useful thing to know, and it is a different "
+"question from either of the two purposes listed at the start of this subsection. The suitability "
+"of a model for a particular purpose is better assessed by:"
+msgstr ""
+"こうして、\\ :math:`R^2` には、明確で、より限られた読み方が残ります。つまり、手元のデータで |x| と |y| "
+"がどれだけ強く線形に関連しているかを示すということです。これは知っておくと役に立ちますが、この小節の初めに挙げた二つの目的のどちらとも異なる問いです。モデルが特定の目的に適しているかどうかは、次のものによって評価するほうがよいでしょう。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "your engineering judgment: does the *interpretation* of model parameters make sense?"
+msgstr "技術者としての判断：モデルのパラメーターの\\ **解釈**\\ は理にかなっているか。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"the :ref:`confidence intervals for the coefficients <LS-CI-for-model-parameters>`, the "
+":ref:`standard error <standard-error-section>` and the :ref:`prediction interval <LS-prediction-"
+"interval>`,"
+msgstr ""
+":ref:`係数の信頼区間 <LS-CI-for-model-parameters>`\\ 、\\ :ref:`標準誤差 <standard-error-section>`\\ 、\\ "
+":ref:`予測区間 <LS-prediction-interval>`\\ 。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"testing data, or cross-validation tools (we will see this topic later on), to see how well the "
+"model performs on new, unseen and unused observations."
+msgstr "テストデータ、または交差検証の手法（この話題は後で扱います）。新しい、まだ見ていない、使っていない観測に対して、モデルがどの程度の性能を示すかを調べます。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "Confidence intervals for the model parameters"
+msgstr "モデルのパラメーターの信頼区間"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"A good reference for this section is the book by Fox (Chapter 6), and the book by Draper and "
+"Smith."
+msgstr "この節の良い参考文献は、Fox の本（第 6 章）と、Draper と Smith の本です。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"Up to this point we have made no assumptions about the data. In fact we can calculate the model "
+"estimates, |b0| and |b1| as well as predictions from the model without any assumptions on the "
+"data. It is only when we need additional information such as :index:`confidence intervals <pair: "
+"confidence interval; least squares>` for the coefficients and prediction error estimates that we "
+"must make assumptions."
+msgstr ""
+"ここまで、データについては何も仮定していません。実際、モデルの推定値 |b0| と |b1|\\ "
+"、そしてモデルからの予測値は、データについて何も仮定しなくても計算できます。仮定が必要になるのは、係数の\\ :index:`信頼区間 <pair: confidence interval; "
+"least squares>`\\ や予測誤差の推定値など、追加の情報が必要なときだけです。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"Recall the |b1| coefficient represents the average change in |y| associated with a 1-unit change "
+"in the |x|-variable. Let's say you are estimating a rate constant (kinetics) from a linear least "
+"squares model, a standard step in reactor design, you would want a measure of confidence of your "
+"coefficient. For example, if you calculate the rate constant as :math:`k = b_1 = 0.81 "
+"\\,\\text{s}^{-1}` you would benefit from knowing whether the 95% confidence interval was :math:`k"
+" = 0.81 \\pm 0.26 \\,\\text{s}^{-1}` or :math:`k = 0.81 \\pm 0.68 \\,\\text{s}^{-1}`. In the "
+"latter case the rate constant is known so imprecisely, anywhere from 0.13 to 1.49 "
+":math:`\\text{s}^{-1}`, that a reactor sized from the point estimate could be far from what is "
+"required. Point estimates of the least squares model parameters are satisfactory, but the "
+"confidence interval information is richer to interpret."
+msgstr ""
+"係数 |b1| は、変数 |x| が 1 単位変化したときの |y| "
+"の平均的な変化を表すことを思い出してください。反応器の設計では標準的な手順ですが、線形の最小二乗モデルから速度定数（反応速度論）を推定しているとします。そのとき、係数がどの程度信頼できるかを示す尺度がほしくなるでしょう。たとえば、速度定数を"
+" :math:`k = b_1 = 0.81 \\,\\text{s}^{-1}` と計算した場合、95% 信頼区間が :math:`k = 0.81 \\pm 0.26 "
+"\\,\\text{s}^{-1}` なのか、\\ :math:`k = 0.81 \\pm 0.68 \\,\\text{s}^{-1}` なのかを知ることは役に立ちます。後者の場合、速度定数は"
+" 0.13 から 1.49 :math:`\\text{s}^{-1}` "
+"までのどこかにあるという、非常に不精密なことしか分かっていません。そのため、点推定値から大きさを決めた反応器は、必要なものから大きく外れる可能性があります。最小二乗モデルのパラメーターの点推定値でも用は足りますが、信頼区間のほうが、解釈のための情報を多く含んでいます。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"We first take a look at some assumptions in least squares modelling, then return to deriving the "
+"confidence interval."
+msgstr "まず、最小二乗モデリングでのいくつかの仮定を見てから、信頼区間の導出に戻ります。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "Assumptions required for analysis of the least squares model"
+msgstr "最小二乗モデルの分析に必要な仮定"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"Recall that the population (true) model is :math:`y_i = \\beta_0 + \\beta_1 x_i + \\epsilon_i` and"
+" :math:`b_0` and :math:`b_1` are our estimates of the model's coefficients, and "
+":math:`\\mathrm{e}` is the estimate of the true error :math:`\\epsilon`. Note we are assuming "
+"imperfect knowledge of the :math:`y_i` by lumping all errors into :math:`\\epsilon_i`. For "
+"example, measurement error, structural error (we are not sure the process follows a linear "
+"structure), inherent randomness, and so on."
+msgstr ""
+"母集団の（真の）モデルは :math:`y_i = \\beta_0 + \\beta_1 x_i + \\epsilon_i` であり、\\ :math:`b_0` と :math:`b_1` "
+"はモデルの係数の推定値、\\ :math:`\\mathrm{e}` は真の誤差 :math:`\\epsilon` の推定値であることを思い出してください。ここでは、すべての誤差を "
+":math:`\\epsilon_i` にまとめることで、\\ :math:`y_i` "
+"についての知識が不完全であると仮定していることに注意してください。誤差には、たとえば、測定誤差、構造誤差（プロセスが線形の構造に従うかどうか確かではない）、固有のランダム性などがあります。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"Furthermore, our derivation for the confidence intervals of |b0| and |b1| requires that we assume:"
+msgstr "さらに、\\ |b0| と |b1| の信頼区間を導くには、次のことを仮定する必要があります。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"Linearity of the model, and that the values of |x| are fixed (have no error). This implies that "
+"the error captured by :math:`\\epsilon` is the error of |y|, since the :math:`\\beta_0 + \\beta_1 "
+"\\mathrm{x}` terms are fixed."
+msgstr ""
+"モデルは線形であり、\\ |x| の値は固定されている（誤差がない）。\\ :math:`\\beta_0 + \\beta_1 \\mathrm{x}` の項は固定されているので、\\ "
+":math:`\\epsilon` に含まれる誤差は |y| の誤差であることになる。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"In an engineering situation this would mean that your |x| variable has much less uncertainty than "
+"the |y| variable; and is often true in many situations."
+msgstr "工学の場面では、これは、変数 |x| の不確かさが変数 |y| よりはるかに小さいことを意味する。多くの場面で、これは成り立つことが多い。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"The variance of |y| is the same (constant) at all values of |x|, known as the constant error "
+"variance assumption."
+msgstr "|y| の分散は、\\ |x| のすべての値で同じ（一定）である。これを誤差分散一定の仮定という。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"The variability of |y| can be non-constant in several practical cases (e.g. our measurement "
+"accuracy deteriorates at extreme high and low levels of |x|)."
+msgstr "実際には、\\ |y| のばらつきが一定でない場合もある（たとえば、\\ |x| の水準が極端に高いところや低いところでは、測定の正確さが低下する）。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"Illustration of constant error variance and normally distributed errors around the regression line"
+msgstr "回帰直線の周りで誤差の分散が一定であり、誤差が正規分布に従うことを示す図"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"Illustration of the constant error variance assumption and the normally distributed error "
+"assumption."
+msgstr "誤差分散一定の仮定と、誤差が正規分布に従うという仮定を示す図。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"The errors are normally distributed: :math:`\\epsilon_i \\sim \\mathcal{N}(0, "
+"\\sigma_\\epsilon^2)`. This also implies that :math:`y_i \\sim \\mathcal{N}(\\beta_0 + "
+"\\beta_1x_i, \\sigma_\\epsilon^2)` from the first linearity assumption. (The residuals :math:`e_i`"
+" are our estimates of the unobservable :math:`\\epsilon_i`, so this assumption is checked by "
+"examining the residuals.)"
+msgstr ""
+"誤差は正規分布に従う：\\ :math:`\\epsilon_i \\sim \\mathcal{N}(0, \\sigma_\\epsilon^2)`\\ 。最初の線形性の仮定と合わせると、\\"
+" :math:`y_i \\sim \\mathcal{N}(\\beta_0 + \\beta_1x_i, \\sigma_\\epsilon^2)` であることにもなる。（残差 "
+":math:`e_i` は、観測できない :math:`\\epsilon_i` の推定値なので、この仮定は残差を調べることによって確かめる。）"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"Each error is independent of the other. This assumption is often violated in cases where the "
+"observations are taken in time order on slow moving processes (e.g. if you have a positive error "
+"now, your next sample is also likely to have a positive error). We will have more to say about "
+"this later when we check for independence with an :ref:`autocorrelation test <LS-autocorrelation-"
+"test>`."
+msgstr ""
+"それぞれの誤差は互いに独立である。変化の遅いプロセスから時間の順に観測を取る場合には、この仮定が成り立たないことが多い（たとえば、いまの誤差が正であれば、次のサンプルの誤差も正になりやすい）。これについては、後で\\"
+" :ref:`自己相関の検定 <LS-autocorrelation-test>`\\ を使って独立性を確かめるときに、さらに説明する。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"In addition to the fact that the |x| values are fixed, we also assume they are independent of the "
+"error. If the |x| value is fixed (i.e. measured without error), then it is already independent of "
+"the error."
+msgstr "|x| の値が固定されていることに加えて、それらが誤差と独立であることも仮定する。\\ |x| の値が固定されていれば（すなわち、誤差なしで測定されていれば）、すでに誤差と独立である。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"When the |x| values are not fixed, there are cases where the error gets larger as |x| gets "
+"smaller/larger."
+msgstr "|x| の値が固定されていないときは、\\ |x| が小さく、または大きくなるにつれて、誤差が大きくなる場合がある。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"All :math:`y_i` values are independent of each other. This again is violated in cases where the "
+"data are collected in time order and the :math:`y_i` values are autocorrelated."
+msgstr "すべての :math:`y_i` の値は互いに独立である。この仮定も、データを時間の順に集め、\\ :math:`y_i` の値に自己相関がある場合には成り立たない。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"Derivation of the model's coefficients do not require these assumptions, only the derivation of "
+"the coefficient's confidence intervals require this."
+msgstr "モデルの係数の導出には、これらの仮定は必要ありません。必要なのは、係数の信頼区間の導出だけです。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"Also, to read the model's :math:`S_E` as \"about 95% of the errors lie within :math:`\\pm 2 "
+"S_E`\", the errors must be normally distributed. As the estimated standard deviation of the "
+"errors, :math:`S_E` needs constant error variance, but not normality."
+msgstr ""
+"また、モデルの :math:`S_E` を「誤差の約 95% が :math:`\\pm 2 S_E` の範囲に入る」と読むには、誤差が正規分布に従う必要があります。\\ :math:`S_E` "
+"を誤差の標準偏差の推定値として使うには、誤差の分散が一定であることは必要ですが、正規性は必要ありません。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "Confidence intervals for :math:`\\beta_0` and :math:`\\beta_1`"
+msgstr ":math:`\\beta_0` と :math:`\\beta_1` の信頼区間"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"Recall from our discussions on :ref:`confidence intervals <univariate_confidence_intervals>` that "
+"we need to know the mean and variance of the population from which |b0| and |b1| come. Note that "
+":math:`\\beta_0` and :math:`\\beta_1` are fixed population values; it is our *estimates* |b0| and "
+"|b1| that vary from one data sample to the next, and so have a distribution. Specifically for the "
+"least squares case:"
+msgstr ""
+":ref:`信頼区間 <univariate_confidence_intervals>`\\ についての説明で見たように、\\ |b0| と |b1| "
+"のもとになる母集団の平均と分散を知る必要があります。\\ :math:`\\beta_0` と :math:`\\beta_1` "
+"は、母集団の固定された値であることに注意してください。データの標本ごとに変わり、したがって分布をもつのは、\\ **推定値**\\ である |b0| と |b1| "
+"のほうです。最小二乗法の場合は、具体的には次のようになります。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"Once we know those parameters, we can create a :math:`z`-value for |b0| and |b1|, and then "
+"calculate the confidence interval for :math:`\\beta_0` and :math:`\\beta_1`. So our quest now is "
+"to calculate :math:`\\mathcal{V}\\{b_0\\}` and :math:`\\mathcal{V}\\{b_1\\}`, and we will use the "
+"6 assumptions we made in the previous part."
+msgstr ""
+"これらのパラメーターが分かれば、\\ |b0| と |b1| の :math:`z` 値を作り、\\ :math:`\\beta_0` と :math:`\\beta_1` "
+"の信頼区間を計算できます。そこで、次の課題は :math:`\\mathcal{V}\\{b_0\\}` と :math:`\\mathcal{V}\\{b_1\\}` "
+"を計算することです。ここでは、前の部分で置いた 6 つの仮定を使います。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"Start from the equations that define |b0| and |b1| :ref:`in the prior section "
+"<LS_eqn_define-2-LS-b0-b1-result>` where we showed that:"
+msgstr ":ref:`前の節 <LS_eqn_define-2-LS-b0-b1-result>`\\ で |b0| と |b1| を定義した式から始めます。そこでは、次のことを示しました。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"In going from the second line to the third, the :math:`\\overline{\\mathrm{y}}` term drops out. "
+"Expand the numerator: :math:`\\sum_i \\left(x_i - \\overline{\\mathrm{x}}\\right)\\left(y_i - "
+"\\overline{\\mathrm{y}}\\right) = \\sum_i \\left(x_i - \\overline{\\mathrm{x}}\\right)y_i - "
+"\\overline{\\mathrm{y}} \\sum_i \\left(x_i - \\overline{\\mathrm{x}}\\right)`, and the last sum is"
+" zero, since :math:`\\sum_i \\left(x_i - \\overline{\\mathrm{x}}\\right) = 0` by the definition of"
+" the mean. So :math:`\\overline{\\mathrm{y}}` is the average of all the :math:`y_i`, but here it "
+"multiplies a quantity that is identically zero, so it has no effect on :math:`b_1`."
+msgstr ""
+"二行目から三行目に移るとき、\\ :math:`\\overline{\\mathrm{y}}` の項が消えます。分子を展開すると :math:`\\sum_i \\left(x_i - "
+"\\overline{\\mathrm{x}}\\right)\\left(y_i - \\overline{\\mathrm{y}}\\right) = \\sum_i \\left(x_i -"
+" \\overline{\\mathrm{x}}\\right)y_i - \\overline{\\mathrm{y}} \\sum_i \\left(x_i - "
+"\\overline{\\mathrm{x}}\\right)` となります。平均の定義から :math:`\\sum_i \\left(x_i - "
+"\\overline{\\mathrm{x}}\\right) = 0` なので、最後の和はゼロです。したがって、\\ :math:`\\overline{\\mathrm{y}}` はすべての "
+":math:`y_i` の平均ですが、ここでは恒等的にゼロである量に掛かっているので、\\ :math:`b_1` には影響しません。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"That last form of expressing :math:`b_1` shows that every data point contributes a small amount to"
+" the coefficient :math:`b_1`. But notice how it is broken into 2 pieces: each term in the sum has "
+"a component due to :math:`m_i` and one due to :math:`y_i`. The :math:`m_i` term is a function of "
+"the x-data only, and since we assume the x's are measured without error, that term has no error. "
+"The :math:`y_i` component is the only part that has error."
+msgstr ""
+":math:`b_1` を表すこの最後の形から、どのデータ点も係数 :math:`b_1` に少しずつ寄与していることが分かります。ただし、それが 2 "
+"つの部分に分かれていることに注目してください。和のそれぞれの項は、\\ :math:`m_i` による成分と :math:`y_i` による成分からなります。\\ :math:`m_i` の項は "
+"x のデータだけの関数であり、x の値は誤差なしで測定されると仮定しているので、この項には誤差がありません。誤差があるのは :math:`y_i` の成分だけです。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"Up to this point :math:`b_1` is a single number, computed from the data in hand. To describe how "
+"precise that number is, we change how we read the :math:`y_i`. We now treat each :math:`y_i` as "
+"one realisation of a random variable, drawn from :math:`y_i \\sim \\mathcal{N}(\\beta_0 + \\beta_1"
+" x_i, \\sigma_\\epsilon^2)` (assumptions 1 to 3). Imagine repeating the experiment: hold every "
+":math:`x_i` at exactly the same setting, take a fresh measurement of each :math:`y_i`, and "
+"recompute :math:`b_1`. Each repeat gives a slightly different :math:`b_1`. The expectation "
+":math:`\\mathcal{E}\\{b_1\\}` and variance :math:`\\mathcal{V}\\{b_1\\}` below describe the "
+"distribution of :math:`b_1` over those hypothetical repeats. Because the :math:`x_i` are held "
+"fixed, the weights :math:`m_i` are constants that carry no error, and the only randomness enters "
+"through the :math:`y_i`."
+msgstr ""
+"ここまで、\\ :math:`b_1` は手元のデータから計算した一つの数値です。この数値がどれだけ精密かを表すために、\\ :math:`y_i` の見方を変えます。ここからは、それぞれの "
+":math:`y_i` を、\\ :math:`y_i \\sim \\mathcal{N}(\\beta_0 + \\beta_1 x_i, \\sigma_\\epsilon^2)`\\ "
+"（仮定 1 から 3）から取り出した確率変数の一つの実現値とみなします。この実験を繰り返すことを想像してください。すべての :math:`x_i` をまったく同じ設定に保ち、それぞれの "
+":math:`y_i` を新しく測定し、\\ :math:`b_1` を計算し直します。繰り返すたびに、少しずつ異なる :math:`b_1` が得られます。下の期待値 "
+":math:`\\mathcal{E}\\{b_1\\}` と分散 :math:`\\mathcal{V}\\{b_1\\}` は、この仮想的な繰り返しにわたる :math:`b_1` "
+"の分布を表します。\\ :math:`x_i` は固定されているので、重み :math:`m_i` は誤差をもたない定数であり、ランダム性は :math:`y_i` を通してのみ入ります。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"Left: 50 fitted lines around the dashed true line, close together at the mean of x and further "
+"apart at both ends. Right: the 50 confidence intervals for the slope, one above the other, with "
+"the true slope of 0.5 as a dashed vertical line. Three of the intervals, in orange, do not reach "
+"it."
+msgstr ""
+"左：破線で示した真の直線の周りにある、当てはめた 50 本の直線。x の平均では互いに近く、両端では離れている。右：傾きの 50 個の信頼区間を上下に並べたもの。真の傾き 0.5 "
+"を縦の破線で示す。オレンジ色の三つの区間は、この線に届いていない。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"The same experiment, repeated. Each set of new :math:`y` values gives another line (left) and "
+"another 95% confidence interval for the slope (right). An interval that misses the true slope is "
+"orange."
+msgstr "同じ実験を繰り返した結果。新しい :math:`y` の値の組ごとに、別の直線（左）と、傾きの別の 95% 信頼区間（右）が得られる。真の傾きを含まない区間はオレンジ色で示す。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "So we can write:"
+msgstr "したがって、次のように書けます。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "where :math:`j` is an index for all data points used to build the least squares model."
+msgstr "ここで :math:`j` は、最小二乗モデルを作るために使ったすべてのデータ点についての添字です。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"The expectation line evaluates to :math:`\\mathcal{E}\\{b_1\\} = \\sum_i m_i\\left(\\beta_0 + "
+"\\beta_1 x_i\\right) = \\beta_1`, because :math:`\\sum_i m_i = 0` and :math:`\\sum_i m_i x_i = 1`."
+" So :math:`b_1` is an unbiased estimate of :math:`\\beta_1` when the linear model is correct and "
+"the errors have zero mean (assumptions 1 and 3)."
+msgstr ""
+"期待値の行は :math:`\\mathcal{E}\\{b_1\\} = \\sum_i m_i\\left(\\beta_0 + \\beta_1 x_i\\right) = "
+"\\beta_1` となります。\\ :math:`\\sum_i m_i = 0` かつ :math:`\\sum_i m_i x_i = 1` "
+"だからです。したがって、線形モデルが正しく、誤差の平均がゼロであるとき（仮定 1 と 3）、\\ :math:`b_1` は :math:`\\beta_1` の不偏推定値です。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"Two rules take us from the first line to the variance line. First, a constant multiplying a random"
+" variable comes out of the variance as its square, :math:`\\mathcal{V}\\{m_i y_i\\} = m_i^2 "
+"\\mathcal{V}\\{y_i\\}`, in the same way that :math:`\\mathcal{E}\\{m_i y_i\\} = m_i "
+"\\mathcal{E}\\{y_i\\}` for the expectation. Second, the variance of a sum equals the sum of the "
+"individual variances when every pair of terms has zero :ref:`covariance <LS_covariance>`, that is,"
+" when the terms are uncorrelated. Assumption 6, that the :math:`y_i` are independent of one "
+"another, ensures this. The cross-covariance terms are then zero, so no products between different "
+":math:`y_i` appear. If the :math:`y_i` were correlated, for example data collected in time order, "
+"those cross terms would not vanish and this step would not hold."
+msgstr ""
+"最初の行から分散の行までは、二つの規則を使います。第一に、確率変数に掛かる定数は、分散の外に出すと二乗になります。すなわち :math:`\\mathcal{V}\\{m_i y_i\\} = "
+"m_i^2 \\mathcal{V}\\{y_i\\}` です。期待値の場合の :math:`\\mathcal{E}\\{m_i y_i\\} = m_i "
+"\\mathcal{E}\\{y_i\\}` と同様です。第二に、どの二つの項の\\ :ref:`共分散 <LS_covariance>`\\ "
+"もゼロであるとき、すなわち項どうしが無相関であるとき、和の分散は個々の分散の和に等しくなります。\\ :math:`y_i` が互いに独立であるという仮定 6 "
+"が、これを保証します。そのため交差する共分散の項はゼロになり、異なる :math:`y_i` どうしの積は現れません。時間の順に集めたデータのように :math:`y_i` "
+"に相関があれば、これらの交差する項は消えず、この段階は成り立ちません。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"The last two lines use assumption 2, the constant error variance: every "
+":math:`\\mathcal{V}\\{y_i\\}` has the same value, so it factors out of the sum to leave "
+":math:`\\mathcal{V}\\{b_1\\} = \\mathcal{V}\\{y_i\\} \\sum_i m_i^2`. The remaining sum collapses "
+"because :math:`\\sum_i m_i^2 = \\dfrac{\\sum_i (x_i - \\overline{\\mathrm{x}})^2}{\\left(\\sum_j "
+"(x_j - \\overline{\\mathrm{x}})^2\\right)^2} = \\dfrac{1}{\\sum_j (x_j - "
+"\\overline{\\mathrm{x}})^2}`."
+msgstr ""
+"最後の二行では、仮定 2、すなわち誤差の分散が一定であることを使います。どの :math:`\\mathcal{V}\\{y_i\\}` も同じ値なので、和の外にくくり出すことができ、\\ "
+":math:`\\mathcal{V}\\{b_1\\} = \\mathcal{V}\\{y_i\\} \\sum_i m_i^2` となります。残った和は簡単になります。\\ "
+":math:`\\sum_i m_i^2 = \\dfrac{\\sum_i (x_i - \\overline{\\mathrm{x}})^2}{\\left(\\sum_j (x_j - "
+"\\overline{\\mathrm{x}})^2\\right)^2} = \\dfrac{1}{\\sum_j (x_j - \\overline{\\mathrm{x}})^2}` "
+"だからです。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "**Questions**:"
+msgstr "**問題**\\ ："
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"So now apart from the numerator term, how could you decrease the error in your model's |b1| "
+"coefficient?"
+msgstr "では、分子の項のほかに、モデルの係数 |b1| の誤差を小さくするにはどうすればよいでしょうか。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "Use samples that are far from the mean of the |x|-data."
+msgstr "|x| のデータの平均から遠いサンプルを使う。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "Use more samples."
+msgstr "サンプルを増やす。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "What do we use for the numerator term :math:`\\mathcal{V}\\{y_i\\}`?"
+msgstr "分子の項 :math:`\\mathcal{V}\\{y_i\\}` には何を使うのでしょうか。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"This term represents the variance of the :math:`y_i` values at a given point :math:`x_i`. It is "
+"the variance of :math:`y_i` about its true value on the line (the error variance), not the spread "
+"of the :math:`y_i` about their overall average :math:`\\overline{\\mathrm{y}}`. If you took "
+"repeated measurements at a fixed :math:`x_i`, it is the variance you would see around the average "
+"of those repeats; with no replicates we estimate it by pooling the residuals about the fitted "
+"line. If (a) there is no evidence of :index:`lack-of-fit` (which can be :ref:`tested formally "
+"<DOE-lack-of-fit>` when the design has replicated points), and (b) if |y| has the same error at "
+"all levels of |x|, then we can write that :math:`\\mathcal{V}\\{y_i\\}` = "
+":math:`\\mathcal{V}\\{e_i\\}  = \\dfrac{\\sum{e_i^2}}{n-k}`, where :math:`n` is the number of data"
+" points used, and :math:`k` is the number of coefficients estimated (2 in this case). The "
+":math:`n-k` quantity is the degrees of freedom."
+msgstr ""
+"この項は、与えられた点 :math:`x_i` での :math:`y_i` の値の分散を表します。これは、直線上の真の値の周りでの :math:`y_i` の分散（誤差の分散）であり、全体の平均"
+" :math:`\\overline{\\mathrm{y}}` の周りでの :math:`y_i` の広がりではありません。固定した :math:`x_i` "
+"で測定を繰り返したとすれば、その繰り返しの平均の周りに見られる分散です。反復がない場合は、当てはめた直線の周りの残差をプールして推定します。(a) :index:`当てはまりの悪さ <lack-"
+"of-fit>`\\ を示す証拠がなく（計画に反復した点があれば、\\ :ref:`正式に検定 <DOE-lack-of-fit>`\\ できます）、(b) |x| のすべての水準で |y| "
+"の誤差が同じであれば、\\ :math:`\\mathcal{V}\\{y_i\\}` = :math:`\\mathcal{V}\\{e_i\\}  = "
+"\\dfrac{\\sum{e_i^2}}{n-k}` と書けます。ここで :math:`n` は使ったデータ点の数、\\ :math:`k` は推定した係数の数（この場合は 2）です。\\ "
+":math:`n-k` という量は自由度です。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"Now for the variance of :math:`b_0 = \\overline{\\mathrm{y}} - b_1 \\overline{\\mathrm{x}}`. The "
+"only terms with error are :math:`b_1`, and :math:`\\overline{\\mathrm{y}}`. So we can derive that:"
+msgstr ""
+"次に、\\ :math:`b_0 = \\overline{\\mathrm{y}} - b_1 \\overline{\\mathrm{x}}` の分散です。誤差をもつ項は "
+":math:`b_1` と :math:`\\overline{\\mathrm{y}}` だけです。したがって、次のように導けます。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "**Summary of important equations**"
+msgstr "**重要な式のまとめ**"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "For convenience we will define some short-hand notation, which is common in least squares:"
+msgstr "便宜のため、最小二乗法でよく使われる短い記号を定義します。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"You will see that :math:`S_E` is an estimate of the standard deviation of the error (residuals), "
+"while :math:`S_E(b_0)` and :math:`S_E(b_1)` are the standard deviations of estimates for |b0| and "
+"|b1| respectively."
+msgstr ""
+":math:`S_E` は誤差（残差）の標準偏差の推定値であり、\\ :math:`S_E(b_0)` と :math:`S_E(b_1)` は、それぞれ推定値 |b0| と |b1| "
+"の標準偏差であることが分かります。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"Now it is straight forward to construct **confidence intervals for the least squares model "
+"parameters**. You will also realize that we have to use the :math:`t`-distribution, because we are"
+" using an estimate of the variance."
+msgstr ""
+"これで、\\ **最小二乗モデルのパラメーターの信頼区間**\\ を簡単に作ることができます。分散の推定値を使っているので、\\ :math:`t` "
+"分布を使わなければならないことも分かるでしょう。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "**Example**"
+msgstr "**例**"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"Returning :ref:`back to our ongoing example <LS-class-example>`, we can calculate the confidence "
+"interval for :math:`\\beta_0` and :math:`\\beta_1`. We calculated earlier already that |b0| = 3.0 "
+"and |b1| = 0.5. Using these values we can calculate the standard error:"
+msgstr ""
+":ref:`これまで使ってきた例 <LS-class-example>`\\ に戻って、\\ :math:`\\beta_0` と :math:`\\beta_1` "
+"の信頼区間を計算してみましょう。\\ |b0| = 3.0、\\ |b1| = 0.5 であることは、すでに計算しました。これらの値を使って標準誤差を計算できます。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"Use that :math:`S_E` value to calculate the confidence intervals for :math:`\\beta_0` and "
+":math:`\\beta_1`, and use that :math:`c_t = 2.26` at the 95% confidence level. You can calculate "
+"this value with ``scipy.stats.t.ppf(0.975, df=n-2)``. There are :math:`n-2` degrees of freedom, "
+"the number of degrees of freedom used to calculate :math:`S_E`."
+msgstr ""
+"その :math:`S_E` の値を使って、\\ :math:`\\beta_0` と :math:`\\beta_1` の信頼区間を計算してください。95% の信頼水準では :math:`c_t"
+" = 2.26` であることを使います。この値は ``scipy.stats.t.ppf(0.975, df=n-2)`` で計算できます。自由度は :math:`n-2` で、\\ "
+":math:`S_E` の計算に使った自由度と同じです。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"First calculate the :math:`S_E` value and the standard errors for the |b0| and |b1|. Substitute "
+"these into the equation for the confidence interval and calculate:"
+msgstr "まず、\\ :math:`S_E` の値と、\\ |b0| と |b1| の標準誤差を計算します。これらを信頼区間の式に代入して計算します。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "The 95% confidence interval for :math:`\\beta_0`:"
+msgstr ":math:`\\beta_0` の 95% 信頼区間："
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "The confidence interval for :math:`\\beta_1`:"
+msgstr ":math:`\\beta_1` の信頼区間："
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"The plot shows the effect of varying the slope parameter, :math:`b_1`, from its lower bound to its"
+" upper bound. Notice that the line always passes through the mean of the data "
+":math:`(\\overline{x}, \\overline{y})`."
+msgstr ""
+"この図は、傾きのパラメーター :math:`b_1` を下限から上限まで変えたときの影響を示しています。直線は常にデータの平均 :math:`(\\overline{x}, "
+"\\overline{y})` を通ることに注目してください。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"A scatter plot of 11 points, y against x, with three straight lines that cross at a star at the "
+"mean of the data, x = 9 and y = 7.5. The solid line is the least squares fit, from y = 3 at x = 0 "
+"to y = 10 at x = 14. The dotted line, with the slope at its lower bound, is flatter. The dashed "
+"line, with the slope at its upper bound, is steeper."
+msgstr ""
+"11 個の点の散布図で、縦軸は y、横軸は x。三本の直線が、データの平均である x = 9、y = 7.5 の星印で交わる。実線は最小二乗の当てはめで、x = 0 での y = 3 から x ="
+" 14 での y = 10 まで伸びる。点線は傾きを下限にしたもので、より緩やかである。破線は傾きを上限にしたもので、より急である。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"In many cases the confidence interval for the intercept is not of any value because the data for "
+"|x| is so far away from zero, or the true value of the intercept is not of concern for us."
+msgstr "多くの場合、切片の信頼区間には価値がありません。\\ |x| のデータがゼロからかなり離れているか、切片の真の値に関心がないからです。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "Prediction error estimates for the y-variable"
+msgstr "変数 y の予測誤差の推定値"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"Apart from understanding the error in the model's coefficient, we also would like an estimate of "
+"the error when predicting :math:`\\hat{y}_i` from the model, :math:`y_i = b_0 + b_1 x_i + e_i` for"
+" a new value of :math:`x_i`. This is known as the :index:`prediction interval`, or "
+":index:`prediction error interval`."
+msgstr ""
+"モデルの係数の誤差を理解することのほかに、新しい :math:`x_i` の値について、モデル :math:`y_i = b_0 + b_1 x_i + e_i` から "
+":math:`\\hat{y}_i` を予測するときの誤差の推定値もほしいところです。これを\\ :index:`予測区間 <prediction interval>`\\ または\\ "
+":index:`予測誤差区間 <prediction error interval>`\\ と呼びます。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "A naive first attempt"
+msgstr "最初の単純な試み"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"We might expect the error is related to the average size of the residuals. After all, :ref:`our "
+"assumptions we made earlier <LS-assumptions>` showed the standard error of the residuals was the "
+"standard error of the |y|: :math:`S_E^2 = \\mathcal{V}\\left\\{e_i\\right\\} = "
+"\\mathcal{V}\\left\\{y_i\\right\\} = \\dfrac{\\sum{e_i^2}}{n-k}`."
+msgstr ""
+"この誤差は、残差の平均的な大きさに関係していると予想できます。実際、\\ :ref:`先に置いた仮定 <LS-assumptions>`\\ から、残差の標準誤差は |y| "
+"の標準誤差であることが分かっています。すなわち :math:`S_E^2 = \\mathcal{V}\\left\\{e_i\\right\\} = "
+"\\mathcal{V}\\left\\{y_i\\right\\} = \\dfrac{\\sum{e_i^2}}{n-k}` です。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "Histogram of residuals centered at zero, beside a normal q-q plot of the same residuals"
+msgstr "ゼロを中心とする残差のヒストグラムと、その横に置いた同じ残差の正規 q-q プロット"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"A typical histogram of the residuals is shown here. The residuals of a model with an intercept "
+"always average zero; whether they are normally distributed has to be checked, for example with the"
+" q-q plot in the right panel. So we could expect to write our prediction error as "
+":math:`\\hat{y}_\\text{new} = \\left(b_0 + b_1 x_\\text{new}\\right) \\pm c \\cdot S_E`, where "
+":math:`c` is the number of standard deviations around the average residual, for example we could "
+"have set :math:`c=2`, approximating the 95% confidence limit."
+msgstr ""
+"ここに、残差の典型的なヒストグラムを示します。切片をもつモデルの残差は、平均が常にゼロになります。しかし、正規分布に従っているかどうかは、たとえば右の図の q-q "
+"プロットを使って確かめる必要があります。そこで、予測誤差を :math:`\\hat{y}_\\text{new} = \\left(b_0 + b_1 x_\\text{new}\\right)"
+" \\pm c \\cdot S_E` と書けると予想できます。ここで :math:`c` は、残差の平均の両側に取る標準偏差の数で、たとえば :math:`c=2` とすれば 95% "
+"信頼限界の近似になります。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"But there is something wrong with that error estimate. It says that our prediction error is "
+"constant at any value of :math:`x_i`, even at values far outside the range where we built the "
+"model. This is a naive estimate of the prediction error. We have forgotten that coefficients "
+":math:`b_0` and :math:`b_1` have error, and that error must be propagated into "
+":math:`\\hat{y}_\\text{new}`."
+msgstr ""
+"しかし、この誤差の推定には問題があります。これによると、予測誤差は :math:`x_i` "
+"のどの値でも一定で、モデルを作った範囲からはるかに離れた値でも変わりません。これは予測誤差の単純すぎる推定です。係数 :math:`b_0` と :math:`b_1` に誤差があり、その誤差を "
+":math:`\\hat{y}_\\text{new}` に伝播させなければならないことを忘れています。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"This estimate is however a reasonable guess for the prediction interval when you only know the "
+"model's :math:`S_E` and don't have access to a calculator or computer to calculate the proper "
+"prediction interval, shown next. The proper interval adds two terms to :math:`S_E^2`: one that "
+"shrinks as the number of observations grows, and one that grows with the distance of "
+":math:`x_\\text{new}` from the average |x|. It also replaces :math:`c` with a critical value from "
+"the :math:`t`-distribution with :math:`n-k` degrees of freedom, which is larger than the normal "
+"value, by more when :math:`n` is small. Near the center of the data, with many observations, both "
+"terms are small, the two critical values are close, and the naive interval is close to the proper "
+"one. Away from the center it is too narrow, and increasingly so the further out you predict."
+msgstr ""
+"とはいえ、モデルの :math:`S_E` "
+"しか分からず、次に示す正しい予測区間を計算するための電卓やコンピューターが使えないときには、この推定は予測区間の妥当な見積もりになります。正しい区間では、\\ :math:`S_E^2` "
+"に二つの項が加わります。一つは観測の数が増えるにつれて小さくなる項、もう一つは |x| の平均から :math:`x_\\text{new}` までの距離とともに大きくなる項です。また、\\ "
+":math:`c` の代わりに、自由度 :math:`n-k` の :math:`t` 分布の臨界値を使います。この値は正規分布の値より大きく、その差は :math:`n` "
+"が小さいほど大きくなります。観測が多く、データの中心の近くであれば、二つの項はどちらも小さく、二つの臨界値も近いので、単純な区間は正しい区間に近くなります。中心から離れると単純な区間は狭すぎ、遠くを予測するほどその度合いが大きくなります。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "A better attempt to construct prediction intervals for the least squares model"
+msgstr "最小二乗モデルの予測区間を作る、より良い方法"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"A good reference for this section is Draper and Smith, *Applied Regression Analysis*, page 79."
+msgstr "この節の良い参考文献は、Draper と Smith の *Applied Regression Analysis*\\ 、79 ページです。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"The derivation for the :index:`prediction interval` is similar to that for |b1|. We require an "
+"estimate for the variance of the predicted |y| at a given value of |x|. Let's fix our |x| value at"
+" :math:`x_*` and since :math:`b_0 = \\overline{\\mathrm{y}} - b_1 \\overline{\\mathrm{x}}`, we can"
+" write the prediction at this fixed |x| value as :math:`\\hat{y}_* = b_0 + b_1 x_* = "
+"\\overline{\\mathrm{y}} + b_1(x_* - \\overline{\\mathrm{x}})`."
+msgstr ""
+":index:`予測区間 <prediction interval>`\\ の導出は、\\ |b1| の場合と似ています。与えられた |x| の値での、\\ |y| "
+"の予測値の分散の推定値が必要です。\\ |x| の値を :math:`x_*` に固定しましょう。\\ :math:`b_0 = \\overline{\\mathrm{y}} - b_1 "
+"\\overline{\\mathrm{x}}` なので、この固定した |x| の値での予測は :math:`\\hat{y}_* = b_0 + b_1 x_* = "
+"\\overline{\\mathrm{y}} + b_1(x_* - \\overline{\\mathrm{x}})` と書けます。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"You may read the reference texts for the interesting derivation of this variance. However, this is"
+" only the variance of the fitted line at :math:`x_*`: how far the estimated average |y| at "
+":math:`x_*` would move if the model were rebuilt on a fresh set of data. A single new observation "
+"at :math:`x_*`, written :math:`y_\\text{new}`, also carries its own error, of variance "
+":math:`S_E^2`, and that is usually the larger part of the variance of its prediction error:"
+msgstr ""
+"この分散の導出は興味深いものなので、参考文献で読むことができます。ただし、これは :math:`x_*` "
+"での当てはめた直線の分散にすぎません。つまり、新しいデータの組でモデルを作り直したとしたら、\\ :math:`x_*` での |y| の平均の推定値がどれだけ動くかを表します。\\ "
+":math:`x_*` での一つの新しい観測（\\ :math:`y_\\text{new}` と書きます）には、それ自身の誤差もあり、その分散は :math:`S_E^2` "
+"です。普通は、予測誤差の分散のうち、こちらのほうが大きな部分を占めます。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+":math:`\\mathcal{V}\\{y_\\text{new} - \\hat{y}_*\\} = S_E^2\\left(1 + \\dfrac{1}{n} + \\dfrac{(x_*"
+" - \\overline{\\mathrm{x}})^2}{\\sum_j{\\left( x_j - \\overline{\\mathrm{x}} "
+"\\right)^2}}\\right)`, where :math:`j` is the index for all points used to build the least squares"
+" model."
+msgstr ""
+":math:`\\mathcal{V}\\{y_\\text{new} - \\hat{y}_*\\} = S_E^2\\left(1 + \\dfrac{1}{n} + \\dfrac{(x_*"
+" - \\overline{\\mathrm{x}})^2}{\\sum_j{\\left( x_j - \\overline{\\mathrm{x}} "
+"\\right)^2}}\\right)`\\ 。ここで :math:`j` は、最小二乗モデルを作るために使ったすべての点についての添字です。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"We may construct a prediction interval in the standard manner. The quantity being bracketed is the"
+" new observation itself, :math:`y_\\text{new}`: the difference :math:`y_\\text{new} - \\hat{y}_*` "
+"is normally distributed with mean zero and the variance :math:`\\mathcal{V}\\{y_\\text{new} - "
+"\\hat{y}_*\\}` given above. This holds when the new observation follows the same model as the data"
+" used to build it, with an independent error of the same variance, and when the errors are "
+"normally distributed; the prediction interval contains one raw error, so it is more sensitive to "
+"non-normal errors than the intervals for the coefficients, which average over all :math:`n` "
+"observations. We will use an estimate of this variance since we do not know the population "
+"variance. This requires we use the :math:`t`-distribution with :math:`n-k` degrees of freedom, at "
+"a given degree of confidence, e.g. 95%."
+msgstr ""
+"予測区間は標準的な方法で作ることができます。区間で挟む量は、新しい観測そのもの、すなわち :math:`y_\\text{new}` です。差 :math:`y_\\text{new} - "
+"\\hat{y}_*` は、平均がゼロで、分散が上に示した :math:`\\mathcal{V}\\{y_\\text{new} - \\hat{y}_*\\}` "
+"の正規分布に従います。これが成り立つのは、新しい観測が、モデルの構築に使ったデータと同じモデルに従い、その誤差が独立で同じ分散をもち、誤差が正規分布に従う場合です。予測区間には生の誤差が一つ含まれるので、\\"
+" :math:`n` 個の観測全体を平均した係数の区間よりも、正規分布でない誤差の影響を受けやすくなります。母分散は分からないので、この分散の推定値を使います。そのため、与えられた信頼度（たとえば"
+" 95%）で、自由度 :math:`n-k` の :math:`t` 分布を使う必要があります。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"This is a prediction interval for a new observation, :math:`y_\\text{new}`, at a new |x| value, "
+":math:`x_*`. For example, if :math:`\\hat{y}_*` = 20 at a given value of :math:`x_*`, and if "
+":math:`c_t \\sqrt{\\mathcal{V}\\{y_\\text{new} - \\hat{y}_*\\}}` = 5, then you will usually see "
+"written in reports and documents that, the prediction was :math:`20 \\pm 5`. A more correct way of"
+" expressing this concept is to say the actual observation at the value of :math:`x_*` will lie "
+"within a bound from 15 to 25, with 95% confidence."
+msgstr ""
+"これは、新しい |x| の値 :math:`x_*` での、新しい観測 :math:`y_\\text{new}` の予測区間です。たとえば、与えられた :math:`x_*` の値で "
+":math:`\\hat{y}_*` = 20、\\ :math:`c_t \\sqrt{\\mathcal{V}\\{y_\\text{new} - \\hat{y}_*\\}}` = 5 "
+"であれば、報告書や文書では普通、予測は :math:`20 \\pm 5` であったと書かれます。この概念をより正しく表すなら、\\ :math:`x_*` の値での実際の観測は、95% "
+"の信頼度で、15 から 25 までの範囲に入る、となります。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "Implications of the prediction error of a new |y|"
+msgstr "新しい |y| の予測誤差が意味すること"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"Let's understand the interpretation of :math:`\\mathcal{V}\\{y_\\text{new} - \\hat{y}_*\\} = S_E^2"
+" \\left(1 + \\dfrac{1}{n} + \\dfrac{(x_* - \\overline{\\mathrm{x}})^2}{\\sum_j{\\left( x_j - "
+"\\overline{\\mathrm{x}} \\right)^2}}\\right)` as the variance of the prediction error, "
+":math:`y_\\text{new} - \\hat{y}_*`, at the given value of :math:`x_*`. Using the previous example "
+"where we calculated the least squares line, now:"
+msgstr ""
+"与えられた :math:`x_*` の値での予測誤差 :math:`y_\\text{new} - \\hat{y}_*` の分散である "
+":math:`\\mathcal{V}\\{y_\\text{new} - \\hat{y}_*\\} = S_E^2 \\left(1 + \\dfrac{1}{n} + "
+"\\dfrac{(x_* - \\overline{\\mathrm{x}})^2}{\\sum_j{\\left( x_j - \\overline{\\mathrm{x}} "
+"\\right)^2}}\\right)` の意味を理解しましょう。最小二乗直線を計算した前の例を使います。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"Now let's say our :math:`x_\\text{new}` happens to be :math:`\\overline{\\mathrm{x}}`, the center "
+"point of our data. Write down the upper and lower value of the prediction bounds for the "
+"corresponding :math:`\\hat{y}`, given that :math:`c_t = 2.26` at the 95% confidence level."
+msgstr ""
+":math:`x_\\text{new}` が、データの中心点である :math:`\\overline{\\mathrm{x}}` にちょうど等しいとします。95% の信頼水準で "
+":math:`c_t = 2.26` であるとき、対応する :math:`\\hat{y}` の予測限界の上限と下限の値を書いてください。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"The LB = :math:`\\hat{y}_* - c_t \\sqrt{\\mathcal{V}\\{y_\\text{new} - \\hat{y}_*\\}} = 7.50 - "
+"2.26 \\times \\sqrt{(1.237)^2  \\left(1+\\dfrac{1}{11} + 0\\right)} = 7.50 - 2.26  \\times 1.292 ="
+" 7.50 - 2.92 = 4.58`"
+msgstr ""
+"下限（LB）= :math:`\\hat{y}_* - c_t \\sqrt{\\mathcal{V}\\{y_\\text{new} - \\hat{y}_*\\}} = 7.50 - 2.26"
+" \\times \\sqrt{(1.237)^2  \\left(1+\\dfrac{1}{11} + 0\\right)} = 7.50 - 2.26  \\times 1.292 = "
+"7.50 - 2.92 = 4.58`"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"The UB = :math:`\\hat{y}_* + c_t \\sqrt{\\mathcal{V}\\{y_\\text{new} - \\hat{y}_*\\}} = 7.50 + "
+"2.26 \\times \\sqrt{(1.237)^2  \\left(1+\\dfrac{1}{11} + 0\\right)} = 7.50 + 2.26 \\times 1.292 = "
+"7.50 + 2.92 = 10.42`"
+msgstr ""
+"上限（UB）= :math:`\\hat{y}_* + c_t \\sqrt{\\mathcal{V}\\{y_\\text{new} - \\hat{y}_*\\}} = 7.50 + 2.26"
+" \\times \\sqrt{(1.237)^2  \\left(1+\\dfrac{1}{11} + 0\\right)} = 7.50 + 2.26 \\times 1.292 = 7.50"
+" + 2.92 = 10.42`"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"Now move left and right, away from :math:`\\overline{\\mathrm{x}}`, and mark the prediction "
+"intervals. What general shape do they have?"
+msgstr "次に、\\ :math:`\\overline{\\mathrm{x}}` から左右に離れていき、予測区間を記入してください。全体としてどのような形になるでしょうか。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"The prediction bounds are curved: the term :math:`(x_* - \\overline{\\mathrm{x}})^2` under the "
+"square root is smallest at the center of the model and grows as :math:`x_*` moves away from "
+":math:`\\overline{\\mathrm{x}}` in either direction. The narrowest prediction interval therefore "
+"occurs at the center of the model, and the interval widens progressively as one moves away from "
+"the model center. This is illustrated in the figure and makes intuitive sense as well."
+msgstr ""
+"予測限界は曲線になります。平方根の中の :math:`(x_* - \\overline{\\mathrm{x}})^2` の項は、モデルの中心で最も小さく、\\ :math:`x_*` が "
+":math:`\\overline{\\mathrm{x}}` "
+"からどちらの方向に離れても大きくなります。したがって、予測区間はモデルの中心で最も狭く、中心から離れるにつれて徐々に広くなります。図はこのことを示しており、直感的にも納得できます。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"The variance is :math:`S_E^2` times the sum of three terms, and only the last one depends on "
+":math:`x_*`:"
+msgstr "この分散は、\\ :math:`S_E^2` に三つの項の和を掛けたもので、\\ :math:`x_*` によって変わるのは最後の項だけです。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "the 1 is the error of the new observation itself;"
+msgstr "1 は、新しい観測そのものの誤差である。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ":math:`1/n` is the uncertainty in the level of the line;"
+msgstr ":math:`1/n` は、直線の高さの不確かさである。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+":math:`(x_* - \\overline{\\mathrm{x}})^2 / \\sum_j{(x_j - \\overline{\\mathrm{x}})^2}` is the "
+"uncertainty in the slope of the line. It is zero at the center of the model, and grows with the "
+"square of the distance from it."
+msgstr ""
+":math:`(x_* - \\overline{\\mathrm{x}})^2 / \\sum_j{(x_j - \\overline{\\mathrm{x}})^2}` "
+"は、直線の傾きの不確かさである。モデルの中心ではゼロで、中心からの距離の二乗に比例して大きくなる。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"The :ref:`naive interval <LS_naive_prediction_interval>`, :math:`\\hat{y}_* \\pm 2 S_E`, has the "
+"first term only. Its width is a constant, here :math:`\\pm 2 \\times 1.237 = \\pm 2.47`: it does "
+"not show that a prediction far from the center is more uncertain than one at the center."
+msgstr ""
+":ref:`単純な区間 <LS_naive_prediction_interval>` :math:`\\hat{y}_* \\pm 2 S_E` "
+"には、最初の項しかありません。その幅は一定で、ここでは :math:`\\pm 2 \\times 1.237 = \\pm 2.47` "
+"です。中心から遠いところでの予測が、中心での予測より不確かであることは示されません。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"Left: 11 points with the least squares line and two intervals around it. The true prediction "
+"interval is narrowest at the mean of x, where it is plus and minus 2.92, and wider on both sides: "
+"plus and minus 3.62 at x = 17. The naive interval is plus and minus 2.47 at both places. Right: "
+"the three terms of the variance as bars. At the mean of x they are 1, 0.091 and 0, and at x = 17 "
+"they are 1, 0.091 and 0.582."
+msgstr ""
+"左：11 個の点と最小二乗直線、およびその周りの二つの区間。真の予測区間は x の平均で最も狭く、そこではプラスマイナス 2.92 であり、両側では広くなって、x = 17 ではプラスマイナス "
+"3.62 である。単純な区間は、どちらの位置でもプラスマイナス 2.47 である。右：分散の三つの項を棒で示したもの。x の平均では 1、0.091、0、x = 17 では "
+"1、0.091、0.582 である。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"The true prediction interval gets wider away from the mean of x, because the third term grows. The"
+" naive interval has the first term only, so its width is the same at every x."
+msgstr "真の予測区間は、三つ目の項が大きくなるため、x の平均から離れるほど広くなる。単純な区間には最初の項しかないので、幅はどの x でも同じである。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "Interpretation of software output"
+msgstr "ソフトウェアの出力の解釈"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"To complete this section we show how to interpret the output from computer software packages. Most"
+" packages have very standardized output, and you should make sure that whatever package you use, "
+"that you can interpret the estimates of the parameters, their confidence intervals and get a "
+"feeling for the model's performance."
+msgstr ""
+"この節の最後に、コンピューターのソフトウェアの出力をどう解釈するかを示します。ほとんどのソフトウェアの出力は、よく標準化されています。どのソフトウェアを使う場合でも、パラメーターの推定値とその信頼区間を解釈でき、モデルの性能の見当をつけられるようにしておく必要があります。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"The following code fits the :ref:`example <LS-class-example>` we have been using in this section "
+"with the ``OLS`` class of ``process_improve``, and prints the summary of the model. The "
+"``statsmodels`` version follows below."
+msgstr ""
+"次のコードは、この節で使ってきた\\ :ref:`例 <LS-class-example>`\\ を、\\ ``process_improve`` の ``OLS`` "
+"クラスで当てはめ、モデルの要約を表示します。\\ ``statsmodels`` を使う場合は、その後に示します。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"Make sure you can calculate the following values using the equations developed so far, based on "
+"the above software output:"
+msgstr "上のソフトウェアの出力をもとに、これまでに導いた式を使って、次の値を計算できることを確かめてください。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "The intercept term |b0| = 3.00009."
+msgstr "切片の項 |b0| = 3.00009。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "The slope term |b1| = 0.50009."
+msgstr "傾きの項 |b1| = 0.50009。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"The standard error of the model, :math:`S_E` = 1.237, using :math:`n-k = 11 - 2 = 9` degrees of "
+"freedom."
+msgstr "モデルの標準誤差 :math:`S_E` = 1.237。自由度は :math:`n-k = 11 - 2 = 9`\\ 。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"Using the standard error, calculate the standard error for the intercept = :math:`S_E(b_0) = "
+"1.12475`."
+msgstr "標準誤差を使って計算した、切片の標準誤差 = :math:`S_E(b_0) = 1.12475`\\ 。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"Using the standard error, calculate the standard error for the slope = :math:`S_E(b_1) = 0.11791`."
+msgstr "標準誤差を使って計算した、傾きの標準誤差 = :math:`S_E(b_1) = 0.11791`\\ 。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"The :math:`z`-value for the |b0| term is 2.66735 (the printout calls this the ``t value``, but in "
+"our notes we have called this :math:`z = \\dfrac{b_0 - \\beta_0}{S_E(b_0)}`, evaluated here for "
+"the hypothesis :math:`\\beta_0 = 0`, so it is :math:`b_0 / S_E(b_0)`. It follows the "
+":math:`t`-distribution with :math:`n-k = 9` degrees of freedom, and is compared with the critical "
+"value :math:`c_t` of that distribution)."
+msgstr ""
+"|b0| の項の :math:`z` 値は 2.66735（出力では ``t value`` と呼ばれていますが、本書では :math:`z = \\dfrac{b_0 - "
+"\\beta_0}{S_E(b_0)}` と呼んできました。ここでは仮説 :math:`\\beta_0 = 0` について計算しているので、\\ :math:`b_0 / S_E(b_0)` "
+"となります。これは自由度 :math:`n-k = 9` の :math:`t` 分布に従い、その分布の臨界値 :math:`c_t` と比較します）。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "The :math:`z`-value for the |b1| term is 4.24146 (see the above comment again)."
+msgstr "|b1| の項の :math:`z` 値は 4.24146（上の説明も参照）。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"The two probability values, ``Pr(>|t|)``, for |b0| and |b1| should be familiar to you; each is the"
+" probability of observing a :math:`z`-value (called ``t value`` in the output above) at least as "
+"far from zero as the one calculated, *if the true coefficient were zero*. A small number is "
+"evidence the coefficient differs from zero; equivalently, the confidence interval for that "
+"coefficient does not contain zero."
+msgstr ""
+"|b0| と |b1| についての二つの確率の値 ``Pr(>|t|)`` は、見慣れたもののはずです。それぞれ、\\ **真の係数がゼロであるとした場合に**\\ "
+"、計算した値と少なくとも同じだけゼロから離れた :math:`z` 値（上の出力では ``t value``\\ "
+"）が観測される確率です。小さな値は、係数がゼロと異なることの証拠です。同じことですが、その係数の信頼区間はゼロを含みません。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"You can construct the confidence interval for :math:`\\beta_0` or :math:`\\beta_1` from the "
+"estimate, its reported standard error and the critical value :math:`c_t` of the "
+":math:`t`-distribution. For example, if you want 99% confidence limits, then look up the 99% "
+"values for the :math:`t`-distribution using :math:`n-k` degrees of freedom, in this case it would "
+"be ``scipy.stats.t.ppf((1-0.99)/2, df=9)``, which is :math:`\\pm 3.25`. So the 99% confidence "
+"limits for the slope coefficient would be :math:`[0.5 - 3.25 \\times 0.1179; 0.5 + 3.25 \\times "
+"0.1179] = [0.12; 0.88]`."
+msgstr ""
+":math:`\\beta_0` または :math:`\\beta_1` の信頼区間は、推定値、報告された標準誤差、\\ :math:`t` 分布の臨界値 :math:`c_t` "
+"から作ることができます。たとえば 99% 信頼限界がほしい場合は、自由度 :math:`n-k` の :math:`t` 分布の 99% の値を調べます。この場合は "
+"``scipy.stats.t.ppf((1-0.99)/2, df=9)`` で、\\ :math:`\\pm 3.25` です。したがって、傾きの係数の 99% 信頼限界は "
+":math:`[0.5 - 3.25 \\times 0.1179; 0.5 + 3.25 \\times 0.1179] = [0.12; 0.88]` となります。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "The :math:`R^2 = 0.6665` value."
+msgstr ":math:`R^2 = 0.6665` の値。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"The line ``F-statistic: 17.99 on 1 and 9 DF`` is the ratio of mean squares from the :ref:`ANOVA "
+"table <LS-ANOVA-table>`: :math:`F_0 = \\dfrac{\\text{RegSS}/(k-1)}{\\text{RSS}/(n-k)}` on "
+":math:`k-1 = 1` and :math:`n-k = 9` degrees of freedom, with its p-value alongside. That p-value "
+"tests the hypothesis that all the slope coefficients are zero. With one :math:`x`-variable this is"
+" the same test as the one on |b1|: :math:`F_0 = 4.24146^2 = 17.99`, with the same p-value of "
+"0.00217."
+msgstr ""
+"``F-statistic: 17.99 on 1 and 9 DF`` の行は、\\ :ref:`ANOVA 表 <LS-ANOVA-table>`\\ の平均平方の比 :math:`F_0 ="
+" \\dfrac{\\text{RegSS}/(k-1)}{\\text{RSS}/(n-k)}` で、自由度は :math:`k-1 = 1` と :math:`n-k = 9` です。その横に"
+" p 値があります。この p 値は、傾きの係数がすべてゼロであるという仮説を検定するものです。変数 :math:`x` が一つの場合、これは |b1| についての検定と同じです。\\ "
+":math:`F_0 = 4.24146^2 = 17.99` であり、p 値も同じ 0.00217 です。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"Be able to calculate the residuals: :math:`e_i = y_i - \\hat{y}_i = y_i - b_0 - b_1 x_i`. We "
+"expect the median of the residuals to be around 0, and the rest of the summary of the residuals "
+"gives a feeling for how far the residuals range about zero."
+msgstr ""
+"残差 :math:`e_i = y_i - \\hat{y}_i = y_i - b_0 - b_1 x_i` を計算できるようにしてください。残差の中央値は 0 "
+"に近いと予想されます。残差の要約の残りの部分からは、残差がゼロの周りにどの程度広がっているかが分かります。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "Using ``statsmodels``, you can run the following code:"
+msgstr "``statsmodels`` を使う場合は、次のコードを実行できます。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "which produces the following output:"
+msgstr "すると、次の出力が得られます。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "As for the first output, we can see at a glance:"
+msgstr "最初の出力と同じように、次のことが一目で分かります。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "The intercept term |b0| = 3.0001."
+msgstr "切片の項 |b0| = 3.0001。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "The slope term |b1| = 0.5001."
+msgstr "傾きの項 |b1| = 0.5001。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"The standard error of the model, :math:`S_E` = 1.237, using :math:`n-k = 11 - 2 = 9` degrees of "
+"freedom. The summary output table does not show the standard error, but you can get it from "
+"``np.sqrt(results.scale)``, where ``results`` is the Python object from fitting the linear model."
+msgstr ""
+"モデルの標準誤差 :math:`S_E` = 1.237。自由度は :math:`n-k = 11 - 2 = 9`\\ 。要約の出力の表には標準誤差は示されませんが、\\ "
+"``np.sqrt(results.scale)`` から得られます。ここで ``results`` は、線形モデルを当てはめて得られる Python のオブジェクトです。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"Using the standard error, calculate the standard error for the intercept = :math:`S_E(b_0) = "
+"1.1247`, which is reported directly in the table."
+msgstr "標準誤差を使って計算した、切片の標準誤差 = :math:`S_E(b_0) = 1.1247`\\ 。この値は表に直接示されています。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"Using the standard error, calculate the standard error for the slope = :math:`S_E(b_1) = 0.1179`, "
+"which is reported directly in the table."
+msgstr "標準誤差を使って計算した、傾きの標準誤差 = :math:`S_E(b_1) = 0.1179`\\ 。この値は表に直接示されています。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"The :math:`z`-value for the |b0| term is 2.667 (``statsmodels`` calls this ``t`` in the printout, "
+"but in our notes we have called this :math:`z = \\dfrac{b_0 - \\beta_0}{S_E(b_0)}`, evaluated here"
+" for the hypothesis :math:`\\beta_0 = 0`, so it is :math:`b_0 / S_E(b_0)`. It follows the "
+":math:`t`-distribution with :math:`n-k = 9` degrees of freedom, and is compared with the critical "
+"value :math:`c_t` of that distribution)."
+msgstr ""
+"|b0| の項の :math:`z` 値は 2.667（\\ ``statsmodels`` の出力では ``t`` と呼ばれていますが、本書では :math:`z = \\dfrac{b_0 -"
+" \\beta_0}{S_E(b_0)}` と呼んできました。ここでは仮説 :math:`\\beta_0 = 0` について計算しているので、\\ :math:`b_0 / S_E(b_0)` "
+"となります。これは自由度 :math:`n-k = 9` の :math:`t` 分布に従い、その分布の臨界値 :math:`c_t` と比較します）。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "The :math:`z`-value for the |b1| term is 4.241 (see the above comment again)."
+msgstr "|b1| の項の :math:`z` 値は 4.241（上の説明も参照）。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"The two probability values, ``P>|t|``, for |b0| and |b1| should be familiar to you; each is the "
+"probability of observing a :math:`z`-value (called ``t`` in the output above) at least as far from"
+" zero as the one calculated, *if the true coefficient were zero*. A small number is evidence the "
+"coefficient differs from zero; equivalently, the confidence interval for that coefficient does not"
+" contain zero."
+msgstr ""
+"|b0| と |b1| についての二つの確率の値 ``P>|t|`` は、見慣れたもののはずです。それぞれ、\\ **真の係数がゼロであるとした場合に**\\ "
+"、計算した値と少なくとも同じだけゼロから離れた :math:`z` 値（上の出力では ``t``\\ "
+"）が観測される確率です。小さな値は、係数がゼロと異なることの証拠です。同じことですが、その係数の信頼区間はゼロを含みません。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"You can construct the confidence interval for :math:`\\beta_0` or :math:`\\beta_1` from the "
+"estimate, its reported standard error and the critical value :math:`c_t` of the "
+":math:`t`-distribution. For example, if you want 99% confidence limits, then look up the 99% "
+"values for the :math:`t`-distribution using :math:`n-k` degrees of freedom, in this case it would "
+"be ``from scipy.stats import t; t.ppf(1-(1-0.99)/2, df=9)``, which is :math:`\\pm 3.25`. So the "
+"99% confidence limits for the slope coefficient would be :math:`[0.5 - 3.25 \\times 0.1179; 0.5 + "
+"3.25 \\times 0.1179] = [0.117; 0.883]`. However, the table output gives you the 95% confidence "
+"interval. Under the column ``0.025`` and ``0.975`` (leaving 2.5% in the lower and upper tail "
+"respectively). For the slope coefficient, for example, this interval is [0.233; 0.767]. If you "
+"desire, for example, the 99% confidence interval, you can adjust the code: "
+"``print(results.summary(alpha=1-0.99))``"
+msgstr ""
+":math:`\\beta_0` または :math:`\\beta_1` の信頼区間は、推定値、報告された標準誤差、\\ :math:`t` 分布の臨界値 :math:`c_t` "
+"から作ることができます。たとえば 99% 信頼限界がほしい場合は、自由度 :math:`n-k` の :math:`t` 分布の 99% の値を調べます。この場合は ``from "
+"scipy.stats import t; t.ppf(1-(1-0.99)/2, df=9)`` で、\\ :math:`\\pm 3.25` です。したがって、傾きの係数の 99% 信頼限界は"
+" :math:`[0.5 - 3.25 \\times 0.1179; 0.5 + 3.25 \\times 0.1179] = [0.117; 0.883]` "
+"となります。ただし、出力の表に示されるのは 95% 信頼区間です。これは ``0.025`` と ``0.975`` の列にあります（下側と上側の裾にそれぞれ 2.5% "
+"を残します）。たとえば、傾きの係数では、この区間は [0.233; 0.767] です。ほかの区間、たとえば 99% 信頼区間がほしい場合は、コードを次のように変えます：\\ "
+"``print(results.summary(alpha=1-0.99))``"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "The :math:`R^2 = 0.667` value."
+msgstr ":math:`R^2 = 0.667` の値。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "Be able to calculate the residuals: :math:`e_i = y_i - \\hat{y}_i = y_i - b_0 - b_1 x_i`."
+msgstr "残差 :math:`e_i = y_i - \\hat{y}_i = y_i - b_0 - b_1 x_i` を計算できるようにしてください。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "Visualizing the fit"
+msgstr "当てはめの可視化"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"Returning to the larger distillation example from the :ref:`prior section "
+"<LS_single_x_sklearn_distillation>`, the seaborn library has a useful function, ``regplot``, that "
+"draws the scatter plot of the raw data, overlays the least squares line, and shades the confidence"
+" interval for the regression line in a single call. Note which band this is: it is the interval "
+"for the *average* predicted |y| at each |x|, and it is narrower than the :ref:`prediction interval"
+" <LS-prediction-interval>` for a single new observation, which carries the extra :math:`S_E^2` "
+"term. Software packages differ in which of the two they shade by default, so it is worth checking."
+msgstr ""
+":ref:`前の節 <LS_single_x_sklearn_distillation>`\\ の、より大きな蒸留の例に戻ります。seaborn ライブラリーには ``regplot`` "
+"という便利な関数があり、一回の呼び出しで、生データの散布図を描き、最小二乗直線を重ね、回帰直線の信頼区間に色をつけます。これがどちらの帯であるかに注意してください。これは、それぞれの |x| での"
+" |y| の\\ **平均**\\ の予測値に対する区間であり、一つの新しい観測に対する\\ :ref:`予測区間 <LS-prediction-interval>`\\ "
+"より狭くなります。予測区間には :math:`S_E^2` "
+"の項が余分に含まれるからです。二つのうちどちらに色をつけるのが既定の動作かは、ソフトウェアによって異なるので、確かめておくとよいでしょう。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"A common upgrade is the ``jointplot``, which adds a histogram (or kernel density estimate) of each"
+" variable to the margins of the plot:"
+msgstr "よく使われる発展形は ``jointplot`` で、図の余白に、それぞれの変数のヒストグラム（またはカーネル密度推定）を加えます。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "Residuals, standard error and :math:`R^2` for the model"
+msgstr "モデルの残差、標準誤差、\\ :math:`R^2`"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"Once the ``OLS`` model object has been fitted, the residuals on the building data are obtained by "
+"subtracting the predictions from the observed values. Two simple summaries of the residuals are "
+"useful: their average absolute size, and their standard deviation. Both are \"smaller is better\","
+" and the standard deviation is the model's standard error :math:`S_E`."
+msgstr ""
+"``OLS`` "
+"モデルのオブジェクトを当てはめると、観測値から予測値を引くことで、モデル構築データに対する残差が得られます。残差の簡単で役に立つ要約が二つあります。絶対値の平均と、標準偏差です。どちらも小さいほど良く、標準偏差はモデルの標準誤差"
+" :math:`S_E` です。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"We continue with the model fitted in the :ref:`prior section <LS_single_x_sklearn_distillation>`:"
+msgstr ":ref:`前の節 <LS_single_x_sklearn_distillation>`\\ で当てはめたモデルを引き続き使います。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"The :math:`R^2` value can be read off directly from the model object, using its ``.score(...)`` "
+"method:"
+msgstr ":math:`R^2` の値は、モデルのオブジェクトの ``.score(...)`` メソッドを使って、直接読み取ることができます。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"As set out in the :ref:`subsection on matching the metric to the purpose "
+"<LS_metric_matched_to_purpose>`, a high :math:`R^2` value is not a measure of prediction accuracy:"
+" it reports how strongly :math:`x` and :math:`y` are linearly associated. Here the model returns "
+":math:`R^2 = 0.781` on the building data, with :math:`S_E = 2.94` kPa against a spread of "
+":math:`s_y = 6.25` kPa in the vapour pressure column. The prediction quality on **new** data is a "
+"more demanding test, and that is what we turn to in the :ref:`next section "
+"<LS_test_set_predictions_with_sklearn>`."
+msgstr ""
+":ref:`指標を目的に合わせることについての小節 <LS_metric_matched_to_purpose>`\\ で述べたように、\\ :math:`R^2` "
+"の値が高いことは、予測の正確さの尺度ではありません。この値は、\\ :math:`x` と :math:`y` "
+"がどれだけ強く線形に関連しているかを示します。ここでは、モデル構築データに対してモデルは :math:`R^2 = 0.781` を返し、蒸気圧の列の広がり :math:`s_y = 6.25` "
+"kPa に対して :math:`S_E = 2.94` kPa です。\\ **新しい**\\ データに対する予測の質は、より厳しい検証であり、\\ :ref:`次の節 "
+"<LS_test_set_predictions_with_sklearn>`\\ で取り上げます。"

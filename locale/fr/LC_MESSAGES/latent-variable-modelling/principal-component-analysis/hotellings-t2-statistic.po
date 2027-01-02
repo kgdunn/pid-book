@@ -1,0 +1,369 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
+msgid "Hotelling's T²"
+msgstr "T² de Hotelling"
+
+#: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
+msgid ""
+"The final quantity from a PCA model that we need to consider is called Hotelling's |T2| value. "
+"Some PCA models will have many components, :math:`A`, so an initial screening of these components "
+"using score scatterplots will require reviewing :math:`A(A-1)/2` scatterplots. The |T2| value for "
+"the :math:`i^\\text{th}` observation is defined as:"
+msgstr ""
+"La dernière grandeur d'un modèle PCA que nous devons considérer est la valeur |T2| de Hotelling. "
+"Certains modèles PCA ont de nombreuses composantes, :math:`A`\\  ; un premier examen de ces "
+"composantes à l'aide de diagrammes de dispersion des scores demande donc de passer en revue "
+":math:`A(A-1)/2` diagrammes. La valeur |T2| de l'observation :math:`i^\\text{th}` est définie "
+"par :"
+
+#: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
+msgid ""
+"where the :math:`s_a^2` values are constants: :math:`s_a^2` is the variance of the "
+":math:`a^\\text{th}` score, calculated from the :math:`N` observations used to build the model, "
+"with :math:`N-1` in the denominator. The easiest interpretation is that |T2| is a scalar number "
+"that summarizes all the score values. Some other properties regarding |T2|:"
+msgstr ""
+"où les valeurs :math:`s_a^2` sont des constantes : :math:`s_a^2` est la variance du score "
+":math:`a^\\text{th}`, calculée à partir des :math:`N` observations utilisées pour construire le "
+"modèle, avec :math:`N-1` au dénominateur. L'interprétation la plus simple est que |T2| est un "
+"nombre scalaire qui résume tous les scores. Voici d'autres propriétés de |T2|\\  :"
+
+#: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
+msgid "It is a positive number, greater than or equal to zero."
+msgstr "C'est un nombre positif, supérieur ou égal à zéro."
+
+#: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
+msgid ""
+"It is a squared distance, measured within the (hyper)plane from its center to the projection of "
+"the observation, with each score first divided by its standard deviation, so that every component "
+"counts equally."
+msgstr ""
+"C'est une distance au carré, mesurée dans l'(hyper)plan, de son centre à la projection de "
+"l'observation, chaque score étant d'abord divisé par son écart type, de sorte que toutes les "
+"composantes comptent autant."
+
+#: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
+msgid ""
+"An observation that projects onto the model's center (usually the observation where every value is"
+" at the mean), has :math:`T^2 = 0`."
+msgstr ""
+"Une observation qui se projette sur le centre du modèle (généralement l'observation où chaque "
+"valeur est à la moyenne) a :math:`T^2 = 0`."
+
+#: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
+msgid ""
+"The limit for |T2| depends on which observations it judges. Below the 95% limit we expect, under "
+"normal conditions, to find 95% of the observations. For a model built from :math:`N` observations "
+"with :math:`A` components, the 95% limit for a new observation, one not used to build the model, "
+"comes from the :math:`F`-distribution:"
+msgstr ""
+"La limite de |T2| dépend des observations qu'elle juge. Au-dessous de la limite à 95 %, on "
+"s'attend à trouver, dans des conditions normales, 95 % des observations. Pour un modèle construit "
+"à partir de :math:`N` observations avec :math:`A` composantes, la limite à 95 % pour une nouvelle "
+"observation, c'est-à-dire une observation qui n'a pas servi à construire le modèle, vient de la "
+"loi :math:`F`\\  :"
+
+#: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
+msgid ""
+"where :math:`F_{0.95}(A, N-A)` is the 95th percentile of the :math:`F`-distribution with :math:`A`"
+" and :math:`N-A` degrees of freedom. The 95% limit for one of the :math:`N` observations used to "
+"build the model comes from the beta distribution, and is smaller:"
+msgstr ""
+"où :math:`F_{0.95}(A, N-A)` est le 95e centile de la loi :math:`F` à :math:`A` et :math:`N-A` "
+"degrés de liberté. La limite à 95 % pour l'une des :math:`N` observations utilisées pour "
+"construire le modèle vient de la loi bêta, et elle est plus petite :"
+
+#: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
+msgid ""
+"where :math:`B_{0.95}(a, b)` is the 95th percentile of the beta distribution with shape parameters"
+" :math:`a` and :math:`b`. Tracy, Young and Mason give both in \"Multivariate control charts for "
+"individual observations\", *Journal of Quality Technology*, **24** (2), 88-95, 1992. The section "
+"on :ref:`why a new observation needs a wider limit <LVM-Hotellings-T2-judged-rows>` explains the "
+"difference. The 460 tablets in the figure below were used to build the model, so they are drawn "
+"against the beta limit, at 95% and at 99%. The model has three components, so |T2| and both limits"
+" in the figure are for :math:`A=3`."
+msgstr ""
+"où :math:`B_{0.95}(a, b)` est le 95e centile de la loi bêta de paramètres de forme :math:`a` et "
+":math:`b`. Tracy, Young et Mason donnent les deux dans \"Multivariate control charts for "
+"individual observations\", *Journal of Quality Technology*, **24** (2), 88-95, 1992. La section "
+"expliquant :ref:`pourquoi une nouvelle observation demande une limite plus large <LVM-"
+"Hotellings-T2-judged-rows>` présente la différence. Les 460 comprimés de la figure ci-dessous ont "
+"servi à construire le modèle ; ils sont donc tracés avec la limite bêta, à 95 % et à 99 %. Le "
+"modèle a trois composantes, si bien que |T2| et les deux limites de la figure correspondent à "
+":math:`A=3`."
+
+#: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
+msgid "Hotelling's T-squared per tablet against the 95% and 99% limits"
+msgstr "T² de Hotelling de chaque comprimé, avec les limites à 95 % et à 99 %"
+
+#: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
+msgid ""
+"It is useful to consider the case when :math:`A=2`, and fix the |T2| value at its 95% limit, for "
+"example, call that :math:`T^2_{A=2, 0.95}`. Using the definition for |T2|:"
+msgstr ""
+"Il est utile de considérer le cas où :math:`A=2` et de fixer la valeur de |T2| à sa limite à 95 %,"
+" que l'on peut noter, par exemple, :math:`T^2_{A=2, 0.95}`. Avec la définition de |T2|\\  :"
+
+#: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
+msgid ""
+"On a scatterplot of :math:`t_1` vs :math:`t_2` for all observations, this would be the equation of"
+" an ellipse, centered at the origin. You will often see this ellipse shown on :math:`t_a` vs "
+":math:`t_b` scatterplots of the scores. For a model with two components, points inside this "
+"elliptical region are below the 95% limit for |T2|. For a model with more components, the ellipse "
+"judges only the two scores that are plotted."
+msgstr ""
+"Sur un diagramme de dispersion de :math:`t_1` en fonction de :math:`t_2` pour toutes les "
+"observations, ce serait l'équation d'une ellipse centrée à l'origine. Vous verrez souvent cette "
+"ellipse sur les diagrammes de dispersion des scores :math:`t_a` en fonction de :math:`t_b`. Pour "
+"un modèle à deux composantes, les points situés à l'intérieur de cette région elliptique sont au-"
+"dessous de la limite à 95 % de |T2|. Pour un modèle ayant plus de composantes, l'ellipse ne juge "
+"que les deux scores représentés."
+
+#: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
+msgid ""
+"The same principle holds for :math:`A>2`, except the ellipse becomes an ellipsoid (think of a "
+"rugby-ball shaped object for :math:`A=3`). The general interpretation is that if a point is within"
+" this ellipsoid, then it is also below the |T2| limit, if |T2| were to be plotted on a line."
+msgstr ""
+"Le même principe vaut pour :math:`A>2`, sauf que l'ellipse devient un ellipsoïde (pour "
+":math:`A=3`, pensez à un objet en forme de ballon de rugby). L'interprétation générale est que, si"
+" un point se trouve à l'intérieur de cet ellipsoïde, il est aussi au-dessous de la limite de |T2|,"
+" si l'on traçait |T2| sur une ligne."
+
+#: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
+msgid "Score plot of the tablet spectra with the 95% and 99% T-squared ellipses for two components"
+msgstr ""
+"Graphique des scores des spectres des comprimés, avec les ellipses de T² à 95 % et à 99 % pour "
+"deux composantes"
+
+#: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
+msgid "Why a new observation needs a wider T² limit"
+msgstr "Pourquoi une nouvelle observation demande une limite de T² plus large"
+
+#: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
+msgid ""
+"A new observation needs a wider |T2| limit than an observation used to build the model, because "
+"the :math:`N` observations that build the model also set the centre and the spread that |T2| is "
+"measured against. Each of them takes part in both estimates, and a new observation takes part in "
+"neither."
+msgstr ""
+"Une nouvelle observation demande une limite de |T2| plus large qu'une observation utilisée pour "
+"construire le modèle, car les :math:`N` observations qui construisent le modèle fixent aussi le "
+"centre et la dispersion par rapport auxquels |T2| est mesuré. Chacune d'elles intervient dans les "
+"deux estimations, et une nouvelle observation n'intervient dans aucune."
+
+#: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
+msgid ""
+"**The centre.** The model's centre is the average of the :math:`N` observations, so the variance "
+"of an observation's deviation from it is :math:`\\sigma^2(N-1)/N` for one of them, and "
+":math:`\\sigma^2(N+1)/N` for a new one."
+msgstr ""
+"**Le centre.** Le centre du modèle est la moyenne des :math:`N` observations ; la variance de "
+"l'écart d'une observation par rapport à ce centre est donc :math:`\\sigma^2(N-1)/N` pour l'une "
+"d'elles, et :math:`\\sigma^2(N+1)/N` pour une nouvelle observation."
+
+#: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
+msgid ""
+"**The spread.** The score variances :math:`s_a^2` are estimated from the same :math:`N` "
+"observations, so an observation far out along a component raises that component's variance, which "
+"pulls its own |T2| back."
+msgstr ""
+"**La dispersion.** Les variances des scores, :math:`s_a^2`, sont estimées à partir des mêmes "
+":math:`N` observations ; une observation très éloignée le long d'une composante augmente donc la "
+"variance de cette composante, ce qui réduit son propre |T2|."
+
+#: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
+msgid ""
+"As a result, the |T2| of an observation used to build the model can never exceed "
+":math:`(N-1)^2/N`, and it follows the scaled beta distribution. Nothing bounds the |T2| of a new "
+"observation, which follows the heavier tail of the :math:`F`-distribution. For the two limits to "
+"flag the same 5% of observations, the limit for a new observation has to be the larger one."
+msgstr ""
+"Par conséquent, le |T2| d'une observation utilisée pour construire le modèle ne peut jamais "
+"dépasser :math:`(N-1)^2/N`, et il suit la loi bêta mise à l'échelle. Rien ne borne le |T2| d'une "
+"nouvelle observation, qui suit la queue plus lourde de la loi :math:`F`. Pour que les deux limites"
+" signalent les mêmes 5 % d'observations, la limite pour une nouvelle observation doit être la plus"
+" grande des deux."
+
+#: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
+msgid ""
+"For a model of :math:`N = 10` observations with :math:`A = 2` components, no observation used to "
+"build it can have a |T2| above :math:`9^2/10 = 8.1`. The 95% limit for those observations is 4.66,"
+" and for a new observation it is 11.04."
+msgstr ""
+"Pour un modèle de :math:`N = 10` observations avec :math:`A = 2` composantes, aucune observation "
+"utilisée pour le construire ne peut avoir un |T2| supérieur à :math:`9^2/10 = 8.1`. La limite à "
+"95 % pour ces observations est de 4,66, et pour une nouvelle observation elle est de 11,04."
+
+#: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
+msgid ""
+"A third limit, :math:`A(N-1)/(N-A) \\, F_{0.95}(A, N-A)`, is often drawn for the observations used"
+" to build the model. It is the limit for an observation measured against a known centre and a "
+"spread estimated from other observations, so it lies close to the limit for a new observation: "
+"10.03 for the model of 10 observations. That is more than 8.1, the largest |T2| any of those 10 "
+"observations can have, so this limit can never flag one of them."
+msgstr ""
+"On trace souvent une troisième limite, :math:`A(N-1)/(N-A) \\, F_{0.95}(A, N-A)`, pour les "
+"observations utilisées pour construire le modèle. C'est la limite pour une observation mesurée par"
+" rapport à un centre connu et à une dispersion estimée à partir d'autres observations ; elle est "
+"donc proche de la limite pour une nouvelle observation : 10,03 pour le modèle de 10 observations. "
+"C'est plus que 8,1, le plus grand |T2| que l'une de ces 10 observations puisse avoir ; cette "
+"limite ne peut donc jamais signaler aucune d'elles."
+
+#: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
+msgid ""
+"The code below computes the three 95% limits, and the largest |T2| of an observation used to build"
+" the model, for three model sizes:"
+msgstr ""
+"Le code ci-dessous calcule les trois limites à 95 %, ainsi que le plus grand |T2| d'une "
+"observation utilisée pour construire le modèle, pour trois tailles de modèle :"
+
+#: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
+msgid ""
+"The 95% limits for |T2|, and the largest |T2| that an observation used to build the model can "
+"have."
+msgstr ""
+"Les limites à 95 % de |T2|, et le plus grand |T2| que puisse avoir une observation utilisée pour "
+"construire le modèle."
+
+#: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
+msgid "Model"
+msgstr "Modèle"
+
+#: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
+msgid "Observation used to build the model (beta)"
+msgstr "Observation utilisée pour construire le modèle (bêta)"
+
+#: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
+msgid "New observation (:math:`F`)"
+msgstr "Nouvelle observation (:math:`F`)"
+
+#: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
+msgid "Largest |T2| of an observation used to build the model"
+msgstr "Plus grand |T2| d'une observation utilisée pour construire le modèle"
+
+#: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
+msgid "4.66"
+msgstr "4,66"
+
+#: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
+msgid "10.03"
+msgstr "10,03"
+
+#: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
+msgid "11.04"
+msgstr "11,04"
+
+#: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
+msgid "8.10"
+msgstr "8,10"
+
+#: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
+msgid "5.36"
+msgstr "5,36"
+
+#: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
+msgid "7.50"
+msgstr "7,50"
+
+#: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
+msgid "7.88"
+msgstr "7,88"
+
+#: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
+msgid "18.05"
+msgstr "18,05"
+
+#: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
+msgid "7.43"
+msgstr "7,43"
+
+#: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
+msgid "8.76"
+msgstr "8,76"
+
+#: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
+msgid "8.94"
+msgstr "8,94"
+
+#: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
+msgid "48.02"
+msgstr "48,02"
+
+#: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
+msgid ""
+"Drawn against :math:`N` for :math:`A = 2`, the three limits show where the third one falls below "
+"the largest |T2| an observation used to build the model can have:"
+msgstr ""
+"Tracées en fonction de :math:`N` pour :math:`A = 2`, les trois limites montrent où la troisième "
+"passe au-dessous du plus grand |T2| que puisse avoir une observation utilisée pour construire le "
+"modèle :"
+
+#: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
+msgid ""
+"The three 95% limits for T-squared with two components, against the number of observations from 4 "
+"to 30, with the largest T-squared an observation used to build the model can have; the middle "
+"limit lies above that bound up to 11 observations."
+msgstr ""
+"Les trois limites à 95 % de T² avec deux composantes, en fonction du nombre d'observations, de 4 à"
+" 30, avec le plus grand T² que puisse avoir une observation utilisée pour construire le modèle ; "
+"la limite intermédiaire se trouve au-dessus de cette borne jusqu'à 11 observations."
+
+#: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
+msgid ""
+"The three 95% limits for |T2| of a two-component model, against the number of observations "
+":math:`N` used to build it, with the largest |T2| one of those observations can have (dotted). Up "
+"to :math:`N = 11` the :math:`A(N-1)/(N-A) \\, F` limit lies above that bound, so it cannot flag "
+"any of them. As :math:`N` grows, the three limits approach each other."
+msgstr ""
+"Les trois limites à 95 % de |T2| d'un modèle à deux composantes, en fonction du nombre "
+"d'observations :math:`N` utilisées pour le construire, avec le plus grand |T2| que puisse avoir "
+"l'une de ces observations (en pointillé). Jusqu'à :math:`N = 11`, la limite :math:`A(N-1)/(N-A) "
+"\\, F` se trouve au-dessus de cette borne et ne peut donc signaler aucune d'elles. À mesure que "
+":math:`N` augmente, les trois limites se rapprochent les unes des autres."
+
+#: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
+msgid ""
+"The beta and :math:`F` limits are exact when the :math:`A` scores are a fixed set of normally "
+"distributed variables. The scores of a PCA or PLS model are not fixed: the loadings that define "
+"them are calculated from the same :math:`N` observations. For these scores both limits are "
+"approximations, which improve as :math:`N` grows, and the beta limit still respects the bound "
+":math:`(N-1)^2/N`. The components are chosen to have the largest variance among the :math:`N` "
+"observations, so :math:`s_a^2` overstates the variance a new observation has along them, and the "
+":math:`F` limit for a new observation is somewhat too wide when :math:`N` is small."
+msgstr ""
+"Les limites bêta et :math:`F` sont exactes lorsque les :math:`A` scores sont un ensemble fixe de "
+"variables suivant une loi normale. Les scores d'un modèle PCA ou PLS ne sont pas fixes : les "
+"*loadings* qui les définissent sont calculés à partir des mêmes :math:`N` observations. Pour ces "
+"scores, les deux limites sont des approximations, qui s'améliorent à mesure que :math:`N` "
+"augmente, et la limite bêta respecte toujours la borne :math:`(N-1)^2/N`. Les composantes sont "
+"choisies pour avoir la plus grande variance parmi les :math:`N` observations ; :math:`s_a^2` "
+"surestime donc la variance d'une nouvelle observation le long de ces composantes, et la limite "
+":math:`F` pour une nouvelle observation est un peu trop large lorsque :math:`N` est petit."
+
+#: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
+msgid ""
+"In ``process_improve``, every function that returns or draws a |T2| limit "
+"(``hotellings_t2_limit``, ``ellipse_coordinates``, ``score_plot``, ``t2_plot`` and "
+"``detect_outliers``) takes the argument ``judged_rows``, which says which observations the limit "
+"judges. ``judged_rows=\"fitted\"`` gives the beta limit, for the observations the model was fitted"
+" to, such as the points of a score plot or the values in ``hotellings_t2_``. "
+"``judged_rows=\"new\"`` gives the :math:`F` limit, for observations the model was not fitted to, "
+"such as those projected with ``diagnose``. Every example in this book passes one of the two."
+msgstr ""
+"Dans ``process_improve``, toute fonction qui renvoie ou trace une limite de |T2| "
+"(``hotellings_t2_limit``, ``ellipse_coordinates``, ``score_plot``, ``t2_plot`` et "
+"``detect_outliers``) prend l'argument ``judged_rows``, qui indique quelles observations la limite "
+"juge. ``judged_rows=\"fitted\"`` donne la limite bêta, pour les observations sur lesquelles le "
+"modèle a été ajusté, comme les points d'un graphique des scores ou les valeurs de "
+"``hotellings_t2_``. ``judged_rows=\"new\"`` donne la limite :math:`F`, pour les observations sur "
+"lesquelles le modèle n'a pas été ajusté, comme celles projetées avec ``diagnose``. Chaque exemple "
+"de ce livre indique l'un des deux."

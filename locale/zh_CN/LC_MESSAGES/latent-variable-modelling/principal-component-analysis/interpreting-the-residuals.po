@@ -1,0 +1,296 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-the-residuals.rst
+msgid "Interpreting the residuals"
+msgstr "解读残差"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-the-residuals.rst
+msgid ""
+"We consider three summaries of the residuals: one for each row of |X|, called the squared "
+"prediction error (SPE); one for each column of |X|, called :math:`R^2_k`; and finally one for the "
+"entire matrix |X|, usually just called :math:`R^2` for the model."
+msgstr ""
+"我们考虑对残差的三种概括：\\ |X| 的每一行有一个，称为平方预测误差（SPE）；\\ |X| 的每一列有一个，称为 :math:`R^2_k`\\ ；最后，整个矩阵 |X| "
+"有一个，通常就称为模型的 :math:`R^2`\\ 。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-the-residuals.rst
+msgid "Residuals for each observation: the squared prediction error"
+msgstr "每个观测的残差：平方预测误差"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-the-residuals.rst
+msgid ""
+"We have already introduced the :ref:`squared prediction error geometrically "
+"<LVM_geometric_predictions>`. We showed in that section that the residual vector between the "
+"actual observation and the model plane is given by:"
+msgstr "前面已经\\ :ref:`从几何上介绍过平方预测误差 <LVM_geometric_predictions>`\\ 。我们在那一节中说明，实际观测与模型平面之间的残差向量为："
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-the-residuals.rst
+msgid "Turning this last equation around we have:"
+msgstr "把最后这个公式变换一下，得到："
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-the-residuals.rst
+msgid "Or in general, for the whole data set"
+msgstr "或者，一般地，对于整个数据集："
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-the-residuals.rst
+msgid ""
+"This shows that each observation (row in |X|) can be split and interpreted in two portions: a "
+"vector on-the-plane, :math:`\\mathbf{t}'_i \\mathbf{P}'`, and a vector perpendicular to the plane,"
+" :math:`\\mathbf{e}'_{i,A}`. This residual portion, a vector, can be reduced to a single number, a"
+" distance value called SPE, as :ref:`previously described <LVM_geometric_predictions>`."
+msgstr ""
+"这说明，每个观测（\\ |X| 中的一行）都可以分成两部分来解释：一个位于平面内的向量 :math:`\\mathbf{t}'_i \\mathbf{P}'`\\ ，以及一个垂直于平面的向量 "
+":math:`\\mathbf{e}'_{i,A}`\\ 。这个残差部分是一个向量，可以把它归结为一个数，即称为 SPE 的距离值，如\\ :ref:`前面所述 "
+"<LVM_geometric_predictions>`\\ 。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-the-residuals.rst
+msgid ""
+"Three matrices in a row: X minus X-hat equals E. Row i is marked in each matrix, and an arrow "
+"leads from E to a column vector labelled SPE, in which entry i is marked."
+msgstr "排成一行的三个矩阵：X 减去 X-hat 等于 E。每个矩阵中都标出了第 i 行，一条箭头从 E 指向标记为 SPE 的列向量，其中标出了第 i 个元素。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-the-residuals.rst
+msgid ""
+"An observation in |X| that has :math:`\\text{SPE}_i = 0` is exactly on the plane and follows the "
+"model structure exactly; this is the smallest SPE value possible. For a given data set we have a "
+"distribution of SPE values. We can calculate a limit below which we expect to find a certain "
+"fraction of the data, e.g. a 95% limit. The squared SPE values are approximately distributed as "
+":math:`g\\,\\chi^2_h`, a chi-squared distribution with :math:`h` degrees of freedom scaled by "
+":math:`g`, where :math:`g = v/(2m)` and :math:`h = 2m^2/v` are found from the mean :math:`m` and "
+"the variance :math:`v` of the squared SPE values of the model-building data. The 95% limit for SPE"
+" is the square root of the 95th percentile of that distribution; the ``spe_limit`` method of a "
+"fitted model in ``process_improve`` returns it."
+msgstr ""
+"|X| 中 :math:`\\text{SPE}_i = 0` 的观测恰好位于平面上，完全符合模型的结构；这是可能的最小 SPE 值。对于给定的数据集，SPE "
+"值有一个分布。我们可以计算一个限值，预期有一定比例的数据低于它，例如 95% 限值。SPE 的平方值近似服从 :math:`g\\,\\chi^2_h` 分布，即自由度为 :math:`h`\\ "
+"、乘以比例系数 :math:`g` 的卡方分布，其中 :math:`g = v/(2m)` 和 :math:`h = 2m^2/v` 由建模数据的 SPE 平方值的平均值 :math:`m` "
+"和方差 :math:`v` 求得。SPE 的 95% 限值是该分布的第 95 百分位数的平方根；在 ``process_improve`` 中，拟合模型的 ``spe_limit`` "
+"方法返回这个值。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-the-residuals.rst
+msgid ""
+"The most convenient way to visualize these SPE values is as a sequence plot, or a line plot, where"
+" the :math:`y`-axis has a lower limit of 0.0, and the 95% and/or 99% SPE limit is also shown. "
+"Remember that we would expect 5 out of 100 points to naturally fall above the 95% limit."
+msgstr ""
+"把这些 SPE 值可视化，最方便的方式是画成顺序图或折线图，其中 :math:`y` 轴的下限为 0.0，并同时画出 95% 和/或 99% 的 SPE 限值。请记住，在 100 "
+"个点中，我们预期有 5 个点会自然地高于 95% 限值。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-the-residuals.rst
+msgid ""
+"If we find an observation that has a large squared prediction error, i.e. the observation is far "
+"off the model plane, then we say this observation is *inconsistent with the model*. For example, "
+"if you have data from a chemical process, taken over several days, your first 300 observations "
+"show SPE values mostly below the limit, with no pattern. Then on the 4th day you notice a "
+"persistent trend upwards in SPE values: this indicates that those observations are inconsistent "
+"with the model. Something in the process, or in its sensors, has changed, as reflected in the data"
+" captured during that time."
+msgstr ""
+"如果发现某个观测的平方预测误差很大，即该观测远离模型平面，我们就说这个观测\\ **与模型不一致**\\ 。例如，假设您有一个化工过程的数据，采集时间为若干天，前 300 个观测的 SPE "
+"值大多低于限值，没有任何模式。然后在第 4 天，您注意到 SPE 值持续上升：这表明那些观测与模型不一致。过程或其传感器中的某些东西发生了变化，这种变化反映在该段时间采集的数据中。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-the-residuals.rst
+msgid ""
+"We would like to know why, specifically which variable(s) in |X|, are most related with this "
+"deviation off the model plane. As we did in the section on :ref:`interpreting scores "
+"<LVM_interpreting_scores>`, we can generate a contribution plot."
+msgstr ""
+"我们想知道原因，具体来说，就是 |X| 中的哪些变量与这种偏离模型平面的情况关系最大。与\\ :ref:`解读得分 <LVM_interpreting_scores>`\\ "
+"一节中的做法一样，我们可以绘制贡献图。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-the-residuals.rst
+msgid ""
+"Dropping the :math:`A` subscript for convenience we can write the :math:`1 \\times K` vector as:"
+msgstr "为方便起见，省略下标 :math:`A`\\ ，可以把这个 :math:`1 \\times K` 向量写为："
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-the-residuals.rst
+msgid ""
+"The SPE is the square root of the sum of the squares of these :math:`K` terms, so a residual "
+"contribution plot, most conveniently shown as a bar chart of these :math:`K` terms, indicates "
+"which of the original :math:`K` variable(s) are most associated with the deviation off the model "
+"plane. We say that the *correlation structure among these variables has been broken*. This is "
+"because PCA provides a model of the correlation structure in the data table. When an observation "
+"has a large residual, then that observation is said to break the correlation structure, and is "
+"inconsistent with the model."
+msgstr ""
+"SPE 是这 :math:`K` 项的平方和的平方根，因此残差贡献图（最方便的形式是这 :math:`K` 项的条形图）可以表明，原来的 :math:`K` "
+"个变量中哪些与偏离模型平面的关系最大。我们说，\\ **这些变量之间的相关结构被破坏了**\\ 。这是因为 PCA "
+"为数据表中的相关结构提供了一个模型。当一个观测的残差很大时，就说该观测破坏了相关结构，与模型不一致。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-the-residuals.rst
+msgid ""
+"Looking back at the :ref:`room-temperature example <LVM_room_temperature_example>`: if we fit a "
+"model with one component, then the residual distance, shown with the 95% limit, appears as "
+"follows:"
+msgstr ""
+"回头看\\ :ref:`房间温度的例子 <LVM_room_temperature_example>`\\ ：如果拟合一个只有一个成分的模型，那么残差距离如下图所示，图中还画出了 95% 限值："
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-the-residuals.rst
+msgid ""
+"The SPE of each of the 144 observations, with the 95% limit at 2.09. Most values lie between 0 and"
+" 1.5. Observations 51 to 60 lie above the limit, or just below it, and the largest, 3.4, is "
+"labelled observation 51. Observation 131 is the only other one above the limit."
+msgstr ""
+"144 个观测中每个观测的 SPE，95% 限值为 2.09。大多数值在 0 到 1.5 之间。观测 51 到 60 高于限值或略低于限值，其中最大的值为 3.4，标为观测 "
+"51。除此之外，只有观测 131 高于限值。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-the-residuals.rst
+msgid ""
+"Using the `raw data for this example <https://openmv.net/info/room-temperature>`_, shown below, "
+"can you explain why we see those unusual points in the SPE plot around time 50 to 60?"
+msgstr ""
+"请利用下面显示的\\ `这个例子的原始数据 <https://openmv.net/info/room-temperature>`__\\ ，说明为什么在 SPE 图中时间 50 到 60 "
+"附近会出现那些异常的点。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-the-residuals.rst
+msgid "Four thermometer readings over three days, one panel per corner of the room"
+msgstr "四支温度计在三天内的读数，房间的每个角落对应一个子图"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-the-residuals.rst
+msgid ""
+"A contribution plot and the raw data answer this question together: the contributions show which "
+"variables no longer agree with each other, and the raw data show which of them changed. Take "
+"observation 51, which has the largest SPE."
+msgstr "要回答这个问题，需要同时使用贡献图和原始数据：贡献图显示哪些变量彼此不再一致，原始数据显示其中哪些变量发生了变化。以 SPE 最大的观测 51 为例。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-the-residuals.rst
+msgid ""
+"Two panels. Left, a bar plot of the SPE contributions of observation 51: front left -2.0, front "
+"right -1.4, back left 1.7 and back right 1.7. Right, the raw temperatures of observations 39 to "
+"68, with a dotted line at observation 51. All four lie between 293 and 297 kelvin at first. The "
+"two front corners then drop to about 290 to 291 kelvin at observation 51, stay near 292 to 293 "
+"kelvin, and return to the back corners at observation 61. The two back corners stay between 296 "
+"and 298 kelvin throughout that period."
+msgstr ""
+"两个子图。左：观测 51 的 SPE 贡献的条形图：左前 -2.0，右前 -1.4，左后 1.7，右后 1.7。右：观测 39 到 68 的原始温度，在观测 51 处有一条点线。四个温度起初都在 "
+"293 到 297 K 之间。随后，前面两个角落在观测 51 处降到大约 290 到 291 K，接着保持在 292 到 293 K 附近，到观测 61 "
+"时又与后面两个角落一致。在整个这段时间内，后面两个角落保持在 296 到 298 K 之间。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-the-residuals.rst
+msgid ""
+"The contributions to the SPE of observation 51 (left), and the raw temperatures around it (right; "
+"solid lines for the left corners, dashed for the right). All four contributions are large, but "
+"only the front of the room changed."
+msgstr "对观测 51 的 SPE 的贡献（左），以及该观测前后的原始温度（右；实线为左侧角落，虚线为右侧角落）。四个贡献都很大，但只有房间的前部发生了变化。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-the-residuals.rst
+msgid ""
+"The front corners lie below the values that the model predicts, and the back corners above them: "
+"the front and the back of the room no longer agree. The raw data show why. From observation 50 to "
+"51 the front corners fell by about 3 K, while the back corners changed by 0.5 K."
+msgstr ""
+"前面两个角落低于模型的预测值，后面两个角落高于模型的预测值：房间的前部和后部不再一致。原始数据说明了原因。从观测 50 到 51，前面两个角落下降了约 3 K，而后面两个角落只变化了 0.5 K。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-the-residuals.rst
+msgid ""
+"The back corners have large contributions although nothing unusual happened there, because the "
+"model has one score for the whole room. The cold front pulls that score down, so the model "
+"predicts a colder back than was measured. In general, a variable that did not change can have a "
+"large contribution when the variables it is correlated with did. Use the contribution plot to find"
+" which variables to look at, and the raw data to find which of them changed."
+msgstr ""
+"后面两个角落虽然没有发生任何异常，贡献却很大，这是因为模型对整个房间只有一个得分。较冷的前部把这个得分拉低，因此模型对后部的预测比测量值更冷。一般来说，一个没有变化的变量，当与它相关的变量发生变化时，也可能有很大的贡献。请用贡献图找出应当查看哪些变量，再用原始数据找出其中哪些变量发生了变化。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-the-residuals.rst
+msgid ""
+"Finally, the SPE value summarizes the size of the residual vector in one number. As such, it is "
+"sometimes used to colour-code  score plots, as can be done with any third variable (see the "
+"section on :ref:`score plots <LVM_interpreting_scores>`).  Another interesting way people "
+"sometimes display SPE is to plot a 3D data cloud, with :math:`\\mathbf{t}_1` and "
+":math:`\\mathbf{t}_2`, and use the SPE values on the third axis. This gives a fairly complete "
+"picture of the major dimensions in the model: the explained variation on-the-plane, given by "
+":math:`\\mathbf{t}_1` and :math:`\\mathbf{t}_2`, and the residual distance off-the-plane, "
+"summarized by SPE."
+msgstr ""
+"最后，SPE 值用一个数概括了残差向量的大小。因此，有时用它来给得分图着色，任何第三个变量都可以这样使用（见关于\\ :ref:`得分图 <LVM_interpreting_scores>`\\ "
+"的一节）。人们有时还用另一种有意思的方式来显示 SPE：以 :math:`\\mathbf{t}_1` 和 :math:`\\mathbf{t}_2` 画出 3D 数据点云，并把 SPE "
+"值放在第三个轴上。这样可以相当完整地展现模型的主要维度：平面内的解释的变异，由 :math:`\\mathbf{t}_1` 和 :math:`\\mathbf{t}_2` "
+"给出；以及偏离平面的残差距离，由 SPE 概括。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-the-residuals.rst
+msgid "Residuals for each column"
+msgstr "每一列的残差"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-the-residuals.rst
+msgid ""
+"Using the residual matrix :math:`\\mathbf{E} = \\mathbf{X} - \\mathbf{T} \\mathbf{P}' = "
+"\\mathbf{X} - \\widehat{\\mathbf{X}}`, we can calculate the residuals for each column in the "
+"original matrix. This is summarized by the :math:`R^2` value for each column in |X| and gives an "
+"indication of how well the PCA model describes the data from that column."
+msgstr ""
+"利用残差矩阵 :math:`\\mathbf{E} = \\mathbf{X} - \\mathbf{T} \\mathbf{P}' = \\mathbf{X} - "
+"\\widehat{\\mathbf{X}}`\\ ，可以计算原始矩阵中每一列的残差。它们用 |X| 中每一列的 :math:`R^2` 值来概括，这个值表明 PCA 模型对该列数据描述得有多好。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-the-residuals.rst
+msgid ""
+"Three matrices in a row: X minus X-hat equals E. Column k is marked in each matrix, and an arrow "
+"leads from the column e_k of E to R-squared for variable k."
+msgstr "排成一行的三个矩阵：X 减去 X-hat 等于 E。每个矩阵中都标出了第 k 列，一条箭头从 E 的列 e_k 指向变量 k 的 R²。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-the-residuals.rst
+msgid ""
+"In the section on :ref:`least squares modelling <SECTION-least-squares-modelling>`, the "
+":math:`R^2` number was shown to be the ratio between the variance remaining in the residuals over "
+"the total variances we started off with, subtracted from 1.0. Using the notation in the previous "
+"illustration:"
+msgstr ""
+"在\\ :ref:`最小二乘建模 <SECTION-least-squares-modelling>`\\ 一节中已经说明，\\ :math:`R^2` 是用 1.0 "
+"减去一个比值，该比值是残差中剩余的方差与最初的总方差之比。使用上一幅图中的记号："
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-the-residuals.rst
+msgid ""
+"The :math:`R^2_k` value for each variable cannot decrease when a component is added to the model, "
+"and it increases for the variables that have a non-zero loading in that component. The minimum "
+"value is 0.0 when there are no components (since :math:`\\widehat{\\mathbf{x}}_k = \\mathbf{0}`), "
+"and the maximum value is 1.0, when the maximum number of components have been added (and "
+":math:`\\widehat{\\mathbf{x}}_k = \\mathbf{x}_k`, or :math:`\\mathbf{e}_k = \\mathbf{0}`). This "
+"latter extreme is usually not reached, because such a model would be fitting the noise inherent in"
+" :math:`\\mathbf{x}_k` as well."
+msgstr ""
+"向模型中加入一个成分时，每个变量的 :math:`R^2_k` 值不会减小；对于在该成分中载荷不为零的变量，它会增大。没有成分时，它取最小值 0.0（因为 "
+":math:`\\widehat{\\mathbf{x}}_k = \\mathbf{0}`\\ ）；加入的成分个数达到最大时，它取最大值 1.0（此时 "
+":math:`\\widehat{\\mathbf{x}}_k = \\mathbf{x}_k`\\ ，即 :math:`\\mathbf{e}_k = \\mathbf{0}`\\ "
+"）。通常不会达到后一种极端情况，因为这样的模型会把 :math:`\\mathbf{x}_k` 中固有的噪声也拟合进去。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-the-residuals.rst
+msgid ""
+"The :math:`R^2` values for each column can be visualized as a bar plot for dissimilar variables "
+"(chemical process data), or as a line plot if there are many similar variables that have a logical"
+" left-to-right relationship, such as the case with :ref:`spectral variables "
+"<lvm_spectral_data_example>` (wavelengths)."
+msgstr ""
+"对于彼此不同类的变量（化工过程数据），每一列的 :math:`R^2` 值可以用条形图来可视化；如果有许多类似的变量，并且它们从左到右有逻辑上的关系，例如\\ :ref:`光谱变量 "
+"<lvm_spectral_data_example>`\\ （波长），则可以用折线图。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-the-residuals.rst
+msgid "Residuals for the whole matrix X"
+msgstr "整个矩阵 X 的残差"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-the-residuals.rst
+msgid ""
+"Finally, we can calculate an :math:`R^2` value for the entire matrix |X|. This is the ratio of the"
+" variance of |X| we can explain with the model to the variance initially present in |X|."
+msgstr "最后，可以计算整个矩阵 |X| 的 :math:`R^2` 值。它是模型能够解释的 |X| 的方差与 |X| 中最初存在的方差之比。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-the-residuals.rst
+msgid ""
+"The variance of a general matrix, :math:`\\mathbf{G}`, is taken as the sum of squares of every "
+"element in :math:`\\mathbf{G}`. The example in the next section illustrates how to interpret these"
+" residuals. The smallest value of  :math:`R^2` value is :math:`R^2_{a=0} = 0.0` when there are no "
+"components. After the first component is added we can calculate :math:`R^2_{a=1}`. Then after "
+"fitting a second component we get :math:`R^2_{a=2}`. Since each component is extracting new "
+"information from |X|, we know that :math:`0 = R^2_{a=0} < R^2_{a=1} < R^2_{a=2} < \\ldots < "
+"R^2_{a=A} \\leq 1.0`. The value 1.0 is reached only if every component is extracted, :math:`A = "
+"\\min(N-1, K)` for mean-centered data."
+msgstr ""
+"一般矩阵 :math:`\\mathbf{G}` 的方差，取为 :math:`\\mathbf{G}` 中所有元素的平方和。下一节中的例子说明如何解释这些残差。\\ :math:`R^2` "
+"的最小值是没有成分时的 :math:`R^2_{a=0} = 0.0`\\ 。加入第一个成分后，可以计算 :math:`R^2_{a=1}`\\ 。拟合第二个成分后，得到 "
+":math:`R^2_{a=2}`\\ 。由于每个成分都从 |X| 中提取新的信息，我们知道 :math:`0 = R^2_{a=0} < R^2_{a=1} < R^2_{a=2} < "
+"\\ldots < R^2_{a=A} \\leq 1.0`\\ 。只有提取了所有成分，即对于经过均值中心化的数据 :math:`A = \\min(N-1, K)` 时，才会达到 1.0。"

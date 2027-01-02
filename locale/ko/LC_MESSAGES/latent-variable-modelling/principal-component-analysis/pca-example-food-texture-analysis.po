@@ -1,0 +1,305 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid "PCA example: Food texture analysis"
+msgstr "PCA 예제: 식품 조직감 분석"
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid ""
+"Let's take a look at an example to consolidate and extend the ideas introduced so far. This `data "
+"set is simulated <https://openmv.net/info/food-texture>`_, with the characteristics of data from a"
+" food manufacturer making a pastry product. Each sample (row) in the data set is taken from a "
+"batch of product where 5 quality attributes are measured:"
+msgstr ""
+"지금까지 소개한 개념을 정리하고 확장하기 위해 예를 하나 살펴봅시다. 이 `데이터 집합은 모의로 만든 것이며 <https://openmv.net/info/food-"
+"texture>`__, 페이스트리 제품을 만드는 식품 회사의 데이터가 가지는 특징을 담고 있습니다. 데이터 집합의 각 표본(행)은 제품의 한 배치에서 가져온 것이며, 다음 "
+"5가지 품질 특성을 측정했습니다."
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid "Percentage oil in the pastry"
+msgstr "페이스트리의 기름 함량(백분율)"
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid "The product's density (the higher the number, the more dense the product)"
+msgstr "제품의 밀도(숫자가 클수록 제품의 밀도가 높음)"
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid "A crispiness measurement, on a scale from 7 to 15, with 15 being more crispy."
+msgstr "바삭함 측정값. 7에서 15까지의 척도이며, 15가 더 바삭합니다."
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid ""
+"The product's fracturability: the angle, in degrees, through which the pastry can be slowly bent "
+"before it fractures."
+msgstr "제품의 파단성: 페이스트리를 천천히 구부릴 때 부러지기 전까지 구부러지는 각도(도 단위)."
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid ""
+"Hardness: a sharp point is used to measure the amount of force required before breakage occurs."
+msgstr "경도: 뾰족한 침을 사용하여, 부서지기까지 필요한 힘의 크기를 측정합니다."
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid ""
+"A scatter plot matrix of these :math:`K = 5` measurements is shown for the :math:`N=50` "
+"observations."
+msgstr "관측값 :math:`N=50`\\ 개에 대한 이 측정값 :math:`K = 5`\\ 개의 산점도 행렬이 아래에 있습니다."
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid "Scatterplot matrix of the five pastry quality attributes"
+msgstr "페이스트리의 품질 특성 다섯 가지의 산점도 행렬"
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid ""
+"We can get by with this visualization of the data because :math:`K` is small in this case. This is"
+" also a good starting example, because you can refer back to these scatterplots to confirm your "
+"findings."
+msgstr ""
+"이 경우에는 :math:`K`\\ 가 작으므로 이러한 데이터 시각화로 충분합니다. 이 산점도들로 돌아와 발견한 내용을 확인할 수 있다는 점에서도 처음 살펴보기에 좋은 예입니다."
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid "**Preprocessing the data**"
+msgstr "**데이터 전처리**"
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid ""
+"The first step with PCA is to center and scale the data. The box plots show how the raw data are "
+"located at different levels and have arbitrary units."
+msgstr "PCA의 첫 단계는 데이터를 중심화하고 척도화하는 것입니다. 상자 그림은 원자료가 서로 다른 수준에 있고 임의의 단위를 가지고 있음을 보여 줍니다."
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid "Box plots of the raw data, after centering, and after centering and scaling"
+msgstr "원자료, 중심화한 뒤, 중심화와 척도화를 한 뒤의 상자 그림"
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid ""
+"Centering removes any bias terms from the data by subtracting the mean value from each column in "
+"the matrix |X|. For the :math:`k^\\text{th}` column:"
+msgstr "중심화는 행렬 |X|\\ 의 각 열에서 평균값을 빼어 데이터의 치우침 항을 제거합니다. :math:`k^\\text{th}`\\ 번째 열에 대해서는 다음과 같습니다."
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid "Scaling removes the fact that the raw data could be in diverse units:"
+msgstr "척도화는 원자료의 단위가 서로 다를 수 있다는 데서 오는 영향을 제거합니다."
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid ""
+"Then each column :math:`\\mathbf{x}_{k}` is collected back to form matrix |X|. This preprocessing "
+"is so common it is called :index:`autoscaling`: center each column to zero mean and then scale it "
+"to have unit variance. After this preprocessing each column will have a mean of 0.0 and a variance"
+" of 1.0. (Note the box plots don't quite show this final result, because they use the median "
+"instead of the mean, and show the interquartile range instead of the standard deviation)."
+msgstr ""
+"그런 다음 각 열 :math:`\\mathbf{x}_{k}`\\ 를 다시 모아 행렬 |X|\\ 를 만듭니다. 이 전처리는 매우 흔히 사용하므로 :index:`자동 척도화 "
+"<autoscaling>`\\ 라는 이름이 있습니다. 각 열을 평균이 0이 되도록 중심화한 다음 단위 분산을 가지도록 척도화하는 것입니다. 이 전처리를 하고 나면 각 열의 "
+"평균은 0.0이고 분산은 1.0입니다. (상자 그림은 이 최종 결과를 정확히 보여 주지는 않는다는 점에 유의하십시오. 상자 그림은 평균 대신 중앙값을 사용하고, 표준편차 대신 "
+"사분위수 범위를 보여 주기 때문입니다.)"
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid ""
+"Centering and scaling does not alter the overall interpretation of the data: if two variables were"
+" strongly correlated before preprocessing they will still be strongly correlated after "
+"preprocessing."
+msgstr "중심화와 척도화는 데이터의 전체적인 해석을 바꾸지 않습니다. 전처리 전에 강하게 상관되어 있던 두 변수는 전처리 후에도 여전히 강하게 상관되어 있습니다."
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid ""
+"For reference, the mean and standard deviation of each variable is recorded below. In the last 3 "
+"columns we show the raw data for observation 33, the raw data after centering, and the raw data "
+"after centering and scaling:"
+msgstr ""
+"참고로 각 변수의 평균과 표준편차를 아래에 적었습니다. 마지막 3개의 열에는 관측값 33의 원자료, 중심화한 뒤의 값, 그리고 중심화와 척도화를 한 뒤의 값을 나타냈습니다."
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid "Variable"
+msgstr "변수"
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid "Mean"
+msgstr "평균"
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid "Standard deviation"
+msgstr "표준편차"
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid "Raw data"
+msgstr "원자료"
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid "After centering"
+msgstr "중심화 후"
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid "After autoscaling"
+msgstr "자동 척도화 후"
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid "Oil"
+msgstr "기름 함량"
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid "Density"
+msgstr "밀도"
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid "Crispy"
+msgstr "바삭함"
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid "Fracture"
+msgstr "파단 각도"
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid "Hardness"
+msgstr "경도"
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid "**Loadings:** :math:`\\,\\mathbf{p}_1`"
+msgstr "**로딩:** :math:`\\,\\mathbf{p}_1`"
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid ""
+"We will discuss how to determine the number of components to use :ref:`in a future section "
+"<LVM_number_of_components>`, and :ref:`how to compute them <LVM_algorithms_for_PCA>`, but for now "
+"we accept there are two important components, |p1| and :math:`\\mathbf{p}_2`. They are:"
+msgstr ""
+"사용할 성분의 수를 정하는 방법은 :ref:`뒤의 절 <LVM_number_of_components>`\\ 에서, :ref:`성분을 계산하는 방법 "
+"<LVM_algorithms_for_PCA>`\\ 도 따로 다루겠습니다. 지금은 중요한 성분이 |p1|\\ 과 :math:`\\mathbf{p}_2`\\ 의 두 개라고 "
+"받아들이기로 합시다. 이 성분들은 다음과 같습니다."
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid "Where we might visualize that first component by a bar plot:"
+msgstr "첫 번째 성분은 막대 그림으로 시각화할 수 있습니다."
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid "First loading vector: oil and crispy positive, density and fracture negative, hardness small"
+msgstr "첫 번째 로딩 벡터: 기름 함량과 바삭함은 양수, 밀도와 파단 각도는 음수이고 경도는 작습니다."
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid ""
+"This plot shows the first component. All variables, except for hardness have large values in "
+":math:`\\mathbf{p}_1`. If we write out the equation for :math:`t_1` for an observation :math:`i`:"
+msgstr ""
+"이 그림은 첫 번째 성분을 보여 줍니다. 경도를 제외한 모든 변수가 :math:`\\mathbf{p}_1`\\ 에서 큰 값을 가집니다. 관측값 :math:`i`\\ 의 "
+":math:`t_1`\\ 에 대한 식을 쓰면 다음과 같습니다."
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid ""
+"Once we have centered and scaled the data, remember that a negative :math:`x`-value is a value "
+"below the average, and that a positive :math:`x`-value lies above the average."
+msgstr "데이터를 중심화하고 척도화한 뒤에는, 음의 :math:`x`-값은 평균보다 낮은 값이고 양의 :math:`x`-값은 평균보다 높은 값이라는 점을 떠올리십시오."
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid ""
+"For a pastry product to have a high :math:`t_1` value would require it to have some combination of"
+" above-average oil level, low density, and/or be more crispy and/or only have a small angle by "
+"which it can be bent before it fractures, i.e. low fracturability. So pastry observations with "
+"high :math:`t_1` values sound like they are brittle, flaky and light. Conversely, a product with "
+"low :math:`t_1` value would have the opposite sort of conditions: it would be a heavier, more "
+"chewy pastry (higher fracture angle) and less crispy."
+msgstr ""
+"페이스트리 제품의 :math:`t_1` 값이 높으려면 다음 조건이 어떤 식으로든 결합되어야 합니다. 기름 함량이 평균보다 높거나, 밀도가 낮거나, 더 바삭하거나, 부러지기 "
+"전까지 구부릴 수 있는 각도가 작은 것(즉 파단성 값이 낮은 것)입니다. 따라서 :math:`t_1` 값이 높은 페이스트리 관측값은 잘 부서지고 결이 얇게 벗겨지며 가벼울 "
+"것으로 보입니다. 반대로 :math:`t_1` 값이 낮은 제품은 그 반대의 조건을 가집니다. 더 묵직하고 더 쫄깃하며(파단 각도가 더 큼) 덜 바삭한 페이스트리입니다."
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid "**Scores:** :math:`\\,\\mathbf{t}_1`"
+msgstr "**스코어:** :math:`\\,\\mathbf{t}_1`"
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid ""
+"Let's examine the score values calculated. As shown in equation :eq:`LVM_t1_food_texture`, the "
+"score value is a linear combination of the data, :math:`\\mathbf{x}`, given by the weights in the "
+"loadings matrix, |P|. For the first component, :math:`\\mathbf{t}_1 = \\mathbf{X} \\mathbf{p}_1`. "
+"The plot here shows the values in vector :math:`\\mathbf{t}_1` (an :math:`N \\times 1` vector) as "
+"a sequence plot"
+msgstr ""
+"계산한 스코어 값을 살펴봅시다. 식 :eq:`LVM_t1_food_texture`\\ 에서 보았듯이, 스코어 값은 로딩 행렬 |P|\\ 에 있는 가중치를 사용한 데이터 "
+":math:`\\mathbf{x}`\\ 의 선형결합입니다. 첫 번째 성분에 대해서는 :math:`\\mathbf{t}_1 = \\mathbf{X} \\mathbf{p}_1`\\"
+" 입니다. 아래 그림은 벡터 :math:`\\mathbf{t}_1`\\ (:math:`N \\times 1` 벡터)의 값을 순서 그림으로 나타낸 것입니다."
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid "First component scores in sequence order, with samples 33 and 36 marked"
+msgstr "첫 번째 성분의 스코어를 순서대로 나타낸 그림. 표본 33과 36이 표시되어 있습니다."
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid ""
+"The samples appear to be evenly spread, some high and some low on the :math:`t_1` scale. Sample 33"
+" has a :math:`t_1` value of -4.2, indicating it was much denser than the other pastries, and had a"
+" high fracture angle (it could be bent more than others). In fact, if we `refer to the raw data "
+"<https://openmv.net/info/food-texture>`_ we can confirm these findings: :math:`\\mathbf{x}_{i=33} "
+"= [15.5, \\,\\, 3125, \\,\\, 7, \\,\\, 33, \\,\\, 92]`. Also refer back to the scatterplot matrix "
+"and mark the point which has density of 3125, and fracture angle of 33. This pastry also has a low"
+" oil percentage (15.5%) and low crispy value (7)."
+msgstr ""
+"표본들은 :math:`t_1` 척도에서 어떤 것은 높고 어떤 것은 낮게, 고르게 퍼져 있는 것으로 보입니다. 표본 33의 :math:`t_1` 값은 -4.2로, 이 페이스트리가"
+" 다른 페이스트리보다 밀도가 훨씬 높고 파단 각도가 크다는 것(다른 것보다 더 많이 구부릴 수 있다는 것)을 나타냅니다. 실제로 `원자료를 보면 "
+"<https://openmv.net/info/food-texture>`__ 이를 확인할 수 있습니다: :math:`\\mathbf{x}_{i=33} = [15.5, \\,\\,"
+" 3125, \\,\\, 7, \\,\\, 33, \\,\\, 92]`. 산점도 행렬로도 돌아가서 밀도가 3125이고 파단 각도가 33인 점을 표시해 보십시오. 이 페이스트리는"
+" 기름 함량(15.5%)과 바삭함 값(7)도 낮습니다."
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid ""
+"We can also investigate sample 36, with a :math:`t_1` value of 3.6. The raw data again confirm "
+"that this pastry follows the trends of other, high :math:`t_1` value pastries. It has a high oil "
+"level, low density, high crispiness, and a low fracture angle: :math:`x_{36} = [21.2, \\,\\, 2570,"
+" \\,\\, 14, \\,\\, 13, \\,\\, 105]`. Locate again on the scatterplot matrices sample 36 where oil "
+"level is 21.2 and the crispiness is 14. Also mark the point where density = 2570 and the fracture "
+"value = 13 for this sample."
+msgstr ""
+":math:`t_1` 값이 3.6인 표본 36도 조사할 수 있습니다. 이번에도 원자료를 보면, 이 페이스트리가 :math:`t_1` 값이 높은 다른 페이스트리의 경향을 따른다는"
+" 것을 확인할 수 있습니다. 기름 함량이 높고, 밀도가 낮고, 바삭함이 높고, 파단 각도가 작습니다: :math:`x_{36} = [21.2, \\,\\, 2570, "
+"\\,\\, 14, \\,\\, 13, \\,\\, 105]`. 산점도 행렬에서 기름 함량이 21.2이고 바삭함이 14인 표본 36을 다시 찾아보십시오. 이 표본에 대해 밀도 "
+"= 2570이고 파단 각도 = 13인 점도 표시해 보십시오."
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid ""
+"We note here that this component explains 61% of the original variability in the data. It's hard "
+"to say whether this is high or low, because we are unsure of the degree of error in the raw data, "
+"but the point is that a single variable summarizes about 60% of the variability from all 5 columns"
+" of raw data."
+msgstr ""
+"이 성분은 데이터에 있는 원래 변동의 61%를 설명합니다. 원자료의 오차가 어느 정도인지 확실하지 않으므로 이것이 높은지 낮은지 말하기는 어렵습니다. 그러나 중요한 점은 변수 "
+"하나가 원자료의 5개 열 전체에 있는 변동의 약 60%를 요약한다는 것입니다."
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid "**Loadings:** :math:`\\,\\mathbf{p}_2`"
+msgstr "**로딩:** :math:`\\,\\mathbf{p}_2`"
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid "The second loading vector is shown as a bar plot:"
+msgstr "두 번째 로딩 벡터를 막대 그림으로 나타내면 다음과 같습니다."
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid "Second loading vector, dominated by hardness"
+msgstr "두 번째 로딩 벡터. 경도의 비중이 가장 큽니다."
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid ""
+"This direction is aligned mainly with the hardness variable (0.80). Oil (-0.37) and density "
+"(+0.36) have smaller coefficients in :math:`\\mathbf{p}_2`, of opposite sign, and crispiness and "
+"fracture have the smallest. A high :math:`t_2` value implies mainly that the pastry has a high "
+"value on the hardness scale and, to a lesser degree, that it is dense with little oil. Also, this "
+"component explains an additional 26% of the variability in the dataset."
+msgstr ""
+"이 방향은 주로 경도 변수(0.80)와 나란합니다. 기름 함량(-0.37)과 밀도(+0.36)는 :math:`\\mathbf{p}_2`\\ 에서 계수가 더 작고 부호가 서로 "
+"반대이며, 바삭함과 파단 각도의 계수가 가장 작습니다. :math:`t_2` 값이 높다는 것은 주로 그 페이스트리의 경도 값이 높다는 뜻이며, 그보다 적은 정도로 밀도가 높고 "
+"기름이 적다는 뜻입니다. 또한 이 성분은 데이터 집합에 있는 변동의 26%를 추가로 설명합니다."
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid ""
+"The second component is uncorrelated with the first, as every pair of components in a PCA model "
+"is. In these pastries the variation in hardness is mostly unrelated to the oil, density, "
+"crispiness and fracture pattern described by :math:`\\mathbf{p}_1`. Whether hardness can be "
+"changed without changing those other properties is a question about cause, which these data "
+":ref:`cannot answer <LVM_non_causal_data>`; a designed experiment can."
+msgstr ""
+"두 번째 성분은 첫 번째 성분과 상관이 없습니다. PCA 모형에서는 어떤 두 성분도 서로 상관이 없습니다. 이 페이스트리들에서 경도의 변동은 "
+":math:`\\mathbf{p}_1`\\ 이 나타내는 기름 함량, 밀도, 바삭함, 파단 각도의 패턴과 대체로 관련이 없습니다. 이 다른 성질들을 바꾸지 않고 경도를 바꿀 수 "
+"있는지는 원인에 대한 질문이며, 이 데이터로는 :ref:`답할 수 없습니다 <LVM_non_causal_data>`. 계획된 실험으로는 답할 수 있습니다."

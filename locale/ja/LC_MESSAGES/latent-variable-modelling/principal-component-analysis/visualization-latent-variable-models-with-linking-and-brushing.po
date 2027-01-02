@@ -1,0 +1,63 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: latent-variable-modelling/principal-component-analysis/visualization-latent-variable-models-with-linking-and-brushing.rst
+msgid "Visualizing latent variable models with linking and brushing"
+msgstr "リンキングとブラッシングによる潜在変数モデルの可視化"
+
+#: latent-variable-modelling/principal-component-analysis/visualization-latent-variable-models-with-linking-and-brushing.rst
+msgid ""
+":index:`Linking <pair: linking; latent variable modelling>` is when the same data point(s), are "
+"highlighted in two or more plots. This is used to highlight outliers or interesting points in a "
+"multivariate data set. The points could be highlighted in terms of colour and/or shape."
+msgstr ""
+":index:`リンキング <pair: linking; latent variable modelling>`\\ （\\ *linking*\\ "
+"）とは、同じデータの点を二つ以上のプロットで強調表示することです。多変量データセットの外れ値や興味深い点を目立たせるために使います。点は、色や形、またはその両方で強調できます。"
+
+#: latent-variable-modelling/principal-component-analysis/visualization-latent-variable-models-with-linking-and-brushing.rst
+msgid ""
+":index:`Brushing <pair: brushing; latent variable modelling>` is the same as linking, except it is"
+" done in real-time as the user moves a mouse over a plot. This concept was described by Becker and"
+" Cleveland in their original article called `Brushing Scatterplots "
+"<https://www.jstor.org/stable/1269768>`_, *Technometrics*, **29**, 127-142, 1987."
+msgstr ""
+":index:`ブラッシング <pair: brushing; latent variable modelling>`\\ （\\ *brushing*\\ "
+"）はリンキングと同じですが、ユーザーがプロットの上でマウスを動かすのに合わせて、リアルタイムに行う点が異なります。この考え方は、Becker と Cleveland "
+"の最初の論文で説明されました。\\ `Brushing Scatterplots <https://www.jstor.org/stable/1269768>`__, "
+"*Technometrics*, **29**, 127-142, 1987。"
+
+#: latent-variable-modelling/principal-component-analysis/visualization-latent-variable-models-with-linking-and-brushing.rst
+msgid ""
+"Scatterplot matrix of the four iris measurements, each species drawn with its own symbol and "
+"colour"
+msgstr "アヤメの四つの測定値の散布図行列。種ごとに別の記号と色で描いてある"
+
+#: latent-variable-modelling/principal-component-analysis/visualization-latent-variable-models-with-linking-and-brushing.rst
+msgid ""
+"In this illustration we are considering the well-known iris data set, a multivariate data set "
+"consisting of 4 measurements (the length and width of the sepals and petals) taken on 3 species of"
+" iris. There are 150 observations (50 for each species). The observations of each iris species "
+"carry the same marker shape and colour in every plot, which links them across the plots; either "
+"channel on its own would do. Brushing cannot be illustrated, but as shown in the paper by Becker "
+"and Cleveland, it would amount to dynamically changing the marker shape or colour of points in one"
+" plot, while the user selects those same observations in another plot."
+msgstr ""
+"この図では、よく知られているアヤメのデータセットを使っています。これは、アヤメの 3 つの種について 4 つの測定（がく片と花弁の長さと幅）をした多変量データセットです。観測は 150 "
+"個あります（種ごとに 50 "
+"個）。アヤメの各種の観測は、どのプロットでも同じ形と色のマーカーで示され、これによってプロットの間で結び付けられています。形と色のどちらか一方だけでも十分です。ブラッシングを図で示すことはできませんが、Becker"
+" と Cleveland の論文に示されているように、ユーザーが一つのプロットで観測を選択している間に、別のプロットで同じ観測の点のマーカーの形や色が動的に変わる、というものです。"
+
+#: latent-variable-modelling/principal-component-analysis/visualization-latent-variable-models-with-linking-and-brushing.rst
+msgid ""
+"This concept is very powerful to learn from, and to interrogate a latent variable model. For "
+"example, when we see interesting observations in the score plot, we can brush through the scores, "
+"while having a time series plot of the raw data open alongside. This would highlight what that "
+"score feature means in the context of the raw data."
+msgstr ""
+"この考え方は、潜在変数モデルから学び、モデルを詳しく調べるために、非常に強力です。たとえば、スコアプロットで興味深い観測を見つけたら、生データの時系列プロットを横に開いておいて、スコアをブラッシングすることができます。そうすると、スコアのその特徴が、生データに照らして何を意味するのかが浮かび上がります。"

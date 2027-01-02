@@ -1,0 +1,63 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: latent-variable-modelling/principal-component-analysis/using-indicator-variables-in-a-latent-variable-model.rst
+msgid "Using indicator variables in a latent variable model"
+msgstr "잠재변수 모형에서 지시 변수 사용하기"
+
+#: latent-variable-modelling/principal-component-analysis/using-indicator-variables-in-a-latent-variable-model.rst
+msgid ""
+"Indicator variables, also called dummy variables, are most often binary variables that indicate "
+"the presence or absence of a certain effect. For example, a variable that shows if reactor A or "
+"reactor B was used. Its value is either a 0 or a 1 in the data matrix |X|. A variable with more "
+"than two categories, such as three reactors, is entered as one 0/1 column per category: a single "
+"column that numbers the categories 1, 2, 3 would impose an order and an equal spacing on them. "
+"It's valid to include these sort of variables in a principal component analysis model where they "
+"are used and interpreted as any other continuous variable."
+msgstr ""
+"지시 변수는 가변수(*dummy variable*)라고도 하며, 대부분 어떤 효과가 있는지 없는지를 나타내는 이진 변수입니다. 예를 들어 반응기 A를 사용했는지 반응기 B를 "
+"사용했는지를 나타내는 변수입니다. 데이터 행렬 |X|\\ 에서 이 변수의 값은 0 또는 1입니다. 반응기가 세 개인 경우처럼 범주가 셋 이상인 변수는 범주마다 0/1 열을 "
+"하나씩 두어 입력합니다. 범주에 1, 2, 3으로 번호를 붙인 열 하나를 사용하면 범주에 순서와 같은 간격을 강제로 부여하게 됩니다. 이런 변수를 주성분분석 모형에 포함해도 "
+"되며, 모형에서는 다른 연속형 변수와 똑같이 사용하고 해석합니다."
+
+#: latent-variable-modelling/principal-component-analysis/using-indicator-variables-in-a-latent-variable-model.rst
+msgid ""
+"Sometimes these variables are imported into the computer software, but *not used in the model*. "
+"They are only used in the display of results, where the indicator variable is shown in a different"
+" colour or with a different marker shape. We will see :ref:`an example of this for process "
+"troubleshooting <LVM_troubleshooting>`, to help isolate causes for poor yield from a process:"
+msgstr ""
+"때로는 이 변수들을 소프트웨어로 가져오지만 **모형에는 사용하지 않습니다**. 결과를 표시할 때만 사용하여, 지시 변수를 다른 색이나 다른 모양의 표식으로 나타냅니다. 공정의 "
+"수율이 낮은 원인을 찾아내는 데 도움이 되는 :ref:`공정 문제 해결의 예 <LVM_troubleshooting>`\\ 에서 이를 살펴보겠습니다."
+
+#: latent-variable-modelling/principal-component-analysis/using-indicator-variables-in-a-latent-variable-model.rst
+msgid "Score plot with the poor-yield lots marked, beside the loadings plot of the six measurements"
+msgstr "수율이 낮은 로트를 표시한 스코어 그림과, 그 옆에 놓인 측정값 여섯 가지의 로딩 그림"
+
+#: latent-variable-modelling/principal-component-analysis/using-indicator-variables-in-a-latent-variable-model.rst
+msgid ""
+"If the variable is included in the model then it is centered and scaled (preprocessed) like any "
+"other variable. Care must be taken to make sure this variable is reasonably balanced. There is no "
+"guide as to how balanced it needs to be, but there should be a good number of observations of both"
+" zeros and ones. The extreme case is where there are :math:`N` observations, and only 1 of them is"
+" a zero or a one, and the other :math:`N-1` observations are the rest. You are not likely to learn"
+" much from this variable in any case; furthermore, the scaling for this variable will be poor: "
+"after unit-variance scaling the single different observation has a value of about "
+":math:`\\sqrt{N}` standard deviations, so one component can end up describing that one row."
+msgstr ""
+"변수를 모형에 포함하면 다른 변수와 마찬가지로 중심화하고 척도화합니다(전처리). 이 변수가 어느 정도 균형을 이루는지 주의해서 확인해야 합니다. 얼마나 균형을 이루어야 하는지에"
+" 대한 지침은 없지만, 값이 0인 관측값과 1인 관측값이 모두 충분히 많아야 합니다. 극단적인 경우는 관측값 :math:`N`\\ 개 가운데 1개만 값이 0(또는 1)이고 "
+"나머지 :math:`N-1`\\ 개는 모두 다른 쪽 값인 경우입니다. 어차피 이런 변수에서는 배울 것이 많지 않습니다. 게다가 이 변수는 척도화도 제대로 되지 않습니다. 단위 "
+"분산이 되도록 척도화하면, 혼자 다른 그 관측값은 표준편차의 약 :math:`\\sqrt{N}`\\ 배인 값을 가지므로, 성분 하나가 그 행 하나만 설명하게 될 수 있습니다."
+
+#: latent-variable-modelling/principal-component-analysis/using-indicator-variables-in-a-latent-variable-model.rst
+msgid ""
+"Interpreting these sort of variables in a loading plot is also no different; strong correlations "
+"with this variable are interpreted in the usual way."
+msgstr "로딩 그림에서 이런 변수를 해석하는 방법도 다르지 않습니다. 이 변수와의 강한 상관은 보통의 방법으로 해석합니다."

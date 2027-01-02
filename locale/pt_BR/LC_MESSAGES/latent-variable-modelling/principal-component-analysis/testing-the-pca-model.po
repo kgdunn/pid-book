@@ -1,0 +1,174 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: pt_BR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: latent-variable-modelling/principal-component-analysis/testing-the-pca-model.rst
+msgid "Testing the PCA model"
+msgstr "Teste do modelo de PCA"
+
+#: latent-variable-modelling/principal-component-analysis/testing-the-pca-model.rst
+msgid ""
+"As mentioned previously there are 3 major steps to building a PCA model for engineering "
+"applications. We have already considered the first two steps in the preceding sections."
+msgstr ""
+"Como mencionado antes, há 3 etapas principais na construção de um modelo de PCA para aplicações de"
+" engenharia. Já consideramos as duas primeiras etapas nas seções anteriores."
+
+#: latent-variable-modelling/principal-component-analysis/testing-the-pca-model.rst
+msgid "Preprocessing the data"
+msgstr "Pré-processar os dados"
+
+#: latent-variable-modelling/principal-component-analysis/testing-the-pca-model.rst
+msgid "Building the latent variable model"
+msgstr "Construir o modelo de variáveis latentes"
+
+#: latent-variable-modelling/principal-component-analysis/testing-the-pca-model.rst
+msgid "Testing the model, including testing for the number of components to use"
+msgstr "Testar o modelo, o que inclui testar o número de componentes a usar"
+
+#: latent-variable-modelling/principal-component-analysis/testing-the-pca-model.rst
+msgid ""
+"The last step of testing, interpreting and using the model is where one will spend the most time. "
+"Preparing the data can be time-consuming the first time, but generally the first two steps are "
+"less time-consuming. In this section we investigate how to determine the number of components that"
+" should be used in the model and how to use an existing latent variable model. The issue of "
+"interpreting a model has been addressed in the section on :ref:`interpreting scores "
+"<LVM_interpreting_scores>` and :ref:`interpreting loadings <LVM_interpreting_loadings>`."
+msgstr ""
+"A última etapa, a de testar, interpretar e usar o modelo, é a que tomará mais tempo. Preparar os "
+"dados pode ser demorado na primeira vez, mas geralmente as duas primeiras etapas levam menos "
+"tempo. Nesta seção, investigamos como determinar o número de componentes que devem ser usados no "
+"modelo e como usar um modelo de variáveis latentes existente. A interpretação de um modelo foi "
+"tratada na seção sobre a :ref:`interpretação dos escores <LVM_interpreting_scores>` e a "
+":ref:`interpretação das cargas <LVM_interpreting_loadings>`."
+
+#: latent-variable-modelling/principal-component-analysis/testing-the-pca-model.rst
+msgid "Using an existing PCA model"
+msgstr "Uso de um modelo de PCA existente"
+
+#: latent-variable-modelling/principal-component-analysis/testing-the-pca-model.rst
+msgid ""
+"In this section we outline the process required to use an existing PCA model. What this means is "
+"that you have already calculated the model and validated its usefulness. Now you would like to use"
+" the model on a new observation, which we call :math:`\\mathbf{x}'_{\\text{new, raw}}`. The method"
+" described below can be efficiently applied to many new rows of observations by converting the row"
+" vector notation to matrix notation."
+msgstr ""
+"Nesta seção, descrevemos o processo necessário para usar um modelo de PCA existente. Isso "
+"significa que você já calculou o modelo e validou a sua utilidade. Agora você quer usar o modelo "
+"em uma observação nova, que chamamos de :math:`\\mathbf{x}'_{\\text{new, raw}}`. O método descrito"
+" abaixo pode ser aplicado de forma eficiente a muitas linhas novas de observações, convertendo a "
+"notação de vetor linha em notação matricial."
+
+#: latent-variable-modelling/principal-component-analysis/testing-the-pca-model.rst
+msgid ""
+"Preprocess your vector of new data in the same way as you did when you built the model. For "
+"example, if you took the log transform of a certain variable, then you must do so for the "
+"corresponding entry in :math:`\\mathbf{x}'_{\\text{new, raw}}`. Also apply mean centering and "
+"scaling, using the mean centering and scaling information you calculated when you originally built"
+" the model."
+msgstr ""
+"Pré-processe o seu vetor de dados novos da mesma maneira que fez ao construir o modelo. Por "
+"exemplo, se você aplicou a transformação logarítmica a uma determinada variável, deve fazer o "
+"mesmo com o elemento correspondente de :math:`\\mathbf{x}'_{\\text{new, raw}}`. Aplique também a "
+"centralização na média e o escalonamento, com os valores de centralização e de escalonamento que "
+"você calculou quando construiu o modelo originalmente."
+
+#: latent-variable-modelling/principal-component-analysis/testing-the-pca-model.rst
+msgid ""
+"Call this preprocessed vector :math:`\\mathbf{x}_{\\text{new}}` now; it has size :math:`K \\times "
+"1`, so :math:`\\mathbf{x}'_{\\text{new}}` is a :math:`1 \\times K` row vector."
+msgstr ""
+"Chame agora esse vetor pré-processado de :math:`\\mathbf{x}_{\\text{new}}`; ele tem tamanho "
+":math:`K \\times 1`, de modo que :math:`\\mathbf{x}'_{\\text{new}}` é um vetor linha :math:`1 "
+"\\times K`."
+
+#: latent-variable-modelling/principal-component-analysis/testing-the-pca-model.rst
+msgid ""
+"Calculate the location, on the model (hyper)plane, where the new observation would project. In "
+"other words, we are calculating the scores:"
+msgstr ""
+"Calcule a posição, no (hiper)plano do modelo, em que a observação nova se projetaria. Em outras "
+"palavras, calculamos os escores:"
+
+#: latent-variable-modelling/principal-component-analysis/testing-the-pca-model.rst
+msgid ""
+"where |P| is the :math:`K \\times A` matrix of loadings calculated when building the model, and "
+":math:`\\mathbf{t}'_\\text{new}` is a :math:`1 \\times A` vector of scores for the new "
+"observation."
+msgstr ""
+"em que |P| é a matriz :math:`K \\times A` de cargas (*loadings*) calculada ao construir o modelo, "
+"e :math:`\\mathbf{t}'_\\text{new}` é um vetor :math:`1 \\times A` de escores da observação nova."
+
+#: latent-variable-modelling/principal-component-analysis/testing-the-pca-model.rst
+msgid ""
+"Calculate the residual distance off the model plane. To do this, we require the vector called "
+":math:`\\widehat{\\mathbf{x}}'_\\text{new}`, the point on the plane, a :math:`1 \\times K` vector:"
+msgstr ""
+"Calcule a distância residual até o plano do modelo. Para isso, precisamos do vetor chamado "
+":math:`\\widehat{\\mathbf{x}}'_\\text{new}`, o ponto no plano, um vetor :math:`1 \\times K`:"
+
+#: latent-variable-modelling/principal-component-analysis/testing-the-pca-model.rst
+msgid ""
+"The residual vector is the difference between the actual observation and its projection onto the "
+"plane. The :math:`K` individual entries inside this residual vector are also called the "
+"*contributions* to the error."
+msgstr ""
+"O vetor de resíduos é a diferença entre a observação real e a sua projeção sobre o plano. Os "
+":math:`K` elementos individuais desse vetor de resíduos também são chamados de *contribuições* "
+"para o erro."
+
+#: latent-variable-modelling/principal-component-analysis/testing-the-pca-model.rst
+msgid ""
+"And the residual distance is the sum of squares of the entries in the residual vector, followed by"
+" taking a square root."
+msgstr ""
+"E a distância residual é a soma dos quadrados dos elementos do vetor de resíduos, da qual se "
+"extrai a raiz quadrada."
+
+#: latent-variable-modelling/principal-component-analysis/testing-the-pca-model.rst
+msgid ""
+"This is called the squared prediction error, SPE, even though it is more accurately a distance."
+msgstr ""
+"Ela é chamada de erro quadrático de predição, SPE (do inglês *squared prediction error*), embora "
+"seja, mais precisamente, uma distância."
+
+#: latent-variable-modelling/principal-component-analysis/testing-the-pca-model.rst
+msgid "Another quantity of interest is Hotelling's :math:`T^2` value for the new observation:"
+msgstr "Outra grandeza de interesse é o valor :math:`T^2` de Hotelling da observação nova:"
+
+#: latent-variable-modelling/principal-component-analysis/testing-the-pca-model.rst
+msgid ""
+"where the :math:`s_a` values are the standard deviations for each component's scores, calculated "
+"when the model was built."
+msgstr ""
+"em que os valores :math:`s_a` são os desvios padrão dos escores de cada componente, calculados "
+"quando o modelo foi construído."
+
+#: latent-variable-modelling/principal-component-analysis/testing-the-pca-model.rst
+msgid ""
+"The above outline is for the case when there is no missing data in a new observation. When there "
+"are missing data present in :math:`\\mathbf{x}'_{\\text{new}}`, then we require a method to "
+"estimate the score vector, :math:`\\mathbf{t}_\\text{new}` in step 3. Methods for doing this are "
+"outlined and compared in the paper by `Nelson, Taylor and MacGregor "
+"<https://literature.learnche.org/item/68/missing-data-methods-in-pca-and-pls-score-calculations-"
+"with-incomplete-observations>`_ and the paper by `Arteaga and Ferrer "
+"<https://literature.learnche.org/item/20/dealing-with-missing-data-in-mspc-several-methods-"
+"different-interpretations-some-examples>`_. After that, the remaining steps are the same, except "
+"of course that missing values do not contribute to the residual vector and the SPE."
+msgstr ""
+"O procedimento acima se aplica ao caso em que não há dados faltantes em uma observação nova. "
+"Quando há dados faltantes em :math:`\\mathbf{x}'_{\\text{new}}`, precisamos de um método para "
+"estimar o vetor de escores, :math:`\\mathbf{t}_\\text{new}`, na etapa 3. Métodos para fazer isso "
+"são descritos e comparados no artigo de `Nelson, Taylor e MacGregor "
+"<https://literature.learnche.org/item/68/missing-data-methods-in-pca-and-pls-score-calculations-"
+"with-incomplete-observations>`__ e no artigo de `Arteaga e Ferrer "
+"<https://literature.learnche.org/item/20/dealing-with-missing-data-in-mspc-several-methods-"
+"different-interpretations-some-examples>`__. Depois disso, as etapas restantes são as mesmas, "
+"exceto, naturalmente, que os valores faltantes não contribuem para o vetor de resíduos nem para o "
+"SPE."

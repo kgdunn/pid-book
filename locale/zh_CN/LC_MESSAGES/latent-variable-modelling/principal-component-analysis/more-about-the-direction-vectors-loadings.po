@@ -1,0 +1,106 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: latent-variable-modelling/principal-component-analysis/more-about-the-direction-vectors-loadings.rst
+msgid "More about the direction vectors (loadings)"
+msgstr "再谈方向向量（载荷）"
+
+#: latent-variable-modelling/principal-component-analysis/more-about-the-direction-vectors-loadings.rst
+msgid ""
+"The direction vectors |p1|, :math:`\\mathbf{p}_2` and so on, are each :math:`K \\times 1` unit "
+"vectors. These are vectors in the original coordinate space (the :math:`K`-dimensional real-world)"
+" where the observations are recorded."
+msgstr ""
+"方向向量 |p1|\\ 、\\ :math:`\\mathbf{p}_2` 等，每一个都是 :math:`K \\times 1` 单位向量。这些向量位于原来的坐标空间（\\ :math:`K` "
+"维的现实世界）中，也就是记录观测的空间。"
+
+#: latent-variable-modelling/principal-component-analysis/more-about-the-direction-vectors-loadings.rst
+msgid ""
+"But these direction vectors are also our link to the latent-variable coordinate system. These "
+"direction vectors create a (hyper)plane that is embedded inside the :math:`K`-dimensional space of"
+" the :math:`K` original variables. You will see the terminology of *loadings* - this is just "
+"another name for these direction vectors:"
+msgstr ""
+"但是，这些方向向量也是我们通向潜变量坐标系的纽带。它们构成一个（超）平面，该平面嵌入在由 :math:`K` 个原始变量构成的 :math:`K` 维空间之中。您会见到\\ **载荷**\\ "
+"这个术语，它只是这些方向向量的另一个名称："
+
+#: latent-variable-modelling/principal-component-analysis/more-about-the-direction-vectors-loadings.rst
+msgid ""
+"Once this hyperplane is mapped out, then we start to consider how each of the observations lie on "
+"this hyperplane. We start to be more and more interested in this reduced dimensional plane, "
+"because it is an :math:`A`-dimensional plane, where :math:`A` is often much smaller than "
+":math:`K`. Returning back to the case of the thermometers in a room: we had 4 thermometers "
+"(:math:`K=4`), but only one latent variable, :math:`A=1`. Rather than concern ourselves with the "
+"original 4 measurements, we only focus on the single column of score values, since this single "
+"variable is the best summary possible of the 4 original variables."
+msgstr ""
+"确定了这个超平面之后，我们就开始考虑各个观测在超平面上的位置。我们会越来越关注这个降低了维数的平面，因为它是一个 :math:`A` 维平面，而 :math:`A` 往往远小于 "
+":math:`K`\\ 。回到房间中温度计的例子：我们有 4 支温度计（\\ :math:`K=4`\\ ），但只有一个潜变量，即 :math:`A=1`\\ 。我们不必关注原来的 4 "
+"个测量，只需关注单独一列得分值，因为这一个变量就是对 4 个原始变量的最佳概括。"
+
+#: latent-variable-modelling/principal-component-analysis/more-about-the-direction-vectors-loadings.rst
+msgid ""
+"How do we get the score value(s)? We use the :ref:`equation from the prior section <LVM_eqn_LVM-"
+"score-values>` (repeated here). It is the multiplication of the pre-processed data by the loadings"
+" vectors:"
+msgstr "如何得到得分值？我们使用\\ :ref:`上一节的公式 <LVM_eqn_LVM-score-values>`\\ （在此重复给出）。它是经过预处理的数据与载荷向量的乘积："
+
+#: latent-variable-modelling/principal-component-analysis/more-about-the-direction-vectors-loadings.rst
+msgid ""
+"and it shows how the loadings are our link from the :math:`K`-dimensional, real-world, coordinate "
+"system to the :math:`A`-dimensional, latent variable-world, coordinates."
+msgstr "它表明，载荷是从 :math:`K` 维的现实世界坐标系到 :math:`A` 维的潜变量世界坐标系的纽带。"
+
+#: latent-variable-modelling/principal-component-analysis/more-about-the-direction-vectors-loadings.rst
+msgid ""
+"Let's return to the :ref:`example of the 4 temperatures <LVM_room_temperature_example>`. We "
+"derived there that a plausible summary of the 4 temperatures could be found from:"
+msgstr "让我们回到 :ref:`4 个温度的例子 <LVM_room_temperature_example>`\\ 。我们在那里推导出，这 4 个温度的一个合理概括可以由下式得到："
+
+#: latent-variable-modelling/principal-component-analysis/more-about-the-direction-vectors-loadings.rst
+msgid ""
+"So the loading vector for this example points in the direction :math:`\\mathbf{p}'_1 = [0.25, "
+"0.25, 0.25, 0.25]`. This isn't a unit vector though; but we can make it one:"
+msgstr "因此，这个例子的载荷向量指向 :math:`\\mathbf{p}'_1 = [0.25, 0.25, 0.25, 0.25]` 方向。不过它不是单位向量，但我们可以把它变成单位向量："
+
+#: latent-variable-modelling/principal-component-analysis/more-about-the-direction-vectors-loadings.rst
+msgid "Current magnitude of vector = :math:`\\sqrt{0.25^2 + 0.25^2 + 0.25^2 + 0.25^2} = 0.50`"
+msgstr "向量当前的大小 = :math:`\\sqrt{0.25^2 + 0.25^2 + 0.25^2 + 0.25^2} = 0.50`"
+
+#: latent-variable-modelling/principal-component-analysis/more-about-the-direction-vectors-loadings.rst
+msgid ""
+"Divide the vector by current magnitude: :math:`\\mathbf{p}_1 = \\dfrac{1}{0.5} \\cdot [0.25, 0.25,"
+" 0.25, 0.25]`"
+msgstr "将向量除以当前的大小：\\ :math:`\\mathbf{p}_1 = \\dfrac{1}{0.5} \\cdot [0.25, 0.25, 0.25, 0.25]`"
+
+#: latent-variable-modelling/principal-component-analysis/more-about-the-direction-vectors-loadings.rst
+msgid "New, unit vector = :math:`\\mathbf{p}_1 = [0.5, 0.5, 0.5, 0.5]`"
+msgstr "新的单位向量 = :math:`\\mathbf{p}_1 = [0.5, 0.5, 0.5, 0.5]`"
+
+#: latent-variable-modelling/principal-component-analysis/more-about-the-direction-vectors-loadings.rst
+msgid "Check new magnitude = :math:`\\sqrt{0.5^2 + 0.5^2 + 0.5^2 + 0.5^2} = 1.0`"
+msgstr "检查新的大小 = :math:`\\sqrt{0.5^2 + 0.5^2 + 0.5^2 + 0.5^2} = 1.0`"
+
+#: latent-variable-modelling/principal-component-analysis/more-about-the-direction-vectors-loadings.rst
+msgid ""
+"What would be the entries in the |p1| loading vector if we had 6 thermometers? (*Ans* = 0.41; in "
+"general, for :math:`K` thermometers, :math:`1/\\sqrt{K}`)."
+msgstr "如果有 6 支温度计，载荷向量 |p1| 中的各个元素会是多少？（答案 = 0.41；一般来说，对于 :math:`K` 支温度计，为 :math:`1/\\sqrt{K}`\\ 。）"
+
+#: latent-variable-modelling/principal-component-analysis/more-about-the-direction-vectors-loadings.rst
+msgid ""
+"This is very useful, because now instead of dealing with :math:`K` thermometers we can reduce the "
+"columns of data down to just a single score, which is proportional to the average temperature. "
+"This isn't a particularly interesting case though; you would have likely done this anyway as an "
+"engineer facing this problem. But the next :ref:`food texture example <LVM_food_texture_example>` "
+"will illustrate a more realistic case."
+msgstr ""
+"这非常有用，因为现在我们不必处理 :math:`K` "
+"支温度计，而可以把各列数据缩减为单独一个得分，它与平均温度成正比。不过，这并不是一个特别有意思的例子；作为面对这个问题的工程师，您很可能本来就会这样做。下一个\\ :ref:`食品质地的例子 "
+"<LVM_food_texture_example>`\\ 将说明一种更接近实际的情形。"

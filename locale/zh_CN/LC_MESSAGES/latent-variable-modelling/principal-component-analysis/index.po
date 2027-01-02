@@ -1,0 +1,43 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: latent-variable-modelling/principal-component-analysis/index.rst
+msgid "Principal Component Analysis (PCA)"
+msgstr "主成分分析（PCA）"
+
+#: latent-variable-modelling/principal-component-analysis/index.rst
+msgid "Principal component analysis, PCA, builds a model for a matrix of data."
+msgstr "主成分分析（PCA）为一个数据矩阵建立模型。"
+
+#: latent-variable-modelling/principal-component-analysis/index.rst
+msgid ""
+"A model is always an approximation of the system from where the data came. The objectives for "
+"which we use that model :ref:`can be varied <LVM_extracting_value_from_data>`."
+msgstr "模型始终是数据来源系统的一种近似。我们使用该模型的目标\\ :ref:`可以多种多样 <LVM_extracting_value_from_data>`\\ 。"
+
+#: latent-variable-modelling/principal-component-analysis/index.rst
+msgid ""
+"In this section we will start by visualizing the data as well as consider a simplified, geometric "
+"view of what a PCA model looks like. A mathematical analysis of PCA is also required to get a "
+"deeper understanding of PCA, so we go into some detail on that point, however it can be skipped on"
+" first reading."
+msgstr ""
+"本节首先对数据进行可视化，并从简化的几何角度看一看 PCA 模型是什么样子。要更深入地理解 PCA，还需要对它作数学分析，因此我们会比较详细地讨论这一点；不过，初次阅读时可以跳过这一部分。"
+
+#: latent-variable-modelling/principal-component-analysis/index.rst
+msgid ""
+"The first part of this section emphasizes the general interpretation of a PCA model, since this is"
+" a required step that any modeller will have to perform. We leave to the :ref:`second half of this"
+" section <LVM_preprocessing>` the important details of how to preprocess the raw data, how to "
+"actually calculate the PCA model, and how to validate and test it. This \"reverse\" order may be "
+"unsatisfying for some, but it is helpful to see how to use the model first, before going into "
+"details on its calculation."
+msgstr ""
+"本节的第一部分着重讲 PCA 模型的一般解释，因为这是每个建模者都必须完成的一步。一些重要的细节，即如何对原始数据进行预处理、如何实际计算 PCA 模型，以及如何验证和测试模型，留到\\ "
+":ref:`本节的后半部分 <LVM_preprocessing>`\\ 讨论。这种“颠倒”的顺序可能会让一些读者不满意，但在详细讨论模型的计算之前，先看看如何使用模型是有帮助的。"

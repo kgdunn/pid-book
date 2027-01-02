@@ -1,0 +1,125 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: it\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: latent-variable-modelling/principal-component-analysis/mathematical-derivation-for-pca.rst
+msgid "Mathematical derivation for PCA"
+msgstr "Derivazione matematica della PCA"
+
+#: latent-variable-modelling/principal-component-analysis/mathematical-derivation-for-pca.rst
+msgid ""
+"Geometrically, when finding the *best-fit line* for the swarm of points, our objective was to "
+"minimize the error, i.e. the sum of the squared residual distances from each point to the best-fit"
+" line is the smallest possible. This is also mathematically equivalent to maximizing the variance "
+"of the scores, :math:`\\mathbf{t}_a`: for each centered row, Pythagoras gives "
+":math:`\\|\\mathbf{x}_i\\|^2 = t_i^2 + \\|\\mathbf{e}_i\\|^2`, and the left side does not depend "
+"on the direction of the line, so the smallest sum of squared residuals goes with the largest sum "
+"of squared scores. How that direction is found is derived in the section on the :ref:`eigenvalue "
+"decomposition <LVM-eigenvalue-decomposition>`."
+msgstr ""
+"Dal punto di vista geometrico, nel trovare la *retta di miglior adattamento* per la nuvola di "
+"punti l'obiettivo era minimizzare l'errore, cioè rendere la più piccola possibile la somma dei "
+"quadrati delle distanze residue di ogni punto dalla retta di miglior adattamento. Questo è anche "
+"matematicamente equivalente a massimizzare la varianza degli score, :math:`\\mathbf{t}_a`: per "
+"ogni riga centrata, il teorema di Pitagora dà :math:`\\|\\mathbf{x}_i\\|^2 = t_i^2 + "
+"\\|\\mathbf{e}_i\\|^2`, e il primo membro non dipende dalla direzione della retta, quindi la più "
+"piccola somma dei quadrati dei residui corrisponde alla più grande somma dei quadrati degli score."
+" Il modo di trovare questa direzione è derivato nella sezione sulla :ref:`decomposizione agli "
+"autovalori <LVM-eigenvalue-decomposition>`."
+
+#: latent-variable-modelling/principal-component-analysis/mathematical-derivation-for-pca.rst
+msgid ""
+"We briefly review here what that means. Let :math:`\\mathbf{x}'_i` be a row from our data, so "
+":math:`\\mathbf{x}'_i` is a :math:`1 \\times K` vector. We defined the score value for this "
+"observation as the distance from the origin, along the direction vector, |p1|, to the point where "
+"we find the perpendicular projection onto |p1|. This is illustrated below, where the score value "
+"for observation :math:`\\mathbf{x}_i` has a value of :math:`t_{i,1}`."
+msgstr ""
+"Rivediamo brevemente che cosa significa. Sia :math:`\\mathbf{x}'_i` una riga dei dati, quindi "
+":math:`\\mathbf{x}'_i` è un vettore :math:`1 \\times K`. Abbiamo definito il valore di score di "
+"questa osservazione come la distanza dall'origine, lungo il vettore di direzione |p1|, al punto in"
+" cui si trova la proiezione perpendicolare su |p1|. Questo è illustrato qui sotto, dove il valore "
+"di score dell'osservazione :math:`\\mathbf{x}_i` è :math:`t_{i,1}`."
+
+#: latent-variable-modelling/principal-component-analysis/mathematical-derivation-for-pca.rst
+msgid ""
+"A right-angled triangle. The vector to the observation x_i is the hypotenuse, at an angle theta to"
+" the direction vector p1. A dashed perpendicular drops from x_i onto p1, and the distance from the"
+" origin to where it meets p1 is the score t_i,1."
+msgstr ""
+"Un triangolo rettangolo. Il vettore fino all'osservazione x_i è l'ipotenusa, che forma un angolo "
+"theta con il vettore di direzione p1. Una perpendicolare tratteggiata scende da x_i su p1, e la "
+"distanza dall'origine al punto in cui incontra p1 è lo score t_i,1."
+
+#: latent-variable-modelling/principal-component-analysis/mathematical-derivation-for-pca.rst
+msgid ""
+"Recall from geometry that the cosine of an angle in a right-angled triangle is the ratio of the "
+"adjacent side to the hypotenuse. But the cosine of an angle is also used in linear algebra to "
+"define the dot-product. Mathematically:"
+msgstr ""
+"Si ricordi dalla geometria che il coseno di un angolo in un triangolo rettangolo è il rapporto tra"
+" il cateto adiacente e l'ipotenusa. Il coseno di un angolo, però, si usa anche in algebra lineare "
+"per definire il prodotto scalare. In termini matematici:"
+
+#: latent-variable-modelling/principal-component-analysis/mathematical-derivation-for-pca.rst
+msgid ""
+"where :math:`\\| \\cdot \\|` indicates the length of the enclosed vector, and the length of the "
+"direction vector, |p1| is 1.0, by definition."
+msgstr ""
+"dove :math:`\\| \\cdot \\|` indica la lunghezza del vettore racchiuso, e la lunghezza del vettore "
+"di direzione |p1| è 1,0 per definizione."
+
+#: latent-variable-modelling/principal-component-analysis/mathematical-derivation-for-pca.rst
+msgid ""
+"Note that :math:`t_{i,1} = \\mathbf{x}'_i \\mathbf{p}_1` represents a :ref:`linear combination "
+"<LVM_linear_combination>`"
+msgstr ""
+"Si noti che :math:`t_{i,1} = \\mathbf{x}'_i \\mathbf{p}_1` rappresenta una :ref:`combinazione "
+"lineare <LVM_linear_combination>`"
+
+#: latent-variable-modelling/principal-component-analysis/mathematical-derivation-for-pca.rst
+msgid ""
+"So :math:`t_{i,1}` is the score value for the :math:`i^\\text{th}` observation along the first "
+"component, and is a linear combination of the :math:`i^\\text{th}` row of data, "
+":math:`\\mathbf{x}_i` and the direction vector |p1|. Notice that there are :math:`K` terms in the "
+"linear combination: each of the :math:`K` variables *contributes* to the overall score."
+msgstr ""
+"Quindi :math:`t_{i,1}` è il valore di score dell':math:`i^\\text{th}` osservazione lungo la prima "
+"componente, ed è una combinazione lineare dell':math:`i^\\text{th}` riga di dati, "
+":math:`\\mathbf{x}_i`, con il vettore di direzione |p1|. Si noti che nella combinazione lineare ci"
+" sono :math:`K` termini: ognuna delle :math:`K` variabili *contribuisce* allo score complessivo."
+
+#: latent-variable-modelling/principal-component-analysis/mathematical-derivation-for-pca.rst
+msgid ""
+"We can calculate the second score value for the :math:`i^\\text{th}` observation in a similar way:"
+msgstr "Il secondo valore di score dell':math:`i^\\text{th}` osservazione si calcola in modo simile:"
+
+#: latent-variable-modelling/principal-component-analysis/mathematical-derivation-for-pca.rst
+msgid ""
+"And so on, for the third and subsequent components. We can compactly write in matrix form for the "
+":math:`i^\\text{th}` observation that:"
+msgstr ""
+"E così via, per la terza componente e le successive. Per l':math:`i^\\text{th}` osservazione si "
+"può scrivere in forma matriciale compatta:"
+
+#: latent-variable-modelling/principal-component-analysis/mathematical-derivation-for-pca.rst
+msgid ""
+"which calculates all :math:`A` score values for that observation in one go. This is exactly what "
+"we :ref:`derived earlier <LVM_linear_combination>` in the example with the 4 thermometers in the "
+"room."
+msgstr ""
+"che calcola in una volta sola tutti gli :math:`A` valori di score di quell'osservazione. Questo è "
+"esattamente ciò che abbiamo :ref:`derivato in precedenza <LVM_linear_combination>` nell'esempio "
+"con i 4 termometri nella stanza."
+
+#: latent-variable-modelling/principal-component-analysis/mathematical-derivation-for-pca.rst
+msgid ""
+"Finally, for an entire matrix of data, |X|, we can calculate all scores, for all observations:"
+msgstr ""
+"Infine, per un'intera matrice di dati, |X|, si possono calcolare tutti gli score per tutte le "
+"osservazioni:"

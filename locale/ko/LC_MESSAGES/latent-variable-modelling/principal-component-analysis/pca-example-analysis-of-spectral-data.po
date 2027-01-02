@@ -1,0 +1,83 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-analysis-of-spectral-data.rst
+msgid "PCA example: analysis of spectral data"
+msgstr "PCA 예제: 스펙트럼 데이터의 분석"
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-analysis-of-spectral-data.rst
+msgid ""
+"A data set, `available on the dataset website <https://openmv.net/info/tablet-spectra>`_, contains"
+" data on 460 tablets, measured at 650 different wavelengths."
+msgstr ""
+"`데이터 집합 웹사이트에서 받을 수 있는 <https://openmv.net/info/tablet-spectra>`__ 한 데이터 집합에는 정제 460개를 650개의 서로 다른"
+" 파장에서 측정한 데이터가 들어 있습니다."
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-analysis-of-spectral-data.rst
+msgid "460 tablet spectra overlaid, absorbance against wavelength"
+msgstr "정제 460개의 스펙트럼을 겹쳐 그린, 파장에 대한 흡광도 그림"
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-analysis-of-spectral-data.rst
+msgid "This code will calculate principal components for this data:"
+msgstr "다음 코드는 이 데이터의 주성분을 계산합니다."
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-analysis-of-spectral-data.rst
+msgid ""
+"The first line printed is the :math:`R^2` of each component and the second is the cumulative "
+":math:`R^2`. The first component explains 73.7% of the variability in |X|, the second explains an "
+"additional 18.5% for a cumulative total of 92.2%, and the third component explains an additional "
+"1.99%. These three components together explain 94.2% of all the variation in |X|. This means we "
+"have reduced |X| from a :math:`460 \\times 650` matrix to a :math:`460 \\times 3` matrix of "
+"scores, |T|, and a :math:`650 \\times 3` matrix of loadings, |P|. This is a large reduction in "
+"data size, with a minimal loss of information."
+msgstr ""
+"출력된 첫 번째 줄은 각 성분의 :math:`R^2`\\ 이고, 두 번째 줄은 누적 :math:`R^2`\\ 입니다. 첫 번째 성분은 |X|\\ 에 있는 변동의 73.7%를 "
+"설명하고, 두 번째 성분은 18.5%를 추가로 설명하여 누적 합계가 92.2%가 되며, 세 번째 성분은 1.99%를 추가로 설명합니다. 이 세 성분은 함께 |X|\\ 에 있는 "
+"전체 변동의 94.2%를 설명합니다. 이는 |X|\\ 를 :math:`460 \\times 650` 행렬에서 :math:`460 \\times 3` 스코어 행렬 |T|\\ 와 "
+":math:`650 \\times 3` 로딩 행렬 |P|\\ 로 줄였다는 뜻입니다. 정보 손실을 최소로 하면서 데이터의 크기를 크게 줄인 것입니다."
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-analysis-of-spectral-data.rst
+msgid ""
+"Let's visually show what the :math:`R^2` values are for each column. Shown below are these values "
+"for the first 3 components. The first component (green, thin line) explains certain regions of the"
+" spectra very well, particularly the region around 1100nm. Wavelengths beyond 1800 nm are not well"
+" explained at all. The second component is primarily responsible for explaining additional "
+"variability in the 700 to 1100nm region. The third component, and the fourth, which is not drawn, "
+"each explain a little more of the region from 1700 to 1800 nm, whose average :math:`R^2` rises "
+"from 0.84 after two components to 0.91 and then to 0.99, and of the noisy wavelengths beyond 1800 "
+"nm. For these data we could use 2 components for most applications; if the region between 1700 and"
+" 1800 nm is also important, four are needed."
+msgstr ""
+"각 열의 :math:`R^2` 값이 얼마인지 그림으로 살펴봅시다. 아래에 처음 3개의 성분에 대한 이 값을 나타냈습니다. 첫 번째 성분(녹색의 가는 선)은 스펙트럼의 어떤 "
+"영역, 특히 1100nm 부근의 영역을 매우 잘 설명합니다. 1800 nm를 넘는 파장은 전혀 잘 설명하지 못합니다. 두 번째 성분은 주로 700에서 1100nm까지의 영역에 "
+"있는 변동을 추가로 설명합니다. 세 번째 성분과, 그림에 나타내지 않은 네 번째 성분은 각각 1700에서 1800 nm까지의 영역과 1800 nm를 넘는 잡음이 많은 파장을 "
+"조금씩 더 설명합니다. 이 가운데 앞의 영역에서는 평균 :math:`R^2`\\ 이 성분이 두 개일 때의 0.84에서 0.91로, 그다음 0.99로 올라갑니다. 이 데이터에서는"
+" 대부분의 용도에 성분을 2개 사용하면 됩니다. 1700 nm와 1800 nm 사이의 영역도 중요하다면 네 개가 필요합니다."
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-analysis-of-spectral-data.rst
+msgid "Cumulative R-squared per wavelength after one, two and three components"
+msgstr "성분이 한 개, 두 개, 세 개일 때 파장별 누적 R 제곱"
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-analysis-of-spectral-data.rst
+msgid ""
+"Finally, we can show the SPE plot for each observation. SPE values for each tablet become smaller "
+"and smaller as each successive component is added. Since each new component explains additional "
+"variance, the size of SPE must decrease. There don't appear to be any major outliers off the "
+"model's plane after the first component."
+msgstr ""
+"마지막으로 각 관측값의 SPE 그림을 나타낼 수 있습니다. 성분을 차례로 추가할수록 각 정제의 SPE 값은 점점 작아집니다. 새로운 성분마다 분산을 추가로 설명하므로 SPE의 "
+"크기는 줄어들 수밖에 없습니다. 첫 번째 성분 이후에는 모형 평면에서 멀리 떨어진 큰 이상치가 없는 것으로 보입니다."
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-analysis-of-spectral-data.rst
+msgid "Residual distance per tablet, shrinking as components are added"
+msgstr "정제별 잔차 거리. 성분을 추가할수록 줄어듭니다."
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-analysis-of-spectral-data.rst
+msgid "The code for the above plots is:"
+msgstr "위의 그림을 그리는 코드는 다음과 같습니다."

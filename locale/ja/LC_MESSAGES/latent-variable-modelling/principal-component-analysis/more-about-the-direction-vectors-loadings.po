@@ -1,0 +1,114 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: latent-variable-modelling/principal-component-analysis/more-about-the-direction-vectors-loadings.rst
+msgid "More about the direction vectors (loadings)"
+msgstr "方向ベクトル（ローディング）についての補足"
+
+#: latent-variable-modelling/principal-component-analysis/more-about-the-direction-vectors-loadings.rst
+msgid ""
+"The direction vectors |p1|, :math:`\\mathbf{p}_2` and so on, are each :math:`K \\times 1` unit "
+"vectors. These are vectors in the original coordinate space (the :math:`K`-dimensional real-world)"
+" where the observations are recorded."
+msgstr ""
+"方向ベクトル |p1|\\ 、\\ :math:`\\mathbf{p}_2` などは、それぞれ :math:`K \\times 1` "
+"の単位ベクトルです。これらは、観測が記録される元の座標空間（\\ :math:`K` 次元の現実の世界）の中のベクトルです。"
+
+#: latent-variable-modelling/principal-component-analysis/more-about-the-direction-vectors-loadings.rst
+msgid ""
+"But these direction vectors are also our link to the latent-variable coordinate system. These "
+"direction vectors create a (hyper)plane that is embedded inside the :math:`K`-dimensional space of"
+" the :math:`K` original variables. You will see the terminology of *loadings* - this is just "
+"another name for these direction vectors:"
+msgstr ""
+"しかし、これらの方向ベクトルは、潜在変数の座標系への橋渡しでもあります。方向ベクトルは（超）平面を作り、その平面は、\\ :math:`K` 個の元の変数の :math:`K` "
+"次元空間の中に埋め込まれています。\\ **ローディング**\\ という用語を目にすることがありますが、これは方向ベクトルの別名にすぎません。"
+
+#: latent-variable-modelling/principal-component-analysis/more-about-the-direction-vectors-loadings.rst
+msgid ""
+"Once this hyperplane is mapped out, then we start to consider how each of the observations lie on "
+"this hyperplane. We start to be more and more interested in this reduced dimensional plane, "
+"because it is an :math:`A`-dimensional plane, where :math:`A` is often much smaller than "
+":math:`K`. Returning back to the case of the thermometers in a room: we had 4 thermometers "
+"(:math:`K=4`), but only one latent variable, :math:`A=1`. Rather than concern ourselves with the "
+"original 4 measurements, we only focus on the single column of score values, since this single "
+"variable is the best summary possible of the 4 original variables."
+msgstr ""
+"この超平面が定まると、次に、各観測がこの超平面の上のどこにあるかを考え始めます。私たちの関心は、次第にこの次元を減らした平面へと移っていきます。この平面は :math:`A` 次元で、\\ "
+":math:`A` は :math:`K` よりずっと小さいことが多いからです。部屋の温度計の例に戻ると、温度計は 4 つ（\\ :math:`K=4`\\ "
+"）ありましたが、潜在変数は一つだけ（\\ :math:`A=1`\\ ）でした。元の 4 つの測定値を気にする代わりに、スコアの値の一つの列だけに注目します。この一つの変数が、4 "
+"つの元の変数の考えうる最も良い要約だからです。"
+
+#: latent-variable-modelling/principal-component-analysis/more-about-the-direction-vectors-loadings.rst
+msgid ""
+"How do we get the score value(s)? We use the :ref:`equation from the prior section <LVM_eqn_LVM-"
+"score-values>` (repeated here). It is the multiplication of the pre-processed data by the loadings"
+" vectors:"
+msgstr ""
+"スコアの値はどのように求めるのでしょうか。\\ :ref:`前の節の式 <LVM_eqn_LVM-score-values>`\\ "
+"を使います（ここに再掲します）。これは、前処理したデータにローディングベクトルを掛けたものです。"
+
+#: latent-variable-modelling/principal-component-analysis/more-about-the-direction-vectors-loadings.rst
+msgid ""
+"and it shows how the loadings are our link from the :math:`K`-dimensional, real-world, coordinate "
+"system to the :math:`A`-dimensional, latent variable-world, coordinates."
+msgstr "この式は、ローディングが、\\ :math:`K` 次元の現実の世界の座標系から :math:`A` 次元の潜在変数の世界の座標系への橋渡しであることを示しています。"
+
+#: latent-variable-modelling/principal-component-analysis/more-about-the-direction-vectors-loadings.rst
+msgid ""
+"Let's return to the :ref:`example of the 4 temperatures <LVM_room_temperature_example>`. We "
+"derived there that a plausible summary of the 4 temperatures could be found from:"
+msgstr ""
+":ref:`4 つの温度の例 <LVM_room_temperature_example>`\\ に戻りましょう。そこでは、4 つの温度の妥当な要約が、次の式から得られることを導きました。"
+
+#: latent-variable-modelling/principal-component-analysis/more-about-the-direction-vectors-loadings.rst
+msgid ""
+"So the loading vector for this example points in the direction :math:`\\mathbf{p}'_1 = [0.25, "
+"0.25, 0.25, 0.25]`. This isn't a unit vector though; but we can make it one:"
+msgstr ""
+"したがって、この例のローディングベクトルは :math:`\\mathbf{p}'_1 = [0.25, 0.25, 0.25, 0.25]` "
+"の方向を向いています。これは単位ベクトルではありませんが、単位ベクトルにすることができます。"
+
+#: latent-variable-modelling/principal-component-analysis/more-about-the-direction-vectors-loadings.rst
+msgid "Current magnitude of vector = :math:`\\sqrt{0.25^2 + 0.25^2 + 0.25^2 + 0.25^2} = 0.50`"
+msgstr "ベクトルの現在の大きさ = :math:`\\sqrt{0.25^2 + 0.25^2 + 0.25^2 + 0.25^2} = 0.50`"
+
+#: latent-variable-modelling/principal-component-analysis/more-about-the-direction-vectors-loadings.rst
+msgid ""
+"Divide the vector by current magnitude: :math:`\\mathbf{p}_1 = \\dfrac{1}{0.5} \\cdot [0.25, 0.25,"
+" 0.25, 0.25]`"
+msgstr "ベクトルを現在の大きさで割ります：\\ :math:`\\mathbf{p}_1 = \\dfrac{1}{0.5} \\cdot [0.25, 0.25, 0.25, 0.25]`"
+
+#: latent-variable-modelling/principal-component-analysis/more-about-the-direction-vectors-loadings.rst
+msgid "New, unit vector = :math:`\\mathbf{p}_1 = [0.5, 0.5, 0.5, 0.5]`"
+msgstr "新しい単位ベクトル = :math:`\\mathbf{p}_1 = [0.5, 0.5, 0.5, 0.5]`"
+
+#: latent-variable-modelling/principal-component-analysis/more-about-the-direction-vectors-loadings.rst
+msgid "Check new magnitude = :math:`\\sqrt{0.5^2 + 0.5^2 + 0.5^2 + 0.5^2} = 1.0`"
+msgstr "新しい大きさの確認 = :math:`\\sqrt{0.5^2 + 0.5^2 + 0.5^2 + 0.5^2} = 1.0`"
+
+#: latent-variable-modelling/principal-component-analysis/more-about-the-direction-vectors-loadings.rst
+msgid ""
+"What would be the entries in the |p1| loading vector if we had 6 thermometers? (*Ans* = 0.41; in "
+"general, for :math:`K` thermometers, :math:`1/\\sqrt{K}`)."
+msgstr ""
+"温度計が 6 つあったとしたら、ローディングベクトル |p1| の要素はどうなるでしょうか。（答え = 0.41。一般に、\\ :math:`K` 個の温度計では "
+":math:`1/\\sqrt{K}` です。）"
+
+#: latent-variable-modelling/principal-component-analysis/more-about-the-direction-vectors-loadings.rst
+msgid ""
+"This is very useful, because now instead of dealing with :math:`K` thermometers we can reduce the "
+"columns of data down to just a single score, which is proportional to the average temperature. "
+"This isn't a particularly interesting case though; you would have likely done this anyway as an "
+"engineer facing this problem. But the next :ref:`food texture example <LVM_food_texture_example>` "
+"will illustrate a more realistic case."
+msgstr ""
+"これはとても役に立ちます。\\ :math:`K` "
+"個の温度計を扱う代わりに、データの列を、平均温度に比例するただ一つのスコアにまとめられるからです。ただし、これは特に興味深い例ではありません。この問題に直面した技術者なら、いずれにせよこうしていたでしょう。次の\\"
+" :ref:`食品の食感の例 <LVM_food_texture_example>`\\ では、より現実的な場合を示します。"

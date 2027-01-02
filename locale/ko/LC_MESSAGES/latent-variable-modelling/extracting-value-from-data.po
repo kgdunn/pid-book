@@ -1,0 +1,563 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid "Extracting value from data"
+msgstr "데이터에서 가치 끌어내기"
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid "There are five main areas where engineers use large quantities of data."
+msgstr "엔지니어가 많은 양의 데이터를 사용하는 주요 분야는 다섯 가지입니다."
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid "**Improved process understanding**"
+msgstr "**공정에 대한 이해의 향상**"
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid ""
+"This is an implicit goal in any data analysis: either we confirm what we know about the process, "
+"or we see something unusual show up and learn from it. Plots that show, in one go, how a complex "
+"set of variables interact and relate to each other are required for this step."
+msgstr ""
+"이것은 모든 데이터 분석에 암묵적으로 들어 있는 목표입니다. 공정에 대해 이미 아는 것을 확인하거나, 비정상적인 것을 발견하고 그로부터 배웁니다. 이 단계에는 복잡한 변수들이 "
+"서로 어떻게 작용하고 관련되는지를 한 번에 보여 주는 그림이 필요합니다."
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid "**Troubleshooting process problems**"
+msgstr "**공정 문제의 해결**"
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid ""
+"Troubleshooting occurs after a problem has occurred. There are many potential sources that could "
+"have caused the problem. Screening tools are required that will help isolate the variables most "
+"related to the problem. These variables, combined with our engineering knowledge, are then used to"
+" troubleshoot why the problem occurred."
+msgstr ""
+"문제 해결은 문제가 발생한 뒤에 이루어집니다. 문제를 일으켰을 가능성이 있는 원인은 많습니다. 문제와 가장 관련이 깊은 변수를 가려내는 데 도움이 되는 선별 도구가 필요합니다."
+" 그런 다음 이 변수들과 공학적 지식을 함께 사용하여 문제가 왜 발생했는지 찾아냅니다."
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid "**Improving, optimizing and controlling processes**"
+msgstr "**공정의 개선, 최적화, 제어**"
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid ""
+"We have already introduced the concept of :ref:`designed experiments and response surface methods "
+"<SECTION-design-analysis-experiments>`. These are excellent tools to intentionally manipulate your"
+" process so that you can find a more optimal operating point, or even develop a new product. We "
+"will show how latent variable tools can be used on a large historical data set to improve process "
+"operation, and to move to a new operating point. There are also tools for applying process control"
+" in the latent variable space."
+msgstr ""
+":ref:`계획된 실험과 반응 표면 방법 <SECTION-design-analysis-experiments>`\\ 의 개념은 이미 소개했습니다. 이것은 공정을 의도적으로 "
+"조작하여 더 나은 운전 조건을 찾거나 새로운 제품을 개발하는 데 매우 좋은 도구입니다. 이 장에서는 잠재변수 도구를 대규모의 과거 데이터 집합에 사용하여 공정 운전을 개선하고 "
+"새로운 운전 조건으로 옮겨 가는 방법을 보여 줍니다. 잠재변수 공간에서 공정 제어를 적용하는 도구도 있습니다."
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid "**Predictive modelling** (inferential sensors)"
+msgstr "**예측 모형화** (추론 센서, *inferential sensors*)"
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid ""
+"The section on :ref:`least squares modelling <SECTION-least-squares-modelling>` provided you with "
+"a tool for making predictions. We will show some powerful examples of how a \"difficult-to-"
+"measure\" variable can be predicted in real-time, using other easy-to-obtain process data. Least "
+"squares modelling is a good tool, but it lacks some of the advantages that latent variable methods"
+" provide, such as the ability to handle highly collinear data, and data with missing values."
+msgstr ""
+":ref:`최소제곱 모형화 <SECTION-least-squares-modelling>`\\ 에 대한 절에서는 예측을 하는 도구를 배웠습니다. 이 장에서는 쉽게 얻을 수 있는 "
+"다른 공정 데이터를 사용하여 \"측정하기 어려운\" 변수를 실시간으로 예측하는 효과적인 예를 몇 가지 보여 줍니다. 최소제곱 모형화는 좋은 도구이지만, 잠재변수 방법이 제공하는"
+" 몇 가지 장점이 없습니다. 예를 들면 공선성이 높은 데이터나 결측값이 있는 데이터를 다루는 능력입니다."
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid "**Process monitoring**"
+msgstr "**공정 모니터링**"
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid ""
+"Once a process is running, we require monitoring tools to ensure that it maintains and stays at "
+"optimal performance. We have already considered :ref:`process monitoring charts <SECTION-process-"
+"monitoring>` for univariate process monitoring. In this section we extend that concept to "
+"monitoring multiple variables."
+msgstr ""
+"공정이 가동되기 시작하면, 공정이 최적의 성능을 유지하는지 확인하는 모니터링 도구가 필요합니다. 일변량 공정 모니터링을 위한 :ref:`관리도 <SECTION-process-"
+"monitoring>`\\ 는 이미 살펴보았습니다. 이 절에서는 그 개념을 여러 변수의 모니터링으로 확장합니다."
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid "The types of data engineers deal with now"
+msgstr "오늘날 엔지니어가 다루는 데이터의 종류"
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid ""
+"When statistical methods were first applied to manufacturing and chemical processes, from the "
+"1920s to the 1950s, data collected from a process were, at most, just a handful of columns. These "
+"data were collected manually and often at considerable expense."
+msgstr ""
+"통계적 방법을 제조 공정과 화학 공정에 처음 적용했던 1920년대부터 1950년대까지, 공정에서 수집한 데이터는 기껏해야 몇 개의 열에 지나지 않았습니다. 이런 데이터는 사람이"
+" 직접 수집했으며, 비용도 많이 드는 경우가 많았습니다."
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid ""
+"The \"classical\" tools required to visualize and understand these datasets are :ref:`scatter "
+"plots <visualization_scatter_plots>`, :ref:`time-series plots <visualization_time_series>`, "
+":ref:`Shewhart charts <monitoring_shewhart_chart>` and :ref:`EWMA charts <monitoring_EWMA>` for "
+"process monitoring, and :ref:`multiple linear regression <LS_multiple_X_MLR>` (MLR) least-squares "
+"models; all the tools which we have already learned about so far."
+msgstr ""
+"이런 데이터 집합을 시각화하고 이해하는 데 필요한 \"고전적인\" 도구는 :ref:`산점도 <visualization_scatter_plots>`, :ref:`시계열 그림 "
+"<visualization_time_series>`, 공정 모니터링을 위한 :ref:`슈하트 관리도 <monitoring_shewhart_chart>`\\ 와 "
+":ref:`EWMA 관리도 <monitoring_EWMA>`, 그리고 :ref:`다중선형회귀 <LS_multiple_X_MLR>`\\ (MLR) 최소제곱 모형입니다. 모두 "
+"지금까지 이미 배운 도구입니다."
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid ""
+"We will represent any data set as a matrix, called |X|, where each row in |X| contains values "
+"taken from an *object* of some sort. These rows, or *observations* could be a collection of "
+"measurements at a particular point in time, various properties on a sample of final product, or a "
+"sample of raw material from a supplier. The columns in |X| are the values recorded for each "
+"observation. We call these the *variables* and there are :math:`K` of them; the number of "
+"observations (rows) is :math:`N`."
+msgstr ""
+"모든 데이터 집합을 |X|\\ 라고 부르는 행렬로 나타내겠습니다. |X|\\ 의 각 행에는 어떤 종류의 **대상**\\ 에서 얻은 값이 들어 있습니다. 이 행들, 즉 "
+"**관측값**\\ 은 특정 시점의 측정값 모음일 수도 있고, 최종 제품의 한 표본에서 측정한 여러 성질이거나, 공급업체에서 받은 원료의 표본일 수도 있습니다. |X|\\ 의 "
+"열은 각 관측값에 대해 기록한 값입니다. 이를 **변수**\\ 라고 부르며 변수의 수는 :math:`K`\\ 개이고, 관측값(행)의 수는 :math:`N`\\ 개입니다."
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid ""
+"A tall, narrow rectangle labelled X, with N marked on its rows and K on its columns: there are "
+"many more rows than columns."
+msgstr "X라고 표시된 세로로 길고 좁은 직사각형. 행에는 N, 열에는 K가 표시되어 있으며, 행이 열보다 훨씬 많습니다."
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid ""
+"These data sets from the 1950's frequently had many more rows than columns, because it was "
+"expensive and time-consuming to measure additional columns. The choice of which columns to measure"
+" was carefully thought out, so that they didn't unnecessarily duplicate the same measurement. As a"
+" result:"
+msgstr ""
+"1950년대의 이런 데이터 집합에는 행이 열보다 훨씬 많은 경우가 흔했습니다. 열을 추가로 측정하는 데 비용과 시간이 많이 들었기 때문입니다. 같은 측정을 불필요하게 중복하지 "
+"않도록, 어느 열을 측정할지 신중하게 선택했습니다. 그 결과는 다음과 같습니다."
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid "the columns of X were often independent, with little or no overlapping information"
+msgstr "X의 열은 서로 독립인 경우가 많았으며, 겹치는 정보가 거의 또는 전혀 없었습니다."
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid "the variables were measured in a controlled environment, with a low amount of error"
+msgstr "변수는 통제된 환경에서 측정했으며 오차가 작았습니다."
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid ""
+"These data sets suit the so-called \"classical\" tools, especially least squares modelling: the "
+"columns are not collinear, and the variables carry little error. Data sets that engineers "
+"currently deal with though can be of any configuration with both large and small :math:`N` and "
+"large and small :math:`K`, but more likely we have many columns for each observation."
+msgstr ""
+"이런 데이터 집합은 이른바 \"고전적인\" 도구, 특히 최소제곱 모형화에 적합합니다. 열들 사이에 공선성이 없고 변수의 오차가 작기 때문입니다. 그러나 오늘날 엔지니어가 다루는"
+" 데이터 집합은 :math:`N`\\ 과 :math:`K`\\ 가 각각 크거나 작은 어떤 형태든 될 수 있으며, 관측값마다 열이 많은 경우가 더 흔합니다."
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid "**Small N and small K**"
+msgstr "**작은 N과 작은 K**"
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid ""
+"These cases are mostly for when we have expensive measurements, and they are hard to obtain "
+"frequently. Classical methods to visualize and analyze these data usually work well: scatterplots,"
+" linear regression, *etc*."
+msgstr "주로 측정에 비용이 많이 들고 자주 측정하기 어려운 경우입니다. 이런 데이터를 시각화하고 분석하는 데는 보통 산점도, 선형회귀 등의 고전적인 방법이 잘 맞습니다."
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid "**Small N and large K**"
+msgstr "**작은 N과 큰 K**"
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid ""
+"This case is common for laboratory instrumentation, particularly spectroscopic devices. In recent "
+"years we are routinely collecting large quantities of data. A typical example is with near-"
+"infrared probes embedded in the process (in-line). These probes record a spectral response at "
+"around 1000 to 2000 different wavelengths. The data are represented in |X| using one wavelength "
+"per column and each sample appears in a row. The illustration here shows data from :math:`N=460` "
+"samples, with data recorded every 2 nm (:math:`K=650`)."
+msgstr ""
+"이 경우는 실험실 기기, 특히 분광 장치에서 흔합니다. 최근에는 일상적으로 많은 양의 데이터를 수집합니다. 전형적인 예는 공정 안에 설치된(인라인) 근적외선 탐침입니다. 이 "
+"탐침은 약 1000에서 2000개의 서로 다른 파장에서 스펙트럼 응답을 기록합니다. 이 데이터를 |X|\\ 에 나타낼 때는 파장마다 열을 하나씩 사용하고, 각 표본은 한 행이 "
+"됩니다. 아래 그림은 표본 :math:`N=460`\\ 개에서 2 nm마다 기록한 데이터(:math:`K=650`)를 보여 줍니다."
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid "460 tablet spectra overlaid, absorbance against wavelength"
+msgstr "정제 460개의 스펙트럼을 겹쳐 그린, 파장에 대한 흡광도 그림"
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid ""
+"Obviously not all the columns in this matrix are important; some regions are more useful than "
+"others, and columns immediately adjacent to each other are extremely similar (non-independent)."
+msgstr "물론 이 행렬의 모든 열이 중요한 것은 아닙니다. 어떤 영역은 다른 영역보다 더 유용하며, 바로 옆에 있는 열들은 서로 매우 비슷합니다(독립이 아닙니다)."
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid ""
+"An ordinary least squares regression model, where we would like to predict some :math:`y`-variable"
+" from these spectral data, cannot be calculated when :math:`K>N`, since we are then estimating "
+"more unknowns than we have observations for. A common strategy used to deal with non-independence "
+"is to select only a few columns (wavelengths in the spectral example) so that :math:`K < N`. The "
+"choice of columns is subjective, so a better approach is required, such as :ref:`projection to "
+"latent structures <SECTION_PLS>`."
+msgstr ""
+"이 스펙트럼 데이터에서 어떤 :math:`y`-변수를 예측하려고 할 때, :math:`K>N`\\ 이면 보통의 최소제곱 회귀모형은 계산할 수 없습니다. 관측값의 수보다 더 많은"
+" 미지수를 추정하게 되기 때문입니다. 독립이 아닌 문제를 다루는 흔한 방법은 열(스펙트럼의 예에서는 파장)을 몇 개만 선택하여 :math:`K < N`\\ 이 되게 하는 "
+"것입니다. 열의 선택은 주관적이므로, :ref:`잠재구조 투영 <SECTION_PLS>`\\ 과 같은 더 나은 방법이 필요합니다."
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid "**N much larger than K**"
+msgstr "**K보다 훨씬 큰 N**"
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid ""
+"A current-day chemical refinery easily records about 2 observations (rows) per second on around "
+"2000 to 5000 variables (called tags); generating in the region of 30 to 80 kB of data per second "
+"when each value is stored in 8 bytes, which is several GB per day. The number of columns is large,"
+" but the number of rows soon becomes far larger."
+msgstr ""
+"오늘날의 정유 공장은 약 2000에서 5000개의 변수(태그라고 부릅니다)에 대해 초당 약 2개의 관측값(행)을 쉽게 기록합니다. 각 값을 8바이트로 저장하면 초당 대략 "
+"30에서 80 kB의 데이터가 생기며, 하루에 수 GB가 됩니다. 열의 수도 많지만, 행의 수는 곧 그보다 훨씬 많아집니다."
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid ""
+"For example, a modest size distillation column would have about 35 temperature measurements, 5 to "
+"10 flow rates, 10 or so pressure measurements, and then about 5 more measurements derived from "
+"these recorded values."
+msgstr ""
+"예를 들어 중간 크기의 증류탑에는 온도 측정값 약 35개, 유량 5에서 10개, 압력 측정값 10개 정도, 그리고 이 기록값들에서 유도한 측정값 약 5개가 더 있습니다."
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid ""
+"A distillation column with a condenser and a drum on its overhead line. Nine dots mark the "
+"temperature probes: six down the column, one in the condenser, one in the drum and one on the "
+"outlet line."
+msgstr ""
+"탑 위쪽의 배관에 응축기와 드럼이 있는 증류탑. 점 아홉 개가 온도 탐침을 나타냅니다. 탑을 따라 여섯 개, 응축기에 한 개, 드럼에 한 개, 출구 배관에 한 개입니다."
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid ""
+"An `industrial distillation example <https://openmv.net/info/distillation-tower>`_ is given on the"
+" data set website with :math:`N=253` and :math:`K=27`, from a small column in Canada."
+msgstr ""
+"데이터 집합 웹사이트에는 캐나다에 있는 작은 증류탑에서 얻은 `산업용 증류의 예 <https://openmv.net/info/distillation-tower>`__\\ 가 "
+"있으며, :math:`N=253`\\ 이고 :math:`K=27`\\ 입니다."
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid "**N approximately equal to K**"
+msgstr "**K와 거의 같은 N**"
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid ""
+"The case of squarish matrices mostly occurs by chance: we just happen to have roughly the same "
+"number of variables as observations."
+msgstr "정사각형에 가까운 행렬은 대부분 우연히 생깁니다. 변수의 수와 관측값의 수가 어쩌다 거의 같아진 것입니다."
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid "**X and Y matrices**"
+msgstr "**X 행렬과 Y 행렬**"
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid ""
+"This situation arises when we would like to predict one or more variables from another group of "
+"variables. We have already seen this data structure in the :ref:`least squares section "
+"<LS_multiple_X_MLR>` where there was a single :math:`y`-variable, :math:`M = 1`, but more "
+"generally we would like to predict several :math:`y`-values from the same data in |X|."
+msgstr ""
+"이 상황은 한 그룹의 변수에서 다른 변수 하나 이상을 예측하려고 할 때 생깁니다. 이 데이터 구조는 :ref:`최소제곱에 대한 절 <LS_multiple_X_MLR>`\\ 에서"
+" 이미 보았습니다. 거기에서는 :math:`y`-변수가 하나, 즉 :math:`M = 1`\\ 이었지만, 더 일반적으로는 |X|\\ 의 같은 데이터에서 여러 개의 "
+":math:`y`-값을 예측하려고 합니다."
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid ""
+"Two rectangles side by side: the matrix X, with N rows and K columns, and a narrower matrix Y, "
+"with N rows and M columns."
+msgstr "나란히 놓인 두 직사각형: 행이 N개이고 열이 K개인 행렬 X와, 행이 N개이고 열이 M개인 더 좁은 행렬 Y."
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid ""
+"The \"classical\" solution to this problem is to build and maintain :math:`M` different least "
+"squares models. We will see in the section on  :ref:`projection to latent structures "
+"<SECTION_PLS>` that we can build a single regression model. The section on :ref:`principal "
+"component regression <LVM_PCR>` also investigates the above data structure, but for single "
+":math:`y`-variables."
+msgstr ""
+"이 문제의 \"고전적인\" 해법은 서로 다른 최소제곱 모형 :math:`M`\\ 개를 만들고 유지하는 것입니다. :ref:`잠재구조 투영 <SECTION_PLS>`\\ 에 대한"
+" 절에서는 회귀모형을 하나만 만들면 된다는 것을 보게 됩니다. :ref:`주성분회귀 <LVM_PCR>`\\ 에 대한 절에서도 위의 데이터 구조를 살펴보지만, "
+":math:`y`-변수가 하나인 경우를 다룹니다."
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid "**3D data sets and higher dimensions**"
+msgstr "**3D 데이터 집합과 더 높은 차원**"
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid ""
+"These data tables are becoming very common, especially since 2000 onwards. A typical example is "
+"for image data from digital cameras. In this illustration a single image is taken at a point in "
+"time. The camera records the response at 6 different wavelengths, and the :math:`x-y` spatial "
+"directions (top-to-bottom and left-to-right). These values are recorded in a 3D data cube."
+msgstr ""
+"이런 데이터 표는 특히 2000년 이후로 매우 흔해지고 있습니다. 전형적인 예는 디지털카메라의 영상 데이터입니다. 아래 그림에서는 한 시점에 영상을 하나 촬영합니다. 카메라는 "
+"6개의 서로 다른 파장에서, :math:`x-y` 공간 방향(위에서 아래로, 왼쪽에서 오른쪽으로)을 따라 응답을 기록합니다. 이 값들은 3D 데이터 큐브에 기록됩니다."
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid ""
+"Six layers stacked on top of each other, one per wavelength. Arrows name the three directions of "
+"the data cube: top-to-bottom, left-to-right and wavelengths."
+msgstr ""
+"층층이 쌓인 여섯 개의 층. 파장마다 층이 하나씩 있습니다. 화살표는 데이터 큐브의 세 방향인 위에서 아래로(top-to-bottom), 왼쪽에서 오른쪽으로(left-to-"
+"right), 파장(wavelengths)을 나타냅니다."
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid ""
+"A fourth dimension can be added to this data if we start recording images over time. Such systems "
+"generate between 1 and 5 Mb of data per second. As with the spectral data set mentioned earlier, "
+"these camera systems generate large quantities of redundant data, because neighbouring pixels, "
+"both in time and spatially, are so similar. It is a case of high noise and little real "
+"information."
+msgstr ""
+"시간에 따라 영상을 기록하기 시작하면 이 데이터에 네 번째 차원이 추가될 수 있습니다. 이런 시스템은 초당 1에서 5 Mb의 데이터를 만들어 냅니다. 앞에서 언급한 스펙트럼 "
+"데이터 집합과 마찬가지로, 이 카메라 시스템도 중복된 데이터를 많이 만들어 냅니다. 시간적으로나 공간적으로 이웃한 화소들이 서로 매우 비슷하기 때문입니다. 잡음은 많고 실제 "
+"정보는 적은 경우입니다."
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid "**Batch data sets**"
+msgstr "**배치 데이터 집합**"
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid ""
+"Batch systems are common with high-value products: pharmaceuticals, fine chemicals, and polymers. "
+"The |Z| matrix below contains data that describes how the batch is prepared and also contains data"
+" that is constant over the duration of the whole batch. The |X| matrix contains the recorded "
+"values for each variable over the duration of the batch. For example, temperature ramp-up and "
+"ramp-down, flow rates of coolant, agitator speeds and so on. The final product properties, "
+"recorded at the end of the batch, are collected in matrix |Y|."
+msgstr ""
+"배치 시스템은 의약품, 정밀화학 제품, 고분자와 같은 고부가가치 제품에서 흔히 사용합니다. 아래의 행렬 |Z|\\ 에는 배치를 어떻게 준비했는지 나타내는 데이터와, 배치가 "
+"진행되는 전체 기간 동안 일정한 데이터가 들어 있습니다. 행렬 |X|\\ 에는 배치가 진행되는 동안 각 변수에서 기록한 값이 들어 있습니다. 예를 들어 온도의 상승과 하강, "
+"냉각제의 유량, 교반기 속도 등입니다. 배치가 끝날 때 기록한 최종 제품의 성질은 행렬 |Y|\\ 에 모읍니다."
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid ""
+"Three blocks side by side. Z is a matrix with N rows, one per batch. X is a stack of layers, with "
+"arrows that name its three directions: batches, variables and time. Y is a matrix with one row per"
+" batch."
+msgstr ""
+"나란히 놓인 세 블록. Z는 행이 N개인 행렬이며 배치마다 행이 하나씩 있습니다. X는 여러 층을 쌓은 것이며, 화살표가 세 방향인 배치(batches), "
+"변수(variables), 시간(time)을 나타냅니다. Y는 배치마다 행이 하나씩 있는 행렬입니다."
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid ""
+"An example of batch trajectory data, in matrix |X|, where there are 4 variables, recorded at 80 "
+"time points, on about 20 batches is shown here:"
+msgstr "행렬 |X|\\ 에 담기는 배치 궤적 데이터의 예를 아래에 나타냈습니다. 약 20개의 배치에서 4개의 변수를 80개의 시점에 기록한 것입니다."
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid ""
+"Four panels of overlaid batch trajectories against time, from 0 to 80: ethanol, temperature, NH3 "
+"in feed and air flow. In each panel most batches follow the same path, and a few batches lie away "
+"from the rest."
+msgstr ""
+"시간 0에서 80까지에 대해 배치 궤적을 겹쳐 그린 패널 네 개: 에탄올, 온도, 공급액의 NH3, 공기 유량. 각 패널에서 대부분의 배치는 같은 경로를 따르고, 몇몇 배치는 "
+"나머지와 떨어져 있습니다."
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid "**Data fusion**"
+msgstr "**데이터 융합**"
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid ""
+"This is a recent buzz-word that simply means we collect and use data from multiple sources. "
+"Imagine the batch system above: we already have data in |Z| recorded by manual entry, data in |X| "
+"recorded by sensors on the process, and then |Y|, typically from lab measurements. We might even "
+"have a near infrared probe in the reactor that provides a complete spectrum (a vector) at each "
+"point in time. The process of combining these data sets together is called data fusion. Each data "
+"set is often referred to as a :index:`block <single: block (data set)>`. We prefer to use the term"
+" :index:`multiblock` data analysis when dealing with combined data sets."
+msgstr ""
+"이것은 여러 출처의 데이터를 수집하여 사용한다는 뜻의 최근 유행어입니다. 위의 배치 시스템을 생각해 봅시다. 이미 |Z|\\ 에는 사람이 직접 입력한 데이터가, |X|\\ 에는"
+" 공정의 센서가 기록한 데이터가 있고, |Y|\\ 에는 보통 실험실에서 측정한 데이터가 있습니다. 반응기 안에 매 시점 전체 스펙트럼(벡터)을 제공하는 근적외선 탐침이 있을 "
+"수도 있습니다. 이런 데이터 집합들을 결합하는 과정을 데이터 융합(*data fusion*)이라고 합니다. 각 데이터 집합을 흔히 :index:`블록 <single: block"
+" (data set)>`\\ 이라고 합니다. 결합된 데이터 집합을 다룰 때 이 책에서는 :index:`다중블록 <multiblock>` 데이터 분석이라는 용어를 선호합니다."
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid "Issues faced with engineering data"
+msgstr "공학 데이터의 문제점"
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid "**Size of the data**"
+msgstr "**데이터의 크기**"
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid ""
+"The most outstanding feature of the above data sets is their large size, both in terms of the "
+"number of rows and columns. This is primarily because data acquisition and data storage has become"
+" cheap."
+msgstr ""
+"위의 데이터 집합들의 가장 두드러진 특징은 행의 수와 열의 수가 모두 많아 크기가 크다는 것입니다. 이는 주로 데이터의 수집과 저장에 드는 비용이 낮아졌기 때문입니다."
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid ""
+"The number of rows isn't too big of a deal: we can sub-sample the data, use parallel processors on"
+" our computers or distributed computing (for example, on rented cloud machines) to deal with this."
+" The bigger problem is the number of columns in the data arrays. A data set with :math:`K` columns"
+" can be visualized using :math:`K(K-1)/2` :ref:`scatterplots "
+"<LVM_visualization_scatterplot_matrix>`, one for each pair of variables;  this is manageable for "
+":math:`K < 8`, but the quadratic number of combinations prevents us from using scatterplot "
+"matrices to visualize this data, especially when :math:`K>10`."
+msgstr ""
+"행의 수는 그다지 큰 문제가 아닙니다. 데이터의 일부만 추출하거나, 컴퓨터의 병렬 프로세서를 사용하거나, 분산 컴퓨팅(예: 임대한 클라우드 컴퓨터)을 사용하여 처리할 수 "
+"있습니다. 더 큰 문제는 데이터 배열에 있는 열의 수입니다. 열이 :math:`K`\\ 개인 데이터 집합은 변수 쌍마다 하나씩, :math:`K(K-1)/2`\\ 개의 "
+":ref:`산점도 <LVM_visualization_scatterplot_matrix>`\\ 로 시각화할 수 있습니다. :math:`K < 8`\\ 이면 이 방법을 쓸 수 "
+"있지만, 조합의 수가 이차적으로 늘어나므로 특히 :math:`K>10`\\ 일 때는 산점도 행렬로 데이터를 시각화할 수 없습니다."
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid "The need here is for a tool that deals with large :math:`K`."
+msgstr "따라서 큰 :math:`K`\\ 를 다룰 수 있는 도구가 필요합니다."
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid "**Lack of independence**"
+msgstr "**독립성의 결여**"
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid ""
+"The lack of independence is a big factor in modern data sets - it is problematic for example with "
+"MLR where the :math:`\\mathbf{X}'\\mathbf{X}` becomes ill-conditioned as the columns become more "
+"dependent, and singular when one column is an exact linear combination of the others. Sometimes we"
+" can make our data more independent by selecting a reduced number of columns, but this requires "
+"good knowledge of the system being investigated, is time-consuming, and we risk omitting important"
+" variables."
+msgstr ""
+"독립성의 결여는 오늘날의 데이터 집합에서 중요한 문제입니다. 예를 들어 MLR에서는 열들 사이의 종속성이 커질수록 :math:`\\mathbf{X}'\\mathbf{X}`\\ "
+"가 불량조건(*ill-conditioned*)이 되고, 한 열이 다른 열들의 정확한 선형결합이면 특이행렬이 되므로 문제가 됩니다. 때로는 열을 더 적게 선택하여 데이터를 더 "
+"독립적으로 만들 수 있습니다. 그러나 이렇게 하려면 조사하는 시스템을 잘 알아야 하고, 시간이 많이 걸리며, 중요한 변수를 빠뜨릴 위험이 있습니다."
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid "**Low signal to noise ratio**"
+msgstr "**낮은 신호 대 잡음비**"
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid ""
+"Engineering systems are usually kept as stable as possible: the ideal being a flat line. Data from"
+" such systems have very little signal and high noise. Even though we might record 50 kB per second"
+" from various sensors, computer systems can, and actually do, \"throw away\" much of the data. "
+"This is not advisable from a multivariate data analysis perspective, but the reasoning behind it "
+"is hard to fault: much of the data we collect is not very informative. A lot of it is just from "
+"constant operation, noise, slow drift or error."
+msgstr ""
+"공학 시스템은 보통 가능한 한 안정되게 유지하며, 이상적인 상태는 수평선입니다. 이런 시스템의 데이터에는 신호가 매우 적고 잡음이 많습니다. 여러 센서에서 초당 50 kB를 "
+"기록하더라도, 컴퓨터 시스템은 그 데이터의 많은 부분을 \"버릴\" 수 있으며 실제로도 그렇게 합니다. 다변량 데이터 분석의 관점에서는 권할 만한 일이 아니지만, 그 이유는 "
+"반박하기 어렵습니다. 수집하는 데이터의 많은 부분에는 유용한 정보가 별로 없기 때문입니다. 그 가운데 상당수는 일정한 운전, 잡음, 느린 드리프트 또는 오차에서 나온 것일 "
+"뿐입니다."
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid ""
+"Finding the interesting signals in these routine data (also known as :index:`happenstance data "
+"<single: happenstance data>`), is a challenge."
+msgstr ""
+"이런 일상적인 데이터(:index:`우연히 얻은 데이터 <single: happenstance data>`\\ (*happenstance data*)라고도 합니다)에서 관심 "
+"있는 신호를 찾는 것은 어려운 일입니다."
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid "**Non-causal data**"
+msgstr "**인과관계를 나타내지 않는 데이터**"
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid ""
+"This happenstance data is also non-causal. The opposite case is when one runs a designed "
+"experiment; this intentionally adds variability into a process, allowing us to conclude cause-and-"
+"effect relationships, if we properly block and randomize."
+msgstr ""
+"이렇게 우연히 얻은 데이터는 인과관계를 나타내지도 않습니다. 그 반대는 계획된 실험을 하는 경우입니다. 계획된 실험은 공정에 의도적으로 변동을 추가하므로, 블록화와 무작위화를 "
+"제대로 하면 원인과 결과의 관계를 결론지을 수 있습니다."
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid ""
+"But happenstance data just allows us to draw inference based on correlation effects. Causal "
+"relationships often show up as correlation, so the correlation patterns in the data are a good "
+"place to start. A missing correlation does not rule a cause out: a variable that was held "
+"constant, or one that a controller was adjusting, can affect the outcome and show no correlation "
+"with it. Then we use our engineering knowledge to validate any correlations, and we can go on to "
+"truly verify causality with a randomized designed experiment, if it is an important effect to "
+"verify."
+msgstr ""
+"그러나 우연히 얻은 데이터로는 상관에 근거한 추론만 할 수 있습니다. 인과관계는 흔히 상관으로 나타나므로, 데이터의 상관 패턴은 출발점으로 삼기에 좋습니다. 상관이 없다고 해서"
+" 원인이 아니라고 할 수는 없습니다. 일정하게 유지된 변수나 제어기가 조정하고 있던 변수는 결과에 영향을 주면서도 결과와 상관을 보이지 않을 수 있습니다. 상관 패턴을 찾은 "
+"다음에는 공학적 지식을 사용하여 상관을 검증합니다. 확인할 만큼 중요한 효과라면, 더 나아가 무작위화한 계획된 실험으로 인과관계를 실제로 확인할 수 있습니다."
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid "**Errors in the data**"
+msgstr "**데이터의 오차**"
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid ""
+"Tools such as least squares analysis assume the :math:`x`-variables are recorded without error: "
+"all the error is assigned to :math:`y`. But most engineering systems have error in their "
+"measurements, some of it quite large, since much of the data is collected by automated systems "
+"under non-ideal conditions."
+msgstr ""
+"최소제곱 분석과 같은 도구는 :math:`x`-변수를 오차 없이 기록했다고 가정하며, 모든 오차를 :math:`y`\\ 에 할당합니다. 그러나 대부분의 공학 시스템에서는 "
+"측정값에 오차가 있으며, 그 가운데 일부는 상당히 큽니다. 많은 데이터를 이상적이지 않은 조건에서 자동화된 시스템이 수집하기 때문입니다."
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid "So we require tools that allow for error in every recorded variable."
+msgstr "따라서 기록한 모든 변수에 오차가 있을 수 있음을 허용하는 도구가 필요합니다."
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid "**Missing data**"
+msgstr "**결측 데이터**"
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid ""
+"Missing data are very common in engineering applications. Sensors go off-line, are damaged, or it "
+"is simply not possible to record all the variables (attributes) on each observation. Classical "
+"approaches are to throw away rows or columns with incomplete information, which might be "
+"acceptable when we have large quantities of data, but could lead to omitting important information"
+" in many cases."
+msgstr ""
+"결측 데이터는 공학 응용에서 매우 흔합니다. 센서의 연결이 끊기거나, 센서가 손상되거나, 각 관측값에서 모든 변수(속성)를 기록하는 것이 불가능한 경우도 있습니다. 고전적인 "
+"방법은 정보가 불완전한 행이나 열을 버리는 것입니다. 데이터의 양이 많을 때는 이렇게 해도 괜찮을 수 있지만, 중요한 정보를 빠뜨리게 되는 경우도 많습니다."
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid "**In conclusion**, we require methods that:"
+msgstr "**결론적으로** 다음과 같은 방법이 필요합니다."
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid "are able to rapidly extract the relevant information from a large quantity of data"
+msgstr "많은 양의 데이터에서 관련 있는 정보를 빠르게 추출할 수 있는 방법"
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid "deal with missing data"
+msgstr "결측 데이터를 다루는 방법"
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid "deal with 3-D and higher dimensional data sets"
+msgstr "3-D 이상의 고차원 데이터 집합을 다루는 방법"
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid "be able to combine data on the same object, that is stored in different data tables"
+msgstr "서로 다른 데이터 표에 저장된, 같은 대상에 대한 데이터를 결합할 수 있는 방법"
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid "handle collinearity in the data"
+msgstr "데이터의 공선성을 다루는 방법"
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid "separate the signal from the noise when the signal to noise ratio is low"
+msgstr "신호 대 잡음비가 낮을 때 신호와 잡음을 분리하는 방법"
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid "assume measurement error in all the recorded data."
+msgstr "기록한 모든 데이터에 측정오차가 있다고 가정하는 방법"
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid "Latent variable methods are a suitable tool that meet these requirements."
+msgstr "잠재변수 방법은 이 요구 조건을 만족하는 적합한 도구입니다."

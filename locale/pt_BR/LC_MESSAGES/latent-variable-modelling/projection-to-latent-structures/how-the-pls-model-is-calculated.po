@@ -1,0 +1,373 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: pt_BR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: latent-variable-modelling/projection-to-latent-structures/how-the-pls-model-is-calculated.rst
+msgid "How the PLS model is calculated"
+msgstr "Como o modelo de PLS é calculado"
+
+#: latent-variable-modelling/projection-to-latent-structures/how-the-pls-model-is-calculated.rst
+msgid ""
+"This section assumes that you are comfortable with the :ref:`NIPALS algorithm for calculating a "
+"PCA model <LVM_PCA_NIPALS_algorithm>` from |X|. The NIPALS algorithm proceeds in exactly the same "
+"way for PLS, except we iterate through both blocks of |X| and |Y|."
+msgstr ""
+"Esta seção supõe que você conhece bem o :ref:`algoritmo NIPALS para calcular um modelo de PCA "
+"<LVM_PCA_NIPALS_algorithm>` a partir de |X|. O algoritmo NIPALS funciona exatamente da mesma "
+"maneira para a PLS, exceto que iteramos pelos dois blocos, |X| e |Y|."
+
+#: latent-variable-modelling/projection-to-latent-structures/how-the-pls-model-is-calculated.rst
+msgid ""
+"The matrices X and Y, with the score vectors t_a and u_a between them, the weight vector w_a below"
+" X and the vector c_a below Y. Numbered arrows show one iteration: 1, from u_a through each column"
+" of X to w_a; 2, at w_a; 3, from w_a through each row of X to t_a; 4, from t_a through each column"
+" of Y to c_a; 5, from c_a through each row of Y to u_a."
+msgstr ""
+"As matrizes X e Y, com os vetores de escores t_a e u_a entre elas, o vetor de pesos w_a abaixo de "
+"X e o vetor c_a abaixo de Y. Setas numeradas mostram uma iteração: 1, de u_a, através de cada "
+"coluna de X, até w_a; 2, em w_a; 3, de w_a, através de cada linha de X, até t_a; 4, de t_a, "
+"através de cada coluna de Y, até c_a; 5, de c_a, através de cada linha de Y, até u_a."
+
+#: latent-variable-modelling/projection-to-latent-structures/how-the-pls-model-is-calculated.rst
+msgid ""
+"The algorithm starts by selecting a column from :math:`\\mathbf{Y}_a` as our initial estimate for "
+":math:`\\mathbf{u}_a`. The :math:`\\mathbf{X}_a` and  :math:`\\mathbf{Y}_a` matrices are just the "
+"preprocessed version of the raw data when :math:`a=1`."
+msgstr ""
+"O algoritmo começa com a seleção de uma coluna de :math:`\\mathbf{Y}_a` como estimativa inicial de"
+" :math:`\\mathbf{u}_a`. As matrizes :math:`\\mathbf{X}_a` e :math:`\\mathbf{Y}_a` são simplesmente"
+" a versão pré-processada dos dados brutos quando :math:`a=1`."
+
+#: latent-variable-modelling/projection-to-latent-structures/how-the-pls-model-is-calculated.rst
+msgid "**Arrow 1**"
+msgstr "**Seta 1**"
+
+#: latent-variable-modelling/projection-to-latent-structures/how-the-pls-model-is-calculated.rst
+msgid ""
+"Perform |K| regressions, regressing each column from :math:`\\mathbf{X}_a` onto the vector "
+":math:`\\mathbf{u}_a`. The slope coefficients from the regressions are stored as the entries in "
+":math:`\\mathbf{w}_a`. Columns in :math:`\\mathbf{X}_a` which are strongly correlated with "
+":math:`\\mathbf{u}_a` will have large weights in :math:`\\mathbf{w}_a`, while unrelated columns "
+"will have small, close to zero, weights. We can perform these regression in one go:"
+msgstr ""
+"Realizar |K| regressões, fazendo a regressão de cada coluna de :math:`\\mathbf{X}_a` sobre o vetor"
+" :math:`\\mathbf{u}_a`. Os coeficientes de inclinação das regressões são armazenados como os "
+"elementos de :math:`\\mathbf{w}_a`. As colunas de :math:`\\mathbf{X}_a` fortemente correlacionadas"
+" com :math:`\\mathbf{u}_a` terão pesos grandes em :math:`\\mathbf{w}_a`, enquanto as colunas não "
+"relacionadas terão pesos pequenos, próximos de zero. Podemos realizar essas regressões de uma só "
+"vez:"
+
+#: latent-variable-modelling/projection-to-latent-structures/how-the-pls-model-is-calculated.rst
+msgid "**Step 2**"
+msgstr "**Etapa 2**"
+
+#: latent-variable-modelling/projection-to-latent-structures/how-the-pls-model-is-calculated.rst
+msgid ""
+"Normalize the weight vector to unit length: :math:`\\mathbf{w}_a = "
+"\\dfrac{\\mathbf{w}_a}{\\sqrt{\\mathbf{w}'_a \\mathbf{w}_a}}`."
+msgstr ""
+"Normalizar o vetor de pesos para que tenha comprimento unitário: :math:`\\mathbf{w}_a = "
+"\\dfrac{\\mathbf{w}_a}{\\sqrt{\\mathbf{w}'_a \\mathbf{w}_a}}`."
+
+#: latent-variable-modelling/projection-to-latent-structures/how-the-pls-model-is-calculated.rst
+msgid "**Arrow 3**"
+msgstr "**Seta 3**"
+
+#: latent-variable-modelling/projection-to-latent-structures/how-the-pls-model-is-calculated.rst
+msgid ""
+"Regress every row in :math:`\\mathbf{X}_a` onto the weight vector. The slope coefficients are "
+"stored as entries in :math:`\\mathbf{t}_a`. This means that rows in :math:`\\mathbf{X}_a` that "
+"have a similar pattern to that described by the weight vector will have large values in "
+":math:`\\mathbf{t}_a`. Observations that are totally different to :math:`\\mathbf{w}_a` will have "
+"near-zero score values. These :math:`N` regressions can be performed in one go:"
+msgstr ""
+"Fazer a regressão de cada linha de :math:`\\mathbf{X}_a` sobre o vetor de pesos. Os coeficientes "
+"de inclinação são armazenados como os elementos de :math:`\\mathbf{t}_a`. Isso significa que as "
+"linhas de :math:`\\mathbf{X}_a` com um padrão semelhante ao descrito pelo vetor de pesos terão "
+"valores grandes em :math:`\\mathbf{t}_a`. As observações totalmente diferentes de "
+":math:`\\mathbf{w}_a` terão valores de escore próximos de zero. Essas :math:`N` regressões podem "
+"ser realizadas de uma só vez:"
+
+#: latent-variable-modelling/projection-to-latent-structures/how-the-pls-model-is-calculated.rst
+msgid "**Arrow 4**"
+msgstr "**Seta 4**"
+
+#: latent-variable-modelling/projection-to-latent-structures/how-the-pls-model-is-calculated.rst
+msgid ""
+"Next, regress every column in :math:`\\mathbf{Y}_a` onto this score vector, :math:`\\mathbf{t}_a`."
+" The slope coefficients are stored in :math:`\\mathbf{c}_a`. We can calculate all |M| slope "
+"coefficients:"
+msgstr ""
+"Em seguida, fazer a regressão de cada coluna de :math:`\\mathbf{Y}_a` sobre esse vetor de escores,"
+" :math:`\\mathbf{t}_a`. Os coeficientes de inclinação são armazenados em :math:`\\mathbf{c}_a`. "
+"Podemos calcular todos os |M| coeficientes de inclinação:"
+
+#: latent-variable-modelling/projection-to-latent-structures/how-the-pls-model-is-calculated.rst
+msgid "**Arrow 5**"
+msgstr "**Seta 5**"
+
+#: latent-variable-modelling/projection-to-latent-structures/how-the-pls-model-is-calculated.rst
+msgid ""
+"Finally, regress each of the :math:`N` rows in :math:`\\mathbf{Y}_a` onto this loading vector, "
+":math:`\\mathbf{c}_a`. Observations in :math:`\\mathbf{Y}_a` that are strongly related to "
+":math:`\\mathbf{c}_a` will have large positive or negative slope coefficients in vector "
+":math:`\\mathbf{u}_a`:"
+msgstr ""
+"Por fim, fazer a regressão de cada uma das :math:`N` linhas de :math:`\\mathbf{Y}_a` sobre esse "
+"vetor de cargas, :math:`\\mathbf{c}_a`. As observações de :math:`\\mathbf{Y}_a` fortemente "
+"relacionadas com :math:`\\mathbf{c}_a` terão coeficientes de inclinação grandes, positivos ou "
+"negativos, no vetor :math:`\\mathbf{u}_a`:"
+
+#: latent-variable-modelling/projection-to-latent-structures/how-the-pls-model-is-calculated.rst
+msgid ""
+"This is one round of the NIPALS algorithm. We iterate through these 4 arrow steps until the "
+":math:`\\mathbf{u}_a` vector does not change much. On convergence, we store these 4 vectors: "
+":math:`\\mathbf{w}_a, \\mathbf{t}_a, \\mathbf{c}_a`, and :math:`\\mathbf{u}_a`, which jointly "
+"define the :math:`a^{\\text{th}}` component."
+msgstr ""
+"Essa é uma rodada do algoritmo NIPALS. Iteramos por essas 4 etapas marcadas com setas até que o "
+"vetor :math:`\\mathbf{u}_a` não mude muito. Após a convergência, armazenamos estes 4 vetores: "
+":math:`\\mathbf{w}_a, \\mathbf{t}_a, \\mathbf{c}_a` e :math:`\\mathbf{u}_a`, que juntos definem o "
+":math:`a^{\\text{th}}` componente."
+
+#: latent-variable-modelling/projection-to-latent-structures/how-the-pls-model-is-calculated.rst
+msgid ""
+"Then we deflate. Deflation removes variability already explained from :math:`\\mathbf{X}_a` and "
+":math:`\\mathbf{Y}_a`. Deflation proceeds as follows:"
+msgstr ""
+"Em seguida, aplicamos a deflação. A deflação remove de :math:`\\mathbf{X}_a` e "
+":math:`\\mathbf{Y}_a` a variabilidade já explicada. Ela é feita da seguinte forma:"
+
+#: latent-variable-modelling/projection-to-latent-structures/how-the-pls-model-is-calculated.rst
+msgid "**Step 1: Calculate a loadings vector for the X space**"
+msgstr "**Etapa 1: Calcular um vetor de cargas para o espaço X**"
+
+#: latent-variable-modelling/projection-to-latent-structures/how-the-pls-model-is-calculated.rst
+msgid ""
+"We calculate the loadings for the |X| space, called :math:`\\mathbf{p}_a`, using the |X|-space "
+"scores: :math:`\\mathbf{p}_a = \\dfrac{1}{\\mathbf{t}'_a\\mathbf{t}_a} \\cdot "
+"\\mathbf{X}'_a\\mathbf{t}_a`. This loading vector contains the regression slope of every column in"
+" :math:`\\mathbf{X}_a` onto the scores, :math:`\\mathbf{t}_a`. In this regression the |x|-variable"
+" is the score vector, and the |y| variable is the column from :math:`\\mathbf{X}_a`. If we want to"
+" use this regression model in the usual least squares way, we would need a score vector (our "
+"|x|-variable) and predict the column from :math:`\\mathbf{X}_a` as our |y|-variable."
+msgstr ""
+"Calculamos as cargas (*loadings*) do espaço |X|, chamadas :math:`\\mathbf{p}_a`, usando os escores"
+" do espaço |X|: :math:`\\mathbf{p}_a = \\dfrac{1}{\\mathbf{t}'_a\\mathbf{t}_a} \\cdot "
+"\\mathbf{X}'_a\\mathbf{t}_a`. Esse vetor de cargas contém a inclinação da regressão de cada coluna"
+" de :math:`\\mathbf{X}_a` sobre os escores, :math:`\\mathbf{t}_a`. Nessa regressão, a variável |x|"
+" é o vetor de escores, e a variável |y| é a coluna de :math:`\\mathbf{X}_a`. Se quisermos usar "
+"esse modelo de regressão da maneira habitual dos mínimos quadrados, precisamos de um vetor de "
+"escores (a nossa variável |x|) e fazemos a predição da coluna de :math:`\\mathbf{X}_a` como a "
+"nossa variável |y|."
+
+#: latent-variable-modelling/projection-to-latent-structures/how-the-pls-model-is-calculated.rst
+msgid ""
+"If this is your first time reading through this section, you should probably skip ahead to the "
+"next step in deflation."
+msgstr ""
+"Se esta é a primeira vez que você lê esta seção, é melhor passar direto para a próxima etapa da "
+"deflação."
+
+#: latent-variable-modelling/projection-to-latent-structures/how-the-pls-model-is-calculated.rst
+msgid ""
+"Because it is a regression, it means that if we have a vector of scores, :math:`\\mathbf{t}_a`, in"
+" the future, we can predict each column in :math:`\\mathbf{X}_a` using the corresponding slope "
+"coefficient in :math:`\\mathbf{p}_a`. So for the :math:`k^\\text{th}` column, our prediction of "
+"column :math:`\\mathbf{X}_k` is the product of the slope coefficient, :math:`p_{k,a}`, and the "
+"score vector, :math:`\\mathbf{t}_a`. Or, we can simply predict the entire matrix in one operation:"
+" :math:`\\widehat{\\mathbf{X}} = \\mathbf{t}_a\\mathbf{p}'_a`."
+msgstr ""
+"Por se tratar de uma regressão, se no futuro tivermos um vetor de escores, :math:`\\mathbf{t}_a`, "
+"poderemos predizer cada coluna de :math:`\\mathbf{X}_a` usando o coeficiente de inclinação "
+"correspondente em :math:`\\mathbf{p}_a`. Assim, para a :math:`k^\\text{th}` coluna, a nossa "
+"predição da coluna :math:`\\mathbf{X}_k` é o produto do coeficiente de inclinação, "
+":math:`p_{k,a}`, pelo vetor de escores, :math:`\\mathbf{t}_a`. Ou podemos simplesmente predizer a "
+"matriz inteira em uma única operação: :math:`\\widehat{\\mathbf{X}} = "
+"\\mathbf{t}_a\\mathbf{p}'_a`."
+
+#: latent-variable-modelling/projection-to-latent-structures/how-the-pls-model-is-calculated.rst
+msgid ""
+"Notice that the loading vector :math:`\\mathbf{p}_a` was calculated *after* convergence of the "
+"4-arrow steps. In other words, these regression coefficients in :math:`\\mathbf{p}_a` do not take "
+"part in finding the direction :math:`\\mathbf{w}_a`; the model needs them to deflate "
+":math:`\\mathbf{X}_a` and to predict the values in the |X|-space from the scores. But why can't we"
+" use the :math:`\\mathbf{w}_a` vectors to predict the :math:`\\mathbf{X}_a` matrix?  Because after"
+" all, in arrow step 1 we were regressing columns of :math:`\\mathbf{X}_a` onto "
+":math:`\\mathbf{u}_a` in order to calculate regression coefficients :math:`\\mathbf{w}_a`. That "
+"would imply that a good prediction of :math:`\\mathbf{X}_a` would be "
+":math:`\\widehat{\\mathbf{X}}_a = \\mathbf{u}_a \\mathbf{w}'_a`."
+msgstr ""
+"Observe que o vetor de cargas :math:`\\mathbf{p}_a` foi calculado *depois* da convergência das 4 "
+"etapas marcadas com setas. Em outras palavras, esses coeficientes de regressão em "
+":math:`\\mathbf{p}_a` não participam da busca da direção :math:`\\mathbf{w}_a`; o modelo precisa "
+"deles para aplicar a deflação a :math:`\\mathbf{X}_a` e para predizer os valores do espaço |X| a "
+"partir dos escores. Mas por que não podemos usar os vetores :math:`\\mathbf{w}_a` para predizer a "
+"matriz :math:`\\mathbf{X}_a`? Afinal, na etapa da seta 1, fazíamos a regressão das colunas de "
+":math:`\\mathbf{X}_a` sobre :math:`\\mathbf{u}_a` para calcular os coeficientes de regressão "
+":math:`\\mathbf{w}_a`. Isso implicaria que uma boa predição de :math:`\\mathbf{X}_a` seria "
+":math:`\\widehat{\\mathbf{X}}_a = \\mathbf{u}_a \\mathbf{w}'_a`."
+
+#: latent-variable-modelling/projection-to-latent-structures/how-the-pls-model-is-calculated.rst
+msgid ""
+"That would require us to know the scores :math:`\\mathbf{u}_a`. How can we calculate these?  We "
+"get them from :math:`\\mathbf{u}_a = \\dfrac{1}{\\mathbf{c}'_a\\mathbf{c}_a} \\cdot "
+"\\mathbf{Y}_a\\mathbf{c}_a`. And there's the problem: the values in :math:`\\mathbf{Y}_a` are not "
+"available when the PLS model is being used in the future, on new data. In the future we will only "
+"have the new values of :math:`\\mathbf{X}`. This is why we would rather predict "
+":math:`\\mathbf{X}_a` using the :math:`\\mathbf{t}_a` scores, since those "
+":math:`\\mathbf{t}`-scores are available in the future when we apply the model to new data."
+msgstr ""
+"Isso exigiria conhecer os escores :math:`\\mathbf{u}_a`. Como podemos calculá-los? Nós os obtemos "
+"com :math:`\\mathbf{u}_a = \\dfrac{1}{\\mathbf{c}'_a\\mathbf{c}_a} \\cdot "
+"\\mathbf{Y}_a\\mathbf{c}_a`. E aí está o problema: os valores de :math:`\\mathbf{Y}_a` não estão "
+"disponíveis quando o modelo de PLS é usado no futuro, com dados novos. No futuro, teremos apenas "
+"os novos valores de :math:`\\mathbf{X}`. É por isso que preferimos predizer :math:`\\mathbf{X}_a` "
+"com os escores :math:`\\mathbf{t}_a`, pois esses escores :math:`\\mathbf{t}` estarão disponíveis "
+"no futuro, quando aplicarmos o modelo a dados novos."
+
+#: latent-variable-modelling/projection-to-latent-structures/how-the-pls-model-is-calculated.rst
+msgid ""
+"This whole discussion might also leave you asking why we even bother to have predictions of the "
+":math:`\\mathbf{X}`. We do this primarily to ensure orthogonality among the |t|-scores, by "
+"removing everything from :math:`\\mathbf{X}_a` that those scores explain (see the next deflation "
+"step)."
+msgstr ""
+"Toda essa discussão também pode levar você a perguntar por que é necessário fazer predições de "
+":math:`\\mathbf{X}`. Fazemos isso principalmente para garantir a ortogonalidade entre os escores "
+"|t|, removendo de :math:`\\mathbf{X}_a` tudo o que esses escores explicam (veja a próxima etapa da"
+" deflação)."
+
+#: latent-variable-modelling/projection-to-latent-structures/how-the-pls-model-is-calculated.rst
+msgid ""
+"These predictions of :math:`\\widehat{\\mathbf{X}}` are also used to calculate the squared "
+"prediction error, a very important consistency check when using the PLS model on new data."
+msgstr ""
+"Essas predições de :math:`\\widehat{\\mathbf{X}}` também são usadas para calcular o erro "
+"quadrático de predição, uma verificação de consistência muito importante quando se usa o modelo de"
+" PLS com dados novos."
+
+#: latent-variable-modelling/projection-to-latent-structures/how-the-pls-model-is-calculated.rst
+msgid "**Step 2: Remove the predicted variability from X and Y**"
+msgstr "**Etapa 2: Remover de X e Y a variabilidade predita**"
+
+#: latent-variable-modelling/projection-to-latent-structures/how-the-pls-model-is-calculated.rst
+msgid ""
+"Using the loadings, :math:`\\mathbf{p}_a` just calculated above, we remove from "
+":math:`\\mathbf{X}_a` the best prediction of :math:`\\mathbf{X}_a`, in other words, remove "
+"everything we can explain about it."
+msgstr ""
+"Usando as cargas :math:`\\mathbf{p}_a` que acabamos de calcular, removemos de "
+":math:`\\mathbf{X}_a` a melhor predição de :math:`\\mathbf{X}_a`; em outras palavras, removemos "
+"tudo o que podemos explicar sobre ela."
+
+#: latent-variable-modelling/projection-to-latent-structures/how-the-pls-model-is-calculated.rst
+msgid ""
+"For the first component, the :math:`\\mathbf{X}_{a=1}` matrix contains the preprocessed raw "
+"|X|-data. By convention, :math:`\\mathbf{E}_{a=0}` is the residual matrix *before*  fitting the "
+"first component and is just the same matrix as :math:`\\mathbf{X}_{a=1}`, i.e. the data used to "
+"fit the first component."
+msgstr ""
+"Para o primeiro componente, a matriz :math:`\\mathbf{X}_{a=1}` contém os dados brutos pré-"
+"processados de |X|. Por convenção, :math:`\\mathbf{E}_{a=0}` é a matriz de resíduos *antes* do "
+"ajuste do primeiro componente e é simplesmente a mesma matriz que :math:`\\mathbf{X}_{a=1}`, ou "
+"seja, os dados usados para ajustar o primeiro componente."
+
+#: latent-variable-modelling/projection-to-latent-structures/how-the-pls-model-is-calculated.rst
+msgid "We also remove any variance explained from :math:`\\mathbf{Y}_a`:"
+msgstr "Também removemos de :math:`\\mathbf{Y}_a` toda a variância explicada:"
+
+#: latent-variable-modelling/projection-to-latent-structures/how-the-pls-model-is-calculated.rst
+msgid ""
+"For the first component, the :math:`\\mathbf{Y}_{a=1}` matrix contains the preprocessed raw data. "
+"By convention, :math:`\\mathbf{F}_{a=0}` is the residual matrix *before*  fitting the first "
+"component and is just the same matrix as :math:`\\mathbf{Y}_{a=1}`."
+msgstr ""
+"Para o primeiro componente, a matriz :math:`\\mathbf{Y}_{a=1}` contém os dados brutos pré-"
+"processados. Por convenção, :math:`\\mathbf{F}_{a=0}` é a matriz de resíduos *antes* do ajuste do "
+"primeiro componente e é simplesmente a mesma matriz que :math:`\\mathbf{Y}_{a=1}`."
+
+#: latent-variable-modelling/projection-to-latent-structures/how-the-pls-model-is-calculated.rst
+msgid ""
+"Notice how in both deflation steps we only use the scores, :math:`\\mathbf{t}_a`, to deflate. The "
+"scores, :math:`\\mathbf{u}_a`, are not used for the reason described above: when applying the PLS "
+"model to new data in the future, we won't have the actual |y|-values, which means we also don't "
+"know the :math:`\\mathbf{u}_a` values."
+msgstr ""
+"Observe que, nas duas etapas da deflação, usamos apenas os escores :math:`\\mathbf{t}_a`. Os "
+"escores :math:`\\mathbf{u}_a` não são usados pelo motivo descrito acima: ao aplicar o modelo de "
+"PLS a dados novos no futuro, não teremos os valores reais de |y|, o que significa que também não "
+"conheceremos os valores de :math:`\\mathbf{u}_a`."
+
+#: latent-variable-modelling/projection-to-latent-structures/how-the-pls-model-is-calculated.rst
+msgid ""
+"The algorithm repeats all over again using the deflated matrices for the subsequent components."
+msgstr ""
+"O algoritmo se repete desde o início para os componentes seguintes, com as matrizes obtidas após a"
+" deflação."
+
+#: latent-variable-modelling/projection-to-latent-structures/how-the-pls-model-is-calculated.rst
+msgid "What is the difference between |W| and |R|?"
+msgstr "Qual é a diferença entre |W| e |R|?"
+
+#: latent-variable-modelling/projection-to-latent-structures/how-the-pls-model-is-calculated.rst
+msgid ""
+"After reading about the :ref:`NIPALS algorithm for PLS <LVM_PLS_calculation>` you should be aware "
+"that we deflate the |X| matrix after every component is extracted. This means that "
+":math:`\\mathbf{w}_1` are the weights that best predict the :math:`\\mathbf{t}_1` score values, "
+"our summary of the data in :math:`\\mathbf{X}_{a=1}` (the preprocessed raw data). Mathematically "
+"we can write the following:"
+msgstr ""
+"Depois de ler sobre o :ref:`algoritmo NIPALS para a PLS <LVM_PLS_calculation>`, você deve ter "
+"percebido que aplicamos a deflação à matriz |X| após a extração de cada componente. Isso significa"
+" que :math:`\\mathbf{w}_1` contém os pesos que melhor predizem os valores de escore "
+":math:`\\mathbf{t}_1`, o nosso resumo dos dados em :math:`\\mathbf{X}_{a=1}` (os dados brutos pré-"
+"processados). Matematicamente, podemos escrever o seguinte:"
+
+#: latent-variable-modelling/projection-to-latent-structures/how-the-pls-model-is-calculated.rst
+msgid ""
+"The problem comes once we deflate. The :math:`\\mathbf{w}_2` vector is calculated from the "
+"deflated matrix :math:`\\mathbf{X}_{a=2}`, so  interpreting these scores is quite a bit harder."
+msgstr ""
+"O problema surge quando aplicamos a deflação. O vetor :math:`\\mathbf{w}_2` é calculado a partir "
+"da matriz após a deflação, :math:`\\mathbf{X}_{a=2}`, portanto interpretar esses escores é bem "
+"mais difícil."
+
+#: latent-variable-modelling/projection-to-latent-structures/how-the-pls-model-is-calculated.rst
+msgid ""
+"The :math:`\\mathbf{w}_2` is not really giving us insight into the relationships between the "
+"score, :math:`\\mathbf{t}_2`, and the data, :math:`\\mathbf{X}`, but rather between the score and "
+"the *deflated* data, :math:`\\mathbf{X}_2`."
+msgstr ""
+"O vetor :math:`\\mathbf{w}_2` na verdade não nos informa sobre as relações entre o escore, "
+":math:`\\mathbf{t}_2`, e os dados, :math:`\\mathbf{X}`, mas sim entre o escore e os dados *após a "
+"deflação*, :math:`\\mathbf{X}_2`."
+
+#: latent-variable-modelling/projection-to-latent-structures/how-the-pls-model-is-calculated.rst
+msgid "Ideally we would like a set of vectors we can interpret directly; something like:"
+msgstr "O ideal seria ter um conjunto de vetores que pudéssemos interpretar diretamente, algo como:"
+
+#: latent-variable-modelling/projection-to-latent-structures/how-the-pls-model-is-calculated.rst
+msgid ""
+"One can show, using repeated substitution, that a matrix |R|, whose columns contain "
+":math:`\\mathbf{r}_a`, can be found from: :math:`\\mathbf{R} = "
+"\\mathbf{W}\\left(\\mathbf{P}'\\mathbf{W}\\right)^{-1}`. The first column, :math:`\\mathbf{r}_1 = "
+"\\mathbf{w}_1`."
+msgstr ""
+"Pode-se mostrar, com substituições repetidas, que uma matriz |R|, cujas colunas contêm "
+":math:`\\mathbf{r}_a`, pode ser obtida com :math:`\\mathbf{R} = "
+"\\mathbf{W}\\left(\\mathbf{P}'\\mathbf{W}\\right)^{-1}`. A primeira coluna é :math:`\\mathbf{r}_1 "
+"= \\mathbf{w}_1`."
+
+#: latent-variable-modelling/projection-to-latent-structures/how-the-pls-model-is-calculated.rst
+msgid ""
+"So our preference is to interpret the |R| weights (often called :math:`\\mathbf{W}^*` in some "
+"literature), rather than the |W| weights when investigating the relationships in a PLS model."
+msgstr ""
+"Portanto, preferimos interpretar os pesos |R| (frequentemente chamados de :math:`\\mathbf{W}^*` em"
+" parte da literatura), em vez dos pesos |W|, ao investigar as relações em um modelo de PLS."

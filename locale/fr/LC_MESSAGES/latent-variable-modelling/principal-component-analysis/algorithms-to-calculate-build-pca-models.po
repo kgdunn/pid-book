@@ -1,0 +1,580 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: latent-variable-modelling/principal-component-analysis/algorithms-to-calculate-build-pca-models.rst
+msgid "Algorithms to calculate (build) PCA models"
+msgstr "Algorithmes pour calculer (construire) des modèles PCA"
+
+#: latent-variable-modelling/principal-component-analysis/algorithms-to-calculate-build-pca-models.rst
+msgid ""
+"The different algorithms used to build a PCA model provide a different insight into the model's "
+"structure and how to interpret it. These algorithms are a reflection of how PCA has been used in "
+"different disciplines: PCA is called by different names in each area."
+msgstr ""
+"Les différents algorithmes utilisés pour construire un modèle PCA éclairent différemment la "
+"structure du modèle et la façon de l'interpréter. Ces algorithmes reflètent la manière dont la PCA"
+" a été utilisée dans différentes disciplines : la PCA porte un nom différent dans chaque domaine."
+
+#: latent-variable-modelling/principal-component-analysis/algorithms-to-calculate-build-pca-models.rst
+msgid "Eigenvalue decomposition"
+msgstr "Décomposition en valeurs propres"
+
+#: latent-variable-modelling/principal-component-analysis/algorithms-to-calculate-build-pca-models.rst
+msgid ""
+"The purpose of this section is not the theoretical details, but rather the interesting "
+"interpretation of the PCA model that we obtain from an eigenvalue decomposition."
+msgstr ""
+"Le but de cette section n'est pas de donner les détails théoriques, mais plutôt l'interprétation "
+"intéressante du modèle PCA que l'on obtient à partir d'une décomposition en valeurs propres."
+
+#: latent-variable-modelling/principal-component-analysis/algorithms-to-calculate-build-pca-models.rst
+msgid ""
+"Recall that the latent variable directions (the loading vectors) were oriented so that the "
+"variance of the scores in that direction were maximal. We can cast this as an optimization "
+"problem. For the first component:"
+msgstr ""
+"Rappelez-vous que les directions des variables latentes (les vecteurs de *loadings*) ont été "
+"orientées de sorte que la variance des scores dans cette direction soit maximale. Nous pouvons "
+"formuler cela comme un problème d'optimisation. Pour la première composante :"
+
+#: latent-variable-modelling/principal-component-analysis/algorithms-to-calculate-build-pca-models.rst
+msgid ""
+"This is equivalent to :math:`\\max \\,\\, \\phi = \\mathbf{p}'_1 \\mathbf{X}' \\mathbf{X} "
+"\\mathbf{p}_1 - \\lambda_1 \\left(\\mathbf{p}'_1 \\mathbf{p}_1 - 1\\right)`, because we can move "
+"the constraint into the objective function with a Lagrange multiplier, :math:`\\lambda_1`."
+msgstr ""
+"Cela équivaut à :math:`\\max \\,\\, \\phi = \\mathbf{p}'_1 \\mathbf{X}' \\mathbf{X} \\mathbf{p}_1 "
+"- \\lambda_1 \\left(\\mathbf{p}'_1 \\mathbf{p}_1 - 1\\right)`, car nous pouvons faire passer la "
+"contrainte dans la fonction objectif à l'aide d'un multiplicateur de Lagrange, :math:`\\lambda_1`."
+
+#: latent-variable-modelling/principal-component-analysis/algorithms-to-calculate-build-pca-models.rst
+msgid ""
+"The maximum value must occur when the partial derivatives with respect to :math:`\\mathbf{p}_1`, "
+"our search variable, are zero:"
+msgstr ""
+"La valeur maximale est nécessairement atteinte lorsque les dérivées partielles par rapport à "
+":math:`\\mathbf{p}_1`, notre variable de recherche, sont nulles :"
+
+#: latent-variable-modelling/principal-component-analysis/algorithms-to-calculate-build-pca-models.rst
+msgid ""
+"which is just the eigenvalue equation, indicating that :math:`\\mathbf{p}_1` is the eigenvector of"
+" :math:`\\mathbf{X}' \\mathbf{X}` and :math:`\\lambda_1` is the eigenvalue. One can show that "
+":math:`\\lambda_1 = \\mathbf{t}'_1 \\mathbf{t}_1`, which is proportional to the variance of the "
+"first component. Every eigenvector of :math:`\\mathbf{X}' \\mathbf{X}` satisfies this equation, "
+"and at each of them :math:`\\phi` equals its eigenvalue, so the maximum is at the eigenvector with"
+" the largest eigenvalue."
+msgstr ""
+"ce qui est simplement l'équation aux valeurs propres, et indique que :math:`\\mathbf{p}_1` est le "
+"vecteur propre de :math:`\\mathbf{X}' \\mathbf{X}` et que :math:`\\lambda_1` est la valeur propre."
+" On peut montrer que :math:`\\lambda_1 = \\mathbf{t}'_1 \\mathbf{t}_1`, qui est proportionnel à la"
+" variance de la première composante. Tous les vecteurs propres de :math:`\\mathbf{X}' \\mathbf{X}`"
+" vérifient cette équation, et pour chacun d'eux :math:`\\phi` est égal à sa valeur propre ; le "
+"maximum se trouve donc au vecteur propre qui a la plus grande valeur propre."
+
+#: latent-variable-modelling/principal-component-analysis/algorithms-to-calculate-build-pca-models.rst
+msgid ""
+"In a similar manner we can calculate the second eigenvalue, but this time we add the additional "
+"constraint that :math:`\\mathbf{p}_1 \\perp \\mathbf{p}_2`, which brings a second Lagrange "
+"multiplier. Writing out this objective function and taking partial derivatives leads to showing "
+"that :math:`\\mathbf{X}' \\mathbf{X}\\mathbf{p}_2 = \\lambda_2 \\mathbf{p}_2`."
+msgstr ""
+"Nous pouvons calculer de façon similaire la deuxième valeur propre, mais en ajoutant cette fois la"
+" contrainte supplémentaire :math:`\\mathbf{p}_1 \\perp \\mathbf{p}_2`, qui introduit un deuxième "
+"multiplicateur de Lagrange. En écrivant cette fonction objectif et en prenant les dérivées "
+"partielles, on montre que :math:`\\mathbf{X}' \\mathbf{X}\\mathbf{p}_2 = \\lambda_2 "
+"\\mathbf{p}_2`."
+
+#: latent-variable-modelling/principal-component-analysis/algorithms-to-calculate-build-pca-models.rst
+msgid "From this we learn that:"
+msgstr "Nous en tirons les enseignements suivants :"
+
+#: latent-variable-modelling/principal-component-analysis/algorithms-to-calculate-build-pca-models.rst
+msgid "The loadings are the eigenvectors of :math:`\\mathbf{X}'\\mathbf{X}`."
+msgstr "Les *loadings* sont les vecteurs propres de :math:`\\mathbf{X}'\\mathbf{X}`."
+
+#: latent-variable-modelling/principal-component-analysis/algorithms-to-calculate-build-pca-models.rst
+msgid ""
+"Sorting the eigenvalues in order from largest to smallest gives the order of the corresponding "
+"eigenvectors, the loadings."
+msgstr ""
+"Le classement des valeurs propres de la plus grande à la plus petite donne l'ordre des vecteurs "
+"propres correspondants, les *loadings*."
+
+#: latent-variable-modelling/principal-component-analysis/algorithms-to-calculate-build-pca-models.rst
+msgid ""
+"We know from the theory of eigenvalues that, because :math:`\\mathbf{X}'\\mathbf{X}` is symmetric,"
+" eigenvectors that belong to distinct eigenvalues are orthogonal, which is a stronger property "
+"than linear independence."
+msgstr ""
+"La théorie des valeurs propres nous dit que, puisque :math:`\\mathbf{X}'\\mathbf{X}` est "
+"symétrique, les vecteurs propres associés à des valeurs propres distinctes sont orthogonaux, ce "
+"qui est une propriété plus forte que l'indépendance linéaire."
+
+#: latent-variable-modelling/principal-component-analysis/algorithms-to-calculate-build-pca-models.rst
+msgid ""
+"We also know the eigenvalues of :math:`\\mathbf{X}'\\mathbf{X}` must be real values and non-"
+"negative (zero when columns are exactly collinear, or when :math:`K > N-1` for mean-centered "
+"data); this matches with the interpretation that the eigenvalues are proportional to the variance "
+"of each score vector."
+msgstr ""
+"Nous savons aussi que les valeurs propres de :math:`\\mathbf{X}'\\mathbf{X}` sont nécessairement "
+"réelles et non négatives (nulles lorsque des colonnes sont exactement colinéaires, ou lorsque "
+":math:`K > N-1` pour des données centrées sur la moyenne) ; cela concorde avec l'interprétation "
+"selon laquelle les valeurs propres sont proportionnelles à la variance de chaque vecteur de "
+"scores."
+
+#: latent-variable-modelling/principal-component-analysis/algorithms-to-calculate-build-pca-models.rst
+msgid ""
+"Also, the sum of the eigenvalues must add up to the sum of the diagonal entries of "
+":math:`\\mathbf{X}'\\mathbf{X}`, which represents the total variance of the :math:`\\mathbf{X}` "
+"matrix, if all eigenvectors are extracted. So plotting the eigenvalues is equivalent to showing "
+"the proportion of variance explained in :math:`\\mathbf{X}` by each component. This is not "
+"necessarily a good way to judge the number of components to use, but it is a rough guide: use a "
+"Pareto plot of the eigenvalues (though in the context of eigenvalue problems, this plot is called "
+"a :index:`scree plot`)."
+msgstr ""
+"De plus, la somme des valeurs propres est nécessairement égale à la somme des éléments diagonaux "
+"de :math:`\\mathbf{X}'\\mathbf{X}`, qui représente la variance totale de la matrice "
+":math:`\\mathbf{X}`, si tous les vecteurs propres sont extraits. Tracer les valeurs propres "
+"revient donc à montrer la proportion de la variance de :math:`\\mathbf{X}` expliquée par chaque "
+"composante. Ce n'est pas forcément une bonne façon de juger du nombre de composantes à utiliser, "
+"mais c'est un guide approximatif : utilisez un diagramme de Pareto des valeurs propres (bien que, "
+"dans le contexte des problèmes aux valeurs propres, ce graphique s'appelle un :index:`éboulis des "
+"valeurs propres <scree plot>`, *scree plot* en anglais)."
+
+#: latent-variable-modelling/principal-component-analysis/algorithms-to-calculate-build-pca-models.rst
+msgid "Scree plot: variance explained by each of the first ten components"
+msgstr "Éboulis des valeurs propres : variance expliquée par chacune des dix premières composantes"
+
+#: latent-variable-modelling/principal-component-analysis/algorithms-to-calculate-build-pca-models.rst
+msgid "The general approach to using the eigenvalue decomposition would be:"
+msgstr "La démarche générale pour utiliser la décomposition en valeurs propres serait la suivante :"
+
+#: latent-variable-modelling/principal-component-analysis/algorithms-to-calculate-build-pca-models.rst
+msgid ""
+"Preprocess the raw data, particularly centering and scaling, to create a matrix "
+":math:`\\mathbf{X}`."
+msgstr ""
+"Prétraiter les données brutes, en particulier par centrage et mise à l'échelle, pour créer une "
+"matrice :math:`\\mathbf{X}`."
+
+#: latent-variable-modelling/principal-component-analysis/algorithms-to-calculate-build-pca-models.rst
+msgid ""
+"Calculate :math:`\\mathbf{X}'\\mathbf{X}/(N-1)`: the correlation matrix when the columns of "
+":math:`\\mathbf{X}` are centered and scaled to unit variance, the covariance matrix when they are "
+"only centered. Its eigenvectors are those of :math:`\\mathbf{X}'\\mathbf{X}`, and each eigenvalue "
+"is the variance of a score vector."
+msgstr ""
+"Calculer :math:`\\mathbf{X}'\\mathbf{X}/(N-1)`\\  : c'est la matrice de corrélation lorsque les "
+"colonnes de :math:`\\mathbf{X}` sont centrées et mises à l'échelle à variance unitaire, et la "
+"matrice de covariance lorsqu'elles sont seulement centrées. Ses vecteurs propres sont ceux de "
+":math:`\\mathbf{X}'\\mathbf{X}`, et chaque valeur propre est la variance d'un vecteur de scores."
+
+#: latent-variable-modelling/principal-component-analysis/algorithms-to-calculate-build-pca-models.rst
+msgid ""
+"Calculate the eigenvectors and eigenvalues of this square matrix and sort the results from largest"
+" to smallest eigenvalue."
+msgstr ""
+"Calculer les vecteurs propres et les valeurs propres de cette matrice carrée et classer les "
+"résultats de la plus grande à la plus petite valeur propre."
+
+#: latent-variable-modelling/principal-component-analysis/algorithms-to-calculate-build-pca-models.rst
+msgid ""
+"A rough guide is to retain only the first :math:`A` eigenvectors (loadings), using a Scree plot of"
+" the eigenvalues as a guide. Alternative methods to determine the number of components are "
+"described in the :ref:`section on cross-validation <LVM_number_of_components>`."
+msgstr ""
+"Une règle approximative consiste à ne conserver que les :math:`A` premiers vecteurs propres "
+"(*loadings*), en se guidant sur un éboulis des valeurs propres. D'autres méthodes pour déterminer "
+"le nombre de composantes sont décrites dans la :ref:`section sur la validation croisée "
+"<LVM_number_of_components>`."
+
+#: latent-variable-modelling/principal-component-analysis/algorithms-to-calculate-build-pca-models.rst
+msgid ""
+"However, we should note that a full eigenvalue decomposition calculates all eigenvectors "
+"(loadings), even though only the first few will be used; truncated variants of the algorithm "
+"return only the first few. The maximum number of components possible is :math:`A_\\text{max} = "
+"\\min(N-1, K)` for mean-centered data. Also, the default eigenvalue algorithms in software "
+"packages cannot handle missing data."
+msgstr ""
+"Il faut toutefois noter qu'une décomposition complète en valeurs propres calcule tous les vecteurs"
+" propres (*loadings*), même si seuls les premiers sont utilisés ; les variantes tronquées de "
+"l'algorithme ne renvoient que les premiers. Le nombre maximal de composantes possibles est "
+":math:`A_\\text{max} = \\min(N-1, K)` pour des données centrées sur la moyenne. En outre, les "
+"algorithmes de valeurs propres utilisés par défaut dans les logiciels ne peuvent pas traiter les "
+"données manquantes."
+
+#: latent-variable-modelling/principal-component-analysis/algorithms-to-calculate-build-pca-models.rst
+msgid "Singular value decomposition"
+msgstr "Décomposition en valeurs singulières"
+
+#: latent-variable-modelling/principal-component-analysis/algorithms-to-calculate-build-pca-models.rst
+msgid ""
+"The singular value decomposition (SVD), in general, decomposes a given matrix |X| into three other"
+" matrices:"
+msgstr ""
+"La décomposition en valeurs singulières (SVD) décompose, de façon générale, une matrice donnée |X|"
+" en trois autres matrices :"
+
+#: latent-variable-modelling/principal-component-analysis/algorithms-to-calculate-build-pca-models.rst
+msgid ""
+"Matrices :math:`\\mathbf{U}` and :math:`\\mathbf{V}` are orthonormal (each column has unit length "
+"and each column is orthogonal to the others), while :math:`\\mathbf{\\Sigma}` is a diagonal "
+"matrix. The relationship to principal component analysis is that:"
+msgstr ""
+"Les matrices :math:`\\mathbf{U}` et :math:`\\mathbf{V}` sont orthonormales (chaque colonne est de "
+"longueur unité et orthogonale aux autres), tandis que :math:`\\mathbf{\\Sigma}` est une matrice "
+"diagonale. Le lien avec l'analyse en composantes principales est le suivant :"
+
+#: latent-variable-modelling/principal-component-analysis/algorithms-to-calculate-build-pca-models.rst
+msgid ""
+"where matrix :math:`\\mathbf{P}` is also orthonormal. So taking the SVD on our preprocessed matrix"
+" |X| allows us to get the PCA model by setting :math:`\\mathbf{P} = \\mathbf{V}`, and "
+":math:`\\mathbf{T} = \\mathbf{U} \\mathbf{\\Sigma}`. The squares of the diagonal terms in "
+":math:`\\mathbf{\\Sigma}` are the eigenvalues, and so give the variance of each principal "
+"component: :math:`\\sigma_a^2 = \\lambda_a = \\mathbf{t}'_a\\mathbf{t}_a = (N-1)\\,s_a^2`, where "
+":math:`s_a^2` is the variance of the :math:`a^\\text{th}` score. They can be plotted as a scree "
+"plot, as was done for the :ref:`eigenvalue decomposition <LVM-eigenvalue-decomposition>`."
+msgstr ""
+"où la matrice :math:`\\mathbf{P}` est aussi orthonormale. La SVD de notre matrice prétraitée |X| "
+"permet donc d'obtenir le modèle PCA en posant :math:`\\mathbf{P} = \\mathbf{V}` et "
+":math:`\\mathbf{T} = \\mathbf{U} \\mathbf{\\Sigma}`. Les carrés des termes diagonaux de "
+":math:`\\mathbf{\\Sigma}` sont les valeurs propres et donnent donc la variance de chaque "
+"composante principale : :math:`\\sigma_a^2 = \\lambda_a = \\mathbf{t}'_a\\mathbf{t}_a = "
+"(N-1)\\,s_a^2`, où :math:`s_a^2` est la variance du score :math:`a^\\text{th}`. On peut les "
+"représenter par un éboulis, comme on l'a fait pour la :ref:`décomposition en valeurs propres <LVM-"
+"eigenvalue-decomposition>`."
+
+#: latent-variable-modelling/principal-component-analysis/algorithms-to-calculate-build-pca-models.rst
+msgid ""
+"Like the eigenvalue method, a full SVD calculates all principal components possible, "
+":math:`A=\\min(N-1, K)` for mean-centered data (truncated variants return only the first few), and"
+" also cannot handle missing data by default."
+msgstr ""
+"Comme la méthode des valeurs propres, une SVD complète calcule toutes les composantes principales "
+"possibles, :math:`A=\\min(N-1, K)` pour des données centrées sur la moyenne (les variantes "
+"tronquées ne renvoient que les premières), et ne peut pas non plus traiter par défaut les données "
+"manquantes."
+
+#: latent-variable-modelling/principal-component-analysis/algorithms-to-calculate-build-pca-models.rst
+msgid "Non-linear iterative partial least-squares (NIPALS)"
+msgstr "Moindres carrés partiels itératifs non linéaires (NIPALS)"
+
+#: latent-variable-modelling/principal-component-analysis/algorithms-to-calculate-build-pca-models.rst
+msgid ""
+"The non-linear iterative partial least squares (NIPALS) algorithm is a sequential method of "
+"computing the principal components. The calculation may be terminated early, when the user deems "
+"that enough components have been computed. Chemometrics software commonly uses the NIPALS "
+"algorithm as it has two main advantages: it handles missing data and calculates the components "
+"sequentially. General-purpose software uses the SVD when the data are complete."
+msgstr ""
+"L'algorithme des moindres carrés partiels itératifs non linéaires (NIPALS, de l'anglais *non-"
+"linear iterative partial least squares*) est une méthode séquentielle de calcul des composantes "
+"principales. Le calcul peut être arrêté plus tôt, lorsque l'utilisateur estime que suffisamment de"
+" composantes ont été calculées. Les logiciels de chimiométrie utilisent couramment l'algorithme "
+"NIPALS, car il a deux avantages principaux : il traite les données manquantes et calcule les "
+"composantes l'une après l'autre. Les logiciels généralistes utilisent la SVD lorsque les données "
+"sont complètes."
+
+#: latent-variable-modelling/principal-component-analysis/algorithms-to-calculate-build-pca-models.rst
+msgid ""
+"The purpose of considering this algorithm here is three-fold:  it gives additional insight into "
+"what the loadings and scores mean; it shows how each component is independent of (orthogonal to) "
+"the other components, and it shows how the algorithm can handle missing data."
+msgstr ""
+"Nous étudions ici cet algorithme pour trois raisons : il aide à mieux comprendre ce que signifient"
+" les *loadings* et les scores ; il montre comment chaque composante est indépendante des autres "
+"composantes (orthogonale à celles-ci) ; et il montre comment l'algorithme peut traiter les données"
+" manquantes."
+
+#: latent-variable-modelling/principal-component-analysis/algorithms-to-calculate-build-pca-models.rst
+msgid ""
+"The algorithm extracts each component sequentially, starting with the first component, direction "
+"of greatest variance, and then the second component, and so on."
+msgstr ""
+"L'algorithme extrait les composantes l'une après l'autre, en commençant par la première "
+"composante, la direction de plus grande variance, puis la deuxième composante, et ainsi de suite."
+
+#: latent-variable-modelling/principal-component-analysis/algorithms-to-calculate-build-pca-models.rst
+msgid ""
+"We will show the algorithm here for the :math:`a^\\text{th}` component, where :math:`a=1` for the "
+"first component. The matrix |X| that we deal with below is the :ref:`preprocessed "
+"<LVM_preprocessing>`, usually centered and scaled matrix, not the raw data."
+msgstr ""
+"Nous présentons ici l'algorithme pour la composante :math:`a^\\text{th}`, où :math:`a=1` pour la "
+"première composante. La matrice |X| dont il est question ci-dessous est la matrice "
+":ref:`prétraitée <LVM_preprocessing>`, généralement centrée et mise à l'échelle, et non les "
+"données brutes."
+
+#: latent-variable-modelling/principal-component-analysis/algorithms-to-calculate-build-pca-models.rst
+msgid ""
+"The NIPALS algorithm starts by arbitrarily creating an initial column for :math:`\\mathbf{t}_a`. "
+"You can use a column of random numbers, or some people use a column from the |X| matrix; anything "
+"can be used as long as it is not a column of zeros."
+msgstr ""
+"L'algorithme NIPALS commence par créer arbitrairement une colonne initiale pour "
+":math:`\\mathbf{t}_a`. Vous pouvez utiliser une colonne de nombres aléatoires, et certaines "
+"personnes utilisent une colonne de la matrice |X|\\  ; tout convient, pourvu que ce ne soit pas "
+"une colonne de zéros."
+
+#: latent-variable-modelling/principal-component-analysis/algorithms-to-calculate-build-pca-models.rst
+msgid ""
+"Then we take every column in |X|, call it :math:`\\mathbf{X}_k`, and regress it onto this initial "
+"column :math:`\\mathbf{t}_a`;  store the regression coefficient as the entry in :math:`p_{k,a}`. "
+"What this means, and it is illustrated below, is that we perform an ordinary least squares "
+"regression (:math:`\\mathbf{y} = \\beta \\mathbf{x}`), except our |x|-variable is this column of "
+":math:`\\mathbf{t}_a` values, and our |y|-variable is the particular column from |X|."
+msgstr ""
+"Nous prenons ensuite chaque colonne de |X|, que nous appelons :math:`\\mathbf{X}_k`, et nous "
+"faisons sa régression sur cette colonne initiale :math:`\\mathbf{t}_a`\\  ; le coefficient de "
+"régression est stocké comme élément :math:`p_{k,a}`. Cela signifie, comme l'illustre la figure ci-"
+"dessous, que nous effectuons une régression ordinaire des moindres carrés (:math:`\\mathbf{y} = "
+"\\beta \\mathbf{x}`), sauf que notre variable |x| est cette colonne de valeurs "
+":math:`\\mathbf{t}_a` et que notre variable |y| est la colonne considérée de |X|."
+
+#: latent-variable-modelling/principal-component-analysis/algorithms-to-calculate-build-pca-models.rst
+msgid ""
+"The matrix X with one column, x_k, outlined, beside the score vector t_a and above the loading "
+"vector p_a. An arrow runs from t_a through the outlined column to one entry of p_a."
+msgstr ""
+"La matrice X avec une colonne, x_k, encadrée, à côté du vecteur de scores t_a et au-dessus du "
+"vecteur de loadings p_a. Une flèche va de t_a, à travers la colonne encadrée, à un élément de p_a."
+
+#: latent-variable-modelling/principal-component-analysis/algorithms-to-calculate-build-pca-models.rst
+msgid ""
+"For ordinary least squares, you will remember that the solution for this regression problem is "
+":math:`\\widehat{\\beta} = \\dfrac{\\mathbf{x'y}}{\\mathbf{x'x}}`. Using our notation, this means:"
+msgstr ""
+"Vous vous rappelez que, pour les moindres carrés ordinaires, la solution de ce problème de "
+"régression est :math:`\\widehat{\\beta} = \\dfrac{\\mathbf{x'y}}{\\mathbf{x'x}}`. Avec notre "
+"notation, cela signifie :"
+
+#: latent-variable-modelling/principal-component-analysis/algorithms-to-calculate-build-pca-models.rst
+msgid ""
+"This is repeated for each column in |X| until we fill the entire vector :math:`\\mathbf{p}_a`. "
+"This is shown in the illustration where each column from |X| is regressed, one at a time, on "
+":math:`\\mathbf{t}_a`, to calculate the loading entry, :math:`p_{k,a}`   In practice we don't do "
+"this one column at time; we can regress all columns in |X| in one go: :math:`\\mathbf{p}'_a = "
+"\\dfrac{1}{\\mathbf{t}'_a\\mathbf{t}_a} \\cdot \\mathbf{t}'_a \\mathbf{X}_a`, where "
+":math:`\\mathbf{t}_a` is an :math:`N \\times 1` column vector, and :math:`\\mathbf{X}_a` is an "
+":math:`N \\times K` matrix, explained more clearly in step 6."
+msgstr ""
+"On répète cela pour chaque colonne de |X| jusqu'à remplir tout le vecteur :math:`\\mathbf{p}_a`. "
+"C'est ce que montre l'illustration, où l'on fait la régression des colonnes de |X|, une à la fois,"
+" sur :math:`\\mathbf{t}_a`, pour calculer l'élément :math:`p_{k,a}` du vecteur de *loadings*. En "
+"pratique, on ne procède pas colonne par colonne ; on peut faire la régression de toutes les "
+"colonnes de |X| en une seule fois : :math:`\\mathbf{p}'_a = "
+"\\dfrac{1}{\\mathbf{t}'_a\\mathbf{t}_a} \\cdot \\mathbf{t}'_a \\mathbf{X}_a`, où "
+":math:`\\mathbf{t}_a` est un vecteur colonne :math:`N \\times 1` et :math:`\\mathbf{X}_a` une "
+"matrice :math:`N \\times K`, expliquée plus clairement à l'étape 6."
+
+#: latent-variable-modelling/principal-component-analysis/algorithms-to-calculate-build-pca-models.rst
+msgid ""
+"The loading vector :math:`\\mathbf{p}'_a` won't have unit length (magnitude) yet. So we simply "
+"rescale it to have magnitude of 1.0:"
+msgstr ""
+"Le vecteur de *loadings* :math:`\\mathbf{p}'_a` n'est pas encore de longueur (norme) unité. Nous "
+"le remettons donc simplement à l'échelle pour que sa norme soit de 1,0 :"
+
+#: latent-variable-modelling/principal-component-analysis/algorithms-to-calculate-build-pca-models.rst
+msgid ""
+"The next step is to regress every row in |X| onto this normalized loadings vector. As illustrated "
+"below, in our linear regression the rows in |X| are our |y|-variable each time, while the loadings"
+" vector is our |x|-variable. The regression coefficient becomes the score value for that "
+":math:`i^\\text{th}` row:"
+msgstr ""
+"L'étape suivante consiste à faire la régression de chaque ligne de |X| sur ce vecteur de "
+"*loadings* normalisé. Comme illustré ci-dessous, dans notre régression linéaire, les lignes de |X|"
+" sont à chaque fois notre variable |y|, tandis que le vecteur de *loadings* est notre variable "
+"|x|. Le coefficient de régression devient la valeur du score de cette ligne :math:`i^\\text{th}`\\"
+"  :"
+
+#: latent-variable-modelling/principal-component-analysis/algorithms-to-calculate-build-pca-models.rst
+msgid ""
+"The matrix X with one row, x_i, outlined, beside the score vector t_a and above the loading vector"
+" p_a. An arrow runs from p_a through the outlined row to one entry of t_a."
+msgstr ""
+"La matrice X avec une ligne, x_i, encadrée, à côté du vecteur de scores t_a et au-dessus du "
+"vecteur de loadings p_a. Une flèche va de p_a, à travers la ligne encadrée, à un élément de t_a."
+
+#: latent-variable-modelling/principal-component-analysis/algorithms-to-calculate-build-pca-models.rst
+msgid ""
+"where :math:`\\mathbf{x}_i` is a :math:`K \\times 1` column vector (row :math:`i` of |X| written "
+"as a column). We can combine these :math:`N` separate least-squares models and calculate them in "
+"one go to get the entire vector, :math:`\\mathbf{t}_a = \\dfrac{1}{\\mathbf{p}'_a\\mathbf{p}_a} "
+"\\cdot \\mathbf{X} \\mathbf{p}_a`, where :math:`\\mathbf{p}_a` is a :math:`K \\times 1` column "
+"vector."
+msgstr ""
+"où :math:`\\mathbf{x}_i` est un vecteur colonne :math:`K \\times 1` (la ligne :math:`i` de |X| "
+"écrite comme une colonne). Nous pouvons combiner ces :math:`N` modèles des moindres carrés séparés"
+" et les calculer en une seule fois pour obtenir le vecteur entier, :math:`\\mathbf{t}_a = "
+"\\dfrac{1}{\\mathbf{p}'_a\\mathbf{p}_a} \\cdot \\mathbf{X} \\mathbf{p}_a`, où "
+":math:`\\mathbf{p}_a` est un vecteur colonne :math:`K \\times 1`."
+
+#: latent-variable-modelling/principal-component-analysis/algorithms-to-calculate-build-pca-models.rst
+msgid ""
+"We keep iterating steps 2, 3 and 4 until the change in vector :math:`\\mathbf{t}_a` from one "
+"iteration to the next is small (usually around :math:`1 \\times 10^{-6}` to :math:`1 \\times "
+"10^{-9}`). Most data sets require no more than 200 iterations before achieving convergence."
+msgstr ""
+"Nous continuons à itérer les étapes 2, 3 et 4 jusqu'à ce que le changement du vecteur "
+":math:`\\mathbf{t}_a` d'une itération à la suivante soit petit (généralement de l'ordre de "
+":math:`1 \\times 10^{-6}` à :math:`1 \\times 10^{-9}`). La plupart des jeux de données ne "
+"demandent pas plus de 200 itérations pour atteindre la convergence."
+
+#: latent-variable-modelling/principal-component-analysis/algorithms-to-calculate-build-pca-models.rst
+msgid ""
+"On convergence, the score vector and the loading vectors, :math:`\\mathbf{t}_a` and "
+":math:`\\mathbf{p}_a` are stored as the :math:`a^\\text{th}` column in matrix :math:`\\mathbf{T}` "
+"and :math:`\\mathbf{P}` respectively. We then deflate the |X| matrix. This crucial step removes "
+"the variability captured in this component (:math:`\\mathbf{t}_a` and :math:`\\mathbf{p}_a`) from "
+"|X|:"
+msgstr ""
+"À la convergence, le vecteur de scores et le vecteur de *loadings*, :math:`\\mathbf{t}_a` et "
+":math:`\\mathbf{p}_a`, sont stockés comme colonne :math:`a^\\text{th}` des matrices "
+":math:`\\mathbf{T}` et :math:`\\mathbf{P}` respectivement. Nous appliquons ensuite la déflation à "
+"la matrice |X|. Cette étape cruciale retire de |X| la variabilité captée par cette composante "
+"(:math:`\\mathbf{t}_a` et :math:`\\mathbf{p}_a`) :"
+
+#: latent-variable-modelling/principal-component-analysis/algorithms-to-calculate-build-pca-models.rst
+msgid ""
+"For the first component, :math:`\\mathbf{X}_{a}` is just the preprocessed raw data. So we can see "
+"that the second component is actually calculated on the residuals :math:`\\mathbf{E}_1`, obtained "
+"after extracting the first component."
+msgstr ""
+"Pour la première composante, :math:`\\mathbf{X}_{a}` n'est autre que les données prétraitées. Nous"
+" voyons donc que la deuxième composante est en réalité calculée à partir des résidus "
+":math:`\\mathbf{E}_1`, obtenus après l'extraction de la première composante."
+
+#: latent-variable-modelling/principal-component-analysis/algorithms-to-calculate-build-pca-models.rst
+msgid ""
+"This is called :index:`deflation <single: deflation>`, and nicely shows why each component is "
+"orthogonal to the others. Each subsequent component is only seeing variation remaining after "
+"removing all the others; there is no possibility that two components can explain the same type of "
+"variability."
+msgstr ""
+"C'est ce qu'on appelle la :index:`déflation <single: deflation>`, et cela montre bien pourquoi "
+"chaque composante est orthogonale aux autres. Chaque composante suivante ne voit que la variation "
+"qui reste après le retrait de toutes les précédentes ; il est impossible que deux composantes "
+"expliquent le même type de variabilité."
+
+#: latent-variable-modelling/principal-component-analysis/algorithms-to-calculate-build-pca-models.rst
+msgid ""
+"After deflation we go back to step 1 and repeat the entire process for the next component. Just "
+"before accepting the new component we can use a test, such as a randomization test, or "
+":ref:`cross-validation <LVM_number_of_components>`, to decide whether to keep that component or "
+"not."
+msgstr ""
+"Après la déflation, nous revenons à l'étape 1 et répétons tout le processus pour la composante "
+"suivante. Juste avant d'accepter la nouvelle composante, nous pouvons utiliser un test, comme un "
+"test de randomisation ou la :ref:`validation croisée <LVM_number_of_components>`, pour décider si "
+"nous conservons ou non cette composante."
+
+#: latent-variable-modelling/principal-component-analysis/algorithms-to-calculate-build-pca-models.rst
+msgid ""
+"The final reason for outlining the NIPALS algorithm is to show one way in which missing data can "
+"be handled. All that step 2 and step 4 are doing is a series of regressions. Let's take step 2 to "
+"illustrate, but the same idea holds for step 4. In step 2, we were regressing columns from |X| "
+"onto the score :math:`\\mathbf{t}_a`. We can visualize this for a hypothetical system below"
+msgstr ""
+"La dernière raison de présenter l'algorithme NIPALS est de montrer une façon de traiter les "
+"données manquantes. Les étapes 2 et 4 ne font rien d'autre qu'une série de régressions. Prenons "
+"l'étape 2 comme illustration, mais la même idée vaut pour l'étape 4. À l'étape 2, nous faisions la"
+" régression des colonnes de |X| sur le score :math:`\\mathbf{t}_a`. Nous pouvons visualiser cela "
+"ci-dessous pour un système hypothétique."
+
+#: latent-variable-modelling/principal-component-analysis/algorithms-to-calculate-build-pca-models.rst
+msgid ""
+"There are 3 missing observations (open circles), but despite this, the regression's slope can "
+"still be adequately determined. The slope is unlikely to change by very much if we did have the "
+"missing values. In practice though we have no idea where these open circles would fall, but the "
+"principle is the same: we calculate the slope coefficient just ignoring any missing entries. Both "
+"sums in the slope then run over the observed entries only, :math:`p_{k,a} = "
+"\\sum_{i\\,\\in\\,\\text{obs}}{t_{i,a}\\,x_{i,k}} \\,\\big/\\, "
+"\\sum_{i\\,\\in\\,\\text{obs}}{t_{i,a}^2}`, and likewise for the score in step 4. This works when "
+"a modest fraction of the entries is missing, and missing at random; the loadings and the scores "
+"are then no longer exactly orthogonal."
+msgstr ""
+"Il y a 3 observations manquantes (cercles vides), mais malgré cela, la pente de la régression peut"
+" encore être déterminée convenablement. Il est peu probable que la pente change beaucoup si nous "
+"avions les valeurs manquantes. En pratique, nous n'avons cependant aucune idée de l'endroit où se "
+"trouveraient ces cercles vides, mais le principe est le même : nous calculons le coefficient de la"
+" pente en ignorant simplement les éléments manquants. Les deux sommes de la pente ne portent alors"
+" que sur les éléments observés, :math:`p_{k,a} = \\sum_{i\\,\\in\\,\\text{obs}}{t_{i,a}\\,x_{i,k}}"
+" \\,\\big/\\, \\sum_{i\\,\\in\\,\\text{obs}}{t_{i,a}^2}`, et il en va de même pour le score à "
+"l'étape 4. Cela fonctionne lorsqu'une fraction modérée des éléments manque, et que ces éléments "
+"manquent au hasard ; les *loadings* et les scores ne sont alors plus exactement orthogonaux."
+
+#: latent-variable-modelling/principal-component-analysis/algorithms-to-calculate-build-pca-models.rst
+msgid ""
+"A scatter plot of x_k against t_a with a dashed line through the origin. The filled points lie "
+"close to the line, and so do the three open circles, which are the missing values."
+msgstr ""
+"Un diagramme de dispersion de x_k en fonction de t_a, avec une droite en tirets passant par "
+"l'origine. Les points pleins sont proches de la droite, tout comme les trois cercles vides, qui "
+"sont les valeurs manquantes."
+
+#: latent-variable-modelling/principal-component-analysis/algorithms-to-calculate-build-pca-models.rst
+msgid "In summary:"
+msgstr "En résumé :"
+
+#: latent-variable-modelling/principal-component-analysis/algorithms-to-calculate-build-pca-models.rst
+msgid ""
+"The NIPALS algorithm computes one component at a time. With complete data, each component computed"
+" is equivalent to the :math:`\\mathbf{t}_a` and :math:`\\mathbf{p}_a` vectors that would have been"
+" found from an eigenvalue or singular value decomposition, apart from a possible change of sign."
+msgstr ""
+"L'algorithme NIPALS calcule une composante à la fois. Avec des données complètes, chaque "
+"composante calculée équivaut aux vecteurs :math:`\\mathbf{t}_a` et :math:`\\mathbf{p}_a` que l'on "
+"aurait trouvés par une décomposition en valeurs propres ou en valeurs singulières, à un éventuel "
+"changement de signe près."
+
+#: latent-variable-modelling/principal-component-analysis/algorithms-to-calculate-build-pca-models.rst
+msgid "The algorithm can handle missing data in |X|."
+msgstr "L'algorithme peut traiter les données manquantes dans |X|."
+
+#: latent-variable-modelling/principal-component-analysis/algorithms-to-calculate-build-pca-models.rst
+msgid ""
+"The algorithm converges when the largest remaining eigenvalue is distinct. The rate is set by the "
+"ratio of successive eigenvalues, so convergence is slow when two components have nearly the same "
+"variance, and it is not guaranteed when data are missing."
+msgstr ""
+"L'algorithme converge lorsque la plus grande valeur propre restante est distincte des autres. La "
+"vitesse dépend du rapport entre les valeurs propres successives ; la convergence est donc lente "
+"lorsque deux composantes ont presque la même variance, et elle n'est pas garantie lorsque des "
+"données manquent."
+
+#: latent-variable-modelling/principal-component-analysis/algorithms-to-calculate-build-pca-models.rst
+msgid "It is also known as the Power algorithm to calculate eigenvectors and eigenvalues."
+msgstr ""
+"On l'appelle aussi algorithme de la puissance itérée (*Power algorithm*) pour calculer les "
+"vecteurs propres et les valeurs propres."
+
+#: latent-variable-modelling/principal-component-analysis/algorithms-to-calculate-build-pca-models.rst
+msgid "It works well for very large data sets."
+msgstr "Il fonctionne bien pour les très grands jeux de données."
+
+#: latent-variable-modelling/principal-component-analysis/algorithms-to-calculate-build-pca-models.rst
+msgid "It is used by chemometrics software, and by other packages when data are missing."
+msgstr ""
+"Il est utilisé par les logiciels de chimiométrie, et par d'autres logiciels lorsque des données "
+"manquent."
+
+#: latent-variable-modelling/principal-component-analysis/algorithms-to-calculate-build-pca-models.rst
+msgid ""
+"Of interest: the early version of Google's search engine ranked web pages with the closely related"
+" power method, in a calculation called PageRank (Brin and Page, \"`The anatomy of a large-scale "
+"hypertextual web search engine <https://doi.org/10.1016/S0169-7552(98)00110-X>`_\", *Computer "
+"Networks and ISDN Systems*, **30**, 107-117, 1998)."
+msgstr ""
+"À noter : la première version du moteur de recherche de Google classait les pages web avec la "
+"méthode de la puissance itérée, étroitement apparentée, dans un calcul appelé PageRank (Brin et "
+"Page, \"`The anatomy of a large-scale hypertextual web search engine "
+"<https://doi.org/10.1016/S0169-7552(98)00110-X>`__\", *Computer Networks and ISDN Systems*, "
+"**30**, 107-117, 1998)."

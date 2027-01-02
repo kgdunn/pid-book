@@ -1,0 +1,654 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: it\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid "Extracting value from data"
+msgstr "Estrarre valore dai dati"
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid "There are five main areas where engineers use large quantities of data."
+msgstr "Ci sono cinque aree principali in cui gli ingegneri usano grandi quantità di dati."
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid "**Improved process understanding**"
+msgstr "**Migliore comprensione del processo**"
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid ""
+"This is an implicit goal in any data analysis: either we confirm what we know about the process, "
+"or we see something unusual show up and learn from it. Plots that show, in one go, how a complex "
+"set of variables interact and relate to each other are required for this step."
+msgstr ""
+"Questo è un obiettivo implicito in qualsiasi analisi dei dati: o si conferma ciò che si sa del "
+"processo, oppure si vede comparire qualcosa di insolito e se ne impara qualcosa. Per questo passo "
+"servono grafici che mostrino, in una volta sola, come un insieme complesso di variabili "
+"interagisce e come le variabili sono in relazione tra loro."
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid "**Troubleshooting process problems**"
+msgstr "**Risoluzione dei problemi del processo**"
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid ""
+"Troubleshooting occurs after a problem has occurred. There are many potential sources that could "
+"have caused the problem. Screening tools are required that will help isolate the variables most "
+"related to the problem. These variables, combined with our engineering knowledge, are then used to"
+" troubleshoot why the problem occurred."
+msgstr ""
+"La risoluzione dei problemi avviene dopo che un problema si è verificato. Ci sono molte potenziali"
+" fonti che potrebbero aver causato il problema. Servono strumenti di screening che aiutino a "
+"isolare le variabili più legate al problema. Queste variabili, insieme alle conoscenze "
+"ingegneristiche, si usano poi per capire perché il problema si è verificato."
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid "**Improving, optimizing and controlling processes**"
+msgstr "**Miglioramento, ottimizzazione e controllo dei processi**"
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid ""
+"We have already introduced the concept of :ref:`designed experiments and response surface methods "
+"<SECTION-design-analysis-experiments>`. These are excellent tools to intentionally manipulate your"
+" process so that you can find a more optimal operating point, or even develop a new product. We "
+"will show how latent variable tools can be used on a large historical data set to improve process "
+"operation, and to move to a new operating point. There are also tools for applying process control"
+" in the latent variable space."
+msgstr ""
+"Abbiamo già introdotto il concetto di :ref:`esperimenti pianificati e metodi della superficie di "
+"risposta <SECTION-design-analysis-experiments>`. Sono strumenti eccellenti per manipolare "
+"intenzionalmente il processo, in modo da trovare un punto operativo migliore o anche sviluppare un"
+" nuovo prodotto. Mostreremo come gli strumenti a variabili latenti si possono usare su un grande "
+"insieme di dati storici per migliorare la conduzione del processo e per passare a un nuovo punto "
+"operativo. Esistono anche strumenti per applicare il controllo di processo nello spazio delle "
+"variabili latenti."
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid "**Predictive modelling** (inferential sensors)"
+msgstr "**Modellazione predittiva** (sensori inferenziali)"
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid ""
+"The section on :ref:`least squares modelling <SECTION-least-squares-modelling>` provided you with "
+"a tool for making predictions. We will show some powerful examples of how a \"difficult-to-"
+"measure\" variable can be predicted in real-time, using other easy-to-obtain process data. Least "
+"squares modelling is a good tool, but it lacks some of the advantages that latent variable methods"
+" provide, such as the ability to handle highly collinear data, and data with missing values."
+msgstr ""
+"La sezione sulla :ref:`modellazione ai minimi quadrati <SECTION-least-squares-modelling>` ha "
+"fornito uno strumento per fare previsioni. Mostreremo alcuni esempi efficaci di come una variabile"
+" \"difficile da misurare\" si può prevedere in tempo reale, usando altri dati di processo facili "
+"da ottenere. La modellazione ai minimi quadrati è un buon strumento, ma non ha alcuni dei vantaggi"
+" offerti dai metodi a variabili latenti, come la capacità di trattare dati fortemente collineari e"
+" dati con valori mancanti."
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid "**Process monitoring**"
+msgstr "**Monitoraggio dei processi**"
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid ""
+"Once a process is running, we require monitoring tools to ensure that it maintains and stays at "
+"optimal performance. We have already considered :ref:`process monitoring charts <SECTION-process-"
+"monitoring>` for univariate process monitoring. In this section we extend that concept to "
+"monitoring multiple variables."
+msgstr ""
+"Quando un processo è in funzione, servono strumenti di monitoraggio per assicurarsi che raggiunga "
+"e mantenga prestazioni ottimali. Abbiamo già considerato le :ref:`carte di controllo dei processi "
+"<SECTION-process-monitoring>` per il monitoraggio univariato. In questa sezione si estende quel "
+"concetto al monitoraggio di più variabili."
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid "The types of data engineers deal with now"
+msgstr "I tipi di dati che gli ingegneri trattano oggi"
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid ""
+"When statistical methods were first applied to manufacturing and chemical processes, from the "
+"1920s to the 1950s, data collected from a process were, at most, just a handful of columns. These "
+"data were collected manually and often at considerable expense."
+msgstr ""
+"Quando i metodi statistici furono applicati per la prima volta ai processi chimici e "
+"manifatturieri, dagli anni 1920 agli anni 1950, i dati raccolti da un processo avevano al massimo "
+"poche colonne. Questi dati erano raccolti manualmente e spesso con costi considerevoli."
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid ""
+"The \"classical\" tools required to visualize and understand these datasets are :ref:`scatter "
+"plots <visualization_scatter_plots>`, :ref:`time-series plots <visualization_time_series>`, "
+":ref:`Shewhart charts <monitoring_shewhart_chart>` and :ref:`EWMA charts <monitoring_EWMA>` for "
+"process monitoring, and :ref:`multiple linear regression <LS_multiple_X_MLR>` (MLR) least-squares "
+"models; all the tools which we have already learned about so far."
+msgstr ""
+"Gli strumenti \"classici\" necessari per visualizzare e comprendere questi insiemi di dati sono i "
+":ref:`grafici a dispersione <visualization_scatter_plots>`, i :ref:`grafici di serie temporali "
+"<visualization_time_series>`, le :ref:`carte di Shewhart <monitoring_shewhart_chart>` e le "
+":ref:`carte EWMA <monitoring_EWMA>` per il monitoraggio dei processi, e i modelli ai minimi "
+"quadrati di :ref:`regressione lineare multipla <LS_multiple_X_MLR>` (MLR): tutti gli strumenti "
+"imparati finora."
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid ""
+"We will represent any data set as a matrix, called |X|, where each row in |X| contains values "
+"taken from an *object* of some sort. These rows, or *observations* could be a collection of "
+"measurements at a particular point in time, various properties on a sample of final product, or a "
+"sample of raw material from a supplier. The columns in |X| are the values recorded for each "
+"observation. We call these the *variables* and there are :math:`K` of them; the number of "
+"observations (rows) is :math:`N`."
+msgstr ""
+"Rappresenteremo qualsiasi insieme di dati come una matrice, chiamata |X|, in cui ogni riga di |X| "
+"contiene valori ricavati da un *oggetto* di qualche tipo. Queste righe, o *osservazioni*, possono "
+"essere un insieme di misure in un determinato momento, varie proprietà di un campione del prodotto"
+" finale oppure un campione di materia prima di un fornitore. Le colonne di |X| sono i valori "
+"registrati per ogni osservazione. Queste si chiamano *variabili* e ce ne sono :math:`K`; il numero"
+" di osservazioni (righe) è :math:`N`."
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid ""
+"A tall, narrow rectangle labelled X, with N marked on its rows and K on its columns: there are "
+"many more rows than columns."
+msgstr ""
+"Un rettangolo alto e stretto indicato con X, con N segnato sulle righe e K sulle colonne: ci sono "
+"molte più righe che colonne."
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid ""
+"These data sets from the 1950's frequently had many more rows than columns, because it was "
+"expensive and time-consuming to measure additional columns. The choice of which columns to measure"
+" was carefully thought out, so that they didn't unnecessarily duplicate the same measurement. As a"
+" result:"
+msgstr ""
+"Questi insiemi di dati degli anni 1950 avevano spesso molte più righe che colonne, perché misurare"
+" colonne aggiuntive era costoso e richiedeva molto tempo. La scelta delle colonne da misurare era "
+"ponderata con attenzione, in modo da non duplicare inutilmente la stessa misura. Di conseguenza:"
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid "the columns of X were often independent, with little or no overlapping information"
+msgstr "le colonne di X erano spesso indipendenti, con poca o nessuna informazione in comune"
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid "the variables were measured in a controlled environment, with a low amount of error"
+msgstr "le variabili erano misurate in un ambiente controllato, con un errore ridotto"
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid ""
+"These data sets suit the so-called \"classical\" tools, especially least squares modelling: the "
+"columns are not collinear, and the variables carry little error. Data sets that engineers "
+"currently deal with though can be of any configuration with both large and small :math:`N` and "
+"large and small :math:`K`, but more likely we have many columns for each observation."
+msgstr ""
+"Questi insiemi di dati sono adatti ai cosiddetti strumenti \"classici\", in particolare alla "
+"modellazione ai minimi quadrati: le colonne non sono collineari e le variabili contengono poco "
+"errore. Gli insiemi di dati che gli ingegneri trattano oggi possono invece avere qualsiasi "
+"configurazione, con :math:`N` grande o piccolo e :math:`K` grande o piccolo, ma più probabilmente "
+"ci sono molte colonne per ogni osservazione."
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid "**Small N and small K**"
+msgstr "**N piccolo e K piccolo**"
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid ""
+"These cases are mostly for when we have expensive measurements, and they are hard to obtain "
+"frequently. Classical methods to visualize and analyze these data usually work well: scatterplots,"
+" linear regression, *etc*."
+msgstr ""
+"Questi casi si presentano soprattutto quando le misure sono costose e difficili da ottenere con "
+"frequenza. I metodi classici per visualizzare e analizzare questi dati di solito funzionano bene: "
+"grafici a dispersione, regressione lineare, *ecc*."
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid "**Small N and large K**"
+msgstr "**N piccolo e K grande**"
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid ""
+"This case is common for laboratory instrumentation, particularly spectroscopic devices. In recent "
+"years we are routinely collecting large quantities of data. A typical example is with near-"
+"infrared probes embedded in the process (in-line). These probes record a spectral response at "
+"around 1000 to 2000 different wavelengths. The data are represented in |X| using one wavelength "
+"per column and each sample appears in a row. The illustration here shows data from :math:`N=460` "
+"samples, with data recorded every 2 nm (:math:`K=650`)."
+msgstr ""
+"Questo caso è comune per la strumentazione di laboratorio, in particolare per i dispositivi "
+"spettroscopici. Negli ultimi anni si raccolgono abitualmente grandi quantità di dati. Un esempio "
+"tipico sono le sonde nel vicino infrarosso inserite nel processo (*in-line*). Queste sonde "
+"registrano una risposta spettrale a circa 1000-2000 lunghezze d'onda diverse. I dati sono "
+"rappresentati in |X| con una lunghezza d'onda per colonna, e ogni campione compare in una riga. "
+"L'illustrazione mostra i dati di :math:`N=460` campioni, registrati ogni 2 nm (:math:`K=650`)."
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid "460 tablet spectra overlaid, absorbance against wavelength"
+msgstr "Spettri di 460 compresse sovrapposti, assorbanza in funzione della lunghezza d'onda"
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid ""
+"Obviously not all the columns in this matrix are important; some regions are more useful than "
+"others, and columns immediately adjacent to each other are extremely similar (non-independent)."
+msgstr ""
+"Ovviamente non tutte le colonne di questa matrice sono importanti; alcune regioni sono più utili "
+"di altre, e le colonne immediatamente adiacenti sono estremamente simili (non indipendenti)."
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid ""
+"An ordinary least squares regression model, where we would like to predict some :math:`y`-variable"
+" from these spectral data, cannot be calculated when :math:`K>N`, since we are then estimating "
+"more unknowns than we have observations for. A common strategy used to deal with non-independence "
+"is to select only a few columns (wavelengths in the spectral example) so that :math:`K < N`. The "
+"choice of columns is subjective, so a better approach is required, such as :ref:`projection to "
+"latent structures <SECTION_PLS>`."
+msgstr ""
+"Un modello di regressione ai minimi quadrati ordinari, con cui si vorrebbe prevedere una variabile"
+" :math:`y` da questi dati spettrali, non si può calcolare quando :math:`K>N`, perché in tal caso "
+"si stimano più incognite di quante siano le osservazioni disponibili. Una strategia comune per "
+"affrontare la non indipendenza è selezionare solo poche colonne (lunghezze d'onda, nell'esempio "
+"spettrale), in modo che :math:`K < N`. La scelta delle colonne è soggettiva, quindi serve un "
+"approccio migliore, come la :ref:`proiezione su strutture latenti <SECTION_PLS>`."
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid "**N much larger than K**"
+msgstr "**N molto più grande di K**"
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid ""
+"A current-day chemical refinery easily records about 2 observations (rows) per second on around "
+"2000 to 5000 variables (called tags); generating in the region of 30 to 80 kB of data per second "
+"when each value is stored in 8 bytes, which is several GB per day. The number of columns is large,"
+" but the number of rows soon becomes far larger."
+msgstr ""
+"Una raffineria chimica di oggi registra facilmente circa 2 osservazioni (righe) al secondo su "
+"circa 2000-5000 variabili (chiamate *tag*); si generano così all'incirca da 30 a 80 kB di dati al "
+"secondo quando ogni valore è memorizzato in 8 byte, cioè diversi GB al giorno. Il numero di "
+"colonne è grande, ma il numero di righe diventa presto molto più grande."
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid ""
+"For example, a modest size distillation column would have about 35 temperature measurements, 5 to "
+"10 flow rates, 10 or so pressure measurements, and then about 5 more measurements derived from "
+"these recorded values."
+msgstr ""
+"Per esempio, una colonna di distillazione di dimensioni modeste avrebbe circa 35 misure di "
+"temperatura, da 5 a 10 portate, circa 10 misure di pressione e poi circa altre 5 misure derivate "
+"da questi valori registrati."
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid ""
+"A distillation column with a condenser and a drum on its overhead line. Nine dots mark the "
+"temperature probes: six down the column, one in the condenser, one in the drum and one on the "
+"outlet line."
+msgstr ""
+"Una colonna di distillazione con un condensatore e un serbatoio di raccolta sulla linea di testa. "
+"Nove punti indicano le sonde di temperatura: sei lungo la colonna, una nel condensatore, una nel "
+"serbatoio e una sulla linea di uscita."
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid ""
+"An `industrial distillation example <https://openmv.net/info/distillation-tower>`_ is given on the"
+" data set website with :math:`N=253` and :math:`K=27`, from a small column in Canada."
+msgstr ""
+"Un `esempio di distillazione industriale <https://openmv.net/info/distillation-tower>`__ è "
+"disponibile sul sito degli insiemi di dati, con :math:`N=253` e :math:`K=27`, da una piccola "
+"colonna in Canada."
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid "**N approximately equal to K**"
+msgstr "**N circa uguale a K**"
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid ""
+"The case of squarish matrices mostly occurs by chance: we just happen to have roughly the same "
+"number of variables as observations."
+msgstr ""
+"Il caso di matrici quasi quadrate si presenta per lo più per caso: capita semplicemente di avere "
+"all'incirca lo stesso numero di variabili e di osservazioni."
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid "**X and Y matrices**"
+msgstr "**Matrici X e Y**"
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid ""
+"This situation arises when we would like to predict one or more variables from another group of "
+"variables. We have already seen this data structure in the :ref:`least squares section "
+"<LS_multiple_X_MLR>` where there was a single :math:`y`-variable, :math:`M = 1`, but more "
+"generally we would like to predict several :math:`y`-values from the same data in |X|."
+msgstr ""
+"Questa situazione si presenta quando si vogliono prevedere una o più variabili a partire da un "
+"altro gruppo di variabili. Abbiamo già visto questa struttura dei dati nella :ref:`sezione sui "
+"minimi quadrati <LS_multiple_X_MLR>`, dove c'era una sola variabile :math:`y`, :math:`M = 1`, ma "
+"più in generale si vogliono prevedere diversi valori di :math:`y` dagli stessi dati in |X|."
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid ""
+"Two rectangles side by side: the matrix X, with N rows and K columns, and a narrower matrix Y, "
+"with N rows and M columns."
+msgstr ""
+"Due rettangoli affiancati: la matrice X, con N righe e K colonne, e una matrice più stretta, Y, "
+"con N righe e M colonne."
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid ""
+"The \"classical\" solution to this problem is to build and maintain :math:`M` different least "
+"squares models. We will see in the section on  :ref:`projection to latent structures "
+"<SECTION_PLS>` that we can build a single regression model. The section on :ref:`principal "
+"component regression <LVM_PCR>` also investigates the above data structure, but for single "
+":math:`y`-variables."
+msgstr ""
+"La soluzione \"classica\" di questo problema è costruire e mantenere :math:`M` modelli ai minimi "
+"quadrati diversi. Vedremo nella sezione sulla :ref:`proiezione su strutture latenti <SECTION_PLS>`"
+" che si può costruire un unico modello di regressione. Anche la sezione sulla :ref:`regressione "
+"sulle componenti principali <LVM_PCR>` esamina la struttura dei dati precedente, ma per singole "
+"variabili :math:`y`."
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid "**3D data sets and higher dimensions**"
+msgstr "**Insiemi di dati 3D e di dimensioni superiori**"
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid ""
+"These data tables are becoming very common, especially since 2000 onwards. A typical example is "
+"for image data from digital cameras. In this illustration a single image is taken at a point in "
+"time. The camera records the response at 6 different wavelengths, and the :math:`x-y` spatial "
+"directions (top-to-bottom and left-to-right). These values are recorded in a 3D data cube."
+msgstr ""
+"Queste tabelle di dati stanno diventando molto comuni, soprattutto dal 2000 in poi. Un esempio "
+"tipico sono i dati delle immagini di fotocamere digitali. In questa illustrazione una singola "
+"immagine è acquisita in un determinato momento. La fotocamera registra la risposta a 6 lunghezze "
+"d'onda diverse e nelle direzioni spaziali :math:`x-y` (dall'alto verso il basso e da sinistra a "
+"destra). Questi valori sono registrati in un cubo di dati 3D."
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid ""
+"Six layers stacked on top of each other, one per wavelength. Arrows name the three directions of "
+"the data cube: top-to-bottom, left-to-right and wavelengths."
+msgstr ""
+"Sei strati sovrapposti, uno per lunghezza d'onda. Alcune frecce indicano le tre direzioni del cubo"
+" di dati: dall'alto verso il basso, da sinistra a destra e lunghezze d'onda."
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid ""
+"A fourth dimension can be added to this data if we start recording images over time. Such systems "
+"generate between 1 and 5 Mb of data per second. As with the spectral data set mentioned earlier, "
+"these camera systems generate large quantities of redundant data, because neighbouring pixels, "
+"both in time and spatially, are so similar. It is a case of high noise and little real "
+"information."
+msgstr ""
+"A questi dati si può aggiungere una quarta dimensione se si cominciano a registrare immagini nel "
+"tempo. Questi sistemi generano tra 1 e 5 Mb di dati al secondo. Come per l'insieme di dati "
+"spettrali menzionato prima, questi sistemi di fotocamere generano grandi quantità di dati "
+"ridondanti, perché i pixel vicini, sia nel tempo sia nello spazio, sono molto simili. È un caso di"
+" molto rumore e poca informazione reale."
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid "**Batch data sets**"
+msgstr "**Insiemi di dati di lotti**"
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid ""
+"Batch systems are common with high-value products: pharmaceuticals, fine chemicals, and polymers. "
+"The |Z| matrix below contains data that describes how the batch is prepared and also contains data"
+" that is constant over the duration of the whole batch. The |X| matrix contains the recorded "
+"values for each variable over the duration of the batch. For example, temperature ramp-up and "
+"ramp-down, flow rates of coolant, agitator speeds and so on. The final product properties, "
+"recorded at the end of the batch, are collected in matrix |Y|."
+msgstr ""
+"I sistemi a lotti sono comuni per i prodotti di alto valore: prodotti farmaceutici, prodotti di "
+"chimica fine e polimeri. La matrice |Z| qui sotto contiene dati che descrivono come viene "
+"preparato il lotto e anche dati che restano costanti per l'intera durata del lotto. La matrice |X|"
+" contiene i valori registrati per ogni variabile nel corso del lotto: per esempio, le rampe di "
+"salita e di discesa della temperatura, le portate del refrigerante, le velocità dell'agitatore e "
+"così via. Le proprietà del prodotto finale, registrate alla fine del lotto, sono raccolte nella "
+"matrice |Y|."
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid ""
+"Three blocks side by side. Z is a matrix with N rows, one per batch. X is a stack of layers, with "
+"arrows that name its three directions: batches, variables and time. Y is a matrix with one row per"
+" batch."
+msgstr ""
+"Tre blocchi affiancati. Z è una matrice con N righe, una per lotto. X è una pila di strati, con "
+"frecce che ne indicano le tre direzioni: lotti, variabili e tempo. Y è una matrice con una riga "
+"per lotto."
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid ""
+"An example of batch trajectory data, in matrix |X|, where there are 4 variables, recorded at 80 "
+"time points, on about 20 batches is shown here:"
+msgstr ""
+"Ecco un esempio di dati delle traiettorie dei lotti, nella matrice |X|, con 4 variabili, "
+"registrate in 80 istanti di tempo, su circa 20 lotti:"
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid ""
+"Four panels of overlaid batch trajectories against time, from 0 to 80: ethanol, temperature, NH3 "
+"in feed and air flow. In each panel most batches follow the same path, and a few batches lie away "
+"from the rest."
+msgstr ""
+"Quattro riquadri di traiettorie di lotti sovrapposte in funzione del tempo, da 0 a 80: etanolo, "
+"temperatura, NH3 nell'alimentazione e portata d'aria. In ogni riquadro la maggior parte dei lotti "
+"segue lo stesso percorso, e alcuni lotti si trovano lontano dagli altri."
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid "**Data fusion**"
+msgstr "**Fusione dei dati**"
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid ""
+"This is a recent buzz-word that simply means we collect and use data from multiple sources. "
+"Imagine the batch system above: we already have data in |Z| recorded by manual entry, data in |X| "
+"recorded by sensors on the process, and then |Y|, typically from lab measurements. We might even "
+"have a near infrared probe in the reactor that provides a complete spectrum (a vector) at each "
+"point in time. The process of combining these data sets together is called data fusion. Each data "
+"set is often referred to as a :index:`block <single: block (data set)>`. We prefer to use the term"
+" :index:`multiblock` data analysis when dealing with combined data sets."
+msgstr ""
+"Questa è un'espressione di moda, recente, che significa semplicemente raccogliere e usare dati da "
+"più fonti. Si immagini il sistema a lotti precedente: ci sono già dati in |Z| registrati con "
+"inserimento manuale, dati in |X| registrati da sensori sul processo, e poi |Y|, in genere da "
+"misure di laboratorio. Potrebbe esserci anche, nel reattore, una sonda nel vicino infrarosso che "
+"fornisce uno spettro completo (un vettore) in ogni istante di tempo. Il processo di combinare "
+"questi insiemi di dati si chiama fusione dei dati. Ogni insieme di dati è spesso chiamato "
+":index:`blocco <single: block (data set)>`. Quando si trattano insiemi di dati combinati, "
+"preferiamo usare il termine analisi dei dati :index:`multiblocco <multiblock>`."
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid "Issues faced with engineering data"
+msgstr "Problemi che si incontrano con i dati ingegneristici"
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid "**Size of the data**"
+msgstr "**Dimensione dei dati**"
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid ""
+"The most outstanding feature of the above data sets is their large size, both in terms of the "
+"number of rows and columns. This is primarily because data acquisition and data storage has become"
+" cheap."
+msgstr ""
+"La caratteristica più evidente degli insiemi di dati precedenti è la loro grande dimensione, sia "
+"per numero di righe sia per numero di colonne. Questo avviene soprattutto perché l'acquisizione e "
+"l'archiviazione dei dati sono diventate economiche."
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid ""
+"The number of rows isn't too big of a deal: we can sub-sample the data, use parallel processors on"
+" our computers or distributed computing (for example, on rented cloud machines) to deal with this."
+" The bigger problem is the number of columns in the data arrays. A data set with :math:`K` columns"
+" can be visualized using :math:`K(K-1)/2` :ref:`scatterplots "
+"<LVM_visualization_scatterplot_matrix>`, one for each pair of variables;  this is manageable for "
+":math:`K < 8`, but the quadratic number of combinations prevents us from using scatterplot "
+"matrices to visualize this data, especially when :math:`K>10`."
+msgstr ""
+"Il numero di righe non è un grosso problema: per gestirlo si può usare un sottocampione dei dati, "
+"oppure processori paralleli sui propri computer, oppure il calcolo distribuito (per esempio, su "
+"macchine a noleggio nel cloud). Il problema maggiore è il numero di colonne delle matrici di dati."
+" Un insieme di dati con :math:`K` colonne si può visualizzare con :math:`K(K-1)/2` :ref:`grafici a"
+" dispersione <LVM_visualization_scatterplot_matrix>`, uno per ogni coppia di variabili; questo è "
+"gestibile per :math:`K < 8`, ma il numero quadratico di combinazioni impedisce di usare le matrici"
+" di grafici a dispersione per visualizzare questi dati, soprattutto quando :math:`K>10`."
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid "The need here is for a tool that deals with large :math:`K`."
+msgstr "Qui serve uno strumento in grado di trattare un :math:`K` grande."
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid "**Lack of independence**"
+msgstr "**Mancanza di indipendenza**"
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid ""
+"The lack of independence is a big factor in modern data sets - it is problematic for example with "
+"MLR where the :math:`\\mathbf{X}'\\mathbf{X}` becomes ill-conditioned as the columns become more "
+"dependent, and singular when one column is an exact linear combination of the others. Sometimes we"
+" can make our data more independent by selecting a reduced number of columns, but this requires "
+"good knowledge of the system being investigated, is time-consuming, and we risk omitting important"
+" variables."
+msgstr ""
+"La mancanza di indipendenza è un fattore importante negli insiemi di dati moderni: è problematica,"
+" per esempio, con la MLR, dove :math:`\\mathbf{X}'\\mathbf{X}` diventa mal condizionata man mano "
+"che le colonne diventano più dipendenti, e singolare quando una colonna è una combinazione lineare"
+" esatta delle altre. A volte si possono rendere i dati più indipendenti selezionando un numero "
+"ridotto di colonne, ma questo richiede una buona conoscenza del sistema che si sta studiando, "
+"richiede molto tempo e comporta il rischio di tralasciare variabili importanti."
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid "**Low signal to noise ratio**"
+msgstr "**Basso rapporto segnale-rumore**"
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid ""
+"Engineering systems are usually kept as stable as possible: the ideal being a flat line. Data from"
+" such systems have very little signal and high noise. Even though we might record 50 kB per second"
+" from various sensors, computer systems can, and actually do, \"throw away\" much of the data. "
+"This is not advisable from a multivariate data analysis perspective, but the reasoning behind it "
+"is hard to fault: much of the data we collect is not very informative. A lot of it is just from "
+"constant operation, noise, slow drift or error."
+msgstr ""
+"I sistemi ingegneristici sono di solito mantenuti il più stabili possibile: l'ideale è una linea "
+"piatta. I dati di questi sistemi hanno pochissimo segnale e molto rumore. Anche se si registrano "
+"50 kB al secondo da vari sensori, i sistemi informatici possono \"buttare via\" gran parte dei "
+"dati, e di fatto lo fanno. Questo non è consigliabile dal punto di vista dell'analisi dei dati "
+"multivariati, ma è difficile contestarne il motivo: gran parte dei dati raccolti non è molto "
+"informativa. Molti di essi derivano soltanto da funzionamento costante, rumore, deriva lenta o "
+"errore."
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid ""
+"Finding the interesting signals in these routine data (also known as :index:`happenstance data "
+"<single: happenstance data>`), is a challenge."
+msgstr ""
+"Trovare i segnali interessanti in questi dati di routine (noti anche come :index:`dati fortuiti "
+"<single: happenstance data>`) è una sfida."
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid "**Non-causal data**"
+msgstr "**Dati non causali**"
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid ""
+"This happenstance data is also non-causal. The opposite case is when one runs a designed "
+"experiment; this intentionally adds variability into a process, allowing us to conclude cause-and-"
+"effect relationships, if we properly block and randomize."
+msgstr ""
+"Questi dati fortuiti sono anche non causali. Il caso opposto è quello in cui si esegue un "
+"esperimento pianificato: questo aggiunge intenzionalmente variabilità a un processo e permette di "
+"trarre conclusioni su relazioni di causa ed effetto, se si applicano correttamente la suddivisione"
+" in blocchi e la randomizzazione."
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid ""
+"But happenstance data just allows us to draw inference based on correlation effects. Causal "
+"relationships often show up as correlation, so the correlation patterns in the data are a good "
+"place to start. A missing correlation does not rule a cause out: a variable that was held "
+"constant, or one that a controller was adjusting, can affect the outcome and show no correlation "
+"with it. Then we use our engineering knowledge to validate any correlations, and we can go on to "
+"truly verify causality with a randomized designed experiment, if it is an important effect to "
+"verify."
+msgstr ""
+"I dati fortuiti, invece, permettono soltanto di fare inferenze basate su effetti di correlazione. "
+"Le relazioni causali si manifestano spesso come correlazione, quindi gli schemi di correlazione "
+"nei dati sono un buon punto di partenza. L'assenza di una correlazione non esclude una causa: una "
+"variabile che è stata mantenuta costante, o che un controllore stava regolando, può influire sulla"
+" risposta e non mostrare alcuna correlazione con essa. Poi si usano le conoscenze ingegneristiche "
+"per convalidare le eventuali correlazioni e, se l'effetto è importante da verificare, si può "
+"procedere a verificare davvero la causalità con un esperimento pianificato e randomizzato."
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid "**Errors in the data**"
+msgstr "**Errori nei dati**"
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid ""
+"Tools such as least squares analysis assume the :math:`x`-variables are recorded without error: "
+"all the error is assigned to :math:`y`. But most engineering systems have error in their "
+"measurements, some of it quite large, since much of the data is collected by automated systems "
+"under non-ideal conditions."
+msgstr ""
+"Strumenti come l'analisi ai minimi quadrati presuppongono che le variabili :math:`x` siano "
+"registrate senza errore: tutto l'errore è attribuito a :math:`y`. La maggior parte dei sistemi "
+"ingegneristici, però, ha errori nelle misure, alcuni piuttosto grandi, perché molti dei dati sono "
+"raccolti da sistemi automatizzati in condizioni non ideali."
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid "So we require tools that allow for error in every recorded variable."
+msgstr "Servono quindi strumenti che ammettano errore in ogni variabile registrata."
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid "**Missing data**"
+msgstr "**Dati mancanti**"
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid ""
+"Missing data are very common in engineering applications. Sensors go off-line, are damaged, or it "
+"is simply not possible to record all the variables (attributes) on each observation. Classical "
+"approaches are to throw away rows or columns with incomplete information, which might be "
+"acceptable when we have large quantities of data, but could lead to omitting important information"
+" in many cases."
+msgstr ""
+"I dati mancanti sono molto comuni nelle applicazioni ingegneristiche. I sensori vanno fuori "
+"servizio, si danneggiano, oppure semplicemente non è possibile registrare tutte le variabili "
+"(attributi) per ogni osservazione. Gli approcci classici consistono nell'eliminare le righe o le "
+"colonne con informazioni incomplete, il che può essere accettabile quando si hanno grandi quantità"
+" di dati, ma in molti casi può portare a tralasciare informazioni importanti."
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid "**In conclusion**, we require methods that:"
+msgstr "**In conclusione**, servono metodi che:"
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid "are able to rapidly extract the relevant information from a large quantity of data"
+msgstr ""
+"siano in grado di estrarre rapidamente le informazioni rilevanti da una grande quantità di dati"
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid "deal with missing data"
+msgstr "trattino i dati mancanti"
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid "deal with 3-D and higher dimensional data sets"
+msgstr "trattino insiemi di dati 3-D e di dimensioni superiori"
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid "be able to combine data on the same object, that is stored in different data tables"
+msgstr ""
+"siano in grado di combinare dati sullo stesso oggetto memorizzati in tabelle di dati diverse"
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid "handle collinearity in the data"
+msgstr "gestiscano la collinearità nei dati"
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid "separate the signal from the noise when the signal to noise ratio is low"
+msgstr "separino il segnale dal rumore quando il rapporto segnale-rumore è basso"
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid "assume measurement error in all the recorded data."
+msgstr "ammettano errore di misura in tutti i dati registrati."
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid "Latent variable methods are a suitable tool that meet these requirements."
+msgstr "I metodi a variabili latenti sono uno strumento adatto che soddisfa questi requisiti."

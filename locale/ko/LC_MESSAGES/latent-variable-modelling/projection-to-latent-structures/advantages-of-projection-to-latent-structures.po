@@ -1,0 +1,147 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: latent-variable-modelling/projection-to-latent-structures/advantages-of-projection-to-latent-structures.rst
+msgid "Advantages of the projection to latent structures (PLS) method"
+msgstr "잠재구조 투영(PLS) 방법의 장점"
+
+#: latent-variable-modelling/projection-to-latent-structures/advantages-of-projection-to-latent-structures.rst
+msgid ""
+"So for predictive uses, a PLS model is very similar to :ref:`principal component regression "
+"<LVM_PCR>` (PCR) models. And PCR models were a big improvement over using multiple linear "
+"regression (MLR). In brief, :ref:`PCR was shown to have these advantages "
+"<PCR_advantages_over_MLR>`:"
+msgstr ""
+"예측에 사용할 때 PLS 모형은 :ref:`주성분회귀 <LVM_PCR>`\\ (PCR) 모형과 매우 비슷합니다. 그리고 PCR 모형은 다중선형회귀(MLR)보다 크게 개선된 "
+"것이었습니다. 간단히 말해 :ref:`PCR에는 다음과 같은 장점이 있음을 보았습니다 <PCR_advantages_over_MLR>`."
+
+#: latent-variable-modelling/projection-to-latent-structures/advantages-of-projection-to-latent-structures.rst
+msgid ""
+"It handles the correlation among variables in |X| by building a PCA model first, then using those "
+"orthogonal scores, |T|, instead of |X| in an ordinary multiple linear regression. This prevents us"
+" from having to resort to variable selection."
+msgstr ""
+"먼저 PCA 모형을 만든 다음, 보통의 다중선형회귀에서 |X| 대신 직교하는 스코어 |T|\\ 를 사용하여 |X|\\ 의 변수들 사이의 상관을 다룹니다. 그래서 변수 선택에 "
+"의존하지 않아도 됩니다."
+
+#: latent-variable-modelling/projection-to-latent-structures/advantages-of-projection-to-latent-structures.rst
+msgid "It extracts these scores |T| even if there are missing values in |X|."
+msgstr "|X|\\ 에 결측값이 있어도 이 스코어 |T|\\ 를 추출합니다."
+
+#: latent-variable-modelling/projection-to-latent-structures/advantages-of-projection-to-latent-structures.rst
+msgid ""
+"We reduce, but don't remove, the severity of the assumption in MLR that the predictors, |T| in "
+"this case, are noise-free. This is because the PCA scores are less noisy than the raw data |X|."
+msgstr ""
+"MLR에서 예측변수(여기서는 |T|)에 잡음이 없다고 가정하는 데서 생기는 문제가, 없어지지는 않지만 줄어듭니다. PCA 스코어는 원자료 |X|\\ 보다 잡음이 적기 "
+"때문입니다."
+
+#: latent-variable-modelling/projection-to-latent-structures/advantages-of-projection-to-latent-structures.rst
+msgid ""
+"With MLR we require that :math:`N > K` (number of observations is greater than the number of "
+"variables), but with PCR this is reduced to :math:`N > A`, and since :math:`A \\ll K` this "
+"requirement is often true, especially for spectral data sets."
+msgstr ""
+"MLR에서는 :math:`N > K`\\ (관측값의 수가 변수의 수보다 많음)여야 하지만, PCR에서는 이 조건이 :math:`N > A`\\ 로 완화됩니다. :math:`A "
+"\\ll K`\\ 이므로 이 조건은 대개 만족되며, 스펙트럼 데이터 집합에서는 특히 그렇습니다."
+
+#: latent-variable-modelling/projection-to-latent-structures/advantages-of-projection-to-latent-structures.rst
+msgid ""
+"We get the great benefit of a consistency check on the raw data, using SPE and |T2| from PCA, "
+"before moving to the second prediction step."
+msgstr "두 번째 단계인 예측으로 넘어가기 전에 PCA의 SPE와 |T2|\\ 를 사용하여 원자료의 일관성을 점검할 수 있다는 큰 이점이 있습니다."
+
+#: latent-variable-modelling/projection-to-latent-structures/advantages-of-projection-to-latent-structures.rst
+msgid "An important point is that PCR is a two-step process:"
+msgstr "중요한 점은 PCR이 두 단계로 이루어진 과정이라는 것입니다."
+
+#: latent-variable-modelling/projection-to-latent-structures/advantages-of-projection-to-latent-structures.rst
+msgid ""
+"Two block diagrams. Multiple linear regression: the N by K matrix X leads, by MLR, to the N by 1 "
+"vector y. Principal component regression: X leads, by PCA, to the N by A score matrix T, which "
+"leads, by MLR, to y."
+msgstr ""
+"두 개의 블록 그림. 다중선형회귀: N행 K열의 행렬 X에서 MLR을 거쳐 N행 1열의 벡터 y로 이어집니다. 주성분회귀: X에서 PCA를 거쳐 N행 A열의 스코어 행렬 T로,"
+" 다시 MLR을 거쳐 y로 이어집니다."
+
+#: latent-variable-modelling/projection-to-latent-structures/advantages-of-projection-to-latent-structures.rst
+msgid ""
+"In other words, we replace the :math:`N \\times K` matrix of raw data with a smaller :math:`N "
+"\\times A` matrix of data that summarizes the original |X| matrix. Then we relate these scores to "
+"the |y| variable. Mathematically it is a two-step process:"
+msgstr ""
+"다시 말해, 원자료의 :math:`N \\times K` 행렬을 원래 행렬 |X|\\ 를 요약하는 더 작은 :math:`N \\times A` 행렬로 바꿉니다. 그런 다음 이 "
+"스코어들을 |y|-변수와 관련짓습니다. 수학적으로는 두 단계로 이루어진 과정입니다."
+
+#: latent-variable-modelling/projection-to-latent-structures/advantages-of-projection-to-latent-structures.rst
+msgid "The PLS model goes a bit further and introduces some additional advantages over PCR:"
+msgstr "PLS 모형은 여기서 조금 더 나아가며, PCR에 비해 몇 가지 장점이 더 있습니다."
+
+#: latent-variable-modelling/projection-to-latent-structures/advantages-of-projection-to-latent-structures.rst
+msgid ""
+"A single PLS model can be built for multiple, correlated |Y| variables. The PLS model uses all the"
+" |Y|-variables, and the correlation among them, to find its components; in PCR the components are "
+"found from |X| alone, and only the regression on the scores is repeated for each column in |Y|."
+msgstr ""
+"서로 상관된 여러 |Y|-변수에 대해 PLS 모형을 하나만 만들 수 있습니다. PLS 모형은 모든 |Y|-변수와 그 변수들 사이의 상관을 사용하여 성분을 찾습니다. PCR에서는"
+" |X|\\ 만으로 성분을 찾고, |Y|\\ 의 열마다 스코어에 대한 회귀만 반복합니다."
+
+#: latent-variable-modelling/projection-to-latent-structures/advantages-of-projection-to-latent-structures.rst
+msgid ""
+"Like PCR, the PLS model assumes that there is error in |X|; it also models |Y| with a residual of "
+"its own."
+msgstr "PCR과 마찬가지로 PLS 모형은 |X|\\ 에 오차가 있다고 가정하며, |Y|\\ 도 별도의 잔차를 두어 모형화합니다."
+
+#: latent-variable-modelling/projection-to-latent-structures/advantages-of-projection-to-latent-structures.rst
+msgid ""
+"PLS is more efficient than PCR in two ways: with PCR, one or more of the score columns in |T| may "
+"only have a small correlation with |Y|, so these scores are needlessly calculated. Or as is more "
+"common, we have to extract many PCA components, going beyond the level of what would normally be "
+"calculated (essentially over fitting the PCA model), in order to capture sufficient predictive "
+"columns in |T|. This augments the size of the PCR model, and makes interpretation harder, which is"
+" already strained by the two-step modelling required for PCR."
+msgstr ""
+"PLS는 두 가지 면에서 PCR보다 효율적입니다. PCR에서는 |T|\\ 에 있는 스코어 열 가운데 하나 이상이 |Y|\\ 와 상관이 작을 수 있으며, 그러면 그 스코어는 "
+"불필요하게 계산한 것입니다. 더 흔한 경우로, |T|\\ 에 예측에 쓸 만한 열을 충분히 담으려면 PCA 성분을 보통 계산하는 수보다 많이 추출해야 합니다(사실상 PCA 모형을"
+" 과적합하는 것입니다). 그러면 PCR 모형이 커지고 해석하기가 더 어려워집니다. PCR에 필요한 두 단계의 모형화 때문에 해석은 이미 쉽지 않습니다."
+
+#: latent-variable-modelling/projection-to-latent-structures/advantages-of-projection-to-latent-structures.rst
+msgid ""
+"Similar to PCA, the basis for PCR, we have that PLS also extracts sequential components, but it "
+"does so using the data in both |X| *and* |Y|. So it can be seen to be very similar to PCR, but "
+"that it calculates the model in one go. From the last point just mentioned, it is not surprising "
+"that PLS often requires fewer components than PCR to achieve the same level of prediction."
+msgstr ""
+"PCR의 바탕이 되는 PCA와 마찬가지로 PLS도 성분을 차례로 추출합니다. 그러나 PLS는 |X|\\ 와 |Y| **모두**\\ 의 데이터를 사용하여 추출합니다. 따라서 "
+"PLS는 PCR과 매우 비슷하지만 모형을 한꺼번에 계산한다고 볼 수 있습니다. 바로 앞에서 말한 점을 생각하면, PLS가 흔히 PCR보다 적은 수의 성분으로 같은 수준의 예측에"
+" 이르는 것은 놀라운 일이 아닙니다."
+
+#: latent-variable-modelling/projection-to-latent-structures/advantages-of-projection-to-latent-structures.rst
+msgid ""
+"We will get into the details shortly, but as a starting approximation, you can visualize PLS as a "
+"method that extracts a single set of scores, |T|, from both |X| and |Y| simultaneously."
+msgstr "곧 자세히 살펴보겠지만, 우선 대략적으로는 PLS를 |X|\\ 와 |Y|\\ 에서 동시에 한 벌의 스코어 |T|\\ 를 추출하는 방법으로 생각할 수 있습니다."
+
+#: latent-variable-modelling/projection-to-latent-structures/advantages-of-projection-to-latent-structures.rst
+msgid ""
+"The blocks of a PLS model. On the left: X, with N rows and K columns; its scores T, with N rows "
+"and A columns; and its weights W', with A rows and K columns. On the right: Y, with N rows and M "
+"columns; its scores U, with N rows and A columns; and its weights C', with A rows and M columns."
+msgstr ""
+"PLS 모형의 블록들. 왼쪽: 행이 N개이고 열이 K개인 X, 행이 N개이고 열이 A개인 X의 스코어 T, 행이 A개이고 열이 K개인 X의 가중치 W'. 오른쪽: 행이 N개이고"
+" 열이 M개인 Y, 행이 N개이고 열이 A개인 Y의 스코어 U, 행이 A개이고 열이 M개인 Y의 가중치 C'."
+
+#: latent-variable-modelling/projection-to-latent-structures/advantages-of-projection-to-latent-structures.rst
+msgid ""
+"From an engineering point of view this is quite a satisfying interpretation. After all, the "
+"variables we chose to be in |X| and in |Y| come from the same system. That system is driven (moved"
+" around) by the *same underlying latent variables*."
+msgstr ""
+"공학의 관점에서 이것은 상당히 만족스러운 해석입니다. 어쨌든 |X|\\ 와 |Y|\\ 에 넣기로 한 변수들은 같은 시스템에서 나옵니다. 그 시스템을 움직이는 것은 **바탕에 "
+"있는 같은 잠재변수들**\\ 입니다."

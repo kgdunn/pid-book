@@ -1,0 +1,236 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: latent-variable-modelling/what-is-a-latent-variable.rst
+msgid "What is a latent variable?"
+msgstr "잠재변수란 무엇입니까?"
+
+#: latent-variable-modelling/what-is-a-latent-variable.rst
+msgid ""
+"We will take a look at what a latent variable is conceptually, geometrically, and mathematically."
+msgstr "잠재변수(*latent variable*)가 무엇인지 개념적으로, 기하학적으로, 수학적으로 살펴보겠습니다."
+
+#: latent-variable-modelling/what-is-a-latent-variable.rst
+msgid "Your health"
+msgstr "여러분의 건강"
+
+#: latent-variable-modelling/what-is-a-latent-variable.rst
+msgid ""
+"Your overall health is a latent variable. But there isn't a single measurement of \"*health*\" "
+"that can be measured - it is a rather abstract concept. Instead we measure physical properties "
+"from our bodies, such as blood pressure, cholesterol level, weight, various distances (waist, "
+"hips, chest), blood sugar, temperature, and a variety of other measurements. These separate "
+"measurements can be used by a trained person to judge your health, based on their experience of "
+"seeing these values from a variety of healthy and unhealthy patients."
+msgstr ""
+"여러분의 전반적인 건강은 잠재변수입니다. 그러나 \"**건강**\"을 직접 재는 단일한 측정값은 없습니다. 건강은 다소 추상적인 개념입니다. 대신 우리는 혈압, 콜레스테롤 "
+"수치, 체중, 여러 신체 치수(허리, 엉덩이, 가슴), 혈당, 체온 등 몸의 물리적 특성을 측정합니다. 훈련받은 사람은 건강한 환자와 건강하지 않은 환자 여러 명에게서 이런 "
+"값을 본 경험을 바탕으로, 이 개별 측정값들을 사용하여 여러분의 건강을 판단할 수 있습니다."
+
+#: latent-variable-modelling/what-is-a-latent-variable.rst
+msgid ""
+"In this example, your *health* is a latent, or hidden variable. If we had a sensor for health, we "
+"could measure and use that variable, but since we don't, we use other measurements which all "
+"contribute in some way to assessing health."
+msgstr ""
+"이 예에서 여러분의 **건강**\\ 은 잠재된, 즉 숨어 있는 변수입니다. 건강을 재는 센서가 있다면 그 변수를 측정하여 사용할 수 있을 것입니다. 그러나 그런 센서가 "
+"없으므로, 어떤 식으로든 건강을 평가하는 데 기여하는 다른 측정값들을 사용합니다."
+
+#: latent-variable-modelling/what-is-a-latent-variable.rst
+msgid "Room temperature"
+msgstr "실내 온도"
+
+#: latent-variable-modelling/what-is-a-latent-variable.rst
+msgid "**Conceptually**"
+msgstr "**개념적으로**"
+
+#: latent-variable-modelling/what-is-a-latent-variable.rst
+msgid ""
+"Imagine the room you are in has 4 temperature probes that sample and record the local temperature "
+"every 30 minutes. Here is an example of what the four measurements might look like over 3 days."
+msgstr ""
+"여러분이 있는 방에 온도 센서가 4개 있어서 30분마다 그 위치의 온도를 측정하여 기록한다고 상상해 보십시오. 다음은 네 측정값이 3일 동안 어떻게 보일 수 있는지 보여 주는 "
+"예입니다."
+
+#: latent-variable-modelling/what-is-a-latent-variable.rst
+msgid "Four thermometer readings over three days, one panel per corner of the room"
+msgstr "3일 동안 기록한 네 온도계의 측정값. 방의 모서리마다 패널이 하나씩 있습니다."
+
+#: latent-variable-modelling/what-is-a-latent-variable.rst
+msgid "In table form, the first few measurements are:"
+msgstr "표로 나타내면 처음 몇 개의 측정값은 다음과 같습니다."
+
+#: latent-variable-modelling/what-is-a-latent-variable.rst
+msgid "Date"
+msgstr "날짜"
+
+#: latent-variable-modelling/what-is-a-latent-variable.rst
+msgid "11 April 11:30"
+msgstr "4월 11일 11:30"
+
+#: latent-variable-modelling/what-is-a-latent-variable.rst
+msgid "11 April 12:00"
+msgstr "4월 11일 12:00"
+
+#: latent-variable-modelling/what-is-a-latent-variable.rst
+msgid "11 April 12:30"
+msgstr "4월 11일 12:30"
+
+#: latent-variable-modelling/what-is-a-latent-variable.rst
+msgid "11 April 13:00"
+msgstr "4월 11일 13:00"
+
+#: latent-variable-modelling/what-is-a-latent-variable.rst
+msgid "11 April 13:30"
+msgstr "4월 11일 13:30"
+
+#: latent-variable-modelling/what-is-a-latent-variable.rst
+msgid "11 April 14:00"
+msgstr "4월 11일 14:00"
+
+#: latent-variable-modelling/what-is-a-latent-variable.rst
+msgid ""
+"The general up and down fluctuations are due to the daily change in the room's temperature. The "
+"single, physical phenomenon being recorded in these four measurements is just the variation in "
+"room temperature."
+msgstr "전체적으로 오르내리는 변동은 방의 온도가 하루 동안 변하기 때문입니다. 이 네 측정값에 기록되는 단 하나의 물리적 현상은 바로 실내 온도의 변동입니다."
+
+#: latent-variable-modelling/what-is-a-latent-variable.rst
+msgid ""
+"If we added two more thermometers in the middle of the room, we would expect these new "
+"measurements to show the same pattern as the other four. In that regard we can add as many "
+"thermometers as we like to the room, but we won't be recording some new, independent piece of "
+"information with each thermometer. There is only one true variable that drives all the temperature"
+" readings up and down: it is a latent variable."
+msgstr ""
+"방의 가운데에 온도계를 두 개 더 놓으면, 새로운 측정값도 다른 네 개와 같은 패턴을 보일 것으로 예상됩니다. 그런 의미에서 방에 온도계를 원하는 만큼 추가할 수는 있지만, "
+"온도계마다 새롭고 독립적인 정보가 기록되는 것은 아닙니다. 모든 온도 측정값을 오르내리게 하는 진짜 변수는 단 하나이며, 그것이 잠재변수입니다."
+
+#: latent-variable-modelling/what-is-a-latent-variable.rst
+msgid ""
+"Notice that we don't necessarily have to know what *causes* the latent variable to move up and "
+"down (it could be the amount of sunlight on the building; it could be the air-conditioner's "
+"settings). All we know is that these temperature measurements just reflect the underlying "
+"phenomenon that drives the up-and-down movements in temperature; they are *correlated* with the "
+"latent variable."
+msgstr ""
+"잠재변수를 오르내리게 하는 **원인**\\ 이 무엇인지 반드시 알아야 하는 것은 아니라는 점에 주목하십시오(건물에 비치는 햇빛의 양일 수도 있고, 에어컨의 설정일 수도 "
+"있습니다). 우리가 아는 것은 이 온도 측정값들이 온도를 오르내리게 하는 바탕의 현상을 반영한다는 것뿐입니다. 즉 측정값들은 잠재변수와 **상관이 있습니다**."
+
+#: latent-variable-modelling/what-is-a-latent-variable.rst
+msgid ""
+"Notice also the sharp spike recorded at the back-left corner of the room could be due to an error "
+"in the temperature sensor. And the front part of the room showed a dip, maybe because the door was"
+" left open for an extended period; but not long enough to affect the other temperature readings.  "
+"These two events go against the general trend of the data, so we expect these periods of time to "
+"*stand out* in some way, so that we can detect them."
+msgstr ""
+"또한 방의 왼쪽 뒤 모서리에 기록된 날카로운 스파이크는 온도 센서의 오류 때문일 수 있다는 점에 주목하십시오. 그리고 방의 앞쪽에서는 온도가 일시적으로 떨어졌는데, 아마도 문이"
+" 오랫동안 열려 있었기 때문일 것입니다. 그러나 다른 온도 측정값에 영향을 줄 만큼 길지는 않았습니다. 이 두 사건은 데이터의 전체적인 추세와 어긋나므로, 이 기간이 어떤 "
+"식으로든 **눈에 띄어** 우리가 탐지할 수 있을 것으로 기대합니다."
+
+#: latent-variable-modelling/what-is-a-latent-variable.rst
+msgid "**Mathematically**"
+msgstr "**수학적으로**"
+
+#: latent-variable-modelling/what-is-a-latent-variable.rst
+msgid ""
+"If we wanted to summarize the events taking place in the room we might just use the average of the"
+" recorded temperatures. Let's call this new, average variable :math:`t_1`, which summarizes the "
+"other four original temperature measurements :math:`x_1, x_2, x_3` and :math:`x_4`."
+msgstr ""
+"방에서 일어나는 일을 요약하고자 한다면, 기록된 온도의 평균을 사용할 수 있습니다. 이 새로운 평균 변수를 :math:`t_1`\\ 이라고 합시다. 이 변수는 원래의 온도 "
+"측정값 네 개, 즉 :math:`x_1, x_2, x_3`\\ 과 :math:`x_4`\\ 를 요약합니다."
+
+#: latent-variable-modelling/what-is-a-latent-variable.rst
+msgid ""
+"and suitable values for each of the weights are :math:`p_{1,1} = p_{2,1} = p_{3,1} = p_{4,1} = "
+"1/4`."
+msgstr "각 가중치의 적절한 값은 :math:`p_{1,1} = p_{2,1} = p_{3,1} = p_{4,1} = 1/4`\\ 입니다."
+
+#: latent-variable-modelling/what-is-a-latent-variable.rst
+msgid ""
+"Mathematically the correct way to say this is that :math:`t_1` is a :index:`linear combination "
+"<single: linear combination>` of the raw measurements (:math:`x_1, x_2, x_3` and :math:`x_4`) "
+"given by the weights (:math:`p_{1,1}, p_{2,1}, p_{3,1}, p_{4,1}`)."
+msgstr ""
+"이를 수학적으로 올바르게 말하면, :math:`t_1`\\ 은 원래 측정값(:math:`x_1, x_2, x_3`\\ 과 :math:`x_4`)에 "
+"가중치(:math:`p_{1,1}, p_{2,1}, p_{3,1}, p_{4,1}`)를 준 :index:`선형결합 <single: linear combination>`\\ "
+"입니다."
+
+#: latent-variable-modelling/what-is-a-latent-variable.rst
+msgid "**Geometrically**"
+msgstr "**기하학적으로**"
+
+#: latent-variable-modelling/what-is-a-latent-variable.rst
+msgid ""
+"We can visualize the data from this system in several ways, but we will simply show a 3-D "
+"representation of the first 3 temperatures: :math:`x_1, x_2, x_3`."
+msgstr ""
+"이 시스템의 데이터는 여러 가지 방법으로 시각화할 수 있지만, 여기서는 처음 3개의 온도 :math:`x_1, x_2, x_3`\\ 을 3차원으로 나타낸 것만 보이겠습니다."
+
+#: latent-variable-modelling/what-is-a-latent-variable.rst
+msgid ""
+"Three views, from three angles, of the same three-dimensional scatter plot of the temperatures x1,"
+" x2 and x3. The points lie close to a diagonal line through the cube, and a few points lie away "
+"from that line."
+msgstr ""
+"온도 x1, x2, x3의 같은 3차원 산점도를 세 각도에서 본 세 개의 그림. 점들은 정육면체를 지나는 대각선 가까이에 있으며, 몇 개의 점은 그 선에서 떨어져 있습니다."
+
+#: latent-variable-modelling/what-is-a-latent-variable.rst
+msgid ""
+"The 3 plots show the same set of data, just from different points of view. Each observation is a "
+"single dot, the location of which is determined by the recorded values of temperature, :math:`x_1,"
+" x_2` and :math:`x_3`. We will use this representation in the next section again."
+msgstr ""
+"이 3개의 그림은 같은 데이터를 서로 다른 시점에서 본 것입니다. 각 관측값은 하나의 점이며, 그 위치는 기록된 온도 :math:`x_1, x_2`\\ 와 "
+":math:`x_3`\\ 의 값으로 정해집니다. 이 표현은 다음 절에서 다시 사용합니다."
+
+#: latent-variable-modelling/what-is-a-latent-variable.rst
+msgid ""
+"Note how correlated the data appear: forming a diagonal line across the cube's interior, with a "
+"few outliers (described above) that don't obey this trend."
+msgstr ""
+"데이터의 상관이 얼마나 강한지 주목하십시오. 데이터는 정육면체의 내부를 가로지르는 대각선을 이루며, 이 추세를 따르지 않는 이상치(위에서 설명한 것)가 몇 개 있습니다."
+
+#: latent-variable-modelling/what-is-a-latent-variable.rst
+msgid "The main points from this section are:"
+msgstr "이 절의 요점은 다음과 같습니다."
+
+#: latent-variable-modelling/what-is-a-latent-variable.rst
+msgid ""
+"Latent variables capture, in some way, an underlying phenomenon in the system being investigated."
+msgstr "잠재변수는 조사하는 시스템의 바탕에 있는 현상을 어떤 방식으로든 나타냅니다."
+
+#: latent-variable-modelling/what-is-a-latent-variable.rst
+msgid ""
+"After calculating the latent variables in a system, we can use these fewer number of variables, "
+"instead of the :math:`K` columns of raw data. This is because the actual measurements are "
+"*correlated* with the latent variable."
+msgstr ""
+"시스템의 잠재변수를 계산하고 나면, 원자료의 :math:`K`\\ 개 열 대신 더 적은 수의 이 변수들을 사용할 수 있습니다. 실제 측정값들이 잠재변수와 **상관이 있기** "
+"때문입니다."
+
+#: latent-variable-modelling/what-is-a-latent-variable.rst
+msgid ""
+"The examples given so far showed what a single latent variable is. In practice we usually obtain "
+"several latent variables for a data array. At this stage you likely have more questions, such as "
+"\"*how many latent variables are there in a matrix*\" and \"*how are the values in* |P| "
+"*chosen*\", and \"*how do we know these latent variables are a good summary of the original "
+"data*\"?"
+msgstr ""
+"지금까지의 예는 하나의 잠재변수가 무엇인지 보여 주었습니다. 실제로는 대개 하나의 데이터 배열에서 여러 개의 잠재변수를 얻습니다. 이쯤에서 여러분은 \"**한 행렬에는 "
+"잠재변수가 몇 개 있는가**\", \"|P|\\ **의 값은 어떻게 정하는가**\", \"**이 잠재변수들이 원래 데이터를 잘 요약한다는 것을 어떻게 아는가**\"와 같은 "
+"질문이 더 생겼을 것입니다."
+
+#: latent-variable-modelling/what-is-a-latent-variable.rst
+msgid ""
+"We address these issues more formally in the next section on :ref:`principal component analysis "
+"<SECTION_PCA>`."
+msgstr "이러한 문제는 다음 절인 :ref:`주성분분석 <SECTION_PCA>`\\ 에서 더 정식으로 다룹니다."

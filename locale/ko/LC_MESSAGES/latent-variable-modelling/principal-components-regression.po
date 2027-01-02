@@ -1,0 +1,427 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: latent-variable-modelling/principal-components-regression.rst
+msgid "Principal Component Regression (PCR)"
+msgstr "주성분회귀(PCR)"
+
+#: latent-variable-modelling/principal-components-regression.rst
+msgid ""
+"Principal component regression (PCR) is an alternative to multiple linear regression (MLR) and has"
+" many advantages over MLR."
+msgstr "주성분회귀(PCR, *principal component regression*)는 다중선형회귀(MLR)를 대신할 수 있는 방법이며, MLR에 비해 장점이 많습니다."
+
+#: latent-variable-modelling/principal-components-regression.rst
+msgid ""
+"In :ref:`multiple linear regression <LS_multiple_X_MLR>` we have two matrices (blocks): "
+":math:`\\mathbf{X}`, an :math:`N \\times K` matrix whose columns we relate to the single vector, "
+":math:`\\mathbf{y}`, an :math:`N \\times 1` vector, using a model of the form: :math:`\\mathbf{y} "
+"= \\mathbf{Xb} + \\mathbf{e}`. The solution vector :math:`\\mathbf{b}` is found by solving "
+":math:`\\mathbf{b} = \\left(\\mathbf{X'X}\\right)^{-1}\\mathbf{X'y}`. The variance of the "
+"estimated solution is given by :math:`\\mathcal{V}(\\mathbf{b}) = "
+"\\left(\\mathbf{X'X}\\right)^{-1}S_E^2`."
+msgstr ""
+":ref:`다중선형회귀 <LS_multiple_X_MLR>`\\ 에는 두 행렬(블록)이 있습니다. :math:`N \\times K` 행렬 "
+":math:`\\mathbf{X}`\\ 의 열들을 :math:`N \\times 1` 벡터인 단일 벡터 :math:`\\mathbf{y}`\\ 와 관련지으며, 모형의 형태는 "
+":math:`\\mathbf{y} = \\mathbf{Xb} + \\mathbf{e}`\\ 입니다. 해 벡터 :math:`\\mathbf{b}`\\ 는 "
+":math:`\\mathbf{b} = \\left(\\mathbf{X'X}\\right)^{-1}\\mathbf{X'y}`\\ 를 풀어 구합니다. 추정한 해의 분산은 "
+":math:`\\mathcal{V}(\\mathbf{b}) = \\left(\\mathbf{X'X}\\right)^{-1}S_E^2`\\ 으로 주어집니다."
+
+#: latent-variable-modelling/principal-components-regression.rst
+msgid ""
+"In the section on :ref:`factorial experiments <DOE-two-level-factorials>` we intentionally set our"
+" process to generate a matrix :math:`\\mathbf{X}` that has independent columns. This means that "
+"each column is orthogonal to the others, you cannot express one column in terms of the other, and "
+"it results in a diagonal :math:`\\mathbf{X'X}` matrix."
+msgstr ""
+":ref:`요인 실험 <DOE-two-level-factorials>`\\ 에 대한 절에서는 열들이 서로 독립인 행렬 :math:`\\mathbf{X}`\\ 가 나오도록 공정을"
+" 의도적으로 설정했습니다. 이는 각 열이 다른 열들과 직교하여 한 열을 다른 열로 나타낼 수 없다는 뜻이며, 그 결과 :math:`\\mathbf{X'X}`\\ 는 대각행렬이 "
+"됩니다."
+
+#: latent-variable-modelling/principal-components-regression.rst
+msgid ""
+"On most data sets though the columns in |X| are correlated. Correlated columns are not too serious"
+" if they are mildly correlated. But the illustration here shows the problem with strongly "
+"correlated variables, in this example :math:`x_1` and :math:`x_2` are strongly, positively "
+"correlated. Both variables are used to create a predictive model for :math:`y`. The model plane, "
+":math:`\\hat{y}=b_0 + b_1x_1 + b_2x_2` is found so that it minimizes the residual error. There is "
+"a unique minimum for the sum of squares of the residual error (i.e. the objective function). But "
+"very small changes in the raw :math:`x`-data lead to almost no change in the objective function, "
+"but will show large fluctuations in the solution for :math:`\\mathbf{b}` as the plane rotates "
+"around the axis of correlation. This can be visualized in this illustration."
+msgstr ""
+"그러나 대부분의 데이터 집합에서는 |X|\\ 의 열들이 서로 상관되어 있습니다. 상관이 약하면 그다지 심각한 문제는 아닙니다. 그러나 아래 그림은 변수들이 강하게 상관될 때의 "
+"문제를 보여 줍니다. 이 예에서 :math:`x_1`\\ 과 :math:`x_2`\\ 는 강한 양의 상관이 있습니다. 두 변수를 모두 사용하여 :math:`y`\\ 의 예측 "
+"모형을 만듭니다. 모형 평면 :math:`\\hat{y}=b_0 + b_1x_1 + b_2x_2`\\ 는 잔차 오차를 최소화하도록 찾습니다. 잔차 오차의 제곱합(즉 "
+"목적함수)에는 유일한 최솟값이 있습니다. 그러나 원래 :math:`x`-데이터가 아주 조금만 변해도, 목적함수는 거의 변하지 않지만 평면이 상관의 축을 중심으로 회전하면서 "
+":math:`\\mathbf{b}`\\ 의 해는 크게 달라집니다. 다음 그림에서 이를 볼 수 있습니다."
+
+#: latent-variable-modelling/principal-components-regression.rst
+msgid ""
+"Three axes: x1, x2 and y. In the plane of x1 and x2 the points lie close to one straight line. A "
+"shaded plane, labelled y-hat, is fitted through the data, and a curved arrow shows that the plane "
+"can rotate about the dashed line the points follow."
+msgstr ""
+"세 축 x1, x2, y. x1과 x2의 평면에서 점들은 한 직선 가까이에 놓여 있습니다. y-hat이라고 표시된 음영 평면이 데이터에 적합되어 있으며, 굽은 화살표는 점들이 "
+"따르는 파선을 중심으로 평면이 회전할 수 있음을 보여 줍니다."
+
+#: latent-variable-modelling/principal-components-regression.rst
+msgid ""
+"The plane will rotate around the axial, dashed line if we make small changes in the raw data. At "
+"each new rotation we will get very different values of :math:`b_1` and :math:`b_2`, even changing "
+"in sign(!), but the objective function's minimum value does not change very much. This phenomenon "
+"shows up in the least squares solution as wide confidence intervals for the coefficients, since "
+"strongly correlated columns make :math:`\\mathbf{X'X}` nearly singular, so the entries of "
+":math:`\\left(\\mathbf{X'X}\\right)^{-1}`, which set the width of the confidence intervals, are "
+"large. This has important consequences when you are trying to learn about your process from this "
+"model: you have to use caution. A model with low or uncorrelated variables is well-supported by "
+"the data, and cannot be arbitrarily rotated."
+msgstr ""
+"원자료를 조금만 바꾸어도 평면은 축이 되는 파선을 중심으로 회전합니다. 새로 회전할 때마다 :math:`b_1`\\ 과 :math:`b_2`\\ 의 값은 크게 달라지고 부호까지"
+" 바뀔 수 있지만(!), 목적함수의 최솟값은 별로 변하지 않습니다. 이 현상은 최소제곱 해에서 계수의 넓은 신뢰구간으로 나타납니다. 강하게 상관된 열들은 "
+":math:`\\mathbf{X'X}`\\ 를 거의 특이행렬로 만들며, 그러면 신뢰구간의 폭을 정하는 "
+":math:`\\left(\\mathbf{X'X}\\right)^{-1}`\\ 의 원소들이 커지기 때문입니다. 이 모형에서 공정에 대해 배우려고 할 때 이것은 중요한 결과를 "
+"낳으므로 주의해야 합니다. 변수들의 상관이 낮거나 없는 모형은 데이터가 잘 뒷받침하며, 임의로 회전할 수 없습니다."
+
+#: latent-variable-modelling/principal-components-regression.rst
+msgid ""
+"The common \"solution\" to this problem of collinearity is to resort to variable selection. In the"
+" above example the modeller would select either :math:`x_1` or :math:`x_2`. In general, the "
+"modeller must select a subset of uncorrelated columns from the :math:`K` columns in |X| rather "
+"than using the full matrix. When :math:`K` is large, then this becomes a large computational "
+"burden. Further, it is not clear what the trade-offs are, and how many columns should be in the "
+"subset. When is a correlation too large to be problematic?"
+msgstr ""
+"이 공선성 문제에 대한 흔한 \"해법\"은 변수 선택에 의존하는 것입니다. 위의 예에서 모형을 만드는 사람은 :math:`x_1`\\ 이나 :math:`x_2` 가운데 하나를 "
+"선택할 것입니다. 일반적으로는 전체 행렬을 사용하는 대신, |X|\\ 의 :math:`K`\\ 개 열에서 서로 상관이 없는 열의 부분집합을 선택해야 합니다. "
+":math:`K`\\ 가 크면 계산 부담이 커집니다. 게다가 절충해야 할 점이 무엇인지, 부분집합에 열을 몇 개 넣어야 하는지도 분명하지 않습니다. 상관이 얼마나 커야 문제가 "
+"될까요?"
+
+#: latent-variable-modelling/principal-components-regression.rst
+msgid ""
+"We face another problem with MLR: the assumption that the variables in |X| are measured without "
+"error, which we know to be untrue in many practical engineering situations. Error in |X| biases "
+"the coefficients; and with strongly correlated columns even small errors, in |X| or in |y|, move "
+"the plane a great deal. Furthermore, MLR cannot handle missing data. To summarize, the "
+"shortcomings of multiple linear regression are that:"
+msgstr ""
+"MLR에는 또 다른 문제가 있습니다. |X|\\ 의 변수들이 오차 없이 측정되었다고 가정하는 것인데, 실제 공학 상황에서는 많은 경우 이 가정이 맞지 않는다는 것을 알고 "
+"있습니다. |X|\\ 의 오차는 계수를 치우치게 하며, 열들이 강하게 상관되어 있으면 |X|\\ 나 |y|\\ 의 작은 오차도 평면을 크게 움직입니다. 또한 MLR은 결측 "
+"데이터를 다룰 수 없습니다. 요약하면 다중선형회귀의 단점은 다음과 같습니다."
+
+#: latent-variable-modelling/principal-components-regression.rst
+msgid "it cannot handle strongly correlated columns in |X|"
+msgstr "|X|\\ 에 강하게 상관된 열이 있으면 다룰 수 없습니다."
+
+#: latent-variable-modelling/principal-components-regression.rst
+msgid "it assumes |X| is noise-free, which it almost never is in practice"
+msgstr "|X|\\ 에 잡음이 없다고 가정하지만, 실제로는 잡음이 없는 경우가 거의 없습니다."
+
+#: latent-variable-modelling/principal-components-regression.rst
+msgid "cannot handle missing values in |X|"
+msgstr "|X|\\ 의 결측값을 다룰 수 없습니다."
+
+#: latent-variable-modelling/principal-components-regression.rst
+msgid ""
+"MLR requires that :math:`N > K`, which can be impractical in many circumstances, which leads to"
+msgstr "MLR에는 :math:`N > K`\\ 라는 조건이 필요하며, 이 조건은 많은 상황에서 현실적이지 않을 수 있습니다. 그래서 다음이 필요해집니다."
+
+#: latent-variable-modelling/principal-components-regression.rst
+msgid ""
+"variable selection to meet the :math:`N > K` requirement, and to gain independence between columns"
+" of |X|, but that selection process is non-obvious, and may lead to suboptimal predictions."
+msgstr ""
+":math:`N > K` 조건을 만족시키고 |X|\\ 의 열들이 서로 독립이 되게 하기 위한 변수 선택입니다. 그러나 그 선택 과정은 명확하지 않으며, 최적이 아닌 예측으로 "
+"이어질 수 있습니다."
+
+#: latent-variable-modelling/principal-components-regression.rst
+msgid ""
+"The main idea with principal component regression is to replace the :math:`K` columns in |X| with "
+"their uncorrelated :math:`A` score vectors from PCA."
+msgstr "주성분회귀의 핵심 개념은 |X|\\ 의 :math:`K`\\ 개 열을, PCA에서 얻은 서로 상관이 없는 스코어 벡터 :math:`A`\\ 개로 바꾸는 것입니다."
+
+#: latent-variable-modelling/principal-components-regression.rst
+msgid ""
+"Two block diagrams. Multiple linear regression: the N by K matrix X leads, by MLR, to the N by 1 "
+"vector y. Principal component regression: X leads, by PCA, to the N by A score matrix T, which "
+"leads, by MLR, to y."
+msgstr ""
+"두 개의 블록 그림. 다중선형회귀: N행 K열의 행렬 X에서 MLR을 거쳐 N행 1열의 벡터 y로 이어집니다. 주성분회귀: X에서 PCA를 거쳐 N행 A열의 스코어 행렬 T로,"
+" 다시 MLR을 거쳐 y로 이어집니다."
+
+#: latent-variable-modelling/principal-components-regression.rst
+msgid ""
+"In other words, we replace the :math:`N \\times K` matrix of raw data with a smaller :math:`N "
+"\\times A` matrix of data that summarizes the original |X| matrix. Then we relate these :math:`A` "
+"scores to the |y| variable. Mathematically it is a two-step process:"
+msgstr ""
+"다시 말해, 원자료의 :math:`N \\times K` 행렬을 원래 행렬 |X|\\ 를 요약하는 더 작은 :math:`N \\times A` 행렬로 바꿉니다. 그런 다음 이 "
+":math:`A`\\ 개의 스코어를 |y|-변수와 관련짓습니다. 수학적으로는 두 단계로 이루어진 과정입니다."
+
+#: latent-variable-modelling/principal-components-regression.rst
+msgid ""
+"Here |y| is mean-centered, as the columns of |X| are, so the model has no intercept, and the mean "
+"of |y| is added back to a prediction. Because :math:`\\mathbf{T'T}` is diagonal, each coefficient "
+"is its own one-variable regression, :math:`b_a = \\mathbf{t}'_a\\mathbf{y} / "
+"\\left(\\mathbf{t}'_a\\mathbf{t}_a\\right)`, and in terms of the preprocessed :math:`x`-variables "
+"the model is :math:`\\widehat{\\mathbf{y}} = \\mathbf{XPb}`, with the :math:`K` coefficients "
+":math:`\\mathbf{Pb}`."
+msgstr ""
+"여기서 |y|\\ 는 |X|\\ 의 열들과 마찬가지로 평균 중심화했으므로 모형에는 절편이 없으며, 예측값에는 |y|\\ 의 평균을 다시 더합니다. "
+":math:`\\mathbf{T'T}`\\ 가 대각행렬이므로 각 계수는 변수가 하나인 회귀의 계수 :math:`b_a = \\mathbf{t}'_a\\mathbf{y} / "
+"\\left(\\mathbf{t}'_a\\mathbf{t}_a\\right)`\\ 입니다. 전처리한 :math:`x`-변수로 나타내면 모형은 "
+":math:`\\widehat{\\mathbf{y}} = \\mathbf{XPb}`\\ 이고, :math:`K`\\ 개의 계수는 :math:`\\mathbf{Pb}`\\ "
+"입니다."
+
+#: latent-variable-modelling/principal-components-regression.rst
+msgid "This has a number of advantages:"
+msgstr "이 방법에는 다음과 같은 여러 장점이 있습니다."
+
+#: latent-variable-modelling/principal-components-regression.rst
+msgid ""
+"The columns in |T|, the scores from PCA, are orthogonal to each other, obtaining independence for "
+"the least-squares step."
+msgstr "PCA의 스코어인 |T|\\ 의 열들은 서로 직교하므로, 최소제곱 단계에서 독립성을 얻습니다."
+
+#: latent-variable-modelling/principal-components-regression.rst
+msgid "These |T| scores can be calculated even if there are missing data in |X|."
+msgstr "|X|\\ 에 결측 데이터가 있어도 이 |T| 스코어를 계산할 수 있습니다."
+
+#: latent-variable-modelling/principal-components-regression.rst
+msgid ""
+"We have relaxed the assumption that |X| is free of error, since :math:`\\mathbf{X} = \\mathbf{TP' "
+"+ E}`: the regression uses only |T|, and the noise is left in :math:`\\mathbf{E}`. We have "
+"replaced it with the assumption that there is no error in |T|, a more realistic assumption, since "
+"PCA separates the noise from the systematic variation in |X|. The :math:`\\mathbf{T}\\text{'s}` "
+"are expected to have much less noise than the  :math:`\\mathbf{X}\\text{'s}`."
+msgstr ""
+":math:`\\mathbf{X} = \\mathbf{TP' + E}`\\ 이므로 |X|\\ 에 오차가 없다는 가정이 완화되었습니다. 회귀는 |T|\\ 만 사용하고, 잡음은 "
+":math:`\\mathbf{E}`\\ 에 남습니다. 이 가정 대신 |T|\\ 에 오차가 없다고 가정합니다. PCA가 |X|\\ 의 체계적인 변동에서 잡음을 분리하므로 이것이 "
+"더 현실적인 가정입니다. :math:`\\mathbf{T}\\text{'s}`\\ 의 잡음은 :math:`\\mathbf{X}\\text{'s}`\\ 보다 훨씬 적을 것으로 "
+"예상됩니다."
+
+#: latent-variable-modelling/principal-components-regression.rst
+msgid ""
+"The relationship of each score column in |T| to vector |y| can be interpreted independently of "
+"each other."
+msgstr "|T|\\ 의 각 스코어 열과 벡터 |y| 사이의 관계는 서로 독립적으로 해석할 수 있습니다."
+
+#: latent-variable-modelling/principal-components-regression.rst
+msgid ""
+"Using MLR requires that :math:`N > K`, but with PCR this changes to :math:`N > A`; an assumption "
+"that is more easily met for short and wide |X| matrices with many correlated columns."
+msgstr ""
+"MLR을 사용하려면 :math:`N > K`\\ 여야 하지만, PCR에서는 이 조건이 :math:`N > A`\\ 로 바뀝니다. 상관된 열이 많고 행이 적으며 폭이 넓은 행렬 "
+"|X|\\ 에서는 이 조건을 더 쉽게 만족시킬 수 있습니다."
+
+#: latent-variable-modelling/principal-components-regression.rst
+msgid ""
+"There is much less need to resort to selecting variables from |X|; the general approach is to use "
+"the entire |X| matrix to fit the PCA model. We actually use the correlated columns in |X| to "
+"stabilize the PCA solution, much in the same way that extra data improves the estimate of a mean "
+"(recall the central limit theorem)."
+msgstr ""
+"|X|\\ 에서 변수를 선택해야 할 필요가 훨씬 줄어듭니다. 일반적인 방법은 행렬 |X| 전체를 사용하여 PCA 모형을 적합하는 것입니다. 데이터가 더 많으면 평균의 추정치가 "
+"좋아지는 것과 비슷하게(중심극한정리를 떠올리십시오), |X|\\ 의 상관된 열들은 실제로 PCA의 해를 안정시키는 데 쓰입니다."
+
+#: latent-variable-modelling/principal-components-regression.rst
+msgid ""
+"But by far one of the greatest advantages of PCR though is the free consistency check that one "
+"gets on the raw data, split into a distance within the model plane (|T2|) and a distance off it "
+"(SPE). Always check the SPE and Hotelling's |T2| value for a new observation during the first "
+"step. If the new observation is close to the model plane (its SPE is small), and |T2| is within "
+"the range of the previous |T2| values, then the prediction from the second step should be "
+"reasonable."
+msgstr ""
+"그러나 PCR의 가장 큰 장점 가운데 하나는 원자료의 일관성 점검을 추가 비용 없이 할 수 있다는 것입니다. 이 점검은 모형 평면 안에서의 거리(|T2|)와 모형 평면에서 "
+"떨어진 거리(SPE)로 나뉩니다. 첫 번째 단계에서는 항상 새로운 관측값의 SPE와 호텔링의 |T2| 값을 확인하십시오. 새로운 관측값이 모형 평면에 가깝고(SPE가 작고) "
+"|T2|\\ 가 이전 |T2| 값들의 범위 안에 있으면, 두 번째 단계의 예측은 타당할 것입니다."
+
+#: latent-variable-modelling/principal-components-regression.rst
+msgid ""
+"Illustrated as follows we see the misleading strategy that is regularly seen with MLR. The "
+"modeller has built a least squares model relating :math:`x_1` and :math:`x_2` to :math:`y`, over "
+"the given ranges of :math:`x`. The closed circles represent the actual data, while the open "
+"circles are the projections of the :math:`x_1` and :math:`x_2` values on the :math:`x_1 - x_2` "
+"plane. The predictive model works adequately."
+msgstr ""
+"아래 그림은 MLR에서 자주 볼 수 있는, 잘못된 결론으로 이끄는 방식을 보여 줍니다. 모형을 만드는 사람은 주어진 :math:`x`\\ 의 범위에서 :math:`x_1`\\ "
+"과 :math:`x_2`\\ 를 :math:`y`\\ 와 관련짓는 최소제곱 모형을 만들었습니다. 속이 찬 원은 실제 데이터를 나타내고, 속이 빈 원은 :math:`x_1`\\ "
+"과 :math:`x_2` 값을 :math:`x_1 - x_2` 평면 위로 투영한 것입니다. 이 예측 모형은 충분히 잘 작동합니다."
+
+#: latent-variable-modelling/principal-components-regression.rst
+msgid ""
+"Three axes: x1 from -5 to +6, x2 from -2 to +3, and y. The filled circles, the data, lie along a "
+"dashed line on a shaded model plane; the open circles, their projections on the plane of x1 and "
+"x2, also lie close to one line. A star labelled New point is inside both ranges but away from that"
+" line."
+msgstr ""
+"세 축: -5에서 +6까지의 x1, -2에서 +3까지의 x2, 그리고 y. 데이터를 나타내는 속이 찬 원은 음영으로 표시한 모형 평면 위의 파선을 따라 놓여 있습니다. 이 "
+"점들을 x1과 x2의 평면 위로 투영한 속이 빈 원도 한 직선 가까이에 놓여 있습니다. New point(새로운 점)라고 표시된 별은 두 범위 안에 있지만 그 직선에서 떨어져 "
+"있습니다."
+
+#: latent-variable-modelling/principal-components-regression.rst
+msgid ""
+"But the misleading strategy often used by engineers is to say that the model is valid as long as "
+":math:`-5 \\leq x_1 \\leq +6` and :math:`-2 \\leq x_2 \\leq +3`. If the engineer wants to use the "
+"model at the point marked with a star, the results will be uncertain, even though that point obeys"
+" the given constraints. The problem is that the engineer has not taken the correlation between the"
+" variables into account. With PCR we would immediately detect this: the starred point would have a"
+" large SPE value from the PCA step, here a one-component model, indicating it is not consistent "
+"with the model."
+msgstr ""
+"그러나 엔지니어들이 흔히 사용하는 잘못된 방식은 :math:`-5 \\leq x_1 \\leq +6`\\ 이고 :math:`-2 \\leq x_2 \\leq +3`\\ 이기만 "
+"하면 모형이 유효하다고 말하는 것입니다. 엔지니어가 별로 표시한 점에서 모형을 사용하려고 하면, 그 점이 주어진 제약을 만족하더라도 결과는 불확실할 것입니다. 문제는 변수들 "
+"사이의 상관을 고려하지 않았다는 것입니다. PCR을 사용하면 이를 바로 탐지할 수 있습니다. 별로 표시한 점은 PCA 단계(여기서는 성분이 하나인 모형)에서 SPE 값이 커서,"
+" 모형과 일치하지 않음을 알려 줍니다."
+
+#: latent-variable-modelling/principal-components-regression.rst
+msgid "Here then is the procedure for **building** a principal component regression model."
+msgstr "주성분회귀 모형을 **만드는** 절차는 다음과 같습니다."
+
+#: latent-variable-modelling/principal-components-regression.rst
+msgid "Collect the |X| and |y| data required for the model."
+msgstr "모형에 필요한 |X| 데이터와 |y| 데이터를 수집합니다."
+
+#: latent-variable-modelling/principal-components-regression.rst
+msgid ""
+"Build a PCA model on the data in |X|, fitting :math:`A` components. We usually set :math:`A` by "
+"cross-validation of the PCA model, but often components beyond this will be useful: a later "
+"component with little variance in |X| can still be the one that is correlated with |y|, so compare"
+" the cross-validated prediction error of |y| for a few values of :math:`A`. Iterate back to this "
+"point after the initial model to assess if :math:`A` should be changed."
+msgstr ""
+"|X|\\ 의 데이터에 :math:`A`\\ 개의 성분을 적합하여 PCA 모형을 만듭니다. :math:`A`\\ 는 보통 PCA 모형의 교차검증으로 정하지만, 그보다 많은 "
+"성분이 유용한 경우도 흔합니다. |X|\\ 에서 분산이 작은 뒤쪽 성분이 |y|\\ 와 상관된 성분일 수도 있기 때문입니다. 따라서 :math:`A`\\ 의 몇 가지 값에 대해"
+" 교차검증으로 구한 |y|\\ 의 예측오차를 비교하십시오. 처음 모형을 만든 뒤에는 이 단계로 돌아와 :math:`A`\\ 를 바꾸어야 하는지 평가하십시오."
+
+#: latent-variable-modelling/principal-components-regression.rst
+msgid ""
+"Examine the SPE and |T2| plots from the PCA model to ensure the model is not biased by unusual "
+"outliers."
+msgstr "PCA 모형의 SPE 그림과 |T2| 그림을 살펴보고, 비정상적인 이상치 때문에 모형이 치우치지 않았는지 확인합니다."
+
+#: latent-variable-modelling/principal-components-regression.rst
+msgid ""
+"Use the columns in |T| from PCA as your data source for the usual multiple linear regression model"
+" (i.e. they are now the |X|-variables in an MLR model)."
+msgstr "PCA에서 얻은 |T|\\ 의 열을 보통의 다중선형회귀 모형의 데이터로 사용합니다(즉 이제 이 열들이 MLR 모형의 |X|-변수입니다)."
+
+#: latent-variable-modelling/principal-components-regression.rst
+msgid ""
+"Solve for the MLR model parameters, :math:`\\mathbf{b} = "
+"\\left(\\mathbf{T'T}\\right)^{-1}\\mathbf{T'y}`, an :math:`A \\times 1` vector, with each "
+"coefficient entry in :math:`\\mathbf{b}` corresponding to each score."
+msgstr ""
+"MLR 모형의 모수 :math:`\\mathbf{b} = \\left(\\mathbf{T'T}\\right)^{-1}\\mathbf{T'y}`\\ 를 구합니다. 이것은 "
+":math:`A \\times 1` 벡터이며, :math:`\\mathbf{b}`\\ 의 각 계수 항목은 각 스코어에 대응합니다."
+
+#: latent-variable-modelling/principal-components-regression.rst
+msgid "**Using** the principal component regression model for a new observation:"
+msgstr "새로운 관측값에 주성분회귀 모형을 **사용하는** 절차는 다음과 같습니다."
+
+#: latent-variable-modelling/principal-components-regression.rst
+msgid ""
+"Obtain your vector of new data, :math:`\\mathbf{x}'_\\text{new, raw}`, a :math:`1 \\times K` "
+"vector."
+msgstr "새로운 데이터의 벡터 :math:`\\mathbf{x}'_\\text{new, raw}`\\ 를 구합니다. 이것은 :math:`1 \\times K` 벡터입니다."
+
+#: latent-variable-modelling/principal-components-regression.rst
+msgid ""
+"Preprocess this vector in the same way that was done when building the PCA model (usually just "
+"mean centering and scaling) to obtain :math:`\\mathbf{x}'_\\text{new}`"
+msgstr ""
+"PCA 모형을 만들 때와 같은 방법으로 이 벡터를 전처리하여(보통은 평균 중심화와 척도화만 합니다) :math:`\\mathbf{x}'_\\text{new}`\\ 를 얻습니다."
+
+#: latent-variable-modelling/principal-components-regression.rst
+msgid ""
+"Calculate the scores for this new observation: :math:`\\mathbf{t}'_\\text{new} = "
+"\\mathbf{x}'_{\\text{new}} \\mathbf{P}`."
+msgstr "이 새로운 관측값의 스코어를 계산합니다: :math:`\\mathbf{t}'_\\text{new} = \\mathbf{x}'_{\\text{new}} \\mathbf{P}`."
+
+#: latent-variable-modelling/principal-components-regression.rst
+msgid ""
+"Find the predicted value of this observation: :math:`\\widehat{\\mathbf{x}}'_\\text{new} = "
+"\\mathbf{t}'_\\text{new} \\mathbf{P}'`."
+msgstr "이 관측값의 예측값을 구합니다: :math:`\\widehat{\\mathbf{x}}'_\\text{new} = \\mathbf{t}'_\\text{new} \\mathbf{P}'`."
+
+#: latent-variable-modelling/principal-components-regression.rst
+msgid ""
+"Calculate the residual vector: :math:`\\mathbf{e}'_\\text{new} = \\mathbf{x}'_{\\text{new}} - "
+"\\widehat{\\mathbf{x}}'_\\text{new}`."
+msgstr ""
+"잔차 벡터를 계산합니다: :math:`\\mathbf{e}'_\\text{new} = \\mathbf{x}'_{\\text{new}} - "
+"\\widehat{\\mathbf{x}}'_\\text{new}`."
+
+#: latent-variable-modelling/principal-components-regression.rst
+msgid ""
+"Then compute the residual distance from the model plane: :math:`\\text{SPE}_\\text{new} = "
+"\\sqrt{\\mathbf{e}'_\\text{new} \\mathbf{e}_\\text{new}}`"
+msgstr ""
+"그런 다음 모형 평면까지의 잔차 거리를 계산합니다: :math:`\\text{SPE}_\\text{new} = \\sqrt{\\mathbf{e}'_\\text{new} "
+"\\mathbf{e}_\\text{new}}`"
+
+#: latent-variable-modelling/principal-components-regression.rst
+msgid ""
+"And the Hotelling's |T2| value for the new observation: :math:`T^2_\\text{new} = \\displaystyle "
+"\\sum_{a=1}^{a=A}{\\left(\\dfrac{t_{\\text{new},a}}{s_a}\\right)^2}`."
+msgstr ""
+"새로운 관측값의 호텔링의 |T2| 값도 계산합니다: :math:`T^2_\\text{new} = \\displaystyle "
+"\\sum_{a=1}^{a=A}{\\left(\\dfrac{t_{\\text{new},a}}{s_a}\\right)^2}`."
+
+#: latent-variable-modelling/principal-components-regression.rst
+msgid ""
+"Before calculating the prediction from the PCR model, first check if the "
+":math:`\\text{SPE}_\\text{new}` and :math:`T^2_\\text{new}` values are below their 95% or 99% "
+"limits. If the new observation is below these limits, then go on to calculate the prediction: "
+":math:`\\widehat{y}_\\text{new} = \\mathbf{t}'_\\text{new}\\mathbf{b}`, where :math:`\\mathbf{b}` "
+"was calculated in step 5 of the model-building procedure; then add the mean of :math:`\\mathbf{y}`"
+" (and undo any scaling of :math:`\\mathbf{y}`)."
+msgstr ""
+"PCR 모형으로 예측값을 계산하기 전에, 먼저 :math:`\\text{SPE}_\\text{new}`\\ 와 :math:`T^2_\\text{new}` 값이 95% 또는 "
+"99% 한계보다 작은지 확인합니다. 새로운 관측값이 이 한계보다 작으면 예측값을 계산합니다: :math:`\\widehat{y}_\\text{new} = "
+"\\mathbf{t}'_\\text{new}\\mathbf{b}`. 여기서 :math:`\\mathbf{b}`\\ 는 모형을 만드는 절차의 단계 5에서 계산한 것입니다. 그런 "
+"다음 :math:`\\mathbf{y}`\\ 의 평균을 더합니다(:math:`\\mathbf{y}`\\ 를 척도화했다면 그것도 원래대로 되돌립니다)."
+
+#: latent-variable-modelling/principal-components-regression.rst
+msgid ""
+"If either of the :math:`\\text{SPE}` or :math:`T^2` limits were exceeded, then one should "
+"investigate the contributions to SPE, |T2| or the individual scores to see why the new observation"
+" is unusual."
+msgstr ""
+":math:`\\text{SPE}` 또는 :math:`T^2`\\ 의 한계 가운데 하나라도 넘으면, SPE, |T2| 또는 개별 스코어에 대한 기여도를 조사하여 새로운 관측값이"
+" 왜 비정상적인지 알아보아야 합니다."
+
+#: latent-variable-modelling/principal-components-regression.rst
+msgid ""
+"Predictions of :math:`\\widehat{y}_\\text{new}` when a point is above either limit, especially the"
+" SPE limit, are not to be trusted."
+msgstr "점이 어느 한 한계라도, 특히 SPE 한계를 넘으면 :math:`\\widehat{y}_\\text{new}`\\ 의 예측은 신뢰할 수 없습니다."
+
+#: latent-variable-modelling/principal-components-regression.rst
+msgid ""
+"Multiple linear regression, though relatively simpler to implement, offers the leverage of the new"
+" observation (its distance from the center of the model, taking the correlation among the "
+":math:`x`-variables into account), and the width of its prediction interval, as a check on the new"
+" :math:`x`-values. The leverage cannot be calculated when :math:`\\mathbf{X'X}` is singular or "
+"when :math:`x`-values are missing, and it does not separate the distance within the model plane "
+"(|T2|) from the distance off it (SPE)."
+msgstr ""
+"다중선형회귀는 구현하기가 비교적 간단하지만, 새로운 :math:`x`-값을 점검하는 방법으로 새로운 관측값의 레버리지(:math:`x`-변수들 사이의 상관을 고려한, 모형의 "
+"중심에서의 거리)와 예측구간의 폭을 제공합니다. 그러나 :math:`\\mathbf{X'X}`\\ 가 특이행렬이거나 :math:`x`-값에 결측이 있으면 레버리지를 계산할 수 "
+"없습니다. 또한 레버리지는 모형 평면 안에서의 거리(|T2|)와 모형 평면에서 떨어진 거리(SPE)를 구분하지 않습니다."
+
+#: latent-variable-modelling/principal-components-regression.rst
+msgid ""
+"One of the main applications in engineering for PCR is in the use of software sensors, also called"
+" :ref:`inferential sensors <LVM_inferential_sensors>`. The method of PLS has some distinct "
+"advantages over PCR, so we prefer to use that method instead, as described next."
+msgstr ""
+"공학에서 PCR의 주요 응용 가운데 하나는 소프트 센서이며, :ref:`추론 센서 <LVM_inferential_sensors>`\\ (*inferential "
+"sensor*)라고도 합니다. PLS 방법은 PCR에 비해 몇 가지 뚜렷한 장점이 있으므로, 다음에 설명하는 PLS 방법을 더 선호합니다."

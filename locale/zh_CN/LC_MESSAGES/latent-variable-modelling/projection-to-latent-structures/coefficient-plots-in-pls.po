@@ -1,0 +1,140 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: latent-variable-modelling/projection-to-latent-structures/coefficient-plots-in-pls.rst
+msgid "Coefficient plots in PLS"
+msgstr "PLS 中的系数图"
+
+#: latent-variable-modelling/projection-to-latent-structures/coefficient-plots-in-pls.rst
+msgid ""
+"After building an initial PLS model some of the most informative plots to investigate are plots of"
+" the :math:`\\mathbf{r:c}` vectors: using either bar plots or scatter plots. (The notation "
+":math:`\\mathbf{r:c}` implies we superimpose a plot of :math:`\\mathbf{r}` on a plot of "
+":math:`\\mathbf{c}`.) These plots show the relationship between variables in |X|, between "
+"variables in |Y|, as well as the latent variable relationship between these two spaces. The number"
+" of latent variables, |A|, is a much smaller number than the original variables, :math:`K + M`, "
+"effectively compressing the data into a small number of informative plots."
+msgstr ""
+"建立初始的 PLS 模型之后，最有信息量的图之一是 :math:`\\mathbf{r:c}` 向量的图，可以使用条形图或散点图。（记号 :math:`\\mathbf{r:c}` 表示把 "
+":math:`\\mathbf{r}` 的图叠加在 :math:`\\mathbf{c}` 的图上。）这些图显示 |X| 中各变量之间的关系、\\ |Y| "
+"中各变量之间的关系，以及这两个空间之间的潜变量关系。潜变量的个数 |A| 比原始变量的个数 :math:`K + M` 小得多，从而有效地把数据压缩成少数几幅有信息量的图。"
+
+#: latent-variable-modelling/projection-to-latent-structures/coefficient-plots-in-pls.rst
+msgid ""
+"There are models where the number of components is of moderate size, around |A| = 4 to 8, in which"
+" case there are several combinations of :math:`\\mathbf{r:c}` plots to view. If we truly want to "
+"understand how all the |X| and |Y| variables are related, then we must spend time investigating "
+"all these plots. However, the coefficient plot can be a useful compromise if one wants to learn, "
+"in a single plot, how the |X| variables are related to the |Y| variables using *all* |A| "
+"*components*."
+msgstr ""
+"有些模型的成分个数为中等大小，大约 |A| = 4 到 8，这时要查看多种组合的 :math:`\\mathbf{r:c}` 图。如果确实想了解所有的 |X| 变量和 |Y| "
+"变量之间如何相关，就必须花时间研究所有这些图。不过，如果想在一幅图中了解使用\\ **全部** |A| **个成分**\\ 时 |X| 变量与 |Y| 变量的关系，系数图可以是一种有用的折中办法。"
+
+#: latent-variable-modelling/projection-to-latent-structures/coefficient-plots-in-pls.rst
+msgid "Caution using the coefficients"
+msgstr "使用系数时的注意事项"
+
+#: latent-variable-modelling/projection-to-latent-structures/coefficient-plots-in-pls.rst
+msgid ""
+"The coefficients turn PLS into something like multiple linear regression: they go directly from "
+"the |X|'s to the |Y|'s, using :math:`\\widehat{\\mathbf{y}}'_\\text{new} = "
+"\\mathbf{x}'_\\text{new} \\beta`. The prediction is the same as the one through the scores, but "
+"the checks on the way are lost."
+msgstr ""
+"系数使 PLS 变得类似于多元线性回归：利用 :math:`\\widehat{\\mathbf{y}}'_\\text{new} = \\mathbf{x}'_\\text{new} "
+"\\beta`\\ ，直接从 |X| 得到 |Y|\\ 。这样得到的预测值与通过得分得到的预测值相同，但失去了中间过程中的检查。"
+
+#: latent-variable-modelling/projection-to-latent-structures/coefficient-plots-in-pls.rst
+msgid ""
+"One of the major benefits of a PLS model is that we first calculate the scores, then verify |T2| "
+"and SPE are below their critical limits, e.g. 95% limits. If so, then we go ahead and calculate "
+"the predictions of |Y|. Direct calculation of |Y| bypasses this helpful information. Furthermore, "
+"using the :math:`\\beta` coefficients directly means that we cannot handle missing data."
+msgstr ""
+"PLS 模型的主要优点之一是，我们首先计算得分，然后验证 |T2| 和 SPE 是否低于它们的临界限值，例如 95% 限值。如果是，再计算 |Y| 的预测值。直接计算 |Y| "
+"会绕过这些有用的信息。此外，直接使用 :math:`\\beta` 系数意味着不能处理缺失数据。"
+
+#: latent-variable-modelling/projection-to-latent-structures/coefficient-plots-in-pls.rst
+msgid "*Use the coefficients to learn about your system*, and predict through the scores."
+msgstr "**用系数来了解您的系统**\\ ，而预测则要通过得分进行。"
+
+#: latent-variable-modelling/projection-to-latent-structures/coefficient-plots-in-pls.rst
+msgid ""
+"The coefficient plot is derived as follows. First preprocess the new observation, "
+":math:`\\mathbf{x}_\\text{new,raw}`, to obtain :math:`\\mathbf{x}_\\text{new}`."
+msgstr "系数图的推导如下。首先对新观测 :math:`\\mathbf{x}_\\text{new,raw}` 进行预处理，得到 :math:`\\mathbf{x}_\\text{new}`\\ 。"
+
+#: latent-variable-modelling/projection-to-latent-structures/coefficient-plots-in-pls.rst
+msgid ""
+"Project the new observation onto the model to get scores: :math:`\\mathbf{t}'_\\text{new} = "
+"\\mathbf{x}'_\\text{new} \\mathbf{R}`."
+msgstr "把新观测投影到模型上，得到得分：\\ :math:`\\mathbf{t}'_\\text{new} = \\mathbf{x}'_\\text{new} \\mathbf{R}`\\ 。"
+
+#: latent-variable-modelling/projection-to-latent-structures/coefficient-plots-in-pls.rst
+msgid ""
+"Calculate the predicted :math:`\\widehat{\\mathbf{y}}'_\\text{new} = \\mathbf{t}'_\\text{new} "
+"\\mathbf{C}'` using these scores."
+msgstr "用这些得分计算预测值 :math:`\\widehat{\\mathbf{y}}'_\\text{new} = \\mathbf{t}'_\\text{new} \\mathbf{C}'`\\ 。"
+
+#: latent-variable-modelling/projection-to-latent-structures/coefficient-plots-in-pls.rst
+msgid "Now combine these steps:"
+msgstr "现在把这些步骤合并起来："
+
+#: latent-variable-modelling/projection-to-latent-structures/coefficient-plots-in-pls.rst
+msgid ""
+"where the matrix :math:`\\beta` is a :math:`K \\times M` matrix: each column in :math:`\\beta` "
+"contains the regression coefficients for all |K| of the |X| variables, showing how they are "
+"related to each of the |M| |Y|-variables."
+msgstr ""
+"其中矩阵 :math:`\\beta` 是一个 :math:`K \\times M` 矩阵：\\ :math:`\\beta` 的每一列包含全部 |K| 个 |X| 变量的回归系数，显示它们与 "
+"|M| 个 |Y| 变量中的每一个如何相关。"
+
+#: latent-variable-modelling/projection-to-latent-structures/coefficient-plots-in-pls.rst
+msgid ""
+"From this derivation we see these regression coefficients are a function of *all* the latent "
+"variables in the model, since :math:`\\mathbf{R} = "
+"\\mathbf{W}\\left(\\mathbf{P}'\\mathbf{W}\\right)^{-1}` as shown in :ref:`an earlier section "
+"<LVM_PLS_W_and_R>`."
+msgstr ""
+"从这一推导可以看出，这些回归系数是模型中\\ **所有**\\ 潜变量的函数，因为 :math:`\\mathbf{R} = "
+"\\mathbf{W}\\left(\\mathbf{P}'\\mathbf{W}\\right)^{-1}`\\ ，如\\ :ref:`前面的一节 <LVM_PLS_W_and_R>`\\ "
+"所示。"
+
+#: latent-variable-modelling/projection-to-latent-structures/coefficient-plots-in-pls.rst
+msgid ""
+"In the example below there were :math:`A=6` components, and :math:`K=14` and :math:`M=5`. The "
+"model was fitted to all :math:`N=54` rows of the LDPE data, with |X| and |Y| centered and scaled, "
+"so the coefficients are for the scaled variables. Investigating all 6 of the  "
+":math:`\\mathbf{r:c}` vectors is informative, but the coefficient plot provides an efficient way "
+"to understand how the |X| variables are related to this particular |Y| variable across all the "
+"components in the model."
+msgstr ""
+"在下面的例子中，有 :math:`A=6` 个成分，\\ :math:`K=14`\\ ，\\ :math:`M=5`\\ 。该模型是对 LDPE 数据的全部 :math:`N=54` "
+"行拟合的，\\ |X| 和 |Y| 都经过中心化和缩放，因此这些系数对应于缩放后的变量。研究全部 6 个 :math:`\\mathbf{r:c}` "
+"向量能提供很多信息，但系数图是一种高效的方式，可以了解在模型的所有成分上，\\ |X| 变量与这个特定的 |Y| 变量如何相关。"
+
+#: latent-variable-modelling/projection-to-latent-structures/coefficient-plots-in-pls.rst
+msgid ""
+"Regression coefficients of the fourteen X-variables for conversion, sorted and coloured by sign"
+msgstr "十四个 X 变量对转化率的回归系数，经过排序，并按符号着色"
+
+#: latent-variable-modelling/projection-to-latent-structures/coefficient-plots-in-pls.rst
+msgid ""
+"In this example the ``Tin``, ``z2``, ``Tcin2`` and ``Tmax2``, ``Fi2``, ``Fi1``, ``Tmax1``, and "
+"``Press`` variables are all related to conversion, the |y| variable. This does not imply cause and"
+" effect. A coefficient shows how the model's prediction of conversion changes with that variable "
+"when the other variables are held fixed. With correlated |X|-variables it can differ in size, and "
+"even in sign, from the simple correlation between that variable and conversion: ``Tin`` has the "
+"largest coefficient in the plot, yet its simple correlation with conversion is the weakest of "
+"these eight variables."
+msgstr ""
+"在这个例子中，\\ ``Tin``\\ 、\\ ``z2``\\ 、\\ ``Tcin2``\\ 、\\ ``Tmax2``\\ 、\\ ``Fi2``\\ 、\\ ``Fi1``\\ 、\\ "
+"``Tmax1`` 和 ``Press`` 这些变量都与转化率（即 |y| 变量）有关。这并不意味着因果关系。系数显示的是，当其他变量保持不变时，模型对转化率的预测如何随该变量变化。当各 |X| "
+"变量相关时，系数的大小甚至符号都可能不同于该变量与转化率之间的简单相关：\\ ``Tin`` 在图中的系数最大，但在这八个变量中，它与转化率的简单相关却是最弱的。"

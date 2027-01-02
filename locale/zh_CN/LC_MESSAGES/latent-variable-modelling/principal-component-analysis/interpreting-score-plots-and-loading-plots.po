@@ -1,0 +1,602 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid "Interpreting score plots"
+msgstr "解读得分图"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"Before summarizing some points about how to interpret a score plot, let's quickly repeat what a "
+"score value is. There is one score value for each observation (row) in the data set, so there are "
+":math:`N` score values for the first component, another :math:`N` for the second component, and so"
+" on."
+msgstr ""
+"在总结解读得分图的要点之前，先简要回顾一下什么是得分值。数据集中的每个观测（行）都有一个得分值，因此第一成分有 :math:`N` 个得分值，第二成分又有 :math:`N` 个，依此类推。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"The score value for an observation, for say the first component, is the distance from the origin, "
+"along the direction (loading vector) of the first component, up to the point where that "
+"observation projects onto the direction vector. We repeat :ref:`an earlier figure here "
+"<LVM_PCA_geometric_interpretation>`, which shows the projected values for 2 of the observations."
+msgstr ""
+"以第一成分为例，某个观测的得分值是从原点出发，沿第一成分的方向（载荷向量），到该观测在方向向量上的投影点为止的距离。这里再次给出\\ :ref:`前面的一幅图 "
+"<LVM_PCA_geometric_interpretation>`\\ ，图中显示了其中 2 个观测的投影值。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"A centred swarm of points in the axes x1, x2 and x3, with a line through the origin labelled 1st "
+"component. Two points are joined to the line by perpendicular lines; the distance from the origin "
+"to where each perpendicular meets the line is the score of that point."
+msgstr ""
+"坐标轴 x1、x2 和 x3 中经过中心化的点云，一条穿过原点的直线标注为“1st component”（第一成分）。两个点用垂线与该直线相连；从原点到垂线与直线交点的距离，就是该点的得分。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"We used :ref:`geometric concepts in another section <LVM_mathematical_geometric_derivation>` that "
+"showed we can write: :math:`\\mathbf{T} = \\mathbf{X}\\mathbf{P}` to get all the scores value in "
+"one go. In this section we are plotting values from the columns of :math:`\\mathbf{T}`. In "
+"particular, for a single observation, for the :math:`a^\\text{th}` component:"
+msgstr ""
+"我们曾在\\ :ref:`另一节中利用几何概念 <LVM_mathematical_geometric_derivation>`\\ 说明，可以写出 :math:`\\mathbf{T} = "
+"\\mathbf{X}\\mathbf{P}`\\ ，从而一次得到所有的得分值。本节绘制的是 :math:`\\mathbf{T}` 各列中的值。具体来说，对于单个观测的第 "
+":math:`a^\\text{th}` 个成分："
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"The first score vector, :math:`\\mathbf{t}_1`, explains the greatest variation in the data; it is "
+"considered the most important score from that point of view, at least when we look at a data set "
+"for the first time. (After that we may find other scores that are more interesting). Then we look "
+"at the second score, which explains the next greatest amount of variation in the data, then the "
+"third score, and so on. Most often we will plot:"
+msgstr ""
+"第一个得分向量 :math:`\\mathbf{t}_1` "
+"解释了数据中最大的变异；从这个角度看，它被认为是最重要的得分，至少在我们第一次查看一个数据集时是如此。（之后我们可能会发现其他更有意思的得分。）接着查看第二个得分，它解释了数据中其次大的变异，然后是第三个得分，依此类推。最常绘制的图有："
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"time-series plots of the scores, or sequence order plots, depending on how the rows of |X| are "
+"ordered"
+msgstr "得分的时间序列图或顺序图，取决于 |X| 的各行是如何排序的"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid "scatter plots of one score against another score"
+msgstr "一个得分对另一个得分的散点图"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"An important point with PCA is that every row of |X| is multiplied by the same loadings in |P|, so"
+" two rows that are similar in |X| have similar scores in :math:`\\mathbf{T}`. We can see this "
+"quite easily using the previous equation. Imagine two similar observations taken from a process at"
+" different points in time. It would be quite hard to identify those similar points by looking at "
+"the :math:`K` columns of raw data, especially when the two rows are not close to each other. But "
+"with PCA, these two similar rows are multiplied by the same coefficients in |P| and will therefore"
+" give similar values of :math:`t`. So score plots allow us to rapidly locate similar observations."
+msgstr ""
+"PCA 的一个要点是，\\ |X| 的每一行都乘以 |P| 中相同的载荷，因此 |X| 中相似的两行，在 :math:`\\mathbf{T}` "
+"中的得分也相似。利用前面的公式很容易看出这一点。设想在不同时间点从同一过程中取得的两个相似的观测。仅凭查看 :math:`K` 列原始数据，很难找出这些相似的点，特别是当这两行彼此相隔较远时。但在"
+" PCA 中，这两个相似的行乘以 |P| 中相同的系数，因此得到相近的 :math:`t` 值。所以，得分图可以让我们迅速找到相似的观测。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"The converse needs care. Two rows with similar scores are similar only in the part of |X| that the"
+" :math:`A` components describe, so check that both also have a small :ref:`SPE "
+"<LVM_geometric_predictions>`, their distance off the model plane."
+msgstr ""
+"反过来则需要谨慎。得分相近的两行，只在 |X| 中由 :math:`A` 个成分所描述的那一部分上相似，因此还要检查两者的 :ref:`SPE "
+"<LVM_geometric_predictions>`\\ （即它们到模型平面的距离）是否也都很小。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"When investigating score plots we look for *clustering*, *outliers*, time-based *patterns*. We can"
+" also colour-code our plots to be more informative. Let's take a look at each of these."
+msgstr "研究得分图时，我们寻找\\ **聚类**\\ 、\\ **异常值**\\ 以及与时间有关的\\ **模式**\\ 。我们还可以对图进行颜色编码，使其提供更多信息。下面逐一介绍。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid "**Clustering**"
+msgstr "**聚类**"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"We usually start by looking at the :math:`(\\mathbf{t}_1, \\mathbf{t}_2)` scatterplot of the "
+"scores, the two directions of greatest variation in the data. As just previously explained, "
+"observations in the rows of |X| that are similar will fall close to each other, i.e. they cluster "
+"together, in these score plots. Here is an example of a score plot, calculated from data from a "
+"fluidized catalytic cracking (FCC) process [Taken from the Masters thesis of Carol Slama (McMaster"
+" University, p 78, 1991)]."
+msgstr ""
+"通常我们首先查看得分的 :math:`(\\mathbf{t}_1, \\mathbf{t}_2)` 散点图，这是数据中变异最大的两个方向。正如刚才所解释的，在这些得分图中，\\ |X| "
+"的行中相似的观测会彼此靠近，即聚集在一起。下面是一个得分图的例子，由流化催化裂化（FCC）过程的数据计算得到 [摘自 Carol Slama 的硕士论文（McMaster University，第"
+" 78 页，1991 年）]。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid "Screenshot from thesis; used with permission (see gmail email on 16 December 2011)"
+msgstr "论文的截图；经许可使用（见 2011 年 12 月 16 日的 gmail 邮件）"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"It shows how the process was operating in region A, then moved to region B and finally region C. "
+"This provides a 2-dimensional window into the movements from the :math:`K=147` original variables."
+msgstr "图中显示，过程先在区域 A 运行，然后移到区域 B，最后移到区域 C。这提供了一个 2 维的窗口，用来观察原来 :math:`K=147` 个变量的变动。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid "**Outliers**"
+msgstr "**异常值**"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"Outliers are readily detected in a score plot, and using the equation below we can see why. Recall"
+" that the data in |X| have been centered and scaled, so the :math:`x`-value for a variable that is"
+" operating at the mean level will be roughly zero. An observation that is at the mean value for "
+"all :math:`K` variables will have a score vector of :math:`\\mathbf{t}_i = [0, 0, \\ldots, 0]`. An"
+" observation that is unusual when the variables are considered together is called a "
+":index:`multivariate outlier <single: multivariate outlier>`; it need not be unusual in any single"
+" variable. One kind has one or more score values that are far from zero, and will show up on the "
+"outer edges of the score scatterplots. The other kind lies far off the model plane, and shows up "
+"in the :ref:`SPE <LVM_geometric_predictions>` instead."
+msgstr ""
+"在得分图中很容易发现异常值，利用下面的公式可以看出原因。请回想一下，\\ |X| 中的数据已经过中心化和缩放，因此处于平均水平的变量，其 :math:`x` 值大致为零。如果一个观测的全部 "
+":math:`K` 个变量都处于平均值，它的得分向量就是 :math:`\\mathbf{t}_i = [0, 0, \\ldots, 0]`\\ "
+"。如果把各变量放在一起考虑时，某个观测不同寻常，它就称为\\ :index:`多变量异常值 <single: multivariate outlier>`\\ "
+"；它在任何单个变量上都不一定不同寻常。其中一类有一个或多个远离零的得分值，会出现在得分散点图的外缘。另一类则远离模型平面，会在 :ref:`SPE "
+"<LVM_geometric_predictions>` 中显现出来。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"Sometimes all it takes is for one variable, :math:`x_{i,k}` to be far away from its average to "
+"cause :math:`t_{i,a}` to be large:"
+msgstr "有时，只要有一个变量 :math:`x_{i,k}` 远离其平均值，就足以使 :math:`t_{i,a}` 很大："
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"But usually it is a combination of more than one :math:`x`-variable. There are :math:`K` terms in "
+"this equation, each of which *contribute* to the score value. A bar plot of each of these "
+":math:`K` terms, :math:`x_{i,k} \\,\\, p_{k,a}`, is called a :index:`contribution plot <single: "
+"contribution plot>`. It shows which variable(s) most contribute to the large score value."
+msgstr ""
+"但通常是多个 :math:`x` 变量共同作用的结果。这个公式中有 :math:`K` 项，每一项都对得分值有\\ **贡献**\\ 。把这 :math:`K` 项 :math:`x_{i,k} "
+"\\,\\, p_{k,a}` 分别画成条形的图，称为\\ :index:`贡献图 <single: contribution plot>`\\ 。它显示哪个（或哪些）变量对较大的得分值贡献最大。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"As an example from the :ref:`food texture data <LVM_food_texture_example>` from earlier, we saw "
+"that observation 33 had a large negative :math:`\\mathbf{t}_1` value. From :ref:`that prior "
+"equation <LVM_eqn_LVM_t1_food_texture>`:"
+msgstr ""
+"以前面的\\ :ref:`食品质地数据 <LVM_food_texture_example>`\\ 为例，我们看到观测 33 的 :math:`\\mathbf{t}_1` "
+"值是一个很大的负值。由\\ :ref:`前面的那个公式 <LVM_eqn_LVM_t1_food_texture>`\\ ："
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"The model itself reports :math:`t_{33,1} = -4.17`; the small gap comes from rounding the loadings "
+"to two decimals. The :math:`K=5` terms that contribute to this value are illustrated as a bar "
+"plot, where the sum of the bar heights add up to :math:`-4.17`:"
+msgstr ""
+"模型本身给出 :math:`t_{33,1} = -4.17`\\ ；微小的差异来自把载荷舍入到两位小数。对这个值有贡献的 :math:`K=5` 项用条形图表示，各条形的高度之和为 "
+":math:`-4.17`\\ ："
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid "Contribution of each variable to the first score of observation 33, all negative"
+msgstr "各变量对观测 33 的第一个得分的贡献，全部为负"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid "``score_contributions`` computes those :math:`K` terms, one row per observation:"
+msgstr "``score_contributions`` 计算这 :math:`K` 项，每个观测一行："
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"The bars summing to the score is what makes them contributions: each one is the amount of "
+":math:`t_{33,1}` that a single variable supplied. Notice also that this is not the loading plot. A"
+" loading describes the whole data set, while a contribution describes one observation, so a "
+"variable with a large loading contributes nothing to an observation that sits at that variable's "
+"average value."
+msgstr ""
+"各条形之和等于得分，这正是它们被称为贡献的原因：每个条形都是单个变量为 :math:`t_{33,1}` "
+"提供的量。还要注意，这不是载荷图。载荷描述整个数据集，而贡献描述一个观测；因此，即使某个变量的载荷很大，如果一个观测在该变量上处于平均值，这个变量对该观测也没有贡献。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"This gives a more accurate indication of exactly how the low :math:`t_{33,1}` value was achieved. "
+"Previously we had said that pastry 33 was denser than the other pastries, and had a higher "
+"fracture angle; now we can see the relative contributions from each variable more clearly."
+msgstr "这更准确地说明了 :math:`t_{33,1}` 的低值究竟是如何得到的。之前我们说过，糕点 33 的密度比其他糕点大，断裂角也更大；现在可以更清楚地看到每个变量的相对贡献。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"In the figure from the FCC process (in the :ref:`preceding subsection on clustering "
+"<LVM_slama_thesis_screenshot_>`), the cluster marked C was far from the origin, relative to the "
+"other observations. This indicates that the process was operating differently around that time. If"
+" the model is built only from normal operation, then normal operation is found around the center "
+"of the score plot. These outlying observations can be investigated as to why they are unusual by "
+"constructing contribution bar plots for a few of the points in cluster C."
+msgstr ""
+"在 FCC 过程的图中（见\\ :ref:`前面关于聚类的小节 <LVM_slama_thesis_screenshot_>`\\ ），与其他观测相比，标记为 C "
+"的聚类离原点很远。这表明过程在那段时间前后的运行方式有所不同。如果模型只用正常运行的数据建立，那么正常运行就位于得分图的中心附近。对于这些偏离在外的观测，可以为聚类 C "
+"中的几个点绘制贡献条形图，研究它们为什么不同寻常。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid "**Time-based or sequence-based trends**"
+msgstr "**随时间或顺序变化的趋势**"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"Any strong and consistent time-based or sequence-order trends in the raw data will be reflected in"
+" the scores also. Visual observation of each score vector may show interesting phenomena such as "
+"oscillations, spikes or other patterns of interest. As just described, contribution plots can be "
+"used to see which of the original variables in |X| are most related with these phenomena."
+msgstr ""
+"原始数据中任何强烈而一致的时间趋势或顺序趋势，也会反映在得分中。观察每个得分向量，可能会发现有意思的现象，例如振荡、尖峰或其他值得注意的模式。如前所述，可以用贡献图查看 |X| "
+"中哪些原始变量与这些现象关系最密切。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid "**Colour-coding**"
+msgstr "**颜色编码**"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"Plotting any two score variables on a scatter plot shows how the observations are spread in those "
+"two uncorrelated directions. Additional information can be provided by :ref:`colour-coding the "
+"points on the plot <reference_to_use_of_colour>` by some other, 3rd variable of interest. For "
+"example, a binary colour scheme could denote success or failure of each observation."
+msgstr ""
+"把任意两个得分变量画在散点图上，可以显示观测在这两个不相关的方向上如何分布。按照另一个感兴趣的变量，即第 3 个变量，\\ :ref:`对图上的点进行颜色编码 "
+"<reference_to_use_of_colour>`\\ ，可以提供更多信息。例如，可以用两种颜色表示每个观测是成功还是失败。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"A continuous 3rd variable can be implied using a sequential colour scale, going from light to "
+"dark, together with an accompanying legend. For example profitability of operation at that point, "
+"or some other process variable. A 4th dimension could be inferred by plotting smaller or larger "
+"points. We saw an example of these :ref:`high-density visualizations <reference_to_use_of_colour>`"
+" earlier."
+msgstr ""
+"连续的第 3 个变量，可以用由浅到深的顺序色标并配上图例来表示，例如该点的运行盈利能力，或其他某个过程变量。第 4 个维度可以通过绘制较小或较大的点来体现。前面已经见过这类\\ "
+":ref:`高密度可视化 <reference_to_use_of_colour>`\\ 的一个例子。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid "**Summary**"
+msgstr "**小结**"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid "Points close to the average appear at the origin of the score plot."
+msgstr "接近平均值的点出现在得分图的原点处。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid "Scores further out are either outliers or naturally extreme observations."
+msgstr "离原点较远的得分，要么是异常值，要么是自然出现的极端观测。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"We can infer, *in general*, why a point is at the outer edge of a score plot by cross-referencing "
+"with the loadings. This is because the scores are a linear combination of the data in |X| as given"
+" by the coefficients in |P|."
+msgstr "通过与载荷相互对照，我们可以\\ **大致**\\ 推断某个点为什么位于得分图的外缘。这是因为得分是 |X| 中数据的线性组合，其系数由 |P| 给出。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"We can *determine exactly why* a point is at the outer edge of a score plot by constructing a "
+"contribution plot to see which of the original variables in |X| are most related with a particular"
+" score. This provides a more precise indication of exactly why a score is at its given position."
+msgstr "绘制贡献图，查看 |X| 中哪些原始变量与某个得分关系最密切，就可以\\ **准确地确定**\\ 某个点位于得分图外缘的原因。这能更精确地说明，某个得分究竟为什么处于它所在的位置。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"Original observations in |X| that are similar to each other will be similar in the score plot, "
+"while observations much further apart are dissimilar. This comes from the way the scores are "
+"computed: every row is multiplied by the same loadings. Two observations that are close in the "
+"score plot are similar in the part of |X| the model describes, provided both have a small SPE. It "
+"is much easier to detect this similarity in an :math:`A`-dimensional space than the original "
+":math:`K`-dimensional space."
+msgstr ""
+"|X| 中彼此相似的原始观测，在得分图中也相近，而相距较远的观测则不相似。这源于得分的计算方式：每一行都乘以相同的载荷。对于得分图中靠近的两个观测，只要两者的 SPE 都很小，它们在 |X| "
+"中由模型描述的那一部分上就是相似的。在 :math:`A` 维空间中发现这种相似性，比在原来的 :math:`K` 维空间中容易得多。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid "Interpreting loading plots"
+msgstr "解读载荷图"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"Recall that the :index:`loadings plot <pair: loadings plot, interpretation of; latent variable "
+"modelling>` is a plot of the direction vectors that define the model. Returning back to a previous"
+" illustration:"
+msgstr ""
+"请回想一下，\\ :index:`载荷图 <pair: loadings plot, interpretation of; latent variable modelling>`\\ "
+"是把定义模型的各个方向向量画出来的图。回到前面的一幅示意图："
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"A centred swarm of points in the axes x1, x2 and x3, with two perpendicular lines through the "
+"origin, labelled 1st component and 2nd component, and a dotted rectangle that outlines the plane "
+"they span. Two points are joined to each line by perpendicular lines."
+msgstr ""
+"坐标轴 x1、x2 和 x3 中经过中心化的点云，两条互相垂直的直线穿过原点，分别标注为“1st component”（第一成分）和“2nd "
+"component”（第二成分），一个虚线矩形勾勒出它们所张成的平面。两个点分别用垂线与每条直线相连。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"In this system the first component, :math:`\\mathbf{p}_1`, is oriented primarily in the "
+":math:`x_2` direction, with smaller amounts in the other directions. A loadings plot would show a "
+"large coefficient (negative or positive) for the :math:`x_2` variable and smaller coefficients for"
+" the others. Imagine this were the only component in the model, i.e. it is a one-component model. "
+"Suppose also that these three variables are in the same units and were centered but not scaled. "
+"Then :math:`x_2` varies far more than the other two, so most of the total variance in the system "
+"is in :math:`x_2`. Say these 3 variables represented the quality of our product, and we had been "
+"getting complaints about the variability of it. This model indicates that most of that "
+"variability, in these units, is in :math:`x_2`."
+msgstr ""
+"在这个系统中，第一成分 :math:`\\mathbf{p}_1` 主要指向 :math:`x_2` 方向，在其他方向上的分量较小。在载荷图中，\\ :math:`x_2` "
+"变量的系数会很大（为负或为正），其他变量的系数则较小。假设这是模型中唯一的成分，即模型只有一个成分。再假设这三个变量的单位相同，并且经过中心化但没有缩放。那么 :math:`x_2` "
+"的变化远大于另外两个变量，因此系统总方差的大部分在 :math:`x_2` 上。假设这 3 个变量代表产品的质量，而我们一直收到关于质量波动的投诉。这个模型表明，在这些单位下，大部分变异在 "
+":math:`x_2` 上。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"With centered and scaled data this cannot be read from a loading. Every variable then has a "
+"variance of 1.0, and a variable with a small coefficient in the first loading is one that the "
+"first component explains poorly (its :ref:`R2 value <LVM_PCA_R2_values>` is low), not one that "
+"varies little."
+msgstr ""
+"对于经过中心化和缩放的数据，则不能从载荷中读出这一点。此时每个变量的方差都是 1.0，在第一个载荷中系数较小的变量，是第一成分解释得较差的变量（它的 :ref:`R2 值 "
+"<LVM_PCA_R2_values>`\\ 较低），而不是变化较小的变量。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"Let's consider another visual example where two variables, :math:`x_1` and :math:`x_2`, are the "
+"predominant directions in which the observations vary; the :math:`x_3` variable is only \"noise\"."
+" Further, let the relationship between :math:`x_1` and :math:`x_2` have a negative correlation."
+msgstr ""
+"再来看另一个直观的例子：观测主要沿两个变量 :math:`x_1` 和 :math:`x_2` 的方向变化，变量 :math:`x_3` 只是“噪声”。此外，设 :math:`x_1` 与 "
+":math:`x_2` 之间为负相关。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"The axes x1, x2 and x3, each drawn in its positive and its negative direction. The points lie "
+"along a line labelled 1st component, which runs between the +x1 and -x2 directions on one side and"
+" between -x1 and +x2 on the other, with almost no spread in the x3 direction."
+msgstr ""
+"坐标轴 x1、x2 和 x3，每条都画出了正方向和负方向。各点沿着一条标注为“1st component”（第一成分）的直线分布，这条直线的一侧在 +x1 与 -x2 方向之间，另一侧在 -x1 "
+"与 +x2 方向之间；在 x3 方向上几乎没有散布。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"A model of such a system would have a loading vector with roughly equal weight in the :math:`+x_1`"
+" direction as it has in the :math:`-x_2` direction. The direction could be represented as "
+":math:`\\mathbf{p}_1 = [+1,\\, -1,\\, 0]`, or rescaled as a unit vector:  :math:`\\mathbf{p}_1 = "
+"[+0.707,\\, -0.707,\\, 0]`. An equivalent representation, with exactly the same interpretation, "
+"could be :math:`\\mathbf{p}_1 = [-0.707,\\, +0.707,\\, 0]`."
+msgstr ""
+"这种系统的模型有一个载荷向量，它在 :math:`+x_1` 方向上的权重与在 :math:`-x_2` 方向上的权重大致相等。这个方向可以表示为 :math:`\\mathbf{p}_1 = "
+"[+1,\\, -1,\\, 0]`\\ ，或者重新缩放为单位向量：\\ :math:`\\mathbf{p}_1 = [+0.707,\\, -0.707,\\, 0]`\\ "
+"。另一种等价的表示是 :math:`\\mathbf{p}_1 = [-0.707,\\, +0.707,\\, 0]`\\ ，其解释完全相同。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid "This illustrates three points:"
+msgstr "这说明了三点："
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"Variables which have little contribution to a direction have almost zero weight in that loading."
+msgstr "对某个方向贡献很小的变量，在该载荷中的权重几乎为零。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"Strongly correlated variables, will have approximately the same weight value when they are "
+"positively correlated. In a loadings plot of :math:`p_a` vs :math:`p_b` they will appear near each"
+" other, while negatively correlated variables will appear diagonally opposite each other. This "
+"holds for variables far from the origin of the loadings plot, that is, variables which those two "
+"components explain well."
+msgstr ""
+"强相关的变量如果是正相关，它们的权重值大致相同。在 :math:`p_a` 对 :math:`p_b` "
+"的载荷图中，它们会彼此靠近，而负相关的变量会出现在对角线的相对两侧。这适用于离载荷图原点较远的变量，也就是这两个成分解释得很好的变量。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"Signs of the loading variables are useful to compare within a direction vector; but a loading "
+"vector and its score vector can both be multiplied by :math:`-1` without changing the model or its"
+" interpretation."
+msgstr "载荷中各变量的符号，可以在同一个方向向量内进行比较；但一个载荷向量和它的得分向量可以同时乘以 :math:`-1`\\ ，而不改变模型或其解释。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"This is why they are called loadings: they show how the original variables load, (contribute), to "
+"creating the component."
+msgstr "这就是它们被称为载荷（\\ *loadings*\\ ）的原因：它们显示原始变量如何“加载”（\\ *load*\\ ）到该成分上，即如何为形成该成分作出贡献。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"Another issue to consider is the case when one has many highly correlated variables. Consider the "
+":ref:`room temperature example <LVM_room_temperature_example>` where the four temperatures are "
+"highly correlated with each other. The first component from the PCA model is shown here:"
+msgstr ""
+"还要考虑有许多高度相关的变量的情形。以\\ :ref:`室温的例子 <LVM_room_temperature_example>`\\ 为例，其中四个温度彼此高度相关。PCA "
+"模型的第一成分如下所示："
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid "First loading vector: the four corners carry almost equal weight"
+msgstr "第一个载荷向量：四个角落的权重几乎相等"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"Notice how the model spreads the weights out evenly over all the correlated variables. Each "
+"variable is individually important. A method that selects variables might keep one thermometer and"
+" drop the other three. PCA does not: the direction of greatest variance weights the four almost "
+"equally. This is a common feature in latent variable models: variables which have roughly equal "
+"influence on defining a direction are correlated with each other and will have roughly equal "
+"numeric weights."
+msgstr ""
+"请注意，模型把权重均匀地分配给了所有相关的变量。每个变量单独来看都很重要。选择变量的方法可能会保留一支温度计，而舍弃另外三支。PCA "
+"则不会这样：方差最大的方向给这四个变量几乎相等的权重。这是潜变量模型的一个常见特点：如果一些变量对定义某个方向的影响大致相等，它们就彼此相关，权重的数值也大致相等。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"Finally, a variable with small weights in every one of the :math:`A` components kept is poorly "
+"explained by the model: its :ref:`R2 value <LVM_PCA_R2_values>` is low, and it is nearly "
+"uncorrelated with the patterns the model describes. Whether to remove it depends on the purpose of"
+" the model; first check that a further component does not pick it up."
+msgstr ""
+"最后，如果某个变量在所保留的 :math:`A` 个成分中的权重都很小，说明模型对它的解释较差：它的 :ref:`R2 值 <LVM_PCA_R2_values>`\\ "
+"较低，并且它与模型所描述的模式几乎不相关。是否将它删除，取决于模型的用途；请先检查再增加一个成分是否会捕获它。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid "Interpreting loadings and scores together"
+msgstr "同时解读载荷和得分"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"It is helpful to visualize any two score vectors, e.g. :math:`\\mathbf{t}_1` *vs* "
+":math:`\\mathbf{t}_2`, in a scatterplot: the :math:`N` points in the scatterplot are the "
+"projection of the raw data onto the model plane described by the two loadings vectors, "
+":math:`\\mathbf{p}_1` and :math:`\\mathbf{p}_2`."
+msgstr ""
+"把任意两个得分向量（例如 :math:`\\mathbf{t}_1` 对 :math:`\\mathbf{t}_2`\\ ）画成散点图很有帮助：散点图中的 :math:`N` "
+"个点，是原始数据在模型平面上的投影，该平面由两个载荷向量 :math:`\\mathbf{p}_1` 和 :math:`\\mathbf{p}_2` 描述。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"Any two loadings can also be shown in a scatterplot and interpreted by recalling that each loading"
+" direction is orthogonal to the other direction."
+msgstr "任意两个载荷也可以用散点图表示；解读时请记住，每个载荷方向都与另一个方向正交。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid "Score plot and loading plot of the first two components, side by side"
+msgstr "前两个成分的得分图和载荷图，并排显示"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"Side-by-side, these 2 plots very helpfully characterize all the observations in the data set. "
+"Recall observation 33 had a large, negative :math:`t_1` value. It had an above average fracture "
+"angle, an above average density, a below average crispiness value of 7, and below average oil "
+"level of 15.5."
+msgstr ""
+"并排放在一起时，这 2 幅图很好地刻画了数据集中的所有观测。请回想一下，观测 33 的 :math:`t_1` 值是一个很大的负值。它的断裂角高于平均值，密度高于平均值，酥脆度为 "
+"7，低于平均值，油分为 15.5，也低于平均值。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"It is no coincidence that we can mentally superimpose these two plots and come to exactly the same"
+" conclusions, using only the plots. This result comes from the fact that the scores (left) are "
+"just a linear combination of the raw data, with weighting given by the loadings (right)."
+msgstr "我们可以在脑海中把这两幅图叠加起来，只用这两幅图就得出完全相同的结论，这并非巧合。原因在于，得分（左图）只是原始数据的线性组合，其权重由载荷（右图）给出。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"Use these two plots to characterize what values the 5 measurements would have been for these "
+"observations:"
+msgstr "请利用这两幅图，描述下列观测的 5 个测量值会是什么样的："
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid "sample 8:"
+msgstr "样品 8："
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid "sample 20:"
+msgstr "样品 20："
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid "sample 35:"
+msgstr "样品 35："
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid "sample 42:"
+msgstr "样品 42："
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"Check your answers against the centered and scaled data, where 0 is the average of a variable and "
+"the units are standard deviations. Sample 42 is close to the origin of the score plot, and all "
+"five of its measurements are within 0.3 standard deviations of average."
+msgstr "请对照经过中心化和缩放的数据检查您的答案，其中 0 是变量的平均值，单位是标准差。样品 42 靠近得分图的原点，它的五个测量值与平均值的差都在 0.3 个标准差以内。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid "The biplot: scores and loadings on one plot"
+msgstr "双标图：在同一幅图上显示得分和载荷"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"A biplot draws the two plots on one pair of axes: a point for the scores of each observation, and "
+"an arrow from the origin for the loadings of each variable. An observation that lies far out in "
+"the direction of an arrow is high in that variable, and one that lies far out in the opposite "
+"direction is low. Observation 33 lies in the direction of the arrows for density and fracture, and"
+" opposite to those for oil and crispy, as the two separate plots showed."
+msgstr ""
+"双标图（\\ *biplot*\\ "
+"）把这两幅图画在同一对坐标轴上：每个观测的得分用一个点表示，每个变量的载荷用一条从原点出发的箭头表示。如果一个观测沿某个箭头的方向离原点很远，它在该变量上的值就高；如果沿相反的方向离原点很远，它在该变量上的值就低。观测"
+" 33 位于密度（Density）和断裂角（Fracture）箭头的方向上，与油分（Oil）和酥脆度（Crispy）的箭头方向相反，与两幅单独的图所显示的一致。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"The product of a score and a loading does not change if the score is divided by a number and the "
+"loading is multiplied by the same number. A biplot can therefore be scaled in more than one way, "
+"and the scaling decides what its distances and angles mean (Gabriel, 1971). Two scalings are "
+"common:"
+msgstr ""
+"如果把得分除以一个数，并把载荷乘以同一个数，得分与载荷的乘积不变。因此，双标图的缩放方式不止一种，而缩放方式决定了图中的距离和角度的含义（Gabriel, 1971）。常见的缩放方式有两种："
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"**The scores and loadings as they are**, :math:`t_{i,a}` and :math:`p_{k,a}`. The distance between"
+" two points approximates the distance between those two observations in the centered and scaled "
+"data."
+msgstr "**得分和载荷保持原样**\\ ，即 :math:`t_{i,a}` 和 :math:`p_{k,a}`\\ 。两点之间的距离，近似等于这两个观测在经过中心化和缩放的数据中的距离。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"**The scores divided by their standard deviation**, :math:`t_{i,a}/s_a`, **and the loadings "
+"multiplied by it**, :math:`s_a\\,p_{k,a}`. The cosine of the angle between two arrows approximates"
+" the correlation between those two variables: a small angle is a strong positive correlation, 180 "
+"degrees a strong negative one, and 90 degrees no correlation."
+msgstr ""
+"**得分除以其标准差**\\ ，即 :math:`t_{i,a}/s_a`\\ ，\\ **载荷乘以该标准差**\\ ，即 :math:`s_a\\,p_{k,a}`\\ "
+"。两个箭头之间夹角的余弦，近似等于这两个变量之间的相关系数：夹角小表示强的正相关，180 度表示强的负相关，90 度表示不相关。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"Both approximations are good only for the observations and variables that the two components "
+"describe well: a low SPE, or a high :ref:`R2 value <LVM_PCA_R2_values>`. In both scalings, all the"
+" arrows may be made longer by the same factor, so that they can be seen among the points, and the "
+"two axes must have the same scale."
+msgstr ""
+"只有对这两个成分描述得很好的观测和变量，即 SPE 较低或 :ref:`R2 值 <LVM_PCA_R2_values>`\\ "
+"较高时，这两种近似才是好的。在两种缩放方式中，都可以把所有箭头按同一倍数加长，以便在各点之间看清它们；两条坐标轴必须使用相同的刻度。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"Two biplots of the food texture model, each with 50 points for the observations and five arrows "
+"for the variables. The axes are component 1, 61%, and component 2, 26%. In both, crispy points to "
+"the right and fracture to the opposite side, oil points to the lower right and density to the "
+"opposite side, and hardness points up. Observation 33 is the point furthest to the left, between "
+"the arrows for fracture and density. In the left panel the angle between oil and hardness is about"
+" 118 degrees; in the right panel it is about 102 degrees."
+msgstr ""
+"食品质地模型的两幅双标图，每幅有 50 个代表观测的点和五条代表变量的箭头。坐标轴是成分 1（61%）和成分 "
+"2（26%）。在两幅图中，Crispy（酥脆度）指向右侧，Fracture（断裂角）指向相反的一侧；Oil（油分）指向右下方，Density（密度）指向相反的一侧；Hardness（硬度）指向上方。观测"
+" 33 是最左边的点，位于 Fracture 和 Density 的箭头之间。在左图中，Oil 与 Hardness 的夹角约为 118 度；在右图中约为 102 度。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"The same model in two scalings. Read the distances between the points from the left panel, and the"
+" angles between the arrows from the right panel."
+msgstr "同一模型的两种缩放方式。点之间的距离应从左图读取，箭头之间的角度应从右图读取。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"The two panels hold the same model, and lead to different readings. Oil and hardness are almost "
+"uncorrelated. The angle between their arrows in the right panel agrees with that, while the angle "
+"in the left panel suggests a clear negative correlation. Before you read a distance or an angle "
+"from a biplot that someone else drew, find out which scaling it uses."
+msgstr ""
+"两幅图表示的是同一个模型，却会得出不同的解读。油分与硬度几乎不相关。右图中两者箭头之间的夹角与此一致，而左图中的夹角则似乎表明存在明显的负相关。在从别人绘制的双标图中读取距离或角度之前，请先弄清它使用的是哪一种缩放方式。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"A biplot of a :ref:`company's product and that of its competitor <APPS_competitor_biplot>` shows "
+"how much can be learned from one."
+msgstr ":ref:`某公司的产品与其竞争对手的产品 <APPS_competitor_biplot>`\\ 的双标图，显示了从一幅双标图中可以了解到多少东西。"

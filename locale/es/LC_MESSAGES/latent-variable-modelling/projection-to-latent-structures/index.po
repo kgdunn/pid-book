@@ -1,0 +1,73 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: latent-variable-modelling/projection-to-latent-structures/index.rst
+msgid "Introduction to Projection to Latent Structures (PLS)"
+msgstr "Introducción a la proyección sobre estructuras latentes (PLS)"
+
+#: latent-variable-modelling/projection-to-latent-structures/index.rst
+msgid ""
+"Projection to Latent Structures (PLS), also widely known as partial least squares, is the first "
+"step we will take to extending latent variable methods to using more than one block of data. In "
+"the PLS method we divide our variables (columns) into two blocks: called |X| and |Y|."
+msgstr ""
+"La proyección sobre estructuras latentes (PLS, del inglés *projection to latent structures*), "
+"también muy conocida como mínimos cuadrados parciales (*partial least squares*), es el primer paso"
+" que daremos para extender los métodos de variables latentes al uso de más de un bloque de datos. "
+"En el método PLS dividimos las variables (columnas) en dos bloques, llamados |X| e |Y|."
+
+#: latent-variable-modelling/projection-to-latent-structures/index.rst
+msgid ""
+"To choose which variables go in each block, you may use the rule of thumb that says |X| takes the "
+"variables which are always available when using the model, while |Y| takes the variables that are "
+"*not always available*. Both |X| and |Y| must be available when building the model, but later, "
+"when using the model, only |X| is required. As you can guess, one of the major uses of PLS is for "
+"predicting variables in |Y| using variables in |X|, but this is not its only purpose as a model. "
+"It is a very good model for process understanding and troubleshooting."
+msgstr ""
+"Para elegir qué variables van en cada bloque se puede usar esta regla práctica: |X| recibe las "
+"variables que siempre están disponibles al usar el modelo, mientras que |Y| recibe las variables "
+"que *no siempre están disponibles*. Tanto |X| como |Y| deben estar disponibles al construir el "
+"modelo, pero después, al usarlo, solo se necesita |X|. Como puede suponer, uno de los usos "
+"principales de PLS es predecir variables de |Y| a partir de variables de |X|, pero ese no es su "
+"único propósito como modelo. Es un modelo muy bueno para comprender un proceso y para la "
+"resolución de problemas."
+
+#: latent-variable-modelling/projection-to-latent-structures/index.rst
+msgid ""
+"PLS can be used for process monitoring and for optimizing the performance of a process. It is also"
+" widely used for new product development, or for improving existing products. In all these cases "
+"the |Y| block most often contains the outcome, or quality properties."
+msgstr ""
+"PLS se puede usar para el monitoreo de procesos y para optimizar el desempeño de un proceso. "
+"También se usa mucho en el desarrollo de productos nuevos o para mejorar productos existentes. En "
+"todos estos casos, el bloque |Y| contiene casi siempre la respuesta o las propiedades de calidad."
+
+#: latent-variable-modelling/projection-to-latent-structures/index.rst
+msgid ""
+"However, PLS is most commonly used for prediction. And this is also a good way to introduce PLS. "
+"In (chemical) engineering processes we use it to develop software sensors (also known as "
+"inferential sensors) that predict time-consuming lab measurement in real-time, using the on-line "
+"data from our processes. In laboratories we use spectral data (e.g. NIR spectra) to predict the "
+"composition of a liquid; this is known as the :index:`calibration problem <single: multivariate "
+"calibration>`; once calibrated with samples of known composition we can predict the composition of"
+" future samples."
+msgstr ""
+"Sin embargo, el uso más común de PLS es la predicción, y esa es también una buena manera de "
+"presentarlo. En los procesos de ingeniería (química) lo usamos para desarrollar sensores virtuales"
+" (*software sensors*, también llamados sensores inferenciales), que predicen en tiempo real "
+"mediciones de laboratorio que llevan mucho tiempo, a partir de los datos en línea de nuestros "
+"procesos. En los laboratorios usamos datos espectrales (p. ej., espectros NIR) para predecir la "
+"composición de un líquido; esto se conoce como el :index:`problema de calibración <single: "
+"multivariate calibration>`; una vez calibrado el modelo con muestras de composición conocida, "
+"podemos predecir la composición de muestras futuras."
+
+#: latent-variable-modelling/projection-to-latent-structures/index.rst
+msgid "But why use the PLS method at all?"
+msgstr "Pero ¿por qué usar el método PLS?"

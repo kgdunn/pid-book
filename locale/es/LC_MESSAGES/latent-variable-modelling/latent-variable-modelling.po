@@ -1,0 +1,171 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: latent-variable-modelling/latent-variable-modelling.rst
+msgid "In context"
+msgstr "En contexto"
+
+#: latent-variable-modelling/latent-variable-modelling.rst
+msgid ""
+"This section considers the important area of latent variable modelling. These models were shown, "
+"in the 1980s and 1990s, to be very powerful tools in dealing with the very data that (chemical) "
+"engineers face frequently. Our main goal of this section is to show how one can extract value from"
+" these data. But we first introduce the concept of a latent variable, and specifically the "
+"principal component analysis (PCA) model: the cornerstone of all latent variable models. Then we "
+"consider different ways to use our databases for interesting applications such as troubleshooting,"
+" soft-sensors, process monitoring, and new product development."
+msgstr ""
+"Esta sección trata el importante campo del modelado de variables latentes. En las décadas de 1980 "
+"y 1990 se demostró que estos modelos son herramientas muy potentes para trabajar precisamente con "
+"los datos que los ingenieros (químicos) encuentran con frecuencia. El objetivo principal de esta "
+"sección es mostrar cómo se puede extraer valor de estos datos. Pero antes presentamos el concepto "
+"de variable latente y, en concreto, el modelo de análisis de componentes principales (PCA): la "
+"base de todos los modelos de variables latentes. Después consideramos distintas formas de usar "
+"nuestras bases de datos en aplicaciones interesantes, como la resolución de problemas, los "
+"sensores virtuales (*soft sensors*), el monitoreo de procesos y el desarrollo de nuevos productos."
+
+#: latent-variable-modelling/latent-variable-modelling.rst
+msgid "What we will cover"
+msgstr "Qué veremos"
+
+#: latent-variable-modelling/latent-variable-modelling.rst
+msgid ""
+"A mind map with the central topic Latent variable methods and six branches: Extracting value from "
+"data; Modern data sets; What is a latent variable; Principal components analysis; Principal "
+"components regression; and Other applications."
+msgstr ""
+"Un mapa mental con el tema central Latent variable methods (métodos de variables latentes) y seis "
+"ramas: Extracting value from data (extraer valor de los datos); Modern data sets (conjuntos de "
+"datos modernos); What is a latent variable (qué es una variable latente); Principal components "
+"analysis (análisis de componentes principales); Principal components regression (regresión sobre "
+"componentes principales); y Other applications (otras aplicaciones)."
+
+#: latent-variable-modelling/latent-variable-modelling.rst
+msgid "References and readings"
+msgstr "Referencias y lecturas"
+
+#: latent-variable-modelling/latent-variable-modelling.rst
+msgid "These readings cover a variety of topics in the area of latent variable methods."
+msgstr "Estas lecturas abarcan diversos temas del campo de los métodos de variables latentes."
+
+#: latent-variable-modelling/latent-variable-modelling.rst
+msgid "General"
+msgstr "General"
+
+#: latent-variable-modelling/latent-variable-modelling.rst
+msgid ""
+"A collection of important latent variable publications are collected at "
+"https://literature.learnche.org"
+msgstr ""
+"Una colección de publicaciones importantes sobre variables latentes se encuentra en "
+"https://literature.learnche.org"
+
+#: latent-variable-modelling/latent-variable-modelling.rst
+msgid ""
+"John MacGregor, Honglu Yu, Salvador García-Muñoz, Jesus Flores-Cerrillo, \"`Data-Based Latent "
+"Variable Methods for Process Analysis, Monitoring and Control "
+"<https://literature.learnche.org/item/15/data-based-latent-variable-methods-for-process-analysis-"
+"monitoring-and-control>`_\". *Computers and Chemical Engineering*, **29**, 1217-1223, 2005."
+msgstr ""
+"John MacGregor, Honglu Yu, Salvador García-Muñoz, Jesus Flores-Cerrillo, \"`Data-Based Latent "
+"Variable Methods for Process Analysis, Monitoring and Control "
+"<https://literature.learnche.org/item/15/data-based-latent-variable-methods-for-process-analysis-"
+"monitoring-and-control>`__\". *Computers and Chemical Engineering*, **29**, 1217-1223, 2005."
+
+#: latent-variable-modelling/latent-variable-modelling.rst
+msgid ""
+"\\L. Eriksson, E. Johansson, N. Kettaneh-Wold, J. Trygg, C. Wikström and S. Wold: \"Multi- and "
+"Megavariate Data Analysis\", Umetrics, 2006."
+msgstr ""
+"\\L. Eriksson, E. Johansson, N. Kettaneh-Wold, J. Trygg, C. Wikström y S. Wold: \"Multi- and "
+"Megavariate Data Analysis\", Umetrics, 2006."
+
+#: latent-variable-modelling/latent-variable-modelling.rst
+msgid ""
+"Svante Wold, Kim Esbensen, Paul Geladi: \"`Principal Component Analysis "
+"<https://literature.learnche.org/item/13/principal-component-analysis>`_\", *Chemometrics and "
+"Intelligent Laboratory Systems*, **2**, 37-52, 1987."
+msgstr ""
+"Svante Wold, Kim Esbensen, Paul Geladi: \"`Principal Component Analysis "
+"<https://literature.learnche.org/item/13/principal-component-analysis>`__\", *Chemometrics and "
+"Intelligent Laboratory Systems*, **2**, 37-52, 1987."
+
+#: latent-variable-modelling/latent-variable-modelling.rst
+msgid ""
+"\\J. Edward Jackson, `A User's Guide to Principal Components "
+"<https://literature.learnche.org/item/38/a-users-guide-to-principal-components>`_, Wiley, 1991."
+msgstr ""
+"\\J. Edward Jackson, `A User's Guide to Principal Components "
+"<https://literature.learnche.org/item/38/a-users-guide-to-principal-components>`__, Wiley, 1991."
+
+#: latent-variable-modelling/latent-variable-modelling.rst
+msgid ""
+"\\K. R. Gabriel, \"`The Biplot Graphic Display of Matrices with Application to Principal Component"
+" Analysis <https://doi.org/10.1093/biomet/58.3.453>`_\", *Biometrika*, **58**, 453-467, 1971."
+msgstr ""
+"\\K. R. Gabriel, \"`The Biplot Graphic Display of Matrices with Application to Principal Component"
+" Analysis <https://doi.org/10.1093/biomet/58.3.453>`__\", *Biometrika*, **58**, 453-467, 1971."
+
+#: latent-variable-modelling/latent-variable-modelling.rst
+msgid ""
+"\\K. R. Gabriel and C. L. Odoroff, \"`Biplots in Biomedical Research "
+"<https://doi.org/10.1002/sim.4780090502>`_\", *Statistics in Medicine*, **9**, 469-485, 1990."
+msgstr ""
+"\\K. R. Gabriel y C. L. Odoroff, \"`Biplots in Biomedical Research "
+"<https://doi.org/10.1002/sim.4780090502>`__\", *Statistics in Medicine*, **9**, 469-485, 1990."
+
+#: latent-variable-modelling/latent-variable-modelling.rst
+msgid ""
+"\\J. C. Gower and D. J. Hand, *Biplots*, Monographs on Statistics and Applied Probability 54, "
+"Chapman and Hall, 1996."
+msgstr ""
+"\\J. C. Gower y D. J. Hand, *Biplots*, Monographs on Statistics and Applied Probability 54, "
+"Chapman and Hall, 1996."
+
+#: latent-variable-modelling/latent-variable-modelling.rst
+msgid ""
+"Svante Wold, Michael Sjöström, Lennart Eriksson: \"`PLS-regression: A Basic Tool of Chemometrics "
+"<https://literature.learnche.org/item/1/pls-regression-a-basic-tool-of-chemometrics>`_\", "
+"*Chemometrics and Intelligent Laboratory Systems*, **58**, 109-130, 2001."
+msgstr ""
+"Svante Wold, Michael Sjöström, Lennart Eriksson: \"`PLS-regression: A Basic Tool of Chemometrics "
+"<https://literature.learnche.org/item/1/pls-regression-a-basic-tool-of-chemometrics>`__\", "
+"*Chemometrics and Intelligent Laboratory Systems*, **58**, 109-130, 2001."
+
+#: latent-variable-modelling/latent-variable-modelling.rst
+msgid ""
+"\\S. Wold, S. Hellberg, T. Lundstedt, M. Sjöström and H. Wold, \"`PLS Modeling With Latent "
+"Variables in Two or More Dimensions <https://literature.learnche.org/item/4/pls-modeling-with-"
+"latent-variables-in-two-or-more-dimensions>`_\", Frankfurt PLS meeting, 1987 (*available on "
+"request, by email to Kevin.Dunn@learnche.org*)"
+msgstr ""
+"\\S. Wold, S. Hellberg, T. Lundstedt, M. Sjöström y H. Wold, \"`PLS Modeling With Latent Variables"
+" in Two or More Dimensions <https://literature.learnche.org/item/4/pls-modeling-with-latent-"
+"variables-in-two-or-more-dimensions>`__\", Frankfurt PLS meeting, 1987 (*disponible a petición, "
+"por correo electrónico a Kevin.Dunn@learnche.org*)"
+
+#: latent-variable-modelling/latent-variable-modelling.rst
+msgid ""
+"Paul Geladi and Bruce Kowalski, \"`Partial Least-Squares Regression: A Tutorial "
+"<https://literature.learnche.org/item/44/partial-least-squares-regression-a-tutorial>`_\", "
+"*Analytica Chimica Acta*, **185**, 1-17, 1986."
+msgstr ""
+"Paul Geladi y Bruce Kowalski, \"`Partial Least-Squares Regression: A Tutorial "
+"<https://literature.learnche.org/item/44/partial-least-squares-regression-a-tutorial>`__\", "
+"*Analytica Chimica Acta*, **185**, 1-17, 1986."
+
+#: latent-variable-modelling/latent-variable-modelling.rst
+msgid ""
+"Paul Garthwaite, \"`An Interpretation of Partial Least Squares "
+"<https://www.jstor.org/stable/2291207>`_\", Journal of the American Statistical Association, "
+"**89**, 122-127, 1994."
+msgstr ""
+"Paul Garthwaite, \"`An Interpretation of Partial Least Squares "
+"<https://www.jstor.org/stable/2291207>`__\", Journal of the American Statistical Association, "
+"**89**, 122-127, 1994."

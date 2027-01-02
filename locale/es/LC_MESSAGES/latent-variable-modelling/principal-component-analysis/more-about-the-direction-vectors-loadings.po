@@ -1,0 +1,129 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: latent-variable-modelling/principal-component-analysis/more-about-the-direction-vectors-loadings.rst
+msgid "More about the direction vectors (loadings)"
+msgstr "Más sobre los vectores de dirección (cargas)"
+
+#: latent-variable-modelling/principal-component-analysis/more-about-the-direction-vectors-loadings.rst
+msgid ""
+"The direction vectors |p1|, :math:`\\mathbf{p}_2` and so on, are each :math:`K \\times 1` unit "
+"vectors. These are vectors in the original coordinate space (the :math:`K`-dimensional real-world)"
+" where the observations are recorded."
+msgstr ""
+"Los vectores de dirección |p1|, :math:`\\mathbf{p}_2`, etc., son vectores unitarios de :math:`K "
+"\\times 1`. Son vectores en el espacio de coordenadas original (el mundo real de :math:`K` "
+"dimensiones) donde se registran las observaciones."
+
+#: latent-variable-modelling/principal-component-analysis/more-about-the-direction-vectors-loadings.rst
+msgid ""
+"But these direction vectors are also our link to the latent-variable coordinate system. These "
+"direction vectors create a (hyper)plane that is embedded inside the :math:`K`-dimensional space of"
+" the :math:`K` original variables. You will see the terminology of *loadings* - this is just "
+"another name for these direction vectors:"
+msgstr ""
+"Pero estos vectores de dirección son también nuestro enlace con el sistema de coordenadas de las "
+"variables latentes. Crean un (hiper)plano que está dentro del espacio de :math:`K` dimensiones de "
+"las :math:`K` variables originales. Verá el término *cargas* (en inglés, *loadings*): es "
+"simplemente otro nombre para estos vectores de dirección:"
+
+#: latent-variable-modelling/principal-component-analysis/more-about-the-direction-vectors-loadings.rst
+msgid ""
+"Once this hyperplane is mapped out, then we start to consider how each of the observations lie on "
+"this hyperplane. We start to be more and more interested in this reduced dimensional plane, "
+"because it is an :math:`A`-dimensional plane, where :math:`A` is often much smaller than "
+":math:`K`. Returning back to the case of the thermometers in a room: we had 4 thermometers "
+"(:math:`K=4`), but only one latent variable, :math:`A=1`. Rather than concern ourselves with the "
+"original 4 measurements, we only focus on the single column of score values, since this single "
+"variable is the best summary possible of the 4 original variables."
+msgstr ""
+"Una vez trazado este hiperplano, empezamos a considerar cómo se sitúa cada una de las "
+"observaciones sobre él. Este plano de dimensión reducida nos interesa cada vez más, porque es un "
+"plano de :math:`A` dimensiones, donde :math:`A` suele ser mucho menor que :math:`K`. Volvamos al "
+"caso de los termómetros de una habitación: teníamos 4 termómetros (:math:`K=4`), pero solo una "
+"variable latente, :math:`A=1`. En lugar de ocuparnos de las 4 mediciones originales, nos centramos"
+" en la única columna de puntuaciones (*scores*), ya que esta sola variable es el mejor resumen "
+"posible de las 4 variables originales."
+
+#: latent-variable-modelling/principal-component-analysis/more-about-the-direction-vectors-loadings.rst
+msgid ""
+"How do we get the score value(s)? We use the :ref:`equation from the prior section <LVM_eqn_LVM-"
+"score-values>` (repeated here). It is the multiplication of the pre-processed data by the loadings"
+" vectors:"
+msgstr ""
+"¿Cómo obtenemos las puntuaciones? Usamos la :ref:`ecuación de la sección anterior <LVM_eqn_LVM-"
+"score-values>` (repetida aquí). Es la multiplicación de los datos preprocesados por los vectores "
+"de cargas:"
+
+#: latent-variable-modelling/principal-component-analysis/more-about-the-direction-vectors-loadings.rst
+msgid ""
+"and it shows how the loadings are our link from the :math:`K`-dimensional, real-world, coordinate "
+"system to the :math:`A`-dimensional, latent variable-world, coordinates."
+msgstr ""
+"y muestra cómo las cargas son nuestro enlace entre el sistema de coordenadas del mundo real, de "
+":math:`K` dimensiones, y las coordenadas del mundo de las variables latentes, de :math:`A` "
+"dimensiones."
+
+#: latent-variable-modelling/principal-component-analysis/more-about-the-direction-vectors-loadings.rst
+msgid ""
+"Let's return to the :ref:`example of the 4 temperatures <LVM_room_temperature_example>`. We "
+"derived there that a plausible summary of the 4 temperatures could be found from:"
+msgstr ""
+"Volvamos al :ref:`ejemplo de las 4 temperaturas <LVM_room_temperature_example>`. Allí dedujimos "
+"que un resumen plausible de las 4 temperaturas se podía obtener con:"
+
+#: latent-variable-modelling/principal-component-analysis/more-about-the-direction-vectors-loadings.rst
+msgid ""
+"So the loading vector for this example points in the direction :math:`\\mathbf{p}'_1 = [0.25, "
+"0.25, 0.25, 0.25]`. This isn't a unit vector though; but we can make it one:"
+msgstr ""
+"Así que el vector de cargas de este ejemplo apunta en la dirección :math:`\\mathbf{p}'_1 = [0.25, "
+"0.25, 0.25, 0.25]`. Sin embargo, este no es un vector unitario, pero podemos convertirlo en uno:"
+
+#: latent-variable-modelling/principal-component-analysis/more-about-the-direction-vectors-loadings.rst
+msgid "Current magnitude of vector = :math:`\\sqrt{0.25^2 + 0.25^2 + 0.25^2 + 0.25^2} = 0.50`"
+msgstr "Magnitud actual del vector = :math:`\\sqrt{0.25^2 + 0.25^2 + 0.25^2 + 0.25^2} = 0.50`"
+
+#: latent-variable-modelling/principal-component-analysis/more-about-the-direction-vectors-loadings.rst
+msgid ""
+"Divide the vector by current magnitude: :math:`\\mathbf{p}_1 = \\dfrac{1}{0.5} \\cdot [0.25, 0.25,"
+" 0.25, 0.25]`"
+msgstr ""
+"Se divide el vector entre la magnitud actual: :math:`\\mathbf{p}_1 = \\dfrac{1}{0.5} \\cdot [0.25,"
+" 0.25, 0.25, 0.25]`"
+
+#: latent-variable-modelling/principal-component-analysis/more-about-the-direction-vectors-loadings.rst
+msgid "New, unit vector = :math:`\\mathbf{p}_1 = [0.5, 0.5, 0.5, 0.5]`"
+msgstr "Nuevo vector, unitario = :math:`\\mathbf{p}_1 = [0.5, 0.5, 0.5, 0.5]`"
+
+#: latent-variable-modelling/principal-component-analysis/more-about-the-direction-vectors-loadings.rst
+msgid "Check new magnitude = :math:`\\sqrt{0.5^2 + 0.5^2 + 0.5^2 + 0.5^2} = 1.0`"
+msgstr "Comprobación de la nueva magnitud = :math:`\\sqrt{0.5^2 + 0.5^2 + 0.5^2 + 0.5^2} = 1.0`"
+
+#: latent-variable-modelling/principal-component-analysis/more-about-the-direction-vectors-loadings.rst
+msgid ""
+"What would be the entries in the |p1| loading vector if we had 6 thermometers? (*Ans* = 0.41; in "
+"general, for :math:`K` thermometers, :math:`1/\\sqrt{K}`)."
+msgstr ""
+"¿Cuáles serían los elementos del vector de cargas |p1| si tuviéramos 6 termómetros? (*Respuesta* ="
+" 0.41; en general, para :math:`K` termómetros, :math:`1/\\sqrt{K}`)."
+
+#: latent-variable-modelling/principal-component-analysis/more-about-the-direction-vectors-loadings.rst
+msgid ""
+"This is very useful, because now instead of dealing with :math:`K` thermometers we can reduce the "
+"columns of data down to just a single score, which is proportional to the average temperature. "
+"This isn't a particularly interesting case though; you would have likely done this anyway as an "
+"engineer facing this problem. But the next :ref:`food texture example <LVM_food_texture_example>` "
+"will illustrate a more realistic case."
+msgstr ""
+"Esto es muy útil, porque ahora, en lugar de trabajar con :math:`K` termómetros, podemos reducir "
+"las columnas de datos a una sola puntuación, que es proporcional a la temperatura promedio. No es "
+"un caso especialmente interesante, ya que probablemente habría hecho esto de todos modos como "
+"ingeniero ante este problema. Pero el siguiente :ref:`ejemplo de textura de alimentos "
+"<LVM_food_texture_example>` ilustrará un caso más realista."
