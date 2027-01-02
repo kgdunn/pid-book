@@ -26,11 +26,19 @@ async function swap(box) {
     return;
   }
   // The tool and the figure differ in height. Where the figure begins above the screen, its foot
-  // stays in place and the page scrolls by the difference, so the text being read does not move.
-  const { top, bottom } = box.getBoundingClientRect();
+  // stays in place and the page scrolls by what the browser has not made good itself, so the text
+  // being read does not move. A tool writes its notes in its first frames, and one can then take
+  // another line: look again in the next two.
+  let was = box.getBoundingClientRect();
+  const above = was.top < 0;
+  const keep = () => {
+    const now = box.getBoundingClientRect(), moved = now.bottom - was.bottom;
+    if (above && moved && now.height !== was.height) scrollBy({ top: moved, behavior: "instant" });
+    was = box.getBoundingClientRect();
+  };
   box.dataset.ready = "";
-  const moved = box.getBoundingClientRect().bottom - bottom;
-  if (top < 0 && moved) scrollBy({ top: moved, behavior: "instant" });
+  keep();
+  requestAnimationFrame(() => { keep(); requestAnimationFrame(keep); });
 }
 
 const near = new IntersectionObserver((entries) => {
