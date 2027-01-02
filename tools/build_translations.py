@@ -43,7 +43,13 @@ SEARCH_WORDS = re.compile(r'\s*<script src="[^"]*_static/translations\.js[^"]*">
 #: mainland China. It stays with jsDelivr elsewhere, which has a server near most readers.
 HOSTED_MATHJAX = ("zh_CN",)
 MATHJAX = "mathjax@3.2.2"
-MATHJAX_FILES = ("es5/tex-mml-chtml.js", "es5/output/chtml/fonts/woff-v2/", "LICENSE")
+#: The program, its fonts, and the extensions it loads when an equation needs one (``\boldsymbol``).
+MATHJAX_FILES = (
+    "es5/tex-mml-chtml.js",
+    "es5/output/chtml/fonts/woff-v2/",
+    "es5/input/tex/extensions/",
+    "LICENSE",
+)
 
 
 def host_mathjax(static: Path) -> None:

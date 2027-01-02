@@ -2179,8 +2179,8 @@ msgid ""
 "the next largest, and an engineer may keep them as candidates for the next experiments."
 msgstr ""
 ":ref:`Lenth의 방법 <DOE-lenth-method>`\\ 으로 판단하면 효과 **C**\\ 만 유의합니다. 일곱 계수의 유사 표준오차는 0.525이므로 오차 한계는 "
-"ME = 1.98이며, **C**(5.05)는 이를 넘고 **E**(-1.45)는 넘지 못합니다. 그다음으로 큰 효과는 **E**\\ 이고, 그보다 작은 것이 **A**\\ "
-"이며, 엔지니어는 이들을 다음 실험의 후보로 남겨 둘 수 있습니다."
+"ME = 1.98이며, **C**\\ (5.05)는 이를 넘고 **E**\\ (-1.45)는 넘지 못합니다. 그다음으로 큰 효과는 **E**\\ 이고, 그보다 작은 것이 "
+"**A**\\ 이며, 엔지니어는 이들을 다음 실험의 후보로 남겨 둘 수 있습니다."
 
 #: design-analysis-experiments/design-analysis-experiments-exercises.rst
 msgid "However, these main effects are aliased with:"

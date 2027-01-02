@@ -20,7 +20,8 @@ translations = importlib.import_module("my-extensions.translations")
 build_translations = importlib.import_module("build_translations")
 
 PAGE = "design-analysis-experiments/changing-one-single-variable-at-a-time"
-ROLE = re.compile(r":([\w+.-]+):`([^`<]*?)(?:<([^>]+)>)?`")
+ROLE = re.compile(r":([\w+.-]+):`([^`]*)`")
+TARGET = re.compile(r"<([^<>]+)>$")
 SUBSTITUTION = re.compile(r"\|[\w+-]+\|")
 LITERAL = re.compile(r"``[^`]+``")
 
@@ -62,7 +63,10 @@ def messages(path: Path) -> list[tuple[str, str]]:
 
 def marks(text: str) -> list[str]:
     """The equations, link targets, substitutions and code of a paragraph, in no particular order."""
-    roles = [f"{role}:{(target or body).strip()}" for role, body, target in ROLE.findall(text)]
+    roles = []
+    for role, body in ROLE.findall(text):
+        target = None if role == "math" else TARGET.search(body)  # an equation may hold "K < N"
+        roles.append(f"{role}:{(target[1] if target else body).strip()}")
     return sorted(roles + SUBSTITUTION.findall(text) + LITERAL.findall(text))
 
 
@@ -126,6 +130,13 @@ def test_code_in_a_paragraph_is_compared_as_code_and_not_as_numbers():
     assert numbers("Il limite, ``ppf(0.975, df=11)``, vale 2,2.", "it") == numbers(english, "en")
     assert marks("Il limite, ``ppf(0.975, df=11)``, vale 2,2.") == marks(english)
     assert marks("Il limite, ``ppf(0,975, df=11)``, vale 2,2.") != marks(english)
+
+
+def test_an_equation_with_a_smaller_than_sign_is_compared_whole():
+    english = "If :math:`K < N`, use :ref:`PLS <SECTION_PLS>`."
+    assert marks(english) == ["math:K < N", "ref:SECTION_PLS"]
+    assert marks("Si :math:`K < N`, use el :ref:`modelo PLS <SECTION_PLS>`.") == marks(english)
+    assert marks("Si :math:`K < M`, use el :ref:`modelo PLS <SECTION_PLS>`.") != marks(english)
 
 
 def test_a_number_that_english_spells_out_may_be_in_digits_where_that_is_usual():
