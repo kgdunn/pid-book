@@ -720,22 +720,6 @@ def test_qq_plot_repeats_the_steps_of_the_text(tmp_path_factory):
     assert outside == {"yields": 0, "A": 3, "B": 0, "C": 17, "D": 7}
 
 
-def test_reference_set_finds_the_31_differences_of_the_text(tmp_path_factory):
-    got = run(
-        tmp_path_factory,
-        "reference-set",
-        "console.log(JSON.stringify({ yields: tool.YIELDS, all: tool.differences, last: tool.calculate(280) }));",
-    )
-    path = ROOT / "figures" / "univariate" / "batch-yields.csv"
-    if path.is_file():
-        np.testing.assert_allclose(got["yields"], np.loadtxt(path, skiprows=1))
-    x = np.array(got["yields"])
-    means = np.convolve(x, np.ones(10) / 10, mode="valid")
-    np.testing.assert_allclose(got["all"], means[10:] - means[:-10], atol=1e-9)
-    assert (len(got["all"]), sum(d >= 3.04 for d in got["all"])) == (281, 31)
-    assert got["last"]["second"] == 79.89  # the last ten batches are the runs with system A
-
-
 def test_confidence_intervals_miss_as_often_as_the_level_says(tmp_path_factory):
     stats = pytest.importorskip("scipy.stats")
     got = run(

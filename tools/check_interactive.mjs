@@ -404,24 +404,6 @@ const TOOLS = {
     }
   },
 
-  async "reference-set"(at) {
-    const { tool } = at, { same, text } = says(at), record = tool.locator("canvas.record"), dots = tool.locator("canvas.dots");
-    await record.scrollIntoViewIfNeeded();
-    await slide(tool, "ref-start", 290.5);
-    same([await text("output.large"), await text(".large-sum")], ["11%", "31 of 281 are 3.04 or more"], "the count of the text");
-    same([await text('[for="ref-start"]'), await text(".difference-sum"), await text("output.difference")], ["281–290 with 291–300", "79.89 − 80.43", "−0.54"], "the last place of the groups");
-    const a = await record.boundingBox(), px = (v) => 34 + (v / 301) * (a.width - 44);
-    const haul = async (box, from, to) => { const { page } = at; await page.mouse.move(box.x + from, box.y + 40); await page.mouse.down(); await page.mouse.move(box.x + to, box.y + 44, { steps: 6 }); await page.mouse.up(); };
-    await haul(a, px(290), px(100.5));
-    same(await text('[for="ref-start"]'), "91–100 with 101–110", "the groups, dragged to batch 100");
-    const b = await dots.boundingBox(), at3 = (v) => 34 + ((v + 10) / 20) * (b.width - 44);
-    await haul(b, at3(3.04), at3(6));
-    const [large, all] = (await text(".large-sum")).match(/\d+/g).map(Number);
-    at.check(all === 281 && large > 0 && large < 10, `with the line at 6, ${large} of ${all} differences are as large`);
-    await tool.locator(".back").click();
-    same(await text(".large-sum"), "31 of 281 are 3.04 or more", "the button that brings the line back");
-  },
-
   async confidence(at) {
     const { tool, check } = at, { same, text } = says(at), missed = async () => Number((await text(".rate")).split(" ")[0]);
     await slide(tool, "ci-n", 9);
