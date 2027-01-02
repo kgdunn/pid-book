@@ -13,6 +13,7 @@
 	--accent-soft: #0072b233;
 	--ochre: #d55e00;
 	--third: #009e73;
+	--mean: #c2188a;  /* the mean of a process: distinct from the blue of its samples and the orange of a signal */
 	--thumb: 1.25rem;  /* of a slider */
 	--box: #f6b27a40;  /* an error drawn as a square */
 	--box-edge: #e89a5b;
@@ -24,6 +25,7 @@ html[data-theme="dark"] .pid-interactive {
 	--accent-soft: #56b4e933;
 	--ochre: #f08a3c;
 	--third: #2fc79a;
+	--mean: #ff4d9d;
 	--box: #ffc79a59;
 	--box-edge: #ffbd8a;
 }
@@ -118,6 +120,19 @@ html[data-theme="dark"] .pid-interactive {
 	font-size: 0.8rem;
 	line-height: 1.2;
 	pointer-events: none;
+}
+
+/* On one line, for a place on the track of a slider. */
+.pid-tool .pid-tool__invite.line {
+	width: auto;
+	white-space: nowrap;
+}
+
+@container (max-width: 34rem) {  /* a phone has room for two lines at most beside the middle of a slider */
+	.pid-tool .pid-tool__invite.line {
+		width: 6.6rem;
+		white-space: normal;
+	}
 }
 
 .pid-tool .pid-tool__play {
@@ -397,6 +412,22 @@ html[data-theme="dark"] .pid-interactive {
 	}
 }
 
+.pid-tool__key + .pid-tool__slider {
+	margin-top: 0.6rem;
+}
+
+/* A slider for a place on the horizontal axis of the plot: its thumb is always right above that place. The plot has
+   34px at its left and 10px at its right (scales in plot.js). */
+.pid-tool__slider.along {
+	margin-bottom: 0.25rem;
+	--accent: var(--mean);
+}
+
+.pid-tool .pid-tool__slider.along input[type="range"] {
+	width: calc(100% - 44px + var(--thumb));
+	margin-left: calc(34px - var(--thumb) / 2);
+}
+
 /* The names of the places where a slider stops, each below its notch: the middle of the thumb, when it is there. */
 .pid-tool__slider.notched {
 	padding-right: 0.6rem;
@@ -429,7 +460,7 @@ html[data-theme="dark"] .pid-interactive {
 	background: var(--muted);
 }
 
-.pid-tool__notches i:last-child::before {  /* a word stands one line lower than the numbers */
+.pid-tool__notches .word::before {  /* a word stands one line lower than the numbers */
 	height: 1.9rem;
 }
 
@@ -537,4 +568,84 @@ html[data-theme="dark"] .pid-interactive {
 
 .pid-tool .fraction > span:first-child {
 	border-bottom: 1.5px solid currentcolor;
+}
+
+/* Monitoring charts: wide on a tablet, and high enough to read on a phone. */
+@container (max-width: 34rem) {
+	.pid-tool__plot {
+		--wide: 1.35;
+		--flat: 2.9;
+	}
+
+	.pid-tool .pid-tool__row .sum {  /* a line of its own, so that the page does not move as the numbers change */
+		flex-basis: 100%;
+		order: 1;
+	}
+
+	.pid-tool__row output {
+		margin-left: auto;
+	}
+
+	.pid-tool__terms .sum {  /* room for two lines, for the same reason */
+		min-height: 2.7em;
+	}
+}
+
+.pid-tool__row > p {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0 0.75rem;
+	margin: 0.35rem 0 0;
+	font-size: 0.9rem;
+	font-variant-numeric: tabular-nums;
+}
+
+.pid-tool__row .sum {
+	flex: 1;
+	color: var(--muted);
+}
+
+.pid-tool__row output {
+	font-weight: 700;
+}
+
+.pid-tool__row output.signal,
+.pid-tool__table td.best {
+	color: var(--ochre);
+}
+
+.pid-tool__row canvas {
+	margin: 0;
+}
+
+.pid-tool .pid-tool__table {
+	width: 100%;
+	margin: 0;
+	border-collapse: collapse;
+	font-variant-numeric: tabular-nums;
+}
+
+.pid-tool__table caption {
+	caption-side: top;
+	padding: 0 0 0.25rem;
+	color: inherit;
+	font-weight: 600;
+	text-align: left;
+}
+
+.pid-tool__table th,
+.pid-tool__table td {
+	padding: 0.2rem 0.4rem 0.2rem 0;
+	border-bottom: 1px solid var(--line);
+	font-size: 0.9rem;
+	font-weight: 400;
+	text-align: right;
+}
+
+.pid-tool__table tbody th {
+	text-align: left;
+}
+
+.pid-tool__table td {
+	font-weight: 700;
 }

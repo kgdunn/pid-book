@@ -6,19 +6,20 @@
 // leaves a reader without JavaScript, or with a printed page, without the static figure.
 // TOOLS below adds what each tool must do. Its numbers are checked in tests/test_interactive.py.
 //
-// Usage, after `make html`:  node tools/check_interactive.mjs [--site _build/html]
+// Usage, after `make html`:  node tools/check_interactive.mjs [--site _build/html] [<tool> ...]
 // Needs Playwright and its Chromium: see tools/check_browser.mjs.
 import { readdirSync, readFileSync } from "node:fs";
 import { extname, join, relative, resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { launch, serve } from "./site.mjs";
 
-const { values: args } = parseArgs({ options: { site: { type: "string", default: "_build/html" } } });
+const { values: args, positionals: only } = parseArgs({ allowPositionals: true, options: { site: { type: "string", default: "_build/html" } } });
 const SITE = resolve(args.site);
 const found = readdirSync(SITE, { recursive: true, withFileTypes: true })
   .filter((f) => f.isFile() && !extname(f.name))
   .map((f) => relative(SITE, join(f.parentPath, f.name)))
-  .flatMap((path) => [...readFileSync(join(SITE, path), "utf-8").matchAll(/<div class="pid-interactive"[^>]*data-tool="([\w-]+)"/g)].map(([, name]) => ({ path, name })));
+  .flatMap((path) => [...readFileSync(join(SITE, path), "utf-8").matchAll(/<div class="pid-interactive"[^>]*data-tool="([\w-]+)"/g)].map(([, name]) => ({ path, name })))
+  .filter(({ name }) => !only.length || only.includes(name));
 if (!found.length) throw new Error(`no interactive tool in ${SITE}: build the book first (make html)`);
 
 const { server, base } = await serve(SITE);
@@ -42,9 +43,9 @@ const arrive = async ({ page, box }) => {
   await box.scrollIntoViewIfNeeded();
   await page.waitForFunction((b) => "ready" in b.dataset, await box.elementHandle(), { timeout: 15000 });
 };
-const moves = async (page, tool, ms) => {  // does anything change by itself in that time?
-  const was = await tool.textContent();
-  return page.waitForFunction(([t, w]) => t.textContent !== w, [await tool.elementHandle(), was], { timeout: ms }).then(() => true, () => false);
+const words = (tool) => tool.evaluate((t) => t.textContent.replace(/[▶❚]/g, ""));  // all but the sign on the play button
+const moves = async (page, tool, ms, was = null) => {  // does anything change by itself in that time?
+  return page.waitForFunction(([t, w]) => t.textContent.replace(/[▶❚]/g, "") !== w, [await tool.elementHandle(), was ?? (await words(tool))], { timeout: ms }).then(() => true, () => false);
 };
 /** A finger on the page: down at the first place, along the others, and up. */
 async function swipe(page, places) {
@@ -262,6 +263,81 @@ const TOOLS = {
     await space.press("ArrowLeft");
     check((await pixels(space)) !== before, "the arrow keys do not turn the view");
   },
+
+  async shewhart(at) {
+    const { page, tool, check } = at, { same, text } = says(at), calculated = async () => [await text('[data-meter="beta"] output'), await text("output.length")];
+    for (const [place, n, beta, length] of [[20, 4, "0.8413", "6.3"], [15, 4, "0.9332", "15"], [10, 4, "0.9772", "44"], [5, 4, "0.9936", "156"], [0, 4, "0.9973", "370"], [20, 9, "0.5000", "2.0"]]) {
+      await slide(tool, "shewhart-shift", place); await slide(tool, "shewhart-n", n);
+      same(await calculated(), [beta, length], `place ${place} of the shift, n = ${n}`);
+    }
+    for (const sign of ["Signal detected after", "Last runs:"]) check((await page.waitForFunction(([t, s]) => t.querySelector(".now").textContent.includes(s), [await tool.elementHandle(), sign], { timeout: 15000 })) !== null, sign);
+    await slide(tool, "shewhart-shift", 0);
+    check((await text(".now")).includes("a signal is a false alarm"), "without a shift, a signal is not called a false alarm");
+  },
+
+  async capability(at) {
+    const { tool, check } = at, { same, text } = says(at), canvas = tool.locator("canvas"), go = async (m, s) => { await slide(tool, "cap-mean", m); await slide(tool, "cap-sigma", s); };
+    for (const [m, s, pcr, cpk, outside] of [[80, 10, "0.50", "0.50", "13.4%"], [80, 2.5, "2.00", "2.00", "0.002 ppm"], [83.75, 2.5, "2.00", "1.50", "3.4 ppm"], [87, 5, "1.00", "0.53", "5.5%"]]) {
+      await go(m, s);
+      same([await text(".pcr output"), await text("output.cpk"), await text("output.outside")], [pcr, cpk, outside], `mean ${m}, sigma ${s}`);
+      for (const key of ["lower", "pcr", "upper"]) {
+        const [a, b, below] = (await text(`.${key} .sum`)).match(/[\d.]+/g).map(Number);
+        same(((a - b) / below).toFixed(2), await text(`.${key} output`), `the printed sum of ${key} at mean ${m}, sigma ${s}`);
+      }
+    }
+    const { width, height } = await canvas.boundingBox(), px = (v) => 34 + ((v - 48) / 64) * (width - 44);
+    await canvas.dragTo(canvas, { sourcePosition: { x: px(87), y: height / 2 }, targetPosition: { x: px(75), y: height / 2 } });
+    check(Math.abs(Number.parseFloat(await text('[for="cap-mean"]')) - 75) < 0.6, `a drag of the curve to 75 gave ${await text('[for="cap-mean"]')}`);
+    await tool.locator(".center").click();
+    await at.page.waitForTimeout(900);
+    same(await text('[for="cap-mean"]'), "80 cP", "the button that centers the mean");
+  },
+
+  async "three-charts"(at) {
+    const { page, tool, check } = at, { same, text } = says(at), averages = () => tool.locator("tbody td").allTextContents(), when = () => text('[for="three-when"]');
+    const signals = () => tool.locator(".pid-tool__row output").allTextContents(), chart = tool.locator("canvas.cusum");
+    await slide(tool, "three-lambda", 1);
+    for (const [place, want] of [[20, ["44", "370", "11", "842", "10", "465"]], [10, ["155", "370", "37", "842", "38", "465"]]]) {
+      await slide(tool, "three-shift", place);
+      same(await averages(), want, `the averages at a shift of ${place / 20} σ`);
+      check((await tool.locator("tr.cusum .best").count()) === 1 && !(await tool.locator("tr.shewhart .best").count()), `the shortest delay at ${place / 20} σ is not marked`);
+    }
+    check(!(await signals()).some((s) => s.includes("yet")), `samples are still missing after the reader changed the shift: ${await signals()}`);
+    // The slider for the time of the shift lies along the axis of the charts, and the line itself can be dragged on each.
+    await slide(tool, "three-when", 60.5);
+    same(await when(), "60", "the time of the shift");
+    const { width } = await chart.boundingBox(), px = (k) => 34 + ((k + 0.5) / 101) * (width - 44);
+    const off = await tool.locator("#three-when").evaluate((e) => { const own = e.getBoundingClientRect(), plot = e.closest(".pid-tool").querySelector("canvas.cusum").getBoundingClientRect(); return own.left - plot.left + 10 + (e.value / e.max) * (own.width - 20); });
+    check(Math.abs(off - px(60)) < 1, `the thumb is ${(off - px(60)).toFixed(1)} px beside the line of the shift`);
+    await chart.dragTo(chart, { sourcePosition: { x: px(60), y: 30 }, targetPosition: { x: px(35), y: 40 } });
+    same(await when(), "35", "the line of the shift, dragged on the CUSUM chart");
+    await tool.locator("canvas.shewhart").press("ArrowRight");
+    same(await when(), "36", "the time of the shift, after an arrow key");
+    // Each chart stops at its signal: repeat its calculation there from the numbers on the screen.
+    const numbers = async (key) => (await text(`.${key} .sum`)).replace("C⁺", "").match(/[\d.]+/g).map(Number), [weight, x, rest, last, estimate] = await numbers("ewma");
+    same((weight * x + rest * last).toFixed(2), estimate.toFixed(2), "the EWMA's printed sum");
+    const [was, newest, , , now = 0] = await numbers("cusum"), signalled = (await signals()).map((s) => s.startsWith("signal detected after"));
+    same(Math.max(0, was + newest - 20 - 1.5).toFixed(1), now.toFixed(1), "the CUSUM's printed sum");
+    same([estimate > 22.06, now > 15], signalled.slice(1), `outside the limits, for an EWMA of ${estimate} and a CUSUM of ${now}`);
+    await slide(tool, "three-lambda", 7);  // the same samples: with lambda = 1 the EWMA is the Shewhart chart
+    same([(await signals())[1], (await averages()).slice(2, 4)], [(await signals())[0], (await averages()).slice(0, 2)], "λ = 1");
+    await tool.locator(".again").click();
+    check((await signals()).every((s) => s.endsWith("yet")), `new samples begin with a signal: ${await signals()}`);
+    await page.waitForFunction((t) => ![...t.querySelectorAll(".pid-tool__row output")].some((o) => o.textContent.includes("yet")), await tool.elementHandle(), { timeout: 20000 });
+  },
+
+  async autocorrelation(at) {
+    const { tool, check } = at, { same, text } = says(at);
+    for (const [phi, outside] of [[0, "0.3%"], [0.5, "10%"], [0.9, "54%"], [-0.5, "0.0%"], [-0.9, "0.0%"]]) {
+      await slide(tool, "auto-phi", 18 + 20 * phi);
+      same(await text('[for="auto-phi"]'), String(phi).replace("-", "−"), "φ");
+      same(await text('[data-meter="outside"] output'), outside, `outside at φ = ${phi}`);
+      const [within, , n] = (await text(".assumed-sum")).match(/[\d.]+/g).map(Number);
+      same((within / (0.94 * Math.sqrt(n))).toFixed(2), await text('[data-meter="assumed"] output'), `the printed sum at φ = ${phi}`);
+      const here = Number((await text(".count")).match(/here (\d+) of 60/)[1]);
+      check(Math.abs(here / 60 - Number.parseFloat(outside) / 100) < 0.12, `${here} of the 60 means shown are outside at φ = ${phi}`);
+    }
+  },
 };
 
 // ------------------------------------------------------------ every tool
@@ -286,8 +362,9 @@ const jobs = found.flatMap((where) => [
     await canvas.tap({ position: { x: 60, y: 60 } });
     await page.waitForTimeout(800);  // a tap may move something there first
     check(!(await playing()) && !(await moves(page, tool, 3000)), "goes on after a touch");
+    const rested = await words(tool);  // before the button: a play can rest again soon after it begins
     await button.click();
-    check((await playing()) && (await moves(page, tool, 2000)), "does not play again at once at its button");
+    check((await playing()) && (await moves(page, tool, 2000, rested)), "does not play again at once at its button");
     await canvas.click({ position: { x: 60, y: 60 } });
     check(!(await playing()), "goes on after a click");
     await button.click();
@@ -349,6 +426,24 @@ const jobs = found.flatMap((where) => [
   () => open(where, { javaScriptEnabled: false }, async ({ box, tool, check }) => {
     check((await box.locator("img").first().isVisible()) && !(await tool.count()), "without JavaScript the static figure is not shown");
   }),
+  // Every slider follows a drag: its thumb is under the pointer at each step, and nothing puts it back.
+  () => open(where, {}, async (at) => {
+    const { page, tool, check } = at;
+    await arrive(at);
+    for (const slider of await tool.locator("input[type=range]").all()) {
+      await slider.scrollIntoViewIfNeeded();
+      const { x, y, width, height } = await slider.boundingBox(), { id, low, range, start } = await slider.evaluate((s) => ({ id: s.id, low: Number(s.min), range: s.max - s.min, start: (s.value - s.min) / (s.max - s.min) }));
+      const go = (part, steps) => page.mouse.move(x + 10 + part * (width - 20), y + height / 2, { steps });
+      await go(start, 1);
+      await page.mouse.down();
+      for (const part of [0.25, 0.7, 0.45]) {
+        await go(part, 4);
+        const now = (Number(await slider.inputValue()) - low) / range, step = await slider.evaluate((s) => (s.step === "any" ? 1 : Number(s.step)) / (s.max - s.min));
+        check(Math.abs(now - part) < Math.max(0.03, 0.55 * step), `#${id}: dragged to ${part} of its track, the thumb is at ${now.toFixed(2)}`);
+      }
+      await page.mouse.up();
+    }
+  }),
   // A tool that cannot be downloaded: the static figure stays, and the page says so in the console only.
   () => open(where, { offline: "tool" }, async ({ page, box, tool, check }) => {
     await box.scrollIntoViewIfNeeded();
@@ -363,6 +458,7 @@ const jobs = found.flatMap((where) => [
     return open(where, {}, async ({ page, box, check }) => {
       const text = box.locator("xpath=following::p[1]"), top = () => text.evaluate((p) => Math.round(p.getBoundingClientRect().top));
       await page.waitForTimeout(1500);  // the equations have their height
+      await page.evaluate(() => (document.body.style.paddingBottom = "2000px"));  // room to scroll past a figure near the end of its page
       await text.evaluate((p) => scrollTo({ top: p.getBoundingClientRect().top + scrollY - 100, behavior: "instant" }));
       const was = await top(), height = (await box.boundingBox()).height;
       check(!(await box.evaluate((b) => "ready" in b.dataset)), `this check did not hold the tool back`);
