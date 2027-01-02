@@ -936,6 +936,15 @@ msgstr ""
 
 #: process-monitoring/process-monitoring-exercises.rst
 msgid ""
+"\\text{PCR}_\\text{k} = \\min \\left( \\frac{\\text{Upper specification limit} - \\overline{\\overline{x}}}{3\\sigma};  \\frac{\\overline{\\overline{x}} - \\text{Lower specification limit}}{3\\sigma} \\right)\n"
+"\n"
+msgstr ""
+"\\text{PCR}_\\text{k} = \\min \\left( \\frac{\\text{Limite superior de especificação} - "
+"\\overline{\\overline{x}}}{3\\sigma};  \\frac{\\overline{\\overline{x}} - \\text{Limite inferior "
+"de especificação}}{3\\sigma} \\right)"
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
 "The two adjustable parameters are :math:`\\overline{\\overline{x}}`, the process target (operating"
 " point) and :math:`\\sigma`, the process standard deviation. The current process standard "
 "deviation is:"
@@ -1695,6 +1704,22 @@ msgstr ""
 ":math:`N_{new} = 240`, removendo o último ponto. Em seguida, a média e o desvio padrão foram "
 "calculados para cada um dos 80 subgrupos. Com esses dados, os limites inferior e superior de "
 "controle foram calculados da seguinte forma:"
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"\\overline{\\overline{x}} &= \\frac{1}{80}\\sum\\limits_{k=1}^{80}\\overline{x}_k = \\bf{75.3}\\\\\n"
+"\\overline{S}                    &= \\frac{1}{80}\\sum\\limits_{k=1}^{80}s_k = \\bf{5.32}\\\\\n"
+"\\text{LCL}                              &= \\overline{\\overline{x}} - 3\\cdot\\frac{\\overline{S}}{a_n\\sqrt{n}} = \\bf{64.9}\\\\\n"
+"\\text{UCL}                              &= \\overline{\\overline{x}} + 3\\cdot\\frac{\\overline{S}}{a_n\\sqrt{n}} = \\bf{85.7}\\\\\n"
+"\\text{using}\\,\\,a_n             &=  0.886\\qquad \\text{for a subgroup size of 3}\\\\\n"
+"\\text{and}\\,\\,\\overline{\\overline{x}} &= 75.3"
+msgstr ""
+"\\overline{\\overline{x}} &= \\frac{1}{80}\\sum\\limits_{k=1}^{80}\\overline{x}_k = \\bf{75.3}\\\\\n"
+"\\overline{S}                    &= \\frac{1}{80}\\sum\\limits_{k=1}^{80}s_k = \\bf{5.32}\\\\\n"
+"\\text{LCL}                              &= \\overline{\\overline{x}} - 3\\cdot\\frac{\\overline{S}}{a_n\\sqrt{n}} = \\bf{64.9}\\\\\n"
+"\\text{UCL}                              &= \\overline{\\overline{x}} + 3\\cdot\\frac{\\overline{S}}{a_n\\sqrt{n}} = \\bf{85.7}\\\\\n"
+"\\text{com}\\,\\,a_n             &=  0.886\\qquad \\text{para subgrupos de tamanho 3}\\\\\n"
+"\\text{e}\\,\\,\\overline{\\overline{x}} &= 75.3"
 
 #: process-monitoring/process-monitoring-exercises.rst
 msgid ""

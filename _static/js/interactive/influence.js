@@ -8,7 +8,7 @@
 // discrepancy by itself. It sets off at the mean of the 25 points, where it has neither. Two of the four
 // legs change one thing only: up to A and up to C, x stays the same, and so does the leverage.
 
-import { arrows, glide, measure, meter, written } from "./parts.js";
+import { arrows, glide, measure, meter, t, written } from "./parts.js";
 import { tour } from "./play.js";
 import { clamp, drag, fit, frame, redrawOn } from "./plot.js";
 
@@ -34,17 +34,17 @@ export function calculate(x, y, i) {
 }
 
 const RANGE = { x: [0, 28], y: [-10, 110] }, SQUARE = X.length;  // the axes stay still while the point moves
-const ROWS = [  // name, statistic, what it is on the plot, decimals, and how long its bar is
-  ["leverage", "Leverage", "hat value", "distance from the mean of x", 3, (v) => v / 0.55],
-  ["discrepancy", "Discrepancy", "studentized residual", "distance from the dashed line", 2, (v) => Math.abs(v) / 30],
-  ["influence", "Influence", "Cook’s D", "gap between the lines (√ scale)", 2, (v) => Math.sqrt(v / 14)],
+const ROWS = [  // name, statistic and what it is on the plot, decimals, and how long its bar is
+  ["leverage", t("Leverage"), t("hat value: distance from the mean of x"), 3, (v) => v / 0.55],
+  ["discrepancy", t("Discrepancy"), t("studentized residual: distance from the dashed line"), 2, (v) => Math.abs(v) / 30],
+  ["influence", t("Influence"), t("Cook’s D: gap between the lines (√ scale)"), 2, (v) => Math.sqrt(v / 14)],
 ];
 // What the two causes add up to: [high leverage, high discrepancy].
 function verdict(leverage, discrepancy) {
-  if (leverage && discrepancy) return "Far from the mean of x, and far from the line that the other points make: it turns the line towards itself.";
-  if (leverage) return "Far from the mean of x, but close to the line that the other points make: it hardly moves the line.";
-  if (discrepancy) return "Far from the line that the other points make, but close to the mean of x: it hardly turns the line.";
-  return "Close to the mean of x, and close to the line that the other points make: it hardly moves the line.";
+  if (leverage && discrepancy) return t("Far from the mean of x, and far from the line that the other points make: it turns the line towards itself.");
+  if (leverage) return t("Far from the mean of x, but close to the line that the other points make: it hardly moves the line.");
+  if (discrepancy) return t("Far from the line that the other points make, but close to the mean of x: it hardly turns the line.");
+  return t("Close to the mean of x, and close to the line that the other points make: it hardly moves the line.");
 }
 
 export default function (stage) {
@@ -52,17 +52,16 @@ export default function (stage) {
   stage.style = "--leverage: var(--accent); --discrepancy: var(--ochre); --influence: var(--third)";
   stage.innerHTML = `
     <div>
-      <div class="pid-tool__plot"><p class="pid-tool__invite" aria-hidden="true">Touch or click to take over</p>
-      <canvas tabindex="0" role="application" aria-label="Scatter plot with a square point to move. The arrow keys move it.
-        Page Up and Page Down read the other points."></canvas></div>
-      <p class="pid-tool__key"><span class="solid">all points</span> <span class="dashed">without the <span class="which">square</span> point</span></p>
-      <div class="pid-tool__buttons">${Object.keys(MODELS).map((m) => `<button type="button" data-model="${m}">Model ${m}</button>`).join("")}
+      <div class="pid-tool__plot"><p class="pid-tool__invite" aria-hidden="true">${t("Touch or click to take over")}</p>
+      <canvas tabindex="0" role="application" aria-label="${t("Scatter plot with a square point to move. The arrow keys move it. Page Up and Page Down read the other points.")}"></canvas></div>
+      <p class="pid-tool__key"><span class="solid">${t("all points")}</span> <span class="dashed which"></span></p>
+      <div class="pid-tool__buttons">${Object.keys(MODELS).map((m) => `<button type="button" data-model="${m}">${t("Model {0}", m)}</button>`).join("")}
         <button type="button" class="pid-tool__play"></button></div>
     </div>
     <div class="pid-tool__side">
-      ${ROWS.map(([key, name, statistic, meaning]) => meter(key, name, `${statistic}: ${meaning}`)).join("")}
+      ${ROWS.map(([key, name, meaning]) => meter(key, name, meaning)).join("")}
       <p class="pid-tool__note" aria-live="polite"></p>
-      <p class="pid-tool__hint">Drag the square point, or tap another point to read its three values. The mark on each bar is the cut-off used in the text.</p>
+      <p class="pid-tool__hint">${t("Drag the square point, or tap another point to read its three values. The mark on each bar is the cut-off used in the text.")}</p>
     </div>`;
   const canvas = stage.querySelector("canvas"), buttons = [...stage.querySelectorAll("[data-model]")];
   const square = [...TOUR[0]];
@@ -78,7 +77,7 @@ export default function (stage) {
     plot.area([[low, m.line.at(low)], [high, m.line.at(high)], [high, m.without.at(high)], [low, m.without.at(low)]], green);
     plot.ctx.globalAlpha = 1;
     plot.line([[m.line.mx, RANGE.y[0]], [m.line.mx, RANGE.y[1]]], c.muted, 1, [2, 4]);
-    plot.text(m.line.mx, RANGE.y[1], "mean of x", c.muted, "left", [6, 14]);
+    plot.text(m.line.mx, RANGE.y[1], t("mean of x"), c.muted, "left", [6, 14]);
     plot.line([[m.line.mx, foot], [at[0], foot]], blue, 6);  // leverage
     plot.line([at, [at[0], m.without.at(at[0])]], orange, 4);  // discrepancy
     plot.line([low, high].map((v) => [v, m.without.at(v)]), c.fg, 1.75, [7, 5]);
@@ -89,11 +88,11 @@ export default function (stage) {
     ctx.beginPath(); ctx.rect(px(square[0]) - side / 2, py(square[1]) - side / 2, side, side);
     ctx.fillStyle = c.card; ctx.fill(); ctx.strokeStyle = orange; ctx.lineWidth = 3.5; ctx.stroke();
 
-    for (const [key, , , , digits, length] of ROWS) {
+    for (const [key, , , digits, length] of ROWS) {
       measure(stage, key, written(m[key], digits, key === "discrepancy"), length(m[key]), length(m.limits[key]));
     }
-    stage.querySelector(".which").textContent = chosen === SQUARE ? "square" : "circled";
-    stage.querySelector(".pid-tool__note").textContent = (chosen === SQUARE ? "" : `The point at x = ${at[0].toFixed(2)}. `)
+    stage.querySelector(".which").textContent = chosen === SQUARE ? t("without the square point") : t("without the circled point");
+    stage.querySelector(".pid-tool__note").textContent = (chosen === SQUARE ? "" : `${t("The point at x = {0}.", at[0].toFixed(2))} `)
       + verdict(m.leverage > m.limits.leverage, Math.abs(m.discrepancy) > m.limits.discrepancy);
     for (const b of buttons) b.setAttribute("aria-pressed", chosen === SQUARE && MODELS[b.dataset.model].every((v, i) => v === square[i]));
   }

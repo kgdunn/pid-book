@@ -35,6 +35,7 @@ from typing import Any
 
 from docutils import nodes
 from docutils.parsers.rst import directives
+from sphinx import addnodes
 from sphinx.util import logging
 from sphinx.util.docutils import SphinxDirective
 
@@ -43,8 +44,21 @@ logger = logging.getLogger(__name__)
 TOOLS = Path(__file__).resolve().parents[1] / "_static" / "js" / "interactive"
 
 
-class interactive(nodes.General, nodes.Element):
-    """The static figure of a tool, with the tool's name and question."""
+class interactive(nodes.General, nodes.Element, addnodes.translatable):
+    """The static figure of a tool, with the tool's name and question.
+
+    The question is a message of the page's catalogue, like its paragraphs.
+    """
+
+    def preserve_original_messages(self) -> None:
+        self["original-ask"] = self["ask"]
+
+    def apply_translated_message(self, original_message: str, translated_message: str) -> None:
+        if original_message == self["original-ask"]:
+            self["ask"] = translated_message
+
+    def extract_original_messages(self) -> list[str]:
+        return [self["original-ask"]] if self["original-ask"] else []
 
 
 class Interactive(SphinxDirective):

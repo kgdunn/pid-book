@@ -101,5 +101,16 @@ msgstr ""
 "（制作一个表）"
 
 #: univariate-review/poisson-distribution.rst
+msgid ""
+":math:`\\eta = 12\\,\\frac{\\displaystyle \\text{months}}{\\displaystyle \\text{year}} \\times "
+"50\\,\\text{pumps} \\times "
+"0.01\\,\\frac{\\displaystyle\\text{failure}}{\\displaystyle\\text{month}} = "
+"6\\,\\frac{\\displaystyle\\text{pump failures}}{\\displaystyle\\text{year}}`"
+msgstr ""
+":math:`\\eta = 12\\,\\frac{\\displaystyle \\text{个月}}{\\displaystyle \\text{年}} \\times "
+"50\\,\\text{台泵} \\times 0.01\\,\\frac{\\displaystyle\\text{次故障}}{\\displaystyle\\text{月}} = "
+"6\\,\\frac{\\displaystyle\\text{次泵故障}}{\\displaystyle\\text{年}}`"
+
+#: univariate-review/poisson-distribution.rst
 msgid "0.25% chance"
 msgstr "0.25% 的概率"

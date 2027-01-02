@@ -37,9 +37,7 @@ msgid ""
 "It is standard practice to represent the data from designed experiments in a centered and scaled "
 "form: :math:`\\dfrac{\\text{variable} - \\text{center point}}{\\text{range}/2}`. This gives the "
 "following values:"
-msgstr ""
-"通常的做法是，把设计实验的数据表示为中心化并标度化的形式：\\ :math:`\\dfrac{\\text{variable} - \\text{center "
-"point}}{\\text{range}/2}`\\ （变量减去中心点，再除以范围的一半）。由此得到以下数值："
+msgstr "通常的做法是，把设计实验的数据表示为中心化并标度化的形式：\\ :math:`\\dfrac{\\text{变量} - \\text{中心点}}{\\text{范围}/2}`\\ 。由此得到以下数值："
 
 #: design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst
 msgid ""
@@ -52,6 +50,14 @@ msgstr ""
 #: design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst
 msgid "We will propose a least squares model that describes this system:"
 msgstr "我们提出一个描述该系统的最小二乘模型："
+
+#: design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst
+msgid ""
+"\\text{Population model}: \\qquad\\qquad &y = \\beta_0 + \\beta_Tx_T + \\beta_S x_S + \\beta_{TS} x_Tx_S + \\varepsilon\\\\\n"
+"\\text{Sample model}: \\qquad\\qquad     &y = b_0 + b_Tx_T + b_S x_S + b_{TS} x_Tx_S + e\\\\"
+msgstr ""
+"\\text{总体模型}: \\qquad\\qquad &y = \\beta_0 + \\beta_Tx_T + \\beta_S x_S + \\beta_{TS} x_Tx_S + \\varepsilon\\\\\n"
+"\\text{样本模型}: \\qquad\\qquad     &y = b_0 + b_Tx_T + b_S x_S + b_{TS} x_Tx_S + e\\\\"
 
 #: design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst
 msgid ""

@@ -4,7 +4,7 @@
 // until the first one outside. A pink step shows the mean of the process, and where it shifts. The axis is in units of sigma of the raw data, so a larger subgroup pulls the limits in.
 // By itself the tool runs one shift after another; a reader's own shift runs until the chart signals.
 
-import { arrows, meter, notches, result, slider } from "./parts.js";
+import { arrows, meter, notches, result, slider, t } from "./parts.js";
 import { atThumb, autoplay } from "./play.js";
 import { chart, missed } from "./monitoring.js";
 import { density } from "./probability.js";
@@ -25,20 +25,20 @@ export function run(shift, n, uniform, most = 1e6) {
 
 export default function (stage) {
   stage.style = "--beta: var(--accent)";
-  stage.innerHTML = `<div class="pid-tool__plot"><p class="pid-tool__invite line" aria-hidden="true">Touch or click to take over</p>
-      <canvas data-main tabindex="0" role="application" style="aspect-ratio: var(--wide, 2.2)" aria-label="A Shewhart chart of subgroup means, and at its right the distribution that each new mean comes from. The arrow keys change the shift."></canvas>
-      <p class="pid-tool__key"><span class="plain">Subgroup means, in units of σ from the target. Pink: the mean of the process, which shifts after subgroup 10. At the right: the distribution of the subgroup means after the shift</span></p>
-      ${notches("shewhart-shift", "Shift of the mean, Δ", SHIFTS.map((v) => (v % 0.25 ? "" : v)), 15)}</div>
+  stage.innerHTML = `<div class="pid-tool__plot"><p class="pid-tool__invite line" aria-hidden="true">${t("Touch or click to take over")}</p>
+      <canvas data-main tabindex="0" role="application" style="aspect-ratio: var(--wide, 2.2)" aria-label="${t("A Shewhart chart of subgroup means, and at its right the distribution that each new mean comes from. The arrow keys change the shift.")}"></canvas>
+      <p class="pid-tool__key"><span class="plain">${t("Subgroup means, in units of σ from the target. Pink: the mean of the process, which shifts after subgroup 10. At the right: the distribution of the subgroup means after the shift")}</span></p>
+      ${notches("shewhart-shift", t("Shift of the mean, Δ"), SHIFTS.map((v) => (v % 0.25 ? "" : v)), 15)}</div>
     <div class="pid-tool__under">
       <div class="pid-tool__side">
-        ${slider("shewhart-n", "Subgroup size, n", { min: 1, max: 10, step: 1, value: 4 })}
-        <div class="pid-tool__buttons"><button type="button" class="again">Run again</button><button type="button" class="pid-tool__play"></button></div>
+        ${slider("shewhart-n", t("Subgroup size, n"), { min: 1, max: 10, step: 1, value: 4 })}
+        <div class="pid-tool__buttons"><button type="button" class="again">${t("Run again")}</button><button type="button" class="pid-tool__play"></button></div>
       </div>
       <div class="pid-tool__side">
         <p class="pid-tool__note one now" style="min-height: 3em" aria-live="polite"></p>
-        ${meter("beta", "β, probability of no signal", '<span class="beta-sum"></span>')}
-        ${result("length", "Average run length", '<span class="length-sum"></span>')}
-        <p class="pid-tool__hint">β is the blue part of the distribution, inside the limits. Φ is the area of the normal distribution below a value.</p>
+        ${meter("beta", t("β, probability of no signal"), '<span class="beta-sum"></span>')}
+        ${result("length", t("Average run length"), '<span class="length-sum"></span>')}
+        <p class="pid-tool__hint">${t("β is the blue part of the distribution, inside the limits. Φ is the area of the normal distribution below a value.")}</p>
       </div>
     </div>`;
   const canvas = stage.querySelector("canvas"), find = (s) => stage.querySelector(s), [shifting, size] = ["#shewhart-shift", "#shewhart-n"].map(find), uniform = seeded(8);
@@ -66,13 +66,13 @@ export default function (stage) {
     const v = values.at(-1), i = values.length;
     if (i > START && v < Y[1] && v > Y[0]) plot.line([[i, v], [base + reach * density((v - shift) / sd), v]], signal ? c.ochre : c.accent, 1.25, [2, 3]);
 
-    find(".now").textContent = (signal === null ? `${Math.max(values.length - START, 0)} subgroups after the shift, and no signal yet.` : `Signal detected after ${signal} subgroup${signal > 1 ? "s" : ""}.`)
-      + (shift ? "" : " There is no shift: a signal is a false alarm.") + (lengths.length ? ` Last runs: ${lengths.join(", ")}.` : "");
+    find(".now").textContent = (signal === null ? (values.length - START === 1 ? t("1 subgroup after the shift, and no signal yet.") : t("{0} subgroups after the shift, and no signal yet.", Math.max(values.length - START, 0))) : signal > 1 ? t("Signal detected after {0} subgroups.", signal) : t("Signal detected after {0} subgroup.", signal))
+      + (shift ? "" : ` ${t("There is no shift: a signal is a false alarm.")}`) + (lengths.length ? ` ${t("Last runs: {0}.", lengths.join(", "))}` : "");
     stage.querySelector('[data-meter="beta"] output').textContent = printed.toFixed(4);
     stage.querySelector('[data-meter="beta"] i').style.width = `${100 * beta}%`;
     find(".beta-sum").textContent = `Φ(3 − ${shift} × √${n}) − Φ(−3 − ${shift} × √${n})`;
     find("output.length").textContent = `${length < 10 ? length.toFixed(1) : length.toFixed(0)}`;
-    find(".length-sum").textContent = `1 / (1 − ${printed.toFixed(4)}) subgroups`;
+    find(".length-sum").textContent = t("1 / (1 − {0}) subgroups", printed.toFixed(4));
     find('[for="shewhart-shift"]').textContent = `${shift} σ`;
     find('[for="shewhart-n"]').textContent = n;
     shifting.value = SHIFTS.indexOf(shift); size.value = n;
@@ -109,9 +109,9 @@ export default function (stage) {
     begin() { cancelAnimationFrame(request); request = 0; lengths = []; from = null; restart(); wait = 0; },
     step(ms) {
       if (from !== null) {
-        const [to, size] = plan[item], t = Math.min((moved += ms) / 700, 1);
-        [shift, n] = [Math.round(20 * (from + (to - from) * t)) / 20, size];
-        if (t === 1) { from = null; restart(); }
+        const [to, size] = plan[item], part = Math.min((moved += ms) / 700, 1);
+        [shift, n] = [Math.round(20 * (from + (to - from) * part)) / 20, size];
+        if (part === 1) { from = null; restart(); }
       } else pass(ms, () => {
         const was = [shift, n];
         item = (item + 1) % plan.length;

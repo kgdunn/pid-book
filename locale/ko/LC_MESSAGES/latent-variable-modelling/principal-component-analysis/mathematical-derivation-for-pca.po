@@ -60,6 +60,19 @@ msgstr ""
 
 #: latent-variable-modelling/principal-component-analysis/mathematical-derivation-for-pca.rst
 msgid ""
+"\\cos \\theta = \\dfrac{\\text{adjacent length}}{\\text{hypotenuse}} = \\dfrac{t_{i,1}}{\\| \\mathbf{x}_i\\|} \\qquad &\\text{and also} \\qquad \\cos \\theta = \\dfrac{\\mathbf{x}'_i \\mathbf{p}_1}{\\|\\mathbf{x}_i\\| \\|\\mathbf{p}_1\\|} \\\\\n"
+"\\dfrac{t_{i,1}}{\\| \\mathbf{x}_i\\|} &= \\dfrac{\\mathbf{x}'_i \\mathbf{p}_1}{\\|\\mathbf{x}_i\\| \\|\\mathbf{p}_1\\|} \\\\\n"
+"t_{i,1} &= \\mathbf{x}'_i \\mathbf{p}_1 \\\\\n"
+"(1 \\times 1) &= (1 \\times K)(K \\times 1)\n"
+"\n"
+msgstr ""
+"\\cos \\theta = \\dfrac{\\text{이웃한 변의 길이}}{\\text{빗변}} = \\dfrac{t_{i,1}}{\\| \\mathbf{x}_i\\|} \\qquad &\\text{또한} \\qquad \\cos \\theta = \\dfrac{\\mathbf{x}'_i \\mathbf{p}_1}{\\|\\mathbf{x}_i\\| \\|\\mathbf{p}_1\\|} \\\\\n"
+"\\dfrac{t_{i,1}}{\\| \\mathbf{x}_i\\|} &= \\dfrac{\\mathbf{x}'_i \\mathbf{p}_1}{\\|\\mathbf{x}_i\\| \\|\\mathbf{p}_1\\|} \\\\\n"
+"t_{i,1} &= \\mathbf{x}'_i \\mathbf{p}_1 \\\\\n"
+"(1 \\times 1) &= (1 \\times K)(K \\times 1)"
+
+#: latent-variable-modelling/principal-component-analysis/mathematical-derivation-for-pca.rst
+msgid ""
 "where :math:`\\| \\cdot \\|` indicates the length of the enclosed vector, and the length of the "
 "direction vector, |p1| is 1.0, by definition."
 msgstr "여기서 :math:`\\| \\cdot \\|`\\ 는 안에 있는 벡터의 길이를 나타내며, 방향 벡터 |p1|\\ 의 길이는 정의에 따라 1.0입니다."

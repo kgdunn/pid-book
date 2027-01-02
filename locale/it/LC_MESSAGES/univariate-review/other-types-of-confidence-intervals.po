@@ -37,6 +37,14 @@ msgstr ""
 "quantità positiva. Come riferimento, questo intervallo è:"
 
 #: univariate-review/other-types-of-confidence-intervals.rst
+msgid ""
+"\\left[\\frac{(n-1)S^2}{\\chi^2_{n-1,\\, 1-\\alpha/2}} \\quad\\text{to}\\quad \\frac{(n-1)S^2}{\\chi^2_{n-1,\\, \\alpha/2}} \\right]\n"
+"\n"
+msgstr ""
+"\\left[\\frac{(n-1)S^2}{\\chi^2_{n-1,\\, 1-\\alpha/2}} \\quad\\text{a}\\quad "
+"\\frac{(n-1)S^2}{\\chi^2_{n-1,\\, \\alpha/2}} \\right]"
+
+#: univariate-review/other-types-of-confidence-intervals.rst
 msgid ":math:`n` is the number of samples"
 msgstr ":math:`n` è il numero di campioni"
 

@@ -56,8 +56,8 @@ msgid ""
 "following values:"
 msgstr ""
 "È prassi comune rappresentare i dati degli esperimenti pianificati in forma centrata e scalata: "
-":math:`\\dfrac{\\text{variable} - \\text{center point}}{\\text{range}/2}` (*center point* è il "
-"punto centrale e *range* l'intervallo). Si ottengono così i valori seguenti:"
+":math:`\\dfrac{\\text{variabile} - \\text{punto centrale}}{\\text{intervallo}/2}`. Si ottengono "
+"così i valori seguenti:"
 
 #: design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst
 msgid ""
@@ -70,6 +70,14 @@ msgstr ""
 #: design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst
 msgid "We will propose a least squares model that describes this system:"
 msgstr "Proponiamo un modello ai minimi quadrati che descrive questo sistema:"
+
+#: design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst
+msgid ""
+"\\text{Population model}: \\qquad\\qquad &y = \\beta_0 + \\beta_Tx_T + \\beta_S x_S + \\beta_{TS} x_Tx_S + \\varepsilon\\\\\n"
+"\\text{Sample model}: \\qquad\\qquad     &y = b_0 + b_Tx_T + b_S x_S + b_{TS} x_Tx_S + e\\\\"
+msgstr ""
+"\\text{Modello della popolazione}: \\qquad\\qquad &y = \\beta_0 + \\beta_Tx_T + \\beta_S x_S + \\beta_{TS} x_Tx_S + \\varepsilon\\\\\n"
+"\\text{Modello del campione}: \\qquad\\qquad     &y = b_0 + b_Tx_T + b_S x_S + b_{TS} x_Tx_S + e\\\\"
 
 #: design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst
 msgid ""

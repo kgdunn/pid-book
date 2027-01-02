@@ -562,6 +562,10 @@ msgstr ""
 " e i termini quadratici ne usano :math:`1 + k`, lasciandone"
 
 #: design-analysis-experiments/omars-designs.rst
+msgid "\\text{interactions that can be added} \\; \\le \\; h - k \\; = \\; \\frac{N-1}{2} - k"
+msgstr "\\text{interazioni che si possono aggiungere} \\; \\le \\; h - k \\; = \\; \\frac{N-1}{2} - k"
+
+#: design-analysis-experiments/omars-designs.rst
 msgid ""
 "for an odd :math:`N`, and the same for the even count one run above it. A seventeen-run design in "
 "four factors can carry at most four of its six interactions, a thirteen-run one at most two. A "

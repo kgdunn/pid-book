@@ -153,7 +153,7 @@ msgstr ""
 "We rapporteren elk resultaat in dezelfde vorm: de wortel van de gemiddelde kwadratische fout, de "
 "systematische fout (Engels *bias*: de gemiddelde fout, voorspelde waarde min labwaarde), en de "
 "variantie van de fout rond dat gemiddelde. Ze hangen als volgt samen: :math:`\\text{RMSEP}^2 = "
-"\\text{bias}^2 + \\text{variance}`."
+"\\text{systematische fout}^2 + \\text{variantie}`."
 
 #: product-development-product-improvement/adaptive-soft-sensor.rst
 msgid ""

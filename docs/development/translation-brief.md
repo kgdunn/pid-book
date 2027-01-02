@@ -10,7 +10,10 @@ order. Be complete: every sentence, nothing added, nothing left out. Keep a plai
 
 ## Rules for every language
 
-- Keep all markup: `:math:` exactly as it is, `|substitutions|`, ``` ``literals`` ```, URLs, `*emphasis*`,
+- In an equation, translate the words that are read as text, such as `\text{Upper specification limit}` or
+  `\text{where}`, and change nothing else. Subscripts, symbols, units and abbreviations stay (`x_\text{new}`,
+  `\text{USL}`, `\text{Var}`). Keep the words short: a long equation runs off a phone.
+- Keep all other markup: `|substitutions|`, ``` ``literals`` ```, URLs, `*emphasis*`,
   `**strong**`. Effect names (**A**, **AB**, **C = AB**) stay as they are.
 - `` :ref:`text <label>` ``: translate only the text. A bare `` :ref:`label` `` stays as it is. The same for
   `:doc:` and `:factorial:`.

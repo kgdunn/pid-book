@@ -748,6 +748,16 @@ msgstr "Aftrekken en gelijkstellen aan 60 cP:"
 
 #: univariate-review/univariate-exercises.rst
 msgid ""
+"\\text{UB} - \\text{LB} &= 60 = 2 c_n \\cdot \\dfrac{\\sigma}{\\sqrt{n}} \\\\\n"
+"n &= \\left( \\dfrac{(2)(1.96)(40)}{60}\\right)^2 \\\\\n"
+"n &\\approx 7 \\text{~samples}"
+msgstr ""
+"\\text{UB} - \\text{LB} &= 60 = 2 c_n \\cdot \\dfrac{\\sigma}{\\sqrt{n}} \\\\\n"
+"n &= \\left( \\dfrac{(2)(1.96)(40)}{60}\\right)^2 \\\\\n"
+"n &\\approx 7 \\text{~monsters}"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
 "Your manager is asking for the average viscosity of a product that you produce in a batch process."
 " Recorded below are the 12 most recent values, taken from consecutive batches. State any "
 "assumptions, and clearly show the calculations which are required to estimate a 95% confidence "
@@ -760,6 +770,17 @@ msgstr ""
 "95%-betrouwbaarheidsinterval voor het gemiddelde te schatten. Interpreteer dat "
 "betrouwbaarheidsinterval voor uw leidinggevende, die niet goed weet wat een "
 "betrouwbaarheidsinterval is."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"\\text{Raw data:} &\\qquad [13.7,\\, 14.9,\\, 15.7,\\, 16.1,\\, 14.7,\\, 15.2,\\, 13.9,\\, 13.9,\\, 15.0,\\, 13.0,\\, 16.7,\\, 13.2] \\\\\n"
+"\\text{Mean:} &\\qquad 14.67 \\\\\n"
+"\\text{Standard deviation:} &\\qquad 1.16\n"
+"\n"
+msgstr ""
+"\\text{Ruwe gegevens:} &\\qquad [13.7,\\, 14.9,\\, 15.7,\\, 16.1,\\, 14.7,\\, 15.2,\\, 13.9,\\, 13.9,\\, 15.0,\\, 13.0,\\, 16.7,\\, 13.2] \\\\\n"
+"\\text{Gemiddelde:} &\\qquad 14.67 \\\\\n"
+"\\text{Standaardafwijking:} &\\qquad 1.16"
 
 #: univariate-review/univariate-exercises.rst
 msgid "Ensure you can also complete the question by hand, using statistical tables."
@@ -1765,6 +1786,15 @@ msgid "Then solve for :math:`\\sigma`:"
 msgstr "Los dan :math:`\\sigma` op:"
 
 #: univariate-review/univariate-exercises.rst
+msgid ""
+"z &= \\dfrac{35 - 37.4}{\\sigma} = -2.326 \\\\\n"
+"\\sigma &= \\dfrac{35-37.4}{-2.326} = \\mathrm{1.03} \\text{~grams }\n"
+"\n"
+msgstr ""
+"z &= \\dfrac{35 - 37.4}{\\sigma} = -2.326 \\\\\n"
+"\\sigma &= \\dfrac{35-37.4}{-2.326} = \\mathrm{1.03} \\text{~gram }"
+
+#: univariate-review/univariate-exercises.rst
 msgid "The probability of 40.0 grams or more is the area above the corresponding :math:`z`-value:"
 msgstr "De kans op 40,0 gram of meer is de oppervlakte boven de bijbehorende :math:`z`-waarde:"
 
@@ -1813,13 +1843,21 @@ msgid ""
 " tables this is :math:`z = -2.17` = ``scipy.stats.norm.ppf(0.015)``."
 msgstr ""
 "Omdat het een standaardafwijking op lange termijn is, hebben we :math:`\\sigma = "
-"2.8\\,\\text{grams}`. Bepaal de :math:`z`-waarde waaronder 1,5% van de oppervlakte onder de "
-"normale verdeling ligt. Volgens de tabellen is dit :math:`z = -2.17` = "
-"``scipy.stats.norm.ppf(0.015)``."
+"2.8\\,\\text{gram}`. Bepaal de :math:`z`-waarde waaronder 1,5% van de oppervlakte onder de normale"
+" verdeling ligt. Volgens de tabellen is dit :math:`z = -2.17` = ``scipy.stats.norm.ppf(0.015)``."
 
 #: univariate-review/univariate-exercises.rst
 msgid "Then solve for :math:`\\mu`:"
 msgstr "Los dan :math:`\\mu` op:"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"z &= \\dfrac{50 - \\mu}{2.8} = -2.17 \\\\\n"
+"\\mu &= \\mathrm{56.08} \\text{~grams}\n"
+"\n"
+msgstr ""
+"z &= \\dfrac{50 - \\mu}{2.8} = -2.17 \\\\\n"
+"\\mu &= \\mathrm{56.08} \\text{~gram}"
 
 #: univariate-review/univariate-exercises.rst
 msgid "The target fill weight should be set at 56.08 grams."
@@ -2127,6 +2165,17 @@ msgstr "De gepoolde variantie berekenen:"
 #: univariate-review/univariate-exercises.rst
 msgid "Computing the z-value for this difference:"
 msgstr "De z-waarde voor dit verschil berekenen:"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"z &= \\dfrac{(\\overline{x}_B - \\overline{x}_A) - (\\mu_B - \\mu_A)}{\\sqrt{s_P^2 \\left(\\frac{1}{n_A} + \\frac{1}{n_B}\\right)}}\\\\\n"
+"z &= \\dfrac{(2715 - 3115) - (\\mu_B - \\mu_A)}{\\sqrt{165838 \\left(\\frac{1}{6} + \\frac{1}{15}\\right)}} \\\\\n"
+"z &= \\dfrac{-400 - (\\mu_B - \\mu_A)}{196.7} = -2.03 \\qquad \\text{on the hypothesis that}\\qquad \\mu_B = \\mu_A\n"
+"\n"
+msgstr ""
+"z &= \\dfrac{(\\overline{x}_B - \\overline{x}_A) - (\\mu_B - \\mu_A)}{\\sqrt{s_P^2 \\left(\\frac{1}{n_A} + \\frac{1}{n_B}\\right)}}\\\\\n"
+"z &= \\dfrac{(2715 - 3115) - (\\mu_B - \\mu_A)}{\\sqrt{165838 \\left(\\frac{1}{6} + \\frac{1}{15}\\right)}} \\\\\n"
+"z &= \\dfrac{-400 - (\\mu_B - \\mu_A)}{196.7} = -2.03 \\qquad \\text{onder de hypothese dat}\\qquad \\mu_B = \\mu_A"
 
 #: univariate-review/univariate-exercises.rst
 msgid ""

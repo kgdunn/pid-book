@@ -607,6 +607,16 @@ msgstr "相减并令其等于 60 cP："
 
 #: univariate-review/univariate-exercises.rst
 msgid ""
+"\\text{UB} - \\text{LB} &= 60 = 2 c_n \\cdot \\dfrac{\\sigma}{\\sqrt{n}} \\\\\n"
+"n &= \\left( \\dfrac{(2)(1.96)(40)}{60}\\right)^2 \\\\\n"
+"n &\\approx 7 \\text{~samples}"
+msgstr ""
+"\\text{UB} - \\text{LB} &= 60 = 2 c_n \\cdot \\dfrac{\\sigma}{\\sqrt{n}} \\\\\n"
+"n &= \\left( \\dfrac{(2)(1.96)(40)}{60}\\right)^2 \\\\\n"
+"n &\\approx 7 \\text{~个样本}"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
 "Your manager is asking for the average viscosity of a product that you produce in a batch process."
 " Recorded below are the 12 most recent values, taken from consecutive batches. State any "
 "assumptions, and clearly show the calculations which are required to estimate a 95% confidence "
@@ -615,6 +625,17 @@ msgid ""
 msgstr ""
 "您的经理想知道您用批次过程生产的一种产品的平均黏度。下面记录的是最近 12 个值，取自连续的批次。请说明所作的假设，并清楚地写出估计平均值的 95% "
 "置信区间所需的计算。您的经理不太清楚什么是置信区间，请向他解释这个置信区间。"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"\\text{Raw data:} &\\qquad [13.7,\\, 14.9,\\, 15.7,\\, 16.1,\\, 14.7,\\, 15.2,\\, 13.9,\\, 13.9,\\, 15.0,\\, 13.0,\\, 16.7,\\, 13.2] \\\\\n"
+"\\text{Mean:} &\\qquad 14.67 \\\\\n"
+"\\text{Standard deviation:} &\\qquad 1.16\n"
+"\n"
+msgstr ""
+"\\text{原始数据：} &\\qquad [13.7,\\, 14.9,\\, 15.7,\\, 16.1,\\, 14.7,\\, 15.2,\\, 13.9,\\, 13.9,\\, 15.0,\\, 13.0,\\, 16.7,\\, 13.2] \\\\\n"
+"\\text{平均值：} &\\qquad 14.67 \\\\\n"
+"\\text{标准差：} &\\qquad 1.16"
 
 #: univariate-review/univariate-exercises.rst
 msgid "Ensure you can also complete the question by hand, using statistical tables."
@@ -881,8 +902,8 @@ msgid ""
 " have a suitable database of historical data either."
 msgstr ""
 "许多工程师现在或将来的一个主要目标，是减少公司重点产品的碳足迹。下周，您的上司希望您评估一种新的原材料，它比现用的材料少排放 2.6 :math:`\\dfrac{\\text{kg "
-"CO}_2}{\\text{kg product}}`\\ ，但最终产品的脆性必须与使用现用原材料时相同。考虑到您目前每年 51,700 kg 产品的生产能力，这是 "
-":math:`\\text{CO}_2` 的大幅减少。由于人力和实际条件的限制，您无法进行随机化的试验；您也没有合适的历史数据库。"
+"CO}_2}{\\text{kg 产品}}`\\ ，但最终产品的脆性必须与使用现用原材料时相同。考虑到您目前每年 51,700 kg 产品的生产能力，这是 :math:`\\text{CO}_2`"
+" 的大幅减少。由于人力和实际条件的限制，您无法进行随机化的试验；您也没有合适的历史数据库。"
 
 #: univariate-review/univariate-exercises.rst
 msgid ""
@@ -1426,6 +1447,15 @@ msgid "Then solve for :math:`\\sigma`:"
 msgstr "然后求解 :math:`\\sigma`\\ ："
 
 #: univariate-review/univariate-exercises.rst
+msgid ""
+"z &= \\dfrac{35 - 37.4}{\\sigma} = -2.326 \\\\\n"
+"\\sigma &= \\dfrac{35-37.4}{-2.326} = \\mathrm{1.03} \\text{~grams }\n"
+"\n"
+msgstr ""
+"z &= \\dfrac{35 - 37.4}{\\sigma} = -2.326 \\\\\n"
+"\\sigma &= \\dfrac{35-37.4}{-2.326} = \\mathrm{1.03} \\text{~克 }"
+
+#: univariate-review/univariate-exercises.rst
 msgid "The probability of 40.0 grams or more is the area above the corresponding :math:`z`-value:"
 msgstr "重量为 40.0 克或更多的概率，是相应 :math:`z` 值右侧的面积："
 
@@ -1465,12 +1495,21 @@ msgid ""
 "Find the :math:`z`-value below which 1.5% of the area under the normal distribution lies. From the"
 " tables this is :math:`z = -2.17` = ``scipy.stats.norm.ppf(0.015)``."
 msgstr ""
-"由于这是长期标准差，所以 :math:`\\sigma = 2.8\\,\\text{grams}`\\ 。求出正态分布下其左侧面积为 1.5% 的 :math:`z` 值。由表可查得 "
-":math:`z = -2.17` = ``scipy.stats.norm.ppf(0.015)``\\ 。"
+"由于这是长期标准差，所以 :math:`\\sigma = 2.8\\,\\text{克}`\\ 。求出正态分布下其左侧面积为 1.5% 的 :math:`z` 值。由表可查得 :math:`z "
+"= -2.17` = ``scipy.stats.norm.ppf(0.015)``\\ 。"
 
 #: univariate-review/univariate-exercises.rst
 msgid "Then solve for :math:`\\mu`:"
 msgstr "然后求解 :math:`\\mu`\\ ："
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"z &= \\dfrac{50 - \\mu}{2.8} = -2.17 \\\\\n"
+"\\mu &= \\mathrm{56.08} \\text{~grams}\n"
+"\n"
+msgstr ""
+"z &= \\dfrac{50 - \\mu}{2.8} = -2.17 \\\\\n"
+"\\mu &= \\mathrm{56.08} \\text{~克}"
 
 #: univariate-review/univariate-exercises.rst
 msgid "The target fill weight should be set at 56.08 grams."
@@ -1713,6 +1752,17 @@ msgstr "计算合并方差："
 #: univariate-review/univariate-exercises.rst
 msgid "Computing the z-value for this difference:"
 msgstr "计算这一差异的 z 值："
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"z &= \\dfrac{(\\overline{x}_B - \\overline{x}_A) - (\\mu_B - \\mu_A)}{\\sqrt{s_P^2 \\left(\\frac{1}{n_A} + \\frac{1}{n_B}\\right)}}\\\\\n"
+"z &= \\dfrac{(2715 - 3115) - (\\mu_B - \\mu_A)}{\\sqrt{165838 \\left(\\frac{1}{6} + \\frac{1}{15}\\right)}} \\\\\n"
+"z &= \\dfrac{-400 - (\\mu_B - \\mu_A)}{196.7} = -2.03 \\qquad \\text{on the hypothesis that}\\qquad \\mu_B = \\mu_A\n"
+"\n"
+msgstr ""
+"z &= \\dfrac{(\\overline{x}_B - \\overline{x}_A) - (\\mu_B - \\mu_A)}{\\sqrt{s_P^2 \\left(\\frac{1}{n_A} + \\frac{1}{n_B}\\right)}}\\\\\n"
+"z &= \\dfrac{(2715 - 3115) - (\\mu_B - \\mu_A)}{\\sqrt{165838 \\left(\\frac{1}{6} + \\frac{1}{15}\\right)}} \\\\\n"
+"z &= \\dfrac{-400 - (\\mu_B - \\mu_A)}{196.7} = -2.03 \\qquad \\text{在此假设下：}\\qquad \\mu_B = \\mu_A"
 
 #: univariate-review/univariate-exercises.rst
 msgid ""

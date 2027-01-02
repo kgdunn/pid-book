@@ -76,6 +76,16 @@ msgstr "为便于下面的讨论，省略最小二乘模型的截距项会很有
 
 #: least-squares-modelling/multiple-linear-regression.rst
 msgid ""
+"y_i &= b_0 + b_1 x_i + e_i \\\\\n"
+"\\overline{y} &= b_0 + b_1 \\overline{x} \\qquad \\text{because the residuals average to zero} \\\\\n"
+"y_i - \\overline{y} &= 0 +b_1(x_i - \\overline{x}) + e_i \\qquad \\text{by subtracting the previous lines from each other}"
+msgstr ""
+"y_i &= b_0 + b_1 x_i + e_i \\\\\n"
+"\\overline{y} &= b_0 + b_1 \\overline{x} \\qquad \\text{因为残差的平均值为零} \\\\\n"
+"y_i - \\overline{y} &= 0 +b_1(x_i - \\overline{x}) + e_i \\qquad \\text{由前面两行相减得到}"
+
+#: least-squares-modelling/multiple-linear-regression.rst
+msgid ""
 "This indicates that if we fit a model where the |x| and |y| vectors are first :index:`mean-"
 "centered <pair: mean-centering; least squares>`, i.e. let :math:`x = x_\\text{original} - "
 "\\text{mean}\\left(x_\\text{original} \\right)` and :math:`y = y_\\text{original} - "
@@ -87,8 +97,8 @@ msgid ""
 "yourself."
 msgstr ""
 "这表明，如果先对向量 |x| 和 |y| 进行\\ :index:`均值中心化 <pair: mean-centering; least squares>`\\ 再拟合模型，即令 :math:`x"
-" = x_\\text{original} - \\text{mean}\\left(x_\\text{original} \\right)` 和 :math:`y = "
-"y_\\text{original} - \\text{mean}\\left(y_\\text{original} \\right)`\\ ，那么估计得到的斜率 :math:`b_1` "
+" = x_\\text{original} - \\text{平均值}\\left(x_\\text{original} \\right)` 和 :math:`y = "
+"y_\\text{original} - \\text{平均值}\\left(y_\\text{original} \\right)`\\ ，那么估计得到的斜率 :math:`b_1` "
 "仍然相同，但截距项为零。这样做的好处只是简化后面的分析。当然，如果需要知道 :math:`b_0` 是多少，可以利用 :math:`b_0 = \\overline{y} - b_1 "
 "\\overline{x}`\\ 。其他一切都不变：\\ :math:`R^2, S_E, S_E(b_1)` 以及模型的所有其他解释都保持不变。您可以很容易地自行证明这一点。"
 
@@ -188,6 +198,10 @@ msgid ""
 msgstr ""
 "回到只有一个变量的情况，在推导 :math:`b_0` 和 :math:`b_1` 的\\ :ref:`置信区间 <LS-CI-for-model-parameters>`\\ "
 "的那一节中，我们已经说明："
+
+#: least-squares-modelling/multiple-linear-regression.rst
+msgid "\\mathcal{V}\\{b_1\\} = \\dfrac{S_E^2}{\\sum_j{\\left( x_j - \\overline{\\mathrm{x}} \\right)^2}}"
+msgstr "\\mathcal{V}\\{b_1\\} = \\dfrac{S_E^2}{\\sum_j{\\left( x_j - \\overline{\\mathrm{x}} \\right)^2}}"
 
 #: least-squares-modelling/multiple-linear-regression.rst
 msgid ""
@@ -292,6 +306,10 @@ msgstr ""
 "第一个因子 :math:`1/(1-r^2_{12})` 称为\\ **方差膨胀因子**\\ （\\ *variance inflation factor*\\ ）。对于不相关的变量，它等于 "
 "1；当相关系数趋近 :math:`+1` 或 :math:`-1` 时，它会无限增大。对于上面的六个观测，它等于 17.9，因此，与 :math:`x_1` 和 :math:`x_2` "
 "不相关时相比，每个标准误约为其 4 倍。"
+
+#: least-squares-modelling/multiple-linear-regression.rst
+msgid "Leave out one point at a time and refit. When does the plane move the most?"
+msgstr "请每次去掉一个点，并重新拟合。什么时候平面移动得最多？"
 
 #: least-squares-modelling/multiple-linear-regression.rst
 msgid ""
@@ -605,6 +623,18 @@ msgstr "参数 :math:`\\gamma` 的估计值为 :math:`g`\\ ，它是使用不同
 
 #: least-squares-modelling/multiple-linear-regression.rst
 msgid ""
+"\\begin{array}{ll}\n"
+"        \\text{Axial impellers:} \\qquad &\\qquad y = b_0 + 0 \\\\\n"
+"        \\text{Radial impellers:} \\qquad &\\qquad y = b_0 + g\n"
+"\\end{array}"
+msgstr ""
+"\\begin{array}{ll}\n"
+"        \\text{轴向叶轮：} \\qquad &\\qquad y = b_0 + 0 \\\\\n"
+"        \\text{径向叶轮：} \\qquad &\\qquad y = b_0 + g\n"
+"\\end{array}"
+
+#: least-squares-modelling/multiple-linear-regression.rst
+msgid ""
 "Now if :math:`\\beta_1 \\neq 0`, then on a plot of :math:`y` against :math:`x` the two lines are "
 "tilted, but still parallel to each other. They are parallel because the model assumes the same "
 "slope for both impellers; adding the term :math:`x d` would allow each impeller its own slope. "
@@ -623,6 +653,10 @@ msgid ""
 "The rest of the analysis tools for least squares models can be used quite powerfully. For example,"
 " a 95% confidence interval for the impeller variable might have been:"
 msgstr "最小二乘模型的其他分析工具也能发挥很大的作用。例如，叶轮变量的 95% 置信区间可能是："
+
+#: least-squares-modelling/multiple-linear-regression.rst
+msgid "-32 \\mu\\text{g} \\leq \\gamma \\leq 21 \\mu\\text{g}"
+msgstr "-32 \\mu\\text{g} \\leq \\gamma \\leq 21 \\mu\\text{g}"
 
 #: least-squares-modelling/multiple-linear-regression.rst
 msgid ""

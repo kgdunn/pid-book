@@ -4,7 +4,7 @@
 // experiment; the two sliders, which make the intervals narrower, are left to the reader.
 
 import { autoplay } from "./play.js";
-import { measure, meter, slider } from "./parts.js";
+import { measure, meter, slider, t } from "./parts.js";
 import { fit, frame, normal, redrawOn, seeded } from "./plot.js";
 
 export const TRUTH = { intercept: 3, slope: 0.5, error: 1.237 };
@@ -25,21 +25,21 @@ const FULL = 0.2;  // the fraction of misses that fills the bar
 export default function (stage) {
   stage.style = "--missed: var(--ochre); --width: var(--muted)";
   stage.innerHTML = `<div class="pid-tool__pair">
-      <div><div class="pid-tool__plot"><p class="pid-tool__invite" aria-hidden="true">Touch or click to take over</p>
-        <canvas class="lines" tabindex="0" role="application" aria-label="Scatter plot of the latest experiment, with its line and the lines of earlier experiments. The up arrow key repeats the experiment."></canvas></div>
-        <p class="pid-tool__key"><span class="solid">the latest line</span> <span class="dashed">the true line</span></p></div>
-      <div><canvas class="intervals" role="img" aria-label="The confidence intervals for the slope, the latest on top, with the true slope as a vertical line."></canvas>
-        <p class="pid-tool__key"><span class="plain">Intervals for the slope, the latest on top</span></p></div>
+      <div><div class="pid-tool__plot"><p class="pid-tool__invite" aria-hidden="true">${t("Touch or click to take over")}</p>
+        <canvas class="lines" tabindex="0" role="application" aria-label="${t("Scatter plot of the latest experiment, with its line and the lines of earlier experiments. The up arrow key repeats the experiment.")}"></canvas></div>
+        <p class="pid-tool__key"><span class="solid">${t("the latest line")}</span> <span class="dashed">${t("the true line")}</span></p></div>
+      <div><canvas class="intervals" role="img" aria-label="${t("The confidence intervals for the slope, the latest on top, with the true slope as a vertical line.")}"></canvas>
+        <p class="pid-tool__key"><span class="plain">${t("Intervals for the slope, the latest on top")}</span></p></div>
     </div>
     <div class="pid-tool__under">
       <div class="pid-tool__side">
-        ${meter("missed", "Miss the true slope", '<span class="rate"></span>')}
-        ${meter("width", "Half-width, on average")}
+        ${meter("missed", t("Miss the true slope"), '<span class="rate"></span>')}
+        ${meter("width", t("Half-width, on average"))}
       </div>
       <div class="pid-tool__side">
-        ${slider("repeat-n", "Points in each experiment", { min: 5, max: 40, step: 1, value: 11 })}
-        ${slider("repeat-range", "Range of x", { min: 4, max: 15, step: 1, value: 10 })}
-        <div class="pid-tool__buttons"><button type="button" data-times="1">Repeat once</button><button type="button" data-times="100">100 times</button>
+        ${slider("repeat-n", t("Points in each experiment"), { min: 5, max: 40, step: 1, value: 11 })}
+        ${slider("repeat-range", t("Range of x"), { min: 4, max: 15, step: 1, value: 10 })}
+        <div class="pid-tool__buttons"><button type="button" data-times="1">${t("Repeat once")}</button><button type="button" data-times="100">${t("100 times")}</button>
           <button type="button" class="pid-tool__play"></button></div>
       </div>
     </div>`;
@@ -58,15 +58,15 @@ export default function (stage) {
       a.line(across(last.at), last.holds ? c.accent : c.ochre, 2.75);
       last.x.forEach((v, i) => a.dot(v, last.y[i], c.fg, 3.5));
     }
-    const b = frame(right, { x: RIGHT.x, y: [ROWS, -1], xTicks: [0, 0.25, 0.5, 0.75, 1], xLabel: "slope" });
+    const b = frame(right, { x: RIGHT.x, y: [ROWS, -1], xTicks: [0, 0.25, 0.5, 0.75, 1], xLabel: t("slope") });
     done.slice(-ROWS).reverse().forEach((m, row) => {
       const colour = m.holds ? c.accent : c.ochre;
       b.line([[Math.max(m.low, RIGHT.x[0]), row], [Math.min(m.high, RIGHT.x[1]), row]], colour, row ? 2 : 4);
       b.dot(m.slope, row, colour, row ? 2 : 4);
     });
     b.line([[TRUTH.slope, ROWS], [TRUTH.slope, -1]], c.fg, 1.75, [7, 5]);
-    measure(stage, "missed", `${missed} of ${count}`, count && missed / count / FULL);
-    stage.querySelector(".rate").textContent = `${((100 * missed) / (count || 1)).toFixed(1)}% of the intervals; a full bar is ${100 * FULL}%`;
+    measure(stage, "missed", t("{0} of {1}", missed, count), count && missed / count / FULL);
+    stage.querySelector(".rate").textContent = t("{0}% of the intervals; a full bar is {1}%", ((100 * missed) / (count || 1)).toFixed(1), 100 * FULL);
     measure(stage, "width", count ? `± ${(width / count).toFixed(2)}` : "", count && width / count);
     stage.querySelector('[for="repeat-n"]').textContent = n.value;
     stage.querySelector('[for="repeat-range"]').textContent = range.value;

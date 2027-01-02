@@ -128,7 +128,8 @@ def visit_youtube_node_html(self, node):
             height = width[0] * aspect[1] / aspect[0], "px"
         style = {
             "width": f"{int(width[0])}{width[1]}",
-            "height": f"{int(height[0] + CONTROL_HEIGHT)}{height[1]}",
+            "max-width": "100%",  # a phone is narrower than the video
+            "aspect-ratio": f"{int(width[0])} / {int(height[0] + CONTROL_HEIGHT)}",
             "border": "0",
         }
         attrs = {

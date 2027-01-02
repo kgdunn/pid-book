@@ -83,6 +83,10 @@ msgstr ""
 "vetor unitário."
 
 #: latent-variable-modelling/projection-to-latent-structures/conceptual-mathematical-and-geometric-interpretation-of-pls.rst
+msgid "\\max : \\mathbf{t}'_a \\mathbf{t}_a \\qquad \\text{subject to}\\quad \\mathbf{p}'_a \\mathbf{p}_a = 1.0"
+msgstr "\\max : \\mathbf{t}'_a \\mathbf{t}_a \\qquad \\text{sujeito a}\\quad \\mathbf{p}'_a \\mathbf{p}_a = 1.0"
+
+#: latent-variable-modelling/projection-to-latent-structures/conceptual-mathematical-and-geometric-interpretation-of-pls.rst
 msgid ""
 "The above was shown to be a concise mathematical way to state that these scores and loadings best "
 "explain |X|; no other loading direction will have greater variance of :math:`\\mathbf{t}_a`. (The "
@@ -111,6 +115,18 @@ msgstr ""
 "Vejamos agora a PLS. Antes dissemos que a PLS extrai um único conjunto de escores, |T|, de |X| e "
 "de |Y| simultaneamente. Isso foi uma simplificação. Na verdade, a PLS extrai dois conjuntos de "
 "escores: um para |X| e outro para |Y|. Escrevemos esses escores, para cada espaço, como:"
+
+#: latent-variable-modelling/projection-to-latent-structures/conceptual-mathematical-and-geometric-interpretation-of-pls.rst
+msgid ""
+"\\begin{align*}\n"
+"\\mathbf{t}_a &= \\mathbf{X}_a \\mathbf{w}_a \\qquad &\\text{for the $\\mathbf{X}$-space} \\\\\n"
+"\\mathbf{u}_a &= \\mathbf{Y}_a \\mathbf{c}_a \\qquad &\\text{for the $\\mathbf{Y}$-space}\n"
+"\\end{align*}"
+msgstr ""
+"\\begin{align*}\n"
+"\\mathbf{t}_a &= \\mathbf{X}_a \\mathbf{w}_a \\qquad &\\text{para o espaço $\\mathbf{X}$} \\\\\n"
+"\\mathbf{u}_a &= \\mathbf{Y}_a \\mathbf{c}_a \\qquad &\\text{para o espaço $\\mathbf{Y}$}\n"
+"\\end{align*}"
 
 #: latent-variable-modelling/projection-to-latent-structures/conceptual-mathematical-and-geometric-interpretation-of-pls.rst
 msgid ""
@@ -145,6 +161,14 @@ msgstr ""
 
 #: latent-variable-modelling/projection-to-latent-structures/conceptual-mathematical-and-geometric-interpretation-of-pls.rst
 msgid ""
+"\\text{Cov}\\left(\\mathbf{t}_a, \\mathbf{u}_a\\right) &= \\text{Correlation}\\left(\\mathbf{t}_a, \\mathbf{u}_a\\right) \\times \\sqrt{\\text{Var}\\left(\\mathbf{t}_a\\right)}\\times \\sqrt{\\text{Var}\\left(\\mathbf{u}_a\\right)} \\\\\n"
+"\\text{Cov}\\left(\\mathbf{t}_a, \\mathbf{u}_a\\right) &\\propto \\text{Correlation}\\left(\\mathbf{t}_a, \\mathbf{u}_a\\right) \\times \\sqrt{\\mathbf{t}'_a \\mathbf{t}_a}  \\times \\sqrt{\\mathbf{u}'_a \\mathbf{u}_a} \\\\"
+msgstr ""
+"\\text{Cov}\\left(\\mathbf{t}_a, \\mathbf{u}_a\\right) &= \\text{Correlação}\\left(\\mathbf{t}_a, \\mathbf{u}_a\\right) \\times \\sqrt{\\text{Var}\\left(\\mathbf{t}_a\\right)}\\times \\sqrt{\\text{Var}\\left(\\mathbf{u}_a\\right)} \\\\\n"
+"\\text{Cov}\\left(\\mathbf{t}_a, \\mathbf{u}_a\\right) &\\propto \\text{Correlação}\\left(\\mathbf{t}_a, \\mathbf{u}_a\\right) \\times \\sqrt{\\mathbf{t}'_a \\mathbf{t}_a}  \\times \\sqrt{\\mathbf{u}'_a \\mathbf{u}_a} \\\\"
+
+#: latent-variable-modelling/projection-to-latent-structures/conceptual-mathematical-and-geometric-interpretation-of-pls.rst
+msgid ""
 "As this shows then, maximizing the covariance between :math:`\\mathbf{t}_a` and "
 ":math:`\\mathbf{u}_a` is maximizing the product of the 3 objectives mentioned earlier:"
 msgstr ""
@@ -165,7 +189,7 @@ msgid ""
 ":math:`\\text{correlation}\\left(\\mathbf{t}_a, \\mathbf{u}_a\\right)`"
 msgstr ""
 "A relação entre o espaço |X| e o espaço |Y|: dada por "
-":math:`\\text{correlation}\\left(\\mathbf{t}_a, \\mathbf{u}_a\\right)`"
+":math:`\\text{correlação}\\left(\\mathbf{t}_a, \\mathbf{u}_a\\right)`"
 
 #: latent-variable-modelling/projection-to-latent-structures/conceptual-mathematical-and-geometric-interpretation-of-pls.rst
 msgid ""

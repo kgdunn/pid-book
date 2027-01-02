@@ -755,6 +755,14 @@ msgstr "不居中过程的过程能力指数 :math:`\\text{PCR}_\\text{k}` 由�
 
 #: process-monitoring/process-monitoring-exercises.rst
 msgid ""
+"\\text{PCR}_\\text{k} = \\min \\left( \\frac{\\text{Upper specification limit} - \\overline{\\overline{x}}}{3\\sigma};  \\frac{\\overline{\\overline{x}} - \\text{Lower specification limit}}{3\\sigma} \\right)\n"
+"\n"
+msgstr ""
+"\\text{PCR}_\\text{k} = \\min \\left( \\frac{\\text{规格上限} - \\overline{\\overline{x}}}{3\\sigma};"
+"  \\frac{\\overline{\\overline{x}} - \\text{规格下限}}{3\\sigma} \\right)"
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
 "The two adjustable parameters are :math:`\\overline{\\overline{x}}`, the process target (operating"
 " point) and :math:`\\sigma`, the process standard deviation. The current process standard "
 "deviation is:"
@@ -1364,6 +1372,22 @@ msgid ""
 msgstr ""
 "假设数据集来自阶段 1 的运行，把批次收率数据划分为大小为 3 的子组。然而，由于数据点的总数（N=241）不是三的倍数，因此去掉最后一个数据点，把数据集截短到最接近的 3 的倍数，即 "
 ":math:`N_{new} = 240`\\ 。然后，计算 80 个子组中每个子组的平均值和标准差。由这些数据计算出的控制下限和控制上限如下："
+
+#: process-monitoring/process-monitoring-exercises.rst
+msgid ""
+"\\overline{\\overline{x}} &= \\frac{1}{80}\\sum\\limits_{k=1}^{80}\\overline{x}_k = \\bf{75.3}\\\\\n"
+"\\overline{S}                    &= \\frac{1}{80}\\sum\\limits_{k=1}^{80}s_k = \\bf{5.32}\\\\\n"
+"\\text{LCL}                              &= \\overline{\\overline{x}} - 3\\cdot\\frac{\\overline{S}}{a_n\\sqrt{n}} = \\bf{64.9}\\\\\n"
+"\\text{UCL}                              &= \\overline{\\overline{x}} + 3\\cdot\\frac{\\overline{S}}{a_n\\sqrt{n}} = \\bf{85.7}\\\\\n"
+"\\text{using}\\,\\,a_n             &=  0.886\\qquad \\text{for a subgroup size of 3}\\\\\n"
+"\\text{and}\\,\\,\\overline{\\overline{x}} &= 75.3"
+msgstr ""
+"\\overline{\\overline{x}} &= \\frac{1}{80}\\sum\\limits_{k=1}^{80}\\overline{x}_k = \\bf{75.3}\\\\\n"
+"\\overline{S}                    &= \\frac{1}{80}\\sum\\limits_{k=1}^{80}s_k = \\bf{5.32}\\\\\n"
+"\\text{LCL}                              &= \\overline{\\overline{x}} - 3\\cdot\\frac{\\overline{S}}{a_n\\sqrt{n}} = \\bf{64.9}\\\\\n"
+"\\text{UCL}                              &= \\overline{\\overline{x}} + 3\\cdot\\frac{\\overline{S}}{a_n\\sqrt{n}} = \\bf{85.7}\\\\\n"
+"\\text{使用}\\,\\,a_n             &=  0.886\\qquad \\text{子组大小为 3}\\\\\n"
+"\\text{以及}\\,\\,\\overline{\\overline{x}} &= 75.3"
 
 #: process-monitoring/process-monitoring-exercises.rst
 msgid ""

@@ -3,7 +3,7 @@
 // The first sample is the one of the text, nine values of the viscosity. With 1.96 of the normal distribution in the
 // place of the value of the t-distribution, more intervals miss than the level says, above all when n is small.
 
-import { arrows, measure, meter, notches, result, slider } from "./parts.js";
+import { arrows, measure, meter, notches, result, slider, t } from "./parts.js";
 import { atThumb, tour } from "./play.js";
 import { inverse, tBelow } from "./probability.js";
 import { clamp, frame, mean, normal, redrawOn, seeded, sum } from "./plot.js";
@@ -20,24 +20,24 @@ export function experiments(n) {
   });
 }
 /** The number of standard errors to each side, for this level [%]. */
-export const critical = (level, n, known = false) => inverse(1 - (1 - level / 100) / 2, known ? undefined : (t) => tBelow(t, n - 1));
+export const critical = (level, n, known = false) => inverse(1 - (1 - level / 100) / 2, known ? undefined : (v) => tBelow(v, n - 1));
 
 export default function (stage) {
   stage.style = "--missed: var(--ochre)";
-  stage.innerHTML = `<div class="pid-tool__plot"><p class="pid-tool__invite line" aria-hidden="true">Touch or click to take over</p>
-      <canvas data-main tabindex="0" role="application" style="aspect-ratio: var(--tall, 1.9)" aria-label="Forty of the 1000 confidence intervals, one below the other, with the true mean as a vertical line. The left and right arrow keys change the level of confidence."></canvas>
-      <p class="pid-tool__key"><span class="plain">The first 40 of 1000 intervals for the mean viscosity; the top one is that of the text. Orange: it misses the true mean</span></p>
-      ${notches("ci-level", "Level of confidence [%]", LEVELS, 3)}</div>
+  stage.innerHTML = `<div class="pid-tool__plot"><p class="pid-tool__invite line" aria-hidden="true">${t("Touch or click to take over")}</p>
+      <canvas data-main tabindex="0" role="application" style="aspect-ratio: var(--tall, 1.9)" aria-label="${t("Forty of the 1000 confidence intervals, one below the other, with the true mean as a vertical line. The left and right arrow keys change the level of confidence.")}"></canvas>
+      <p class="pid-tool__key"><span class="plain">${t("The first 40 of 1000 intervals for the mean viscosity; the top one is that of the text. Orange: it misses the true mean")}</span></p>
+      ${notches("ci-level", t("Level of confidence [%]"), LEVELS, 3)}</div>
     <div class="pid-tool__under">
       <div class="pid-tool__side">
-        ${slider("ci-n", "Values in each sample, n", { min: 2, max: MOST, step: 1, value: 9 })}
-        <p>The value of c comes from the</p>
-        <div class="pid-tool__buttons"><button type="button" class="choice" data-known="">t-distribution</button><button type="button" class="choice" data-known="1">normal distribution</button></div>
+        ${slider("ci-n", t("Values in each sample, n"), { min: 2, max: MOST, step: 1, value: 9 })}
+        <p>${t("The value of c comes from the")}</p>
+        <div class="pid-tool__buttons"><button type="button" class="choice" data-known="">${t("t-distribution")}</button><button type="button" class="choice" data-known="1">${t("normal distribution")}</button></div>
         <button type="button" class="pid-tool__play"></button>
       </div>
       <div class="pid-tool__side">
-        ${meter("missed", "Intervals that miss", '<span class="rate"></span>')}
-        ${result("interval", "The top interval", '<span class="interval-sum"></span>')}
+        ${meter("missed", t("Intervals that miss"), '<span class="rate"></span>')}
+        ${result("interval", t("The top interval"), '<span class="interval-sum"></span>')}
       </div>
     </div>`;
   const canvas = stage.querySelector("canvas"), find = (s) => stage.querySelector(s), [levelling, sizing] = ["#ci-level", "#ci-n"].map(find);
@@ -46,7 +46,7 @@ export default function (stage) {
   function draw() {
     // Between two places of the slider the intervals are between theirs: only the play goes there.
     const low = Math.floor(place), c = [low, Math.min(low + 1, LEVELS.length - 1)].map((k) => critical(LEVELS[k], n, known)), times = c[0] + (place - low) * (c[1] - c[0]);
-    const near = Math.round(place), level = LEVELS[near], own = critical(level, n, known), plot = frame(canvas, { x: X, y: [ROWS, -2], xTicks: [12, 15, 18, 21, 24, 27, 30] }), half = (r, t) => (t * r.sd) / Math.sqrt(n);
+    const near = Math.round(place), level = LEVELS[near], own = critical(level, n, known), plot = frame(canvas, { x: X, y: [ROWS, -2], xTicks: [12, 15, 18, 21, 24, 27, 30] }), half = (r, errors) => (errors * r.sd) / Math.sqrt(n);
     runs.slice(0, ROWS).forEach((r, row) => {
       const h = half(r, times), colour = Math.abs(r.mean - MU) > h ? plot.c.ochre : plot.c.accent, y = row ? row : -0.6;
       plot.line([[Math.max(r.mean - h, X[0]), y], [Math.min(r.mean + h, X[1]), y]], colour, row ? 2 : 5);
@@ -55,8 +55,8 @@ export default function (stage) {
     plot.line([[MU, ROWS], [MU, -2]], plot.c.fg, 1.75, [7, 5]);
     const missed = runs.filter((r) => Math.abs(r.mean - MU) > half(r, own)).length, [top] = runs, h = half(top, own);
     measure(stage, "missed", `${(missed / 10).toFixed(1)}%`, missed / MANY);
-    find(".rate").textContent = `${missed} of ${MANY}; the level says ${Number((100 - level).toFixed(1))}%`;
-    find("output.interval").textContent = `${(top.mean - h).toFixed(1)} to ${(top.mean + h).toFixed(1)}`;
+    find(".rate").textContent = t("{0} of {1}; the level says {2}%", missed, MANY, Number((100 - level).toFixed(1)));
+    find("output.interval").textContent = t("{0} to {1}", (top.mean - h).toFixed(1), (top.mean + h).toFixed(1));
     find(".interval-sum").textContent = `x̄ ± c s/√n = ${top.mean.toFixed(1)} ± ${own.toFixed(2)} × ${top.sd.toFixed(2)} / √${n}`;
     find('[for="ci-level"]').textContent = `${level}%`;
     find('[for="ci-n"]').textContent = n;

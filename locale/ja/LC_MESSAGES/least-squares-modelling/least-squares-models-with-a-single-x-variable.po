@@ -61,6 +61,14 @@ msgstr "最小二乗モデルでは、ベクトル :math:`x` の測定値とベ�
 
 #: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
 msgid ""
+"        \\mathcal{E}\\left\\{\\mathrm{y}\\right\\} &= \\beta_0 + \\beta_1 \\mathrm{x} \\\\\n"
+"        \\mathrm{y} &= \\beta_0 + \\beta_1 \\mathrm{x} + \\epsilon"
+msgstr ""
+"        \\mathcal{E}\\left\\{\\mathrm{y}\\right\\} &= \\beta_0 + \\beta_1 \\mathrm{x} \\\\\n"
+"        \\mathrm{y} &= \\beta_0 + \\beta_1 \\mathrm{x} + \\epsilon"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
 "The :math:`\\beta_0` and :math:`\\beta_1` terms are *population* parameters, which are unknown "
 "(see the :ref:`section on univariate statistics <univariate-population>`). The :math:`\\epsilon` "
 "term is a random error, different for every observation; its variance is a third unknown "
@@ -267,6 +275,20 @@ msgid ""
 msgstr ""
 "次に、一行目の両辺を :math:`n`\\ （パラメーターの推定に使うデータの組の数）で割り、その式を |b0| について解きます。そして、それを二行目に代入して |b1| "
 "について解きます。こうして、\\ :math:`f(b_0, b_1)` の最小二乗の最適点を与えるパラメーターが得られます。"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"b_0 &= \\overline{\\mathrm{y}} - b_1\\overline{\\mathrm{x}} \\\\\n"
+"b_1 &= \\dfrac{ \\sum_i{\\left(x_i - \\overline{\\mathrm{x}}\\right)\\left(y_i - \\overline{\\mathrm{y}}\\right) } }{ \\sum_i{\\left( x_i - \\overline{\\mathrm{x}}\\right)^2} }"
+msgstr ""
+"b_0 &= \\overline{\\mathrm{y}} - b_1\\overline{\\mathrm{x}} \\\\\n"
+"b_1 &= \\dfrac{ \\sum_i{\\left(x_i - \\overline{\\mathrm{x}}\\right)\\left(y_i - \\overline{\\mathrm{y}}\\right) } }{ \\sum_i{\\left( x_i - \\overline{\\mathrm{x}}\\right)^2} }"
+
+#: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
+msgid ""
+"Try to find the smallest value of the objective function. Then add an outlier: which best lines "
+"move?"
+msgstr "目的関数の最小値を探してみてください。次に、外れ値を加えてください。最もよい直線が動くのは、どの目的関数の場合でしょうか。"
 
 #: least-squares-modelling/least-squares-models-with-a-single-x-variable.rst
 msgid ""

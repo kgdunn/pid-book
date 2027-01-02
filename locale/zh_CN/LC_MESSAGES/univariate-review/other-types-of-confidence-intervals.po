@@ -30,6 +30,14 @@ msgid ""
 msgstr "这种置信区间给出正态分布的方差参数 :math:`\\sigma^2` 所在的区域。这个范围是正的，因为方差是正的量。供参考，这个范围是："
 
 #: univariate-review/other-types-of-confidence-intervals.rst
+msgid ""
+"\\left[\\frac{(n-1)S^2}{\\chi^2_{n-1,\\, 1-\\alpha/2}} \\quad\\text{to}\\quad \\frac{(n-1)S^2}{\\chi^2_{n-1,\\, \\alpha/2}} \\right]\n"
+"\n"
+msgstr ""
+"\\left[\\frac{(n-1)S^2}{\\chi^2_{n-1,\\, 1-\\alpha/2}} \\quad\\text{至}\\quad "
+"\\frac{(n-1)S^2}{\\chi^2_{n-1,\\, \\alpha/2}} \\right]"
+
+#: univariate-review/other-types-of-confidence-intervals.rst
 msgid ":math:`n` is the number of samples"
 msgstr ":math:`n` 是样本的个数"
 

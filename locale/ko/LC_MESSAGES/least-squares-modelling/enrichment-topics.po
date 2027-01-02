@@ -304,6 +304,14 @@ msgstr "성공할 확률 :math:`p`\\ 에 대한 모형은 다음과 같습니다
 
 #: least-squares-modelling/enrichment-topics.rst
 msgid ""
+"p = \\dfrac{1}{1 + e^{-\\left(b_0 + b_1 x_1 + \\ldots + b_k x_k\\right)}} \\qquad \\text{so that} "
+"\\qquad \\ln\\left(\\dfrac{p}{1-p}\\right) = b_0 + b_1 x_1 + \\ldots + b_k x_k"
+msgstr ""
+"p = \\dfrac{1}{1 + e^{-\\left(b_0 + b_1 x_1 + \\ldots + b_k x_k\\right)}} \\qquad \\text{따라서} "
+"\\qquad \\ln\\left(\\dfrac{p}{1-p}\\right) = b_0 + b_1 x_1 + \\ldots + b_k x_k"
+
+#: least-squares-modelling/enrichment-topics.rst
+msgid ""
 "The output is not read as that of a least squares model. Each coefficient is the change in the "
 "logarithm of the odds, :math:`\\ln\\left(p/(1-p)\\right)`, for a one-unit change in that |x| "
 "variable with the others held fixed; the change in the probability itself depends on where on the "
@@ -386,12 +394,11 @@ msgid ""
 msgstr ""
 "이 예측 성능을 어떻게 수치로 나타낼까요? 흔한 방법은 예측 평균제곱근오차(:index:`RMSEP`, *root mean square error of prediction*)를"
 " 계산하는 것입니다. 이것은 앞에서 회귀모형에 대해 본 :ref:`표준오차 <standard-error-section>`\\ 와 매우 비슷합니다. 예측오차의 평균이 0이면, "
-"오차의 분포가 무엇이든 RMSEP는 예측오차의 표준편차입니다. 그렇지 않으면 :math:`\\text{RMSEP}^2 = \\text{standard deviation}^2 +"
-" \\text{bias}^2`\\ 이며(*standard deviation*\\ 은 표준편차, *bias*\\ 는 편향), 여기서 편향은 예측오차의 평균입니다. RMSEP는 "
-"모형이 본 적이 없는 새로운 시험 데이터만으로 계산해야 합니다. 이와 달리 추정 평균제곱근오차(RMSEE, *root mean square error of "
-"estimation*)라는 용어도 볼 수 있습니다. 이것은 RMSEP와 같지만 :index:`훈련 데이터 <pair: training data; least squares>`\\"
-" (모형 구축 데이터)로 계산한 것입니다. :index:`RMSEE` :math:`\\approx S_E` = 표준오차이며, 작은 차이는 사용하는 분모(:math:`n` 또는 "
-":math:`n-k`)에서 옵니다."
+"오차의 분포가 무엇이든 RMSEP는 예측오차의 표준편차입니다. 그렇지 않으면 :math:`\\text{RMSEP}^2 = \\text{표준편차}^2 + "
+"\\text{편향}^2`\\ 이며, 여기서 편향은 예측오차의 평균입니다. RMSEP는 모형이 본 적이 없는 새로운 시험 데이터만으로 계산해야 합니다. 이와 달리 추정 "
+"평균제곱근오차(RMSEE, *root mean square error of estimation*)라는 용어도 볼 수 있습니다. 이것은 RMSEP와 같지만 :index:`훈련 "
+"데이터 <pair: training data; least squares>`\\ (모형 구축 데이터)로 계산한 것입니다. :index:`RMSEE` :math:`\\approx "
+"S_E` = 표준오차이며, 작은 차이는 사용하는 분모(:math:`n` 또는 :math:`n-k`)에서 옵니다."
 
 #: least-squares-modelling/enrichment-topics.rst
 msgid "The units of RMSEP and RMSEE are the same as the units of the |y|-variable."

@@ -13,7 +13,19 @@ from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
-from translation_checks import MARKUP, image_texts, marks, messages, numbers, same_numbers
+from docutils import nodes
+from docutils.utils import new_document
+from translation_checks import (
+    MARKUP,
+    image_texts,
+    is_equation,
+    marks,
+    messages,
+    numbers,
+    same_equation,
+    same_numbers,
+    split_equation,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -35,6 +47,9 @@ def test_a_translation_keeps_the_equations_links_and_numbers(language, path):
     pairs = messages(path)
     assert pairs
     for english, text in pairs:
+        if is_equation(english):
+            assert same_equation(english, text), english[:60]
+            continue
         assert marks(text) == marks(english), english[:60]
         assert same_numbers(english, text, language), english[:60]
 
@@ -57,6 +72,34 @@ def test_code_in_a_paragraph_is_compared_as_code_and_not_as_numbers():
     assert numbers("Il limite, ``ppf(0.975, df=11)``, vale 2,2.", "it") == numbers(english, "en")
     assert marks("Il limite, ``ppf(0.975, df=11)``, vale 2,2.") == marks(english)
     assert marks("Il limite, ``ppf(0,975, df=11)``, vale 2,2.") != marks(english)
+
+
+def test_the_words_of_an_equation_may_change_and_nothing_else():
+    english = r"\text{PCR}_\text{new} = \frac{\text{Upper limit} - \text{LSL}}{6\sigma} \,\text{kg}"
+    assert split_equation(english)[1] == ["Upper limit"]  # not a symbol, a subscript or a unit
+    assert is_equation(english) and not is_equation(f"The ratio :math:`{english}`.")
+    assert same_equation(english, english.replace("Upper limit", "Limite superior"))
+    assert same_equation(english, english.replace("Upper limit", "规格上限"))
+    assert not same_equation(english, english.replace("LSL", "LIE"))
+    assert not same_equation(english, english.replace("6", "3"))
+    assert not same_equation(english, english.replace("Upper limit", "Upper_limit"))
+    label = r"\underbrace{\mathbf{t}_\text{new}}_{\text{expected to be small}} + x_{\text{new}}"
+    assert split_equation(label)[1] == ["expected to be small"]
+    assert marks(r"a :math:`\text{size of 3}`") == marks(r"o :math:`\text{tamanho de 3}`")
+    assert marks(r"a :math:`\text{size of 3}`") != marks(r"o :math:`\text{tamanho de 4}`")
+
+
+def test_the_words_of_an_equation_with_an_accent_share_one_font():
+    english = r"\text{PCR}_\text{new} = \frac{\text{limit}}{x_{\text{new}}}"
+    french = r"\text{PCR}_\text{new} = \frac{\text{limite supérieure}}{x_{\text{new}}}"
+    doctree = new_document("page")
+    doctree += [nodes.math_block("", english), nodes.math_block("", french)]
+    translations._accented_words(None, doctree, "page")
+    serif = r"\style{font-family: Times New Roman, Times, serif}"
+    assert doctree[0].astext() == english
+    assert doctree[1].astext() == french.replace(r"\text{PCR}", serif + r"{\text{PCR}}").replace(
+        r"\text{limite supérieure}", serif + r"{\text{limite supérieure}}"
+    )
 
 
 def test_an_equation_with_a_smaller_than_sign_is_compared_whole():
@@ -183,6 +226,32 @@ def test_the_reading_time_is_translated_whole(language):
     assert thousands.get(language, "4.512") in found
     assert {"20", "26", "101", "3"} <= set(re.findall(r"\d+", found))
     assert not re.search(r"\b(about|words|lines|read|not)\b", found)
+
+
+def test_a_page_brings_the_texts_of_its_own_tools_and_no_others():
+    interface = translations.Interface(ROOT, "nl")
+    interface.tools = {
+        "capability": {"Center the mean": "Gemiddelde centreren"},
+        "play": {"Pause": "Pauzeren"},  # capability.js imports play.js
+        "bowl": {"Slope": "Helling"},
+    }
+    tool = '<div class="pid-interactive" data-ask="" data-tool="capability"></div>'
+    found = interface.apply(f"<head></head><article>{tool}</article>")
+    assert "Gemiddelde centreren" in found and "Pauzeren" in found
+    assert "Helling" not in found
+    assert "Pauzeren" not in interface.apply("<head></head><article></article>")
+
+
+@pytest.mark.parametrize(
+    "script", sorted(translations.TOOLS.glob("*.js")), ids=lambda path: path.stem
+)
+def test_a_text_of_a_tool_is_written_out_where_it_is_used(script):
+    """tools/translate.py collects the texts from the scripts: t("..."), on one line, no escapes."""
+    source = script.read_text(encoding="utf-8")
+    if "t } from" in source or ", t," in source or "{ t," in source:
+        assert re.findall(r"\bt\((?!\")[^)]{0,40}", source) == []
+    for text in re.findall(r'\bt\("([^"]+)"', source):
+        assert "\\" not in text, text
 
 
 def test_every_text_that_a_script_asks_for_is_in_the_table():

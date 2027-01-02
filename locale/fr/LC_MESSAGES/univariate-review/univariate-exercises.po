@@ -762,6 +762,16 @@ msgstr "En soustrayant et en posant le résultat égal à 60 cP :"
 
 #: univariate-review/univariate-exercises.rst
 msgid ""
+"\\text{UB} - \\text{LB} &= 60 = 2 c_n \\cdot \\dfrac{\\sigma}{\\sqrt{n}} \\\\\n"
+"n &= \\left( \\dfrac{(2)(1.96)(40)}{60}\\right)^2 \\\\\n"
+"n &\\approx 7 \\text{~samples}"
+msgstr ""
+"\\text{UB} - \\text{LB} &= 60 = 2 c_n \\cdot \\dfrac{\\sigma}{\\sqrt{n}} \\\\\n"
+"n &= \\left( \\dfrac{(2)(1.96)(40)}{60}\\right)^2 \\\\\n"
+"n &\\approx 7 \\text{~échantillons}"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
 "Your manager is asking for the average viscosity of a product that you produce in a batch process."
 " Recorded below are the 12 most recent values, taken from consecutive batches. State any "
 "assumptions, and clearly show the calculations which are required to estimate a 95% confidence "
@@ -773,6 +783,17 @@ msgstr ""
 "ci-dessous. Énoncez vos hypothèses, et montrez clairement les calculs nécessaires pour estimer un "
 "intervalle de confiance à 95 % pour la moyenne. Interprétez cet intervalle de confiance pour votre"
 " responsable, qui ne sait pas bien ce qu'est un intervalle de confiance."
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"\\text{Raw data:} &\\qquad [13.7,\\, 14.9,\\, 15.7,\\, 16.1,\\, 14.7,\\, 15.2,\\, 13.9,\\, 13.9,\\, 15.0,\\, 13.0,\\, 16.7,\\, 13.2] \\\\\n"
+"\\text{Mean:} &\\qquad 14.67 \\\\\n"
+"\\text{Standard deviation:} &\\qquad 1.16\n"
+"\n"
+msgstr ""
+"\\text{Données brutes :} &\\qquad [13.7,\\, 14.9,\\, 15.7,\\, 16.1,\\, 14.7,\\, 15.2,\\, 13.9,\\, 13.9,\\, 15.0,\\, 13.0,\\, 16.7,\\, 13.2] \\\\\n"
+"\\text{Moyenne :} &\\qquad 14.67 \\\\\n"
+"\\text{Écart type :} &\\qquad 1.16"
 
 #: univariate-review/univariate-exercises.rst
 msgid "Ensure you can also complete the question by hand, using statistical tables."
@@ -1098,12 +1119,12 @@ msgid ""
 msgstr ""
 "Un objectif majeur de nombreux ingénieurs est, ou sera, de réduire l'empreinte carbone des "
 "produits les plus visibles de leur entreprise. La semaine prochaine, votre responsable veut que "
-"vous évaluiez une nouvelle matière première qui demande 2,6 :math:`\\dfrac{\\text{kg "
-"CO}_2}{\\text{kg product}}` de moins que la matière actuelle, mais la fragilité du produit final "
-"doit être la même que celle obtenue avec la matière première actuelle. C'est une forte réduction "
-"de :math:`\\text{CO}_2`, compte tenu de votre capacité de production actuelle de 51 700 kg de "
-"produit par an. La main-d'œuvre et des contraintes physiques vous empêchent de réaliser un test "
-"randomisé ; vous n'avez pas non plus de base de données historiques adaptée."
+"vous évaluiez une nouvelle matière première qui demande 2,6 :math:`\\dfrac{\\text{kg de "
+"CO}_2}{\\text{kg de produit}}` de moins que la matière actuelle, mais la fragilité du produit "
+"final doit être la même que celle obtenue avec la matière première actuelle. C'est une forte "
+"réduction de :math:`\\text{CO}_2`, compte tenu de votre capacité de production actuelle de 51 700 "
+"kg de produit par an. La main-d'œuvre et des contraintes physiques vous empêchent de réaliser un "
+"test randomisé ; vous n'avez pas non plus de base de données historiques adaptée."
 
 #: univariate-review/univariate-exercises.rst
 msgid ""
@@ -1781,6 +1802,15 @@ msgid "Then solve for :math:`\\sigma`:"
 msgstr "Résolvez ensuite par rapport à :math:`\\sigma`\\  :"
 
 #: univariate-review/univariate-exercises.rst
+msgid ""
+"z &= \\dfrac{35 - 37.4}{\\sigma} = -2.326 \\\\\n"
+"\\sigma &= \\dfrac{35-37.4}{-2.326} = \\mathrm{1.03} \\text{~grams }\n"
+"\n"
+msgstr ""
+"z &= \\dfrac{35 - 37.4}{\\sigma} = -2.326 \\\\\n"
+"\\sigma &= \\dfrac{35-37.4}{-2.326} = \\mathrm{1.03} \\text{~gramme }"
+
+#: univariate-review/univariate-exercises.rst
 msgid "The probability of 40.0 grams or more is the area above the corresponding :math:`z`-value:"
 msgstr ""
 "La probabilité de 40,0 grammes ou plus est l'aire située au-dessus de la valeur :math:`z` "
@@ -1831,13 +1861,22 @@ msgid ""
 "Find the :math:`z`-value below which 1.5% of the area under the normal distribution lies. From the"
 " tables this is :math:`z = -2.17` = ``scipy.stats.norm.ppf(0.015)``."
 msgstr ""
-"Comme il s'agit d'un écart type à long terme, nous avons :math:`\\sigma = 2.8\\,\\text{grams}`. "
+"Comme il s'agit d'un écart type à long terme, nous avons :math:`\\sigma = 2.8\\,\\text{grammes}`. "
 "Trouvez la valeur :math:`z` au-dessous de laquelle se trouve 1,5 % de l'aire sous la loi normale. "
 "D'après les tables, c'est :math:`z = -2.17` = ``scipy.stats.norm.ppf(0.015)``."
 
 #: univariate-review/univariate-exercises.rst
 msgid "Then solve for :math:`\\mu`:"
 msgstr "Résolvez ensuite par rapport à :math:`\\mu`\\  :"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"z &= \\dfrac{50 - \\mu}{2.8} = -2.17 \\\\\n"
+"\\mu &= \\mathrm{56.08} \\text{~grams}\n"
+"\n"
+msgstr ""
+"z &= \\dfrac{50 - \\mu}{2.8} = -2.17 \\\\\n"
+"\\mu &= \\mathrm{56.08} \\text{~grammes}"
 
 #: univariate-review/univariate-exercises.rst
 msgid "The target fill weight should be set at 56.08 grams."
@@ -2150,6 +2189,17 @@ msgstr "Calcul de la variance commune :"
 #: univariate-review/univariate-exercises.rst
 msgid "Computing the z-value for this difference:"
 msgstr "Calcul de la valeur z de cette différence :"
+
+#: univariate-review/univariate-exercises.rst
+msgid ""
+"z &= \\dfrac{(\\overline{x}_B - \\overline{x}_A) - (\\mu_B - \\mu_A)}{\\sqrt{s_P^2 \\left(\\frac{1}{n_A} + \\frac{1}{n_B}\\right)}}\\\\\n"
+"z &= \\dfrac{(2715 - 3115) - (\\mu_B - \\mu_A)}{\\sqrt{165838 \\left(\\frac{1}{6} + \\frac{1}{15}\\right)}} \\\\\n"
+"z &= \\dfrac{-400 - (\\mu_B - \\mu_A)}{196.7} = -2.03 \\qquad \\text{on the hypothesis that}\\qquad \\mu_B = \\mu_A\n"
+"\n"
+msgstr ""
+"z &= \\dfrac{(\\overline{x}_B - \\overline{x}_A) - (\\mu_B - \\mu_A)}{\\sqrt{s_P^2 \\left(\\frac{1}{n_A} + \\frac{1}{n_B}\\right)}}\\\\\n"
+"z &= \\dfrac{(2715 - 3115) - (\\mu_B - \\mu_A)}{\\sqrt{165838 \\left(\\frac{1}{6} + \\frac{1}{15}\\right)}} \\\\\n"
+"z &= \\dfrac{-400 - (\\mu_B - \\mu_A)}{196.7} = -2.03 \\qquad \\text{sous l'hypothèse que}\\qquad \\mu_B = \\mu_A"
 
 #: univariate-review/univariate-exercises.rst
 msgid ""

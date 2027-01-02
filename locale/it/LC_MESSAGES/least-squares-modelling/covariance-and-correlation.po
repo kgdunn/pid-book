@@ -167,6 +167,11 @@ msgstr ""
 
 #: least-squares-modelling/covariance-and-correlation.rst
 msgid ""
+"Change the temperature from K to °C, and then to °F. When does the covariance change, and why?"
+msgstr "Cambiare la temperatura da K a °C, e poi a °F. Quando cambia la covarianza, e perché?"
+
+#: least-squares-modelling/covariance-and-correlation.rst
+msgid ""
 "Two scatter plots of the ten readings, pressure and humidity against temperature, with dashed "
 "lines through the means. A rectangle joins each point to the mean point. For pressure all ten "
 "rectangles are blue, and the first is marked with its length of -54 K and its height of -310 kPa. "
@@ -309,6 +314,18 @@ msgstr ""
 
 #: least-squares-modelling/covariance-and-correlation.rst
 msgid ""
+"        \\text{Correlation}\\,\\,=\\,\\,r(x, y) = \\dfrac{\\mathcal{E}\\left\\{ (x - \\mu_x) (y - "
+"\\mu_y)\\right\\}}{\\sqrt{\\mathcal{V}\\left\\{x\\right\\}\\mathcal{V}\\left\\{y\\right\\}}} = "
+"\\dfrac{\\text{Cov}\\left\\{x, "
+"y\\right\\}}{\\sqrt{\\mathcal{V}\\left\\{x\\right\\}\\mathcal{V}\\left\\{y\\right\\}}}"
+msgstr ""
+"        \\text{Correlazione}\\,\\,=\\,\\,r(x, y) = \\dfrac{\\mathcal{E}\\left\\{ (x - \\mu_x) (y -"
+" \\mu_y)\\right\\}}{\\sqrt{\\mathcal{V}\\left\\{x\\right\\}\\mathcal{V}\\left\\{y\\right\\}}} = "
+"\\dfrac{\\text{Cov}\\left\\{x, "
+"y\\right\\}}{\\sqrt{\\mathcal{V}\\left\\{x\\right\\}\\mathcal{V}\\left\\{y\\right\\}}}"
+
+#: least-squares-modelling/covariance-and-correlation.rst
+msgid ""
 "It takes the covariance value and divides through by the product of the standard deviations of "
 ":math:`x` and :math:`y`, which carry the units of :math:`x` and :math:`y`, to obtain a "
 "dimensionless result. The covariance and the two variances must use the same divisor, either "
@@ -354,6 +371,10 @@ msgstr ""
 "trovano su una retta. Quindi :math:`r(x,y)` è una frazione, senza unità. È vicina a zero quando "
 "l'area blu e quella arancione si equilibrano, e questo può accadere anche con uno schema evidente,"
 " come nella curva."
+
+#: least-squares-modelling/covariance-and-correlation.rst
+msgid "Can you halve the third plot's correlation of 0.52 by moving only one point?"
+msgstr "Si può dimezzare la correlazione di 0,52 del terzo grafico spostando un solo punto?"
 
 #: least-squares-modelling/covariance-and-correlation.rst
 msgid ""
@@ -434,7 +455,7 @@ msgid ""
 "any such alignment against humidity."
 msgstr ""
 "Le dieci letture della bombola. Le due correlazioni calcolate sopra compaiono nella riga in alto: "
-":math:`r(T, p) = 0.997` e :math:`r(T, \\text{humidity}) = 0.380`. Temperatura e pressione si "
+":math:`r(T, p) = 0.997` e :math:`r(T, \\text{umidità}) = 0.380`. Temperatura e pressione si "
 "trovano quasi su una retta, che è ciò che descrive una correlazione vicina a :math:`+1`. Nessuna "
 "delle due mostra un allineamento simile rispetto all'umidità."
 
@@ -543,6 +564,12 @@ msgstr ""
 "Misérables in D3 <https://bost.ocks.org/mike/miserables/>`__, che raggruppa le sue righe in base "
 "ai gruppi calcolati da un algoritmo di rilevamento delle comunità, e offre quest'ordine accanto a "
 "quello per nome e per frequenza."
+
+#: least-squares-modelling/covariance-and-correlation.rst
+msgid "The same 351 correlations, in four orders. Which groups of variables do you see in each?"
+msgstr ""
+"Le stesse 351 correlazioni, in quattro ordinamenti. Quali gruppi di variabili si vedono in "
+"ciascuno?"
 
 #: least-squares-modelling/covariance-and-correlation.rst
 msgid "Clustered correlation heat map of the 27 distillation column variables"
@@ -819,3 +846,19 @@ msgstr ""
 #: least-squares-modelling/covariance-and-correlation.rst
 msgid "Rather:"
 msgstr "In realtà:"
+
+#: least-squares-modelling/covariance-and-correlation.rst
+msgid ""
+"\\mathcal{V}\\{x+y\\}      &= \\mathcal{E}\\{ \\left(  x+y-\\mu_x-\\mu_y \\right)^2 \\}  \\\\\n"
+"                                        &= \\mathcal{E}\\{ \\left( (x-\\mu_x) + (y-\\mu_y) \\right)^2 \\} \\\\\n"
+"                                        &= \\mathcal{E}\\{ (x-\\mu_x)^2 + 2(x-\\mu_x)(y-\\mu_y) + (y-\\mu_y)^2 \\}\\\\\n"
+"                                        &= \\mathcal{E}\\{ (x-\\mu_x)^2 \\} + 2\\mathcal{E}\\{(x-\\mu_x)(y-\\mu_y)\\} + \\mathcal{E}\\{(y-\\mu_y)^2 \\} \\\\\n"
+"                                        &= \\mathcal{V}\\{ x \\}             + 2\\text{Cov}\\{x,y\\} + \\mathcal{V}\\{ y \\}\\\\\n"
+"\\mathcal{V}\\{x+y\\}      &= \\mathcal{V}\\{x\\} + \\mathcal{V}\\{y\\}, \\qquad\\text{only if $x$ and $y$ are uncorrelated, i.e. } \\text{Cov}\\{x,y\\} = 0"
+msgstr ""
+"\\mathcal{V}\\{x+y\\}      &= \\mathcal{E}\\{ \\left(  x+y-\\mu_x-\\mu_y \\right)^2 \\}  \\\\\n"
+"                                        &= \\mathcal{E}\\{ \\left( (x-\\mu_x) + (y-\\mu_y) \\right)^2 \\} \\\\\n"
+"                                        &= \\mathcal{E}\\{ (x-\\mu_x)^2 + 2(x-\\mu_x)(y-\\mu_y) + (y-\\mu_y)^2 \\}\\\\\n"
+"                                        &= \\mathcal{E}\\{ (x-\\mu_x)^2 \\} + 2\\mathcal{E}\\{(x-\\mu_x)(y-\\mu_y)\\} + \\mathcal{E}\\{(y-\\mu_y)^2 \\} \\\\\n"
+"                                        &= \\mathcal{V}\\{ x \\}             + 2\\text{Cov}\\{x,y\\} + \\mathcal{V}\\{ y \\}\\\\\n"
+"\\mathcal{V}\\{x+y\\}      &= \\mathcal{V}\\{x\\} + \\mathcal{V}\\{y\\}, \\qquad\\text{solo se $x$ e $y$ non sono correlate, cioè } \\text{Cov}\\{x,y\\} = 0"

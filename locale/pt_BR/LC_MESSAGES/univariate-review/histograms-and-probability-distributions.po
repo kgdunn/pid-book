@@ -119,7 +119,7 @@ msgstr ""
 
 #: univariate-review/histograms-and-probability-distributions.rst
 msgid ""
-"The long-term sex ratio at birth 1.06:1 (boy:girl) is expected in Canada; but a newly pregnant "
+"A long-term sex ratio at birth of 1.06:1 (boy:girl) is expected in Canada; but a newly pregnant "
 "mother would not know the sex."
 msgstr ""
 "No Canadá, espera-se a longo prazo uma razão entre os sexos ao nascer de 1,06:1 (meninos:meninas);"
@@ -214,26 +214,26 @@ msgstr ""
 "resolução):"
 
 #: univariate-review/histograms-and-probability-distributions.rst
-msgid "number of metal pieces with appearance level \"acceptable\" and \"unacceptable\" are added up"
+msgid "the numbers of metal pieces with appearance level \"acceptable\" and \"unacceptable\" are added up"
 msgstr "soma-se o número de peças de metal com nível de aparência \"aceitável\" e \"inaceitável\""
 
 #: univariate-review/histograms-and-probability-distributions.rst
-msgid "number of pieces with defect level 1, 2, 3, 4 are counted"
-msgstr "conta-se o número de peças com nível de defeitos 1, 2, 3, 4"
+msgid "the number of pieces with each defect level (1, 2, 3, 4) is counted"
+msgstr "conta-se o número de peças com cada nível de defeitos (1, 2, 3, 4)"
 
 #: univariate-review/histograms-and-probability-distributions.rst
-msgid "number of batches with yield inside each bin level are calculated"
+msgid "the number of batches with yield inside each bin level is calculated"
 msgstr "calcula-se o número de bateladas com rendimento dentro de cada classe"
 
 #: univariate-review/histograms-and-probability-distributions.rst
-msgid "number of temperature values inside each bin level are computed"
+msgid "the number of temperature values inside each bin level is computed"
 msgstr "calcula-se o número de valores de temperatura dentro de cada classe"
 
 #: univariate-review/histograms-and-probability-distributions.rst
 msgid ""
-"Plot the number of observations in category as a bar plot. If you plot the number of observations "
-"divided by the total number of observations, :math:`N`, then you are plotting the **relative "
-"frequency**."
+"Plot the number of observations in each category as a bar plot. If you plot the number of "
+"observations divided by the total number of observations, :math:`N`, then you are plotting the "
+"**relative frequency**."
 msgstr ""
 "Represente o número de observações de cada categoria em um gráfico de barras. Se você representar "
 "o número de observações dividido pelo número total de observações, :math:`N`, estará representando"
@@ -322,6 +322,12 @@ msgstr ""
 "A largura das classes é uma escolha, e é ela que determina o que um histograma pode mostrar. A "
 "altura de uma barra em um histograma de densidade é a sua contagem, dividida por :math:`N` e pela "
 "largura da classe. Portanto, a área de todas as barras juntas é 1, qualquer que seja a largura."
+
+#: univariate-review/histograms-and-probability-distributions.rst
+msgid "Two packaging lines, 500 packages from each. Which line uses two filling machines?"
+msgstr ""
+"Duas linhas de embalagem, 500 embalagens de cada uma. Qual das linhas usa duas máquinas de "
+"enchimento?"
 
 #: univariate-review/histograms-and-probability-distributions.rst
 msgid ""

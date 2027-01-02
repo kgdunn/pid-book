@@ -78,6 +78,16 @@ msgstr "以下の説明を分かりやすくするために、最小二乗モデ
 
 #: least-squares-modelling/multiple-linear-regression.rst
 msgid ""
+"y_i &= b_0 + b_1 x_i + e_i \\\\\n"
+"\\overline{y} &= b_0 + b_1 \\overline{x} \\qquad \\text{because the residuals average to zero} \\\\\n"
+"y_i - \\overline{y} &= 0 +b_1(x_i - \\overline{x}) + e_i \\qquad \\text{by subtracting the previous lines from each other}"
+msgstr ""
+"y_i &= b_0 + b_1 x_i + e_i \\\\\n"
+"\\overline{y} &= b_0 + b_1 \\overline{x} \\qquad \\text{残差の平均がゼロなので} \\\\\n"
+"y_i - \\overline{y} &= 0 +b_1(x_i - \\overline{x}) + e_i \\qquad \\text{前の二行の差をとる}"
+
+#: least-squares-modelling/multiple-linear-regression.rst
+msgid ""
 "This indicates that if we fit a model where the |x| and |y| vectors are first :index:`mean-"
 "centered <pair: mean-centering; least squares>`, i.e. let :math:`x = x_\\text{original} - "
 "\\text{mean}\\left(x_\\text{original} \\right)` and :math:`y = y_\\text{original} - "
@@ -89,8 +99,8 @@ msgid ""
 "yourself."
 msgstr ""
 "これは、次のことを示しています。ベクトル |x| と |y| を先に\\ :index:`平均で中心化 <pair: mean-centering; least squares>`\\ "
-"してモデルを当てはめると、つまり :math:`x = x_\\text{original} - \\text{mean}\\left(x_\\text{original} \\right)`\\"
-" 、\\ :math:`y = y_\\text{original} - \\text{mean}\\left(y_\\text{original} \\right)` とすると、傾き "
+"してモデルを当てはめると、つまり :math:`x = x_\\text{original} - \\text{平均}\\left(x_\\text{original} \\right)`\\ "
+"、\\ :math:`y = y_\\text{original} - \\text{平均}\\left(y_\\text{original} \\right)` とすると、傾き "
 ":math:`b_1` の推定値は同じままで、切片の項はゼロになります。これによって得られるのは、その後の分析が簡単になることだけです。もちろん、\\ :math:`b_0` "
 "の値を知りたい場合は、\\ :math:`b_0 = \\overline{y} - b_1 \\overline{x}` であることを使えます。ほかには何も変わりません。\\ "
 ":math:`R^2, S_E, S_E(b_1)` も、モデルのほかの解釈も、すべて同じままです。このことは自分で簡単に証明できます。"
@@ -196,6 +206,10 @@ msgid ""
 msgstr ""
 "変数が一つの場合に戻ると、\\ :math:`b_0` と :math:`b_1` の\\ :ref:`信頼区間 <LS-CI-for-model-parameters>`\\ "
 "を導いた節で、次のことを示しました。"
+
+#: least-squares-modelling/multiple-linear-regression.rst
+msgid "\\mathcal{V}\\{b_1\\} = \\dfrac{S_E^2}{\\sum_j{\\left( x_j - \\overline{\\mathrm{x}} \\right)^2}}"
+msgstr "\\mathcal{V}\\{b_1\\} = \\dfrac{S_E^2}{\\sum_j{\\left( x_j - \\overline{\\mathrm{x}} \\right)^2}}"
 
 #: least-squares-modelling/multiple-linear-regression.rst
 msgid ""
@@ -304,6 +318,10 @@ msgstr ""
 "最初の因数 :math:`1/(1-r^2_{12})` は、\\ **分散拡大係数**\\ （\\ *variance inflation factor*\\ ）です。相関のない変数では 1 "
 "で、相関係数が :math:`+1` または :math:`-1` に近づくにつれて、限りなく大きくなります。上の六つの観測では 17.9 なので、それぞれの標準誤差は、\\ "
 ":math:`x_1` と :math:`x_2` に相関がない場合の約 4 倍になります。"
+
+#: least-squares-modelling/multiple-linear-regression.rst
+msgid "Leave out one point at a time and refit. When does the plane move the most?"
+msgstr "点を一つずつ除いて、当てはめ直してみてください。平面が最も大きく動くのはどのときでしょうか。"
 
 #: least-squares-modelling/multiple-linear-regression.rst
 msgid ""
@@ -628,6 +646,18 @@ msgstr "パラメーター :math:`\\gamma`\\ （推定値は :math:`g`\\ ）は�
 
 #: least-squares-modelling/multiple-linear-regression.rst
 msgid ""
+"\\begin{array}{ll}\n"
+"        \\text{Axial impellers:} \\qquad &\\qquad y = b_0 + 0 \\\\\n"
+"        \\text{Radial impellers:} \\qquad &\\qquad y = b_0 + g\n"
+"\\end{array}"
+msgstr ""
+"\\begin{array}{ll}\n"
+"        \\text{軸流型のインペラー：} \\qquad &\\qquad y = b_0 + 0 \\\\\n"
+"        \\text{放射流型のインペラー：} \\qquad &\\qquad y = b_0 + g\n"
+"\\end{array}"
+
+#: least-squares-modelling/multiple-linear-regression.rst
+msgid ""
 "Now if :math:`\\beta_1 \\neq 0`, then on a plot of :math:`y` against :math:`x` the two lines are "
 "tilted, but still parallel to each other. They are parallel because the model assumes the same "
 "slope for both impellers; adding the term :math:`x d` would allow each impeller its own slope. "
@@ -647,6 +677,10 @@ msgid ""
 "The rest of the analysis tools for least squares models can be used quite powerfully. For example,"
 " a 95% confidence interval for the impeller variable might have been:"
 msgstr "最小二乗モデルのほかの分析の道具も、大いに役立てることができます。たとえば、インペラーの変数の 95% 信頼区間が、次のようになったとします。"
+
+#: least-squares-modelling/multiple-linear-regression.rst
+msgid "-32 \\mu\\text{g} \\leq \\gamma \\leq 21 \\mu\\text{g}"
+msgstr "-32 \\mu\\text{g} \\leq \\gamma \\leq 21 \\mu\\text{g}"
 
 #: least-squares-modelling/multiple-linear-regression.rst
 msgid ""

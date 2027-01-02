@@ -34,6 +34,12 @@ msgstr ""
 
 #: process-monitoring/process-capability.rst
 msgid ""
+"\\text{PCR} = \\frac{\\text{Upper specification limit} - \\text{Lower specification "
+"limit}}{6\\sigma} = \\frac{\\text{USL} - \\text{LSL}}{6\\sigma}"
+msgstr "\\text{PCR} = \\frac{\\text{上方規格限界} - \\text{下方規格限界}}{6\\sigma} = \\frac{\\text{USL} - \\text{LSL}}{6\\sigma}"
+
+#: process-monitoring/process-capability.rst
+msgid ""
 "Since the population standard deviation, :math:`\\sigma`, is not known, an estimate of it is used:"
 " the standard deviation of the individual measurements, for example :math:`\\overline{S}/a_n` from"
 " the :ref:`phase 1 subgroups <monitoring_shewhart_chart>`, and not the standard deviation of a "
@@ -157,6 +163,16 @@ msgstr "プロセスが上方規格限界と下方規格限界のちょうど中
 
 #: process-monitoring/process-capability.rst
 msgid ""
+"        \\text{PCR}_\\text{k} = \\text{C}_\\text{pk} = \\min \\left( \\frac{\\text{Upper "
+"specification limit} - \\overline{\\overline{x}}}{3\\sigma};  \\frac{\\overline{\\overline{x}} - "
+"\\text{Lower specification limit}}{3\\sigma} \\right)"
+msgstr ""
+"        \\text{PCR}_\\text{k} = \\text{C}_\\text{pk} = \\min \\left( \\frac{\\text{上方規格限界} - "
+"\\overline{\\overline{x}}}{3\\sigma};  \\frac{\\overline{\\overline{x}} - "
+"\\text{下方規格限界}}{3\\sigma} \\right)"
+
+#: process-monitoring/process-capability.rst
+msgid ""
 "The |xdb| term is the actual long-run average of the process. The centre line of a Shewhart chart "
 "can be used only if it was estimated from the data, and not if it was set to a desired target. "
 "Notice that |Cpk| is a one-sided ratio, only the side closest to the specification is reported. So"
@@ -196,6 +212,10 @@ msgstr ""
 "|Cpk| の二つの項は、どちらも平均から一方の規格限界までの距離を :math:`3\\sigma` "
 "を一歩として測ったものです。平均が動くと、一方の距離が増えた分だけ、もう一方の距離が減ります。二つの平均は変わらず、その平均が PCR です。\\ |Cpk| "
 "は二つのうち小さいほうなので、下がります。"
+
+#: process-monitoring/process-capability.rst
+msgid "Move the mean away from the middle. Which of PCR and Cpk changes, and why?"
+msgstr "平均を中央から動かしてみてください。PCR と Cpk のうち、変わるのはどちらで、それはなぜでしょうか。"
 
 #: process-monitoring/process-capability.rst
 msgid ""

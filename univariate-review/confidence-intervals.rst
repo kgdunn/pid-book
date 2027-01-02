@@ -55,7 +55,7 @@ Interpreting the confidence interval
 			.. figure:: ../figures/univariate/confidence-levels.png
 				:width: 900px
 				:align: center
-				:alt: Three panels of 40 confidence intervals for a mean, drawn as horizontal lines one below the other, with a dashed vertical line at the true mean of 21. The intervals come from the same 40 samples, at a level of 80%, 95% and 99%. The higher the level, the wider the intervals, and the fewer of them miss the true mean: 190, 49 and 7 of 1000.
+				:alt: Three panels of 40 confidence intervals for a mean, drawn as horizontal lines one below the other, with a dashed vertical line at the true mean of 21. The intervals come from the same 40 samples, at a level of 80%, 95% and 99%. The higher the level, the wider the intervals, and the fewer of them miss the true mean: 7, 2 and 0 of the 40, and 190, 49 and 7 of 1000 such samples.
 
 				The same 40 samples of nine values at three levels of confidence. The samples are
 				simulated, so the true mean is known: it is 21. The top interval is that of the nine

@@ -40,6 +40,10 @@ msgid "Background"
 msgstr "Contesto"
 
 #: least-squares-modelling/outliers-discrepancy-leverage-and-influence-of-the-observations.rst
+msgid "Can you move the line even more than model B does?"
+msgstr "Si riesce a spostare la retta ancora più di quanto faccia il modello B?"
+
+#: least-squares-modelling/outliers-discrepancy-leverage-and-influence-of-the-observations.rst
 msgid ""
 "Three least squares models showing a discrepant point, an influential point, and a high-leverage "
 "point"
@@ -92,6 +96,10 @@ msgstr ""
 "*leva*? La seguente formula generale è utile per il resto di questa discussione:"
 
 #: least-squares-modelling/outliers-discrepancy-leverage-and-influence-of-the-observations.rst
+msgid "\\text{Leverage} \\times \\text{Discrepancy}  = \\text{Influence on the model}"
+msgstr "\\text{Leva} \\times \\text{Discrepanza}  = \\text{Influenza sul modello}"
+
+#: least-squares-modelling/outliers-discrepancy-leverage-and-influence-of-the-observations.rst
 msgid "Leverage"
 msgstr "Leva"
 
@@ -116,6 +124,16 @@ msgstr ""
 ":math:`\\hat{\\mathbf{y}} = \\mathbf{H}\\mathbf{y}`, dove :math:`\\mathbf{X}` include la colonna "
 "di uno per l'intercetta. Per un modello con intercetta e una sola variabile :math:`x` si ottiene "
 "quanto segue, dove :math:`k` è il numero di parametri stimati (2 per una retta):"
+
+#: least-squares-modelling/outliers-discrepancy-leverage-and-influence-of-the-observations.rst
+msgid ""
+"h_i = \\dfrac{1}{n} + \\dfrac{\\left(x_i -\\overline{x}\\right)^2}{\\sum_{j=1}^{n}{\\left(x_j "
+"-\\overline{x}\\right)^2}} \\qquad \\text{and}\\qquad \\overline{h} = \\dfrac{k}{n}  \\qquad "
+"\\text{and}\\qquad \\dfrac{1}{n} \\leq h_i \\leq 1.0"
+msgstr ""
+"h_i = \\dfrac{1}{n} + \\dfrac{\\left(x_i -\\overline{x}\\right)^2}{\\sum_{j=1}^{n}{\\left(x_j "
+"-\\overline{x}\\right)^2}} \\qquad \\text{e}\\qquad \\overline{h} = \\dfrac{k}{n}  \\qquad "
+"\\text{e}\\qquad \\dfrac{1}{n} \\leq h_i \\leq 1.0"
 
 #: least-squares-modelling/outliers-discrepancy-leverage-and-influence-of-the-observations.rst
 msgid ""

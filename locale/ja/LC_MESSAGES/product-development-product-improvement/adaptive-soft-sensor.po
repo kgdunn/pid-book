@@ -124,9 +124,8 @@ msgid ""
 "predicted minus laboratory value), and the variance of the error around that average. They combine"
 " as :math:`\\text{RMSEP}^2 = \\text{bias}^2 + \\text{variance}`."
 msgstr ""
-"結果はすべて同じ形で報告します。二乗平均平方根誤差、偏り（\\ *bias*\\ "
-"、平均の誤差、すなわち予測値から実験室の値を引いたものの平均）、そしてその平均の周りの誤差の分散です。これらの関係は :math:`\\text{RMSEP}^2 = \\text{bias}^2"
-" + \\text{variance}` です。"
+"結果はすべて同じ形で報告します。二乗平均平方根誤差、偏り（平均の誤差、すなわち予測値から実験室の値を引いたものの平均）、そしてその平均の周りの誤差の分散です。これらの関係は "
+":math:`\\text{RMSEP}^2 = \\text{偏り}^2 + \\text{分散}` です。"
 
 #: product-development-product-improvement/adaptive-soft-sensor.rst
 msgid ""

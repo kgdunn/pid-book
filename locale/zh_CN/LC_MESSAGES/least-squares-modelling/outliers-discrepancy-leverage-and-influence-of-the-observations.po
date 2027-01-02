@@ -34,6 +34,10 @@ msgid "Background"
 msgstr "背景"
 
 #: least-squares-modelling/outliers-discrepancy-leverage-and-influence-of-the-observations.rst
+msgid "Can you move the line even more than model B does?"
+msgstr "您能使直线的移动比模型 B 中的更大吗？"
+
+#: least-squares-modelling/outliers-discrepancy-leverage-and-influence-of-the-observations.rst
 msgid ""
 "Three least squares models showing a discrepant point, an influential point, and a high-leverage "
 "point"
@@ -72,6 +76,10 @@ msgid ""
 msgstr "能否量化这些\\ **离差**\\ 对模型有多大\\ **影响**\\ ？\\ **杠杆值**\\ 又是什么？下面的一般公式对本节其余部分的讨论很有帮助："
 
 #: least-squares-modelling/outliers-discrepancy-leverage-and-influence-of-the-observations.rst
+msgid "\\text{Leverage} \\times \\text{Discrepancy}  = \\text{Influence on the model}"
+msgstr "\\text{杠杆值} \\times \\text{离差}  = \\text{对模型的影响}"
+
+#: least-squares-modelling/outliers-discrepancy-leverage-and-influence-of-the-observations.rst
 msgid "Leverage"
 msgstr "杠杆值"
 
@@ -93,6 +101,16 @@ msgstr ""
 ":math:`i^\\text{th}` 个对角元素，其中 :math:`\\mathbf{X}` 包含对应于截距的全 1 列；之所以叫帽子矩阵，是因为 "
 ":math:`\\hat{\\mathbf{y}} = \\mathbf{H}\\mathbf{y}`\\ 。对于带截距并且只有一个 :math:`x` 变量的模型，上式变为下面的形式，其中 "
 ":math:`k` 是所估计的参数个数（直线为 2）："
+
+#: least-squares-modelling/outliers-discrepancy-leverage-and-influence-of-the-observations.rst
+msgid ""
+"h_i = \\dfrac{1}{n} + \\dfrac{\\left(x_i -\\overline{x}\\right)^2}{\\sum_{j=1}^{n}{\\left(x_j "
+"-\\overline{x}\\right)^2}} \\qquad \\text{and}\\qquad \\overline{h} = \\dfrac{k}{n}  \\qquad "
+"\\text{and}\\qquad \\dfrac{1}{n} \\leq h_i \\leq 1.0"
+msgstr ""
+"h_i = \\dfrac{1}{n} + \\dfrac{\\left(x_i -\\overline{x}\\right)^2}{\\sum_{j=1}^{n}{\\left(x_j "
+"-\\overline{x}\\right)^2}} \\qquad \\text{且}\\qquad \\overline{h} = \\dfrac{k}{n}  \\qquad "
+"\\text{且}\\qquad \\dfrac{1}{n} \\leq h_i \\leq 1.0"
 
 #: least-squares-modelling/outliers-discrepancy-leverage-and-influence-of-the-observations.rst
 msgid ""

@@ -34,6 +34,10 @@ msgid "Background"
 msgstr "背景"
 
 #: least-squares-modelling/outliers-discrepancy-leverage-and-influence-of-the-observations.rst
+msgid "Can you move the line even more than model B does?"
+msgstr "モデル B の場合よりも、さらに大きく直線を動かせるでしょうか。"
+
+#: least-squares-modelling/outliers-discrepancy-leverage-and-influence-of-the-observations.rst
 msgid ""
 "Three least squares models showing a discrepant point, an influential point, and a high-leverage "
 "point"
@@ -77,6 +81,10 @@ msgstr ""
 "とは何でしょうか。この後の説明では、次の一般式が役に立ちます。"
 
 #: least-squares-modelling/outliers-discrepancy-leverage-and-influence-of-the-observations.rst
+msgid "\\text{Leverage} \\times \\text{Discrepancy}  = \\text{Influence on the model}"
+msgstr "\\text{てこ比} \\times \\text{乖離}  = \\text{モデルへの影響}"
+
+#: least-squares-modelling/outliers-discrepancy-leverage-and-influence-of-the-observations.rst
 msgid "Leverage"
 msgstr "てこ比"
 
@@ -99,6 +107,16 @@ msgstr ""
 ":math:`i^\\text{th}` 番目の対角要素です。ここで :math:`\\mathbf{X}` には、切片のための、すべて 1 の列が含まれています。ハット行列という名前は、\\ "
 ":math:`\\hat{\\mathbf{y}} = \\mathbf{H}\\mathbf{y}` となることに由来します。切片と一つの変数 :math:`x` "
 "をもつモデルでは、推定するパラメーターの数を :math:`k`\\ （直線では 2）とすると、次の式になります。"
+
+#: least-squares-modelling/outliers-discrepancy-leverage-and-influence-of-the-observations.rst
+msgid ""
+"h_i = \\dfrac{1}{n} + \\dfrac{\\left(x_i -\\overline{x}\\right)^2}{\\sum_{j=1}^{n}{\\left(x_j "
+"-\\overline{x}\\right)^2}} \\qquad \\text{and}\\qquad \\overline{h} = \\dfrac{k}{n}  \\qquad "
+"\\text{and}\\qquad \\dfrac{1}{n} \\leq h_i \\leq 1.0"
+msgstr ""
+"h_i = \\dfrac{1}{n} + \\dfrac{\\left(x_i -\\overline{x}\\right)^2}{\\sum_{j=1}^{n}{\\left(x_j "
+"-\\overline{x}\\right)^2}} \\qquad \\text{および}\\qquad \\overline{h} = \\dfrac{k}{n}  \\qquad "
+"\\text{および}\\qquad \\dfrac{1}{n} \\leq h_i \\leq 1.0"
 
 #: least-squares-modelling/outliers-discrepancy-leverage-and-influence-of-the-observations.rst
 msgid ""

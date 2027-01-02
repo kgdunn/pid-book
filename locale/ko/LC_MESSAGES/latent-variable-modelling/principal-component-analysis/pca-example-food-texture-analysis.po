@@ -84,8 +84,24 @@ msgid ""
 msgstr "중심화는 행렬 |X|\\ 의 각 열에서 평균값을 빼어 데이터의 치우침 항을 제거합니다. :math:`k^\\text{th}`\\ 번째 열에 대해서는 다음과 같습니다."
 
 #: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid ""
+"\\mathbf{x}_{k,\\text{center}} = \\mathbf{x}_{k,\\text{raw}} - "
+"\\text{mean}\\left(\\mathbf{x}_{k,\\text{raw}}\\right)"
+msgstr ""
+"\\mathbf{x}_{k,\\text{center}} = \\mathbf{x}_{k,\\text{raw}} - "
+"\\text{평균}\\left(\\mathbf{x}_{k,\\text{raw}}\\right)"
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
 msgid "Scaling removes the fact that the raw data could be in diverse units:"
 msgstr "척도화는 원자료의 단위가 서로 다를 수 있다는 데서 오는 영향을 제거합니다."
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid ""
+"\\mathbf{x}_{k} = \\dfrac{\\mathbf{x}_{k,\\text{center}}}{ \\text{standard "
+"deviation}\\left(\\mathbf{x}_{k,\\text{center}}\\right) }"
+msgstr ""
+"\\mathbf{x}_{k} = \\dfrac{\\mathbf{x}_{k,\\text{center}}}{ "
+"\\text{표준편차}\\left(\\mathbf{x}_{k,\\text{center}}\\right) }"
 
 #: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
 msgid ""
@@ -172,6 +188,15 @@ msgstr ""
 "사용할 성분의 수를 정하는 방법은 :ref:`뒤의 절 <LVM_number_of_components>`\\ 에서, :ref:`성분을 계산하는 방법 "
 "<LVM_algorithms_for_PCA>`\\ 도 따로 다루겠습니다. 지금은 중요한 성분이 |p1|\\ 과 :math:`\\mathbf{p}_2`\\ 의 두 개라고 "
 "받아들이기로 합시다. 이 성분들은 다음과 같습니다."
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid ""
+"\\mathbf{p}_1 = \\begin{bmatrix} +0.46 \\\\  -0.48 \\\\ +0.53 \\\\ -0.50 \\\\ +0.15 \\end{bmatrix} \\qquad \\text{and} \\qquad\n"
+"\\mathbf{p}_2 = \\begin{bmatrix} -0.37 \\\\  +0.36 \\\\ +0.20 \\\\ -0.22 \\\\ +0.80 \\end{bmatrix}\\\\\n"
+"\n"
+msgstr ""
+"\\mathbf{p}_1 = \\begin{bmatrix} +0.46 \\\\  -0.48 \\\\ +0.53 \\\\ -0.50 \\\\ +0.15 \\end{bmatrix} \\qquad \\text{그리고} \\qquad\n"
+"\\mathbf{p}_2 = \\begin{bmatrix} -0.37 \\\\  +0.36 \\\\ +0.20 \\\\ -0.22 \\\\ +0.80 \\end{bmatrix}\\\\"
 
 #: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
 msgid "Where we might visualize that first component by a bar plot:"

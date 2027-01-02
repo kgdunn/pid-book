@@ -6,7 +6,7 @@
 // text; K is half a sigma and H five.
 // One run is chance, so the average run lengths stand beside it.
 
-import { arrows, between, notches } from "./parts.js";
+import { arrows, between, notches, t } from "./parts.js";
 import { atThumb, autoplay } from "./play.js";
 import { chart, runLength } from "./monitoring.js";
 import { clamp, drag, normal, redrawOn, seeded } from "./plot.js";
@@ -32,23 +32,23 @@ export function calculate(x, lambda) {
 
 export default function (stage) {
   const row = (key, name) => `<div class="pid-tool__row ${key}"><p><b>${name}</b> <span class="sum"></span><output></output></p>
-      <canvas class="${key}" ${key === "shewhart" ? 'data-main tabindex="0" role="application"' : 'role="img"'} style="aspect-ratio: var(--flat, 5)" aria-label="${name}: a monitoring chart of the same samples.${key === "shewhart" ? " The left and right arrow keys move the time of the shift, up and down change its size." : ""}"></canvas></div>`;
-  stage.innerHTML = `<div class="pid-tool__plot"><p class="pid-tool__invite line" aria-hidden="true">Touch or click to take over</p>
-      <label class="pid-tool__slider along"><span>The mean shifts after sample</span><output for="three-when"></output>
+      <canvas class="${key}" ${key === "shewhart" ? 'data-main tabindex="0" role="application"' : 'role="img"'} style="aspect-ratio: var(--flat, 5)" aria-label="${t("{0}: a monitoring chart of the same samples.", name)}${key === "shewhart" ? ` ${t("The left and right arrow keys move the time of the shift, up and down change its size.")}` : ""}"></canvas></div>`;
+  stage.innerHTML = `<div class="pid-tool__plot"><p class="pid-tool__invite line" aria-hidden="true">${t("Touch or click to take over")}</p>
+      <label class="pid-tool__slider along"><span>${t("The mean shifts after sample")}</span><output for="three-when"></output>
         <input type="range" id="three-when" min="0" max="${COUNT + 1}" step="any"></label>
       ${row("shewhart", "Shewhart")}${row("ewma", "EWMA")}${row("cusum", "CUSUM")}</div>
-    <p class="pid-tool__key"><span class="plain">Pink: the mean of the process, and when it shifts. Orange: the signal, where the chart stops. An orange point before the shift is a false alarm</span></p>
+    <p class="pid-tool__key"><span class="plain">${t("Pink: the mean of the process, and when it shifts. Orange: the signal, where the chart stops. An orange point before the shift is a false alarm")}</span></p>
     <div class="pid-tool__under">
       <div class="pid-tool__side">
-        ${notches("three-shift", "Size of the shift", SIZES.map((v) => (v % 0.25 ? "" : v)), 15)}
-        ${notches("three-lambda", "λ of the EWMA", LAMBDAS, 1)}
-        <div class="pid-tool__buttons"><button type="button" class="again">New samples</button><button type="button" class="pid-tool__play"></button></div>
+        ${notches("three-shift", t("Size of the shift"), SIZES.map((v) => (v % 0.25 ? "" : v)), 15)}
+        ${notches("three-lambda", t("λ of the EWMA"), LAMBDAS, 1)}
+        <div class="pid-tool__buttons"><button type="button" class="again">${t("New samples")}</button><button type="button" class="pid-tool__play"></button></div>
       </div>
       <div class="pid-tool__side">
-        <table class="pid-tool__table"><caption>Samples until a signal, on average</caption>
-          <thead><tr><th></th><th>after the shift</th><th>false alarm every</th></tr></thead>
+        <table class="pid-tool__table"><caption>${t("Samples until a signal, on average")}</caption>
+          <thead><tr><th></th><th>${t("after the shift")}</th><th>${t("false alarm every")}</th></tr></thead>
           <tbody>${["Shewhart", "EWMA", "CUSUM"].map((v) => `<tr class="${v.toLowerCase()}"><th>${v}</th><td></td><td></td></tr>`).join("")}</tbody></table>
-        <p class="pid-tool__hint">The mean is 20 and σ is 3, as in the text. CUSUM: the tabular form, with K = 0.5σ and H = 5σ. The chart shows C⁺, for a shift up. The averages also count C⁻, for a shift down.</p>
+        <p class="pid-tool__hint">${t("The mean is 20 and σ is 3, as in the text. CUSUM: the tabular form, with K = 0.5σ and H = 5σ. The chart shows C⁺, for a shift up. The averages also count C⁻, for a shift down.")}</p>
       </div>
     </div>`;
   const find = (s) => stage.querySelector(s), canvases = ["shewhart", "ewma", "cusum"].map((k) => find(`canvas.${k}`)), uniform = seeded(314);  // the three runs of the play are then close to the averages in the table
@@ -70,9 +70,9 @@ export default function (stage) {
     while (noise.length < COUNT) noise.push(normal(uniform));
   }
   function draw() {
-    const x = samples(), m = calculate(x, lambda), t = x.length, at = when + 0.5, by = size * SD;
+    const x = samples(), m = calculate(x, lambda), now = x.length, at = when + 0.5, by = size * SD;
     signals = Object.fromEntries(Object.entries(outside(x, m)).map(([key, out]) => { const i = out.findIndex((v, k) => k >= when && v); return [key, i < 0 ? null : i + 1 - Math.round(when)]; }));
-    const upTo = Object.fromEntries(Object.entries(signals).map(([key, s]) => [key, s === null ? t : Math.round(when) + s]));  // a chart stops at its signal
+    const upTo = Object.fromEntries(Object.entries(signals).map(([key, s]) => [key, s === null ? now : Math.round(when) + s]));  // a chart stops at its signal
     const common = { count: COUNT, every: 20, radius: clamp(canvases[0].clientWidth / 280, 1.3, 2.6) }, tall = Math.max(1.75 * m.half, 1.45 * SD);
     plot = chart(canvases[0], { ...common, values: x.slice(0, upTo.shewhart), shift: { at, by }, y: [MU - 4.4 * SD, MU + 4.4 * SD], center: MU, limits: [MU - 3 * SD, MU + 3 * SD], yTicks: [11, 20, 29] });
     const second = chart(canvases[1], { ...common, values: m.ewma.slice(0, upTo.ewma), shift: { at, by }, y: [MU - tall, MU + tall], center: MU, limits: [MU - m.half, MU + m.half], yTicks: [MU - m.half, MU, MU + m.half].map((v) => [v, v.toFixed(1)]) });
@@ -81,15 +81,15 @@ export default function (stage) {
       const first = signals[key], out = find(`.${key} output`), end = upTo[key], own = { shewhart: x, ewma: m.ewma, cusum: m.cusum.map(([up]) => up) }[key];
       if (first !== null) p.dot(end, own[end - 1], p.c.ochre, 6);
       p.ring(at, key === "cusum" ? 0 : MU, getComputedStyle(canvases[0]).getPropertyValue("--mean").trim(), 6);
-      out.textContent = first === null ? `no signal${t < COUNT ? " yet" : ""}` : size ? `signal detected after ${first}` : "false alarm";
+      out.textContent = first === null ? (now < COUNT ? t("no signal yet") : t("no signal")) : size ? t("signal detected after {0}", first) : t("false alarm");
       out.classList.toggle("signal", first !== null);
     }
     // How each chart uses its newest sample, in the symbols of the text.
     const v = (key) => x[upTo[key] - 1].toFixed(1), rest = Number((1 - lambda).toFixed(2)), before = (upTo.ewma > 1 ? m.ewma[upTo.ewma - 2] : MU).toFixed(2);
-    const [[up], [last]] = [m.cusum[upTo.cusum - 1], m.cusum[upTo.cusum - 2] ?? [0]], was = last > H ? 0 : last;
+    const [[up], [last]] = [m.cusum[upTo.cusum - 1], m.cusum[upTo.cusum - 2] ?? [0]], was = last > H ? 0 : last, sum = `C⁺ = ${was.toFixed(1)} + (${v("cusum")} − 20) − 1.5`;
     find(".shewhart .sum").textContent = `x = ${v("shewhart")}`;
     find(".ewma .sum").textContent = `${lambda} × ${v("ewma")} + ${rest} × ${before} = ${(lambda * v("ewma") + rest * before).toFixed(2)}`;
-    find(".cusum .sum").textContent = `C⁺ = ${was.toFixed(1)} + (${v("cusum")} − 20) − 1.5${up > 0 ? ` = ${up.toFixed(1)}` : " < 0, so 0"}`;
+    find(".cusum .sum").textContent = up > 0 ? `${sum} = ${up.toFixed(1)}` : t("{0} < 0, so 0", sum);
     placing.value = at;
     placing.setAttribute("aria-valuetext", Math.round(when));
     find('[for="three-when"]').textContent = Math.round(when);
@@ -142,9 +142,9 @@ export default function (stage) {
     begin() { cancelAnimationFrame(request); request = 0; from = null; restart(); wait = 0; draw(); },
     step(ms) {
       if (from) {
-        const t = Math.min((moved += ms) / 1400, 1), [k, d] = between(from, plan[item], t);
-        [when, size] = [t < 1 ? k : Math.round(k), Math.round(20 * d) / 20];
-        if (t === 1) { from = null; restart(); }
+        const part = Math.min((moved += ms) / 1400, 1), [k, d] = between(from, plan[item], part);
+        [when, size] = [part < 1 ? k : Math.round(k), Math.round(20 * d) / 20];
+        if (part === 1) { from = null; restart(); }
         draw();
       } else pass(ms, () => { item = (item + 1) % plan.length; [from, moved] = [[when, size], 0]; });
       return atThumb(placing);

@@ -899,7 +899,7 @@ The general approach for response surface modelling
 
 #.	One can make several sequential steps until the response starts to level off, or if you become certain you have entered a different operating mode of the process.
 
-#.	At this point you repeat the factorial experiment from step 1, making the last best response value your new baseline. This is also a good point to reintroduce factors that you may have omitted earlier. Also, if you have a binary factor; investigate the effect of alternating its sign at this point. These additional factorial experiments should also include center points.
+#.	At this point you repeat the factorial experiment from step 1, making the last best response value your new baseline. This is also a good point to reintroduce factors that you may have omitted earlier. Also, if you have a binary factor, investigate the effect of alternating its sign at this point. These additional factorial experiments should also include center points.
 
 #.	Repeat steps 1 through 5 until the linear model estimate starts to show evidence of curvature, or that the interaction terms start to dominate the main effects. This indicates that a plane no longer describes the surface, as happens near an optimum, and also on a ridge or near a saddle.
 
@@ -968,7 +968,7 @@ Evolutionary operation (EVOP) is a tool to help maintain a full-scale process at
 
 .. _kg-evop:
 
-EVOP is an iterative hunt for the process optimum by making small perturbations to the system. Similar to response surface methods, once every iteration is completed, the process is moved towards the optimum. The model used to determine the move direction and levels of next operation are from full or fractional factorials, or designs that estimate curvature, like the central composite design.
+EVOP is an iterative hunt for the process optimum by making small perturbations to the system. Similar to response surface methods, once every iteration is completed, the process is moved towards the optimum. The models used to determine the move direction and the levels of the next operation are from full or fractional factorials, or designs that estimate curvature, like the central composite design.
 
 Because every experimental run is a run that is expected to produce saleable product (we don't want off-specification product), the range over which each factor is varied must be small. Replicate runs are also made to separate the signal from noise, because the optimum region is usually flat.
 

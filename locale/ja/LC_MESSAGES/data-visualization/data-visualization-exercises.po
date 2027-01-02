@@ -309,9 +309,8 @@ msgid ""
 "for larger mortgage amounts."
 msgstr ""
 "ただし、重要な点があります。借入額と返済期間を、必ずプロットや表と一緒に示さなければなりません。家の価格と頭金は、実は関係がありません。利息は借入額に対して支払うもので、\\ "
-":math:`\\text{mortgage amount} = \\text{cost of the house} + \\text{mortgage insurance} - "
-"\\text{downpayment}`\\ （借入額 = 家の価格 + 住宅ローン保険 - "
-"頭金）です。この二つの変数のどちらかが変われば、表やプロットも変わります。毎月の返済額は、返済期間が短いほど、また借入額が大きいほど、高くなります。"
+":math:`\\text{借入額} = \\text{家の価格} + \\text{住宅ローン保険} - \\text{頭金}` "
+"です。この二つの変数のどちらかが変われば、表やプロットも変わります。毎月の返済額は、返済期間が短いほど、また借入額が大きいほど、高くなります。"
 
 #: data-visualization/data-visualization-exercises.rst
 msgid ""

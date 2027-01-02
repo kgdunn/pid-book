@@ -313,9 +313,8 @@ msgid ""
 "for larger mortgage amounts."
 msgstr ""
 "그러나 중요한 점이 있습니다. 대출 금액과 상환 기간을 그림이나 표와 함께 표시해야 합니다. 집의 가격과 계약금은 사실 관련이 없습니다. 이자는 대출 금액에 대해 내는 것이며,"
-" :math:`\\text{mortgage amount} = \\text{cost of the house} + \\text{mortgage insurance} - "
-"\\text{downpayment}`\\ 입니다(대출 금액 = 집의 가격 + 대출 보험료 - 계약금). 이 두 변수 가운데 하나라도 바뀌면 표나 그림이 달라집니다. 상환 기간이"
-" 짧을수록, 대출 금액이 클수록 월 상환액이 많아집니다."
+" :math:`\\text{대출 금액} = \\text{집의 가격} + \\text{대출 보험료} - \\text{계약금}`\\ 입니다. 이 두 변수 가운데 하나라도 바뀌면 "
+"표나 그림이 달라집니다. 상환 기간이 짧을수록, 대출 금액이 클수록 월 상환액이 많아집니다."
 
 #: data-visualization/data-visualization-exercises.rst
 msgid ""

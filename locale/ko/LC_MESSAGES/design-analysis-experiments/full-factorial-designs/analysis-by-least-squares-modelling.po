@@ -40,8 +40,8 @@ msgid ""
 "form: :math:`\\dfrac{\\text{variable} - \\text{center point}}{\\text{range}/2}`. This gives the "
 "following values:"
 msgstr ""
-"계획된 실험의 데이터는 중심화하고 척도화한 형태인 :math:`\\dfrac{\\text{variable} - \\text{center "
-"point}}{\\text{range}/2}`\\ 로 나타내는 것이 일반적입니다(변수에서 중심점을 뺀 값을 범위의 절반으로 나눈 것입니다). 그러면 다음 값을 얻습니다."
+"계획된 실험의 데이터는 중심화하고 척도화한 형태인 :math:`\\dfrac{\\text{변수} - \\text{중심점}}{\\text{범위}/2}`\\ 로 나타내는 것이 "
+"일반적입니다. 그러면 다음 값을 얻습니다."
 
 #: design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst
 msgid ""
@@ -54,6 +54,14 @@ msgstr ""
 #: design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst
 msgid "We will propose a least squares model that describes this system:"
 msgstr "이 시스템을 나타내는 최소제곱 모형으로 다음을 제안합니다."
+
+#: design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst
+msgid ""
+"\\text{Population model}: \\qquad\\qquad &y = \\beta_0 + \\beta_Tx_T + \\beta_S x_S + \\beta_{TS} x_Tx_S + \\varepsilon\\\\\n"
+"\\text{Sample model}: \\qquad\\qquad     &y = b_0 + b_Tx_T + b_S x_S + b_{TS} x_Tx_S + e\\\\"
+msgstr ""
+"\\text{모집단 모형}: \\qquad\\qquad &y = \\beta_0 + \\beta_Tx_T + \\beta_S x_S + \\beta_{TS} x_Tx_S + \\varepsilon\\\\\n"
+"\\text{표본 모형}: \\qquad\\qquad     &y = b_0 + b_Tx_T + b_S x_S + b_{TS} x_Tx_S + e\\\\"
 
 #: design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst
 msgid ""
