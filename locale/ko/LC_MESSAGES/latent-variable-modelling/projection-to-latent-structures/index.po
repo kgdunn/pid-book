@@ -1,0 +1,63 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: latent-variable-modelling/projection-to-latent-structures/index.rst
+msgid "Introduction to Projection to Latent Structures (PLS)"
+msgstr "잠재구조 투영(PLS) 소개"
+
+#: latent-variable-modelling/projection-to-latent-structures/index.rst
+msgid ""
+"Projection to Latent Structures (PLS), also widely known as partial least squares, is the first "
+"step we will take to extending latent variable methods to using more than one block of data. In "
+"the PLS method we divide our variables (columns) into two blocks: called |X| and |Y|."
+msgstr ""
+"잠재구조 투영(PLS, *projection to latent structures*)은 부분 최소제곱(*partial least squares*)이라는 이름으로도 널리 알려져 "
+"있으며, 잠재변수 방법을 둘 이상의 데이터 블록으로 확장하는 첫 단계입니다. PLS 방법에서는 변수(열)를 |X|\\ 와 |Y|\\ 라고 부르는 두 블록으로 나눕니다."
+
+#: latent-variable-modelling/projection-to-latent-structures/index.rst
+msgid ""
+"To choose which variables go in each block, you may use the rule of thumb that says |X| takes the "
+"variables which are always available when using the model, while |Y| takes the variables that are "
+"*not always available*. Both |X| and |Y| must be available when building the model, but later, "
+"when using the model, only |X| is required. As you can guess, one of the major uses of PLS is for "
+"predicting variables in |Y| using variables in |X|, but this is not its only purpose as a model. "
+"It is a very good model for process understanding and troubleshooting."
+msgstr ""
+"어느 변수를 어느 블록에 넣을지 정할 때에는 다음 경험칙을 사용할 수 있습니다. |X|\\ 에는 모형을 사용할 때 항상 구할 수 있는 변수를 넣고, |Y|\\ 에는 **항상 "
+"구할 수 있는 것은 아닌** 변수를 넣습니다. 모형을 만들 때에는 |X|\\ 와 |Y|\\ 가 모두 있어야 하지만, 나중에 모형을 사용할 때에는 |X|\\ 만 있으면 됩니다. "
+"짐작할 수 있듯이 PLS의 주요 용도 가운데 하나는 |X|\\ 의 변수를 사용하여 |Y|\\ 의 변수를 예측하는 것이지만, 이것이 모형의 유일한 목적은 아닙니다. PLS는 "
+"공정을 이해하고 문제를 해결하는 데에도 매우 좋은 모형입니다."
+
+#: latent-variable-modelling/projection-to-latent-structures/index.rst
+msgid ""
+"PLS can be used for process monitoring and for optimizing the performance of a process. It is also"
+" widely used for new product development, or for improving existing products. In all these cases "
+"the |Y| block most often contains the outcome, or quality properties."
+msgstr ""
+"PLS는 공정 모니터링과 공정 성능의 최적화에 사용할 수 있습니다. 새로운 제품을 개발하거나 기존 제품을 개선하는 데에도 널리 사용합니다. 이 모든 경우에 |Y| 블록에는 "
+"대부분 결과, 즉 품질 특성이 들어갑니다."
+
+#: latent-variable-modelling/projection-to-latent-structures/index.rst
+msgid ""
+"However, PLS is most commonly used for prediction. And this is also a good way to introduce PLS. "
+"In (chemical) engineering processes we use it to develop software sensors (also known as "
+"inferential sensors) that predict time-consuming lab measurement in real-time, using the on-line "
+"data from our processes. In laboratories we use spectral data (e.g. NIR spectra) to predict the "
+"composition of a liquid; this is known as the :index:`calibration problem <single: multivariate "
+"calibration>`; once calibrated with samples of known composition we can predict the composition of"
+" future samples."
+msgstr ""
+"그러나 PLS를 가장 흔하게 사용하는 분야는 예측이며, 이는 PLS를 소개하기에도 좋은 방법입니다. (화학)공학 공정에서는 PLS를 사용하여 소프트 센서(추론 센서, "
+"*inferential sensor*\\ 라고도 합니다)를 개발합니다. 이 센서는 공정의 온라인 데이터를 사용하여, 시간이 많이 걸리는 실험실 측정값을 실시간으로 예측합니다. "
+"실험실에서는 스펙트럼 데이터(예: 근적외선(NIR) 스펙트럼)를 사용하여 액체의 조성을 예측하며, 이를 :index:`교정 문제 <single: multivariate "
+"calibration>`\\ 라고 합니다. 조성을 아는 표본으로 교정하고 나면 그 뒤에 얻는 표본의 조성을 예측할 수 있습니다."
+
+#: latent-variable-modelling/projection-to-latent-structures/index.rst
+msgid "But why use the PLS method at all?"
+msgstr "그런데 왜 PLS 방법을 사용할까요?"

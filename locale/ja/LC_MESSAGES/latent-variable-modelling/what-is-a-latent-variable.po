@@ -1,0 +1,225 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: latent-variable-modelling/what-is-a-latent-variable.rst
+msgid "What is a latent variable?"
+msgstr "潜在変数とは何か"
+
+#: latent-variable-modelling/what-is-a-latent-variable.rst
+msgid ""
+"We will take a look at what a latent variable is conceptually, geometrically, and mathematically."
+msgstr "潜在変数とは何かを、概念、幾何学、数学の三つの面から見ていきます。"
+
+#: latent-variable-modelling/what-is-a-latent-variable.rst
+msgid "Your health"
+msgstr "あなたの健康"
+
+#: latent-variable-modelling/what-is-a-latent-variable.rst
+msgid ""
+"Your overall health is a latent variable. But there isn't a single measurement of \"*health*\" "
+"that can be measured - it is a rather abstract concept. Instead we measure physical properties "
+"from our bodies, such as blood pressure, cholesterol level, weight, various distances (waist, "
+"hips, chest), blood sugar, temperature, and a variety of other measurements. These separate "
+"measurements can be used by a trained person to judge your health, based on their experience of "
+"seeing these values from a variety of healthy and unhealthy patients."
+msgstr ""
+"あなたの全体的な健康は、潜在変数です。しかし、「\\ **健康**\\ "
+"」を直接測れる単一の測定はありません。健康はかなり抽象的な概念です。その代わりに、血圧、コレステロール値、体重、体の各部の寸法（腰回り、ヒップ、胸囲）、血糖値、体温、その他のさまざまな測定によって、体の物理的な特性を測ります。訓練を受けた人は、健康な患者や健康でない患者のさまざまな値を見てきた経験に基づいて、これらの個々の測定値からあなたの健康を判断できます。"
+
+#: latent-variable-modelling/what-is-a-latent-variable.rst
+msgid ""
+"In this example, your *health* is a latent, or hidden variable. If we had a sensor for health, we "
+"could measure and use that variable, but since we don't, we use other measurements which all "
+"contribute in some way to assessing health."
+msgstr ""
+"この例では、あなたの\\ **健康**\\ "
+"が潜在変数、つまり隠れた変数です。健康を測るセンサーがあれば、その変数を測って使うことができます。しかし、そのようなセンサーはないので、何らかの形で健康の評価に役立つ、ほかの測定値を使います。"
+
+#: latent-variable-modelling/what-is-a-latent-variable.rst
+msgid "Room temperature"
+msgstr "室温"
+
+#: latent-variable-modelling/what-is-a-latent-variable.rst
+msgid "**Conceptually**"
+msgstr "**概念的な見方**"
+
+#: latent-variable-modelling/what-is-a-latent-variable.rst
+msgid ""
+"Imagine the room you are in has 4 temperature probes that sample and record the local temperature "
+"every 30 minutes. Here is an example of what the four measurements might look like over 3 days."
+msgstr "あなたがいる部屋に 4 本の温度プローブがあり、30 分ごとにその場所の温度を測って記録しているとします。四つの測定値が 3 日間でどのようになるか、一つの例を次に示します。"
+
+#: latent-variable-modelling/what-is-a-latent-variable.rst
+msgid "Four thermometer readings over three days, one panel per corner of the room"
+msgstr "三日間にわたる四つの温度計の読み。部屋の隅ごとに一つのグラフ"
+
+#: latent-variable-modelling/what-is-a-latent-variable.rst
+msgid "In table form, the first few measurements are:"
+msgstr "表にすると、最初のいくつかの測定値は次のとおりです。"
+
+#: latent-variable-modelling/what-is-a-latent-variable.rst
+msgid "Date"
+msgstr "日付"
+
+#: latent-variable-modelling/what-is-a-latent-variable.rst
+msgid "11 April 11:30"
+msgstr "4 月 11 日 11:30"
+
+#: latent-variable-modelling/what-is-a-latent-variable.rst
+msgid "11 April 12:00"
+msgstr "4 月 11 日 12:00"
+
+#: latent-variable-modelling/what-is-a-latent-variable.rst
+msgid "11 April 12:30"
+msgstr "4 月 11 日 12:30"
+
+#: latent-variable-modelling/what-is-a-latent-variable.rst
+msgid "11 April 13:00"
+msgstr "4 月 11 日 13:00"
+
+#: latent-variable-modelling/what-is-a-latent-variable.rst
+msgid "11 April 13:30"
+msgstr "4 月 11 日 13:30"
+
+#: latent-variable-modelling/what-is-a-latent-variable.rst
+msgid "11 April 14:00"
+msgstr "4 月 11 日 14:00"
+
+#: latent-variable-modelling/what-is-a-latent-variable.rst
+msgid ""
+"The general up and down fluctuations are due to the daily change in the room's temperature. The "
+"single, physical phenomenon being recorded in these four measurements is just the variation in "
+"room temperature."
+msgstr "全体的な上下の変動は、部屋の温度の一日の変化によるものです。これら四つの測定値に記録されている単一の物理現象は、室温の変動にほかなりません。"
+
+#: latent-variable-modelling/what-is-a-latent-variable.rst
+msgid ""
+"If we added two more thermometers in the middle of the room, we would expect these new "
+"measurements to show the same pattern as the other four. In that regard we can add as many "
+"thermometers as we like to the room, but we won't be recording some new, independent piece of "
+"information with each thermometer. There is only one true variable that drives all the temperature"
+" readings up and down: it is a latent variable."
+msgstr ""
+"部屋の中央に温度計をさらに二つ追加しても、その新しい測定値は、ほかの四つと同じパターンを示すと予想されます。その意味で、部屋に温度計をいくつでも追加できますが、それぞれの温度計が新しい独立した情報を記録するわけではありません。すべての温度の読みを上下させている真の変数は一つしかありません。それが潜在変数です。"
+
+#: latent-variable-modelling/what-is-a-latent-variable.rst
+msgid ""
+"Notice that we don't necessarily have to know what *causes* the latent variable to move up and "
+"down (it could be the amount of sunlight on the building; it could be the air-conditioner's "
+"settings). All we know is that these temperature measurements just reflect the underlying "
+"phenomenon that drives the up-and-down movements in temperature; they are *correlated* with the "
+"latent variable."
+msgstr ""
+"潜在変数を上下させている\\ **原因**\\ "
+"が何かを、必ずしも知る必要はないことに注意してください（建物に当たる日光の量かもしれませんし、エアコンの設定かもしれません）。分かっているのは、これらの温度の測定値が、温度の上下の動きを引き起こす背後の現象を反映しているということだけです。測定値は潜在変数と\\"
+" **相関**\\ しています。"
+
+#: latent-variable-modelling/what-is-a-latent-variable.rst
+msgid ""
+"Notice also the sharp spike recorded at the back-left corner of the room could be due to an error "
+"in the temperature sensor. And the front part of the room showed a dip, maybe because the door was"
+" left open for an extended period; but not long enough to affect the other temperature readings.  "
+"These two events go against the general trend of the data, so we expect these periods of time to "
+"*stand out* in some way, so that we can detect them."
+msgstr ""
+"また、部屋の左奥の隅で記録された鋭いスパイクは、温度センサーの異常によるものかもしれないことにも注意してください。部屋の前方では温度が一時的に下がりましたが、これはドアが長い間開いたままになっていたためかもしれません。ただし、ほかの温度の読みに影響するほど長い時間ではありませんでした。この二つの出来事は、データの全体的な傾向に反しています。そのため、これらの期間は何らかの形で\\"
+" **目立つ**\\ はずで、それによって検出できると期待されます。"
+
+#: latent-variable-modelling/what-is-a-latent-variable.rst
+msgid "**Mathematically**"
+msgstr "**数学的な見方**"
+
+#: latent-variable-modelling/what-is-a-latent-variable.rst
+msgid ""
+"If we wanted to summarize the events taking place in the room we might just use the average of the"
+" recorded temperatures. Let's call this new, average variable :math:`t_1`, which summarizes the "
+"other four original temperature measurements :math:`x_1, x_2, x_3` and :math:`x_4`."
+msgstr ""
+"部屋の中で起きていることを要約したければ、記録された温度の平均を使うだけでもよいでしょう。この平均という新しい変数を :math:`t_1` "
+"と呼ぶことにします。これは、ほかの四つの元の温度の測定値 :math:`x_1, x_2, x_3` と :math:`x_4` を要約したものです。"
+
+#: latent-variable-modelling/what-is-a-latent-variable.rst
+msgid ""
+"and suitable values for each of the weights are :math:`p_{1,1} = p_{2,1} = p_{3,1} = p_{4,1} = "
+"1/4`."
+msgstr "それぞれの重みの適切な値は、\\ :math:`p_{1,1} = p_{2,1} = p_{3,1} = p_{4,1} = 1/4` です。"
+
+#: latent-variable-modelling/what-is-a-latent-variable.rst
+msgid ""
+"Mathematically the correct way to say this is that :math:`t_1` is a :index:`linear combination "
+"<single: linear combination>` of the raw measurements (:math:`x_1, x_2, x_3` and :math:`x_4`) "
+"given by the weights (:math:`p_{1,1}, p_{2,1}, p_{3,1}, p_{4,1}`)."
+msgstr ""
+"数学的に正しい言い方をすると、\\ :math:`t_1` は、重み（\\ :math:`p_{1,1}, p_{2,1}, p_{3,1}, p_{4,1}`\\ ）による、生の測定値（\\ "
+":math:`x_1, x_2, x_3` と :math:`x_4`\\ ）の\\ :index:`線形結合 <single: linear combination>`\\ です。"
+
+#: latent-variable-modelling/what-is-a-latent-variable.rst
+msgid "**Geometrically**"
+msgstr "**幾何学的な見方**"
+
+#: latent-variable-modelling/what-is-a-latent-variable.rst
+msgid ""
+"We can visualize the data from this system in several ways, but we will simply show a 3-D "
+"representation of the first 3 temperatures: :math:`x_1, x_2, x_3`."
+msgstr "この系のデータはいくつかの方法で可視化できますが、ここでは最初の 3 つの温度 :math:`x_1, x_2, x_3` を 3 次元で表したものだけを示します。"
+
+#: latent-variable-modelling/what-is-a-latent-variable.rst
+msgid ""
+"Three views, from three angles, of the same three-dimensional scatter plot of the temperatures x1,"
+" x2 and x3. The points lie close to a diagonal line through the cube, and a few points lie away "
+"from that line."
+msgstr "温度 x1、x2、x3 の同じ三次元散布図を、三つの角度から見た三つの図。点は立方体を貫く対角線の近くに並び、いくつかの点はその線から離れています。"
+
+#: latent-variable-modelling/what-is-a-latent-variable.rst
+msgid ""
+"The 3 plots show the same set of data, just from different points of view. Each observation is a "
+"single dot, the location of which is determined by the recorded values of temperature, :math:`x_1,"
+" x_2` and :math:`x_3`. We will use this representation in the next section again."
+msgstr ""
+"この 3 つの図は同じデータを示していて、見る角度が違うだけです。それぞれの観測は一つの点で、その位置は、記録された温度の値 :math:`x_1, x_2` と :math:`x_3` "
+"によって決まります。この表し方は、次の節でも使います。"
+
+#: latent-variable-modelling/what-is-a-latent-variable.rst
+msgid ""
+"Note how correlated the data appear: forming a diagonal line across the cube's interior, with a "
+"few outliers (described above) that don't obey this trend."
+msgstr "データがどれほど強く相関しているように見えるかに注目してください。立方体の内部を横切る対角線を形作り、いくつかの外れ値（先ほど説明したもの）だけがこの傾向に従っていません。"
+
+#: latent-variable-modelling/what-is-a-latent-variable.rst
+msgid "The main points from this section are:"
+msgstr "この節の要点は次のとおりです。"
+
+#: latent-variable-modelling/what-is-a-latent-variable.rst
+msgid ""
+"Latent variables capture, in some way, an underlying phenomenon in the system being investigated."
+msgstr "潜在変数は、調べている系の背後にある現象を、何らかの形で捉えます。"
+
+#: latent-variable-modelling/what-is-a-latent-variable.rst
+msgid ""
+"After calculating the latent variables in a system, we can use these fewer number of variables, "
+"instead of the :math:`K` columns of raw data. This is because the actual measurements are "
+"*correlated* with the latent variable."
+msgstr "系の潜在変数を計算すれば、生データの :math:`K` 列の代わりに、それより少ない数のこれらの変数を使うことができます。実際の測定値が潜在変数と\\ **相関**\\ しているからです。"
+
+#: latent-variable-modelling/what-is-a-latent-variable.rst
+msgid ""
+"The examples given so far showed what a single latent variable is. In practice we usually obtain "
+"several latent variables for a data array. At this stage you likely have more questions, such as "
+"\"*how many latent variables are there in a matrix*\" and \"*how are the values in* |P| "
+"*chosen*\", and \"*how do we know these latent variables are a good summary of the original "
+"data*\"?"
+msgstr ""
+"ここまでの例では、一つの潜在変数とは何かを示しました。実際には、一つのデータ配列から、通常は複数の潜在変数が得られます。この段階では、さらに疑問が湧いていることでしょう。たとえば、「一つの行列には潜在変数がいくつあるのか」、「\\"
+" |P| の値はどのように選ばれるのか」、「これらの潜在変数が元のデータの良い要約であることは、どうすれば分かるのか」といった疑問です。"
+
+#: latent-variable-modelling/what-is-a-latent-variable.rst
+msgid ""
+"We address these issues more formally in the next section on :ref:`principal component analysis "
+"<SECTION_PCA>`."
+msgstr "これらの問題は、次の\\ :ref:`主成分分析 <SECTION_PCA>`\\ の節で、より正式に扱います。"

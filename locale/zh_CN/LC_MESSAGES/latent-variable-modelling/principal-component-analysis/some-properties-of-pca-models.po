@@ -1,0 +1,166 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: latent-variable-modelling/principal-component-analysis/some-properties-of-pca-models.rst
+msgid "Some properties of PCA models"
+msgstr "PCA 模型的一些性质"
+
+#: latent-variable-modelling/principal-component-analysis/some-properties-of-pca-models.rst
+msgid ""
+"We summarize various properties of the PCA model, most have been described in the previous "
+"sections. Some are only of theoretical interest, but others are more practical."
+msgstr "这里总结 PCA 模型的各种性质，其中大多数已在前面各节中介绍过。有些性质只有理论意义，另一些则更实用。"
+
+#: latent-variable-modelling/principal-component-analysis/some-properties-of-pca-models.rst
+msgid ""
+"The model is defined by the direction vectors, or loadings vectors, called :math:`\\mathbf{p}_1, "
+"\\mathbf{p}_2, \\ldots, \\mathbf{p}_A`; each are a :math:`K \\times 1` vector, and can be "
+"collected into a single matrix, :math:`\\mathbf{P}`, a :math:`K \\times A` loadings matrix."
+msgstr ""
+"模型由方向向量（即载荷向量）\\ :math:`\\mathbf{p}_1, \\mathbf{p}_2, \\ldots, \\mathbf{p}_A` 定义；每一个都是 :math:`K "
+"\\times 1` 向量，它们可以合并成单独一个矩阵 :math:`\\mathbf{P}`\\ ，即 :math:`K \\times A` 载荷矩阵。"
+
+#: latent-variable-modelling/principal-component-analysis/some-properties-of-pca-models.rst
+msgid ""
+"These vectors form a line for one component, a plane for 2 components, and a hyperplane for 3 or "
+"more components. This line, plane or hyperplane define the latent variable model."
+msgstr "这些向量在只有一个成分时构成一条直线，有 2 个成分时构成一个平面，有 3 个或更多成分时构成一个超平面。这条直线、这个平面或超平面定义了潜变量模型。"
+
+#: latent-variable-modelling/principal-component-analysis/some-properties-of-pca-models.rst
+msgid ""
+"An equivalent interpretation of the model plane is that these direction vectors are oriented in "
+"such a way that the scores have maximal variance for that component. No other directions of the "
+"loading vector (i.e. no other hyperplane) will give a greater variance."
+msgstr "对模型平面的一种等价解释是：这些方向向量的取向，使得该成分的得分具有最大方差。载荷向量的任何其他方向（即任何其他超平面）都不会给出更大的方差。"
+
+#: latent-variable-modelling/principal-component-analysis/some-properties-of-pca-models.rst
+msgid ""
+"This plane is calculated with respect to a given data set, |X|, an :math:`N \\times K` matrix, so "
+"that the direction vectors best-fit the data. We can say then that with one component, the best "
+"estimate of the original matrix |X| is:"
+msgstr ""
+"这个平面是针对给定的数据集 |X|\\ （一个 :math:`N \\times K` 矩阵）计算的，使方向向量与数据达到最佳拟合。因此可以说，用一个成分时，原始矩阵 |X| 的最佳估计值为："
+
+#: latent-variable-modelling/principal-component-analysis/some-properties-of-pca-models.rst
+msgid ""
+"where :math:`\\mathbf{E}_1` is the residual matrix after fitting one component. The estimate for "
+"|X| will have smaller residuals if we fit a second component:"
+msgstr "其中 :math:`\\mathbf{E}_1` 是拟合一个成分之后的残差矩阵。如果再拟合第二个成分，\\ |X| 的估计值的残差会更小："
+
+#: latent-variable-modelling/principal-component-analysis/some-properties-of-pca-models.rst
+msgid "In general we can illustrate this:"
+msgstr "一般情形可以这样表示："
+
+#: latent-variable-modelling/principal-component-analysis/some-properties-of-pca-models.rst
+msgid ""
+"The matrix X drawn as a sum: a tall score vector t1 with a wide loading vector p1, plus t2 with "
+"p2, plus further terms, plus a residual matrix E of the same size as X."
+msgstr "把矩阵 X 画成一个和：高而窄的得分向量 t1 与宽而扁的载荷向量 p1 相乘，加上 t2 与 p2 相乘，再加上其他各项，最后加上与 X 大小相同的残差矩阵 E。"
+
+#: latent-variable-modelling/principal-component-analysis/some-properties-of-pca-models.rst
+msgid ""
+"The loadings vectors are of unit length: :math:`\\| \\mathbf{p}_a \\| = \\sqrt{\\mathbf{p}'_a "
+"\\mathbf{p}_a} = 1.0`"
+msgstr "载荷向量具有单位长度：\\ :math:`\\| \\mathbf{p}_a \\| = \\sqrt{\\mathbf{p}'_a \\mathbf{p}_a} = 1.0`"
+
+#: latent-variable-modelling/principal-component-analysis/some-properties-of-pca-models.rst
+msgid ""
+"The loading vectors are independent or orthogonal to one another: :math:`\\mathbf{p}'_i "
+"\\mathbf{p}_j  = 0.0` for :math:`i \\neq j`; in other words :math:`\\mathbf{p}_i \\perp "
+"\\mathbf{p}_j`."
+msgstr ""
+"各载荷向量彼此独立，即正交：对于 :math:`i \\neq j`\\ ，\\ :math:`\\mathbf{p}'_i \\mathbf{p}_j  = 0.0`\\ ；换句话说，\\ "
+":math:`\\mathbf{p}_i \\perp \\mathbf{p}_j`\\ 。"
+
+#: latent-variable-modelling/principal-component-analysis/some-properties-of-pca-models.rst
+msgid ""
+"Orthonormal matrices have the property that :math:`\\mathbf{P}'\\mathbf{P} = \\mathbf{I}_A`, an "
+"identity matrix of size :math:`A \\times A`."
+msgstr "标准正交矩阵具有这样的性质：\\ :math:`\\mathbf{P}'\\mathbf{P} = \\mathbf{I}_A`\\ ，即大小为 :math:`A \\times A` 的单位矩阵。"
+
+#: latent-variable-modelling/principal-component-analysis/some-properties-of-pca-models.rst
+msgid ""
+"These last 3 properties imply that :math:`\\mathbf{P}` is an orthonormal matrix. From matrix "
+"algebra and geometry you will recall that when all :math:`K` components are kept, |P| is a rigid "
+"rotation matrix (possibly with a reflection): we are rotating our real-world data in |X| to a new "
+"set of values, the scores, and distances and angles between observations are preserved. With "
+":math:`A < K` the data are first projected onto the model plane and then rotated. Practically, "
+"this means that by looking at our data in the score space, points which are close together in the "
+"original :math:`K` variables will be close to each other in the scores, :math:`\\mathbf{T}`, now "
+"reduced to :math:`A` variables. The converse does not hold: points that are close in the scores "
+"can differ in their distance off the plane, which is what the SPE measures."
+msgstr ""
+"最后这 3 个性质意味着 :math:`\\mathbf{P}` 是一个标准正交矩阵。请回想矩阵代数和几何学的知识：当保留全部 :math:`K` 个成分时，\\ |P| "
+"是一个刚性旋转矩阵（可能还带有反射），也就是说，我们把 |X| 中的现实世界数据旋转为一组新的值，即得分，而观测之间的距离和角度保持不变。当 :math:`A < K` "
+"时，数据先被投影到模型平面上，然后再旋转。实际上，这意味着在得分空间中查看数据时，在原来 :math:`K` 个变量中靠近的点，在得分 :math:`\\mathbf{T}`\\ （现已缩减为 "
+":math:`A` 个变量）中也会彼此靠近。反过来则不成立：得分相近的点，它们到平面的距离可能不同，而这正是 SPE 所度量的。"
+
+#: latent-variable-modelling/principal-component-analysis/some-properties-of-pca-models.rst
+msgid ""
+"The variance of the :math:`\\mathbf{t}_1` vector is at least as large as the variance of the "
+":math:`\\mathbf{t}_2` vector. This is because we intentionally find the components in this manner."
+" In our notation: :math:`s_1 \\geq s_2 \\geq \\ldots \\geq s_A`, where :math:`s_a` is the standard"
+" deviation of the :math:`a^\\text{th}` score."
+msgstr ""
+"向量 :math:`\\mathbf{t}_1` 的方差至少与向量 :math:`\\mathbf{t}_2` 的方差一样大。这是因为我们有意以这种方式求各个成分。用我们的记号表示：\\ "
+":math:`s_1 \\geq s_2 \\geq \\ldots \\geq s_A`\\ ，其中 :math:`s_a` 是第 :math:`a^\\text{th}` 个得分的标准差。"
+
+#: latent-variable-modelling/principal-component-analysis/some-properties-of-pca-models.rst
+msgid ""
+"The maximum number of components that can be extracted is the smaller of :math:`N-1` or :math:`K` "
+"for mean-centered data; but usually we will extract only :math:`A \\ll K` number of components. If"
+" we do extract all components, :math:`A^* = \\min(N-1, K)`, then our loadings matrix, |P|, merely "
+"rotates our original coordinate system to a new system without error."
+msgstr ""
+"对于经过均值中心化的数据，最多可以提取的成分个数是 :math:`N-1` 与 :math:`K` 中较小的一个；但通常我们只提取 :math:`A \\ll K` "
+"个成分。如果确实提取了全部成分，即 :math:`A^* = \\min(N-1, K)`\\ ，那么载荷矩阵 |P| 只是把原来的坐标系旋转到一个新的坐标系，没有误差。"
+
+#: latent-variable-modelling/principal-component-analysis/some-properties-of-pca-models.rst
+msgid ""
+"The eigenvalue decomposition of :math:`\\mathbf{X}'\\mathbf{X}` gives the loadings, |P|, as the "
+"eigenvectors, and the eigenvalue for each eigenvector is the sum of squares of the score vector, "
+":math:`\\mathbf{t}'_a \\mathbf{t}_a = (N-1) s_a^2`, where :math:`s_a^2` is the variance of that "
+"score."
+msgstr ""
+"对 :math:`\\mathbf{X}'\\mathbf{X}` 进行特征值分解，得到的特征向量就是载荷 |P|\\ ；每个特征向量对应的特征值是得分向量的平方和，即 "
+":math:`\\mathbf{t}'_a \\mathbf{t}_a = (N-1) s_a^2`\\ ，其中 :math:`s_a^2` 是该得分的方差。"
+
+#: latent-variable-modelling/principal-component-analysis/some-properties-of-pca-models.rst
+msgid ""
+"The singular value decomposition of |X| is given by :math:`\\mathbf{X} = \\mathbf{U \\Sigma V}'`, "
+"so :math:`\\mathbf{V}' = \\mathbf{P}'` and :math:`\\mathbf{U\\Sigma} = \\mathbf{T}`, showing the "
+"equivalence between PCA and this method."
+msgstr ""
+"|X| 的奇异值分解为 :math:`\\mathbf{X} = \\mathbf{U \\Sigma V}'`\\ ，因此 :math:`\\mathbf{V}' = \\mathbf{P}'`"
+" 且 :math:`\\mathbf{U\\Sigma} = \\mathbf{T}`\\ ，这说明 PCA 与这种方法是等价的。"
+
+#: latent-variable-modelling/principal-component-analysis/some-properties-of-pca-models.rst
+msgid ""
+"If the columns of |X| are mean-centered and there are no missing values, then the mean of each "
+"score vector is 0.0, which allows us to calculate the variance of each score simply from "
+":math:`\\mathbf{t}'_a \\mathbf{t}_a / (N-1)`."
+msgstr ""
+"如果 |X| 的各列经过均值中心化，并且没有缺失值，那么每个得分向量的平均值为 0.0，这样就可以直接用 :math:`\\mathbf{t}'_a \\mathbf{t}_a / (N-1)` "
+"计算每个得分的方差。"
+
+#: latent-variable-modelling/principal-component-analysis/some-properties-of-pca-models.rst
+msgid ""
+"Notice that some score values are positive and others negative. Each loading direction, "
+":math:`\\mathbf{p}_a`, must point in the direction that best explains the data; but this direction"
+" is not unique, since :math:`-\\mathbf{p}_a` also meets this criterion. If we did select "
+":math:`-\\mathbf{p}_a` as the direction, then the scores would just be :math:`-\\mathbf{t}_a` "
+"instead. This does not matter too much, because :math:`(-\\mathbf{t}_a)(-\\mathbf{p}'_a) = "
+"\\mathbf{t}_a \\mathbf{p}'_a`, which is used to calculate the predicted |X| and the residuals. But"
+" this phenomenon can lead to a confusing situation for newcomers when different computer packages "
+"give different-looking loading plots and score plots for the same data set."
+msgstr ""
+"请注意，有些得分值为正，另一些为负。每个载荷方向 :math:`\\mathbf{p}_a` 都必须指向最能解释数据的方向；但这个方向并不唯一，因为 :math:`-\\mathbf{p}_a` "
+"也满足这一准则。如果选择 :math:`-\\mathbf{p}_a` 作为方向，那么得分就变成 :math:`-\\mathbf{t}_a`\\ 。这没有太大关系，因为 "
+":math:`(-\\mathbf{t}_a)(-\\mathbf{p}'_a) = \\mathbf{t}_a \\mathbf{p}'_a`\\ ，而计算 |X| "
+"的预测值和残差时用的正是它。但是，当不同的软件包对同一个数据集给出看起来不同的载荷图和得分图时，这种现象可能会让初学者感到困惑。"

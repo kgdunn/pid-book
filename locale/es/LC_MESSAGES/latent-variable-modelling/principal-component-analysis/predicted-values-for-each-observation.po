@@ -1,0 +1,128 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: latent-variable-modelling/principal-component-analysis/predicted-values-for-each-observation.rst
+msgid "Predicted values for each observation"
+msgstr "Valores predichos para cada observación"
+
+#: latent-variable-modelling/principal-component-analysis/predicted-values-for-each-observation.rst
+msgid ""
+"An interesting aspect of a PCA model is that it provides an estimate of each observation in the "
+"data set. Recall the latent variable model was oriented to create the best-fit plane to the data. "
+"This plane was oriented to minimize the errors, which implies the best estimate of each "
+"observation is its *perpendicular projection* onto the model plane."
+msgstr ""
+"Un aspecto interesante de un modelo PCA es que proporciona una estimación de cada observación del "
+"conjunto de datos. Recuerde que el modelo de variables latentes se orientó para crear el plano de "
+"mejor ajuste a los datos. Este plano se orientó para minimizar los errores, lo que implica que la "
+"mejor estimación de cada observación es su *proyección perpendicular* sobre el plano del modelo."
+
+#: latent-variable-modelling/principal-component-analysis/predicted-values-for-each-observation.rst
+msgid ""
+"Referring to the illustration and assume we have a PCA model with a single component, the best "
+"estimate of observation :math:`\\mathbf{x}_i` is the point along the direction vector, |p1|, where"
+" the original observation is projected. Recall that the distance along that direction vector was "
+":math:`t_{i,1}`, but the actual point along |p1| is a vector, and it is our best estimate of the "
+"original observation. We will call that estimate :math:`\\widehat{\\mathbf{x}}_{i,1}`, indicating "
+"that it is an estimate of :math:`\\mathbf{x}_i` using one component; the second subscript counts "
+"the components used."
+msgstr ""
+"Observe la ilustración y suponga que tenemos un modelo PCA con un solo componente: la mejor "
+"estimación de la observación :math:`\\mathbf{x}_i` es el punto, a lo largo del vector de dirección"
+" |p1|, donde se proyecta la observación original. Recuerde que la distancia a lo largo de ese "
+"vector de dirección era :math:`t_{i,1}`, pero el punto sobre |p1| es en realidad un vector, y es "
+"nuestra mejor estimación de la observación original. Llamaremos a esa estimación "
+":math:`\\widehat{\\mathbf{x}}_{i,1}`, lo que indica que es una estimación de :math:`\\mathbf{x}_i`"
+" con un componente; el segundo subíndice cuenta los componentes usados."
+
+#: latent-variable-modelling/principal-component-analysis/predicted-values-for-each-observation.rst
+msgid ""
+"A right-angled triangle formed by three vectors: the observation x_i; its prediction x-hat_i,1, "
+"which lies along the direction vector p1; and the residual e_i,1, which joins the prediction to "
+"x_i at a right angle to p1. The score t_i,1 is the distance along p1 from the origin to the "
+"prediction."
+msgstr ""
+"Un triángulo rectángulo formado por tres vectores: la observación x_i; su predicción x-hat_i,1, "
+"que está sobre el vector de dirección p1; y el residuo e_i,1, que une la predicción con x_i en "
+"ángulo recto con p1. La puntuación t_i,1 es la distancia a lo largo de p1 desde el origen hasta la"
+" predicción."
+
+#: latent-variable-modelling/principal-component-analysis/predicted-values-for-each-observation.rst
+msgid ""
+"Since :math:`\\widehat{\\mathbf{x}}_{i,1}` is a vector, we can write it as the product of a "
+"magnitude value and a direction vector. The magnitude of :math:`\\widehat{\\mathbf{x}}_{i,1}` is "
+":math:`|t_{i,1}|`, and the sign of :math:`t_{i,1}` says whether it points along |p1|, which is a "
+"unit vector, or against it, so mathematically we can write:"
+msgstr ""
+"Como :math:`\\widehat{\\mathbf{x}}_{i,1}` es un vector, podemos escribirlo como el producto de una"
+" magnitud y un vector de dirección. La magnitud de :math:`\\widehat{\\mathbf{x}}_{i,1}` es "
+":math:`|t_{i,1}|`, y el signo de :math:`t_{i,1}` dice si apunta en el sentido de |p1|, que es un "
+"vector unitario, o en el sentido contrario, así que matemáticamente podemos escribir:"
+
+#: latent-variable-modelling/principal-component-analysis/predicted-values-for-each-observation.rst
+msgid ""
+"This is the best prediction of the original observation using one component. If we added a second "
+"component to our model, then our estimate improves:"
+msgstr ""
+"Esta es la mejor predicción de la observación original con un componente. Si añadimos un segundo "
+"componente al modelo, la estimación mejora:"
+
+#: latent-variable-modelling/principal-component-analysis/predicted-values-for-each-observation.rst
+msgid "With multiple components, we write:"
+msgstr "Con varios componentes, escribimos:"
+
+#: latent-variable-modelling/principal-component-analysis/predicted-values-for-each-observation.rst
+msgid ""
+"This is interesting: :math:`\\widehat{\\mathbf{x}}_{i,A}` is a prediction of every variable in the"
+" :math:`i^\\text{th}` observation. We only require the score values for that :math:`i^\\text{th}` "
+"observation in order to get this prediction. We multiply the scores :math:`\\mathbf{t}_i` by the "
+"direction vectors in matrix |P| to get the prediction."
+msgstr ""
+"Esto es interesante: :math:`\\widehat{\\mathbf{x}}_{i,A}` es una predicción de todas las variables"
+" de la observación :math:`i^\\text{th}`. Para obtener esta predicción solo necesitamos las "
+"puntuaciones (*scores*) de esa observación :math:`i^\\text{th}`. Multiplicamos las puntuaciones "
+":math:`\\mathbf{t}_i` por los vectores de dirección de la matriz |P| para obtener la predicción."
+
+#: latent-variable-modelling/principal-component-analysis/predicted-values-for-each-observation.rst
+msgid "The preceding equation can be written in a way that handles the entire matrix |X|:"
+msgstr "La ecuación anterior se puede escribir de una forma que abarca toda la matriz |X|:"
+
+#: latent-variable-modelling/principal-component-analysis/predicted-values-for-each-observation.rst
+msgid ""
+"Once we have the predicted value for an observation, we are also interested in the residual vector"
+" between the actual and predicted observation:"
+msgstr ""
+"Una vez que tenemos el valor predicho de una observación, también nos interesa el vector de "
+"residuos entre la observación real y la predicha:"
+
+#: latent-variable-modelling/principal-component-analysis/predicted-values-for-each-observation.rst
+msgid ""
+"The residual *length* or *distance* is the sum of squares of this residual, then we take the "
+"square root to form a distance. Technically the :index:`squared prediction error <single: squared "
+"prediction error (SPE)>` (SPE) is just the sum of squares for each observation, but often we refer"
+" to the square root of this quantity as the SPE as well. This book uses the square root, as does "
+"``spe_`` in ``process_improve``. Some software packages divide this distance by a scaling value; "
+"you will see this referred to as the :index:`DModX <single: DModX>`, distance to the model plane "
+"for |X|."
+msgstr ""
+"La *longitud* o *distancia* residual se obtiene con la suma de los cuadrados de este residuo; "
+"después se toma la raíz cuadrada para formar una distancia. Técnicamente, el :index:`error de "
+"predicción al cuadrado <single: squared prediction error (SPE)>` (SPE) es solo la suma de "
+"cuadrados de cada observación, pero a menudo también llamamos SPE a la raíz cuadrada de esta "
+"cantidad. Este libro usa la raíz cuadrada, igual que ``spe_`` en ``process_improve``. Algunos "
+"paquetes de software dividen esta distancia entre un valor de escala; lo verá con el nombre de "
+":index:`DModX <single: DModX>`, la distancia al plano del modelo para |X|."
+
+#: latent-variable-modelling/principal-component-analysis/predicted-values-for-each-observation.rst
+msgid ""
+"where :math:`\\mathbf{e}_{i,A}` is the residual vector of the :math:`i^\\text{th}` observation "
+"using :math:`A` components."
+msgstr ""
+"donde :math:`\\mathbf{e}_{i,A}` es el vector de residuos de la observación :math:`i^\\text{th}` "
+"con :math:`A` componentes."

@@ -1,0 +1,57 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: latent-variable-modelling/projection-to-latent-structures/index.rst
+msgid "Introduction to Projection to Latent Structures (PLS)"
+msgstr "潜结构投影（PLS）简介"
+
+#: latent-variable-modelling/projection-to-latent-structures/index.rst
+msgid ""
+"Projection to Latent Structures (PLS), also widely known as partial least squares, is the first "
+"step we will take to extending latent variable methods to using more than one block of data. In "
+"the PLS method we divide our variables (columns) into two blocks: called |X| and |Y|."
+msgstr "潜结构投影（PLS）也广泛称为偏最小二乘，是我们把潜变量方法扩展到使用多个数据块的第一步。在 PLS 方法中，我们把变量（列）分为两个数据块，称为 |X| 和 |Y|\\ 。"
+
+#: latent-variable-modelling/projection-to-latent-structures/index.rst
+msgid ""
+"To choose which variables go in each block, you may use the rule of thumb that says |X| takes the "
+"variables which are always available when using the model, while |Y| takes the variables that are "
+"*not always available*. Both |X| and |Y| must be available when building the model, but later, "
+"when using the model, only |X| is required. As you can guess, one of the major uses of PLS is for "
+"predicting variables in |Y| using variables in |X|, but this is not its only purpose as a model. "
+"It is a very good model for process understanding and troubleshooting."
+msgstr ""
+"选择哪些变量放入哪个数据块时，可以使用这样的经验法则：使用模型时总能得到的变量放入 |X|\\ ，\\ **并非总能得到**\\ 的变量放入 |Y|\\ 。建立模型时，\\ |X| 和 |Y| "
+"都必须是已有的；但以后使用模型时，只需要 |X|\\ 。您可以猜到，PLS 的主要用途之一是用 |X| 中的变量预测 |Y| "
+"中的变量，但这并不是这种模型的唯一用途。它也是用于过程理解和故障排查的一种很好的模型。"
+
+#: latent-variable-modelling/projection-to-latent-structures/index.rst
+msgid ""
+"PLS can be used for process monitoring and for optimizing the performance of a process. It is also"
+" widely used for new product development, or for improving existing products. In all these cases "
+"the |Y| block most often contains the outcome, or quality properties."
+msgstr "PLS 可以用于过程监控，也可以用于优化过程的性能。它还广泛用于新产品开发，以及改进现有产品。在所有这些情形中，\\ |Y| 数据块通常包含响应，即质量性质。"
+
+#: latent-variable-modelling/projection-to-latent-structures/index.rst
+msgid ""
+"However, PLS is most commonly used for prediction. And this is also a good way to introduce PLS. "
+"In (chemical) engineering processes we use it to develop software sensors (also known as "
+"inferential sensors) that predict time-consuming lab measurement in real-time, using the on-line "
+"data from our processes. In laboratories we use spectral data (e.g. NIR spectra) to predict the "
+"composition of a liquid; this is known as the :index:`calibration problem <single: multivariate "
+"calibration>`; once calibrated with samples of known composition we can predict the composition of"
+" future samples."
+msgstr ""
+"不过，PLS 最常用于预测，从预测入手也是介绍 PLS 的一个好方法。在（化学）工程过程中，我们用它来开发软测量（\\ *software sensor*\\ "
+"，也称为推断传感器），利用过程的在线数据，实时预测费时的实验室测量值。在实验室中，我们用光谱数据（例如 NIR 光谱）预测液体的组成；这称为\\ :index:`校准问题 <single: "
+"multivariate calibration>`\\ ：用组成已知的样品进行校准之后，就可以预测以后样品的组成。"
+
+#: latent-variable-modelling/projection-to-latent-structures/index.rst
+msgid "But why use the PLS method at all?"
+msgstr "但是，究竟为什么要使用 PLS 方法呢？"

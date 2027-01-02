@@ -1,0 +1,147 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: latent-variable-modelling/projection-to-latent-structures/advantages-of-projection-to-latent-structures.rst
+msgid "Advantages of the projection to latent structures (PLS) method"
+msgstr "潜在構造への射影（PLS）の利点"
+
+#: latent-variable-modelling/projection-to-latent-structures/advantages-of-projection-to-latent-structures.rst
+msgid ""
+"So for predictive uses, a PLS model is very similar to :ref:`principal component regression "
+"<LVM_PCR>` (PCR) models. And PCR models were a big improvement over using multiple linear "
+"regression (MLR). In brief, :ref:`PCR was shown to have these advantages "
+"<PCR_advantages_over_MLR>`:"
+msgstr ""
+"予測に使う場合、PLS モデルは\\ :ref:`主成分回帰 <LVM_PCR>`\\ （PCR）のモデルとよく似ています。そして PCR "
+"のモデルは、重回帰（MLR）を大きく改善したものでした。簡単にまとめると、\\ :ref:`PCR には次の利点があることを示しました <PCR_advantages_over_MLR>`\\ 。"
+
+#: latent-variable-modelling/projection-to-latent-structures/advantages-of-projection-to-latent-structures.rst
+msgid ""
+"It handles the correlation among variables in |X| by building a PCA model first, then using those "
+"orthogonal scores, |T|, instead of |X| in an ordinary multiple linear regression. This prevents us"
+" from having to resort to variable selection."
+msgstr ""
+"|X| の変数どうしの相関を、最初に PCA モデルを構築し、次に通常の重回帰で |X| の代わりに直交するスコア |T| を使うことで扱います。これにより、変数選択に頼らずに済みます。"
+
+#: latent-variable-modelling/projection-to-latent-structures/advantages-of-projection-to-latent-structures.rst
+msgid "It extracts these scores |T| even if there are missing values in |X|."
+msgstr "|X| に欠測値があっても、これらのスコア |T| を抽出できます。"
+
+#: latent-variable-modelling/projection-to-latent-structures/advantages-of-projection-to-latent-structures.rst
+msgid ""
+"We reduce, but don't remove, the severity of the assumption in MLR that the predictors, |T| in "
+"this case, are noise-free. This is because the PCA scores are less noisy than the raw data |X|."
+msgstr ""
+"MLR には、予測変数（この場合は |T|\\ ）にノイズがないという仮定があります。PCR はこの仮定をなくすわけではありませんが、その深刻さを減らします。PCA のスコアは、生データ |X| "
+"よりノイズが少ないからです。"
+
+#: latent-variable-modelling/projection-to-latent-structures/advantages-of-projection-to-latent-structures.rst
+msgid ""
+"With MLR we require that :math:`N > K` (number of observations is greater than the number of "
+"variables), but with PCR this is reduced to :math:`N > A`, and since :math:`A \\ll K` this "
+"requirement is often true, especially for spectral data sets."
+msgstr ""
+"MLR では :math:`N > K`\\ （観測の数が変数の数より多いこと）が必要ですが、PCR ではこれが :math:`N > A` に緩和されます。\\ :math:`A \\ll K`"
+" なので、この条件は満たされることが多く、特にスペクトルのデータセットではそうです。"
+
+#: latent-variable-modelling/projection-to-latent-structures/advantages-of-projection-to-latent-structures.rst
+msgid ""
+"We get the great benefit of a consistency check on the raw data, using SPE and |T2| from PCA, "
+"before moving to the second prediction step."
+msgstr "第二段階の予測に進む前に、PCA の SPE と |T2| を使って生データの整合性を確認できるという、大きな利点があります。"
+
+#: latent-variable-modelling/projection-to-latent-structures/advantages-of-projection-to-latent-structures.rst
+msgid "An important point is that PCR is a two-step process:"
+msgstr "重要な点は、PCR が二段階の過程であることです。"
+
+#: latent-variable-modelling/projection-to-latent-structures/advantages-of-projection-to-latent-structures.rst
+msgid ""
+"Two block diagrams. Multiple linear regression: the N by K matrix X leads, by MLR, to the N by 1 "
+"vector y. Principal component regression: X leads, by PCA, to the N by A score matrix T, which "
+"leads, by MLR, to y."
+msgstr ""
+"二つのブロック図。重回帰：N 行 K 列の行列 X から、MLR によって N 行 1 列のベクトル y が得られる。主成分回帰：X から PCA によって N 行 A 列のスコア行列 T "
+"が得られ、T から MLR によって y が得られる。"
+
+#: latent-variable-modelling/projection-to-latent-structures/advantages-of-projection-to-latent-structures.rst
+msgid ""
+"In other words, we replace the :math:`N \\times K` matrix of raw data with a smaller :math:`N "
+"\\times A` matrix of data that summarizes the original |X| matrix. Then we relate these scores to "
+"the |y| variable. Mathematically it is a two-step process:"
+msgstr ""
+"言い換えると、\\ :math:`N \\times K` の生データの行列を、元の行列 |X| を要約する、より小さな :math:`N \\times A` "
+"のデータの行列に置き換えます。次に、これらのスコアを |y| 変数に関係付けます。数学的には、次の二段階の過程です。"
+
+#: latent-variable-modelling/projection-to-latent-structures/advantages-of-projection-to-latent-structures.rst
+msgid "The PLS model goes a bit further and introduces some additional advantages over PCR:"
+msgstr "PLS モデルはさらに一歩進んでおり、PCR に比べて次のような利点が加わります。"
+
+#: latent-variable-modelling/projection-to-latent-structures/advantages-of-projection-to-latent-structures.rst
+msgid ""
+"A single PLS model can be built for multiple, correlated |Y| variables. The PLS model uses all the"
+" |Y|-variables, and the correlation among them, to find its components; in PCR the components are "
+"found from |X| alone, and only the regression on the scores is repeated for each column in |Y|."
+msgstr ""
+"相関のある複数の |Y| 変数に対して、一つの PLS モデルを構築できます。PLS モデルは、すべての |Y| 変数とそれらの間の相関を使って成分を求めます。PCR では、成分は |X| "
+"だけから求め、\\ |Y| の各列について繰り返すのは、スコアに対する回帰だけです。"
+
+#: latent-variable-modelling/projection-to-latent-structures/advantages-of-projection-to-latent-structures.rst
+msgid ""
+"Like PCR, the PLS model assumes that there is error in |X|; it also models |Y| with a residual of "
+"its own."
+msgstr "PCR と同じように、PLS モデルは |X| に誤差があると仮定します。さらに |Y| もモデル化し、それにも独自の残差があります。"
+
+#: latent-variable-modelling/projection-to-latent-structures/advantages-of-projection-to-latent-structures.rst
+msgid ""
+"PLS is more efficient than PCR in two ways: with PCR, one or more of the score columns in |T| may "
+"only have a small correlation with |Y|, so these scores are needlessly calculated. Or as is more "
+"common, we have to extract many PCA components, going beyond the level of what would normally be "
+"calculated (essentially over fitting the PCA model), in order to capture sufficient predictive "
+"columns in |T|. This augments the size of the PCR model, and makes interpretation harder, which is"
+" already strained by the two-step modelling required for PCR."
+msgstr ""
+"PLS は、二つの点で PCR より効率的です。PCR では、\\ |T| のスコアの列の一つ以上が |Y| "
+"と小さな相関しかもたないことがあり、その場合、これらのスコアは不必要に計算されたことになります。あるいは、こちらのほうがよくあることですが、\\ |T| "
+"に予測に役立つ列を十分に得るために、通常計算する数を超えて、多くの PCA の成分を抽出しなければなりません（実質的に PCA モデルの過剰適合になります）。これにより PCR "
+"モデルは大きくなり、解釈も難しくなります。PCR に必要な二段階のモデル化によって、解釈はもともと難しくなっています。"
+
+#: latent-variable-modelling/projection-to-latent-structures/advantages-of-projection-to-latent-structures.rst
+msgid ""
+"Similar to PCA, the basis for PCR, we have that PLS also extracts sequential components, but it "
+"does so using the data in both |X| *and* |Y|. So it can be seen to be very similar to PCR, but "
+"that it calculates the model in one go. From the last point just mentioned, it is not surprising "
+"that PLS often requires fewer components than PCR to achieve the same level of prediction."
+msgstr ""
+"PCR の基礎である PCA と同じように、PLS も成分を順番に抽出しますが、\\ |X| **と** |Y| の両方のデータを使って抽出します。したがって、PLS は PCR "
+"とよく似ていますが、モデルを一度に計算する方法だと見ることができます。すぐ上で述べた点から分かるように、同じ水準の予測を達成するのに必要な成分が、PLS では PCR "
+"より少ないことが多いのは、意外なことではありません。"
+
+#: latent-variable-modelling/projection-to-latent-structures/advantages-of-projection-to-latent-structures.rst
+msgid ""
+"We will get into the details shortly, but as a starting approximation, you can visualize PLS as a "
+"method that extracts a single set of scores, |T|, from both |X| and |Y| simultaneously."
+msgstr "詳細はこのあとすぐに説明しますが、最初の近似としては、PLS を、\\ |X| と |Y| の両方から同時に一組のスコア |T| を抽出する方法と考えることができます。"
+
+#: latent-variable-modelling/projection-to-latent-structures/advantages-of-projection-to-latent-structures.rst
+msgid ""
+"The blocks of a PLS model. On the left: X, with N rows and K columns; its scores T, with N rows "
+"and A columns; and its weights W', with A rows and K columns. On the right: Y, with N rows and M "
+"columns; its scores U, with N rows and A columns; and its weights C', with A rows and M columns."
+msgstr ""
+"PLS モデルのブロック。左側：N 行 K 列の X、N 行 A 列のそのスコア T、A 行 K 列のその重み W'。右側：N 行 M 列の Y、N 行 A 列のそのスコア U、A 行 M "
+"列のその重み C'。"
+
+#: latent-variable-modelling/projection-to-latent-structures/advantages-of-projection-to-latent-structures.rst
+msgid ""
+"From an engineering point of view this is quite a satisfying interpretation. After all, the "
+"variables we chose to be in |X| and in |Y| come from the same system. That system is driven (moved"
+" around) by the *same underlying latent variables*."
+msgstr ""
+"工学的な観点から見ると、これは納得のいく解釈です。\\ |X| と |Y| に入れることにした変数は、どちらも同じシステムから来ているからです。そのシステムは、\\ "
+"**根底にある同じ潜在変数**\\ によって動かされています。"

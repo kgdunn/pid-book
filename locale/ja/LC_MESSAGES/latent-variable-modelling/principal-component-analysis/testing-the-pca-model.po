@@ -1,0 +1,149 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: latent-variable-modelling/principal-component-analysis/testing-the-pca-model.rst
+msgid "Testing the PCA model"
+msgstr "PCA モデルのテスト"
+
+#: latent-variable-modelling/principal-component-analysis/testing-the-pca-model.rst
+msgid ""
+"As mentioned previously there are 3 major steps to building a PCA model for engineering "
+"applications. We have already considered the first two steps in the preceding sections."
+msgstr "前に述べたように、工学の用途で PCA モデルを構築するには、大きく分けて 3 つの段階があります。最初の二つの段階は、これまでの節ですでに扱いました。"
+
+#: latent-variable-modelling/principal-component-analysis/testing-the-pca-model.rst
+msgid "Preprocessing the data"
+msgstr "データを前処理する"
+
+#: latent-variable-modelling/principal-component-analysis/testing-the-pca-model.rst
+msgid "Building the latent variable model"
+msgstr "潜在変数モデルを構築する"
+
+#: latent-variable-modelling/principal-component-analysis/testing-the-pca-model.rst
+msgid "Testing the model, including testing for the number of components to use"
+msgstr "モデルをテストする（使う成分の数のテストも含む）"
+
+#: latent-variable-modelling/principal-component-analysis/testing-the-pca-model.rst
+msgid ""
+"The last step of testing, interpreting and using the model is where one will spend the most time. "
+"Preparing the data can be time-consuming the first time, but generally the first two steps are "
+"less time-consuming. In this section we investigate how to determine the number of components that"
+" should be used in the model and how to use an existing latent variable model. The issue of "
+"interpreting a model has been addressed in the section on :ref:`interpreting scores "
+"<LVM_interpreting_scores>` and :ref:`interpreting loadings <LVM_interpreting_loadings>`."
+msgstr ""
+"モデルをテストし、解釈し、使うという最後の段階に、最も多くの時間がかかります。データの準備は、初めてのときには時間がかかることがありますが、一般に最初の二つの段階にかかる時間はそれより短くなります。この節では、モデルで使う成分の数をどのように決めるか、そして既存の潜在変数モデルをどのように使うかを調べます。モデルの解釈の問題は、\\"
+" :ref:`スコアの解釈 <LVM_interpreting_scores>`\\ と\\ :ref:`ローディングの解釈 <LVM_interpreting_loadings>`\\ "
+"の節で扱いました。"
+
+#: latent-variable-modelling/principal-component-analysis/testing-the-pca-model.rst
+msgid "Using an existing PCA model"
+msgstr "既存の PCA モデルを使う"
+
+#: latent-variable-modelling/principal-component-analysis/testing-the-pca-model.rst
+msgid ""
+"In this section we outline the process required to use an existing PCA model. What this means is "
+"that you have already calculated the model and validated its usefulness. Now you would like to use"
+" the model on a new observation, which we call :math:`\\mathbf{x}'_{\\text{new, raw}}`. The method"
+" described below can be efficiently applied to many new rows of observations by converting the row"
+" vector notation to matrix notation."
+msgstr ""
+"この節では、既存の PCA モデルを使うために必要な手順の概要を示します。これは、モデルをすでに計算し、その有用性を検証してあるという意味です。今度は、そのモデルを新しい観測に使います。この観測を"
+" :math:`\\mathbf{x}'_{\\text{new, raw}}` "
+"と呼びます。以下で説明する方法は、行ベクトルの表記を行列の表記に変えれば、新しい観測の多数の行に効率よく適用できます。"
+
+#: latent-variable-modelling/principal-component-analysis/testing-the-pca-model.rst
+msgid ""
+"Preprocess your vector of new data in the same way as you did when you built the model. For "
+"example, if you took the log transform of a certain variable, then you must do so for the "
+"corresponding entry in :math:`\\mathbf{x}'_{\\text{new, raw}}`. Also apply mean centering and "
+"scaling, using the mean centering and scaling information you calculated when you originally built"
+" the model."
+msgstr ""
+"新しいデータのベクトルを、モデルを構築したときと同じ方法で前処理します。たとえば、ある変数を対数変換した場合は、\\ :math:`\\mathbf{x}'_{\\text{new, raw}}`"
+" の対応する要素にも同じ変換をしなければなりません。また、平均による中心化とスケーリングも行います。このとき、最初にモデルを構築したときに計算した中心化とスケーリングの値を使います。"
+
+#: latent-variable-modelling/principal-component-analysis/testing-the-pca-model.rst
+msgid ""
+"Call this preprocessed vector :math:`\\mathbf{x}_{\\text{new}}` now; it has size :math:`K \\times "
+"1`, so :math:`\\mathbf{x}'_{\\text{new}}` is a :math:`1 \\times K` row vector."
+msgstr ""
+"この前処理したベクトルを :math:`\\mathbf{x}_{\\text{new}}` と呼ぶことにします。大きさは :math:`K \\times 1` なので、\\ "
+":math:`\\mathbf{x}'_{\\text{new}}` は :math:`1 \\times K` の行ベクトルです。"
+
+#: latent-variable-modelling/principal-component-analysis/testing-the-pca-model.rst
+msgid ""
+"Calculate the location, on the model (hyper)plane, where the new observation would project. In "
+"other words, we are calculating the scores:"
+msgstr "新しい観測が射影される、モデルの（超）平面の上の位置を計算します。言い換えると、スコアを計算します。"
+
+#: latent-variable-modelling/principal-component-analysis/testing-the-pca-model.rst
+msgid ""
+"where |P| is the :math:`K \\times A` matrix of loadings calculated when building the model, and "
+":math:`\\mathbf{t}'_\\text{new}` is a :math:`1 \\times A` vector of scores for the new "
+"observation."
+msgstr ""
+"ここで |P| は、モデルを構築したときに計算した :math:`K \\times A` のローディングの行列、\\ :math:`\\mathbf{t}'_\\text{new}` "
+"は、新しい観測のスコアの :math:`1 \\times A` のベクトルです。"
+
+#: latent-variable-modelling/principal-component-analysis/testing-the-pca-model.rst
+msgid ""
+"Calculate the residual distance off the model plane. To do this, we require the vector called "
+":math:`\\widehat{\\mathbf{x}}'_\\text{new}`, the point on the plane, a :math:`1 \\times K` vector:"
+msgstr ""
+"モデル平面からの残差距離を計算します。そのためには、平面の上の点である :math:`\\widehat{\\mathbf{x}}'_\\text{new}` というベクトルが必要です。これは "
+":math:`1 \\times K` のベクトルです。"
+
+#: latent-variable-modelling/principal-component-analysis/testing-the-pca-model.rst
+msgid ""
+"The residual vector is the difference between the actual observation and its projection onto the "
+"plane. The :math:`K` individual entries inside this residual vector are also called the "
+"*contributions* to the error."
+msgstr "残差ベクトルは、実際の観測と、平面へのその射影との差です。この残差ベクトルの中の :math:`K` 個の個々の要素は、誤差への\\ **寄与**\\ とも呼ばれます。"
+
+#: latent-variable-modelling/principal-component-analysis/testing-the-pca-model.rst
+msgid ""
+"And the residual distance is the sum of squares of the entries in the residual vector, followed by"
+" taking a square root."
+msgstr "残差距離は、残差ベクトルの要素の平方和を求め、その平方根を取ったものです。"
+
+#: latent-variable-modelling/principal-component-analysis/testing-the-pca-model.rst
+msgid ""
+"This is called the squared prediction error, SPE, even though it is more accurately a distance."
+msgstr "これは二乗予測誤差（SPE）と呼ばれますが、より正確には距離です。"
+
+#: latent-variable-modelling/principal-component-analysis/testing-the-pca-model.rst
+msgid "Another quantity of interest is Hotelling's :math:`T^2` value for the new observation:"
+msgstr "もう一つの関心のある量は、新しい観測のホテリングの :math:`T^2` の値です。"
+
+#: latent-variable-modelling/principal-component-analysis/testing-the-pca-model.rst
+msgid ""
+"where the :math:`s_a` values are the standard deviations for each component's scores, calculated "
+"when the model was built."
+msgstr "ここで :math:`s_a` の値は、モデルを構築したときに計算した、各成分のスコアの標準偏差です。"
+
+#: latent-variable-modelling/principal-component-analysis/testing-the-pca-model.rst
+msgid ""
+"The above outline is for the case when there is no missing data in a new observation. When there "
+"are missing data present in :math:`\\mathbf{x}'_{\\text{new}}`, then we require a method to "
+"estimate the score vector, :math:`\\mathbf{t}_\\text{new}` in step 3. Methods for doing this are "
+"outlined and compared in the paper by `Nelson, Taylor and MacGregor "
+"<https://literature.learnche.org/item/68/missing-data-methods-in-pca-and-pls-score-calculations-"
+"with-incomplete-observations>`_ and the paper by `Arteaga and Ferrer "
+"<https://literature.learnche.org/item/20/dealing-with-missing-data-in-mspc-several-methods-"
+"different-interpretations-some-examples>`_. After that, the remaining steps are the same, except "
+"of course that missing values do not contribute to the residual vector and the SPE."
+msgstr ""
+"以上の概要は、新しい観測に欠測データがない場合のものです。\\ :math:`\\mathbf{x}'_{\\text{new}}` に欠測データがある場合は、手順 3 でスコアベクトル "
+":math:`\\mathbf{t}_\\text{new}` を推定する方法が必要です。そのための方法は、\\ `Nelson、Taylor、MacGregor "
+"<https://literature.learnche.org/item/68/missing-data-methods-in-pca-and-pls-score-calculations-"
+"with-incomplete-observations>`__ の論文と、\\ `Arteaga と Ferrer "
+"<https://literature.learnche.org/item/20/dealing-with-missing-data-in-mspc-several-methods-"
+"different-interpretations-some-examples>`__ の論文で概説され、比較されています。その後の手順は同じです。ただし当然ながら、欠測値は残差ベクトルと SPE"
+" に寄与しません。"

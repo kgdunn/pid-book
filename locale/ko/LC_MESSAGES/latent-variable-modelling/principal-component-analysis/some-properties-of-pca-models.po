@@ -1,0 +1,177 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: latent-variable-modelling/principal-component-analysis/some-properties-of-pca-models.rst
+msgid "Some properties of PCA models"
+msgstr "PCA 모형의 몇 가지 성질"
+
+#: latent-variable-modelling/principal-component-analysis/some-properties-of-pca-models.rst
+msgid ""
+"We summarize various properties of the PCA model, most have been described in the previous "
+"sections. Some are only of theoretical interest, but others are more practical."
+msgstr "PCA 모형의 여러 성질을 요약합니다. 대부분은 앞의 절들에서 설명한 것입니다. 일부는 이론적인 관심의 대상일 뿐이지만, 다른 것들은 더 실용적입니다."
+
+#: latent-variable-modelling/principal-component-analysis/some-properties-of-pca-models.rst
+msgid ""
+"The model is defined by the direction vectors, or loadings vectors, called :math:`\\mathbf{p}_1, "
+"\\mathbf{p}_2, \\ldots, \\mathbf{p}_A`; each are a :math:`K \\times 1` vector, and can be "
+"collected into a single matrix, :math:`\\mathbf{P}`, a :math:`K \\times A` loadings matrix."
+msgstr ""
+"모형은 방향 벡터, 즉 로딩 벡터 :math:`\\mathbf{p}_1, \\mathbf{p}_2, \\ldots, \\mathbf{p}_A`\\ 로 정의됩니다. 각각은 "
+":math:`K \\times 1` 벡터이며, 하나의 행렬 :math:`\\mathbf{P}`, 즉 :math:`K \\times A` 로딩 행렬로 모을 수 있습니다."
+
+#: latent-variable-modelling/principal-component-analysis/some-properties-of-pca-models.rst
+msgid ""
+"These vectors form a line for one component, a plane for 2 components, and a hyperplane for 3 or "
+"more components. This line, plane or hyperplane define the latent variable model."
+msgstr "이 벡터들은 성분이 하나이면 직선을, 성분이 2개이면 평면을, 성분이 3개 이상이면 초평면을 이룹니다. 이 직선, 평면 또는 초평면이 잠재변수 모형을 정의합니다."
+
+#: latent-variable-modelling/principal-component-analysis/some-properties-of-pca-models.rst
+msgid ""
+"An equivalent interpretation of the model plane is that these direction vectors are oriented in "
+"such a way that the scores have maximal variance for that component. No other directions of the "
+"loading vector (i.e. no other hyperplane) will give a greater variance."
+msgstr ""
+"모형 평면에 대한 동등한 해석은, 이 방향 벡터들이 그 성분의 스코어의 분산이 최대가 되도록 놓여 있다는 것입니다. 로딩 벡터의 다른 어떤 방향으로도(즉 다른 어떤 "
+"초평면으로도) 더 큰 분산을 얻을 수 없습니다."
+
+#: latent-variable-modelling/principal-component-analysis/some-properties-of-pca-models.rst
+msgid ""
+"This plane is calculated with respect to a given data set, |X|, an :math:`N \\times K` matrix, so "
+"that the direction vectors best-fit the data. We can say then that with one component, the best "
+"estimate of the original matrix |X| is:"
+msgstr ""
+"이 평면은 주어진 데이터 집합, 즉 :math:`N \\times K` 행렬 |X|\\ 에 대해 계산하므로, 방향 벡터는 그 데이터에 가장 잘 맞습니다. 따라서 성분이 하나일 "
+"때 원래 행렬 |X|\\ 의 가장 좋은 추정치는 다음과 같습니다."
+
+#: latent-variable-modelling/principal-component-analysis/some-properties-of-pca-models.rst
+msgid ""
+"where :math:`\\mathbf{E}_1` is the residual matrix after fitting one component. The estimate for "
+"|X| will have smaller residuals if we fit a second component:"
+msgstr "여기서 :math:`\\mathbf{E}_1`\\ 은 성분 하나를 적합한 뒤의 잔차 행렬입니다. 두 번째 성분을 적합하면 |X|\\ 의 추정치는 잔차가 더 작아집니다."
+
+#: latent-variable-modelling/principal-component-analysis/some-properties-of-pca-models.rst
+msgid "In general we can illustrate this:"
+msgstr "일반적으로 이를 다음과 같이 그림으로 나타낼 수 있습니다."
+
+#: latent-variable-modelling/principal-component-analysis/some-properties-of-pca-models.rst
+msgid ""
+"The matrix X drawn as a sum: a tall score vector t1 with a wide loading vector p1, plus t2 with "
+"p2, plus further terms, plus a residual matrix E of the same size as X."
+msgstr ""
+"행렬 X를 합으로 그린 것: 세로로 긴 스코어 벡터 t1과 가로로 긴 로딩 벡터 p1의 곱, 더하기 t2와 p2의 곱, 더하기 그 뒤의 항들, 더하기 X와 크기가 같은 잔차 "
+"행렬 E."
+
+#: latent-variable-modelling/principal-component-analysis/some-properties-of-pca-models.rst
+msgid ""
+"The loadings vectors are of unit length: :math:`\\| \\mathbf{p}_a \\| = \\sqrt{\\mathbf{p}'_a "
+"\\mathbf{p}_a} = 1.0`"
+msgstr "로딩 벡터의 길이는 단위 길이입니다: :math:`\\| \\mathbf{p}_a \\| = \\sqrt{\\mathbf{p}'_a \\mathbf{p}_a} = 1.0`"
+
+#: latent-variable-modelling/principal-component-analysis/some-properties-of-pca-models.rst
+msgid ""
+"The loading vectors are independent or orthogonal to one another: :math:`\\mathbf{p}'_i "
+"\\mathbf{p}_j  = 0.0` for :math:`i \\neq j`; in other words :math:`\\mathbf{p}_i \\perp "
+"\\mathbf{p}_j`."
+msgstr ""
+"로딩 벡터들은 서로 독립, 즉 직교합니다. :math:`i \\neq j`\\ 일 때 :math:`\\mathbf{p}'_i \\mathbf{p}_j  = 0.0`\\ 이며, "
+"다시 말해 :math:`\\mathbf{p}_i \\perp \\mathbf{p}_j`\\ 입니다."
+
+#: latent-variable-modelling/principal-component-analysis/some-properties-of-pca-models.rst
+msgid ""
+"Orthonormal matrices have the property that :math:`\\mathbf{P}'\\mathbf{P} = \\mathbf{I}_A`, an "
+"identity matrix of size :math:`A \\times A`."
+msgstr ""
+"정규직교 행렬은 :math:`\\mathbf{P}'\\mathbf{P} = \\mathbf{I}_A`\\ 라는 성질을 가집니다. 여기서 우변은 크기가 :math:`A "
+"\\times A`\\ 인 단위행렬입니다."
+
+#: latent-variable-modelling/principal-component-analysis/some-properties-of-pca-models.rst
+msgid ""
+"These last 3 properties imply that :math:`\\mathbf{P}` is an orthonormal matrix. From matrix "
+"algebra and geometry you will recall that when all :math:`K` components are kept, |P| is a rigid "
+"rotation matrix (possibly with a reflection): we are rotating our real-world data in |X| to a new "
+"set of values, the scores, and distances and angles between observations are preserved. With "
+":math:`A < K` the data are first projected onto the model plane and then rotated. Practically, "
+"this means that by looking at our data in the score space, points which are close together in the "
+"original :math:`K` variables will be close to each other in the scores, :math:`\\mathbf{T}`, now "
+"reduced to :math:`A` variables. The converse does not hold: points that are close in the scores "
+"can differ in their distance off the plane, which is what the SPE measures."
+msgstr ""
+"마지막 3가지 성질은 :math:`\\mathbf{P}`\\ 가 정규직교 행렬임을 뜻합니다. 행렬 대수와 기하학에서 배웠듯이, 성분 :math:`K`\\ 개를 모두 남기면 "
+"|P|\\ 는 강체 회전 행렬입니다(반사가 포함될 수도 있습니다). 즉 |X|\\ 에 있는 실제 데이터를 새로운 값인 스코어로 회전시키는 것이며, 관측값들 사이의 거리와 각도는"
+" 보존됩니다. :math:`A < K`\\ 이면 데이터를 먼저 모형 평면 위로 투영한 다음 회전시킵니다. 실용적으로 이것은, 데이터를 스코어 공간에서 보면 원래의 "
+":math:`K`\\ 개 변수에서 서로 가까운 점들이, 이제 :math:`A`\\ 개의 변수로 줄어든 스코어 :math:`\\mathbf{T}`\\ 에서도 서로 가깝다는 "
+"뜻입니다. 그 역은 성립하지 않습니다. 스코어에서 가까운 점들도 평면에서 떨어진 거리는 서로 다를 수 있으며, 그 거리를 재는 것이 SPE입니다."
+
+#: latent-variable-modelling/principal-component-analysis/some-properties-of-pca-models.rst
+msgid ""
+"The variance of the :math:`\\mathbf{t}_1` vector is at least as large as the variance of the "
+":math:`\\mathbf{t}_2` vector. This is because we intentionally find the components in this manner."
+" In our notation: :math:`s_1 \\geq s_2 \\geq \\ldots \\geq s_A`, where :math:`s_a` is the standard"
+" deviation of the :math:`a^\\text{th}` score."
+msgstr ""
+"벡터 :math:`\\mathbf{t}_1`\\ 의 분산은 벡터 :math:`\\mathbf{t}_2`\\ 의 분산보다 크거나 같습니다. 성분을 의도적으로 이렇게 찾기 "
+"때문입니다. 우리의 표기법으로는 :math:`s_1 \\geq s_2 \\geq \\ldots \\geq s_A`\\ 이며, 여기서 :math:`s_a`\\ 는 "
+":math:`a^\\text{th}`\\ 번째 스코어의 표준편차입니다."
+
+#: latent-variable-modelling/principal-component-analysis/some-properties-of-pca-models.rst
+msgid ""
+"The maximum number of components that can be extracted is the smaller of :math:`N-1` or :math:`K` "
+"for mean-centered data; but usually we will extract only :math:`A \\ll K` number of components. If"
+" we do extract all components, :math:`A^* = \\min(N-1, K)`, then our loadings matrix, |P|, merely "
+"rotates our original coordinate system to a new system without error."
+msgstr ""
+"추출할 수 있는 성분의 최대 개수는, 평균 중심화한 데이터의 경우 :math:`N-1`\\ 과 :math:`K` 가운데 작은 쪽입니다. 그러나 보통은 :math:`A \\ll "
+"K`\\ 개의 성분만 추출합니다. 모든 성분 :math:`A^* = \\min(N-1, K)`\\ 개를 추출하면, 로딩 행렬 |P|\\ 는 원래의 좌표계를 오차 없이 새로운 "
+"좌표계로 회전시킬 뿐입니다."
+
+#: latent-variable-modelling/principal-component-analysis/some-properties-of-pca-models.rst
+msgid ""
+"The eigenvalue decomposition of :math:`\\mathbf{X}'\\mathbf{X}` gives the loadings, |P|, as the "
+"eigenvectors, and the eigenvalue for each eigenvector is the sum of squares of the score vector, "
+":math:`\\mathbf{t}'_a \\mathbf{t}_a = (N-1) s_a^2`, where :math:`s_a^2` is the variance of that "
+"score."
+msgstr ""
+":math:`\\mathbf{X}'\\mathbf{X}`\\ 의 고윳값 분해에서 고유벡터는 로딩 |P|\\ 이며, 각 고유벡터의 고윳값은 스코어 벡터의 제곱합 "
+":math:`\\mathbf{t}'_a \\mathbf{t}_a = (N-1) s_a^2`\\ 입니다. 여기서 :math:`s_a^2`\\ 은 그 스코어의 분산입니다."
+
+#: latent-variable-modelling/principal-component-analysis/some-properties-of-pca-models.rst
+msgid ""
+"The singular value decomposition of |X| is given by :math:`\\mathbf{X} = \\mathbf{U \\Sigma V}'`, "
+"so :math:`\\mathbf{V}' = \\mathbf{P}'` and :math:`\\mathbf{U\\Sigma} = \\mathbf{T}`, showing the "
+"equivalence between PCA and this method."
+msgstr ""
+"|X|\\ 의 특잇값 분해는 :math:`\\mathbf{X} = \\mathbf{U \\Sigma V}'`\\ 입니다. 따라서 :math:`\\mathbf{V}' = "
+"\\mathbf{P}'`\\ 이고 :math:`\\mathbf{U\\Sigma} = \\mathbf{T}`\\ 이며, 이는 PCA와 이 방법이 동등함을 보여 줍니다."
+
+#: latent-variable-modelling/principal-component-analysis/some-properties-of-pca-models.rst
+msgid ""
+"If the columns of |X| are mean-centered and there are no missing values, then the mean of each "
+"score vector is 0.0, which allows us to calculate the variance of each score simply from "
+":math:`\\mathbf{t}'_a \\mathbf{t}_a / (N-1)`."
+msgstr ""
+"|X|\\ 의 열을 평균 중심화했고 결측값이 없으면 각 스코어 벡터의 평균은 0.0입니다. 따라서 각 스코어의 분산을 :math:`\\mathbf{t}'_a "
+"\\mathbf{t}_a / (N-1)`\\ 로 간단히 계산할 수 있습니다."
+
+#: latent-variable-modelling/principal-component-analysis/some-properties-of-pca-models.rst
+msgid ""
+"Notice that some score values are positive and others negative. Each loading direction, "
+":math:`\\mathbf{p}_a`, must point in the direction that best explains the data; but this direction"
+" is not unique, since :math:`-\\mathbf{p}_a` also meets this criterion. If we did select "
+":math:`-\\mathbf{p}_a` as the direction, then the scores would just be :math:`-\\mathbf{t}_a` "
+"instead. This does not matter too much, because :math:`(-\\mathbf{t}_a)(-\\mathbf{p}'_a) = "
+"\\mathbf{t}_a \\mathbf{p}'_a`, which is used to calculate the predicted |X| and the residuals. But"
+" this phenomenon can lead to a confusing situation for newcomers when different computer packages "
+"give different-looking loading plots and score plots for the same data set."
+msgstr ""
+"어떤 스코어 값은 양수이고 어떤 값은 음수라는 점에 주목하십시오. 각 로딩 방향 :math:`\\mathbf{p}_a`\\ 는 데이터를 가장 잘 설명하는 방향을 향해야 합니다."
+" 그러나 이 방향은 유일하지 않습니다. :math:`-\\mathbf{p}_a`\\ 도 이 기준을 만족하기 때문입니다. 방향으로 :math:`-\\mathbf{p}_a`\\ 를"
+" 선택했다면 스코어는 :math:`-\\mathbf{t}_a`\\ 가 될 뿐입니다. 이것은 크게 중요하지 않습니다. |X|\\ 의 예측값과 잔차를 계산하는 데 사용하는 곱은 "
+":math:`(-\\mathbf{t}_a)(-\\mathbf{p}'_a) = \\mathbf{t}_a \\mathbf{p}'_a`\\ 로 같기 때문입니다. 그러나 이 현상은 "
+"처음 배우는 사람에게 혼란을 줄 수 있습니다. 같은 데이터 집합에 대해 소프트웨어 패키지마다 달라 보이는 로딩 그림과 스코어 그림을 내놓기 때문입니다."

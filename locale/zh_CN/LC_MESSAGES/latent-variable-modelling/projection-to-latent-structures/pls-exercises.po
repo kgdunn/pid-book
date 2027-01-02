@@ -1,0 +1,239 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid "PLS Exercises"
+msgstr "PLS 练习"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid "The taste of cheddar cheese"
+msgstr "切达奶酪的口味"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid "`Link to cheese data <https://openmv.net/info/cheddar-cheese>`_"
+msgstr "`奶酪数据的链接 <https://openmv.net/info/cheddar-cheese>`__"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid ""
+"Description: This very simple case study considers the taste of mature cheddar cheese. There are 3"
+" measurements taken on each cheese: lactic acid, acetic acid and :math:`\\text{H}_2\\text{S}`."
+msgstr "说明：这个非常简单的案例研究考察成熟切达奶酪的口味。对每块奶酪进行了 3 项测量：乳酸、乙酸和 :math:`\\text{H}_2\\text{S}`\\ 。"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid "Import the data."
+msgstr "导入数据。"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid "Plot a scatter plot matrix of the raw data:"
+msgstr "画出原始数据的散点图矩阵："
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid "Scatterplot matrix of acetic acid, H2S, lactic acid and taste for the 30 cheeses"
+msgstr "30 块奶酪的乙酸、H2S、乳酸和口味的散点图矩阵"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid ""
+"Using this figure, how many components do you expect to have in a PCA model on the 3 |X| "
+"variables: ``Acetic``, ``H2S`` and ``Lactic``?"
+msgstr "根据这幅图，对 ``Acetic``\\ 、\\ ``H2S`` 和 ``Lactic`` 这 3 个 |X| 变量建立 PCA 模型，您预期会有多少个成分？"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid "What would the loadings look like?"
+msgstr "载荷会是什么样子？"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid "Build a PCA model now to verify your answers."
+msgstr "现在建立 PCA 模型，以验证您的答案。"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid ""
+"Before building the PLS model, how many components would you expect?  And what would the weights "
+"look like (:math:`\\mathbf{r}_1`, and :math:`\\mathbf{c}_1`)?"
+msgstr "在建立 PLS 模型之前，您预期会有多少个成分？权重（\\ :math:`\\mathbf{r}_1` 和 :math:`\\mathbf{c}_1`\\ ）会是什么样子？"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid "Build a PLS model and plot the :math:`\\mathbf{r:c}_1` bar plot. Interpret it."
+msgstr "建立 PLS 模型，并画出 :math:`\\mathbf{r:c}_1` 的条形图。请加以解释。"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid ""
+"Now plot the SPE plot; these are the SPE values for the projections onto the |X|-space. Any "
+"outliers apparent?"
+msgstr "现在画出 SPE 图；这些是投影到 |X| 空间的 SPE 值。有明显的异常值吗？"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid ""
+"Build a least squares model that regresses the ``Taste`` variable on to the other 3 |X| variables."
+msgstr "建立一个最小二乘模型，把 ``Taste`` 变量对另外 3 个 |X| 变量作回归。"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid ""
+"Report each coefficient :math:`\\pm 2 S_E(b_i)`. Which coefficients are significant in MLR? (The "
+"fitted model's ``conf_int()`` method gives the confidence intervals too.)"
+msgstr "报告每个系数 :math:`\\pm 2 S_E(b_i)`\\ 。在 MLR 中哪些系数是显著的？（拟合模型的 ``conf_int()`` 方法也可以给出置信区间。）"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid "Report the standard error and the :math:`R^2_y` value for this model."
+msgstr "报告该模型的标准误和 :math:`R^2_y` 值。"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid "Compare this to the PLS model's :math:`R^2_y` value."
+msgstr "将其与 PLS 模型的 :math:`R^2_y` 值进行比较。"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid ""
+"Now build a PCR model using only 1 component, then using 2 components. Again calculate the "
+"standard error and :math:`R^2_y` values."
+msgstr "现在建立 PCR 模型，先只使用 1 个成分，然后使用 2 个成分。同样计算标准误和 :math:`R^2_y` 值。"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid "Plot the observed |y| values against the predicted |y| values for the PLS model."
+msgstr "对于 PLS 模型，画出 |y| 的观测值对 |y| 的预测值的图。"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid ""
+"PLS models do not have a standard error, since the degrees of freedom are not as easily defined. "
+"But you can calculate the RMSEE (root mean square error of estimation) = "
+":math:`\\sqrt{\\dfrac{\\mathbf{e}'\\mathbf{e}}{N}}`. Compare the RMSEE values for all the models "
+"just built."
+msgstr ""
+"PLS 模型没有标准误，因为它的自由度不那么容易定义。但可以计算 RMSEE（估计均方根误差，\\ *root mean square error of estimation*\\ ）= "
+":math:`\\sqrt{\\dfrac{\\mathbf{e}'\\mathbf{e}}{N}}`\\ 。比较刚才建立的所有模型的 RMSEE 值。"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid ""
+"Testing data that the model has not seen (e.g. 10 observations kept aside) give the root mean "
+"square error of prediction (RMSEP). With only 30 cheeses a single split is noisy, so compare it "
+"with the cross-validated error from ``PLS.select_n_components``."
+msgstr ""
+"用模型没有见过的测试数据（例如预留 10 个观测），可以得到预测均方根误差（RMSEP，\\ *root mean square error of prediction*\\ ）。由于只有 30 "
+"块奶酪，单次划分的结果噪声较大，因此要把它与 ``PLS.select_n_components`` 得到的交叉验证误差进行比较。"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid "Comparing the loadings from a PCA model to a PLS model"
+msgstr "比较 PCA 模型与 PLS 模型的载荷"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid ""
+"PLS explains both the |X| and |Y| spaces, as well as building a predictive model between the two "
+"spaces. In this question we explore two models: a PCA model and a PLS model on the same data set."
+msgstr "PLS 既解释 |X| 空间，也解释 |Y| 空间，同时还在两个空间之间建立预测模型。在这道题中，我们探讨两个模型：对同一数据集建立的 PCA 模型和 PLS 模型。"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid ""
+"The data are from the :ref:`plastic pellets troubleshooting example <LVM-process-troubleshooting-"
+"plastic-pellets>`."
+msgstr "数据来自\\ :ref:`塑料颗粒故障排查的例子 <LVM-process-troubleshooting-plastic-pellets>`\\ 。"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid ":math:`K = 6 + 1` designation of process outcome"
+msgstr ":math:`K = 6 + 1` 列，其中一列是过程结果的标记"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid "`Link to raw materials data <https://openmv.net/info/raw-material-characterization>`_"
+msgstr "`原材料数据的链接 <https://openmv.net/info/raw-material-characterization>`__"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid ""
+"Description: 3 of the 6 measurements are size values for the plastic pellets, while the other 3 "
+"are the outputs from thermogravimetric analysis (TGA), differential scanning calorimetry (DSC) and"
+" thermomechanical analysis (TMA), measured in a laboratory. These 6 measurements are thought to "
+"adequately characterize the raw material. Also provided is a designation ``Adequate`` or ``Poor`` "
+"that reflects the process engineer's opinion of the yield from that lot of materials."
+msgstr ""
+"说明：6 项测量中有 3 项是塑料颗粒的尺寸值，另外 3 项是热重分析（TGA）、差示扫描量热法（DSC）和热机械分析（TMA）的输出，在实验室中测得。一般认为，这 6 "
+"项测量足以表征原材料。数据中还给出了标记 ``Adequate``\\ （合格）或 ``Poor``\\ （不良），反映过程工程师对该批原材料收率的看法。"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid ""
+"First code the ``Outcome`` column as 1 for ``Adequate`` and 0 for ``Poor``. Build a PCA model on "
+"all seven variables, including this 0-1 process outcome variable in the |X| space. Previously we "
+"omitted that variable from the model, this time include it."
+msgstr ""
+"首先对 ``Outcome`` 列进行编码，\\ ``Adequate`` 为 1，\\ ``Poor`` 为 0。用全部七个变量建立 PCA 模型，把这个 0-1 过程结果变量也包含在 |X| "
+"空间中。以前我们在模型中省略了这个变量，这次要把它包含进来。"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid "How do the loadings look for the first, second and third components?"
+msgstr "第一、第二和第三成分的载荷是什么样子？"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid ""
+"Now build a PLS model, where the |Y|-variable is the 0-1 process outcome variable. In the previous"
+" PCA model the loadings were oriented in the directions of greatest variance. For the PLS model "
+"the loadings must be oriented so that they *also* explain the |Y| variable and the relationship "
+"between |X| and |Y|. Interpret the PLS loadings in light of this fact."
+msgstr ""
+"现在建立 PLS 模型，其中 |Y| 变量是这个 0-1 过程结果变量。在前面的 PCA 模型中，载荷指向方差最大的方向。对于 PLS 模型，载荷的取向必须使它们\\ **还能**\\ 解释 "
+"|Y| 变量以及 |X| 与 |Y| 之间的关系。请根据这一点解释 PLS 载荷。"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid "How many components were required by cross-validation for the PLS model?"
+msgstr "根据交叉验证，PLS 模型需要多少个成分？"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid "Explain why the PLS loadings are different to the PCA loadings."
+msgstr "请说明 PLS 载荷为什么与 PCA 载荷不同。"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid "Predicting final quality from on-line process data: LDPE system"
+msgstr "由在线过程数据预测最终质量：LDPE 系统"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid "`Link to dataset website <https://openmv.net/info/LDPE>`_ and description of the data."
+msgstr "`数据集网站的链接 <https://openmv.net/info/LDPE>`__\\ ，以及数据的说明。"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid "Build a PCA model on the 14 |X|-variables and the first 50 observations."
+msgstr "对 14 个 |X| 变量和前 50 个观测建立 PCA 模型。"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid ""
+"Build a PCA model on the 5 |Y|-variables: ``Conv``, ``Mn``, ``Mw``, ``LCB``, and ``SCB``. Use only"
+" the first 50 observations"
+msgstr "对 5 个 |Y| 变量 ``Conv``\\ 、\\ ``Mn``\\ 、\\ ``Mw``\\ 、\\ ``LCB`` 和 ``SCB`` 建立 PCA 模型。只使用前 50 个观测"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid ""
+"Build a PLS model relating the |X| variables to the |Y| variables (using :math:`N=50`). How many "
+"components are required for each of these 3 models?"
+msgstr "建立 PLS 模型，把 |X| 变量与 |Y| 变量联系起来（使用 :math:`N=50`\\ ）。这 3 个模型各需要多少个成分？"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid ""
+"Compare the loadings plot from PCA on the |Y| space to the weights plot (:math:`\\mathbf{c}_1` vs "
+":math:`\\mathbf{c}_2`) from the PLS model."
+msgstr "把对 |Y| 空间进行 PCA 得到的载荷图，与 PLS 模型的权重图（\\ :math:`\\mathbf{c}_1` 对 :math:`\\mathbf{c}_2`\\ ）进行比较。"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid "What is the :math:`R^2_X` (not for |Y|) for the first few components?"
+msgstr "前几个成分的 :math:`R^2_X`\\ （不是 |Y| 的值）是多少？"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid ""
+"Now let's look at the interpretation between the |X| and |Y| space. Which plot would you use?"
+msgstr "现在来看 |X| 空间与 |Y| 空间之间关系的解释。您会使用哪种图？"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid ""
+"Which variable(s) in |X| are strongly related to the conversion of the product (``Conv``)?  In "
+"other words, as an engineer, which of the 14 |X| variables would you consider adjusting to improve"
+" conversion."
+msgstr "|X| 中的哪个或哪些变量与产品的转化率（\\ ``Conv``\\ ）密切相关？换句话说，作为工程师，您会考虑调整 14 个 |X| 变量中的哪些变量来提高转化率？"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid ""
+"Would these adjustments affect any other quality variables? How would they affect the other "
+"quality variables?"
+msgstr "这些调整会影响其他质量变量吗？会怎样影响？"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid ""
+"How would you adjust the quality variable called ``Mw`` (the weight average molecular weight)?"
+msgstr "您会如何调整名为 ``Mw`` 的质量变量（重均分子量）？"

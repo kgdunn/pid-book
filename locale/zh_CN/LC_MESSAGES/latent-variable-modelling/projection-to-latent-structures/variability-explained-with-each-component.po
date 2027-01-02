@@ -1,0 +1,264 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: latent-variable-modelling/projection-to-latent-structures/variability-explained-with-each-component.rst
+msgid "Variability explained with each component"
+msgstr "每个成分解释的变异"
+
+#: latent-variable-modelling/projection-to-latent-structures/variability-explained-with-each-component.rst
+msgid ""
+"We can calculate :math:`R^2` values, since PLS explains both the |X|-space and the |Y|-space. We "
+"use the :math:`\\mathbf{E}_a` matrix to calculate the cumulative variance explained for the "
+"|X|-space."
+msgstr "由于 PLS 同时解释 |X| 空间和 |Y| 空间，我们可以计算 :math:`R^2` 值。用矩阵 :math:`\\mathbf{E}_a` 计算 |X| 空间中解释的累积方差。"
+
+#: latent-variable-modelling/projection-to-latent-structures/variability-explained-with-each-component.rst
+msgid ""
+"Before the first component is extracted we have :math:`R^2_{\\mathbf{X}, a=0, \\text{cum}} = 0.0`,"
+" since :math:`\\mathbf{E}_{a=0} = \\mathbf{X}_{a=1}`. After the first component, the residuals, "
+":math:`\\mathbf{E}_{a=1}`, will have decreased, so :math:`R^2_{\\mathbf{X}, a, \\text{cum}}` will "
+"have increased. The variance of a matrix is the sum of squares of its entries, as :ref:`defined "
+"for PCA <LVM_PCA_R2_values>`."
+msgstr ""
+"在提取第一成分之前，\\ :math:`R^2_{\\mathbf{X}, a=0, \\text{cum}} = 0.0`\\ ，因为 :math:`\\mathbf{E}_{a=0} = "
+"\\mathbf{X}_{a=1}`\\ 。提取第一成分之后，残差 :math:`\\mathbf{E}_{a=1}` 减小，因此 :math:`R^2_{\\mathbf{X}, a, "
+"\\text{cum}}` 增大。矩阵的方差是其元素的平方和，与 :ref:`PCA 中的定义 <LVM_PCA_R2_values>`\\ 相同。"
+
+#: latent-variable-modelling/projection-to-latent-structures/variability-explained-with-each-component.rst
+msgid ""
+"We can construct similar :math:`R^2` values for the |Y|-space using the :math:`\\mathbf{Y}_a` and "
+":math:`\\mathbf{F}_a` matrices. Furthermore, we construct in an analogous manner the :math:`R^2` "
+"values for each column of :math:`\\mathbf{X}_a` and :math:`\\mathbf{Y}_a`, exactly as :ref:`we did"
+" for PCA <LVM_PCA_R2_values>`."
+msgstr ""
+"利用矩阵 :math:`\\mathbf{Y}_a` 和 :math:`\\mathbf{F}_a`\\ ，可以为 |Y| 空间构造类似的 :math:`R^2` 值。此外，用类似的方式，可以为 "
+":math:`\\mathbf{X}_a` 和 :math:`\\mathbf{Y}_a` 的每一列构造 :math:`R^2` 值，与 :ref:`PCA 中的做法 "
+"<LVM_PCA_R2_values>`\\ 完全相同。"
+
+#: latent-variable-modelling/projection-to-latent-structures/variability-explained-with-each-component.rst
+msgid ""
+"These :math:`R^2` values help us understand which components best explain different sources of "
+"variation. Bar plots of the :math:`R^2` values for each column in |X| and |Y|, after a certain "
+"number of |A| components are one of the best ways to visualize this information."
+msgstr ""
+"这些 :math:`R^2` 值帮助我们了解哪些成分最能解释不同的变异来源。对 |X| 和 |Y| 的每一列，画出使用一定个数 |A| 的成分之后的 :math:`R^2` "
+"值的条形图，是使这些信息可视化的最佳方式之一。"
+
+#: latent-variable-modelling/projection-to-latent-structures/variability-explained-with-each-component.rst
+msgid "How many components?"
+msgstr "使用多少个成分？"
+
+#: latent-variable-modelling/projection-to-latent-structures/variability-explained-with-each-component.rst
+msgid ""
+"For PLS the number of components is chosen by how well the model predicts the |Y|-space on data it"
+" has not yet seen, rather than by how much variance it explains in |X|. The tool is the same "
+"cross-validation described for :ref:`PCA <LVM_number_of_components>`, but the residuals that "
+"matter are those of |Y|. Leaving out one group of rows at a time as testing data, we predict their"
+" |Y| values and gather their prediction error into :math:`Q^2_Y`, the cross-validated :math:`R^2` "
+"of the |Y|-space. As with PCA, :math:`Q^2_Y` is smaller than :math:`R^2_Y`, and it stops rising, "
+"then falls, once a component no longer improves prediction."
+msgstr ""
+"对于 PLS，选择成分个数的依据，是模型对尚未见过的数据的 |Y| 空间预测得有多好，而不是它解释了 |X| 中的多少方差。所用的工具就是在 :ref:`PCA "
+"<LVM_number_of_components>` 部分介绍过的交叉验证，但这里重要的是 |Y| 的残差。每次留出一组行作为测试数据，预测它们的 |Y| 值，并把预测误差汇总为 "
+":math:`Q^2_Y`\\ ，即 |Y| 空间的交叉验证 :math:`R^2`\\ 。与 PCA 一样，\\ :math:`Q^2_Y` 小于 :math:`R^2_Y`\\ "
+"；一旦新的成分不再改进预测，它就停止上升，随后下降。"
+
+#: latent-variable-modelling/projection-to-latent-structures/variability-explained-with-each-component.rst
+msgid ""
+"The ``process_improve`` package computes this with ``PLS.select_n_components``. It re-derives the "
+"centring and scaling inside each cross-validation fold, so the testing data do not enter the model"
+" that predicts them, and it applies the one-standard-error rule described for :ref:`PCA "
+"<LVM_number_of_components>`: keep the fewest components whose cross-validated error is within one "
+"standard error of the best."
+msgstr ""
+"``process_improve`` 软件包用 ``PLS.select_n_components`` "
+"进行这种计算。它在交叉验证的每一折内部重新求出中心化和缩放的参数，因此测试数据不会进入用来预测它们的模型。它还采用在 :ref:`PCA <LVM_number_of_components>` "
+"部分介绍过的“一个标准误”规则：在交叉验证误差与最佳值相差不超过一个标准误的模型中，保留成分最少的那个。"
+
+#: latent-variable-modelling/projection-to-latent-structures/variability-explained-with-each-component.rst
+msgid ""
+"For this small data set cross-validation retains a single component. The cross-validated "
+":math:`Q^2_Y` is highest at :math:`A = 1` (0.54) and edges down as further components are added, "
+"so the second and third components do not improve the prediction of Taste."
+msgstr ""
+"对于这个小数据集，交叉验证只保留一个成分。交叉验证的 :math:`Q^2_Y` 在 :math:`A = 1` 时最高（0.54），随着加入更多的成分而略有下降，因此第二和第三成分并不能改进对 "
+"Taste（口味）的预测。"
+
+#: latent-variable-modelling/projection-to-latent-structures/variability-explained-with-each-component.rst
+msgid ""
+"There is one column per target, and two that summarise them. With a single target, as here, they "
+"agree. With several they need not: ``total`` pools the targets on their original scale, so a "
+"target with a wide range decides it almost alone, while ``scaled_total`` averages the per-target "
+"values and gives each the same weight. Which to read follows from the question: ``scaled_total`` "
+"treats the targets as equally important, and is the one to compare against a fitted :math:`R^2_Y` "
+"computed on scaled data. The :ref:`multiblock case study <APPS_batch_case_fmc>` shows a block "
+"where the two disagree on which set of predictors is better. Here the one-standard-error rule and "
+"the plain minimum of the error curve agree; on data sets where the error curve is flat near its "
+"minimum the one-standard-error rule returns the more parsimonious model."
+msgstr ""
+"每个目标变量有一列，另外有两列对它们进行概括。如果像这里一样只有一个目标变量，这些列是一致的。有多个目标变量时，它们不一定一致：\\ ``total`` "
+"在原始尺度上把各目标变量合并，因此数值范围很宽的目标变量几乎单独决定了它；而 ``scaled_total`` "
+"对每个目标变量的值取平均，给予每个目标变量相同的权重。应当看哪一列取决于所要回答的问题：\\ ``scaled_total`` 把各目标变量看作同等重要，与在缩放后的数据上计算的拟合 "
+":math:`R^2_Y` 进行比较时，应使用这一列。\\ :ref:`多数据块案例研究 <APPS_batch_case_fmc>`\\ "
+"中有一个数据块，对于哪一组预测变量更好，这两列得出不同的结论。在这里，“一个标准误”规则与直接取误差曲线最小值的结果一致；如果数据集的误差曲线在最小值附近很平坦，“一个标准误”规则会给出更简约的模型。"
+
+#: latent-variable-modelling/projection-to-latent-structures/variability-explained-with-each-component.rst
+msgid ""
+"Cross-validation on |Y| stops adding components once the prediction of |Y| stops improving. When "
+"the |X|-space itself must also be well described, for example to monitor the squared prediction "
+"error of a process, one or two components beyond the cross-validated number are sometimes retained"
+" so that |X| is modelled as well."
+msgstr ""
+"对 |Y| 进行的交叉验证，在 |Y| 的预测不再改进时，就停止加入成分。如果 |X| "
+"空间本身也必须得到很好的描述，例如为了监控某个过程的平方预测误差，有时会在交叉验证得到的个数之外再保留一到两个成分，使 |X| 也得到较好的建模。"
+
+#: latent-variable-modelling/projection-to-latent-structures/variability-explained-with-each-component.rst
+msgid "Why a component that points the right way can still be dropped"
+msgstr "为什么指向正确方向的成分仍然可能被舍弃"
+
+#: latent-variable-modelling/projection-to-latent-structures/variability-explained-with-each-component.rst
+msgid ""
+"Each component adds a correction to every prediction, and the model sets the size of that "
+"correction from the rows it was fitted on. On testing data the correction tends to be too large, "
+"because part of what the model fitted is noise that belongs to those rows only. The prediction "
+"error on the testing data therefore rises with a component whenever the true change is less than "
+"half its correction, even if the correction points the right way. Above one half the error falls, "
+"but the one-standard-error rule keeps the component only if the error falls by more than one "
+"standard error."
+msgstr ""
+"每个成分都对每个预测值加上一个修正，模型根据拟合时所用的那些行来确定修正的大小。用于测试数据时，这个修正往往过大，因为模型所拟合的内容有一部分是只属于那些行的噪声。因此，只要真实的变化小于修正的一半，即使修正的方向正确，测试数据的预测误差也会随着该成分的加入而上升。真实的变化大于修正的一半时，误差下降，但“一个标准误”规则只有在误差的下降超过一个标准误时才保留该成分。"
+
+#: latent-variable-modelling/projection-to-latent-structures/variability-explained-with-each-component.rst
+msgid ""
+"Half is the break-even point. Suppose a component raises a cheese's predicted taste by 4 units. If"
+" the cheese's taste is really 4 units above the earlier prediction, the error falls from 4 to 0. "
+"If it is 2 units above, the prediction moves from 2 units too low to 2 units too high, and the "
+"error is unchanged. If it is only 1.4 units above, the error grows from 1.4 to 2.6, although the "
+"correction pointed the right way."
+msgstr ""
+"一半就是分界点。假设某个成分使一块奶酪的口味预测值提高 4 个单位。如果这块奶酪的口味实际上比原来的预测值高 4 个单位，误差就从 4 降到 0。如果实际上只高 2 个单位，预测值就从偏低 2 "
+"个单位变为偏高 2 个单位，误差不变。如果只高 1.4 个单位，误差就从 1.4 增大到 2.6，尽管修正的方向是正确的。"
+
+#: latent-variable-modelling/projection-to-latent-structures/variability-explained-with-each-component.rst
+msgid ""
+"In one round of cross-validation each row is left out of one fold model, and a fold's left-out "
+"rows are its testing data. Call :math:`\\delta_i` the correction that component :math:`a` makes to"
+" the prediction of test row :math:`i`, computed by the fold model that did not see that row, and "
+":math:`r_i` the prediction error before that correction: the actual |Y| value minus the prediction"
+" from the first :math:`a-1` components. Call :math:`b_a` the least-squares slope of :math:`r_i` on"
+" :math:`\\delta_i` through the origin. It is 1 when the testing data follow the corrections "
+"exactly, and 0 when they do not follow them at all. The prediction error sum of squares, PRESS, "
+"then changes by"
+msgstr ""
+"在一轮交叉验证中，每一行都恰好被一个折的模型留出，而一个折所留出的行就是它的测试数据。用 :math:`\\delta_i` 表示成分 :math:`a` 对测试行 :math:`i` "
+"的预测值所作的修正，由没有见过该行的那一折的模型计算；用 :math:`r_i` 表示修正之前的预测误差，即 |Y| 的实际值减去由前 :math:`a-1` 个成分得到的预测值。用 "
+":math:`b_a` 表示 :math:`r_i` 对 :math:`\\delta_i` 作通过原点的最小二乘回归所得的斜率。如果测试数据完全按照修正变化，它等于 "
+"1；如果完全不按照修正变化，它等于 0。这时，预测误差平方和 PRESS 的变化为"
+
+#: latent-variable-modelling/projection-to-latent-structures/variability-explained-with-each-component.rst
+msgid ""
+"so the prediction error falls, and :math:`Q^2_Y` rises, only when :math:`b_a` is above one half."
+msgstr "因此，只有当 :math:`b_a` 大于二分之一时，预测误差才会下降，\\ :math:`Q^2_Y` 才会上升。"
+
+#: latent-variable-modelling/projection-to-latent-structures/variability-explained-with-each-component.rst
+msgid ""
+"The ``compare_cv_criteria`` function reports :math:`b_a` for every component, among other checks. "
+"It runs a single seven-fold cross-validation, not the five folds repeated ten times that "
+"``select_n_components`` ran, so its :math:`Q^2_Y` values differ slightly from those printed there."
+" The block below also computes :math:`b_a` from the fold models directly, one test cheese at a "
+"time, which is what the figure draws."
+msgstr ""
+"除了其他检查之外，\\ ``compare_cv_criteria`` 函数还报告每个成分的 :math:`b_a`\\ 。它只进行一次七折交叉验证，而不像 "
+"``select_n_components`` 那样把五折交叉验证重复十次，因此它的 :math:`Q^2_Y` 值与前面打印的值略有不同。下面的代码块还直接由各折的模型计算 "
+":math:`b_a`\\ ，每次计算一块测试奶酪，图中画出的就是这些结果。"
+
+#: latent-variable-modelling/projection-to-latent-structures/variability-explained-with-each-component.rst
+msgid "Test cheeses: the correction each component makes, against the prediction error before it"
+msgstr "测试奶酪：每个成分所作的修正，以及修正之前的预测误差"
+
+#: latent-variable-modelling/projection-to-latent-structures/variability-explained-with-each-component.rst
+msgid ""
+"Each dot is one cheese, a row of the testing data of its fold, predicted by the fold model that "
+"did not see it. The horizontal axis is the correction the component makes to its predicted taste, "
+"and the vertical axis the prediction error before that correction. On the solid line the "
+"correction removes the error exactly. In the shaded region the correction reduces a cheese's "
+"error, and the component lowers the prediction error overall when the dashed slope through all the"
+" dots lies there, above the dotted line at one half. The first component's slope does. With this "
+"fold assignment the second component's slope is positive but falls below it, and it rests on few "
+"cheeses: without the cheese furthest to the right it is 0.76."
+msgstr ""
+"每个点是一块奶酪，即它所在折的测试数据中的一行，由没有见过它的那一折的模型进行预测。横轴是该成分对口味预测值所作的修正，纵轴是修正之前的预测误差。在实线上，修正恰好完全消除误差。在阴影区域中，修正减小了奶酪的误差；如果根据所有点求得的虚线斜率位于这个区域内，即虚线比表示二分之一的点线更陡，该成分就使总的预测误差下降。第一成分的斜率就是如此。在这种折的分配方式下，第二成分的斜率为正，但小于点线的斜率，并且它只依赖于少数几块奶酪：去掉最右边的那块奶酪之后，斜率为"
+" 0.76。"
+
+#: latent-variable-modelling/projection-to-latent-structures/variability-explained-with-each-component.rst
+msgid ""
+"The slope of the second component depends on how the 30 cheeses are dealt into folds. The block "
+"below repeats the seven-fold cross-validation with 100 fold assignments, and then leaves out one "
+"cheese at a time, which has no assignment to choose."
+msgstr "第二成分的斜率取决于如何把这 30 块奶酪分配到各折中。下面的代码块用 100 种折的分配方式重复七折交叉验证，然后再每次留出一块奶酪，后一种做法不需要选择分配方式。"
+
+#: latent-variable-modelling/projection-to-latent-structures/variability-explained-with-each-component.rst
+msgid ""
+"For these cheeses the slope of the second component is near one half: 0.36 with the fold "
+"assignment in the figure, above one half in 57% of the fold assignments, and 0.55 when one cheese "
+"is left out at a time. The 30 cheeses cannot show whether the component improves the predictions "
+"for the testing data, and the one-standard-error rule then keeps the smaller model."
+msgstr ""
+"对于这些奶酪，第二成分的斜率接近二分之一：在图中所用的分配方式下为 0.36；在 57% 的分配方式下大于二分之一；每次留出一块奶酪时为 0.55。这 30 "
+"块奶酪不能表明该成分是否改进了对测试数据的预测，于是“一个标准误”规则保留较小的模型。"
+
+#: latent-variable-modelling/projection-to-latent-structures/variability-explained-with-each-component.rst
+msgid ""
+"Whether the second component is only noise is a separate question. The ``r_cv`` column is the "
+"correlation, on the testing data, between the component's score and the prediction error it has "
+"left to explain, after each fold model has divided that error by its own loading for |Y|. For the "
+"second component it is positive. It is a different quantity from the slope, although both round to"
+" 0.36 here. With 30 cheeses, though, it cannot be told apart from chance: when the tastes are "
+"shuffled among the cheeses, which removes any real relation, a correlation at least this large "
+"turns up in about 7% of the shuffles."
+msgstr ""
+"第二成分是否只是噪声，是另一个问题。\\ ``r_cv`` 这一列是在测试数据上，该成分的得分与留给它解释的预测误差之间的相关系数，其中每一折的模型都先把该误差除以自己的 |Y| "
+"载荷。对于第二成分，它是正值。它与斜率是不同的量，尽管在这里两者四舍五入后都是 0.36。不过，只有 30 "
+"块奶酪时，还不能把它与偶然结果区分开：如果把各个口味值在奶酪之间打乱，从而去除任何真实的关系，那么大约 7% 的打乱结果会出现至少这么大的相关系数。"
+
+#: latent-variable-modelling/projection-to-latent-structures/variability-explained-with-each-component.rst
+msgid ""
+"Its weights keep the same pattern in every fold model, Acetic against H2S. Fold models share most "
+"of their cheeses, though, so their agreement understates the uncertainty: the angle between fold "
+"models that ``compare_cv_criteria`` reports, scaled up to allow for the shared rows, is 28 degrees"
+" for the second component, against 7 degrees for the first."
+msgstr ""
+"它的权重在每一折的模型中都保持相同的模式，即 Acetic（乙酸）与 H2S（硫化氢）相对。不过，各折的模型所用的奶酪大部分是相同的，因此它们之间的一致性低估了不确定性：\\ "
+"``compare_cv_criteria`` 报告了各折模型之间的夹角，并考虑到共用的行而将其放大，第二成分的夹角为 28 度，而第一成分为 7 度。"
+
+#: latent-variable-modelling/projection-to-latent-structures/variability-explained-with-each-component.rst
+msgid "Weights of components 1 and 2 in the full model and in each of the seven fold models"
+msgstr "成分 1 和 2 的权重：完整模型以及七个折中每一折的模型"
+
+#: latent-variable-modelling/projection-to-latent-structures/variability-explained-with-each-component.rst
+msgid ""
+"The bars are the weights of the model fitted to all 30 cheeses, and the dots those of the seven "
+"fold models. Every fold model gives the second component a positive weight on Acetic and a "
+"negative weight on H2S; its small weight on Lactic changes sign from fold to fold."
+msgstr ""
+"条形是用全部 30 块奶酪拟合的模型的权重，点是七个折的模型的权重。在每一折的模型中，第二成分对 Acetic（乙酸）的权重都为正，对 H2S（硫化氢）的权重都为负；它对 "
+"Lactic（乳酸）的权重很小，并且符号随折的不同而改变。"
+
+#: latent-variable-modelling/projection-to-latent-structures/variability-explained-with-each-component.rst
+msgid ""
+"The second component is a contrast of Acetic against H2S that recurs in every fold model, but it "
+"carries too little of the taste for 30 cheeses to show that it improves the prediction. A model "
+"used only to predict taste has no use for it. A model that must also describe the chemistry of the"
+" cheeses, as :ref:`inverting the model <LVM-PLS-inversion-components>` requires, keeps it, with "
+"the caveat set out there: the sign pattern of the component is stable, but the direction of the "
+"null space built from it is poorly determined by 30 cheeses."
+msgstr ""
+"第二成分是 Acetic 与 H2S 之间的对比，在每一折的模型中都反复出现，但它包含的口味信息太少，30 "
+"块奶酪不足以表明它能改进预测。只用于预测口味的模型不需要它。如果模型还必须描述奶酪的化学组成，例如\\ :ref:`对模型进行反演 <LVM-PLS-inversion-"
+"components>`\\ 时所要求的那样，就要保留它，但要注意那一节中说明的限制：该成分的符号模式是稳定的，但由它构造的零空间的方向，仅凭 30 块奶酪不能很好地确定。"

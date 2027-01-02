@@ -1,0 +1,337 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: latent-variable-modelling/projection-to-latent-structures/how-the-pls-model-is-calculated.rst
+msgid "How the PLS model is calculated"
+msgstr "PLS 모형을 계산하는 방법"
+
+#: latent-variable-modelling/projection-to-latent-structures/how-the-pls-model-is-calculated.rst
+msgid ""
+"This section assumes that you are comfortable with the :ref:`NIPALS algorithm for calculating a "
+"PCA model <LVM_PCA_NIPALS_algorithm>` from |X|. The NIPALS algorithm proceeds in exactly the same "
+"way for PLS, except we iterate through both blocks of |X| and |Y|."
+msgstr ""
+"이 절에서는 여러분이 |X|\\ 에서 :ref:`PCA 모형을 계산하는 NIPALS 알고리즘 <LVM_PCA_NIPALS_algorithm>`\\ 을 잘 알고 있다고 "
+"가정합니다. PLS에서도 NIPALS 알고리즘은 정확히 같은 방법으로 진행되지만, 두 블록 |X|\\ 와 |Y|\\ 를 모두 거치며 반복한다는 점이 다릅니다."
+
+#: latent-variable-modelling/projection-to-latent-structures/how-the-pls-model-is-calculated.rst
+msgid ""
+"The matrices X and Y, with the score vectors t_a and u_a between them, the weight vector w_a below"
+" X and the vector c_a below Y. Numbered arrows show one iteration: 1, from u_a through each column"
+" of X to w_a; 2, at w_a; 3, from w_a through each row of X to t_a; 4, from t_a through each column"
+" of Y to c_a; 5, from c_a through each row of Y to u_a."
+msgstr ""
+"행렬 X와 Y, 그 사이에 있는 스코어 벡터 t_a와 u_a, X 아래에 있는 가중치 벡터 w_a, 그리고 Y 아래에 있는 벡터 c_a. 번호를 붙인 화살표가 한 번의 반복을 "
+"보여 줍니다. 1은 u_a에서 X의 각 열을 지나 w_a로, 2는 w_a에서, 3은 w_a에서 X의 각 행을 지나 t_a로, 4는 t_a에서 Y의 각 열을 지나 c_a로, 5는"
+" c_a에서 Y의 각 행을 지나 u_a로 이어집니다."
+
+#: latent-variable-modelling/projection-to-latent-structures/how-the-pls-model-is-calculated.rst
+msgid ""
+"The algorithm starts by selecting a column from :math:`\\mathbf{Y}_a` as our initial estimate for "
+":math:`\\mathbf{u}_a`. The :math:`\\mathbf{X}_a` and  :math:`\\mathbf{Y}_a` matrices are just the "
+"preprocessed version of the raw data when :math:`a=1`."
+msgstr ""
+"알고리즘은 :math:`\\mathbf{Y}_a`\\ 에서 열 하나를 선택하여 :math:`\\mathbf{u}_a`\\ 의 초기 추정치로 사용하는 것으로 시작합니다. "
+":math:`a=1`\\ 일 때 행렬 :math:`\\mathbf{X}_a`\\ 와 :math:`\\mathbf{Y}_a`\\ 는 원자료를 전처리한 것일 뿐입니다."
+
+#: latent-variable-modelling/projection-to-latent-structures/how-the-pls-model-is-calculated.rst
+msgid "**Arrow 1**"
+msgstr "**화살표 1**"
+
+#: latent-variable-modelling/projection-to-latent-structures/how-the-pls-model-is-calculated.rst
+msgid ""
+"Perform |K| regressions, regressing each column from :math:`\\mathbf{X}_a` onto the vector "
+":math:`\\mathbf{u}_a`. The slope coefficients from the regressions are stored as the entries in "
+":math:`\\mathbf{w}_a`. Columns in :math:`\\mathbf{X}_a` which are strongly correlated with "
+":math:`\\mathbf{u}_a` will have large weights in :math:`\\mathbf{w}_a`, while unrelated columns "
+"will have small, close to zero, weights. We can perform these regression in one go:"
+msgstr ""
+":math:`\\mathbf{X}_a`\\ 의 각 열을 벡터 :math:`\\mathbf{u}_a`\\ 에 대해 회귀시킵니다. 즉 회귀를 |K|\\ 번 합니다. 이 회귀의 "
+"기울기 계수를 :math:`\\mathbf{w}_a`\\ 의 항목으로 저장합니다. :math:`\\mathbf{X}_a`\\ 의 열 가운데 "
+":math:`\\mathbf{u}_a`\\ 와 강하게 상관된 열은 :math:`\\mathbf{w}_a`\\ 에서 가중치가 크고, 관련이 없는 열은 0에 가까운 작은 가중치를 "
+"갖습니다. 이 회귀들은 한꺼번에 할 수 있습니다."
+
+#: latent-variable-modelling/projection-to-latent-structures/how-the-pls-model-is-calculated.rst
+msgid "**Step 2**"
+msgstr "**단계 2**"
+
+#: latent-variable-modelling/projection-to-latent-structures/how-the-pls-model-is-calculated.rst
+msgid ""
+"Normalize the weight vector to unit length: :math:`\\mathbf{w}_a = "
+"\\dfrac{\\mathbf{w}_a}{\\sqrt{\\mathbf{w}'_a \\mathbf{w}_a}}`."
+msgstr ""
+"가중치 벡터를 단위 길이로 정규화합니다: :math:`\\mathbf{w}_a = \\dfrac{\\mathbf{w}_a}{\\sqrt{\\mathbf{w}'_a "
+"\\mathbf{w}_a}}`."
+
+#: latent-variable-modelling/projection-to-latent-structures/how-the-pls-model-is-calculated.rst
+msgid "**Arrow 3**"
+msgstr "**화살표 3**"
+
+#: latent-variable-modelling/projection-to-latent-structures/how-the-pls-model-is-calculated.rst
+msgid ""
+"Regress every row in :math:`\\mathbf{X}_a` onto the weight vector. The slope coefficients are "
+"stored as entries in :math:`\\mathbf{t}_a`. This means that rows in :math:`\\mathbf{X}_a` that "
+"have a similar pattern to that described by the weight vector will have large values in "
+":math:`\\mathbf{t}_a`. Observations that are totally different to :math:`\\mathbf{w}_a` will have "
+"near-zero score values. These :math:`N` regressions can be performed in one go:"
+msgstr ""
+":math:`\\mathbf{X}_a`\\ 의 모든 행을 가중치 벡터에 대해 회귀시킵니다. 기울기 계수를 :math:`\\mathbf{t}_a`\\ 의 항목으로 저장합니다. "
+"이는 :math:`\\mathbf{X}_a`\\ 의 행 가운데 가중치 벡터가 나타내는 패턴과 비슷한 패턴을 가진 행은 :math:`\\mathbf{t}_a`\\ 에서 값이 "
+"크다는 뜻입니다. :math:`\\mathbf{w}_a`\\ 와 전혀 다른 관측값은 스코어 값이 0에 가깝습니다. 이 :math:`N`\\ 개의 회귀는 한꺼번에 할 수 "
+"있습니다."
+
+#: latent-variable-modelling/projection-to-latent-structures/how-the-pls-model-is-calculated.rst
+msgid "**Arrow 4**"
+msgstr "**화살표 4**"
+
+#: latent-variable-modelling/projection-to-latent-structures/how-the-pls-model-is-calculated.rst
+msgid ""
+"Next, regress every column in :math:`\\mathbf{Y}_a` onto this score vector, :math:`\\mathbf{t}_a`."
+" The slope coefficients are stored in :math:`\\mathbf{c}_a`. We can calculate all |M| slope "
+"coefficients:"
+msgstr ""
+"다음으로 :math:`\\mathbf{Y}_a`\\ 의 모든 열을 이 스코어 벡터 :math:`\\mathbf{t}_a`\\ 에 대해 회귀시킵니다. 기울기 계수를 "
+":math:`\\mathbf{c}_a`\\ 에 저장합니다. 기울기 계수 |M|\\ 개를 모두 계산할 수 있습니다."
+
+#: latent-variable-modelling/projection-to-latent-structures/how-the-pls-model-is-calculated.rst
+msgid "**Arrow 5**"
+msgstr "**화살표 5**"
+
+#: latent-variable-modelling/projection-to-latent-structures/how-the-pls-model-is-calculated.rst
+msgid ""
+"Finally, regress each of the :math:`N` rows in :math:`\\mathbf{Y}_a` onto this loading vector, "
+":math:`\\mathbf{c}_a`. Observations in :math:`\\mathbf{Y}_a` that are strongly related to "
+":math:`\\mathbf{c}_a` will have large positive or negative slope coefficients in vector "
+":math:`\\mathbf{u}_a`:"
+msgstr ""
+"마지막으로 :math:`\\mathbf{Y}_a`\\ 의 :math:`N`\\ 개 행 각각을 이 로딩 벡터 :math:`\\mathbf{c}_a`\\ 에 대해 회귀시킵니다. "
+":math:`\\mathbf{Y}_a`\\ 의 관측값 가운데 :math:`\\mathbf{c}_a`\\ 와 강하게 관련된 것은 벡터 :math:`\\mathbf{u}_a`\\ "
+"에서 양수나 음수의 큰 기울기 계수를 갖습니다."
+
+#: latent-variable-modelling/projection-to-latent-structures/how-the-pls-model-is-calculated.rst
+msgid ""
+"This is one round of the NIPALS algorithm. We iterate through these 4 arrow steps until the "
+":math:`\\mathbf{u}_a` vector does not change much. On convergence, we store these 4 vectors: "
+":math:`\\mathbf{w}_a, \\mathbf{t}_a, \\mathbf{c}_a`, and :math:`\\mathbf{u}_a`, which jointly "
+"define the :math:`a^{\\text{th}}` component."
+msgstr ""
+"이것이 NIPALS 알고리즘의 한 차례입니다. 벡터 :math:`\\mathbf{u}_a`\\ 가 거의 변하지 않을 때까지 이 4개의 화살표 단계를 반복합니다. 수렴하면 4개의"
+" 벡터 :math:`\\mathbf{w}_a, \\mathbf{t}_a, \\mathbf{c}_a`, :math:`\\mathbf{u}_a`\\ 를 저장하며, 이 벡터들이 함께"
+" :math:`a^{\\text{th}}`\\ 번째 성분을 정의합니다."
+
+#: latent-variable-modelling/projection-to-latent-structures/how-the-pls-model-is-calculated.rst
+msgid ""
+"Then we deflate. Deflation removes variability already explained from :math:`\\mathbf{X}_a` and "
+":math:`\\mathbf{Y}_a`. Deflation proceeds as follows:"
+msgstr ""
+"그런 다음 디플레이션(*deflation*)을 합니다. 디플레이션은 이미 설명된 변동을 :math:`\\mathbf{X}_a`\\ 와 :math:`\\mathbf{Y}_a`\\"
+" 에서 제거하는 것입니다. 디플레이션은 다음과 같이 진행합니다."
+
+#: latent-variable-modelling/projection-to-latent-structures/how-the-pls-model-is-calculated.rst
+msgid "**Step 1: Calculate a loadings vector for the X space**"
+msgstr "**단계 1: X-공간의 로딩 벡터를 계산합니다**"
+
+#: latent-variable-modelling/projection-to-latent-structures/how-the-pls-model-is-calculated.rst
+msgid ""
+"We calculate the loadings for the |X| space, called :math:`\\mathbf{p}_a`, using the |X|-space "
+"scores: :math:`\\mathbf{p}_a = \\dfrac{1}{\\mathbf{t}'_a\\mathbf{t}_a} \\cdot "
+"\\mathbf{X}'_a\\mathbf{t}_a`. This loading vector contains the regression slope of every column in"
+" :math:`\\mathbf{X}_a` onto the scores, :math:`\\mathbf{t}_a`. In this regression the |x|-variable"
+" is the score vector, and the |y| variable is the column from :math:`\\mathbf{X}_a`. If we want to"
+" use this regression model in the usual least squares way, we would need a score vector (our "
+"|x|-variable) and predict the column from :math:`\\mathbf{X}_a` as our |y|-variable."
+msgstr ""
+"|X|-공간의 스코어를 사용하여 :math:`\\mathbf{p}_a`\\ 라고 부르는 |X|-공간의 로딩을 계산합니다: :math:`\\mathbf{p}_a = "
+"\\dfrac{1}{\\mathbf{t}'_a\\mathbf{t}_a} \\cdot \\mathbf{X}'_a\\mathbf{t}_a`. 이 로딩 벡터에는 "
+":math:`\\mathbf{X}_a`\\ 의 모든 열을 스코어 :math:`\\mathbf{t}_a`\\ 에 대해 회귀시킨 기울기가 들어 있습니다. 이 회귀에서 |x|-변수는"
+" 스코어 벡터이고, |y|-변수는 :math:`\\mathbf{X}_a`\\ 의 열입니다. 이 회귀 모형을 보통의 최소제곱 방식으로 사용하려면, 스코어 벡터(우리의 "
+"|x|-변수)가 있어야 하고 |y|-변수로서 :math:`\\mathbf{X}_a`\\ 의 열을 예측하게 됩니다."
+
+#: latent-variable-modelling/projection-to-latent-structures/how-the-pls-model-is-calculated.rst
+msgid ""
+"If this is your first time reading through this section, you should probably skip ahead to the "
+"next step in deflation."
+msgstr "이 절을 처음 읽는다면 디플레이션의 다음 단계로 건너뛰는 것이 좋습니다."
+
+#: latent-variable-modelling/projection-to-latent-structures/how-the-pls-model-is-calculated.rst
+msgid ""
+"Because it is a regression, it means that if we have a vector of scores, :math:`\\mathbf{t}_a`, in"
+" the future, we can predict each column in :math:`\\mathbf{X}_a` using the corresponding slope "
+"coefficient in :math:`\\mathbf{p}_a`. So for the :math:`k^\\text{th}` column, our prediction of "
+"column :math:`\\mathbf{X}_k` is the product of the slope coefficient, :math:`p_{k,a}`, and the "
+"score vector, :math:`\\mathbf{t}_a`. Or, we can simply predict the entire matrix in one operation:"
+" :math:`\\widehat{\\mathbf{X}} = \\mathbf{t}_a\\mathbf{p}'_a`."
+msgstr ""
+"이것은 회귀이므로, 나중에 스코어 벡터 :math:`\\mathbf{t}_a`\\ 가 있으면 :math:`\\mathbf{p}_a`\\ 의 해당 기울기 계수를 사용하여 "
+":math:`\\mathbf{X}_a`\\ 의 각 열을 예측할 수 있습니다. 따라서 :math:`k^\\text{th}`\\ 번째 열 :math:`\\mathbf{X}_k`\\"
+" 의 예측값은 기울기 계수 :math:`p_{k,a}`\\ 와 스코어 벡터 :math:`\\mathbf{t}_a`\\ 의 곱입니다. 또는 한 번의 연산으로 행렬 전체를 예측할 "
+"수도 있습니다: :math:`\\widehat{\\mathbf{X}} = \\mathbf{t}_a\\mathbf{p}'_a`."
+
+#: latent-variable-modelling/projection-to-latent-structures/how-the-pls-model-is-calculated.rst
+msgid ""
+"Notice that the loading vector :math:`\\mathbf{p}_a` was calculated *after* convergence of the "
+"4-arrow steps. In other words, these regression coefficients in :math:`\\mathbf{p}_a` do not take "
+"part in finding the direction :math:`\\mathbf{w}_a`; the model needs them to deflate "
+":math:`\\mathbf{X}_a` and to predict the values in the |X|-space from the scores. But why can't we"
+" use the :math:`\\mathbf{w}_a` vectors to predict the :math:`\\mathbf{X}_a` matrix?  Because after"
+" all, in arrow step 1 we were regressing columns of :math:`\\mathbf{X}_a` onto "
+":math:`\\mathbf{u}_a` in order to calculate regression coefficients :math:`\\mathbf{w}_a`. That "
+"would imply that a good prediction of :math:`\\mathbf{X}_a` would be "
+":math:`\\widehat{\\mathbf{X}}_a = \\mathbf{u}_a \\mathbf{w}'_a`."
+msgstr ""
+"로딩 벡터 :math:`\\mathbf{p}_a`\\ 는 4개의 화살표 단계가 수렴한 **뒤**\\ 에 계산했다는 점에 주목하십시오. 다시 말해 "
+":math:`\\mathbf{p}_a`\\ 에 있는 이 회귀계수들은 방향 :math:`\\mathbf{w}_a`\\ 를 찾는 데 관여하지 않습니다. 모형은 "
+":math:`\\mathbf{X}_a`\\ 를 디플레이션하고, 스코어로 |X|-공간의 값을 예측하는 데 이 계수들이 필요합니다. 그런데 왜 벡터 "
+":math:`\\mathbf{w}_a`\\ 로 행렬 :math:`\\mathbf{X}_a`\\ 를 예측할 수는 없을까요? 어쨌든 화살표 단계 1에서는 회귀계수 "
+":math:`\\mathbf{w}_a`\\ 를 계산하기 위해 :math:`\\mathbf{X}_a`\\ 의 열들을 :math:`\\mathbf{u}_a`\\ 에 대해 "
+"회귀시켰습니다. 그렇다면 :math:`\\widehat{\\mathbf{X}}_a = \\mathbf{u}_a \\mathbf{w}'_a`\\ 가 "
+":math:`\\mathbf{X}_a`\\ 의 좋은 예측이 될 것 같습니다."
+
+#: latent-variable-modelling/projection-to-latent-structures/how-the-pls-model-is-calculated.rst
+msgid ""
+"That would require us to know the scores :math:`\\mathbf{u}_a`. How can we calculate these?  We "
+"get them from :math:`\\mathbf{u}_a = \\dfrac{1}{\\mathbf{c}'_a\\mathbf{c}_a} \\cdot "
+"\\mathbf{Y}_a\\mathbf{c}_a`. And there's the problem: the values in :math:`\\mathbf{Y}_a` are not "
+"available when the PLS model is being used in the future, on new data. In the future we will only "
+"have the new values of :math:`\\mathbf{X}`. This is why we would rather predict "
+":math:`\\mathbf{X}_a` using the :math:`\\mathbf{t}_a` scores, since those "
+":math:`\\mathbf{t}`-scores are available in the future when we apply the model to new data."
+msgstr ""
+"그러려면 스코어 :math:`\\mathbf{u}_a`\\ 를 알아야 합니다. 이 스코어는 어떻게 계산할 수 있을까요? :math:`\\mathbf{u}_a = "
+"\\dfrac{1}{\\mathbf{c}'_a\\mathbf{c}_a} \\cdot \\mathbf{Y}_a\\mathbf{c}_a`\\ 에서 구합니다. 바로 여기에 문제가 "
+"있습니다. 나중에 PLS 모형을 새로운 데이터에 사용할 때에는 :math:`\\mathbf{Y}_a`\\ 의 값을 구할 수 없습니다. 그때에는 "
+":math:`\\mathbf{X}`\\ 의 새로운 값만 있습니다. 그래서 :math:`\\mathbf{t}_a` 스코어로 :math:`\\mathbf{X}_a`\\ 를 예측하는"
+" 편이 낫습니다. 나중에 새로운 데이터에 모형을 적용할 때 이 :math:`\\mathbf{t}`-스코어는 구할 수 있기 때문입니다."
+
+#: latent-variable-modelling/projection-to-latent-structures/how-the-pls-model-is-calculated.rst
+msgid ""
+"This whole discussion might also leave you asking why we even bother to have predictions of the "
+":math:`\\mathbf{X}`. We do this primarily to ensure orthogonality among the |t|-scores, by "
+"removing everything from :math:`\\mathbf{X}_a` that those scores explain (see the next deflation "
+"step)."
+msgstr ""
+"이 모든 설명을 읽고 나면, 애초에 :math:`\\mathbf{X}`\\ 의 예측값이 왜 필요한지 궁금할 수도 있습니다. 주된 이유는 |t|-스코어들이 서로 직교하도록 "
+"보장하기 위해서이며, 그 스코어들이 설명하는 모든 것을 :math:`\\mathbf{X}_a`\\ 에서 제거하여 그렇게 합니다(디플레이션의 다음 단계 참조)."
+
+#: latent-variable-modelling/projection-to-latent-structures/how-the-pls-model-is-calculated.rst
+msgid ""
+"These predictions of :math:`\\widehat{\\mathbf{X}}` are also used to calculate the squared "
+"prediction error, a very important consistency check when using the PLS model on new data."
+msgstr ""
+"이 예측값 :math:`\\widehat{\\mathbf{X}}`\\ 는 제곱예측오차를 계산하는 데에도 사용합니다. 제곱예측오차는 PLS 모형을 새로운 데이터에 사용할 때 매우"
+" 중요한 일관성 점검입니다."
+
+#: latent-variable-modelling/projection-to-latent-structures/how-the-pls-model-is-calculated.rst
+msgid "**Step 2: Remove the predicted variability from X and Y**"
+msgstr "**단계 2: 예측된 변동을 X와 Y에서 제거합니다**"
+
+#: latent-variable-modelling/projection-to-latent-structures/how-the-pls-model-is-calculated.rst
+msgid ""
+"Using the loadings, :math:`\\mathbf{p}_a` just calculated above, we remove from "
+":math:`\\mathbf{X}_a` the best prediction of :math:`\\mathbf{X}_a`, in other words, remove "
+"everything we can explain about it."
+msgstr ""
+"바로 위에서 계산한 로딩 :math:`\\mathbf{p}_a`\\ 를 사용하여, :math:`\\mathbf{X}_a`\\ 에서 :math:`\\mathbf{X}_a`\\ 의"
+" 가장 좋은 예측을 제거합니다. 다시 말해 이 행렬에 대해 설명할 수 있는 모든 것을 제거합니다."
+
+#: latent-variable-modelling/projection-to-latent-structures/how-the-pls-model-is-calculated.rst
+msgid ""
+"For the first component, the :math:`\\mathbf{X}_{a=1}` matrix contains the preprocessed raw "
+"|X|-data. By convention, :math:`\\mathbf{E}_{a=0}` is the residual matrix *before*  fitting the "
+"first component and is just the same matrix as :math:`\\mathbf{X}_{a=1}`, i.e. the data used to "
+"fit the first component."
+msgstr ""
+"첫 번째 성분에서 행렬 :math:`\\mathbf{X}_{a=1}`\\ 은 전처리한 |X|\\ 의 원자료입니다. 관례에 따라 :math:`\\mathbf{E}_{a=0}`\\"
+" 은 첫 번째 성분을 적합하기 **전**\\ 의 잔차 행렬이며, 행렬 :math:`\\mathbf{X}_{a=1}`\\ 과 같습니다. 즉 첫 번째 성분을 적합하는 데 사용한 "
+"데이터입니다."
+
+#: latent-variable-modelling/projection-to-latent-structures/how-the-pls-model-is-calculated.rst
+msgid "We also remove any variance explained from :math:`\\mathbf{Y}_a`:"
+msgstr "설명된 분산을 :math:`\\mathbf{Y}_a`\\ 에서도 제거합니다."
+
+#: latent-variable-modelling/projection-to-latent-structures/how-the-pls-model-is-calculated.rst
+msgid ""
+"For the first component, the :math:`\\mathbf{Y}_{a=1}` matrix contains the preprocessed raw data. "
+"By convention, :math:`\\mathbf{F}_{a=0}` is the residual matrix *before*  fitting the first "
+"component and is just the same matrix as :math:`\\mathbf{Y}_{a=1}`."
+msgstr ""
+"첫 번째 성분에서 행렬 :math:`\\mathbf{Y}_{a=1}`\\ 은 전처리한 원자료입니다. 관례에 따라 :math:`\\mathbf{F}_{a=0}`\\ 은 첫 번째 "
+"성분을 적합하기 **전**\\ 의 잔차 행렬이며, 행렬 :math:`\\mathbf{Y}_{a=1}`\\ 과 같습니다."
+
+#: latent-variable-modelling/projection-to-latent-structures/how-the-pls-model-is-calculated.rst
+msgid ""
+"Notice how in both deflation steps we only use the scores, :math:`\\mathbf{t}_a`, to deflate. The "
+"scores, :math:`\\mathbf{u}_a`, are not used for the reason described above: when applying the PLS "
+"model to new data in the future, we won't have the actual |y|-values, which means we also don't "
+"know the :math:`\\mathbf{u}_a` values."
+msgstr ""
+"디플레이션의 두 단계 모두에서 스코어 :math:`\\mathbf{t}_a`\\ 만 사용하여 디플레이션한다는 점에 주목하십시오. 스코어 "
+":math:`\\mathbf{u}_a`\\ 는 위에서 설명한 이유로 사용하지 않습니다. 나중에 PLS 모형을 새로운 데이터에 적용할 때에는 실제 |y|-값이 없으므로 "
+":math:`\\mathbf{u}_a` 값도 알 수 없습니다."
+
+#: latent-variable-modelling/projection-to-latent-structures/how-the-pls-model-is-calculated.rst
+msgid ""
+"The algorithm repeats all over again using the deflated matrices for the subsequent components."
+msgstr "알고리즘은 그다음 성분에 대해, 디플레이션한 행렬을 사용하여 처음부터 다시 반복합니다."
+
+#: latent-variable-modelling/projection-to-latent-structures/how-the-pls-model-is-calculated.rst
+msgid "What is the difference between |W| and |R|?"
+msgstr "|W|\\ 와 |R|\\ 의 차이는 무엇입니까?"
+
+#: latent-variable-modelling/projection-to-latent-structures/how-the-pls-model-is-calculated.rst
+msgid ""
+"After reading about the :ref:`NIPALS algorithm for PLS <LVM_PLS_calculation>` you should be aware "
+"that we deflate the |X| matrix after every component is extracted. This means that "
+":math:`\\mathbf{w}_1` are the weights that best predict the :math:`\\mathbf{t}_1` score values, "
+"our summary of the data in :math:`\\mathbf{X}_{a=1}` (the preprocessed raw data). Mathematically "
+"we can write the following:"
+msgstr ""
+":ref:`PLS의 NIPALS 알고리즘 <LVM_PLS_calculation>`\\ 을 읽었으므로, 각 성분을 추출할 때마다 행렬 |X|\\ 를 디플레이션한다는 것을 알고 "
+"있을 것입니다. 이는 :math:`\\mathbf{w}_1`\\ 이, :math:`\\mathbf{X}_{a=1}`\\ 에 있는 데이터(전처리한 원자료)를 요약하는 스코어 값 "
+":math:`\\mathbf{t}_1`\\ 을 가장 잘 예측하는 가중치라는 뜻입니다. 수학적으로는 다음과 같이 쓸 수 있습니다."
+
+#: latent-variable-modelling/projection-to-latent-structures/how-the-pls-model-is-calculated.rst
+msgid ""
+"The problem comes once we deflate. The :math:`\\mathbf{w}_2` vector is calculated from the "
+"deflated matrix :math:`\\mathbf{X}_{a=2}`, so  interpreting these scores is quite a bit harder."
+msgstr ""
+"문제는 디플레이션한 뒤에 생깁니다. 벡터 :math:`\\mathbf{w}_2`\\ 는 디플레이션한 행렬 :math:`\\mathbf{X}_{a=2}`\\ 에서 계산하므로, 이"
+" 스코어들을 해석하기가 훨씬 더 어렵습니다."
+
+#: latent-variable-modelling/projection-to-latent-structures/how-the-pls-model-is-calculated.rst
+msgid ""
+"The :math:`\\mathbf{w}_2` is not really giving us insight into the relationships between the "
+"score, :math:`\\mathbf{t}_2`, and the data, :math:`\\mathbf{X}`, but rather between the score and "
+"the *deflated* data, :math:`\\mathbf{X}_2`."
+msgstr ""
+":math:`\\mathbf{w}_2`\\ 는 실제로 스코어 :math:`\\mathbf{t}_2`\\ 와 데이터 :math:`\\mathbf{X}` 사이의 관계를 알려 주는 "
+"것이 아니라, 스코어와 **디플레이션한** 데이터 :math:`\\mathbf{X}_2` 사이의 관계를 알려 줍니다."
+
+#: latent-variable-modelling/projection-to-latent-structures/how-the-pls-model-is-calculated.rst
+msgid "Ideally we would like a set of vectors we can interpret directly; something like:"
+msgstr "이상적으로는 직접 해석할 수 있는 벡터들이 있으면 좋겠습니다. 예를 들면 다음과 같습니다."
+
+#: latent-variable-modelling/projection-to-latent-structures/how-the-pls-model-is-calculated.rst
+msgid ""
+"One can show, using repeated substitution, that a matrix |R|, whose columns contain "
+":math:`\\mathbf{r}_a`, can be found from: :math:`\\mathbf{R} = "
+"\\mathbf{W}\\left(\\mathbf{P}'\\mathbf{W}\\right)^{-1}`. The first column, :math:`\\mathbf{r}_1 = "
+"\\mathbf{w}_1`."
+msgstr ""
+"반복하여 대입하면, 열이 :math:`\\mathbf{r}_a`\\ 로 이루어진 행렬 |R|\\ 을 다음에서 구할 수 있음을 보일 수 있습니다: "
+":math:`\\mathbf{R} = \\mathbf{W}\\left(\\mathbf{P}'\\mathbf{W}\\right)^{-1}`. 첫 번째 열은 "
+":math:`\\mathbf{r}_1 = \\mathbf{w}_1`\\ 입니다."
+
+#: latent-variable-modelling/projection-to-latent-structures/how-the-pls-model-is-calculated.rst
+msgid ""
+"So our preference is to interpret the |R| weights (often called :math:`\\mathbf{W}^*` in some "
+"literature), rather than the |W| weights when investigating the relationships in a PLS model."
+msgstr ""
+"따라서 PLS 모형에서 관계를 조사할 때에는 |W| 가중치보다 |R| 가중치(일부 문헌에서는 흔히 :math:`\\mathbf{W}^*`\\ 라고 부릅니다)를 해석하는 편을 "
+"선호합니다."

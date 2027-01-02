@@ -1,0 +1,139 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: latent-variable-modelling/projection-to-latent-structures/advantages-of-projection-to-latent-structures.rst
+msgid "Advantages of the projection to latent structures (PLS) method"
+msgstr "潜结构投影（PLS）方法的优点"
+
+#: latent-variable-modelling/projection-to-latent-structures/advantages-of-projection-to-latent-structures.rst
+msgid ""
+"So for predictive uses, a PLS model is very similar to :ref:`principal component regression "
+"<LVM_PCR>` (PCR) models. And PCR models were a big improvement over using multiple linear "
+"regression (MLR). In brief, :ref:`PCR was shown to have these advantages "
+"<PCR_advantages_over_MLR>`:"
+msgstr ""
+"因此，就预测用途而言，PLS 模型与\\ :ref:`主成分回归 <LVM_PCR>`\\ （PCR）模型非常相似，而 PCR 模型与多元线性回归（MLR）相比有很大改进。简要地说，\\ "
+":ref:`前面已经说明 PCR 具有以下优点 <PCR_advantages_over_MLR>`\\ ："
+
+#: latent-variable-modelling/projection-to-latent-structures/advantages-of-projection-to-latent-structures.rst
+msgid ""
+"It handles the correlation among variables in |X| by building a PCA model first, then using those "
+"orthogonal scores, |T|, instead of |X| in an ordinary multiple linear regression. This prevents us"
+" from having to resort to variable selection."
+msgstr "它处理 |X| 中变量之间相关性的方法，是先建立 PCA 模型，然后在普通的多元线性回归中用这些正交的得分 |T| 代替 |X|\\ 。这样就不必借助变量选择。"
+
+#: latent-variable-modelling/projection-to-latent-structures/advantages-of-projection-to-latent-structures.rst
+msgid "It extracts these scores |T| even if there are missing values in |X|."
+msgstr "即使 |X| 中有缺失值，它也能提取这些得分 |T|\\ 。"
+
+#: latent-variable-modelling/projection-to-latent-structures/advantages-of-projection-to-latent-structures.rst
+msgid ""
+"We reduce, but don't remove, the severity of the assumption in MLR that the predictors, |T| in "
+"this case, are noise-free. This is because the PCA scores are less noisy than the raw data |X|."
+msgstr "MLR 假定预测变量（这里是 |T|\\ ）没有噪声。PCR 减轻了这一假定的严重程度，但没有消除它。这是因为 PCA 得分的噪声比原始数据 |X| 小。"
+
+#: latent-variable-modelling/projection-to-latent-structures/advantages-of-projection-to-latent-structures.rst
+msgid ""
+"With MLR we require that :math:`N > K` (number of observations is greater than the number of "
+"variables), but with PCR this is reduced to :math:`N > A`, and since :math:`A \\ll K` this "
+"requirement is often true, especially for spectral data sets."
+msgstr ""
+"使用 MLR 时要求 :math:`N > K`\\ （观测的个数大于变量的个数），而使用 PCR 时，这一要求降低为 :math:`N > A`\\ 。由于 :math:`A \\ll K`\\"
+" ，这一要求常常能够满足，对于光谱数据集尤其如此。"
+
+#: latent-variable-modelling/projection-to-latent-structures/advantages-of-projection-to-latent-structures.rst
+msgid ""
+"We get the great benefit of a consistency check on the raw data, using SPE and |T2| from PCA, "
+"before moving to the second prediction step."
+msgstr "在进行第二步的预测之前，可以利用 PCA 的 SPE 和 |T2| 对原始数据进行一致性检查，这是一个很大的好处。"
+
+#: latent-variable-modelling/projection-to-latent-structures/advantages-of-projection-to-latent-structures.rst
+msgid "An important point is that PCR is a two-step process:"
+msgstr "重要的一点是，PCR 是一个两步过程："
+
+#: latent-variable-modelling/projection-to-latent-structures/advantages-of-projection-to-latent-structures.rst
+msgid ""
+"Two block diagrams. Multiple linear regression: the N by K matrix X leads, by MLR, to the N by 1 "
+"vector y. Principal component regression: X leads, by PCA, to the N by A score matrix T, which "
+"leads, by MLR, to y."
+msgstr ""
+"两幅框图。多元线性回归：N 行 K 列的矩阵 X 通过 MLR 得到 N 行 1 列的向量 y。主成分回归：X 通过 PCA 得到 N 行 A 列的得分矩阵 T，T 再通过 MLR 得到 y。"
+
+#: latent-variable-modelling/projection-to-latent-structures/advantages-of-projection-to-latent-structures.rst
+msgid ""
+"In other words, we replace the :math:`N \\times K` matrix of raw data with a smaller :math:`N "
+"\\times A` matrix of data that summarizes the original |X| matrix. Then we relate these scores to "
+"the |y| variable. Mathematically it is a two-step process:"
+msgstr ""
+"换句话说，我们用一个较小的 :math:`N \\times A` 数据矩阵代替 :math:`N \\times K` 的原始数据矩阵，前者是对原来的 |X| 矩阵的概括。然后把这些得分与 "
+"|y| 变量联系起来。在数学上，这是一个两步过程："
+
+#: latent-variable-modelling/projection-to-latent-structures/advantages-of-projection-to-latent-structures.rst
+msgid "The PLS model goes a bit further and introduces some additional advantages over PCR:"
+msgstr "PLS 模型更进一步，与 PCR 相比还有一些优点："
+
+#: latent-variable-modelling/projection-to-latent-structures/advantages-of-projection-to-latent-structures.rst
+msgid ""
+"A single PLS model can be built for multiple, correlated |Y| variables. The PLS model uses all the"
+" |Y|-variables, and the correlation among them, to find its components; in PCR the components are "
+"found from |X| alone, and only the regression on the scores is repeated for each column in |Y|."
+msgstr ""
+"对于多个相关的 |Y| 变量，可以只建立一个 PLS 模型。PLS 模型利用所有的 |Y| 变量以及它们之间的相关性来求其成分；而在 PCR 中，成分只由 |X| 求得，对 |Y| "
+"的每一列重复进行的只是对得分的回归。"
+
+#: latent-variable-modelling/projection-to-latent-structures/advantages-of-projection-to-latent-structures.rst
+msgid ""
+"Like PCR, the PLS model assumes that there is error in |X|; it also models |Y| with a residual of "
+"its own."
+msgstr "与 PCR 一样，PLS 模型假定 |X| 中存在误差；它对 |Y| 也建立模型，并带有单独的残差。"
+
+#: latent-variable-modelling/projection-to-latent-structures/advantages-of-projection-to-latent-structures.rst
+msgid ""
+"PLS is more efficient than PCR in two ways: with PCR, one or more of the score columns in |T| may "
+"only have a small correlation with |Y|, so these scores are needlessly calculated. Or as is more "
+"common, we have to extract many PCA components, going beyond the level of what would normally be "
+"calculated (essentially over fitting the PCA model), in order to capture sufficient predictive "
+"columns in |T|. This augments the size of the PCR model, and makes interpretation harder, which is"
+" already strained by the two-step modelling required for PCR."
+msgstr ""
+"PLS 在两个方面比 PCR 更高效。使用 PCR 时，\\ |T| 中可能有一个或多个得分列与 |Y| 的相关性很小，这些得分的计算就是不必要的。或者，更常见的情况是，为了在 |T| "
+"中得到足够多的有预测能力的列，必须提取许多 PCA 成分，超出通常会计算的个数（实质上是使 PCA 模型过拟合）。这增大了 PCR 模型的规模，也使解释更加困难，而 PCR "
+"所需的两步建模本来就已经使解释不太容易。"
+
+#: latent-variable-modelling/projection-to-latent-structures/advantages-of-projection-to-latent-structures.rst
+msgid ""
+"Similar to PCA, the basis for PCR, we have that PLS also extracts sequential components, but it "
+"does so using the data in both |X| *and* |Y|. So it can be seen to be very similar to PCR, but "
+"that it calculates the model in one go. From the last point just mentioned, it is not surprising "
+"that PLS often requires fewer components than PCR to achieve the same level of prediction."
+msgstr ""
+"PCA 是 PCR 的基础。与 PCA 类似，PLS 也是依次提取各个成分，但它同时使用 |X| **和** |Y| 两者的数据。因此，可以认为它与 PCR "
+"非常相似，只是一次就计算出模型。由上面最后一点可知，要达到相同的预测水平，PLS 所需的成分往往比 PCR 少，这并不令人意外。"
+
+#: latent-variable-modelling/projection-to-latent-structures/advantages-of-projection-to-latent-structures.rst
+msgid ""
+"We will get into the details shortly, but as a starting approximation, you can visualize PLS as a "
+"method that extracts a single set of scores, |T|, from both |X| and |Y| simultaneously."
+msgstr "我们很快就会介绍细节，但作为初步的近似，您可以把 PLS 想象成同时从 |X| 和 |Y| 中提取一组得分 |T| 的方法。"
+
+#: latent-variable-modelling/projection-to-latent-structures/advantages-of-projection-to-latent-structures.rst
+msgid ""
+"The blocks of a PLS model. On the left: X, with N rows and K columns; its scores T, with N rows "
+"and A columns; and its weights W', with A rows and K columns. On the right: Y, with N rows and M "
+"columns; its scores U, with N rows and A columns; and its weights C', with A rows and M columns."
+msgstr ""
+"PLS 模型的各个数据块。左边：N 行 K 列的 X；它的得分 T，有 N 行 A 列；以及它的权重 W'，有 A 行 K 列。右边：N 行 M 列的 Y；它的得分 U，有 N 行 A "
+"列；以及它的权重 C'，有 A 行 M 列。"
+
+#: latent-variable-modelling/projection-to-latent-structures/advantages-of-projection-to-latent-structures.rst
+msgid ""
+"From an engineering point of view this is quite a satisfying interpretation. After all, the "
+"variables we chose to be in |X| and in |Y| come from the same system. That system is driven (moved"
+" around) by the *same underlying latent variables*."
+msgstr "从工程的角度看，这是一种很令人满意的解释。毕竟，我们选择放入 |X| 和 |Y| 的变量来自同一个系统。这个系统由\\ **相同的基础潜变量**\\ 驱动（使其变动）。"

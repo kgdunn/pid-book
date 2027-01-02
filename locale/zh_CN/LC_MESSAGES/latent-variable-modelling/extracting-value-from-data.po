@@ -1,0 +1,528 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid "Extracting value from data"
+msgstr "从数据中提取价值"
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid "There are five main areas where engineers use large quantities of data."
+msgstr "工程师使用大量数据的领域主要有五个。"
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid "**Improved process understanding**"
+msgstr "**加深对过程的理解**"
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid ""
+"This is an implicit goal in any data analysis: either we confirm what we know about the process, "
+"or we see something unusual show up and learn from it. Plots that show, in one go, how a complex "
+"set of variables interact and relate to each other are required for this step."
+msgstr "这是任何数据分析中都隐含的目标：要么确认我们对过程已有的认识，要么看到某种不寻常的现象并从中学习。这一步需要能够一次就显示出一组复杂变量如何相互作用、如何相互关联的图。"
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid "**Troubleshooting process problems**"
+msgstr "**排查过程中的问题**"
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid ""
+"Troubleshooting occurs after a problem has occurred. There are many potential sources that could "
+"have caused the problem. Screening tools are required that will help isolate the variables most "
+"related to the problem. These variables, combined with our engineering knowledge, are then used to"
+" troubleshoot why the problem occurred."
+msgstr "故障排查在问题发生之后进行。可能导致问题的来源很多，因此需要筛选工具，帮助找出与问题最相关的变量。然后把这些变量与我们的工程知识结合起来，排查问题发生的原因。"
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid "**Improving, optimizing and controlling processes**"
+msgstr "**改进、优化和控制过程**"
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid ""
+"We have already introduced the concept of :ref:`designed experiments and response surface methods "
+"<SECTION-design-analysis-experiments>`. These are excellent tools to intentionally manipulate your"
+" process so that you can find a more optimal operating point, or even develop a new product. We "
+"will show how latent variable tools can be used on a large historical data set to improve process "
+"operation, and to move to a new operating point. There are also tools for applying process control"
+" in the latent variable space."
+msgstr ""
+"我们已经介绍过\\ :ref:`设计实验和响应曲面方法 <SECTION-design-analysis-experiments>`\\ "
+"的概念。这些都是非常好的工具，可以用来有意地改变过程，从而找到更优的操作点，甚至开发出新产品。我们将说明如何把潜变量工具用于大型历史数据集，以改进过程的运行，并转移到新的操作点。也有一些工具可以在潜变量空间中进行过程控制。"
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid "**Predictive modelling** (inferential sensors)"
+msgstr "**预测建模**\\ （推断传感器，\\ *inferential sensors*\\ ）"
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid ""
+"The section on :ref:`least squares modelling <SECTION-least-squares-modelling>` provided you with "
+"a tool for making predictions. We will show some powerful examples of how a \"difficult-to-"
+"measure\" variable can be predicted in real-time, using other easy-to-obtain process data. Least "
+"squares modelling is a good tool, but it lacks some of the advantages that latent variable methods"
+" provide, such as the ability to handle highly collinear data, and data with missing values."
+msgstr ""
+":ref:`最小二乘建模 <SECTION-least-squares-modelling>`\\ "
+"一节为您提供了一种进行预测的工具。我们将展示一些很有说服力的例子，说明如何利用其他容易获得的过程数据，实时预测一个“难以测量”的变量。最小二乘建模是一种很好的工具，但它缺少潜变量方法所具有的一些优点，例如能够处理高度共线的数据和含有缺失值的数据。"
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid "**Process monitoring**"
+msgstr "**过程监控**"
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid ""
+"Once a process is running, we require monitoring tools to ensure that it maintains and stays at "
+"optimal performance. We have already considered :ref:`process monitoring charts <SECTION-process-"
+"monitoring>` for univariate process monitoring. In this section we extend that concept to "
+"monitoring multiple variables."
+msgstr ""
+"过程一旦运行起来，就需要监控工具来确保它保持在最优的运行状态。我们已经讨论过用于单变量过程监控的\\ :ref:`控制图 <SECTION-process-monitoring>`\\ "
+"。在本节中，我们把这一概念扩展到对多个变量的监控。"
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid "The types of data engineers deal with now"
+msgstr "工程师现在处理的数据类型"
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid ""
+"When statistical methods were first applied to manufacturing and chemical processes, from the "
+"1920s to the 1950s, data collected from a process were, at most, just a handful of columns. These "
+"data were collected manually and often at considerable expense."
+msgstr "从 1920 年代到 1950 年代，统计方法最初应用于制造过程和化工过程时，从一个过程中收集的数据最多只有几列。这些数据由人工收集，而且往往花费相当大。"
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid ""
+"The \"classical\" tools required to visualize and understand these datasets are :ref:`scatter "
+"plots <visualization_scatter_plots>`, :ref:`time-series plots <visualization_time_series>`, "
+":ref:`Shewhart charts <monitoring_shewhart_chart>` and :ref:`EWMA charts <monitoring_EWMA>` for "
+"process monitoring, and :ref:`multiple linear regression <LS_multiple_X_MLR>` (MLR) least-squares "
+"models; all the tools which we have already learned about so far."
+msgstr ""
+"可视化和理解这些数据集所需的“经典”工具包括\\ :ref:`散点图 <visualization_scatter_plots>`\\ 、\\ :ref:`时间序列图 "
+"<visualization_time_series>`\\ 、用于过程监控的 :ref:`Shewhart 控制图 <monitoring_shewhart_chart>`\\ 和 "
+":ref:`EWMA 控制图 <monitoring_EWMA>`\\ ，以及\\ :ref:`多元线性回归 <LS_multiple_X_MLR>`\\ "
+"（MLR）最小二乘模型；这些都是我们到目前为止已经学过的工具。"
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid ""
+"We will represent any data set as a matrix, called |X|, where each row in |X| contains values "
+"taken from an *object* of some sort. These rows, or *observations* could be a collection of "
+"measurements at a particular point in time, various properties on a sample of final product, or a "
+"sample of raw material from a supplier. The columns in |X| are the values recorded for each "
+"observation. We call these the *variables* and there are :math:`K` of them; the number of "
+"observations (rows) is :math:`N`."
+msgstr ""
+"我们把任何数据集都表示为一个矩阵，称为 |X|\\ ，其中 |X| 的每一行包含取自某种\\ **对象**\\ 的值。这些行，即\\ **观测**\\ "
+"，可以是某一时刻的一组测量值、一个最终产品样品的各种性质，或者供应商提供的一个原材料样品。\\ |X| 的列是为每个观测记录的值。我们把它们称为\\ **变量**\\ ，共有 :math:`K` "
+"个；观测（行）的个数为 :math:`N`\\ 。"
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid ""
+"A tall, narrow rectangle labelled X, with N marked on its rows and K on its columns: there are "
+"many more rows than columns."
+msgstr "一个又高又窄的矩形，标记为 X，行方向标有 N，列方向标有 K：行数远多于列数。"
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid ""
+"These data sets from the 1950's frequently had many more rows than columns, because it was "
+"expensive and time-consuming to measure additional columns. The choice of which columns to measure"
+" was carefully thought out, so that they didn't unnecessarily duplicate the same measurement. As a"
+" result:"
+msgstr "1950 年代的这些数据集，行数往往远多于列数，因为测量更多的列既昂贵又费时。测量哪些列是经过仔细考虑的，以避免不必要地重复同样的测量。因此："
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid "the columns of X were often independent, with little or no overlapping information"
+msgstr "X 的各列往往相互独立，重叠的信息很少或没有"
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid "the variables were measured in a controlled environment, with a low amount of error"
+msgstr "变量是在受控的环境中测量的，误差很小"
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid ""
+"These data sets suit the so-called \"classical\" tools, especially least squares modelling: the "
+"columns are not collinear, and the variables carry little error. Data sets that engineers "
+"currently deal with though can be of any configuration with both large and small :math:`N` and "
+"large and small :math:`K`, but more likely we have many columns for each observation."
+msgstr ""
+"这类数据集适合使用所谓的“经典”工具，特别是最小二乘建模：各列不共线，变量的误差也很小。然而，工程师目前处理的数据集可以是任意形式，\\ :math:`N` 可大可小，\\ :math:`K` "
+"也可大可小，但更常见的情况是每个观测都有许多列。"
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid "**Small N and small K**"
+msgstr "**N 小，K 小**"
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid ""
+"These cases are mostly for when we have expensive measurements, and they are hard to obtain "
+"frequently. Classical methods to visualize and analyze these data usually work well: scatterplots,"
+" linear regression, *etc*."
+msgstr "这种情况大多出现在测量昂贵、难以频繁获得数据的时候。用于可视化和分析这类数据的经典方法通常很有效：散点图、线性回归等。"
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid "**Small N and large K**"
+msgstr "**N 小，K 大**"
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid ""
+"This case is common for laboratory instrumentation, particularly spectroscopic devices. In recent "
+"years we are routinely collecting large quantities of data. A typical example is with near-"
+"infrared probes embedded in the process (in-line). These probes record a spectral response at "
+"around 1000 to 2000 different wavelengths. The data are represented in |X| using one wavelength "
+"per column and each sample appears in a row. The illustration here shows data from :math:`N=460` "
+"samples, with data recorded every 2 nm (:math:`K=650`)."
+msgstr ""
+"这种情况在实验室仪器中很常见，尤其是光谱仪器。近年来，我们经常性地收集大量数据。一个典型的例子是安装在过程中的近红外探头（在线测量）。这些探头记录大约 1000 到 2000 "
+"个不同波长处的光谱响应。在 |X| 中，每个波长用一列表示，每个样品占一行。这里的图显示了 :math:`N=460` 个样品的数据，每隔 2 nm 记录一次（\\ :math:`K=650`\\"
+" ）。"
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid "460 tablet spectra overlaid, absorbance against wavelength"
+msgstr "460 个药片的光谱叠加在一起，显示吸光度随波长的变化"
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid ""
+"Obviously not all the columns in this matrix are important; some regions are more useful than "
+"others, and columns immediately adjacent to each other are extremely similar (non-independent)."
+msgstr "显然，这个矩阵中并不是所有的列都重要；有些波段比其他波段更有用，而且彼此相邻的列极为相似（不独立）。"
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid ""
+"An ordinary least squares regression model, where we would like to predict some :math:`y`-variable"
+" from these spectral data, cannot be calculated when :math:`K>N`, since we are then estimating "
+"more unknowns than we have observations for. A common strategy used to deal with non-independence "
+"is to select only a few columns (wavelengths in the spectral example) so that :math:`K < N`. The "
+"choice of columns is subjective, so a better approach is required, such as :ref:`projection to "
+"latent structures <SECTION_PLS>`."
+msgstr ""
+"如果想用普通最小二乘回归模型，从这些光谱数据预测某个 :math:`y` 变量，那么当 :math:`K>N` "
+"时就无法计算，因为此时要估计的未知数多于观测的个数。处理不独立性的一种常用策略是只选择少数几列（在光谱的例子中就是波长），使得 :math:`K < N`\\ "
+"。列的选择是主观的，因此需要一种更好的方法，例如\\ :ref:`潜结构投影 <SECTION_PLS>`\\ 。"
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid "**N much larger than K**"
+msgstr "**N 远大于 K**"
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid ""
+"A current-day chemical refinery easily records about 2 observations (rows) per second on around "
+"2000 to 5000 variables (called tags); generating in the region of 30 to 80 kB of data per second "
+"when each value is stored in 8 bytes, which is several GB per day. The number of columns is large,"
+" but the number of rows soon becomes far larger."
+msgstr ""
+"当今的炼油化工厂很容易做到对大约 2000 到 5000 个变量（称为“位号”，\\ *tags*\\ ）每秒记录约 2 个观测（行）；如果每个值用 8 字节存储，每秒就产生大约 30 到 80 "
+"kB 的数据，即每天若干 GB。列数很大，但行数很快就会变得比列数大得多。"
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid ""
+"For example, a modest size distillation column would have about 35 temperature measurements, 5 to "
+"10 flow rates, 10 or so pressure measurements, and then about 5 more measurements derived from "
+"these recorded values."
+msgstr "例如，一座中等规模的精馏塔大约有 35 个温度测量值、5 到 10 个流量、10 个左右的压力测量值，另外还有大约 5 个由这些记录值推导出来的测量值。"
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid ""
+"A distillation column with a condenser and a drum on its overhead line. Nine dots mark the "
+"temperature probes: six down the column, one in the condenser, one in the drum and one on the "
+"outlet line."
+msgstr "一座精馏塔，塔顶管线上有一个冷凝器和一个回流罐。九个圆点标出温度探头的位置：六个沿塔身向下分布，一个在冷凝器中，一个在回流罐中，一个在出口管线上。"
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid ""
+"An `industrial distillation example <https://openmv.net/info/distillation-tower>`_ is given on the"
+" data set website with :math:`N=253` and :math:`K=27`, from a small column in Canada."
+msgstr ""
+"数据集网站上提供了一个\\ `工业精馏的例子 <https://openmv.net/info/distillation-tower>`__\\ ，其中 :math:`N=253`\\ ，\\ "
+":math:`K=27`\\ ，数据来自加拿大的一座小型精馏塔。"
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid "**N approximately equal to K**"
+msgstr "**N 约等于 K**"
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid ""
+"The case of squarish matrices mostly occurs by chance: we just happen to have roughly the same "
+"number of variables as observations."
+msgstr "矩阵接近方形的情况大多是偶然出现的：只是变量的个数碰巧与观测的个数大致相同。"
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid "**X and Y matrices**"
+msgstr "**X 矩阵和 Y 矩阵**"
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid ""
+"This situation arises when we would like to predict one or more variables from another group of "
+"variables. We have already seen this data structure in the :ref:`least squares section "
+"<LS_multiple_X_MLR>` where there was a single :math:`y`-variable, :math:`M = 1`, but more "
+"generally we would like to predict several :math:`y`-values from the same data in |X|."
+msgstr ""
+"当我们想从一组变量预测另外一个或多个变量时，就会出现这种情况。我们已经在\\ :ref:`最小二乘一节 <LS_multiple_X_MLR>`\\ 中见过这种数据结构，那里只有单个 "
+":math:`y` 变量，即 :math:`M = 1`\\ ；但更一般地，我们希望从 |X| 中的同一组数据预测多个 :math:`y` 值。"
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid ""
+"Two rectangles side by side: the matrix X, with N rows and K columns, and a narrower matrix Y, "
+"with N rows and M columns."
+msgstr "并排的两个矩形：矩阵 X，有 N 行和 K 列；以及较窄的矩阵 Y，有 N 行和 M 列。"
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid ""
+"The \"classical\" solution to this problem is to build and maintain :math:`M` different least "
+"squares models. We will see in the section on  :ref:`projection to latent structures "
+"<SECTION_PLS>` that we can build a single regression model. The section on :ref:`principal "
+"component regression <LVM_PCR>` also investigates the above data structure, but for single "
+":math:`y`-variables."
+msgstr ""
+"这个问题的“经典”解法是建立并维护 :math:`M` 个不同的最小二乘模型。在\\ :ref:`潜结构投影 <SECTION_PLS>`\\ 一节中我们将看到，可以只建立一个回归模型。\\ "
+":ref:`主成分回归 <LVM_PCR>`\\ 一节也研究上述数据结构，但针对的是单个 :math:`y` 变量。"
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid "**3D data sets and higher dimensions**"
+msgstr "**3D 及更高维的数据集**"
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid ""
+"These data tables are becoming very common, especially since 2000 onwards. A typical example is "
+"for image data from digital cameras. In this illustration a single image is taken at a point in "
+"time. The camera records the response at 6 different wavelengths, and the :math:`x-y` spatial "
+"directions (top-to-bottom and left-to-right). These values are recorded in a 3D data cube."
+msgstr ""
+"这类数据表正变得非常普遍，特别是自 2000 年以来。一个典型的例子是数码相机的图像数据。在这幅示意图中，在某一时刻拍摄了一幅图像。相机记录 6 个不同波长处的响应，以及 :math:`x-y` "
+"空间方向（从上到下和从左到右）。这些值记录在一个 3D 数据立方体中。"
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid ""
+"Six layers stacked on top of each other, one per wavelength. Arrows name the three directions of "
+"the data cube: top-to-bottom, left-to-right and wavelengths."
+msgstr "六个图层上下堆叠，每个波长一层。箭头标明数据立方体的三个方向：从上到下、从左到右，以及波长。"
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid ""
+"A fourth dimension can be added to this data if we start recording images over time. Such systems "
+"generate between 1 and 5 Mb of data per second. As with the spectral data set mentioned earlier, "
+"these camera systems generate large quantities of redundant data, because neighbouring pixels, "
+"both in time and spatially, are so similar. It is a case of high noise and little real "
+"information."
+msgstr ""
+"如果开始随时间记录图像，就可以给这些数据增加第四个维度。这样的系统每秒产生 1 到 5 Mb "
+"的数据。与前面提到的光谱数据集一样，这些相机系统会产生大量冗余数据，因为无论在时间上还是在空间上，相邻的像素都非常相似。这是一种噪声高而真实信息少的情况。"
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid "**Batch data sets**"
+msgstr "**批次数据集**"
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid ""
+"Batch systems are common with high-value products: pharmaceuticals, fine chemicals, and polymers. "
+"The |Z| matrix below contains data that describes how the batch is prepared and also contains data"
+" that is constant over the duration of the whole batch. The |X| matrix contains the recorded "
+"values for each variable over the duration of the batch. For example, temperature ramp-up and "
+"ramp-down, flow rates of coolant, agitator speeds and so on. The final product properties, "
+"recorded at the end of the batch, are collected in matrix |Y|."
+msgstr ""
+"批次系统常用于高价值产品：药品、精细化学品和聚合物。下面的 |Z| 矩阵包含描述批次如何准备的数据，也包含在整个批次期间保持不变的数据。\\ |X| "
+"矩阵包含每个变量在批次期间的记录值，例如温度的升降、冷却剂流量、搅拌器转速等。最终产品的性质在批次结束时记录，收集在矩阵 |Y| 中。"
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid ""
+"Three blocks side by side. Z is a matrix with N rows, one per batch. X is a stack of layers, with "
+"arrows that name its three directions: batches, variables and time. Y is a matrix with one row per"
+" batch."
+msgstr "并排的三个数据块。Z 是一个有 N 行的矩阵，每个批次一行。X 是一叠图层，箭头标明它的三个方向：批次、变量和时间。Y 是一个每个批次一行的矩阵。"
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid ""
+"An example of batch trajectory data, in matrix |X|, where there are 4 variables, recorded at 80 "
+"time points, on about 20 batches is shown here:"
+msgstr "这里是矩阵 |X| 中批次轨迹数据的一个例子，有 4 个变量，在 80 个时间点上记录，共约 20 个批次："
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid ""
+"Four panels of overlaid batch trajectories against time, from 0 to 80: ethanol, temperature, NH3 "
+"in feed and air flow. In each panel most batches follow the same path, and a few batches lie away "
+"from the rest."
+msgstr "四个子图，把各批次的轨迹叠加显示，横轴为时间，从 0 到 80：乙醇、温度、进料中的 NH3 和空气流量。在每个子图中，大多数批次沿着相同的路径变化，少数几个批次偏离其余批次。"
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid "**Data fusion**"
+msgstr "**数据融合**"
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid ""
+"This is a recent buzz-word that simply means we collect and use data from multiple sources. "
+"Imagine the batch system above: we already have data in |Z| recorded by manual entry, data in |X| "
+"recorded by sensors on the process, and then |Y|, typically from lab measurements. We might even "
+"have a near infrared probe in the reactor that provides a complete spectrum (a vector) at each "
+"point in time. The process of combining these data sets together is called data fusion. Each data "
+"set is often referred to as a :index:`block <single: block (data set)>`. We prefer to use the term"
+" :index:`multiblock` data analysis when dealing with combined data sets."
+msgstr ""
+"这是近年来的一个流行词，意思只是我们收集并使用来自多个来源的数据。设想上面的批次系统：\\ |Z| 中已经有人工录入的数据，\\ |X| 中有过程传感器记录的数据，然后是 |Y|\\ "
+"，通常来自实验室测量。反应器中甚至还可能有一个近红外探头，在每个时间点提供一条完整的光谱（一个向量）。把这些数据集组合在一起的过程称为数据融合。每个数据集通常称为一个\\ :index:`数据块 "
+"<single: block (data set)>`\\ 。在处理组合数据集时，我们更愿意使用\\ :index:`多块 <multiblock>`\\ 数据分析这一术语。"
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid "Issues faced with engineering data"
+msgstr "工程数据面临的问题"
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid "**Size of the data**"
+msgstr "**数据的规模**"
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid ""
+"The most outstanding feature of the above data sets is their large size, both in terms of the "
+"number of rows and columns. This is primarily because data acquisition and data storage has become"
+" cheap."
+msgstr "上述数据集最突出的特点是规模大，行数和列数都是如此。这主要是因为数据采集和数据存储已经变得便宜。"
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid ""
+"The number of rows isn't too big of a deal: we can sub-sample the data, use parallel processors on"
+" our computers or distributed computing (for example, on rented cloud machines) to deal with this."
+" The bigger problem is the number of columns in the data arrays. A data set with :math:`K` columns"
+" can be visualized using :math:`K(K-1)/2` :ref:`scatterplots "
+"<LVM_visualization_scatterplot_matrix>`, one for each pair of variables;  this is manageable for "
+":math:`K < 8`, but the quadratic number of combinations prevents us from using scatterplot "
+"matrices to visualize this data, especially when :math:`K>10`."
+msgstr ""
+"行数并不是太大的问题：我们可以对数据进行二次抽样，使用计算机上的并行处理器，或者使用分布式计算（例如租用的云计算机）来应对。更大的问题是数据阵列中的列数。一个有 :math:`K` "
+"列的数据集可以用 :math:`K(K-1)/2` 幅\\ :ref:`散点图 <LVM_visualization_scatterplot_matrix>`\\ 来可视化，每对变量一幅；当 "
+":math:`K < 8` 时，这还可以应付，但组合的数目按平方增长，使我们无法用散点图矩阵来可视化这些数据，尤其是当 :math:`K>10` 时。"
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid "The need here is for a tool that deals with large :math:`K`."
+msgstr "因此需要一种能够处理大 :math:`K` 的工具。"
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid "**Lack of independence**"
+msgstr "**缺乏独立性**"
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid ""
+"The lack of independence is a big factor in modern data sets - it is problematic for example with "
+"MLR where the :math:`\\mathbf{X}'\\mathbf{X}` becomes ill-conditioned as the columns become more "
+"dependent, and singular when one column is an exact linear combination of the others. Sometimes we"
+" can make our data more independent by selecting a reduced number of columns, but this requires "
+"good knowledge of the system being investigated, is time-consuming, and we risk omitting important"
+" variables."
+msgstr ""
+"缺乏独立性是现代数据集中的一个重要因素。例如，它会给 MLR 带来问题：各列之间的相关程度越高，\\ :math:`\\mathbf{X}'\\mathbf{X}` "
+"就越病态；当某一列恰好是其他列的线性组合时，它就是奇异的。有时，我们可以通过选择较少的列来使数据更加独立，但这需要对所研究的系统有很好的了解，耗费时间，并且有遗漏重要变量的风险。"
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid "**Low signal to noise ratio**"
+msgstr "**信噪比低**"
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid ""
+"Engineering systems are usually kept as stable as possible: the ideal being a flat line. Data from"
+" such systems have very little signal and high noise. Even though we might record 50 kB per second"
+" from various sensors, computer systems can, and actually do, \"throw away\" much of the data. "
+"This is not advisable from a multivariate data analysis perspective, but the reasoning behind it "
+"is hard to fault: much of the data we collect is not very informative. A lot of it is just from "
+"constant operation, noise, slow drift or error."
+msgstr ""
+"工程系统通常保持得尽可能稳定：理想情况是一条平直的线。来自这类系统的数据，信号很少，噪声很高。即使我们每秒从各种传感器记录 50 kB "
+"的数据，计算机系统也可以，而且实际上确实会“丢弃”其中的大部分。从多变量数据分析的角度看，这种做法并不可取，但其背后的理由很难反驳：我们收集的许多数据所含的信息并不多。其中很大一部分只是来自恒定的运行、噪声、缓慢的漂移或误差。"
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid ""
+"Finding the interesting signals in these routine data (also known as :index:`happenstance data "
+"<single: happenstance data>`), is a challenge."
+msgstr "在这些常规数据（也称为\\ :index:`偶得数据 <single: happenstance data>`\\ ）中找到有意义的信号，是一项挑战。"
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid "**Non-causal data**"
+msgstr "**非因果数据**"
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid ""
+"This happenstance data is also non-causal. The opposite case is when one runs a designed "
+"experiment; this intentionally adds variability into a process, allowing us to conclude cause-and-"
+"effect relationships, if we properly block and randomize."
+msgstr "这种偶得数据也是非因果的。与之相反的情况是进行设计实验：它有意地给过程引入变异，只要适当地划分区组并随机化，我们就能得出因果关系的结论。"
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid ""
+"But happenstance data just allows us to draw inference based on correlation effects. Causal "
+"relationships often show up as correlation, so the correlation patterns in the data are a good "
+"place to start. A missing correlation does not rule a cause out: a variable that was held "
+"constant, or one that a controller was adjusting, can affect the outcome and show no correlation "
+"with it. Then we use our engineering knowledge to validate any correlations, and we can go on to "
+"truly verify causality with a randomized designed experiment, if it is an important effect to "
+"verify."
+msgstr ""
+"但是，偶得数据只允许我们根据相关性进行推断。因果关系常常表现为相关，因此数据中的相关模式是一个很好的出发点。没有相关并不能排除某个原因：一个保持恒定的变量，或者一个由控制器不断调节的变量，可以影响响应，却与响应没有相关性。接下来，我们利用工程知识来验证各种相关性；如果某个效应很重要，值得验证，还可以进一步用随机化的设计实验来真正验证因果关系。"
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid "**Errors in the data**"
+msgstr "**数据中的误差**"
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid ""
+"Tools such as least squares analysis assume the :math:`x`-variables are recorded without error: "
+"all the error is assigned to :math:`y`. But most engineering systems have error in their "
+"measurements, some of it quite large, since much of the data is collected by automated systems "
+"under non-ideal conditions."
+msgstr ""
+"最小二乘分析之类的工具假设 :math:`x` 变量的记录没有误差：所有误差都归于 :math:`y`\\ "
+"。但是，大多数工程系统的测量都有误差，有些误差还相当大，因为许多数据是由自动化系统在非理想条件下收集的。"
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid "So we require tools that allow for error in every recorded variable."
+msgstr "因此，我们需要允许每个记录变量都有误差的工具。"
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid "**Missing data**"
+msgstr "**缺失数据**"
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid ""
+"Missing data are very common in engineering applications. Sensors go off-line, are damaged, or it "
+"is simply not possible to record all the variables (attributes) on each observation. Classical "
+"approaches are to throw away rows or columns with incomplete information, which might be "
+"acceptable when we have large quantities of data, but could lead to omitting important information"
+" in many cases."
+msgstr ""
+"缺失数据在工程应用中非常常见。传感器会离线、会损坏，或者根本不可能对每个观测记录所有的变量（属性）。经典的做法是丢弃信息不完整的行或列；当我们有大量数据时，这或许可以接受，但在许多情况下可能会遗漏重要的信息。"
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid "**In conclusion**, we require methods that:"
+msgstr "**总之**\\ ，我们需要的方法应当："
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid "are able to rapidly extract the relevant information from a large quantity of data"
+msgstr "能够从大量数据中快速提取相关信息"
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid "deal with missing data"
+msgstr "能够处理缺失数据"
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid "deal with 3-D and higher dimensional data sets"
+msgstr "能够处理 3-D 及更高维的数据集"
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid "be able to combine data on the same object, that is stored in different data tables"
+msgstr "能够把存储在不同数据表中的、关于同一对象的数据组合起来"
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid "handle collinearity in the data"
+msgstr "能够处理数据中的共线性"
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid "separate the signal from the noise when the signal to noise ratio is low"
+msgstr "在信噪比低时，能够把信号与噪声分开"
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid "assume measurement error in all the recorded data."
+msgstr "假设所有记录的数据都存在测量误差。"
+
+#: latent-variable-modelling/extracting-value-from-data.rst
+msgid "Latent variable methods are a suitable tool that meet these requirements."
+msgstr "潜变量方法是满足这些要求的合适工具。"

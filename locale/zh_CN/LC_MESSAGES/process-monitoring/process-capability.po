@@ -1,0 +1,219 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: process-monitoring/process-capability.rst
+msgid "Process capability"
+msgstr "过程能力"
+
+#: process-monitoring/process-capability.rst
+msgid ""
+"This section is not about a particular monitoring chart, but is relevant to the topic of process "
+"monitoring."
+msgstr "本节讨论的并不是某一种具体的控制图，但它与过程监控这一主题有关。"
+
+#: process-monitoring/process-capability.rst
+msgid "Centered processes"
+msgstr "居中过程"
+
+#: process-monitoring/process-capability.rst
+msgid ""
+"Purchasers of your product may request a :index:`process capability ratio` (PCR) for each of the "
+"quality attributes of your product. For example, your plastic product is characterized by its melt"
+" flow rate and melting point. A PCR value can be calculated for either property, using the "
+"definition below:"
+msgstr ""
+"购买您产品的客户，可能会要求您提供产品每个质量属性的\\ :index:`过程能力指数 <process capability ratio>`\\ （PCR，\\ *process "
+"capability ratio*\\ ）。例如，您的塑料产品用熔体流动速率和熔点来表征。对其中任何一个性质，都可以用下面的定义计算 PCR 值："
+
+#: process-monitoring/process-capability.rst
+msgid ""
+"Since the population standard deviation, :math:`\\sigma`, is not known, an estimate of it is used:"
+" the standard deviation of the individual measurements, for example :math:`\\overline{S}/a_n` from"
+" the :ref:`phase 1 subgroups <monitoring_shewhart_chart>`, and not the standard deviation of a "
+"subgroup mean, :math:`\\overline{S}/(a_n\\sqrt{n})`. Note that the :index:`lower specification "
+"limit` (LSL) and :index:`upper specification limit` (USL) are **not the same** as the lower "
+"control limit (LCL) and upper control limit (UCL) as were calculated for the Shewhart chart. The "
+"LSL and USL are the tolerance limits required by your customers, or set from your internal "
+"specifications."
+msgstr ""
+"由于总体标准差 :math:`\\sigma` 未知，所以使用它的估计值：即单个测量值的标准差，例如由\\ :ref:`阶段 1 的子组 "
+"<monitoring_shewhart_chart>`\\ 得到的 :math:`\\overline{S}/a_n`\\ ，而不是子组平均值的标准差 "
+":math:`\\overline{S}/(a_n\\sqrt{n})`\\ 。请注意，\\ :index:`规格下限 <lower specification limit>`\\ "
+"（LSL）和\\ :index:`规格上限 <upper specification limit>`\\ （USL），与为 Shewhart 控制图计算的控制下限（LCL）和控制上限（UCL）\\"
+" **不是一回事**\\ 。LSL 和 USL 是客户要求的公差限，或根据您的内部规格设定的限值。"
+
+#: process-monitoring/process-capability.rst
+msgid "Interpretation of the PCR:"
+msgstr "对 PCR 的解释："
+
+#: process-monitoring/process-capability.rst
+msgid "assumes the property of interest follows a normal distribution"
+msgstr "假设所关注的性质服从正态分布"
+
+#: process-monitoring/process-capability.rst
+msgid ""
+"assumes the process is centered (i.e. your long term mean is halfway between the upper and lower "
+"specification limits)"
+msgstr "假设过程是居中的（即长期平均值位于规格上限与规格下限的正中间）"
+
+#: process-monitoring/process-capability.rst
+msgid "assumes the PCR value was calculated when the process was stable"
+msgstr "假设 PCR 值是在过程稳定时计算的"
+
+#: process-monitoring/process-capability.rst
+msgid ""
+"The PCR compares the width of the specifications, :math:`\\text{USL} - \\text{LSL}`, with the "
+":index:`process width`, :math:`6\\sigma`. Let's see what that means by taking a look at a process "
+"with PCR=0.5 and then PCR=2.0. In the first case :math:`\\text{USL} - \\text{LSL} = 3\\sigma`. "
+"Since the interpretation of PCR assumes a :index:`centered process`, we can draw a diagram as "
+"shown below:"
+msgstr ""
+"PCR 把规格的宽度 :math:`\\text{USL} - \\text{LSL}` 与\\ :index:`过程宽度 <process width>` :math:`6\\sigma` "
+"进行比较。为了理解其含义，我们先看一个 PCR=0.5 的过程，再看一个 PCR=2.0 的过程。在第一种情况下，\\ :math:`\\text{USL} - \\text{LSL} = "
+"3\\sigma`\\ 。由于对 PCR 的解释假设\\ :index:`过程居中 <centered process>`\\ ，我们可以画出如下的示意图："
+
+#: process-monitoring/process-capability.rst
+msgid ""
+"A normal distribution curve of the viscosity, in centipoise, titled Process capability ratio = "
+"0.5. The curve is centred at 80 and spreads from about 50 to 110. Vertical lines mark the lower "
+"specification limit, LSL = 65, and the upper specification limit, USL = 95. Part of each tail of "
+"the curve lies outside the two limits."
+msgstr ""
+"黏度（单位为厘泊）的正态分布曲线，标题为 Process capability ratio = 0.5（过程能力指数）。曲线以 80 为中心，从约 50 延伸到 110。竖直线标出规格下限 LSL"
+" = 65 和规格上限 USL = 95。曲线两侧尾部各有一部分位于两个限值之外。"
+
+#: process-monitoring/process-capability.rst
+msgid ""
+"The diagram is from a process with mean of 80 and where LSL=65 and USL=95. These specifications "
+"are fixed, set by our production guidelines. If the process variation is :math:`\\sigma = 10`, "
+"then this implies that PCR=0.5. Assuming further that our production is centered at the mean of "
+"80, we can calculate how much defective product is produced in the shaded region of the plot. "
+"Assuming a normal distribution:"
+msgstr ""
+"该图来自一个平均值为 80 的过程，其中 LSL=65，USL=95。这些规格是固定的，由我们的生产准则设定。如果过程变异为 :math:`\\sigma = 10`\\ ，则意味着 "
+"PCR=0.5。再假设生产以平均值 80 为中心，就可以计算图中阴影区域所代表的不合格产品有多少。假设服从正态分布："
+
+#: process-monitoring/process-capability.rst
+msgid ":math:`z` for LSL = :math:`(65 - 80)/10 = -1.5`"
+msgstr "LSL 的 :math:`z` 值 = :math:`(65 - 80)/10 = -1.5`"
+
+#: process-monitoring/process-capability.rst
+msgid ":math:`z` for USL = :math:`(95 - 80)/10 = 1.5`"
+msgstr "USL 的 :math:`z` 值 = :math:`(95 - 80)/10 = 1.5`"
+
+#: process-monitoring/process-capability.rst
+msgid ""
+"Shaded area probability = ``norm.cdf(-1.5) + (1 - norm.cdf(1.5))`` = 13.4% of production is out of"
+" the specification limits."
+msgstr "阴影面积的概率 = ``norm.cdf(-1.5) + (1 - norm.cdf(1.5))`` = 产量的 13.4% 超出规格限。"
+
+#: process-monitoring/process-capability.rst
+msgid ""
+"Contrast this to the case where PCR = 2.0 for the same system. To achieve that level of process "
+"capability, using the *same upper and lower specifications* we have to  reduce the standard "
+"deviation by a factor of 4, down to :math:`\\sigma = 2.5`.  The figure below illustrates that "
+"almost no off-specification product is produced for a centered process at PCR = 2.0. There is a "
+"width of :math:`12 \\sigma` units from the LSL to the USL, giving the process location (mean) "
+"ample room to drift left or right while creating very little additional off-specification product."
+msgstr ""
+"把它与同一系统在 PCR = 2.0 时的情况作对比。要在\\ **规格上限和下限不变**\\ 的条件下达到这样的过程能力，必须把标准差除以 4，即降到 :math:`\\sigma = "
+"2.5`\\ 。下图说明，在 PCR = 2.0 时，居中过程几乎不产生不合格产品。从 LSL 到 USL 的宽度为 :math:`12 \\sigma` "
+"个单位，因此过程的位置（平均值）有充分的余地向左或向右漂移，而额外产生的不合格产品很少。"
+
+#: process-monitoring/process-capability.rst
+msgid ""
+"A normal distribution curve of the viscosity, in centipoise, titled Process capability ratio = 2. "
+"The curve is centred at 80 and spreads from about 72 to 88. Vertical lines mark the lower "
+"specification limit, LSL = 65, and the upper specification limit, USL = 95. The whole curve lies "
+"well inside the two limits."
+msgstr ""
+"黏度（单位为厘泊）的正态分布曲线，标题为 Process capability ratio = 2（过程能力指数）。曲线以 80 为中心，从约 72 延伸到 88。竖直线标出规格下限 LSL = "
+"65 和规格上限 USL = 95。整条曲线都在两个限值之内，并且离限值较远。"
+
+#: process-monitoring/process-capability.rst
+msgid ""
+"You will probably come across the terminology C\\ :sub:`p`, especially when dealing with 6 sigma "
+"programs. This is the same as PCR for a centered process."
+msgstr "您可能会遇到 C\\ :sub:`p` 这个术语，尤其是在 6 西格玛项目中。对于居中过程，它与 PCR 相同。"
+
+#: process-monitoring/process-capability.rst
+msgid "Uncentered processes"
+msgstr "非居中过程"
+
+#: process-monitoring/process-capability.rst
+msgid ""
+"Processes are not very often centered between their upper and lower specification limits. So a "
+"measure of process capability for an uncentered process is defined:"
+msgstr "过程往往并不位于规格上限与规格下限的正中间。因此，为非居中过程定义了一种过程能力的度量："
+
+#: process-monitoring/process-capability.rst
+msgid ""
+"The |xdb| term is the actual long-run average of the process. The centre line of a Shewhart chart "
+"can be used only if it was estimated from the data, and not if it was set to a desired target. "
+"Notice that |Cpk| is a one-sided ratio, only the side closest to the specification is reported. So"
+" even an excellent process with C\\ :sub:`p` = 2.0 that is running off-center will have a lower "
+"|Cpk|."
+msgstr ""
+"|xdb| 项是过程实际的长期平均值。只有当 Shewhart 控制图的中心线是根据数据估计得到的，才能使用这条中心线；如果中心线设为期望的目标值，就不能使用。请注意，\\ |Cpk| "
+"是单侧的比值，只报告离规格最近的那一侧。因此，即使是 C\\ :sub:`p` = 2.0 的优秀过程，如果运行时偏离中心，其 |Cpk| 也会较低。"
+
+#: process-monitoring/process-capability.rst
+msgid ""
+"It is the |Cpk| value that is requested by your customer. Values of 1.33 are usually a minimum "
+"requirement, while 1.67 and higher are requested for health and safety-critical applications. A "
+"value of |Cpk| :math:`\\geq 2.0` is termed a six-sigma process, because the distance from the "
+"current operating point, |xdb|, to the closest specification is at least :math:`6\\sigma` units."
+msgstr ""
+"客户要求的是 |Cpk| 值。通常最低要求为 1.33，而涉及健康和安全的关键应用则要求 1.67 或更高。\\ |Cpk| 值 :math:`\\geq 2.0` "
+"的过程称为六西格玛过程，因为从当前操作点 |xdb| 到最近规格的距离至少为 :math:`6\\sigma` 个单位。"
+
+#: process-monitoring/process-capability.rst
+msgid ""
+"You can calculate that a shift of :math:`1.5\\sigma` from process center will introduce only 3.4 "
+":index:`defects per million`. This shift would reduce your |Cpk| from 2.0 to 1.5."
+msgstr ""
+"可以计算出，偏离过程中心 :math:`1.5\\sigma` 时，\\ :index:`每百万件中的缺陷数 <defects per million>`\\ 只有 3.4。这一偏移会使 "
+"|Cpk| 从 2.0 降到 1.5。"
+
+#: process-monitoring/process-capability.rst
+msgid ""
+"Both terms of |Cpk| are a distance, from the mean to one of the specification limits, measured in "
+"steps of :math:`3\\sigma`. If the mean moves, one distance grows by as much as the other shrinks. "
+"Their average stays the same, and that average is the PCR. |Cpk| is the smaller of the two, so it "
+"falls."
+msgstr ""
+"|Cpk| 的两项都是平均值到某一个规格限的距离，以 :math:`3\\sigma` 为一步来度量。如果平均值移动，一个距离增加多少，另一个距离就减少多少。两者的平均值保持不变，这个平均值就是 "
+"PCR。\\ |Cpk| 是两者中较小的一个，因此会下降。"
+
+#: process-monitoring/process-capability.rst
+msgid ""
+"Two normal distributions of the viscosity between the same specification limits, 65 and 95 cP, "
+"both with a standard deviation of 5. Left, the mean is 80: the distance to each limit is 15 / 15 ="
+" 1.00, so PCR and Cpk are both 1.00, and 0.3% of the production lies outside the limits. Right, "
+"the mean is 87: the distance to the lower limit is 22 / 15 = 1.47 and to the upper limit 8 / 15 = "
+"0.53. The PCR is still 1.00, Cpk is 0.53, and 5.5% lies outside, all of it above the upper limit."
+msgstr ""
+"粘度的两个正态分布，位于相同的规格限 65 和 95 cP 之间，标准差都是 5。左图中平均值为 80：到每个规格限的距离为 15 / 15 = 1.00，因此 PCR 和 Cpk 都是 "
+"1.00，有 0.3% 的产品落在规格限之外。右图中平均值为 87：到规格下限的距离为 22 / 15 = 1.47，到规格上限的距离为 8 / 15 = 0.53。PCR 仍为 1.00，Cpk"
+" 为 0.53，有 5.5% 落在规格限之外，且全部高于规格上限。"
+
+#: process-monitoring/process-capability.rst
+msgid ""
+"The same spread, :math:`\\sigma = 5`, with the mean in the middle and at 87. Each step of a ruler "
+"is :math:`3\\sigma`. The PCR is 1.0 in both cases, while |Cpk| falls from 1.0 to 0.53."
+msgstr ""
+"散布相同（\\ :math:`\\sigma = 5`\\ ），平均值分别位于中间和 87。标尺的每一步为 :math:`3\\sigma`\\ 。两种情况下 PCR 都是 1.0，而 |Cpk|"
+" 从 1.0 降到 0.53。"
+
+#: process-monitoring/process-capability.rst
+msgid ""
+"It must be emphasized that |Cpk| and C\\ :sub:`p` numbers are only useful for a process which is "
+"stable. Furthermore the assumption of normally distributed samples is also required to interpret "
+"the |Cpk| value."
+msgstr "必须强调，\\ |Cpk| 和 C\\ :sub:`p` 的数值只对稳定的过程才有用。此外，要解释 |Cpk| 值，还需要假设样本服从正态分布。"

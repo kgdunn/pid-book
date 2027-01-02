@@ -1,0 +1,265 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: process-monitoring/process-capability.rst
+msgid "Process capability"
+msgstr "Capacidad del proceso"
+
+#: process-monitoring/process-capability.rst
+msgid ""
+"This section is not about a particular monitoring chart, but is relevant to the topic of process "
+"monitoring."
+msgstr ""
+"Esta sección no trata de un gráfico de control en particular, pero es pertinente para el tema del "
+"monitoreo de procesos."
+
+#: process-monitoring/process-capability.rst
+msgid "Centered processes"
+msgstr "Procesos centrados"
+
+#: process-monitoring/process-capability.rst
+msgid ""
+"Purchasers of your product may request a :index:`process capability ratio` (PCR) for each of the "
+"quality attributes of your product. For example, your plastic product is characterized by its melt"
+" flow rate and melting point. A PCR value can be calculated for either property, using the "
+"definition below:"
+msgstr ""
+"Es posible que los compradores de su producto soliciten un :index:`índice de capacidad del proceso"
+" <process capability ratio>` (PCR, del inglés *process capability ratio*) para cada uno de los "
+"atributos de calidad del producto. Por ejemplo, su producto de plástico se caracteriza por su "
+"índice de fluidez y su punto de fusión. Se puede calcular un valor del PCR para cualquiera de las "
+"dos propiedades, con la definición siguiente:"
+
+#: process-monitoring/process-capability.rst
+msgid ""
+"Since the population standard deviation, :math:`\\sigma`, is not known, an estimate of it is used:"
+" the standard deviation of the individual measurements, for example :math:`\\overline{S}/a_n` from"
+" the :ref:`phase 1 subgroups <monitoring_shewhart_chart>`, and not the standard deviation of a "
+"subgroup mean, :math:`\\overline{S}/(a_n\\sqrt{n})`. Note that the :index:`lower specification "
+"limit` (LSL) and :index:`upper specification limit` (USL) are **not the same** as the lower "
+"control limit (LCL) and upper control limit (UCL) as were calculated for the Shewhart chart. The "
+"LSL and USL are the tolerance limits required by your customers, or set from your internal "
+"specifications."
+msgstr ""
+"Como no se conoce la desviación estándar de la población, :math:`\\sigma`, se usa una estimación "
+"de ella: la desviación estándar de las mediciones individuales, por ejemplo "
+":math:`\\overline{S}/a_n` de los :ref:`subgrupos de la fase 1 <monitoring_shewhart_chart>`, y no "
+"la desviación estándar de la media de un subgrupo, :math:`\\overline{S}/(a_n\\sqrt{n})`. Tenga en "
+"cuenta que el :index:`límite inferior de especificación <lower specification limit>` (LSL) y el "
+":index:`límite superior de especificación <upper specification limit>` (USL) **no son lo mismo** "
+"que el límite inferior de control (LCL) y el límite superior de control (UCL) que se calcularon "
+"para el gráfico de Shewhart. El LSL y el USL son los límites de tolerancia que exigen sus "
+"clientes, o que se fijan a partir de sus especificaciones internas."
+
+#: process-monitoring/process-capability.rst
+msgid "Interpretation of the PCR:"
+msgstr "Interpretación del PCR:"
+
+#: process-monitoring/process-capability.rst
+msgid "assumes the property of interest follows a normal distribution"
+msgstr "supone que la propiedad de interés sigue una distribución normal"
+
+#: process-monitoring/process-capability.rst
+msgid ""
+"assumes the process is centered (i.e. your long term mean is halfway between the upper and lower "
+"specification limits)"
+msgstr ""
+"supone que el proceso está centrado (es decir, que la media a largo plazo está a mitad de camino "
+"entre los límites superior e inferior de especificación)"
+
+#: process-monitoring/process-capability.rst
+msgid "assumes the PCR value was calculated when the process was stable"
+msgstr "supone que el valor del PCR se calculó cuando el proceso era estable"
+
+#: process-monitoring/process-capability.rst
+msgid ""
+"The PCR compares the width of the specifications, :math:`\\text{USL} - \\text{LSL}`, with the "
+":index:`process width`, :math:`6\\sigma`. Let's see what that means by taking a look at a process "
+"with PCR=0.5 and then PCR=2.0. In the first case :math:`\\text{USL} - \\text{LSL} = 3\\sigma`. "
+"Since the interpretation of PCR assumes a :index:`centered process`, we can draw a diagram as "
+"shown below:"
+msgstr ""
+"El PCR compara el ancho de las especificaciones, :math:`\\text{USL} - \\text{LSL}`, con el "
+":index:`ancho del proceso <process width>`, :math:`6\\sigma`. Veamos qué significa esto con un "
+"proceso con PCR=0.5 y después con PCR=2.0. En el primer caso, :math:`\\text{USL} - \\text{LSL} = "
+"3\\sigma`. Como la interpretación del PCR supone un :index:`proceso centrado <centered process>`, "
+"podemos dibujar un diagrama como el siguiente:"
+
+#: process-monitoring/process-capability.rst
+msgid ""
+"A normal distribution curve of the viscosity, in centipoise, titled Process capability ratio = "
+"0.5. The curve is centred at 80 and spreads from about 50 to 110. Vertical lines mark the lower "
+"specification limit, LSL = 65, and the upper specification limit, USL = 95. Part of each tail of "
+"the curve lies outside the two limits."
+msgstr ""
+"Curva de distribución normal de la viscosidad, en centipoise, titulada Process capability ratio = "
+"0.5 (índice de capacidad del proceso). La curva está centrada en 80 y se extiende desde cerca de "
+"50 hasta 110. Dos líneas verticales marcan el límite inferior de especificación, LSL = 65, y el "
+"límite superior de especificación, USL = 95. Parte de cada cola de la curva queda fuera de los dos"
+" límites."
+
+#: process-monitoring/process-capability.rst
+msgid ""
+"The diagram is from a process with mean of 80 and where LSL=65 and USL=95. These specifications "
+"are fixed, set by our production guidelines. If the process variation is :math:`\\sigma = 10`, "
+"then this implies that PCR=0.5. Assuming further that our production is centered at the mean of "
+"80, we can calculate how much defective product is produced in the shaded region of the plot. "
+"Assuming a normal distribution:"
+msgstr ""
+"El diagrama corresponde a un proceso con una media de 80 y con LSL=65 y USL=95. Estas "
+"especificaciones son fijas, establecidas por nuestras normas de producción. Si la variación del "
+"proceso es :math:`\\sigma = 10`, esto implica que PCR=0.5. Si suponemos además que nuestra "
+"producción está centrada en la media de 80, podemos calcular cuánto producto defectuoso se fabrica"
+" en la región sombreada del gráfico. Suponiendo una distribución normal:"
+
+#: process-monitoring/process-capability.rst
+msgid ":math:`z` for LSL = :math:`(65 - 80)/10 = -1.5`"
+msgstr ":math:`z` para el LSL = :math:`(65 - 80)/10 = -1.5`"
+
+#: process-monitoring/process-capability.rst
+msgid ":math:`z` for USL = :math:`(95 - 80)/10 = 1.5`"
+msgstr ":math:`z` para el USL = :math:`(95 - 80)/10 = 1.5`"
+
+#: process-monitoring/process-capability.rst
+msgid ""
+"Shaded area probability = ``norm.cdf(-1.5) + (1 - norm.cdf(1.5))`` = 13.4% of production is out of"
+" the specification limits."
+msgstr ""
+"Probabilidad del área sombreada = ``norm.cdf(-1.5) + (1 - norm.cdf(1.5))`` = el 13.4 % de la "
+"producción está fuera de los límites de especificación."
+
+#: process-monitoring/process-capability.rst
+msgid ""
+"Contrast this to the case where PCR = 2.0 for the same system. To achieve that level of process "
+"capability, using the *same upper and lower specifications* we have to  reduce the standard "
+"deviation by a factor of 4, down to :math:`\\sigma = 2.5`.  The figure below illustrates that "
+"almost no off-specification product is produced for a centered process at PCR = 2.0. There is a "
+"width of :math:`12 \\sigma` units from the LSL to the USL, giving the process location (mean) "
+"ample room to drift left or right while creating very little additional off-specification product."
+msgstr ""
+"Compare esto con el caso en que PCR = 2.0 para el mismo sistema. Para alcanzar ese nivel de "
+"capacidad del proceso con las *mismas especificaciones superior e inferior*, tenemos que dividir "
+"la desviación estándar entre 4, hasta :math:`\\sigma = 2.5`. La figura siguiente ilustra que casi "
+"no se fabrica producto fuera de especificación en un proceso centrado con PCR = 2.0. Hay un ancho "
+"de :math:`12 \\sigma` unidades desde el LSL hasta el USL, lo que da a la posición del proceso (la "
+"media) un amplio margen para desplazarse a la izquierda o a la derecha con muy poco producto "
+"adicional fuera de especificación."
+
+#: process-monitoring/process-capability.rst
+msgid ""
+"A normal distribution curve of the viscosity, in centipoise, titled Process capability ratio = 2. "
+"The curve is centred at 80 and spreads from about 72 to 88. Vertical lines mark the lower "
+"specification limit, LSL = 65, and the upper specification limit, USL = 95. The whole curve lies "
+"well inside the two limits."
+msgstr ""
+"Curva de distribución normal de la viscosidad, en centipoise, titulada Process capability ratio = "
+"2 (índice de capacidad del proceso). La curva está centrada en 80 y se extiende desde cerca de 72 "
+"hasta 88. Dos líneas verticales marcan el límite inferior de especificación, LSL = 65, y el límite"
+" superior de especificación, USL = 95. Toda la curva queda holgadamente dentro de los dos límites."
+
+#: process-monitoring/process-capability.rst
+msgid ""
+"You will probably come across the terminology C\\ :sub:`p`, especially when dealing with 6 sigma "
+"programs. This is the same as PCR for a centered process."
+msgstr ""
+"Es probable que encuentre el término C\\ :sub:`p`, sobre todo en programas 6 sigma. Es lo mismo "
+"que el PCR para un proceso centrado."
+
+#: process-monitoring/process-capability.rst
+msgid "Uncentered processes"
+msgstr "Procesos no centrados"
+
+#: process-monitoring/process-capability.rst
+msgid ""
+"Processes are not very often centered between their upper and lower specification limits. So a "
+"measure of process capability for an uncentered process is defined:"
+msgstr ""
+"Los procesos no suelen estar centrados entre sus límites superior e inferior de especificación. "
+"Por eso se define una medida de la capacidad del proceso para un proceso no centrado:"
+
+#: process-monitoring/process-capability.rst
+msgid ""
+"The |xdb| term is the actual long-run average of the process. The centre line of a Shewhart chart "
+"can be used only if it was estimated from the data, and not if it was set to a desired target. "
+"Notice that |Cpk| is a one-sided ratio, only the side closest to the specification is reported. So"
+" even an excellent process with C\\ :sub:`p` = 2.0 that is running off-center will have a lower "
+"|Cpk|."
+msgstr ""
+"El término |xdb| es el promedio real del proceso a largo plazo. La línea central de un gráfico de "
+"Shewhart solo se puede usar si se estimó a partir de los datos, y no si se fijó en un valor "
+"objetivo deseado. Observe que |Cpk| es un índice unilateral: solo se informa el lado más cercano a"
+" la especificación. Así, incluso un proceso excelente, con C\\ :sub:`p` = 2.0, que funcione "
+"descentrado tendrá un |Cpk| menor."
+
+#: process-monitoring/process-capability.rst
+msgid ""
+"It is the |Cpk| value that is requested by your customer. Values of 1.33 are usually a minimum "
+"requirement, while 1.67 and higher are requested for health and safety-critical applications. A "
+"value of |Cpk| :math:`\\geq 2.0` is termed a six-sigma process, because the distance from the "
+"current operating point, |xdb|, to the closest specification is at least :math:`6\\sigma` units."
+msgstr ""
+"El valor que solicita su cliente es el |Cpk|. Por lo general, se exige un valor mínimo de 1.33, "
+"mientras que para aplicaciones críticas para la salud y la seguridad se solicitan valores de 1.67 "
+"o más. Un proceso con un valor de |Cpk| :math:`\\geq 2.0` se denomina proceso seis sigma, porque "
+"la distancia desde el punto de operación actual, |xdb|, hasta la especificación más cercana es de "
+"al menos :math:`6\\sigma` unidades."
+
+#: process-monitoring/process-capability.rst
+msgid ""
+"You can calculate that a shift of :math:`1.5\\sigma` from process center will introduce only 3.4 "
+":index:`defects per million`. This shift would reduce your |Cpk| from 2.0 to 1.5."
+msgstr ""
+"Se puede calcular que un desplazamiento de :math:`1.5\\sigma` respecto al centro del proceso "
+"introduce solo 3.4 :index:`defectos por millón <defects per million>`. Este desplazamiento "
+"reduciría su |Cpk| de 2.0 a 1.5."
+
+#: process-monitoring/process-capability.rst
+msgid ""
+"Both terms of |Cpk| are a distance, from the mean to one of the specification limits, measured in "
+"steps of :math:`3\\sigma`. If the mean moves, one distance grows by as much as the other shrinks. "
+"Their average stays the same, and that average is the PCR. |Cpk| is the smaller of the two, so it "
+"falls."
+msgstr ""
+"Los dos términos de |Cpk| son una distancia, de la media a uno de los límites de especificación, "
+"medida en pasos de :math:`3\\sigma`. Si la media se mueve, una distancia crece tanto como "
+"disminuye la otra. Su promedio no cambia, y ese promedio es el PCR. |Cpk| es el menor de los dos, "
+"así que disminuye."
+
+#: process-monitoring/process-capability.rst
+msgid ""
+"Two normal distributions of the viscosity between the same specification limits, 65 and 95 cP, "
+"both with a standard deviation of 5. Left, the mean is 80: the distance to each limit is 15 / 15 ="
+" 1.00, so PCR and Cpk are both 1.00, and 0.3% of the production lies outside the limits. Right, "
+"the mean is 87: the distance to the lower limit is 22 / 15 = 1.47 and to the upper limit 8 / 15 = "
+"0.53. The PCR is still 1.00, Cpk is 0.53, and 5.5% lies outside, all of it above the upper limit."
+msgstr ""
+"Dos distribuciones normales de la viscosidad entre los mismos límites de especificación, 65 y 95 "
+"cP, ambas con una desviación estándar de 5. A la izquierda, la media es 80: la distancia a cada "
+"límite es 15 / 15 = 1.00, así que el PCR y el Cpk son ambos 1.00, y el 0.3 % de la producción "
+"queda fuera de los límites. A la derecha, la media es 87: la distancia al límite inferior es 22 / "
+"15 = 1.47 y al límite superior, 8 / 15 = 0.53. El PCR sigue siendo 1.00, el Cpk es 0.53, y el "
+"5.5 % queda fuera, todo por encima del límite superior."
+
+#: process-monitoring/process-capability.rst
+msgid ""
+"The same spread, :math:`\\sigma = 5`, with the mean in the middle and at 87. Each step of a ruler "
+"is :math:`3\\sigma`. The PCR is 1.0 in both cases, while |Cpk| falls from 1.0 to 0.53."
+msgstr ""
+"La misma dispersión, :math:`\\sigma = 5`, con la media en el centro y en 87. Cada paso de una "
+"regla es :math:`3\\sigma`. El PCR es 1.0 en los dos casos, mientras que |Cpk| baja de 1.0 a 0.53."
+
+#: process-monitoring/process-capability.rst
+msgid ""
+"It must be emphasized that |Cpk| and C\\ :sub:`p` numbers are only useful for a process which is "
+"stable. Furthermore the assumption of normally distributed samples is also required to interpret "
+"the |Cpk| value."
+msgstr ""
+"Hay que subrayar que los valores de |Cpk| y C\\ :sub:`p` solo son útiles para un proceso estable. "
+"Además, para interpretar el valor de |Cpk| también es necesario suponer que las muestras siguen "
+"una distribución normal."

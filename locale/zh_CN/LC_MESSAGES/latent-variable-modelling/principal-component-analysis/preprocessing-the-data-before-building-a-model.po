@@ -1,0 +1,242 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: latent-variable-modelling/principal-component-analysis/preprocessing-the-data-before-building-a-model.rst
+msgid "Preprocessing the data before building a model"
+msgstr "建立模型之前的数据预处理"
+
+#: latent-variable-modelling/principal-component-analysis/preprocessing-the-data-before-building-a-model.rst
+msgid ""
+"The previous sections of this chapter considered the interpretation of a PCA latent variable "
+"model. From this section onwards we return to filling important gaps in our knowledge. There are 3"
+" major steps to building any latent variable model:"
+msgstr "本章前面各节讨论了如何解释 PCA 潜变量模型。从本节开始，我们回过头来填补知识中的一些重要空白。建立任何潜变量模型都有 3 个主要步骤："
+
+#: latent-variable-modelling/principal-component-analysis/preprocessing-the-data-before-building-a-model.rst
+msgid "Preprocessing the data"
+msgstr "对数据进行预处理"
+
+#: latent-variable-modelling/principal-component-analysis/preprocessing-the-data-before-building-a-model.rst
+msgid "Building the latent variable model in the :ref:`algorithms section <LVM_algorithms_for_PCA>`"
+msgstr "在\\ :ref:`算法一节 <LVM_algorithms_for_PCA>`\\ 中建立潜变量模型"
+
+#: latent-variable-modelling/principal-component-analysis/preprocessing-the-data-before-building-a-model.rst
+msgid ""
+":ref:`Testing the model <LVM_testing_PCA_models>`, including testing for the number of components "
+"to use."
+msgstr ":ref:`测试模型 <LVM_testing_PCA_models>`\\ ，包括测试要使用的成分个数。"
+
+#: latent-variable-modelling/principal-component-analysis/preprocessing-the-data-before-building-a-model.rst
+msgid "We discuss the first step in this section, and the next two steps after that."
+msgstr "本节讨论第一个步骤，随后讨论另外两个步骤。"
+
+#: latent-variable-modelling/principal-component-analysis/preprocessing-the-data-before-building-a-model.rst
+msgid ""
+"There are a number of possibilities for data preprocessing. We mainly discuss centering and "
+"scaling in this section, but outline a few other tools first. These steps are usually univariate, "
+"i.e. they are applied separately to each column in the raw data matrix |Xraw|. We call the matrix "
+"of preprocessed data |X|, this is the matrix that is then presented to the algorithm to build the "
+"latent variable model. Latent variable algorithms seldom work on the raw data."
+msgstr ""
+"数据预处理有多种可能的做法。本节主要讨论中心化和缩放，但先概述其他几种工具。这些步骤通常是单变量的，即分别应用于原始数据矩阵 |Xraw| 的每一列。我们把经过预处理的数据矩阵称为 |X|\\ "
+"，随后交给算法用来建立潜变量模型的就是这个矩阵。潜变量算法很少直接用于原始数据。"
+
+#: latent-variable-modelling/principal-component-analysis/preprocessing-the-data-before-building-a-model.rst
+msgid "**Transformations**"
+msgstr "**变换**"
+
+#: latent-variable-modelling/principal-component-analysis/preprocessing-the-data-before-building-a-model.rst
+msgid ""
+"The columns in |Xraw| can be transformed: log, square-root and various powers (-1, -0.5, 0.5, 2) "
+"are popular options. These are used to reduce the effect of extreme measurements (e.g. log "
+"transforms), or because the transformed variable is known to be more correlated with the other "
+"variables. An example of this is in a distillation column: the inverse of the absolute temperature"
+" is known, from first-principles modelling (the Clausius-Clapeyron relationship), to be linearly "
+"related to the logarithm of the vapour pressure. Using the untransformed variable will lead to an "
+"adequate model, but the transformed variable, e.g. using the inverse temperature, can lead to a "
+"better model."
+msgstr ""
+"可以对 |Xraw| "
+"中的列进行变换：常用的有对数、平方根和各种幂次（-1、-0.5、0.5、2）。使用这些变换，是为了减小极端测量值的影响（例如对数变换），或者是因为已知变换后的变量与其他变量的相关性更强。精馏塔中就有一个例子：由第一性原理建模（Clausius-"
+"Clapeyron 关系式）可知，绝对温度的倒数与蒸气压的对数呈线性关系。使用未经变换的变量可以得到一个够用的模型，但使用变换后的变量（例如温度的倒数）可以得到更好的模型。"
+
+#: latent-variable-modelling/principal-component-analysis/preprocessing-the-data-before-building-a-model.rst
+msgid ""
+"The tools we considered earlier on visualization and univariate distributions (histograms) can "
+"help assess which variables require transformation. But one's knowledge of the system is the most "
+"useful guide for knowing which transformations to apply. Note: latent variable models do not "
+"require each column in |Xraw| to be normally distributed: any type of quantitative variable may be"
+" used."
+msgstr ""
+"前面在可视化和单变量分布（直方图）部分讨论过的工具，有助于判断哪些变量需要变换。但要知道应采用哪些变换，最有用的指导还是对系统的了解。注意：潜变量模型并不要求 |Xraw| "
+"中的每一列都服从正态分布，任何类型的定量变量都可以使用。"
+
+#: latent-variable-modelling/principal-component-analysis/preprocessing-the-data-before-building-a-model.rst
+msgid "**Expanding the X-matrix**"
+msgstr "**扩展 X 矩阵**"
+
+#: latent-variable-modelling/principal-component-analysis/preprocessing-the-data-before-building-a-model.rst
+msgid ""
+"Additional columns can and should be added to the |X|-matrix.  This is frequently done in "
+"engineering systems where we can augment |Xraw| with columns containing heat, mass, and energy "
+"balances. It might be useful to add certain dimensionless numbers or other quantities that can be "
+"derived from the raw data."
+msgstr ""
+"可以而且应当在 |X| 矩阵中加入额外的列。这在工程系统中很常见，我们可以用包含热量、质量和能量衡算的列来扩充 |Xraw|\\ "
+"。加入某些无量纲数，或者其他可以由原始数据推导出来的量，可能也会有用。"
+
+#: latent-variable-modelling/principal-component-analysis/preprocessing-the-data-before-building-a-model.rst
+msgid ""
+"Another step that is applied, usually to experimental data, is to add square and cross terms. For "
+"example, if 3 of the columns in |Xraw| were from a factorial designed experiment with center "
+"points, then augment |Xraw| with columns containing interaction terms: :math:`x_1x_2, \\,\\, "
+"x_1x_3, \\,\\, x_2x_3`. If face points or axial points (such as from a central composite design) "
+"were used, then also add the square terms to estimate the quadratic effects: :math:`x_1^2, \\,\\, "
+"x_2^2, \\,\\, x_3^2`. Form the square and cross terms from the centered (or coded :math:`-1` to "
+":math:`+1`) variables, then center and scale the new columns like any other: the square of a raw "
+"variable that is far from zero is almost perfectly correlated with the variable itself. When "
+"studying experimental data with latent variable methods (PCA or PLS), also add columns related to "
+"measured disturbance variables, often called :index:`covariates`, and :index:`blocking` variables "
+"- you won't know if they are important if they are not included."
+msgstr ""
+"另一个步骤通常用于实验数据，即加入平方项和交叉项。例如，如果 |Xraw| 中有 3 列来自带中心点的析因设计实验，就用包含交互作用项的列来扩充 |Xraw|\\ ：\\ "
+":math:`x_1x_2, \\,\\, x_1x_3, \\,\\, x_2x_3`\\ 。如果使用了面心点或轴向点（例如来自中心复合设计），则还要加入平方项，以估计二次效应：\\ "
+":math:`x_1^2, \\,\\, x_2^2, \\,\\, x_3^2`\\ 。平方项和交叉项应由中心化后的变量（或编码为 :math:`-1` 到 :math:`+1` "
+"的变量）构成，然后像其他列一样对新的列进行中心化和缩放：如果原始变量的值远离零，它的平方与该变量本身几乎完全相关。用潜变量方法（PCA 或 "
+"PLS）研究实验数据时，还要加入与测得的干扰变量有关的列（这类变量常称为\\ :index:`协变量 <covariates>`\\ ），以及\\ :index:`区组 <blocking>`\\"
+" 变量；如果不把它们包含进来，就无法知道它们是否重要。"
+
+#: latent-variable-modelling/principal-component-analysis/preprocessing-the-data-before-building-a-model.rst
+msgid ""
+"The *general rule* is: add as many columns into |Xraw| as possible for the initial analysis. You "
+"can always prune out the columns later on if they are shown to be uninformative."
+msgstr "**一般规则**\\ 是：在最初的分析中，尽可能多地把列加入 |Xraw|\\ 。如果后来表明某些列不含有用的信息，随时可以把它们删去。"
+
+#: latent-variable-modelling/principal-component-analysis/preprocessing-the-data-before-building-a-model.rst
+msgid "**Dealing with outliers**"
+msgstr "**处理异常值**"
+
+#: latent-variable-modelling/principal-component-analysis/preprocessing-the-data-before-building-a-model.rst
+msgid ""
+"Users often go through a phase of pruning outliers prior to building a latent variable model.  "
+"There are often *uninteresting* outliers, for example when a temperature sensor goes off-line and "
+"provides a default reading of 0.0 instead of its usual values in the range of 300 to 400 K.  The "
+"automated tools used to do this are known by names such as :index:`trimming <single: trimming>` "
+"and :index:`winsorizing <single: winsorizing>`. Trimming removes the upper and lower "
+":math:`\\alpha` percent of each column's values. Winsorizing keeps those observations, but "
+"replaces their values with the value at that percentile. But care should be taken with these "
+"automated approaches, since the most interesting observations are often in the outliers."
+msgstr ""
+"在建立潜变量模型之前，使用者往往会先经历一个剔除异常值的阶段。常常有一些\\ **没有研究价值的**\\ 异常值，例如温度传感器离线时，给出默认读数 0.0，而不是通常 300 到 400 K "
+"范围内的值。用来做这件事的自动化工具，名称有\\ :index:`截尾 <single: trimming>`\\ （\\ *trimming*\\ ）和\\ :index:`缩尾 "
+"<single: winsorizing>`\\ （\\ *winsorizing*\\ ）等。截尾是把每一列的值中最高的和最低的百分之 :math:`\\alpha` "
+"去掉。缩尾则保留这些观测，但用相应百分位数处的值代替它们的值。但使用这些自动化方法时应当小心，因为最有研究价值的观测往往就在异常值之中。"
+
+#: latent-variable-modelling/principal-component-analysis/preprocessing-the-data-before-building-a-model.rst
+msgid ""
+"The course of action when removing outliers is to always mark their values as missing just for "
+"that variable in |Xraw|, rather than removing the entire row in |Xraw|. We do this because we can "
+"use the algorithms to calculate the latent variable model when missing data are present within a "
+"row."
+msgstr ""
+"去除异常值时，做法始终是只在 |Xraw| 中把该变量的相应值标记为缺失，而不是删去 |Xraw| 中的整行。之所以这样做，是因为当一行中存在缺失数据时，仍然可以用算法计算潜变量模型。"
+
+#: latent-variable-modelling/principal-component-analysis/preprocessing-the-data-before-building-a-model.rst
+msgid "**Centering**"
+msgstr "**中心化**"
+
+#: latent-variable-modelling/principal-component-analysis/preprocessing-the-data-before-building-a-model.rst
+msgid ""
+":index:`Centering <single: centering>` moves the origin of the coordinate system to a new "
+"reference point, usually the mean of each of the :math:`K` variables (i.e. in "
+":math:`K`-dimensional space). Mean centering is effective and commonly used: after mean centering "
+"the mean of every column in |X| will be exactly 0.0. An example of mean centering was given in the"
+" :ref:`food texture example <LVM_food_texture_example>`."
+msgstr ""
+":index:`中心化 <single: centering>`\\ 把坐标系的原点移动到一个新的参考点，通常是 :math:`K` 个变量各自的平均值（即在 :math:`K` "
+"维空间中）。均值中心化有效而且常用：经过均值中心化之后，\\ |X| 中每一列的平均值恰好为 0.0。\\ :ref:`食品质地的例子 <LVM_food_texture_example>`\\ "
+"给出了一个均值中心化的例子。"
+
+#: latent-variable-modelling/principal-component-analysis/preprocessing-the-data-before-building-a-model.rst
+msgid ""
+"As we learned in the section on :ref:`univariate data analysis <SECTION-univariate-review>`, the "
+"mean has a low resistance to outliers: any large outlier will distort the value of the mean. So "
+"users often resort to trimming their data and then mean centering. Centering each column around "
+"its median is a robust alternative: :index:`median centering <single: centering, about median>` "
+"avoids the trimming step, and simultaneously highlights any outliers. It has a consequence, "
+"though. The columns, and so the scores, no longer have a mean of exactly zero, while the variances"
+" of the scores and the |T2| limits in this chapter assume that they do. The examples in this book,"
+" and ``MCUVScaler`` in ``process_improve``, center about the mean."
+msgstr ""
+"我们在关于\\ :ref:`单变量数据分析 <SECTION-univariate-review>`\\ "
+"的部分学过，平均值对异常值的抵抗力很低：任何大的异常值都会使平均值失真。因此，使用者常常先对数据进行截尾，然后再进行均值中心化。把每一列围绕其中位数进行中心化，是一种稳健的替代方法：\\ "
+":index:`中位数中心化 <single: centering, about median>`\\ "
+"省去了截尾这一步，同时还能突出显示任何异常值。不过，它会带来一个后果：各列的平均值，以及由此得到的得分的平均值，不再恰好为零，而本章中得分的方差和 |T2| 限值都假设它们为零。本书中的例子，以及"
+" ``process_improve`` 中的 ``MCUVScaler``\\ ，都围绕平均值进行中心化。"
+
+#: latent-variable-modelling/principal-component-analysis/preprocessing-the-data-before-building-a-model.rst
+msgid ""
+"The paper by `Bro and Smilde on centering and scaling "
+"<https://literature.learnche.org/item/36/centering-and-scaling-in-component-analysis>`_ (*Journal "
+"of Chemometrics*, **17**, 16-33, 2003) describes the two steps differently. Centering is a "
+"projection step, which fits a model that includes offsets. Scaling changes how the model is "
+"fitted: it is a way to use a weighted least squares objective, so it sets how much each column "
+"counts."
+msgstr ""
+"`Bro 和 Smilde 关于中心化和缩放的论文 <https://literature.learnche.org/item/36/centering-and-scaling-in-"
+"component-analysis>`__ (*Journal of Chemometrics*, **17**, 16-33, 2003) "
+"对这两个步骤作了不同的描述。中心化是一个投影步骤，它拟合一个包含偏移项的模型。缩放则改变模型的拟合方式：它是使用加权最小二乘目标函数的一种途径，因此决定了每一列所占的权重。"
+
+#: latent-variable-modelling/principal-component-analysis/preprocessing-the-data-before-building-a-model.rst
+msgid "**Scaling**"
+msgstr "**缩放**"
+
+#: latent-variable-modelling/principal-component-analysis/preprocessing-the-data-before-building-a-model.rst
+msgid ""
+":index:`Scaling <single: scaling>` is an important step in latent variable modelling. Scaling can "
+"be seen as a way of assigning weights, or relative importance, to each column in |Xraw|. If we "
+"don't know much about our data, then it is common to assign an equal weight to each column. We can"
+" do this by simply dividing each column by its standard deviation. After this scaling each column "
+"will have variance (and standard deviation) of exactly 1.0. This allows each column an equal "
+"opportunity of contributing to the model."
+msgstr ""
+":index:`缩放 <single: scaling>`\\ 是潜变量建模中的一个重要步骤。可以把缩放看作为 |Xraw| "
+"中的每一列指定权重（即相对重要性）的一种方式。如果对数据了解不多，通常就给每一列指定相等的权重。只需把每一列除以它的标准差，就可以做到这一点。经过这种缩放之后，每一列的方差（和标准差）恰好为 "
+"1.0。这使每一列都有同等的机会对模型作出贡献。"
+
+#: latent-variable-modelling/principal-component-analysis/preprocessing-the-data-before-building-a-model.rst
+msgid ""
+"This sort of scaling is called unit-variance scaling. When combined with mean centering you will "
+"see the terminology that the data have been :index:`autoscaled`."
+msgstr "这种缩放称为单位方差缩放。当它与均值中心化结合使用时，您会见到这样的说法：数据经过了\\ :index:`自动缩放 <autoscaled>`\\ 。"
+
+#: latent-variable-modelling/principal-component-analysis/preprocessing-the-data-before-building-a-model.rst
+msgid ""
+"Imagine a variable that is mostly constant, just noise. It will have a small standard deviation. "
+"When dividing by the standard deviation we artificially inflate its variance to the level of the "
+"other, truly-varying variables. These noisy, uninformative variables can be removed from |Xraw|, "
+"or they can simply be multiplied by a smaller weight, so that their variance after preprocessing "
+"is less than 1.0. After unit-variance scaling, such a variable has small loading coefficients in "
+"the components that describe the correlated variables, and a component almost to itself, with an "
+"eigenvalue near 1.0 and a loading near 1.0 in size. That is how it is discovered during model "
+"investigation, if not sooner."
+msgstr ""
+"设想一个基本保持恒定、只含噪声的变量。它的标准差很小。除以标准差时，我们人为地把它的方差放大到与其他真正变化的变量相同的水平。这些充满噪声、不含有用信息的变量可以从 |Xraw| "
+"中去除，也可以简单地乘以一个较小的权重，使其预处理后的方差小于 1.0。经过单位方差缩放后，这样的变量在描述各相关变量的成分中载荷系数很小，而另有一个成分几乎只属于它自己，该成分的特征值接近 "
+"1.0，载荷的大小也接近 1.0。如果没有更早发现它，那么在研究模型时就是这样发现它的。"
+
+#: latent-variable-modelling/principal-component-analysis/preprocessing-the-data-before-building-a-model.rst
+msgid ""
+"One could use the median absolute deviation (MAD) instead of the standard deviation to scale the "
+"columns. Bro and Smilde (pages 23 and 24 of the paper referenced earlier) note that scaling "
+"usually has a much smaller influence on the fitted model than centering, as long as the scaling is"
+" reasonable, so the choice between these two is seldom critical."
+msgstr ""
+"缩放各列时，也可以使用中位数绝对偏差（MAD）代替标准差。Bro 和 Smilde（前面引用的论文的第 23 页和第 24 "
+"页）指出，只要缩放是合理的，它对拟合模型的影响通常远小于中心化的影响，因此在这两者之间如何选择，很少是关键问题。"

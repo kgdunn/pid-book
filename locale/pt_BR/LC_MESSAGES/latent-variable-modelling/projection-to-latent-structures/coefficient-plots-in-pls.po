@@ -1,0 +1,172 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: pt_BR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: latent-variable-modelling/projection-to-latent-structures/coefficient-plots-in-pls.rst
+msgid "Coefficient plots in PLS"
+msgstr "Gráficos de coeficientes na PLS"
+
+#: latent-variable-modelling/projection-to-latent-structures/coefficient-plots-in-pls.rst
+msgid ""
+"After building an initial PLS model some of the most informative plots to investigate are plots of"
+" the :math:`\\mathbf{r:c}` vectors: using either bar plots or scatter plots. (The notation "
+":math:`\\mathbf{r:c}` implies we superimpose a plot of :math:`\\mathbf{r}` on a plot of "
+":math:`\\mathbf{c}`.) These plots show the relationship between variables in |X|, between "
+"variables in |Y|, as well as the latent variable relationship between these two spaces. The number"
+" of latent variables, |A|, is a much smaller number than the original variables, :math:`K + M`, "
+"effectively compressing the data into a small number of informative plots."
+msgstr ""
+"Depois de construir um primeiro modelo de PLS, alguns dos gráficos mais informativos a examinar "
+"são os dos vetores :math:`\\mathbf{r:c}`, seja como gráficos de barras, seja como gráficos de "
+"dispersão. (A notação :math:`\\mathbf{r:c}` indica que sobrepomos um gráfico de "
+":math:`\\mathbf{r}` a um gráfico de :math:`\\mathbf{c}`.) Esses gráficos mostram a relação entre "
+"as variáveis de |X|, a relação entre as variáveis de |Y| e a relação de variáveis latentes entre "
+"esses dois espaços. O número de variáveis latentes, |A|, é muito menor do que o número de "
+"variáveis originais, :math:`K + M`, o que na prática comprime os dados em um pequeno número de "
+"gráficos informativos."
+
+#: latent-variable-modelling/projection-to-latent-structures/coefficient-plots-in-pls.rst
+msgid ""
+"There are models where the number of components is of moderate size, around |A| = 4 to 8, in which"
+" case there are several combinations of :math:`\\mathbf{r:c}` plots to view. If we truly want to "
+"understand how all the |X| and |Y| variables are related, then we must spend time investigating "
+"all these plots. However, the coefficient plot can be a useful compromise if one wants to learn, "
+"in a single plot, how the |X| variables are related to the |Y| variables using *all* |A| "
+"*components*."
+msgstr ""
+"Há modelos em que o número de componentes é de tamanho moderado, em torno de |A| = 4 a 8; nesse "
+"caso, há várias combinações de gráficos de :math:`\\mathbf{r:c}` para examinar. Se queremos "
+"realmente entender como todas as variáveis de |X| e |Y| estão relacionadas, precisamos dedicar "
+"tempo ao exame de todos esses gráficos. No entanto, o gráfico de coeficientes pode ser um "
+"compromisso útil quando se quer saber, em um único gráfico, como as variáveis de |X| estão "
+"relacionadas com as variáveis de |Y|, usando *todos os* |A| *componentes*."
+
+#: latent-variable-modelling/projection-to-latent-structures/coefficient-plots-in-pls.rst
+msgid "Caution using the coefficients"
+msgstr "Cuidado ao usar os coeficientes"
+
+#: latent-variable-modelling/projection-to-latent-structures/coefficient-plots-in-pls.rst
+msgid ""
+"The coefficients turn PLS into something like multiple linear regression: they go directly from "
+"the |X|'s to the |Y|'s, using :math:`\\widehat{\\mathbf{y}}'_\\text{new} = "
+"\\mathbf{x}'_\\text{new} \\beta`. The prediction is the same as the one through the scores, but "
+"the checks on the way are lost."
+msgstr ""
+"Os coeficientes transformam a PLS em algo parecido com a regressão linear múltipla: eles vão "
+"diretamente das variáveis |X| às variáveis |Y|, por meio de "
+":math:`\\widehat{\\mathbf{y}}'_\\text{new} = \\mathbf{x}'_\\text{new} \\beta`. A predição é a "
+"mesma que se obtém com os escores, mas as verificações feitas no caminho se perdem."
+
+#: latent-variable-modelling/projection-to-latent-structures/coefficient-plots-in-pls.rst
+msgid ""
+"One of the major benefits of a PLS model is that we first calculate the scores, then verify |T2| "
+"and SPE are below their critical limits, e.g. 95% limits. If so, then we go ahead and calculate "
+"the predictions of |Y|. Direct calculation of |Y| bypasses this helpful information. Furthermore, "
+"using the :math:`\\beta` coefficients directly means that we cannot handle missing data."
+msgstr ""
+"Uma das principais vantagens de um modelo de PLS é que primeiro calculamos os escores e depois "
+"verificamos se |T2| e o SPE estão abaixo dos seus limites críticos, por exemplo, os limites de "
+"95%. Em caso afirmativo, calculamos as predições de |Y|. O cálculo direto de |Y| deixa de lado "
+"essas informações úteis. Além disso, usar diretamente os coeficientes :math:`\\beta` significa que"
+" não conseguimos lidar com dados faltantes."
+
+#: latent-variable-modelling/projection-to-latent-structures/coefficient-plots-in-pls.rst
+msgid "*Use the coefficients to learn about your system*, and predict through the scores."
+msgstr ""
+"*Use os coeficientes para aprender sobre o seu sistema* e faça as predições por meio dos escores."
+
+#: latent-variable-modelling/projection-to-latent-structures/coefficient-plots-in-pls.rst
+msgid ""
+"The coefficient plot is derived as follows. First preprocess the new observation, "
+":math:`\\mathbf{x}_\\text{new,raw}`, to obtain :math:`\\mathbf{x}_\\text{new}`."
+msgstr ""
+"O gráfico de coeficientes é deduzido da seguinte forma. Primeiro, pré-processar a nova observação,"
+" :math:`\\mathbf{x}_\\text{new,raw}`, para obter :math:`\\mathbf{x}_\\text{new}`."
+
+#: latent-variable-modelling/projection-to-latent-structures/coefficient-plots-in-pls.rst
+msgid ""
+"Project the new observation onto the model to get scores: :math:`\\mathbf{t}'_\\text{new} = "
+"\\mathbf{x}'_\\text{new} \\mathbf{R}`."
+msgstr ""
+"Projetar a nova observação sobre o modelo para obter os escores: :math:`\\mathbf{t}'_\\text{new} ="
+" \\mathbf{x}'_\\text{new} \\mathbf{R}`."
+
+#: latent-variable-modelling/projection-to-latent-structures/coefficient-plots-in-pls.rst
+msgid ""
+"Calculate the predicted :math:`\\widehat{\\mathbf{y}}'_\\text{new} = \\mathbf{t}'_\\text{new} "
+"\\mathbf{C}'` using these scores."
+msgstr ""
+"Calcular o valor predito :math:`\\widehat{\\mathbf{y}}'_\\text{new} = \\mathbf{t}'_\\text{new} "
+"\\mathbf{C}'` com esses escores."
+
+#: latent-variable-modelling/projection-to-latent-structures/coefficient-plots-in-pls.rst
+msgid "Now combine these steps:"
+msgstr "Combinar agora essas etapas:"
+
+#: latent-variable-modelling/projection-to-latent-structures/coefficient-plots-in-pls.rst
+msgid ""
+"where the matrix :math:`\\beta` is a :math:`K \\times M` matrix: each column in :math:`\\beta` "
+"contains the regression coefficients for all |K| of the |X| variables, showing how they are "
+"related to each of the |M| |Y|-variables."
+msgstr ""
+"em que a matriz :math:`\\beta` é uma matriz :math:`K \\times M`: cada coluna de :math:`\\beta` "
+"contém os coeficientes de regressão de todas as |K| variáveis |X| e mostra como elas estão "
+"relacionadas com cada uma das |M| variáveis |Y|."
+
+#: latent-variable-modelling/projection-to-latent-structures/coefficient-plots-in-pls.rst
+msgid ""
+"From this derivation we see these regression coefficients are a function of *all* the latent "
+"variables in the model, since :math:`\\mathbf{R} = "
+"\\mathbf{W}\\left(\\mathbf{P}'\\mathbf{W}\\right)^{-1}` as shown in :ref:`an earlier section "
+"<LVM_PLS_W_and_R>`."
+msgstr ""
+"Essa dedução mostra que os coeficientes de regressão são uma função de *todas* as variáveis "
+"latentes do modelo, pois :math:`\\mathbf{R} = "
+"\\mathbf{W}\\left(\\mathbf{P}'\\mathbf{W}\\right)^{-1}`, como mostrado em :ref:`uma seção anterior"
+" <LVM_PLS_W_and_R>`."
+
+#: latent-variable-modelling/projection-to-latent-structures/coefficient-plots-in-pls.rst
+msgid ""
+"In the example below there were :math:`A=6` components, and :math:`K=14` and :math:`M=5`. The "
+"model was fitted to all :math:`N=54` rows of the LDPE data, with |X| and |Y| centered and scaled, "
+"so the coefficients are for the scaled variables. Investigating all 6 of the  "
+":math:`\\mathbf{r:c}` vectors is informative, but the coefficient plot provides an efficient way "
+"to understand how the |X| variables are related to this particular |Y| variable across all the "
+"components in the model."
+msgstr ""
+"No exemplo abaixo, havia :math:`A=6` componentes, com :math:`K=14` e :math:`M=5`. O modelo foi "
+"ajustado a todas as :math:`N=54` linhas dos dados de LDPE, com |X| e |Y| centralizados e "
+"escalonados; portanto, os coeficientes se referem às variáveis escalonadas. Examinar todos os 6 "
+"vetores :math:`\\mathbf{r:c}` é informativo, mas o gráfico de coeficientes oferece uma maneira "
+"eficiente de entender como as variáveis |X| estão relacionadas com essa variável |Y| específica ao"
+" longo de todos os componentes do modelo."
+
+#: latent-variable-modelling/projection-to-latent-structures/coefficient-plots-in-pls.rst
+msgid ""
+"Regression coefficients of the fourteen X-variables for conversion, sorted and coloured by sign"
+msgstr ""
+"Coeficientes de regressão das quatorze variáveis X para a conversão, ordenados e coloridos "
+"conforme o sinal"
+
+#: latent-variable-modelling/projection-to-latent-structures/coefficient-plots-in-pls.rst
+msgid ""
+"In this example the ``Tin``, ``z2``, ``Tcin2`` and ``Tmax2``, ``Fi2``, ``Fi1``, ``Tmax1``, and "
+"``Press`` variables are all related to conversion, the |y| variable. This does not imply cause and"
+" effect. A coefficient shows how the model's prediction of conversion changes with that variable "
+"when the other variables are held fixed. With correlated |X|-variables it can differ in size, and "
+"even in sign, from the simple correlation between that variable and conversion: ``Tin`` has the "
+"largest coefficient in the plot, yet its simple correlation with conversion is the weakest of "
+"these eight variables."
+msgstr ""
+"Neste exemplo, as variáveis ``Tin``, ``z2``, ``Tcin2`` e ``Tmax2``, ``Fi2``, ``Fi1``, ``Tmax1`` e "
+"``Press`` estão todas relacionadas com a conversão, a variável |y|. Isso não implica causa e "
+"efeito. Um coeficiente mostra como a predição da conversão pelo modelo muda com aquela variável "
+"quando as outras variáveis são mantidas fixas. Com variáveis |X| correlacionadas, ele pode diferir"
+" em tamanho, e até em sinal, da correlação simples entre essa variável e a conversão: ``Tin`` tem "
+"o maior coeficiente do gráfico, mas a sua correlação simples com a conversão é a mais fraca dessas"
+" oito variáveis."

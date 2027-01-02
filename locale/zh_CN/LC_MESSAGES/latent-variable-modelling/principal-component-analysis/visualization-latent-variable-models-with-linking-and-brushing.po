@@ -1,0 +1,61 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: latent-variable-modelling/principal-component-analysis/visualization-latent-variable-models-with-linking-and-brushing.rst
+msgid "Visualizing latent variable models with linking and brushing"
+msgstr "用联动与刷选对潜变量模型进行可视化"
+
+#: latent-variable-modelling/principal-component-analysis/visualization-latent-variable-models-with-linking-and-brushing.rst
+msgid ""
+":index:`Linking <pair: linking; latent variable modelling>` is when the same data point(s), are "
+"highlighted in two or more plots. This is used to highlight outliers or interesting points in a "
+"multivariate data set. The points could be highlighted in terms of colour and/or shape."
+msgstr ""
+":index:`联动 <pair: linking; latent variable modelling>`\\ （\\ *linking*\\ "
+"）是指在两幅或更多幅图中突出显示相同的数据点。它用来突出显示多变量数据集中的异常值或值得注意的点。可以用颜色和/或形状来突出显示这些点。"
+
+#: latent-variable-modelling/principal-component-analysis/visualization-latent-variable-models-with-linking-and-brushing.rst
+msgid ""
+":index:`Brushing <pair: brushing; latent variable modelling>` is the same as linking, except it is"
+" done in real-time as the user moves a mouse over a plot. This concept was described by Becker and"
+" Cleveland in their original article called `Brushing Scatterplots "
+"<https://www.jstor.org/stable/1269768>`_, *Technometrics*, **29**, 127-142, 1987."
+msgstr ""
+":index:`刷选 <pair: brushing; latent variable modelling>`\\ （\\ *brushing*\\ "
+"）与联动相同，只是它在用户把鼠标移过一幅图时实时进行。Becker 和 Cleveland 在他们最初的论文中描述了这一概念：\\ `Brushing Scatterplots "
+"<https://www.jstor.org/stable/1269768>`__, *Technometrics*, **29**, 127-142, 1987。"
+
+#: latent-variable-modelling/principal-component-analysis/visualization-latent-variable-models-with-linking-and-brushing.rst
+msgid ""
+"Scatterplot matrix of the four iris measurements, each species drawn with its own symbol and "
+"colour"
+msgstr "鸢尾花四个测量的散点图矩阵，每种鸢尾花用各自的符号和颜色绘制"
+
+#: latent-variable-modelling/principal-component-analysis/visualization-latent-variable-models-with-linking-and-brushing.rst
+msgid ""
+"In this illustration we are considering the well-known iris data set, a multivariate data set "
+"consisting of 4 measurements (the length and width of the sepals and petals) taken on 3 species of"
+" iris. There are 150 observations (50 for each species). The observations of each iris species "
+"carry the same marker shape and colour in every plot, which links them across the plots; either "
+"channel on its own would do. Brushing cannot be illustrated, but as shown in the paper by Becker "
+"and Cleveland, it would amount to dynamically changing the marker shape or colour of points in one"
+" plot, while the user selects those same observations in another plot."
+msgstr ""
+"这幅图使用著名的鸢尾花数据集。这是一个多变量数据集，包含对 3 种鸢尾花所作的 4 个测量（萼片和花瓣的长度和宽度）。共有 150 个观测（每种 50 "
+"个）。每种鸢尾花的观测在每幅图中都使用相同的标记形状和颜色，从而在各图之间联动；形状和颜色单独使用其中一种也就足够了。刷选无法在这里演示，但正如 Becker 和 Cleveland "
+"的论文所示，它相当于：当用户在一幅图中选择某些观测时，另一幅图中相同观测的点的标记形状或颜色会动态改变。"
+
+#: latent-variable-modelling/principal-component-analysis/visualization-latent-variable-models-with-linking-and-brushing.rst
+msgid ""
+"This concept is very powerful to learn from, and to interrogate a latent variable model. For "
+"example, when we see interesting observations in the score plot, we can brush through the scores, "
+"while having a time series plot of the raw data open alongside. This would highlight what that "
+"score feature means in the context of the raw data."
+msgstr ""
+"这一概念非常有力，既有助于从潜变量模型中学习，也有助于深入探究该模型。例如，当我们在得分图中看到值得注意的观测时，可以对得分进行刷选，同时在旁边打开原始数据的时间序列图。这样就能突出显示该得分特征在原始数据的背景下意味着什么。"

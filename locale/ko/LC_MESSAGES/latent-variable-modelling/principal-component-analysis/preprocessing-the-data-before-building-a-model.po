@@ -1,0 +1,254 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: latent-variable-modelling/principal-component-analysis/preprocessing-the-data-before-building-a-model.rst
+msgid "Preprocessing the data before building a model"
+msgstr "모형을 만들기 전의 데이터 전처리"
+
+#: latent-variable-modelling/principal-component-analysis/preprocessing-the-data-before-building-a-model.rst
+msgid ""
+"The previous sections of this chapter considered the interpretation of a PCA latent variable "
+"model. From this section onwards we return to filling important gaps in our knowledge. There are 3"
+" major steps to building any latent variable model:"
+msgstr ""
+"이 장의 앞 절들에서는 PCA 잠재변수 모형의 해석을 다루었습니다. 이 절부터는 아직 다루지 않은 중요한 내용을 채워 갑니다. 잠재변수 모형을 만드는 데는 3개의 주요 단계가 "
+"있습니다."
+
+#: latent-variable-modelling/principal-component-analysis/preprocessing-the-data-before-building-a-model.rst
+msgid "Preprocessing the data"
+msgstr "데이터 전처리"
+
+#: latent-variable-modelling/principal-component-analysis/preprocessing-the-data-before-building-a-model.rst
+msgid "Building the latent variable model in the :ref:`algorithms section <LVM_algorithms_for_PCA>`"
+msgstr ":ref:`알고리즘에 대한 절 <LVM_algorithms_for_PCA>`\\ 에서 다루는 잠재변수 모형 만들기"
+
+#: latent-variable-modelling/principal-component-analysis/preprocessing-the-data-before-building-a-model.rst
+msgid ""
+":ref:`Testing the model <LVM_testing_PCA_models>`, including testing for the number of components "
+"to use."
+msgstr ":ref:`모형의 시험 <LVM_testing_PCA_models>`. 사용할 성분의 수에 대한 시험도 포함합니다."
+
+#: latent-variable-modelling/principal-component-analysis/preprocessing-the-data-before-building-a-model.rst
+msgid "We discuss the first step in this section, and the next two steps after that."
+msgstr "이 절에서는 첫 번째 단계를 다루고, 그다음에 나머지 두 단계를 다룹니다."
+
+#: latent-variable-modelling/principal-component-analysis/preprocessing-the-data-before-building-a-model.rst
+msgid ""
+"There are a number of possibilities for data preprocessing. We mainly discuss centering and "
+"scaling in this section, but outline a few other tools first. These steps are usually univariate, "
+"i.e. they are applied separately to each column in the raw data matrix |Xraw|. We call the matrix "
+"of preprocessed data |X|, this is the matrix that is then presented to the algorithm to build the "
+"latent variable model. Latent variable algorithms seldom work on the raw data."
+msgstr ""
+"데이터 전처리에는 여러 가지 방법이 있습니다. 이 절에서는 주로 중심화와 척도화를 다루지만, 먼저 다른 도구 몇 가지를 간단히 설명합니다. 이 단계들은 보통 일변량입니다. 즉 "
+"원자료 행렬 |Xraw|\\ 의 각 열에 따로 적용합니다. 전처리한 데이터의 행렬을 |X|\\ 라고 하며, 잠재변수 모형을 만드는 알고리즘에는 이 행렬을 입력합니다. 잠재변수 "
+"알고리즘을 원자료에 직접 사용하는 경우는 드뭅니다."
+
+#: latent-variable-modelling/principal-component-analysis/preprocessing-the-data-before-building-a-model.rst
+msgid "**Transformations**"
+msgstr "**변환**"
+
+#: latent-variable-modelling/principal-component-analysis/preprocessing-the-data-before-building-a-model.rst
+msgid ""
+"The columns in |Xraw| can be transformed: log, square-root and various powers (-1, -0.5, 0.5, 2) "
+"are popular options. These are used to reduce the effect of extreme measurements (e.g. log "
+"transforms), or because the transformed variable is known to be more correlated with the other "
+"variables. An example of this is in a distillation column: the inverse of the absolute temperature"
+" is known, from first-principles modelling (the Clausius-Clapeyron relationship), to be linearly "
+"related to the logarithm of the vapour pressure. Using the untransformed variable will lead to an "
+"adequate model, but the transformed variable, e.g. using the inverse temperature, can lead to a "
+"better model."
+msgstr ""
+"|Xraw|\\ 의 열은 변환할 수 있습니다. 로그, 제곱근, 여러 가지 거듭제곱(-1, -0.5, 0.5, 2)을 많이 사용합니다. 변환은 극단적인 측정값의 영향을 줄이기 "
+"위해(예: 로그 변환), 또는 변환한 변수가 다른 변수들과 더 강하게 상관된다는 것을 알고 있을 때 사용합니다. 증류탑이 그 예입니다. 절대온도의 역수는 증기압의 로그와 선형 "
+"관계에 있다는 것이 기본 원리에 따른 모형화(클라우지우스-클라페이롱 관계)에서 알려져 있습니다. 변환하지 않은 변수를 사용해도 적절한 모형을 얻을 수 있지만, 온도의 역수와 "
+"같이 변환한 변수를 사용하면 더 좋은 모형을 얻을 수 있습니다."
+
+#: latent-variable-modelling/principal-component-analysis/preprocessing-the-data-before-building-a-model.rst
+msgid ""
+"The tools we considered earlier on visualization and univariate distributions (histograms) can "
+"help assess which variables require transformation. But one's knowledge of the system is the most "
+"useful guide for knowing which transformations to apply. Note: latent variable models do not "
+"require each column in |Xraw| to be normally distributed: any type of quantitative variable may be"
+" used."
+msgstr ""
+"앞에서 다룬 시각화와 일변량 분포(히스토그램)의 도구는 어느 변수를 변환해야 하는지 판단하는 데 도움이 됩니다. 그러나 어떤 변환을 적용할지 정할 때는 시스템에 대한 지식이 "
+"가장 유용한 지침입니다. 참고: 잠재변수 모형에서는 |Xraw|\\ 의 각 열이 정규분포를 따를 필요가 없습니다. 어떤 종류의 정량적 변수든 사용할 수 있습니다."
+
+#: latent-variable-modelling/principal-component-analysis/preprocessing-the-data-before-building-a-model.rst
+msgid "**Expanding the X-matrix**"
+msgstr "**X-행렬의 확장**"
+
+#: latent-variable-modelling/principal-component-analysis/preprocessing-the-data-before-building-a-model.rst
+msgid ""
+"Additional columns can and should be added to the |X|-matrix.  This is frequently done in "
+"engineering systems where we can augment |Xraw| with columns containing heat, mass, and energy "
+"balances. It might be useful to add certain dimensionless numbers or other quantities that can be "
+"derived from the raw data."
+msgstr ""
+"|X|-행렬에는 열을 추가할 수 있고, 추가하는 것이 좋습니다. 공학 시스템에서는 흔히 열, 질량, 에너지 수지를 담은 열을 |Xraw|\\ 에 추가합니다. 원자료에서 유도할 "
+"수 있는 무차원수나 다른 양을 추가하는 것도 유용할 수 있습니다."
+
+#: latent-variable-modelling/principal-component-analysis/preprocessing-the-data-before-building-a-model.rst
+msgid ""
+"Another step that is applied, usually to experimental data, is to add square and cross terms. For "
+"example, if 3 of the columns in |Xraw| were from a factorial designed experiment with center "
+"points, then augment |Xraw| with columns containing interaction terms: :math:`x_1x_2, \\,\\, "
+"x_1x_3, \\,\\, x_2x_3`. If face points or axial points (such as from a central composite design) "
+"were used, then also add the square terms to estimate the quadratic effects: :math:`x_1^2, \\,\\, "
+"x_2^2, \\,\\, x_3^2`. Form the square and cross terms from the centered (or coded :math:`-1` to "
+":math:`+1`) variables, then center and scale the new columns like any other: the square of a raw "
+"variable that is far from zero is almost perfectly correlated with the variable itself. When "
+"studying experimental data with latent variable methods (PCA or PLS), also add columns related to "
+"measured disturbance variables, often called :index:`covariates`, and :index:`blocking` variables "
+"- you won't know if they are important if they are not included."
+msgstr ""
+"보통 실험 데이터에 적용하는 또 다른 단계는 제곱항과 교차항을 추가하는 것입니다. 예를 들어 |Xraw|\\ 의 열 가운데 3개가 중심점이 있는 요인 설계의 실험에서 나온 "
+"것이라면, 교호작용 항 :math:`x_1x_2, \\,\\, x_1x_3, \\,\\, x_2x_3`\\ 을 담은 열을 |Xraw|\\ 에 추가합니다. 면 중심점이나 "
+"축점(중심 합성 설계의 축점 등)을 사용했다면, 이차 효과를 추정하기 위해 제곱항 :math:`x_1^2, \\,\\, x_2^2, \\,\\, x_3^2`\\ 도 추가합니다."
+" 제곱항과 교차항은 중심화한(또는 :math:`-1`\\ 에서 :math:`+1`\\ 까지로 코드화한) 변수로 만든 다음, 새로운 열도 다른 열과 마찬가지로 중심화하고 "
+"척도화합니다. 0에서 멀리 떨어진 원래 변수의 제곱은 그 변수 자체와 거의 완전하게 상관되기 때문입니다. 잠재변수 방법(PCA 또는 PLS)으로 실험 데이터를 연구할 때는 "
+"측정한 외란 변수에 대한 열(흔히 :index:`공변량 <covariates>`\\ 이라고 합니다)과 :index:`블록화 <blocking>` 변수의 열도 추가하십시오. "
+"포함하지 않으면 이 변수들이 중요한지 알 수 없습니다."
+
+#: latent-variable-modelling/principal-component-analysis/preprocessing-the-data-before-building-a-model.rst
+msgid ""
+"The *general rule* is: add as many columns into |Xraw| as possible for the initial analysis. You "
+"can always prune out the columns later on if they are shown to be uninformative."
+msgstr ""
+"**일반적인 규칙**\\ 은 다음과 같습니다. 처음 분석할 때는 |Xraw|\\ 에 가능한 한 많은 열을 추가하십시오. 유용한 정보가 없는 것으로 밝혀진 열은 나중에 언제든지 "
+"제거할 수 있습니다."
+
+#: latent-variable-modelling/principal-component-analysis/preprocessing-the-data-before-building-a-model.rst
+msgid "**Dealing with outliers**"
+msgstr "**이상치 다루기**"
+
+#: latent-variable-modelling/principal-component-analysis/preprocessing-the-data-before-building-a-model.rst
+msgid ""
+"Users often go through a phase of pruning outliers prior to building a latent variable model.  "
+"There are often *uninteresting* outliers, for example when a temperature sensor goes off-line and "
+"provides a default reading of 0.0 instead of its usual values in the range of 300 to 400 K.  The "
+"automated tools used to do this are known by names such as :index:`trimming <single: trimming>` "
+"and :index:`winsorizing <single: winsorizing>`. Trimming removes the upper and lower "
+":math:`\\alpha` percent of each column's values. Winsorizing keeps those observations, but "
+"replaces their values with the value at that percentile. But care should be taken with these "
+"automated approaches, since the most interesting observations are often in the outliers."
+msgstr ""
+"사용자는 잠재변수 모형을 만들기 전에 이상치를 제거하는 단계를 거치는 경우가 많습니다. **관심을 둘 필요가 없는** 이상치도 흔히 있습니다. 예를 들어 온도 센서의 연결이 "
+"끊겨, 평소의 300에서 400 K 범위의 값 대신 기본값 0.0을 내보내는 경우입니다. 이런 일을 하는 자동화된 도구로는 :index:`절사 <single: "
+"trimming>`\\ (*trimming*)와 :index:`윈저화 <single: winsorizing>`\\ (*winsorizing*)가 있습니다. 절사는 각 열의 값 "
+"가운데 위쪽과 아래쪽 :math:`\\alpha` 퍼센트를 제거합니다. 윈저화는 그 관측값들을 남기되, 그 값을 해당 백분위수의 값으로 바꿉니다. 그러나 이런 자동화된 방법은 "
+"주의해서 사용해야 합니다. 가장 흥미로운 관측값이 이상치 가운데 있는 경우가 많기 때문입니다."
+
+#: latent-variable-modelling/principal-component-analysis/preprocessing-the-data-before-building-a-model.rst
+msgid ""
+"The course of action when removing outliers is to always mark their values as missing just for "
+"that variable in |Xraw|, rather than removing the entire row in |Xraw|. We do this because we can "
+"use the algorithms to calculate the latent variable model when missing data are present within a "
+"row."
+msgstr ""
+"이상치를 제거할 때는 |Xraw|\\ 에서 행 전체를 제거하지 말고, 항상 |Xraw|\\ 에서 해당 변수의 값만 결측으로 표시합니다. 한 행 안에 결측 데이터가 있어도 "
+"알고리즘으로 잠재변수 모형을 계산할 수 있기 때문입니다."
+
+#: latent-variable-modelling/principal-component-analysis/preprocessing-the-data-before-building-a-model.rst
+msgid "**Centering**"
+msgstr "**중심화**"
+
+#: latent-variable-modelling/principal-component-analysis/preprocessing-the-data-before-building-a-model.rst
+msgid ""
+":index:`Centering <single: centering>` moves the origin of the coordinate system to a new "
+"reference point, usually the mean of each of the :math:`K` variables (i.e. in "
+":math:`K`-dimensional space). Mean centering is effective and commonly used: after mean centering "
+"the mean of every column in |X| will be exactly 0.0. An example of mean centering was given in the"
+" :ref:`food texture example <LVM_food_texture_example>`."
+msgstr ""
+":index:`중심화 <single: centering>`\\ 는 좌표계의 원점을 새로운 기준점으로 옮깁니다. 기준점은 보통 :math:`K`\\ 개 변수 각각의 평균입니다(즉"
+" :math:`K`\\ 차원 공간에서의 평균입니다). 평균 중심화는 효과적이며 흔히 사용합니다. 평균 중심화를 하면 |X|\\ 의 모든 열의 평균이 정확히 0.0이 됩니다. "
+"평균 중심화의 예는 :ref:`식품 조직감의 예 <LVM_food_texture_example>`\\ 에서 보았습니다."
+
+#: latent-variable-modelling/principal-component-analysis/preprocessing-the-data-before-building-a-model.rst
+msgid ""
+"As we learned in the section on :ref:`univariate data analysis <SECTION-univariate-review>`, the "
+"mean has a low resistance to outliers: any large outlier will distort the value of the mean. So "
+"users often resort to trimming their data and then mean centering. Centering each column around "
+"its median is a robust alternative: :index:`median centering <single: centering, about median>` "
+"avoids the trimming step, and simultaneously highlights any outliers. It has a consequence, "
+"though. The columns, and so the scores, no longer have a mean of exactly zero, while the variances"
+" of the scores and the |T2| limits in this chapter assume that they do. The examples in this book,"
+" and ``MCUVScaler`` in ``process_improve``, center about the mean."
+msgstr ""
+":ref:`일변량 데이터 분석 <SECTION-univariate-review>`\\ 에 대한 절에서 배웠듯이 평균은 이상치에 대한 저항성이 낮습니다. 큰 이상치가 있으면 "
+"평균값이 왜곡됩니다. 그래서 사용자는 흔히 데이터를 절사한 다음 평균 중심화를 합니다. 각 열을 중앙값을 기준으로 중심화하는 것은 강건한 대안입니다. :index:`중앙값 "
+"중심화 <single: centering, about median>`\\ 를 하면 절사 단계가 필요 없고, 동시에 이상치도 드러납니다. 그러나 이 방법은 다른 결과도 낳습니다."
+" 열의 평균이, 따라서 스코어의 평균도 더 이상 정확히 0이 아닙니다. 반면 이 장에서 사용하는 스코어의 분산과 |T2| 한계는 평균이 0이라고 가정합니다. 이 책의 예제와 "
+"``process_improve``\\ 의 ``MCUVScaler``\\ 는 평균을 기준으로 중심화합니다."
+
+#: latent-variable-modelling/principal-component-analysis/preprocessing-the-data-before-building-a-model.rst
+msgid ""
+"The paper by `Bro and Smilde on centering and scaling "
+"<https://literature.learnche.org/item/36/centering-and-scaling-in-component-analysis>`_ (*Journal "
+"of Chemometrics*, **17**, 16-33, 2003) describes the two steps differently. Centering is a "
+"projection step, which fits a model that includes offsets. Scaling changes how the model is "
+"fitted: it is a way to use a weighted least squares objective, so it sets how much each column "
+"counts."
+msgstr ""
+"`Bro와 Smilde의 중심화와 척도화에 대한 논문 <https://literature.learnche.org/item/36/centering-and-scaling-in-"
+"component-analysis>`__\\ (*Journal of Chemometrics*, **17**, 16-33, 2003)은 두 단계를 다르게 설명합니다. 중심화는 "
+"투영 단계로, 오프셋을 포함하는 모형을 적합하는 것입니다. 척도화는 모형을 적합하는 방식을 바꿉니다. 이는 가중 최소제곱 목적함수를 사용하는 한 방법이며, 따라서 각 열이 "
+"얼마나 큰 비중을 차지하는지를 정합니다."
+
+#: latent-variable-modelling/principal-component-analysis/preprocessing-the-data-before-building-a-model.rst
+msgid "**Scaling**"
+msgstr "**척도화**"
+
+#: latent-variable-modelling/principal-component-analysis/preprocessing-the-data-before-building-a-model.rst
+msgid ""
+":index:`Scaling <single: scaling>` is an important step in latent variable modelling. Scaling can "
+"be seen as a way of assigning weights, or relative importance, to each column in |Xraw|. If we "
+"don't know much about our data, then it is common to assign an equal weight to each column. We can"
+" do this by simply dividing each column by its standard deviation. After this scaling each column "
+"will have variance (and standard deviation) of exactly 1.0. This allows each column an equal "
+"opportunity of contributing to the model."
+msgstr ""
+":index:`척도화 <single: scaling>`\\ 는 잠재변수 모형화에서 중요한 단계입니다. 척도화는 |Xraw|\\ 의 각 열에 가중치, 즉 상대적인 중요도를 "
+"부여하는 방법으로 볼 수 있습니다. 데이터에 대해 아는 것이 많지 않으면 모든 열에 같은 가중치를 부여하는 것이 일반적입니다. 각 열을 그 표준편차로 나누기만 하면 됩니다. "
+"이렇게 척도화하면 각 열의 분산(그리고 표준편차)은 정확히 1.0이 됩니다. 그러면 모든 열이 모형에 기여할 기회를 똑같이 가집니다."
+
+#: latent-variable-modelling/principal-component-analysis/preprocessing-the-data-before-building-a-model.rst
+msgid ""
+"This sort of scaling is called unit-variance scaling. When combined with mean centering you will "
+"see the terminology that the data have been :index:`autoscaled`."
+msgstr "이런 척도화를 단위 분산 척도화라고 합니다. 평균 중심화와 함께 적용했을 때는 데이터를 :index:`자동 척도화했다 <autoscaled>`\\ 고 표현합니다."
+
+#: latent-variable-modelling/principal-component-analysis/preprocessing-the-data-before-building-a-model.rst
+msgid ""
+"Imagine a variable that is mostly constant, just noise. It will have a small standard deviation. "
+"When dividing by the standard deviation we artificially inflate its variance to the level of the "
+"other, truly-varying variables. These noisy, uninformative variables can be removed from |Xraw|, "
+"or they can simply be multiplied by a smaller weight, so that their variance after preprocessing "
+"is less than 1.0. After unit-variance scaling, such a variable has small loading coefficients in "
+"the components that describe the correlated variables, and a component almost to itself, with an "
+"eigenvalue near 1.0 and a loading near 1.0 in size. That is how it is discovered during model "
+"investigation, if not sooner."
+msgstr ""
+"거의 일정하고 잡음만 있는 변수를 상상해 보십시오. 이 변수의 표준편차는 작습니다. 표준편차로 나누면, 그 분산을 실제로 변하는 다른 변수들의 수준까지 인위적으로 부풀리게 "
+"됩니다. 이렇게 잡음이 많고 유용한 정보가 없는 변수는 |Xraw|\\ 에서 제거하거나, 더 작은 가중치를 곱하여 전처리 후의 분산이 1.0보다 작아지게 할 수 있습니다. 단위"
+" 분산 척도화를 하면, 이런 변수는 상관된 변수들을 설명하는 성분에서는 로딩 계수가 작고, 거의 이 변수만을 위한 성분을 하나 가집니다. 그 성분의 고윳값은 1.0에 가깝고 "
+"로딩의 크기도 1.0에 가깝습니다. 그래서 이런 변수는 늦어도 모형을 조사하는 과정에서 발견됩니다."
+
+#: latent-variable-modelling/principal-component-analysis/preprocessing-the-data-before-building-a-model.rst
+msgid ""
+"One could use the median absolute deviation (MAD) instead of the standard deviation to scale the "
+"columns. Bro and Smilde (pages 23 and 24 of the paper referenced earlier) note that scaling "
+"usually has a much smaller influence on the fitted model than centering, as long as the scaling is"
+" reasonable, so the choice between these two is seldom critical."
+msgstr ""
+"열을 척도화할 때 표준편차 대신 중앙값 절대편차(MAD, *median absolute deviation*)를 사용할 수도 있습니다. Bro와 Smilde(앞에서 언급한 논문의"
+" 23쪽과 24쪽)는, 척도화가 합리적이기만 하면 적합된 모형에 미치는 영향이 보통 중심화보다 훨씬 작다고 지적합니다. 따라서 이 두 가지 가운데 무엇을 선택하는지가 결정적인 "
+"경우는 드뭅니다."

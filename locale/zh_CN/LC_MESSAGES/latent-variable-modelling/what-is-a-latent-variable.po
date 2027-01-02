@@ -1,0 +1,222 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: latent-variable-modelling/what-is-a-latent-variable.rst
+msgid "What is a latent variable?"
+msgstr "什么是潜变量？"
+
+#: latent-variable-modelling/what-is-a-latent-variable.rst
+msgid ""
+"We will take a look at what a latent variable is conceptually, geometrically, and mathematically."
+msgstr "我们将从概念、几何和数学三个方面来看什么是潜变量。"
+
+#: latent-variable-modelling/what-is-a-latent-variable.rst
+msgid "Your health"
+msgstr "您的健康"
+
+#: latent-variable-modelling/what-is-a-latent-variable.rst
+msgid ""
+"Your overall health is a latent variable. But there isn't a single measurement of \"*health*\" "
+"that can be measured - it is a rather abstract concept. Instead we measure physical properties "
+"from our bodies, such as blood pressure, cholesterol level, weight, various distances (waist, "
+"hips, chest), blood sugar, temperature, and a variety of other measurements. These separate "
+"measurements can be used by a trained person to judge your health, based on their experience of "
+"seeing these values from a variety of healthy and unhealthy patients."
+msgstr ""
+"您的整体健康状况就是一个潜变量。但是，并没有哪一个单独的测量可以直接测出“**健康**”，它是一个相当抽象的概念。我们测量的是身体的物理特征，例如血压、胆固醇水平、体重、各种围度（腰围、臀围、胸围）、血糖、体温，以及各种其他测量。受过训练的人可以利用这些单独的测量来判断您的健康状况，所依据的是他们在各种健康和不健康的患者身上见过这些数值的经验。"
+
+#: latent-variable-modelling/what-is-a-latent-variable.rst
+msgid ""
+"In this example, your *health* is a latent, or hidden variable. If we had a sensor for health, we "
+"could measure and use that variable, but since we don't, we use other measurements which all "
+"contribute in some way to assessing health."
+msgstr ""
+"在这个例子中，您的\\ **健康**\\ "
+"是一个潜在的，即隐藏的变量。如果有一种测量健康的传感器，我们就可以测量并使用这个变量；但由于没有这样的传感器，我们使用其他测量，它们都以某种方式有助于评估健康。"
+
+#: latent-variable-modelling/what-is-a-latent-variable.rst
+msgid "Room temperature"
+msgstr "室温"
+
+#: latent-variable-modelling/what-is-a-latent-variable.rst
+msgid "**Conceptually**"
+msgstr "**从概念上看**"
+
+#: latent-variable-modelling/what-is-a-latent-variable.rst
+msgid ""
+"Imagine the room you are in has 4 temperature probes that sample and record the local temperature "
+"every 30 minutes. Here is an example of what the four measurements might look like over 3 days."
+msgstr "设想您所在的房间有 4 个温度探头，每 30 分钟采样一次并记录所在位置的温度。下面的例子显示了这四个测量在 3 天内可能的样子。"
+
+#: latent-variable-modelling/what-is-a-latent-variable.rst
+msgid "Four thermometer readings over three days, one panel per corner of the room"
+msgstr "四支温度计在三天内的读数，房间的每个角落对应一个子图"
+
+#: latent-variable-modelling/what-is-a-latent-variable.rst
+msgid "In table form, the first few measurements are:"
+msgstr "以表格形式表示，前几个测量值为："
+
+#: latent-variable-modelling/what-is-a-latent-variable.rst
+msgid "Date"
+msgstr "日期"
+
+#: latent-variable-modelling/what-is-a-latent-variable.rst
+msgid "11 April 11:30"
+msgstr "4 月 11 日 11:30"
+
+#: latent-variable-modelling/what-is-a-latent-variable.rst
+msgid "11 April 12:00"
+msgstr "4 月 11 日 12:00"
+
+#: latent-variable-modelling/what-is-a-latent-variable.rst
+msgid "11 April 12:30"
+msgstr "4 月 11 日 12:30"
+
+#: latent-variable-modelling/what-is-a-latent-variable.rst
+msgid "11 April 13:00"
+msgstr "4 月 11 日 13:00"
+
+#: latent-variable-modelling/what-is-a-latent-variable.rst
+msgid "11 April 13:30"
+msgstr "4 月 11 日 13:30"
+
+#: latent-variable-modelling/what-is-a-latent-variable.rst
+msgid "11 April 14:00"
+msgstr "4 月 11 日 14:00"
+
+#: latent-variable-modelling/what-is-a-latent-variable.rst
+msgid ""
+"The general up and down fluctuations are due to the daily change in the room's temperature. The "
+"single, physical phenomenon being recorded in these four measurements is just the variation in "
+"room temperature."
+msgstr "总体上的上下波动是由房间温度的日变化引起的。这四个测量所记录的单一物理现象，就是室温的变化。"
+
+#: latent-variable-modelling/what-is-a-latent-variable.rst
+msgid ""
+"If we added two more thermometers in the middle of the room, we would expect these new "
+"measurements to show the same pattern as the other four. In that regard we can add as many "
+"thermometers as we like to the room, but we won't be recording some new, independent piece of "
+"information with each thermometer. There is only one true variable that drives all the temperature"
+" readings up and down: it is a latent variable."
+msgstr ""
+"如果在房间中央再增加两支温度计，我们预期这些新的测量会显示出与另外四个相同的模式。就此而言，我们可以在房间里增加任意多支温度计，但每支温度计并不会记录到某种新的、独立的信息。只有一个真正的变量在驱动所有温度读数上升和下降：它就是潜变量。"
+
+#: latent-variable-modelling/what-is-a-latent-variable.rst
+msgid ""
+"Notice that we don't necessarily have to know what *causes* the latent variable to move up and "
+"down (it could be the amount of sunlight on the building; it could be the air-conditioner's "
+"settings). All we know is that these temperature measurements just reflect the underlying "
+"phenomenon that drives the up-and-down movements in temperature; they are *correlated* with the "
+"latent variable."
+msgstr ""
+"请注意，我们不一定需要知道是什么\\ **原因**\\ "
+"使潜变量上升和下降（可能是照射到建筑物上的阳光量，也可能是空调的设置）。我们只知道，这些温度测量反映了驱动温度上下变动的内在现象；它们与潜变量\\ **相关**\\ 。"
+
+#: latent-variable-modelling/what-is-a-latent-variable.rst
+msgid ""
+"Notice also the sharp spike recorded at the back-left corner of the room could be due to an error "
+"in the temperature sensor. And the front part of the room showed a dip, maybe because the door was"
+" left open for an extended period; but not long enough to affect the other temperature readings.  "
+"These two events go against the general trend of the data, so we expect these periods of time to "
+"*stand out* in some way, so that we can detect them."
+msgstr ""
+"还要注意，房间左后角记录到的尖峰可能是由温度传感器出错造成的。房间前部的温度出现了一次下降，也许是因为门开着的时间较长，但还没有长到影响其他温度读数的程度。这两个事件与数据的总体趋势不符，因此我们预期这些时间段会以某种方式\\"
+" **突显出来**\\ ，使我们能够发现它们。"
+
+#: latent-variable-modelling/what-is-a-latent-variable.rst
+msgid "**Mathematically**"
+msgstr "**从数学上看**"
+
+#: latent-variable-modelling/what-is-a-latent-variable.rst
+msgid ""
+"If we wanted to summarize the events taking place in the room we might just use the average of the"
+" recorded temperatures. Let's call this new, average variable :math:`t_1`, which summarizes the "
+"other four original temperature measurements :math:`x_1, x_2, x_3` and :math:`x_4`."
+msgstr ""
+"如果想要概括房间里发生的情况，我们可以直接使用所记录温度的平均值。把这个新的平均变量称为 :math:`t_1`\\ ，它概括了另外四个原始温度测量 :math:`x_1, x_2, x_3` 和"
+" :math:`x_4`\\ 。"
+
+#: latent-variable-modelling/what-is-a-latent-variable.rst
+msgid ""
+"and suitable values for each of the weights are :math:`p_{1,1} = p_{2,1} = p_{3,1} = p_{4,1} = "
+"1/4`."
+msgstr "各个权重的合适取值为 :math:`p_{1,1} = p_{2,1} = p_{3,1} = p_{4,1} = 1/4`\\ 。"
+
+#: latent-variable-modelling/what-is-a-latent-variable.rst
+msgid ""
+"Mathematically the correct way to say this is that :math:`t_1` is a :index:`linear combination "
+"<single: linear combination>` of the raw measurements (:math:`x_1, x_2, x_3` and :math:`x_4`) "
+"given by the weights (:math:`p_{1,1}, p_{2,1}, p_{3,1}, p_{4,1}`)."
+msgstr ""
+"数学上正确的说法是：\\ :math:`t_1` 是原始测量（\\ :math:`x_1, x_2, x_3` 和 :math:`x_4`\\ ）的\\ :index:`线性组合 <single:"
+" linear combination>`\\ ，其权重为（\\ :math:`p_{1,1}, p_{2,1}, p_{3,1}, p_{4,1}`\\ ）。"
+
+#: latent-variable-modelling/what-is-a-latent-variable.rst
+msgid "**Geometrically**"
+msgstr "**从几何上看**"
+
+#: latent-variable-modelling/what-is-a-latent-variable.rst
+msgid ""
+"We can visualize the data from this system in several ways, but we will simply show a 3-D "
+"representation of the first 3 temperatures: :math:`x_1, x_2, x_3`."
+msgstr "可以用多种方式对这个系统的数据进行可视化，但这里只用前 3 个温度 :math:`x_1, x_2, x_3` 给出一个 3 维的表示。"
+
+#: latent-variable-modelling/what-is-a-latent-variable.rst
+msgid ""
+"Three views, from three angles, of the same three-dimensional scatter plot of the temperatures x1,"
+" x2 and x3. The points lie close to a diagonal line through the cube, and a few points lie away "
+"from that line."
+msgstr "温度 x1、x2 和 x3 的同一幅三维散点图，从三个角度看到的三个视图。各点靠近一条贯穿立方体的对角线，少数几个点远离这条线。"
+
+#: latent-variable-modelling/what-is-a-latent-variable.rst
+msgid ""
+"The 3 plots show the same set of data, just from different points of view. Each observation is a "
+"single dot, the location of which is determined by the recorded values of temperature, :math:`x_1,"
+" x_2` and :math:`x_3`. We will use this representation in the next section again."
+msgstr ""
+"这 3 幅图显示的是同一组数据，只是视角不同。每个观测是一个点，其位置由所记录的温度值 :math:`x_1, x_2` 和 :math:`x_3` 决定。下一节将再次使用这种表示方法。"
+
+#: latent-variable-modelling/what-is-a-latent-variable.rst
+msgid ""
+"Note how correlated the data appear: forming a diagonal line across the cube's interior, with a "
+"few outliers (described above) that don't obey this trend."
+msgstr "请注意这些数据看起来有多么相关：它们在立方体内部形成一条对角线，只有少数异常值（前面已经描述过）不遵循这一趋势。"
+
+#: latent-variable-modelling/what-is-a-latent-variable.rst
+msgid "The main points from this section are:"
+msgstr "本节的要点是："
+
+#: latent-variable-modelling/what-is-a-latent-variable.rst
+msgid ""
+"Latent variables capture, in some way, an underlying phenomenon in the system being investigated."
+msgstr "潜变量以某种方式捕获所研究系统中的内在现象。"
+
+#: latent-variable-modelling/what-is-a-latent-variable.rst
+msgid ""
+"After calculating the latent variables in a system, we can use these fewer number of variables, "
+"instead of the :math:`K` columns of raw data. This is because the actual measurements are "
+"*correlated* with the latent variable."
+msgstr "计算出系统中的潜变量之后，就可以使用这些数量较少的变量，来代替原始数据的 :math:`K` 列。这是因为实际的测量与潜变量\\ **相关**\\ 。"
+
+#: latent-variable-modelling/what-is-a-latent-variable.rst
+msgid ""
+"The examples given so far showed what a single latent variable is. In practice we usually obtain "
+"several latent variables for a data array. At this stage you likely have more questions, such as "
+"\"*how many latent variables are there in a matrix*\" and \"*how are the values in* |P| "
+"*chosen*\", and \"*how do we know these latent variables are a good summary of the original "
+"data*\"?"
+msgstr ""
+"到目前为止的例子说明了单个潜变量是什么。在实践中，我们通常从一个数据阵列中得到多个潜变量。到这里，您很可能还有更多的问题，例如：“一个矩阵中有多少个潜变量”，“|P| "
+"中的值是如何选择的”，以及“怎样知道这些潜变量很好地概括了原始数据”？"
+
+#: latent-variable-modelling/what-is-a-latent-variable.rst
+msgid ""
+"We address these issues more formally in the next section on :ref:`principal component analysis "
+"<SECTION_PCA>`."
+msgstr "我们将在下一节\\ :ref:`主成分分析 <SECTION_PCA>`\\ 中更正式地讨论这些问题。"

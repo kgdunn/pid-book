@@ -1,0 +1,308 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-the-residuals.rst
+msgid "Interpreting the residuals"
+msgstr "残差の解釈"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-the-residuals.rst
+msgid ""
+"We consider three summaries of the residuals: one for each row of |X|, called the squared "
+"prediction error (SPE); one for each column of |X|, called :math:`R^2_k`; and finally one for the "
+"entire matrix |X|, usually just called :math:`R^2` for the model."
+msgstr ""
+"残差を要約する三つの量を考えます。\\ |X| の各行について一つずつある二乗予測誤差（SPE）、\\ |X| の各列について一つずつある :math:`R^2_k`\\ 、そして行列 |X| "
+"全体について一つだけある量です。最後のものは通常、単にモデルの :math:`R^2` と呼ばれます。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-the-residuals.rst
+msgid "Residuals for each observation: the squared prediction error"
+msgstr "各観測の残差：二乗予測誤差"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-the-residuals.rst
+msgid ""
+"We have already introduced the :ref:`squared prediction error geometrically "
+"<LVM_geometric_predictions>`. We showed in that section that the residual vector between the "
+"actual observation and the model plane is given by:"
+msgstr ""
+":ref:`二乗予測誤差の幾何学的な意味 <LVM_geometric_predictions>`\\ "
+"は、すでに紹介しました。その節では、実際の観測とモデル平面との間の残差ベクトルが、次の式で与えられることを示しました。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-the-residuals.rst
+msgid "Turning this last equation around we have:"
+msgstr "この最後の式を変形すると、次のようになります。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-the-residuals.rst
+msgid "Or in general, for the whole data set"
+msgstr "あるいは一般に、データセット全体については、次のようになります。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-the-residuals.rst
+msgid ""
+"This shows that each observation (row in |X|) can be split and interpreted in two portions: a "
+"vector on-the-plane, :math:`\\mathbf{t}'_i \\mathbf{P}'`, and a vector perpendicular to the plane,"
+" :math:`\\mathbf{e}'_{i,A}`. This residual portion, a vector, can be reduced to a single number, a"
+" distance value called SPE, as :ref:`previously described <LVM_geometric_predictions>`."
+msgstr ""
+"これは、各観測（\\ |X| の行）を二つの部分に分けて解釈できることを示しています。平面の上のベクトル :math:`\\mathbf{t}'_i \\mathbf{P}'` "
+"と、平面に垂直なベクトル :math:`\\mathbf{e}'_{i,A}` です。この残差の部分はベクトルですが、\\ :ref:`前に説明したように "
+"<LVM_geometric_predictions>`\\ 、SPE と呼ばれる一つの数、つまり距離の値にまとめることができます。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-the-residuals.rst
+msgid ""
+"Three matrices in a row: X minus X-hat equals E. Row i is marked in each matrix, and an arrow "
+"leads from E to a column vector labelled SPE, in which entry i is marked."
+msgstr ""
+"横に並んだ三つの行列。X から X-hat を引くと E になる。どの行列にも行 i に印があり、E から、SPE と記した列ベクトルへ矢印が伸びている。この列ベクトルでは要素 i に印がある。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-the-residuals.rst
+msgid ""
+"An observation in |X| that has :math:`\\text{SPE}_i = 0` is exactly on the plane and follows the "
+"model structure exactly; this is the smallest SPE value possible. For a given data set we have a "
+"distribution of SPE values. We can calculate a limit below which we expect to find a certain "
+"fraction of the data, e.g. a 95% limit. The squared SPE values are approximately distributed as "
+":math:`g\\,\\chi^2_h`, a chi-squared distribution with :math:`h` degrees of freedom scaled by "
+":math:`g`, where :math:`g = v/(2m)` and :math:`h = 2m^2/v` are found from the mean :math:`m` and "
+"the variance :math:`v` of the squared SPE values of the model-building data. The 95% limit for SPE"
+" is the square root of the 95th percentile of that distribution; the ``spe_limit`` method of a "
+"fitted model in ``process_improve`` returns it."
+msgstr ""
+"|X| の中で :math:`\\text{SPE}_i = 0` である観測は、ちょうど平面の上にあり、モデルの構造に完全に従っています。これは SPE "
+"が取りうる最小の値です。与えられたデータセットについて、SPE の値は分布をもちます。データの一定の割合がそれを下回ると予想される限界、たとえば 95% 限界を計算することができます。SPE "
+"の二乗の値は、近似的に :math:`g\\,\\chi^2_h` に従って分布します。これは、自由度 :math:`h` のカイ二乗分布を :math:`g` 倍したものです。\\ "
+":math:`g = v/(2m)` と :math:`h = 2m^2/v` は、モデル構築データの SPE の二乗の値の平均 :math:`m` と分散 :math:`v` "
+"から求めます。SPE の 95% 限界は、その分布の 95 パーセンタイルの平方根です。\\ ``process_improve`` では、当てはめたモデルの ``spe_limit`` "
+"メソッドがこの値を返します。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-the-residuals.rst
+msgid ""
+"The most convenient way to visualize these SPE values is as a sequence plot, or a line plot, where"
+" the :math:`y`-axis has a lower limit of 0.0, and the 95% and/or 99% SPE limit is also shown. "
+"Remember that we would expect 5 out of 100 points to naturally fall above the 95% limit."
+msgstr ""
+"SPE の値を可視化する最も便利な方法は、順序プロット、または折れ線グラフです。\\ :math:`y` 軸の下限を 0.0 とし、SPE の 95% 限界や 99% 限界も一緒に示します。100"
+" 個の点のうち 5 個は、自然に 95% 限界を上回ると予想されることを覚えておいてください。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-the-residuals.rst
+msgid ""
+"If we find an observation that has a large squared prediction error, i.e. the observation is far "
+"off the model plane, then we say this observation is *inconsistent with the model*. For example, "
+"if you have data from a chemical process, taken over several days, your first 300 observations "
+"show SPE values mostly below the limit, with no pattern. Then on the 4th day you notice a "
+"persistent trend upwards in SPE values: this indicates that those observations are inconsistent "
+"with the model. Something in the process, or in its sensors, has changed, as reflected in the data"
+" captured during that time."
+msgstr ""
+"二乗予測誤差が大きい観測、つまりモデル平面から遠く離れた観測が見つかったとき、その観測は\\ **モデルと整合しない**\\ "
+"といいます。たとえば、化学プロセスから数日間にわたって取ったデータがあり、最初の 300 個の観測では、SPE の値のほとんどが限界を下回り、パターンも見られないとします。その後、4 "
+"日目に、SPE "
+"の値が上がり続ける傾向に気づきます。これは、それらの観測がモデルと整合しないことを示しています。プロセス、またはそのセンサーの何かが変化し、その期間に記録されたデータにそれが現れているのです。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-the-residuals.rst
+msgid ""
+"We would like to know why, specifically which variable(s) in |X|, are most related with this "
+"deviation off the model plane. As we did in the section on :ref:`interpreting scores "
+"<LVM_interpreting_scores>`, we can generate a contribution plot."
+msgstr ""
+"その理由、具体的には、\\ |X| のどの変数が、モデル平面からのこのずれに最も関係しているかを知りたくなります。\\ :ref:`スコアの解釈 "
+"<LVM_interpreting_scores>`\\ の節と同じように、寄与プロットを作ることができます。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-the-residuals.rst
+msgid ""
+"Dropping the :math:`A` subscript for convenience we can write the :math:`1 \\times K` vector as:"
+msgstr "便宜上、添字の :math:`A` を省くと、この :math:`1 \\times K` のベクトルは次のように書けます。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-the-residuals.rst
+msgid ""
+"The SPE is the square root of the sum of the squares of these :math:`K` terms, so a residual "
+"contribution plot, most conveniently shown as a bar chart of these :math:`K` terms, indicates "
+"which of the original :math:`K` variable(s) are most associated with the deviation off the model "
+"plane. We say that the *correlation structure among these variables has been broken*. This is "
+"because PCA provides a model of the correlation structure in the data table. When an observation "
+"has a large residual, then that observation is said to break the correlation structure, and is "
+"inconsistent with the model."
+msgstr ""
+"SPE は、これら :math:`K` 個の項の平方和の平方根です。したがって、残差の寄与プロット（これら :math:`K` 個の項の棒グラフとして示すのが最も便利です）は、元の "
+":math:`K` 個の変数のうち、モデル平面からのずれに最も関係しているのはどれかを示します。このとき、\\ **これらの変数の間の相関構造が崩れた**\\ といいます。PCA "
+"は、データ表の相関構造のモデルを与えるものだからです。ある観測の残差が大きいとき、その観測は相関構造を崩している、モデルと整合しない、といいます。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-the-residuals.rst
+msgid ""
+"Looking back at the :ref:`room-temperature example <LVM_room_temperature_example>`: if we fit a "
+"model with one component, then the residual distance, shown with the 95% limit, appears as "
+"follows:"
+msgstr ""
+":ref:`室温の例 <LVM_room_temperature_example>`\\ に戻りましょう。成分が一つのモデルを当てはめると、残差距離は、95% 限界とともに次のように表示されます。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-the-residuals.rst
+msgid ""
+"The SPE of each of the 144 observations, with the 95% limit at 2.09. Most values lie between 0 and"
+" 1.5. Observations 51 to 60 lie above the limit, or just below it, and the largest, 3.4, is "
+"labelled observation 51. Observation 131 is the only other one above the limit."
+msgstr ""
+"144 個の観測それぞれの SPE と、2.09 にある 95% 限界。ほとんどの値は 0 から 1.5 の間にある。観測 51 から 60 は限界を上回るか、わずかに下回っていて、最大の 3.4"
+" には観測 51 と記してある。ほかに限界を上回るのは観測 131 だけである。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-the-residuals.rst
+msgid ""
+"Using the `raw data for this example <https://openmv.net/info/room-temperature>`_, shown below, "
+"can you explain why we see those unusual points in the SPE plot around time 50 to 60?"
+msgstr ""
+"下に示す\\ `この例の生データ <https://openmv.net/info/room-temperature>`__\\ を使って、SPE プロットの時間 50 から 60 "
+"の付近にあのような異常な点が見られる理由を説明できますか。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-the-residuals.rst
+msgid "Four thermometer readings over three days, one panel per corner of the room"
+msgstr "三日間にわたる四つの温度計の読み。部屋の隅ごとに一つのグラフ"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-the-residuals.rst
+msgid ""
+"A contribution plot and the raw data answer this question together: the contributions show which "
+"variables no longer agree with each other, and the raw data show which of them changed. Take "
+"observation 51, which has the largest SPE."
+msgstr ""
+"この問いには、寄与プロットと生データを合わせて使うと答えられます。寄与は、どの変数が互いに一致しなくなったかを示し、生データは、そのうちのどれが変化したかを示します。SPE が最も大きい観測 51"
+" を取り上げます。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-the-residuals.rst
+msgid ""
+"Two panels. Left, a bar plot of the SPE contributions of observation 51: front left -2.0, front "
+"right -1.4, back left 1.7 and back right 1.7. Right, the raw temperatures of observations 39 to "
+"68, with a dotted line at observation 51. All four lie between 293 and 297 kelvin at first. The "
+"two front corners then drop to about 290 to 291 kelvin at observation 51, stay near 292 to 293 "
+"kelvin, and return to the back corners at observation 61. The two back corners stay between 296 "
+"and 298 kelvin throughout that period."
+msgstr ""
+"二つのパネル。左は観測 51 の SPE への寄与の棒グラフで、左前 -2.0、右前 -1.4、左奥 1.7、右奥 1.7。右は観測 39 から 68 までの生の温度で、観測 51 "
+"に点線がある。初めは四つとも 293 から 297 ケルビンの間にある。その後、前方の二つの隅は観測 51 で約 290 から 291 ケルビンまで下がり、292 から 293 "
+"ケルビンの付近にとどまった後、観測 61 で奥の隅と同じ温度に戻る。奥の二つの隅は、この期間を通じて 296 から 298 ケルビンの間にある。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-the-residuals.rst
+msgid ""
+"The contributions to the SPE of observation 51 (left), and the raw temperatures around it (right; "
+"solid lines for the left corners, dashed for the right). All four contributions are large, but "
+"only the front of the room changed."
+msgstr "観測 51 の SPE への寄与（左）と、その前後の生の温度（右。実線は左側の隅、破線は右側の隅）。四つの寄与はどれも大きいが、変化したのは部屋の前方だけである。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-the-residuals.rst
+msgid ""
+"The front corners lie below the values that the model predicts, and the back corners above them: "
+"the front and the back of the room no longer agree. The raw data show why. From observation 50 to "
+"51 the front corners fell by about 3 K, while the back corners changed by 0.5 K."
+msgstr ""
+"前方の隅はモデルの予測値より低く、奥の隅は高くなっています。つまり、部屋の前方と奥とが一致しなくなったのです。その理由は生データから分かります。観測 50 から 51 "
+"にかけて、前方の隅では温度が約 3 K 下がりましたが、奥の隅の変化は 0.5 K でした。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-the-residuals.rst
+msgid ""
+"The back corners have large contributions although nothing unusual happened there, because the "
+"model has one score for the whole room. The cold front pulls that score down, so the model "
+"predicts a colder back than was measured. In general, a variable that did not change can have a "
+"large contribution when the variables it is correlated with did. Use the contribution plot to find"
+" which variables to look at, and the raw data to find which of them changed."
+msgstr ""
+"奥の隅では何も異常が起きていないのに寄与が大きいのは、このモデルには部屋全体に対して一つのスコアしかないからです。冷えた前方がそのスコアを引き下げるため、モデルは奥の温度を測定値より低く予測します。一般に、変化しなかった変数でも、それと相関する変数が変化すると、寄与が大きくなることがあります。どの変数を調べるべきかを見つけるには寄与プロットを使い、そのうちのどれが変化したかを見つけるには生データを使ってください。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-the-residuals.rst
+msgid ""
+"Finally, the SPE value summarizes the size of the residual vector in one number. As such, it is "
+"sometimes used to colour-code  score plots, as can be done with any third variable (see the "
+"section on :ref:`score plots <LVM_interpreting_scores>`).  Another interesting way people "
+"sometimes display SPE is to plot a 3D data cloud, with :math:`\\mathbf{t}_1` and "
+":math:`\\mathbf{t}_2`, and use the SPE values on the third axis. This gives a fairly complete "
+"picture of the major dimensions in the model: the explained variation on-the-plane, given by "
+":math:`\\mathbf{t}_1` and :math:`\\mathbf{t}_2`, and the residual distance off-the-plane, "
+"summarized by SPE."
+msgstr ""
+"最後に、SPE の値は、残差ベクトルの大きさを一つの数に要約したものです。そのため、ほかの第三の変数と同じように、スコアプロットの色分けに使うことがあります（\\ :ref:`スコアプロット "
+"<LVM_interpreting_scores>`\\ の節を参照）。SPE を表示するもう一つの興味深い方法は、\\ :math:`\\mathbf{t}_1` と "
+":math:`\\mathbf{t}_2` を使って 3D のデータの点群を描き、第三の軸に SPE "
+"の値を使うことです。これにより、モデルの主な次元をかなり完全に見ることができます。平面の上で説明される変動は :math:`\\mathbf{t}_1` と "
+":math:`\\mathbf{t}_2` によって示され、平面から離れる残差距離は SPE によって要約されます。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-the-residuals.rst
+msgid "Residuals for each column"
+msgstr "各列の残差"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-the-residuals.rst
+msgid ""
+"Using the residual matrix :math:`\\mathbf{E} = \\mathbf{X} - \\mathbf{T} \\mathbf{P}' = "
+"\\mathbf{X} - \\widehat{\\mathbf{X}}`, we can calculate the residuals for each column in the "
+"original matrix. This is summarized by the :math:`R^2` value for each column in |X| and gives an "
+"indication of how well the PCA model describes the data from that column."
+msgstr ""
+"残差行列 :math:`\\mathbf{E} = \\mathbf{X} - \\mathbf{T} \\mathbf{P}' = \\mathbf{X} - "
+"\\widehat{\\mathbf{X}}` を使うと、元の行列の各列の残差を計算できます。これを要約するのが |X| の各列の :math:`R^2` の値で、PCA "
+"モデルがその列のデータをどの程度よく記述しているかを示します。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-the-residuals.rst
+msgid ""
+"Three matrices in a row: X minus X-hat equals E. Column k is marked in each matrix, and an arrow "
+"leads from the column e_k of E to R-squared for variable k."
+msgstr "横に並んだ三つの行列。X から X-hat を引くと E になる。どの行列にも列 k に印があり、E の列 e_k から、変数 k の R² へ矢印が伸びている。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-the-residuals.rst
+msgid ""
+"In the section on :ref:`least squares modelling <SECTION-least-squares-modelling>`, the "
+":math:`R^2` number was shown to be the ratio between the variance remaining in the residuals over "
+"the total variances we started off with, subtracted from 1.0. Using the notation in the previous "
+"illustration:"
+msgstr ""
+":ref:`最小二乗モデリング <SECTION-least-squares-modelling>`\\ の節では、\\ :math:`R^2` "
+"は、残差に残っている分散と最初にあった全分散との比を、1.0 から引いたものであることを示しました。前の図の記号を使うと、次のようになります。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-the-residuals.rst
+msgid ""
+"The :math:`R^2_k` value for each variable cannot decrease when a component is added to the model, "
+"and it increases for the variables that have a non-zero loading in that component. The minimum "
+"value is 0.0 when there are no components (since :math:`\\widehat{\\mathbf{x}}_k = \\mathbf{0}`), "
+"and the maximum value is 1.0, when the maximum number of components have been added (and "
+":math:`\\widehat{\\mathbf{x}}_k = \\mathbf{x}_k`, or :math:`\\mathbf{e}_k = \\mathbf{0}`). This "
+"latter extreme is usually not reached, because such a model would be fitting the noise inherent in"
+" :math:`\\mathbf{x}_k` as well."
+msgstr ""
+"モデルに成分を加えたとき、各変数の :math:`R^2_k` の値が減ることはなく、その成分のローディングがゼロでない変数では増えます。最小値は、成分がないときの 0.0 です（\\ "
+":math:`\\widehat{\\mathbf{x}}_k = \\mathbf{0}` だからです）。最大値は、成分を最大の数まで加えたときの 1.0 です（このとき "
+":math:`\\widehat{\\mathbf{x}}_k = \\mathbf{x}_k`\\ 、つまり :math:`\\mathbf{e}_k = \\mathbf{0}` "
+"です）。後者の極端な場合に達することは、普通はありません。そのようなモデルは、\\ :math:`\\mathbf{x}_k` に本来含まれるノイズまで当てはめることになるからです。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-the-residuals.rst
+msgid ""
+"The :math:`R^2` values for each column can be visualized as a bar plot for dissimilar variables "
+"(chemical process data), or as a line plot if there are many similar variables that have a logical"
+" left-to-right relationship, such as the case with :ref:`spectral variables "
+"<lvm_spectral_data_example>` (wavelengths)."
+msgstr ""
+"各列の :math:`R^2` の値は、種類の異なる変数（化学プロセスのデータ）の場合は棒グラフで、\\ :ref:`スペクトルの変数 <lvm_spectral_data_example>`\\"
+" （波長）のように、左から右へ論理的な関係のある似た変数が多数ある場合は折れ線グラフで可視化できます。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-the-residuals.rst
+msgid "Residuals for the whole matrix X"
+msgstr "行列 X 全体の残差"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-the-residuals.rst
+msgid ""
+"Finally, we can calculate an :math:`R^2` value for the entire matrix |X|. This is the ratio of the"
+" variance of |X| we can explain with the model to the variance initially present in |X|."
+msgstr "最後に、行列 |X| 全体の :math:`R^2` の値を計算することができます。これは、\\ |X| に最初にあった分散に対する、モデルで説明できる |X| の分散の比です。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-the-residuals.rst
+msgid ""
+"The variance of a general matrix, :math:`\\mathbf{G}`, is taken as the sum of squares of every "
+"element in :math:`\\mathbf{G}`. The example in the next section illustrates how to interpret these"
+" residuals. The smallest value of  :math:`R^2` value is :math:`R^2_{a=0} = 0.0` when there are no "
+"components. After the first component is added we can calculate :math:`R^2_{a=1}`. Then after "
+"fitting a second component we get :math:`R^2_{a=2}`. Since each component is extracting new "
+"information from |X|, we know that :math:`0 = R^2_{a=0} < R^2_{a=1} < R^2_{a=2} < \\ldots < "
+"R^2_{a=A} \\leq 1.0`. The value 1.0 is reached only if every component is extracted, :math:`A = "
+"\\min(N-1, K)` for mean-centered data."
+msgstr ""
+"一般の行列 :math:`\\mathbf{G}` の分散は、\\ :math:`\\mathbf{G}` のすべての要素の平方和とします。これらの残差の解釈の仕方は、次の節の例で示します。\\ "
+":math:`R^2` の最小の値は、成分がないときの :math:`R^2_{a=0} = 0.0` です。第一の成分を加えると、\\ :math:`R^2_{a=1}` "
+"を計算できます。次に第二の成分を当てはめると、\\ :math:`R^2_{a=2}` が得られます。各成分は |X| から新しい情報を抽出するので、\\ :math:`0 = R^2_{a=0}"
+" < R^2_{a=1} < R^2_{a=2} < \\ldots < R^2_{a=A} \\leq 1.0` であることが分かります。1.0 "
+"に達するのは、すべての成分を抽出した場合、つまり平均による中心化をしたデータで :math:`A = \\min(N-1, K)` の場合だけです。"

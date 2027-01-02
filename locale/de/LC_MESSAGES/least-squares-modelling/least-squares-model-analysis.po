@@ -1,0 +1,2017 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "Least squares model analysis"
+msgstr "Analyse von Kleinste-Quadrate-Modellen"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"Once we have fitted the |b0| and |b1| terms using the data and the equations from :ref:`the prior "
+"section <LS_eqn_define-2-LS-b0-b1-result>`, it is of interest to know how well the model "
+"performed. That is what this section is about. In particular:"
+msgstr ""
+"Nachdem wir die Terme |b0| und |b1| mit den Daten und den Gleichungen aus dem :ref:`vorigen "
+"Abschnitt <LS_eqn_define-2-LS-b0-b1-result>` angepasst haben, möchten wir wissen, wie gut das "
+"Modell ist. Darum geht es in diesem Abschnitt, und zwar um:"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "Analysis of variance: breaking down the data's variability into components"
+msgstr "Varianzanalyse: Zerlegung der Variabilität der Daten in ihre Bestandteile"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "Confidence intervals for the model parameters, :math:`\\beta_0` and :math:`\\beta_1`"
+msgstr "Konfidenzintervalle für die Modellparameter :math:`\\beta_0` und :math:`\\beta_1`"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "Prediction error estimates for the :math:`y`-variable"
+msgstr "Schätzungen des Vorhersagefehlers für die Variable :math:`y`"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "We will also take a look at the interpretation of the software output."
+msgstr "Außerdem betrachten wir, wie die Softwareausgabe zu interpretieren ist."
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"For the second and third parts, and for the p-value attached to the F-statistic in the first, we "
+"need to make a few assumptions about the data, and if the data follow those assumptions, then we "
+"can derive confidence intervals for the model parameters and prediction intervals for the "
+":math:`y`-variable."
+msgstr ""
+"Für den zweiten und dritten Teil und für den p-Wert der F-Statistik im ersten Teil müssen wir "
+"einige Annahmen über die Daten treffen. Wenn die Daten diese Annahmen erfüllen, können wir "
+"Konfidenzintervalle für die Modellparameter und Vorhersageintervalle für die Variable :math:`y` "
+"herleiten."
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "The variance breakdown"
+msgstr "Die Zerlegung der Varianz"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"Recall that :ref:`variability <univariate-about-variability>` is what makes our data interesting. "
+"Without variance (i.e. just flat lines) we would have nothing to do. The :index:`analysis of "
+"variance` is just a tool to show how much variability in the :math:`y`-variable is explained by:"
+msgstr ""
+"Denken Sie daran, dass die :ref:`Variabilität <univariate-about-variability>` unsere Daten "
+"interessant macht. Ohne Varianz (d. h. nur mit waagerechten Linien) hätten wir nichts zu tun. Die "
+":index:`Varianzanalyse <analysis of variance>` ist einfach ein Werkzeug, das zeigt, wie viel der "
+"Variabilität in der Variable :math:`y` erklärt wird durch:"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "Doing nothing (no model: this implies :math:`\\hat{y} = \\overline{y}`)"
+msgstr "Nichtstun (kein Modell: das bedeutet :math:`\\hat{y} = \\overline{y}`)"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "The model (:math:`\\hat{y}_i = b_0 + b_1 x_i`)"
+msgstr "Das Modell (:math:`\\hat{y}_i = b_0 + b_1 x_i`)"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "How much variance is left over in the errors, :math:`e_i`"
+msgstr "Wie viel Varianz in den Fehlern, :math:`e_i`, übrig bleibt"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"These components must add up to the total variance we started with. By definition, the variance is"
+" computed about a mean, so the \"doing nothing\" case explains no variance: its prediction is the "
+"mean itself. So the total variance in vector :math:`y` is the sum of the other two components: the"
+" variance captured by the model, and the variance left in the errors. We show this next."
+msgstr ""
+"Diese Bestandteile müssen zusammen die Gesamtvarianz ergeben, mit der wir begonnen haben. "
+"Definitionsgemäß wird die Varianz um einen Mittelwert berechnet, deshalb erklärt der Fall "
+"\"Nichtstun\" keine Varianz: Seine Vorhersage ist der Mittelwert selbst. Die Gesamtvarianz im "
+"Vektor :math:`y` ist also die Summe der beiden anderen Bestandteile: der Varianz, die das Modell "
+"erfasst, und der Varianz, die in den Fehlern übrig bleibt. Das zeigen wir als Nächstes."
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"Using the accompanying figure, we see that geometrically, at any fixed value of :math:`x_i`, that "
+"any :math:`y` value above or below the least squares line, call it :math:`y_i` and shown with a "
+"circle, must obey the distance relationship:"
+msgstr ""
+"Die zugehörige Abbildung zeigt geometrisch: Bei jedem festen Wert von :math:`x_i` muss jeder "
+":math:`y`-Wert über oder unter der Kleinste-Quadrate-Geraden, den wir :math:`y_i` nennen und mit "
+"einem Kreis darstellen, diese Beziehung zwischen den Abständen erfüllen:"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"In the last step the cross term sums to zero, because :math:`\\sum_i{(\\hat{y}_i e_i)} = 0` and "
+":math:`\\sum_i{e_i} = 0` for a least squares model with an intercept."
+msgstr ""
+"Im letzten Schritt ist die Summe des Kreuzterms null, weil für ein Kleinste-Quadrate-Modell mit "
+"Achsenabschnitt :math:`\\sum_i{(\\hat{y}_i e_i)} = 0` und :math:`\\sum_i{e_i} = 0` gilt."
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"Geometric breakdown of the distance from y to the mean of y into a model component and a residual "
+"component"
+msgstr ""
+"Geometrische Zerlegung des Abstands von y zum Mittelwert von y in einen Modellanteil und einen "
+"Residuenanteil"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"The total sum of squares (TSS) measures the total variation in the vector of :math:`y`-data. This "
+"is broken down into two components: the sum of squares due to regression, :math:`\\sum "
+"\\left(\\hat{y}_i - \\overline{y}\\right)^2`, called RegSS, and the sum of squares of the "
+"residuals (RSS), :math:`\\sum e_i^2 = e^T e`."
+msgstr ""
+"Die Gesamtquadratsumme (TSS, englisch *total sum of squares*) misst die gesamte Variation im "
+"Vektor der :math:`y`-Daten. Sie wird in zwei Bestandteile zerlegt: die durch die Regression "
+"erklärte Quadratsumme, :math:`\\sum \\left(\\hat{y}_i - \\overline{y}\\right)^2`, genannt RegSS, "
+"und die Quadratsumme der Residuen (RSS), :math:`\\sum e_i^2 = e^T e`."
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"It is convenient to write these sums of squares in table form, called an Analysis of Variance "
+"(:index:`ANOVA`) table:"
+msgstr ""
+"Es ist praktisch, diese Quadratsummen in Form einer Tabelle zu schreiben, der Varianzanalyse-"
+"Tabelle oder :index:`ANOVA-Tabelle <ANOVA>`:"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "Type of variance"
+msgstr "Art der Varianz"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "Distance"
+msgstr "Abstand"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "Degrees of freedom"
+msgstr "Freiheitsgrade"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "Mean square"
+msgstr "Mittleres Quadrat"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "Regression"
+msgstr "Regression"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ":math:`k-1` (:math:`k=2` in the examples so far)"
+msgstr ":math:`k-1` (:math:`k=2` in den bisherigen Beispielen)"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "RegSS"
+msgstr "RegSS"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "Error"
+msgstr "Fehler"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "Total"
+msgstr "Gesamt"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"Here :math:`k` is the number of parameters estimated in the model, so :math:`k = 2` for the model "
+":math:`\\hat{y}_i = b_0 + b_1 x_i`. The degrees of freedom follow from the distances in the second"
+" column. The total row uses :math:`n-1`, not :math:`n`, because the :math:`n` distances :math:`y_i"
+" - \\overline{y}` are computed from the estimated mean :math:`\\overline{y}`, which removes one "
+"degree of freedom (:ref:`seen earlier <univariate-variance>` when estimating a variance). The "
+"error row uses :math:`n-k`, since :math:`k` parameters were estimated to compute the "
+":math:`\\hat{y}_i`. The regression row gets the difference, :math:`(n-1) - (n-k) = k-1`, which is "
+"the number of predictor terms in the model (one, for a straight line). The degrees of freedom of "
+"the regression and error rows add up to the total row, as do the sums of squares."
+msgstr ""
+"Hier ist :math:`k` die Anzahl der im Modell geschätzten Parameter, für das Modell "
+":math:`\\hat{y}_i = b_0 + b_1 x_i` also :math:`k = 2`. Die Freiheitsgrade ergeben sich aus den "
+"Abständen in der zweiten Spalte. Die Zeile Gesamt verwendet :math:`n-1` und nicht :math:`n`, weil "
+"die :math:`n` Abstände :math:`y_i - \\overline{y}` vom geschätzten Mittelwert "
+":math:`\\overline{y}` aus berechnet werden; dadurch fällt ein Freiheitsgrad weg (:ref:`wie schon "
+"<univariate-variance>` bei der Schätzung einer Varianz). Die Zeile Fehler verwendet :math:`n-k`, "
+"da :math:`k` Parameter geschätzt wurden, um die :math:`\\hat{y}_i` zu berechnen. Die Zeile "
+"Regression erhält die Differenz, :math:`(n-1) - (n-k) = k-1`; das ist die Anzahl der erklärenden "
+"Terme im Modell (einer bei einer Geraden). Die Freiheitsgrade der Zeilen Regression und Fehler "
+"ergeben zusammen die der Zeile Gesamt, ebenso die Quadratsummen."
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "The ratio of the two mean squares in the last column is called the :math:`F`-statistic:"
+msgstr ""
+"Das Verhältnis der beiden mittleren Quadrate in der letzten Spalte heißt :math:`F`-Statistik:"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"It compares the variance explained by the model against the variance left in the residuals. A "
+"value of :math:`F_0` near 1.0 says the model explains about as much per degree of freedom as the "
+"noise; a large :math:`F_0` says the model explains far more than could be expected from noise. "
+"Software packages report this number, together with the two degrees of freedom used to compute it,"
+" and a p-value; we will point it out in the software output :ref:`later in this section <LS-"
+"software-output>`."
+msgstr ""
+"Sie vergleicht die Varianz, die das Modell erklärt, mit der Varianz, die in den Residuen übrig "
+"bleibt. Ein Wert von :math:`F_0` nahe 1,0 besagt, dass das Modell je Freiheitsgrad ungefähr so "
+"viel erklärt wie das Rauschen; ein großer Wert von :math:`F_0` besagt, dass das Modell weit mehr "
+"erklärt, als durch Rauschen zu erwarten wäre. Softwarepakete geben diese Zahl zusammen mit den "
+"beiden Freiheitsgraden, aus denen sie berechnet wird, und einem p-Wert aus; wir zeigen sie "
+":ref:`weiter unten in diesem Abschnitt <LS-software-output>` in der Softwareausgabe."
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "Interpreting the standard error"
+msgstr "Den Standardfehler interpretieren"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"The term :math:`S_E^2 = \\text{RSS}/(n-k)` is one way of quantifying the model's performance. The "
+"value :math:`S_E = \\sqrt{\\text{RSS}/(n-k)} = \\sqrt{(e^Te)/(n-k)}` is called the "
+":index:`standard error`. It is really just the standard deviation of the error term, accounting "
+"correctly for the degrees of freedom. It carries the units of the |y|-variable, so it can be "
+"compared directly against the accuracy that the application requires."
+msgstr ""
+"Der Term :math:`S_E^2 = \\text{RSS}/(n-k)` ist eine Möglichkeit, die Güte des Modells zu "
+"beziffern. Der Wert :math:`S_E = \\sqrt{\\text{RSS}/(n-k)} = \\sqrt{(e^Te)/(n-k)}` heißt "
+":index:`Standardfehler <standard error>`. Er ist im Grunde einfach die Standardabweichung des "
+"Fehlerterms, bei der die Freiheitsgrade richtig berücksichtigt sind. Er hat die Einheit der "
+"|y|-Variable und lässt sich deshalb direkt mit der Genauigkeit vergleichen, die die Anwendung "
+"erfordert."
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"*Example*: Assume we have a model for predicting batch yield in kilograms from |x| = raw material "
+"purity, what does a standard error of 3.4 kg imply?"
+msgstr ""
+"*Beispiel*: Angenommen, wir haben ein Modell, das die Chargenausbeute in Kilogramm aus |x| = "
+"Reinheit des Rohstoffs vorhersagt. Was bedeutet ein Standardfehler von 3,4 kg?"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"*Answer*: Recall if the assumption of normally distributed errors is correct, then this value of "
+"3.4 kg indicates that about two thirds of the yield prediction errors will lie within :math:`\\pm "
+"3.4` kg, and that 95% of the prediction errors will lie within :math:`\\pm 2 \\times 3.4` kg. We "
+"will quantify the prediction interval more precisely, but the standard error is a good "
+"approximation for the error of |y|."
+msgstr ""
+"*Antwort*: Wenn die Annahme normalverteilter Fehler zutrifft, dann zeigt dieser Wert von 3,4 kg "
+"an, dass etwa zwei Drittel der Fehler bei der Vorhersage der Ausbeute innerhalb von :math:`\\pm "
+"3.4` kg liegen und 95 % der Vorhersagefehler innerhalb von :math:`\\pm 2 \\times 3.4` kg. Wir "
+"werden das Vorhersageintervall noch genauer bestimmen, aber der Standardfehler ist eine gute "
+"Näherung für den Fehler von |y|."
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "Exercise"
+msgstr "Übung"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "For two extreme cases:"
+msgstr "Für zwei Extremfälle:"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+":math:`y_i = e_i`, i.e. where :math:`b_0 = 0` and :math:`b_1 = 0`. In other words, our :math:`y_i`"
+" measurements are just random noise."
+msgstr ""
+":math:`y_i = e_i`, d. h. mit :math:`b_0 = 0` und :math:`b_1 = 0`. Mit anderen Worten: Unsere "
+"Messwerte :math:`y_i` sind nur zufälliges Rauschen."
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+":math:`y_i = b_0 + b_1 x_i + e_i`, for any values of :math:`b_0` and :math:`b_1`, that model fits "
+"the data perfectly, with no residuals."
+msgstr ""
+":math:`y_i = b_0 + b_1 x_i + e_i`, für beliebige Werte von :math:`b_0` und :math:`b_1`; dieses "
+"Modell passt perfekt zu den Daten, ohne Residuen."
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "Do the following in the space below:"
+msgstr "Bearbeiten Sie im freien Raum unten die folgenden Aufgaben:"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "draw a generic plot"
+msgstr "ein allgemeines Diagramm zeichnen"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "create an ANOVA table with fake values"
+msgstr "eine ANOVA-Tabelle mit erfundenen Werten aufstellen"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "write down the value of the ratio :math:`\\dfrac{\\text{RegSS}}{\\text{TSS}}`"
+msgstr "den Wert des Verhältnisses :math:`\\dfrac{\\text{RegSS}}{\\text{TSS}}` aufschreiben"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"also write down what happens to :math:`F_0 = \\dfrac{\\text{RegSS}/(k-1)}{\\text{RSS}/(n-k)}`, the"
+" ratio of the two mean squares, in each case"
+msgstr ""
+"außerdem für jeden Fall aufschreiben, was mit :math:`F_0 = "
+"\\dfrac{\\text{RegSS}/(k-1)}{\\text{RSS}/(n-k)}`, dem Verhältnis der beiden mittleren Quadrate, "
+"geschieht"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "From this exercise we learn that:"
+msgstr "Aus dieser Übung lernen wir:"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"The null model (:math:`y_i = e_i`) has ratio :math:`\\dfrac{\\text{RegSS}}{\\text{TSS}} = 0` when "
+":math:`b_1` is exactly zero. For measured noise the fitted slope is small but not exactly zero, so"
+" the ratio is small but not zero, about :math:`(k-1)/(n-1)` on average, and :math:`F_0` averages "
+"about 1."
+msgstr ""
+"Für das Nullmodell (:math:`y_i = e_i`) ist das Verhältnis "
+":math:`\\dfrac{\\text{RegSS}}{\\text{TSS}} = 0`, wenn :math:`b_1` genau null ist. Bei gemessenem "
+"Rauschen ist die angepasste Steigung klein, aber nicht genau null. Das Verhältnis ist also klein, "
+"aber nicht null, im Mittel etwa :math:`(k-1)/(n-1)`, und :math:`F_0` liegt im Mittel bei etwa 1."
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"Models where the fit is perfect have :math:`\\text{RSS} = 0`, so the ratio "
+":math:`\\dfrac{\\text{RegSS}}{\\text{TSS}} = 1` and :math:`F_0` grows without bound. This ratio is"
+" called :math:`R^2`, and we will see why it is called that next."
+msgstr ""
+"Bei Modellen mit perfekter Anpassung ist :math:`\\text{RSS} = 0`. Das Verhältnis ist dann "
+":math:`\\dfrac{\\text{RegSS}}{\\text{TSS}} = 1`, und :math:`F_0` wächst über alle Grenzen. Dieses "
+"Verhältnis heißt :math:`R^2`; warum, sehen wir als Nächstes."
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "Derivation of :math:`R^2`"
+msgstr "Herleitung von :math:`R^2`"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"As introduced by example in the previous part, :math:`R^2 = \\dfrac{\\text{RegSS}}{\\text{TSS}} = "
+"\\dfrac{\\sum_i{ \\left(\\hat{y}_i - \\overline{\\mathrm{y}}\\right)^2}}{\\sum_i{ \\left(y_i - "
+"\\overline{\\mathrm{y}}\\right)^2}}`: simply the ratio between the variation we can explain with "
+"the model (RegSS) and the total variation we started off with (TSS). We can also write that "
+":math:`R^2 = 1-\\dfrac{\\text{RSS}}{\\text{TSS}}`, based on the fact that TSS = RegSS + RSS."
+msgstr ""
+"Wie im vorigen Teil am Beispiel eingeführt, ist :math:`R^2 = \\dfrac{\\text{RegSS}}{\\text{TSS}} ="
+" \\dfrac{\\sum_i{ \\left(\\hat{y}_i - \\overline{\\mathrm{y}}\\right)^2}}{\\sum_i{ \\left(y_i - "
+"\\overline{\\mathrm{y}}\\right)^2}}`: einfach das Verhältnis der Variation, die wir mit dem Modell"
+" erklären können (RegSS), zur gesamten Variation, mit der wir begonnen haben (TSS). Da TSS = RegSS"
+" + RSS gilt, können wir auch :math:`R^2 = 1-\\dfrac{\\text{RSS}}{\\text{TSS}}` schreiben."
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"From the above ratios it is straightforward to see that if :math:`R^2 = 0`, it requires that "
+":math:`\\hat{y}_i = \\overline{\\mathrm{y}}`: we are predicting just a flat line, the mean of the "
+"|y| data. On the other extreme, an :math:`R^2 = 1` implies that :math:`\\hat{y}_i = y_i`, we have "
+"perfect predictions for every data point."
+msgstr ""
+"Aus diesen Verhältnissen ist leicht zu sehen, dass :math:`R^2 = 0` nur möglich ist, wenn "
+":math:`\\hat{y}_i = \\overline{\\mathrm{y}}` gilt: Wir sagen nur eine waagerechte Linie vorher, "
+"den Mittelwert der |y|-Daten. Im anderen Extremfall bedeutet :math:`R^2 = 1`, dass "
+":math:`\\hat{y}_i = y_i` ist; wir haben für jeden Datenpunkt eine perfekte Vorhersage."
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"The nomenclature :math:`R^2` comes from the fact that, for a model with a single |x|-variable, it "
+"is the square of the correlation between |x| and |y|. (In the general case, with several "
+"|x|-variables, :math:`R^2` is the square of the correlation between |y| and :math:`\\hat{y}`.) "
+"Recall from the :ref:`correlation section <LS_correlation>` that"
+msgstr ""
+"Die Bezeichnung :math:`R^2` kommt daher, dass es bei einem Modell mit einer einzigen |x|-Variable "
+"das Quadrat der Korrelation zwischen |x| und |y| ist. (Im allgemeinen Fall mit mehreren "
+"|x|-Variablen ist :math:`R^2` das Quadrat der Korrelation zwischen |y| und :math:`\\hat{y}`.) Aus "
+"dem :ref:`Abschnitt über Korrelation <LS_correlation>` wissen wir, dass"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"and can range in value from :math:`-1` to :math:`+1`. The :math:`R^2` ranges from 0 to +1, and is "
+"the square of :math:`r(x,y)`. :math:`R^2` is just a way to tell how far we are between predicting "
+"a flat line (no variation) and the extreme of being able to predict the model building data, "
+":math:`y_i`, exactly."
+msgstr ""
+"und dass der Wert zwischen :math:`-1` und :math:`+1` liegen kann. Das :math:`R^2` reicht von 0 bis"
+" +1 und ist das Quadrat von :math:`r(x,y)`. :math:`R^2` gibt einfach an, wo wir zwischen der "
+"Vorhersage einer waagerechten Linie (keine Variation) und dem Extremfall stehen, in dem wir die "
+"Modellbildungsdaten, :math:`y_i`, exakt vorhersagen können."
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"The :math:`R^2` value is likely well known to anyone that has encountered least squares before. It"
+" is most widely used as an answer to the question \"*how good is my model*\". You have likely said"
+" or heard something like this before:"
+msgstr ""
+"Den :math:`R^2`-Wert kennen wahrscheinlich alle, denen die Methode der kleinsten Quadrate schon "
+"begegnet ist. Am häufigsten wird er als Antwort auf die Frage \"*Wie gut ist mein Modell?*\" "
+"verwendet. Wahrscheinlich haben Sie so etwas schon gesagt oder gehört:"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "\"the :math:`R^2` value is really high, 90%, so this is a good model\"."
+msgstr "\"Der :math:`R^2`-Wert ist richtig hoch, 90 %, also ist das ein gutes Modell.\""
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "\"Wow, that's a really low :math:`R^2`, this model can't be right - it's no good\"."
+msgstr ""
+"\"Oh, das ist ein sehr niedriges :math:`R^2`, dieses Modell kann nicht stimmen, es taugt nichts.\""
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"The next two subsections take that question apart: first what the :math:`R^2` value is measuring, "
+"and then which quantity answers the question you actually had in mind."
+msgstr ""
+"Die nächsten beiden Unterabschnitte zerlegen diese Frage: zuerst, was der :math:`R^2`-Wert misst, "
+"und dann, welche Größe die Frage beantwortet, die Sie eigentlich gemeint haben."
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "Two properties of :math:`R^2`"
+msgstr "Zwei Eigenschaften von :math:`R^2`"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"Two properties of :math:`R^2` mark out what it can and cannot report on. Both are for the "
+"straight-line model with an intercept, :math:`\\hat{y}_i = b_0 + b_1 x_i`, fitted by least "
+"squares."
+msgstr ""
+"Zwei Eigenschaften von :math:`R^2` legen fest, worüber es Auskunft geben kann und worüber nicht. "
+"Beide gelten für das Geradenmodell mit Achsenabschnitt, :math:`\\hat{y}_i = b_0 + b_1 x_i`, "
+"angepasst mit der Methode der kleinsten Quadrate."
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"**The value is unchanged when the roles of the two variables are swapped.** Both the numerator and"
+" the denominator of :math:`r(x,y)` are symmetric in the two variables, so regressing |y| on |x| "
+"and regressing |x| on |y| return the same :math:`R^2`, even though the two models have different "
+"slopes and intercepts. Using the :ref:`11-point example <LS-class-example>` from this section:"
+msgstr ""
+"**Der Wert ändert sich nicht, wenn man die Rollen der beiden Variablen vertauscht.** Sowohl der "
+"Zähler als auch der Nenner von :math:`r(x,y)` sind in den beiden Variablen symmetrisch. Die "
+"Regression von |y| auf |x| und die Regression von |x| auf |y| ergeben deshalb dasselbe "
+":math:`R^2`, obwohl die beiden Modelle verschiedene Steigungen und Achsenabschnitte haben. Mit dem"
+" :ref:`Beispiel mit 11 Punkten <LS-class-example>` aus diesem Abschnitt:"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"Drawing both lines on the same axes, :ref:`in the figure below <LS_R2_symmetry_figure>`, shows "
+"what the two models are doing differently. Each minimizes a different set of distances: vertical "
+"distances to the line when predicting |y| from |x|, and horizontal distances when predicting |x| "
+"from |y|. Both lines pass through :math:`(\\overline{x}, \\overline{y})`, and both report "
+":math:`R^2 = 0.6665`."
+msgstr ""
+"Zeichnet man beide Geraden in dasselbe Koordinatensystem, :ref:`wie in der folgenden Abbildung "
+"<LS_R2_symmetry_figure>`, dann sieht man, was die beiden Modelle unterschiedlich machen. Jedes "
+"minimiert andere Abstände: die senkrechten Abstände zur Geraden, wenn |y| aus |x| vorhergesagt "
+"wird, und die waagerechten Abstände, wenn |x| aus |y| vorhergesagt wird. Beide Geraden gehen durch"
+" :math:`(\\overline{x}, \\overline{y})`, und beide ergeben :math:`R^2 = 0.6665`."
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "Two least squares lines on one scatter plot, both reporting the same R-squared"
+msgstr "Zwei Kleinste-Quadrate-Geraden in einem Streudiagramm, beide mit demselben R-Quadrat"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"The 11-point example with both least squares lines drawn. The solid line predicts |y| from |x| and"
+" minimizes the vertical distances; the dashed line predicts |x| from |y| and minimizes the "
+"horizontal ones. The slopes are 0.500 and 0.750 (the second rewritten in these axes), and both "
+"models report :math:`R^2 = 0.6665`."
+msgstr ""
+"Das Beispiel mit 11 Punkten, in das beide Kleinste-Quadrate-Geraden eingezeichnet sind. Die "
+"durchgezogene Gerade sagt |y| aus |x| vorher und minimiert die senkrechten Abstände; die "
+"gestrichelte Gerade sagt |x| aus |y| vorher und minimiert die waagerechten. Die Steigungen "
+"betragen 0,500 und 0,750 (die zweite auf diese Achsen umgerechnet), und beide Modelle ergeben "
+":math:`R^2 = 0.6665`."
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"**The value can be calculated before the model is fitted.** The last line of that code shows it: "
+":math:`R^2 = r(x,y)^2`, and the correlation is computed from the raw data columns alone. It does "
+"not require the slope, the intercept, or the residuals. This is not a coincidence of these "
+"particular numbers; it is what :math:`r(x,y)`, and therefore :math:`R^2`, is defined to measure: "
+"the strength of the *linear association* between two sequences of numbers."
+msgstr ""
+"**Der Wert lässt sich berechnen, bevor das Modell angepasst wird.** Die letzte Zeile dieses Codes "
+"zeigt es: :math:`R^2 = r(x,y)^2`, und die Korrelation wird allein aus den Spalten der Rohdaten "
+"berechnet. Die Steigung, der Achsenabschnitt oder die Residuen sind dafür nicht nötig. Das ist "
+"kein Zufall bei diesen speziellen Zahlen; genau das misst :math:`r(x,y)` und damit :math:`R^2` "
+"nach seiner Definition: die Stärke des *linearen Zusammenhangs* zwischen zwei Zahlenreihen."
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "Two boundaries on that second property are worth stating:"
+msgstr "Zwei Grenzen dieser zweiten Eigenschaft sind erwähnenswert:"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"With more than one |x|-variable, :math:`R^2` is the square of the correlation between |y| and "
+":math:`\\hat{y}`, so the model does have to be fitted first."
+msgstr ""
+"Bei mehr als einer |x|-Variable ist :math:`R^2` das Quadrat der Korrelation zwischen |y| und "
+":math:`\\hat{y}`; das Modell muss dann also zuerst angepasst werden."
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"The two expressions :math:`\\text{RegSS}/\\text{TSS}` and :math:`1 - \\text{RSS}/\\text{TSS}` "
+"agree only for a least squares fit with an intercept, evaluated on the same data used to fit it. "
+"Applied to new data the second expression is the one that is reported, and it can fall below zero:"
+" that happens when the model's predictions on the new data have larger squared errors than simply "
+"using :math:`\\overline{y}` of the new data."
+msgstr ""
+"Die beiden Ausdrücke :math:`\\text{RegSS}/\\text{TSS}` und :math:`1 - \\text{RSS}/\\text{TSS}` "
+"stimmen nur bei einer Kleinste-Quadrate-Anpassung mit Achsenabschnitt überein, ausgewertet mit "
+"denselben Daten, mit denen sie angepasst wurde. Bei neuen Daten wird der zweite Ausdruck "
+"angegeben, und er kann unter null fallen: Das geschieht, wenn die Vorhersagen des Modells für die "
+"neuen Daten größere quadrierte Fehler haben, als wenn man einfach :math:`\\overline{y}` der neuen "
+"Daten verwendet."
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"A third property, that :math:`R^2` on the building data cannot decrease when a term is added to "
+"the model, is shown in the :ref:`MLR section <LS_R2_never_decreases>`. It is the reason the "
+":index:`adjusted R-squared <single: adjusted R-squared>` is sometimes reported instead, dividing "
+"each sum of squares by its degrees of freedom:"
+msgstr ""
+"Eine dritte Eigenschaft, nämlich dass :math:`R^2` auf den Modellbildungsdaten nicht sinken kann, "
+"wenn ein Term in das Modell aufgenommen wird, zeigen wir im :ref:`Abschnitt über MLR "
+"<LS_R2_never_decreases>`. Sie ist der Grund, warum manchmal stattdessen das :index:`adjustierte R²"
+" <single: adjusted R-squared>` angegeben wird, bei dem jede Quadratsumme durch ihre Freiheitsgrade"
+" geteilt wird:"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"where :math:`k=2` for the case of estimating a model :math:`\\hat{y}_i = b_0 + b_1 x_i`, as there "
+"are 2 parameters."
+msgstr ""
+"wobei :math:`k=2` gilt, wenn ein Modell :math:`\\hat{y}_i = b_0 + b_1 x_i` geschätzt wird, da es 2"
+" Parameter gibt."
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "Matching the metric to the purpose of the model"
+msgstr "Die Kennzahl passend zum Zweck des Modells wählen"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"There are two common reasons for building a linear model, and each has a metric that reports on it"
+" directly:"
+msgstr ""
+"Es gibt zwei häufige Gründe, ein lineares Modell zu erstellen, und für jeden gibt es eine "
+"Kennzahl, die direkt darüber Auskunft gibt:"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"**To learn about the system**, by interpreting the slope or the intercept. Here the "
+":ref:`confidence interval for that coefficient <LS-CI-for-model-parameters>` is the matching "
+"quantity. A rate constant reported as :math:`k = 0.81 \\pm 0.26\\,\\text{s}^{-1}` and the same "
+"rate constant reported as :math:`k = 0.81 \\pm 0.68\\,\\text{s}^{-1}` support quite different "
+"conclusions, and the interval is in units of :math:`\\text{s}^{-1}`, which is what the reactor "
+"design calculation requires."
+msgstr ""
+"**Etwas über das System lernen**, indem man die Steigung oder den Achsenabschnitt interpretiert. "
+"Hier ist das :ref:`Konfidenzintervall für diesen Koeffizienten <LS-CI-for-model-parameters>` die "
+"passende Größe. Eine Geschwindigkeitskonstante, angegeben als :math:`k = 0.81 \\pm "
+"0.26\\,\\text{s}^{-1}`, und dieselbe Geschwindigkeitskonstante, angegeben als :math:`k = 0.81 \\pm"
+" 0.68\\,\\text{s}^{-1}`, stützen recht unterschiedliche Schlussfolgerungen. Das Intervall hat die "
+"Einheit :math:`\\text{s}^{-1}`, und genau diese braucht man für die Auslegung des Reaktors."
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"**To predict a new** :math:`y` **value**. Here the matching quantities are the :ref:`standard "
+"error <standard-error-section>`, :math:`S_E`, and the :ref:`prediction interval <LS-prediction-"
+"interval>`. Both are in the units of |y|: a prediction interval states the range, in kilograms or "
+"kPa, in which the next observation is expected to fall, and an :math:`R^2` of 0.78 does not."
+msgstr ""
+"**Einen neuen** :math:`y`-**Wert vorhersagen**. Hier sind die passenden Größen der "
+":ref:`Standardfehler <standard-error-section>`, :math:`S_E`, und das :ref:`Vorhersageintervall "
+"<LS-prediction-interval>`. Beide haben die Einheit von |y|: Ein Vorhersageintervall nennt den "
+"Bereich, in Kilogramm oder kPa, in dem die nächste Beobachtung zu erwarten ist; ein :math:`R^2` "
+"von 0,78 tut das nicht."
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"The :math:`S_E` calculated on the building data is a within-sample number. The standard deviation "
+"of the residuals on :ref:`testing data <LS_test_set_predictions_with_sklearn>`, or from cross-"
+"validation when no testing data can be set aside, is the same quantity computed on observations "
+"the model has not seen."
+msgstr ""
+"Der auf den Modellbildungsdaten berechnete :math:`S_E` beruht auf denselben Daten wie das Modell. "
+"Die Standardabweichung der Residuen auf :ref:`Testdaten <LS_test_set_predictions_with_sklearn>`, "
+"oder aus einer Kreuzvalidierung, wenn sich keine Testdaten zurücklegen lassen, ist dieselbe Größe,"
+" berechnet mit Beobachtungen, die das Modell nicht gesehen hat."
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"A higher :math:`R^2` does correspond to a narrower confidence interval and a smaller standard "
+"error, and for the single-|x| model the connection is exact. Writing :math:`z = b_1 / S_E(b_1)`, "
+"which carries the sign of the slope, for the ratio reported in the software output, and "
+":math:`s_y` for the standard deviation of the :math:`y`-data:"
+msgstr ""
+"Ein höheres :math:`R^2` entspricht tatsächlich einem schmaleren Konfidenzintervall und einem "
+"kleineren Standardfehler, und für das Modell mit einer einzigen |x|-Variable ist der Zusammenhang "
+"exakt. Wir schreiben :math:`z = b_1 / S_E(b_1)`, mit dem Vorzeichen der Steigung, für das "
+"Verhältnis, das die Software ausgibt, und :math:`s_y` für die Standardabweichung der "
+":math:`y`-Daten:"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "where :math:`k = 2` for the straight-line model, so :math:`n-k = 9` in the example below."
+msgstr "wobei für das Geradenmodell :math:`k = 2` gilt, im Beispiel unten also :math:`n-k = 9`."
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"Both relationships are *relative*. The first fixes the width of the slope's confidence interval as"
+" a fraction of the slope itself: at :math:`R^2 = 0.6665` and :math:`n = 11` we get :math:`z = "
+"4.24`, and with :math:`c_t = 2.26` the interval half-width is :math:`c_t/z = 53\\%` of "
+":math:`b_1`, matching the :math:`0.233 \\leq \\beta_1 \\leq 0.767` interval calculated in the "
+":ref:`subsection on confidence intervals for the coefficients <LS-CI-for-model-parameters>` below."
+" The second fixes :math:`S_E` as a fraction of the spread of the |y|-data: the same :math:`R^2` "
+"gives a standard error of 0.3 kPa on data with :math:`s_y = 0.5` kPa, and 3 kPa on data with "
+":math:`s_y = 5` kPa. That is why no threshold on :math:`R^2`, agreed ahead of time, can tell you "
+"whether a model is adequate: what counts as an acceptable :math:`S_E` is set by the application, "
+"not by the variance ratio."
+msgstr ""
+"Beide Beziehungen sind *relativ*. Die erste legt die Breite des Konfidenzintervalls der Steigung "
+"als Bruchteil der Steigung selbst fest: Bei :math:`R^2 = 0.6665` und :math:`n = 11` erhalten wir "
+":math:`z = 4.24`, und mit :math:`c_t = 2.26` ist die halbe Breite des Intervalls :math:`c_t/z = "
+"53\\%` von :math:`b_1`. Das stimmt mit dem Intervall :math:`0.233 \\leq \\beta_1 \\leq 0.767` "
+"überein, das unten im :ref:`Unterabschnitt über Konfidenzintervalle für die Koeffizienten <LS-CI-"
+"for-model-parameters>` berechnet wird. Die zweite legt :math:`S_E` als Bruchteil der Streuung der "
+"|y|-Daten fest: Dasselbe :math:`R^2` ergibt einen Standardfehler von 0,3 kPa bei Daten mit "
+":math:`s_y = 0.5` kPa und von 3 kPa bei Daten mit :math:`s_y = 5` kPa. Deshalb kann Ihnen kein im "
+"Voraus vereinbarter Schwellenwert für :math:`R^2` sagen, ob ein Modell ausreicht: Welcher "
+":math:`S_E` annehmbar ist, bestimmt die Anwendung und nicht das Varianzverhältnis."
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"The :ref:`distillation tower model <LS_residuals_and_R2_with_sklearn>` built later in this section"
+" gives a worked instance: :math:`R^2 = 0.781` with :math:`s_y = 6.25` kPa produces :math:`S_E = "
+"2.94` kPa. Whether a spread of roughly :math:`\\pm 6` kPa on a predicted vapour pressure is usable"
+" is a question about the process, and the 0.781 by itself does not answer it."
+msgstr ""
+"Das :ref:`Modell der Destillationskolonne <LS_residuals_and_R2_with_sklearn>`, das später in "
+"diesem Abschnitt erstellt wird, ist ein durchgerechnetes Beispiel: :math:`R^2 = 0.781` mit "
+":math:`s_y = 6.25` kPa ergibt :math:`S_E = 2.94` kPa. Ob eine Streuung von rund :math:`\\pm 6` kPa"
+" bei einem vorhergesagten Dampfdruck brauchbar ist, ist eine Frage an den Prozess, und der Wert "
+"0,781 allein beantwortet sie nicht."
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"One further point about the range of the data: :math:`R^2` depends on how widely the |x|-values "
+"were sampled. Collect data over a narrow band of |x|, and the TSS shrinks while the residual "
+"variance stays where it is, so :math:`R^2` drops even though the underlying relationship, the "
+"slope, and :math:`S_E` are unchanged. Two :math:`R^2` values from different data sets are "
+"therefore not comparable, while two :math:`S_E` values, in the units of |y|, are."
+msgstr ""
+"Noch ein Punkt zum Bereich der Daten: :math:`R^2` hängt davon ab, über welchen Bereich die "
+"|x|-Werte erhoben wurden. Werden Daten nur in einem schmalen Bereich von |x| gesammelt, dann "
+"schrumpft die TSS, während die Varianz der Residuen gleich bleibt. :math:`R^2` sinkt also, obwohl "
+"der zugrunde liegende Zusammenhang, die Steigung und :math:`S_E` unverändert sind. Zwei "
+":math:`R^2`-Werte aus verschiedenen Datensätzen sind daher nicht vergleichbar, zwei "
+":math:`S_E`-Werte, in der Einheit von |y|, dagegen schon."
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"Both effects can be shown together by simulating from a single model, :math:`y = 5 + 1.0 x + e`, "
+"and changing only two things: the size of the error, and how widely |x| was sampled. In the "
+":ref:`four panels below <LS_R2_versus_SE_figure>`, :math:`R^2` runs from 0.60 to 0.97 while the "
+"relationship being estimated never changes."
+msgstr ""
+"Beide Wirkungen lassen sich zusammen zeigen, indem man Daten aus einem einzigen Modell, :math:`y ="
+" 5 + 1.0 x + e`, simuliert und nur zwei Dinge ändert: die Größe des Fehlers und den Bereich, über "
+"den |x| erhoben wurde. In den :ref:`vier folgenden Teilbildern <LS_R2_versus_SE_figure>` reicht "
+":math:`R^2` von 0,60 bis 0,97, während der geschätzte Zusammenhang immer derselbe ist."
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"Four panels from the same model, showing R-squared and the standard error moving independently"
+msgstr ""
+"Vier Teilbilder aus demselben Modell, in denen sich R-Quadrat und der Standardfehler unabhängig "
+"voneinander ändern"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"Four data sets simulated from :math:`y = 5 + 1.0 x + e`. The errors are scaled so that the "
+"realised standard error is exactly 1.0 kg in the top row and exactly 2.0 kg in the bottom row, and"
+" the two shaded panels, top right and bottom left, report the same :math:`R^2` of 0.90."
+msgstr ""
+"Vier Datensätze, simuliert aus :math:`y = 5 + 1.0 x + e`. Die Fehler sind so skaliert, dass der "
+"tatsächliche Standardfehler in der oberen Zeile genau 1,0 kg und in der unteren Zeile genau 2,0 kg"
+" beträgt. Die beiden schattierten Teilbilder, oben rechts und unten links, ergeben dasselbe "
+":math:`R^2` von 0,90."
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "There are three comparisons to make in the figure:"
+msgstr "In der Abbildung lassen sich drei Vergleiche anstellen:"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"**Along a row**, the prediction error is identical in the two panels while :math:`R^2` changes: "
+"0.97 and 0.90 in the top row, 0.90 and 0.60 in the bottom row. The panels differ only in the range"
+" of |x| that was sampled, so :math:`R^2` has moved with no change in how accurately either model "
+"predicts."
+msgstr ""
+"**Entlang einer Zeile** ist der Vorhersagefehler in beiden Teilbildern gleich, während sich "
+":math:`R^2` ändert: 0,97 und 0,90 in der oberen Zeile, 0,90 und 0,60 in der unteren. Die "
+"Teilbilder unterscheiden sich nur im erhobenen Bereich von |x|. :math:`R^2` hat sich also "
+"geändert, ohne dass sich geändert hat, wie genau die Modelle vorhersagen."
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"**Down a column**, the range of |x| is held the same and the size of the error is what differs: "
+"doubling the error takes :math:`R^2` from 0.97 to 0.90 on the left, and from 0.90 to 0.60 on the "
+"right. This is the comparison in which :math:`R^2` moves for the reason usually attached to it."
+msgstr ""
+"**Entlang einer Spalte** bleibt der Bereich von |x| gleich, und die Größe des Fehlers "
+"unterscheidet sich: Ein doppelt so großer Fehler senkt :math:`R^2` links von 0,97 auf 0,90 und "
+"rechts von 0,90 auf 0,60. In diesem Vergleich ändert sich :math:`R^2` aus dem Grund, den man "
+"gewöhnlich damit verbindet."
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"**Across the two shaded panels**, top right and bottom left, :math:`R^2` is 0.90 in both, and the "
+"prediction error in one is twice that in the other: :math:`S_E` = 1.0 kg against 2.0 kg."
+msgstr ""
+"**Zwischen den beiden schattierten Teilbildern**, oben rechts und unten links, ist :math:`R^2` in "
+"beiden 0,90, und der Vorhersagefehler ist in einem doppelt so groß wie im anderen: :math:`S_E` = "
+"1,0 kg gegenüber 2,0 kg."
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"The slope is recovered in all four panels, between 0.96 and 1.00 kg per unit of |x|. The quantity "
+"to report when the purpose is to learn about the system is unaffected by either change."
+msgstr ""
+"Die Steigung wird in allen vier Teilbildern richtig geschätzt, zwischen 0,96 und 1,00 kg je "
+"Einheit von |x|. Die Größe, die anzugeben ist, wenn man etwas über das System lernen will, bleibt "
+"von beiden Änderungen unberührt."
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"Both of the first two comparisons follow from what the ratio contains. :math:`R^2` is the share of"
+" the variation in |y| that the model accounts for, and the variation in |y| grows as the "
+"|x|-values are spread further apart. There are then two ways to raise it: reduce the error, or "
+"sample |x| over a wider range. Only the first changes what the model can predict. Read this way, "
+":math:`R^2` reports whether the range of |x| was wide enough for the trend to stand out against "
+"the error, which is a question about how the data were collected, rather than reporting how large "
+"the prediction error is."
+msgstr ""
+"Die ersten beiden Vergleiche folgen daraus, was das Verhältnis enthält. :math:`R^2` ist der Anteil"
+" der Variation in |y|, den das Modell erklärt, und die Variation in |y| wächst, wenn die |x|-Werte"
+" weiter auseinanderliegen. Es gibt also zwei Wege, es zu erhöhen: den Fehler verringern oder |x| "
+"über einen größeren Bereich erheben. Nur der erste ändert, was das Modell vorhersagen kann. So "
+"gelesen gibt :math:`R^2` an, ob der Bereich von |x| groß genug war, damit sich der Trend vom "
+"Fehler abhebt. Das ist eine Frage dazu, wie die Daten erhoben wurden, und nicht dazu, wie groß der"
+" Vorhersagefehler ist."
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"The standard error is not open to that second reading. It is in kilograms here, and it stays at "
+"1.0 kg or 2.0 kg whether |x| was sampled over the full range or over the middle half of it, which "
+"is what makes it comparable between two data sets."
+msgstr ""
+"Der Standardfehler lässt diese zweite Lesart nicht zu. Er wird hier in Kilogramm angegeben und "
+"bleibt bei 1,0 kg oder 2,0 kg, gleich ob |x| über den ganzen Bereich oder über dessen mittlere "
+"Hälfte erhoben wurde. Deshalb lässt er sich zwischen zwei Datensätzen vergleichen."
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"Two consequences follow for practical work. A model built on data from a narrow operating window "
+"will report a low :math:`R^2` even when the measurements are precise, which is a common situation "
+"with routine process data. Widening the range covered by an experiment raises :math:`R^2` on its "
+"own, with no change in the prediction error."
+msgstr ""
+"Für die praktische Arbeit ergeben sich daraus zwei Folgen. Ein Modell, das mit Daten aus einem "
+"schmalen Betriebsbereich erstellt wurde, hat auch dann ein niedriges :math:`R^2`, wenn die "
+"Messungen präzise sind; bei routinemäßig erfassten Prozessdaten kommt das häufig vor. Erweitert "
+"man den Bereich, den ein Versuch abdeckt, dann steigt :math:`R^2` allein dadurch, ohne dass sich "
+"der Vorhersagefehler ändert."
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"This leaves :math:`R^2` with a clear and narrower reading: it reports how strongly |x| and |y| are"
+" linearly associated, on the data in hand. That is a useful thing to know, and it is a different "
+"question from either of the two purposes listed at the start of this subsection. The suitability "
+"of a model for a particular purpose is better assessed by:"
+msgstr ""
+"Damit bleibt für :math:`R^2` eine klare und engere Lesart: Es gibt an, wie stark |x| und |y| in "
+"den vorliegenden Daten linear zusammenhängen. Das zu wissen ist nützlich, es ist aber eine andere "
+"Frage als die beiden Zwecke, die am Anfang dieses Unterabschnitts genannt sind. Ob sich ein Modell"
+" für einen bestimmten Zweck eignet, lässt sich besser beurteilen mit:"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "your engineering judgment: does the *interpretation* of model parameters make sense?"
+msgstr "Ihrem ingenieurtechnischen Urteil: Ist die *Interpretation* der Modellparameter sinnvoll?"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"the :ref:`confidence intervals for the coefficients <LS-CI-for-model-parameters>`, the "
+":ref:`standard error <standard-error-section>` and the :ref:`prediction interval <LS-prediction-"
+"interval>`,"
+msgstr ""
+"den :ref:`Konfidenzintervallen für die Koeffizienten <LS-CI-for-model-parameters>`, dem "
+":ref:`Standardfehler <standard-error-section>` und dem :ref:`Vorhersageintervall <LS-prediction-"
+"interval>`,"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"testing data, or cross-validation tools (we will see this topic later on), to see how well the "
+"model performs on new, unseen and unused observations."
+msgstr ""
+"Testdaten oder Werkzeugen der Kreuzvalidierung (dieses Thema behandeln wir später), um zu sehen, "
+"wie gut das Modell bei neuen, ungesehenen und nicht verwendeten Beobachtungen ist."
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "Confidence intervals for the model parameters"
+msgstr "Konfidenzintervalle für die Modellparameter"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"A good reference for this section is the book by Fox (Chapter 6), and the book by Draper and "
+"Smith."
+msgstr ""
+"Gute Literatur zu diesem Abschnitt sind das Buch von Fox (Kapitel 6) und das Buch von Draper und "
+"Smith."
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"Up to this point we have made no assumptions about the data. In fact we can calculate the model "
+"estimates, |b0| and |b1| as well as predictions from the model without any assumptions on the "
+"data. It is only when we need additional information such as :index:`confidence intervals <pair: "
+"confidence interval; least squares>` for the coefficients and prediction error estimates that we "
+"must make assumptions."
+msgstr ""
+"Bis hierhin haben wir keine Annahmen über die Daten getroffen. Tatsächlich können wir die "
+"Schätzungen des Modells, |b0| und |b1|, und die Vorhersagen des Modells ohne jede Annahme über die"
+" Daten berechnen. Erst wenn wir zusätzliche Informationen brauchen, etwa "
+":index:`Konfidenzintervalle <pair: confidence interval; least squares>` für die Koeffizienten und "
+"Schätzungen des Vorhersagefehlers, müssen wir Annahmen treffen."
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"Recall the |b1| coefficient represents the average change in |y| associated with a 1-unit change "
+"in the |x|-variable. Let's say you are estimating a rate constant (kinetics) from a linear least "
+"squares model, a standard step in reactor design, you would want a measure of confidence of your "
+"coefficient. For example, if you calculate the rate constant as :math:`k = b_1 = 0.81 "
+"\\,\\text{s}^{-1}` you would benefit from knowing whether the 95% confidence interval was :math:`k"
+" = 0.81 \\pm 0.26 \\,\\text{s}^{-1}` or :math:`k = 0.81 \\pm 0.68 \\,\\text{s}^{-1}`. In the "
+"latter case the rate constant is known so imprecisely, anywhere from 0.13 to 1.49 "
+":math:`\\text{s}^{-1}`, that a reactor sized from the point estimate could be far from what is "
+"required. Point estimates of the least squares model parameters are satisfactory, but the "
+"confidence interval information is richer to interpret."
+msgstr ""
+"Der Koeffizient |b1| ist die mittlere Änderung in |y|, die mit einer Änderung der |x|-Variable um "
+"1 Einheit einhergeht. Angenommen, Sie schätzen eine Geschwindigkeitskonstante (Kinetik) mit einem "
+"linearen Kleinste-Quadrate-Modell, ein üblicher Schritt bei der Auslegung von Reaktoren. Dann "
+"möchten Sie ein Maß dafür haben, wie sicher Ihr Koeffizient ist. Wenn Sie zum Beispiel die "
+"Geschwindigkeitskonstante als :math:`k = b_1 = 0.81 \\,\\text{s}^{-1}` berechnen, ist es nützlich "
+"zu wissen, ob das 95-%-Konfidenzintervall :math:`k = 0.81 \\pm 0.26 \\,\\text{s}^{-1}` oder "
+":math:`k = 0.81 \\pm 0.68 \\,\\text{s}^{-1}` war. Im zweiten Fall ist die "
+"Geschwindigkeitskonstante so ungenau bekannt, irgendwo zwischen 0,13 und 1,49 "
+":math:`\\text{s}^{-1}`, dass ein nach der Punktschätzung ausgelegter Reaktor weit von dem entfernt"
+" sein könnte, was erforderlich ist. Punktschätzungen der Parameter eines Kleinste-Quadrate-Modells"
+" sind brauchbar, aber das Konfidenzintervall sagt mehr aus."
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"We first take a look at some assumptions in least squares modelling, then return to deriving the "
+"confidence interval."
+msgstr ""
+"Wir betrachten zuerst einige Annahmen der Kleinste-Quadrate-Modellierung und kehren dann zur "
+"Herleitung des Konfidenzintervalls zurück."
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "Assumptions required for analysis of the least squares model"
+msgstr "Erforderliche Annahmen für die Analyse des Kleinste-Quadrate-Modells"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"Recall that the population (true) model is :math:`y_i = \\beta_0 + \\beta_1 x_i + \\epsilon_i` and"
+" :math:`b_0` and :math:`b_1` are our estimates of the model's coefficients, and "
+":math:`\\mathrm{e}` is the estimate of the true error :math:`\\epsilon`. Note we are assuming "
+"imperfect knowledge of the :math:`y_i` by lumping all errors into :math:`\\epsilon_i`. For "
+"example, measurement error, structural error (we are not sure the process follows a linear "
+"structure), inherent randomness, and so on."
+msgstr ""
+"Das (wahre) Modell der Grundgesamtheit ist :math:`y_i = \\beta_0 + \\beta_1 x_i + \\epsilon_i`; "
+":math:`b_0` und :math:`b_1` sind unsere Schätzungen der Modellkoeffizienten, und "
+":math:`\\mathrm{e}` ist die Schätzung des wahren Fehlers :math:`\\epsilon`. Beachten Sie, dass wir"
+" von unvollständigem Wissen über die :math:`y_i` ausgehen, indem wir alle Fehler in "
+":math:`\\epsilon_i` zusammenfassen: zum Beispiel den Messfehler, den Strukturfehler (wir sind "
+"nicht sicher, dass der Prozess einer linearen Struktur folgt), die inhärente Zufälligkeit und so "
+"weiter."
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"Furthermore, our derivation for the confidence intervals of |b0| and |b1| requires that we assume:"
+msgstr ""
+"Außerdem erfordert unsere Herleitung der Konfidenzintervalle von |b0| und |b1| die folgenden "
+"Annahmen:"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"Linearity of the model, and that the values of |x| are fixed (have no error). This implies that "
+"the error captured by :math:`\\epsilon` is the error of |y|, since the :math:`\\beta_0 + \\beta_1 "
+"\\mathrm{x}` terms are fixed."
+msgstr ""
+"Das Modell ist linear, und die Werte von |x| sind fest (haben keinen Fehler). Daraus folgt, dass "
+"der von :math:`\\epsilon` erfasste Fehler der Fehler von |y| ist, da die Terme :math:`\\beta_0 + "
+"\\beta_1 \\mathrm{x}` fest sind."
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"In an engineering situation this would mean that your |x| variable has much less uncertainty than "
+"the |y| variable; and is often true in many situations."
+msgstr ""
+"In der Ingenieurpraxis würde das bedeuten, dass Ihre |x|-Variable eine viel geringere Unsicherheit"
+" hat als die |y|-Variable; das trifft in vielen Situationen zu."
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"The variance of |y| is the same (constant) at all values of |x|, known as the constant error "
+"variance assumption."
+msgstr ""
+"Die Varianz von |y| ist bei allen Werten von |x| gleich (konstant); dies nennt man die Annahme der"
+" konstanten Fehlervarianz."
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"The variability of |y| can be non-constant in several practical cases (e.g. our measurement "
+"accuracy deteriorates at extreme high and low levels of |x|)."
+msgstr ""
+"In einigen praktischen Fällen ist die Variabilität von |y| nicht konstant (z. B. wenn unsere "
+"Messgenauigkeit bei extrem hohen und niedrigen Werten von |x| schlechter wird)."
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"Illustration of constant error variance and normally distributed errors around the regression line"
+msgstr ""
+"Darstellung der konstanten Fehlervarianz und der normalverteilten Fehler um die Regressionsgerade"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"Illustration of the constant error variance assumption and the normally distributed error "
+"assumption."
+msgstr ""
+"Darstellung der Annahme der konstanten Fehlervarianz und der Annahme normalverteilter Fehler."
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"The errors are normally distributed: :math:`\\epsilon_i \\sim \\mathcal{N}(0, "
+"\\sigma_\\epsilon^2)`. This also implies that :math:`y_i \\sim \\mathcal{N}(\\beta_0 + "
+"\\beta_1x_i, \\sigma_\\epsilon^2)` from the first linearity assumption. (The residuals :math:`e_i`"
+" are our estimates of the unobservable :math:`\\epsilon_i`, so this assumption is checked by "
+"examining the residuals.)"
+msgstr ""
+"Die Fehler sind normalverteilt: :math:`\\epsilon_i \\sim \\mathcal{N}(0, \\sigma_\\epsilon^2)`. "
+"Mit der ersten Annahme, der Linearität, folgt daraus auch :math:`y_i \\sim \\mathcal{N}(\\beta_0 +"
+" \\beta_1x_i, \\sigma_\\epsilon^2)`. (Die Residuen :math:`e_i` sind unsere Schätzungen der nicht "
+"beobachtbaren :math:`\\epsilon_i`, deshalb wird diese Annahme anhand der Residuen geprüft.)"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"Each error is independent of the other. This assumption is often violated in cases where the "
+"observations are taken in time order on slow moving processes (e.g. if you have a positive error "
+"now, your next sample is also likely to have a positive error). We will have more to say about "
+"this later when we check for independence with an :ref:`autocorrelation test <LS-autocorrelation-"
+"test>`."
+msgstr ""
+"Jeder Fehler ist unabhängig von den anderen. Diese Annahme wird oft verletzt, wenn die "
+"Beobachtungen an langsamen Prozessen in zeitlicher Reihenfolge aufgenommen werden (wenn Sie z. B. "
+"jetzt einen positiven Fehler haben, hat auch Ihre nächste Messung wahrscheinlich einen positiven "
+"Fehler). Mehr dazu später, wenn wir die Unabhängigkeit mit einem :ref:`Autokorrelationstest <LS-"
+"autocorrelation-test>` prüfen."
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"In addition to the fact that the |x| values are fixed, we also assume they are independent of the "
+"error. If the |x| value is fixed (i.e. measured without error), then it is already independent of "
+"the error."
+msgstr ""
+"Wir nehmen nicht nur an, dass die |x|-Werte fest sind, sondern auch, dass sie vom Fehler "
+"unabhängig sind. Wenn der |x|-Wert fest ist (d. h. ohne Fehler gemessen), dann ist er bereits vom "
+"Fehler unabhängig."
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"When the |x| values are not fixed, there are cases where the error gets larger as |x| gets "
+"smaller/larger."
+msgstr ""
+"Wenn die |x|-Werte nicht fest sind, kann es vorkommen, dass der Fehler größer wird, wenn |x| "
+"kleiner oder größer wird."
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"All :math:`y_i` values are independent of each other. This again is violated in cases where the "
+"data are collected in time order and the :math:`y_i` values are autocorrelated."
+msgstr ""
+"Alle :math:`y_i`-Werte sind unabhängig voneinander. Auch das wird verletzt, wenn die Daten in "
+"zeitlicher Reihenfolge gesammelt werden und die :math:`y_i`-Werte autokorreliert sind."
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"Derivation of the model's coefficients do not require these assumptions, only the derivation of "
+"the coefficient's confidence intervals require this."
+msgstr ""
+"Für die Herleitung der Modellkoeffizienten sind diese Annahmen nicht erforderlich, nur für die "
+"Herleitung der Konfidenzintervalle der Koeffizienten."
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"Also, to read the model's :math:`S_E` as \"about 95% of the errors lie within :math:`\\pm 2 "
+"S_E`\", the errors must be normally distributed. As the estimated standard deviation of the "
+"errors, :math:`S_E` needs constant error variance, but not normality."
+msgstr ""
+"Auch um den :math:`S_E` des Modells so zu lesen, dass \"etwa 95 % der Fehler innerhalb von "
+":math:`\\pm 2 S_E` liegen\", müssen die Fehler normalverteilt sein. Als geschätzte "
+"Standardabweichung der Fehler setzt :math:`S_E` eine konstante Fehlervarianz voraus, aber keine "
+"Normalverteilung."
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "Confidence intervals for :math:`\\beta_0` and :math:`\\beta_1`"
+msgstr "Konfidenzintervalle für :math:`\\beta_0` und :math:`\\beta_1`"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"Recall from our discussions on :ref:`confidence intervals <univariate_confidence_intervals>` that "
+"we need to know the mean and variance of the population from which |b0| and |b1| come. Note that "
+":math:`\\beta_0` and :math:`\\beta_1` are fixed population values; it is our *estimates* |b0| and "
+"|b1| that vary from one data sample to the next, and so have a distribution. Specifically for the "
+"least squares case:"
+msgstr ""
+"Aus unserer Behandlung der :ref:`Konfidenzintervalle <univariate_confidence_intervals>` wissen "
+"wir, dass wir den Mittelwert und die Varianz der Grundgesamtheit kennen müssen, aus der |b0| und "
+"|b1| stammen. Beachten Sie, dass :math:`\\beta_0` und :math:`\\beta_1` feste Werte der "
+"Grundgesamtheit sind; es sind unsere *Schätzungen* |b0| und |b1|, die von einer Stichprobe zur "
+"nächsten schwanken und deshalb eine Verteilung haben. Speziell für den Fall der kleinsten Quadrate"
+" gilt:"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"Once we know those parameters, we can create a :math:`z`-value for |b0| and |b1|, and then "
+"calculate the confidence interval for :math:`\\beta_0` and :math:`\\beta_1`. So our quest now is "
+"to calculate :math:`\\mathcal{V}\\{b_0\\}` and :math:`\\mathcal{V}\\{b_1\\}`, and we will use the "
+"6 assumptions we made in the previous part."
+msgstr ""
+"Sobald wir diese Parameter kennen, können wir einen :math:`z`-Wert für |b0| und |b1| bilden und "
+"dann das Konfidenzintervall für :math:`\\beta_0` und :math:`\\beta_1` berechnen. Wir müssen nun "
+"also :math:`\\mathcal{V}\\{b_0\\}` und :math:`\\mathcal{V}\\{b_1\\}` berechnen und verwenden dafür"
+" die 6 Annahmen aus dem vorigen Teil."
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"Start from the equations that define |b0| and |b1| :ref:`in the prior section "
+"<LS_eqn_define-2-LS-b0-b1-result>` where we showed that:"
+msgstr ""
+"Wir beginnen mit den Gleichungen, die |b0| und |b1| :ref:`im vorigen Abschnitt "
+"<LS_eqn_define-2-LS-b0-b1-result>` definieren. Dort haben wir gezeigt:"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"In going from the second line to the third, the :math:`\\overline{\\mathrm{y}}` term drops out. "
+"Expand the numerator: :math:`\\sum_i \\left(x_i - \\overline{\\mathrm{x}}\\right)\\left(y_i - "
+"\\overline{\\mathrm{y}}\\right) = \\sum_i \\left(x_i - \\overline{\\mathrm{x}}\\right)y_i - "
+"\\overline{\\mathrm{y}} \\sum_i \\left(x_i - \\overline{\\mathrm{x}}\\right)`, and the last sum is"
+" zero, since :math:`\\sum_i \\left(x_i - \\overline{\\mathrm{x}}\\right) = 0` by the definition of"
+" the mean. So :math:`\\overline{\\mathrm{y}}` is the average of all the :math:`y_i`, but here it "
+"multiplies a quantity that is identically zero, so it has no effect on :math:`b_1`."
+msgstr ""
+"Beim Übergang von der zweiten zur dritten Zeile fällt der Term :math:`\\overline{\\mathrm{y}}` "
+"weg. Multiplizieren Sie den Zähler aus: :math:`\\sum_i \\left(x_i - "
+"\\overline{\\mathrm{x}}\\right)\\left(y_i - \\overline{\\mathrm{y}}\\right) = \\sum_i \\left(x_i -"
+" \\overline{\\mathrm{x}}\\right)y_i - \\overline{\\mathrm{y}} \\sum_i \\left(x_i - "
+"\\overline{\\mathrm{x}}\\right)`, und die letzte Summe ist null, da nach der Definition des "
+"Mittelwerts :math:`\\sum_i \\left(x_i - \\overline{\\mathrm{x}}\\right) = 0` gilt. "
+":math:`\\overline{\\mathrm{y}}` ist also der Mittelwert aller :math:`y_i`, aber hier multipliziert"
+" er eine Größe, die identisch null ist, und hat deshalb keinen Einfluss auf :math:`b_1`."
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"That last form of expressing :math:`b_1` shows that every data point contributes a small amount to"
+" the coefficient :math:`b_1`. But notice how it is broken into 2 pieces: each term in the sum has "
+"a component due to :math:`m_i` and one due to :math:`y_i`. The :math:`m_i` term is a function of "
+"the x-data only, and since we assume the x's are measured without error, that term has no error. "
+"The :math:`y_i` component is the only part that has error."
+msgstr ""
+"Diese letzte Form, :math:`b_1` auszudrücken, zeigt, dass jeder Datenpunkt einen kleinen Beitrag "
+"zum Koeffizienten :math:`b_1` leistet. Beachten Sie aber, wie der Ausdruck in 2 Teile zerlegt ist:"
+" Jeder Term der Summe hat einen Anteil, der von :math:`m_i` kommt, und einen, der von :math:`y_i` "
+"kommt. Der Term :math:`m_i` ist eine Funktion allein der x-Daten, und da wir annehmen, dass die "
+"x-Werte ohne Fehler gemessen werden, hat dieser Term keinen Fehler. Nur der Anteil :math:`y_i` ist"
+" fehlerbehaftet."
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"Up to this point :math:`b_1` is a single number, computed from the data in hand. To describe how "
+"precise that number is, we change how we read the :math:`y_i`. We now treat each :math:`y_i` as "
+"one realisation of a random variable, drawn from :math:`y_i \\sim \\mathcal{N}(\\beta_0 + \\beta_1"
+" x_i, \\sigma_\\epsilon^2)` (assumptions 1 to 3). Imagine repeating the experiment: hold every "
+":math:`x_i` at exactly the same setting, take a fresh measurement of each :math:`y_i`, and "
+"recompute :math:`b_1`. Each repeat gives a slightly different :math:`b_1`. The expectation "
+":math:`\\mathcal{E}\\{b_1\\}` and variance :math:`\\mathcal{V}\\{b_1\\}` below describe the "
+"distribution of :math:`b_1` over those hypothetical repeats. Because the :math:`x_i` are held "
+"fixed, the weights :math:`m_i` are constants that carry no error, and the only randomness enters "
+"through the :math:`y_i`."
+msgstr ""
+"Bis hierhin ist :math:`b_1` eine einzelne Zahl, berechnet aus den vorliegenden Daten. Um zu "
+"beschreiben, wie präzise diese Zahl ist, ändern wir unsere Sicht auf die :math:`y_i`. Wir "
+"behandeln nun jedes :math:`y_i` als eine Realisierung einer Zufallsvariable, gezogen aus "
+":math:`y_i \\sim \\mathcal{N}(\\beta_0 + \\beta_1 x_i, \\sigma_\\epsilon^2)` (Annahmen 1 bis 3). "
+"Stellen Sie sich vor, den Versuch zu wiederholen: Halten Sie jedes :math:`x_i` auf genau derselben"
+" Einstellung, messen Sie jedes :math:`y_i` neu und berechnen Sie :math:`b_1` noch einmal. Jede "
+"Wiederholung ergibt ein etwas anderes :math:`b_1`. Der Erwartungswert "
+":math:`\\mathcal{E}\\{b_1\\}` und die Varianz :math:`\\mathcal{V}\\{b_1\\}` unten beschreiben die "
+"Verteilung von :math:`b_1` über diese gedachten Wiederholungen. Weil die :math:`x_i` festgehalten "
+"werden, sind die Gewichte :math:`m_i` Konstanten ohne Fehler, und die einzige Zufälligkeit kommt "
+"über die :math:`y_i` hinein."
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"Left: 50 fitted lines around the dashed true line, close together at the mean of x and further "
+"apart at both ends. Right: the 50 confidence intervals for the slope, one above the other, with "
+"the true slope of 0.5 as a dashed vertical line. Three of the intervals, in orange, do not reach "
+"it."
+msgstr ""
+"Links: 50 angepasste Geraden um die gestrichelte wahre Gerade, nahe beieinander beim Mittelwert "
+"von x und weiter auseinander an beiden Enden. Rechts: die 50 Konfidenzintervalle für die Steigung,"
+" übereinander angeordnet, mit der wahren Steigung von 0,5 als gestrichelter senkrechter Linie. "
+"Drei der Intervalle, in Orange, erreichen sie nicht."
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"The same experiment, repeated. Each set of new :math:`y` values gives another line (left) and "
+"another 95% confidence interval for the slope (right). An interval that misses the true slope is "
+"orange."
+msgstr ""
+"Derselbe Versuch, wiederholt. Jeder Satz neuer :math:`y`-Werte ergibt eine andere Gerade (links) "
+"und ein anderes 95-%-Konfidenzintervall für die Steigung (rechts). Ein Intervall, das die wahre "
+"Steigung verfehlt, ist orange."
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "So we can write:"
+msgstr "Wir können also schreiben:"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "where :math:`j` is an index for all data points used to build the least squares model."
+msgstr ""
+"wobei :math:`j` ein Index für alle Datenpunkte ist, mit denen das Kleinste-Quadrate-Modell "
+"erstellt wurde."
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"The expectation line evaluates to :math:`\\mathcal{E}\\{b_1\\} = \\sum_i m_i\\left(\\beta_0 + "
+"\\beta_1 x_i\\right) = \\beta_1`, because :math:`\\sum_i m_i = 0` and :math:`\\sum_i m_i x_i = 1`."
+" So :math:`b_1` is an unbiased estimate of :math:`\\beta_1` when the linear model is correct and "
+"the errors have zero mean (assumptions 1 and 3)."
+msgstr ""
+"Die Zeile mit dem Erwartungswert ergibt :math:`\\mathcal{E}\\{b_1\\} = \\sum_i m_i\\left(\\beta_0 "
+"+ \\beta_1 x_i\\right) = \\beta_1`, weil :math:`\\sum_i m_i = 0` und :math:`\\sum_i m_i x_i = 1` "
+"gilt. :math:`b_1` ist also eine erwartungstreue Schätzung von :math:`\\beta_1`, wenn das lineare "
+"Modell richtig ist und die Fehler den Mittelwert null haben (Annahmen 1 und 3)."
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"Two rules take us from the first line to the variance line. First, a constant multiplying a random"
+" variable comes out of the variance as its square, :math:`\\mathcal{V}\\{m_i y_i\\} = m_i^2 "
+"\\mathcal{V}\\{y_i\\}`, in the same way that :math:`\\mathcal{E}\\{m_i y_i\\} = m_i "
+"\\mathcal{E}\\{y_i\\}` for the expectation. Second, the variance of a sum equals the sum of the "
+"individual variances when every pair of terms has zero :ref:`covariance <LS_covariance>`, that is,"
+" when the terms are uncorrelated. Assumption 6, that the :math:`y_i` are independent of one "
+"another, ensures this. The cross-covariance terms are then zero, so no products between different "
+":math:`y_i` appear. If the :math:`y_i` were correlated, for example data collected in time order, "
+"those cross terms would not vanish and this step would not hold."
+msgstr ""
+"Zwei Regeln führen von der ersten Zeile zur Zeile mit der Varianz. Erstens wird eine Konstante, "
+"die eine Zufallsvariable multipliziert, als Quadrat aus der Varianz herausgezogen, "
+":math:`\\mathcal{V}\\{m_i y_i\\} = m_i^2 \\mathcal{V}\\{y_i\\}`, so wie für den Erwartungswert "
+":math:`\\mathcal{E}\\{m_i y_i\\} = m_i \\mathcal{E}\\{y_i\\}` gilt. Zweitens ist die Varianz einer"
+" Summe gleich der Summe der einzelnen Varianzen, wenn jedes Paar von Termen die :ref:`Kovarianz "
+"<LS_covariance>` null hat, d. h. wenn die Terme unkorreliert sind. Annahme 6, dass die :math:`y_i`"
+" voneinander unabhängig sind, stellt dies sicher. Die Kreuzkovarianzterme sind dann null, sodass "
+"keine Produkte zwischen verschiedenen :math:`y_i` auftreten. Wären die :math:`y_i` korreliert, zum"
+" Beispiel bei in zeitlicher Reihenfolge gesammelten Daten, dann würden diese Kreuzterme nicht "
+"verschwinden, und dieser Schritt wäre nicht gültig."
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"The last two lines use assumption 2, the constant error variance: every "
+":math:`\\mathcal{V}\\{y_i\\}` has the same value, so it factors out of the sum to leave "
+":math:`\\mathcal{V}\\{b_1\\} = \\mathcal{V}\\{y_i\\} \\sum_i m_i^2`. The remaining sum collapses "
+"because :math:`\\sum_i m_i^2 = \\dfrac{\\sum_i (x_i - \\overline{\\mathrm{x}})^2}{\\left(\\sum_j "
+"(x_j - \\overline{\\mathrm{x}})^2\\right)^2} = \\dfrac{1}{\\sum_j (x_j - "
+"\\overline{\\mathrm{x}})^2}`."
+msgstr ""
+"Die letzten beiden Zeilen verwenden Annahme 2, die konstante Fehlervarianz: Jedes "
+":math:`\\mathcal{V}\\{y_i\\}` hat denselben Wert und lässt sich deshalb aus der Summe ausklammern;"
+" es bleibt :math:`\\mathcal{V}\\{b_1\\} = \\mathcal{V}\\{y_i\\} \\sum_i m_i^2`. Die verbleibende "
+"Summe vereinfacht sich, weil :math:`\\sum_i m_i^2 = \\dfrac{\\sum_i (x_i - "
+"\\overline{\\mathrm{x}})^2}{\\left(\\sum_j (x_j - \\overline{\\mathrm{x}})^2\\right)^2} = "
+"\\dfrac{1}{\\sum_j (x_j - \\overline{\\mathrm{x}})^2}` gilt."
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "**Questions**:"
+msgstr "**Fragen**:"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"So now apart from the numerator term, how could you decrease the error in your model's |b1| "
+"coefficient?"
+msgstr ""
+"Wie könnten Sie nun, abgesehen vom Term im Zähler, den Fehler im Koeffizienten |b1| Ihres Modells "
+"verringern?"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "Use samples that are far from the mean of the |x|-data."
+msgstr "Verwenden Sie Werte, die weit vom Mittelwert der |x|-Daten entfernt sind."
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "Use more samples."
+msgstr "Verwenden Sie mehr Werte."
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "What do we use for the numerator term :math:`\\mathcal{V}\\{y_i\\}`?"
+msgstr "Was verwenden wir für den Term im Zähler, :math:`\\mathcal{V}\\{y_i\\}`?"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"This term represents the variance of the :math:`y_i` values at a given point :math:`x_i`. It is "
+"the variance of :math:`y_i` about its true value on the line (the error variance), not the spread "
+"of the :math:`y_i` about their overall average :math:`\\overline{\\mathrm{y}}`. If you took "
+"repeated measurements at a fixed :math:`x_i`, it is the variance you would see around the average "
+"of those repeats; with no replicates we estimate it by pooling the residuals about the fitted "
+"line. If (a) there is no evidence of :index:`lack-of-fit` (which can be :ref:`tested formally "
+"<DOE-lack-of-fit>` when the design has replicated points), and (b) if |y| has the same error at "
+"all levels of |x|, then we can write that :math:`\\mathcal{V}\\{y_i\\}` = "
+":math:`\\mathcal{V}\\{e_i\\}  = \\dfrac{\\sum{e_i^2}}{n-k}`, where :math:`n` is the number of data"
+" points used, and :math:`k` is the number of coefficients estimated (2 in this case). The "
+":math:`n-k` quantity is the degrees of freedom."
+msgstr ""
+"Dieser Term ist die Varianz der :math:`y_i`-Werte an einem gegebenen Punkt :math:`x_i`. Es ist die"
+" Varianz von :math:`y_i` um seinen wahren Wert auf der Geraden (die Fehlervarianz), nicht die "
+"Streuung der :math:`y_i` um ihren Gesamtmittelwert :math:`\\overline{\\mathrm{y}}`. Wenn Sie bei "
+"einem festen :math:`x_i` wiederholt messen, ist es die Varianz, die Sie um den Mittelwert dieser "
+"Wiederholungen sehen würden; ohne Replikate schätzen wir sie, indem wir die Residuen um die "
+"angepasste Gerade zusammenfassen. Wenn es (a) keine Anzeichen für eine :index:`mangelnde Anpassung"
+" <lack-of-fit>` gibt (was sich :ref:`formal testen <DOE-lack-of-fit>` lässt, wenn der Versuchsplan"
+" replizierte Punkte enthält) und (b) |y| auf allen Stufen von |x| denselben Fehler hat, dann "
+"können wir schreiben: :math:`\\mathcal{V}\\{y_i\\}` = :math:`\\mathcal{V}\\{e_i\\}  = "
+"\\dfrac{\\sum{e_i^2}}{n-k}`, wobei :math:`n` die Anzahl der verwendeten Datenpunkte und :math:`k` "
+"die Anzahl der geschätzten Koeffizienten ist (hier 2). Die Größe :math:`n-k` ist die Zahl der "
+"Freiheitsgrade."
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"Now for the variance of :math:`b_0 = \\overline{\\mathrm{y}} - b_1 \\overline{\\mathrm{x}}`. The "
+"only terms with error are :math:`b_1`, and :math:`\\overline{\\mathrm{y}}`. So we can derive that:"
+msgstr ""
+"Nun zur Varianz von :math:`b_0 = \\overline{\\mathrm{y}} - b_1 \\overline{\\mathrm{x}}`. Die "
+"einzigen fehlerbehafteten Terme sind :math:`b_1` und :math:`\\overline{\\mathrm{y}}`. Wir können "
+"also herleiten:"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "**Summary of important equations**"
+msgstr "**Zusammenfassung wichtiger Gleichungen**"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "For convenience we will define some short-hand notation, which is common in least squares:"
+msgstr ""
+"Der Einfachheit halber definieren wir eine Kurzschreibweise, die bei der Methode der kleinsten "
+"Quadrate üblich ist:"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"You will see that :math:`S_E` is an estimate of the standard deviation of the error (residuals), "
+"while :math:`S_E(b_0)` and :math:`S_E(b_1)` are the standard deviations of estimates for |b0| and "
+"|b1| respectively."
+msgstr ""
+"Sie sehen, dass :math:`S_E` eine Schätzung der Standardabweichung des Fehlers (der Residuen) ist, "
+"während :math:`S_E(b_0)` und :math:`S_E(b_1)` die Standardabweichungen der Schätzungen von |b0| "
+"bzw. |b1| sind."
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"Now it is straight forward to construct **confidence intervals for the least squares model "
+"parameters**. You will also realize that we have to use the :math:`t`-distribution, because we are"
+" using an estimate of the variance."
+msgstr ""
+"Nun ist es einfach, **Konfidenzintervalle für die Parameter des Kleinste-Quadrate-Modells** "
+"aufzustellen. Wir müssen dabei die :math:`t`-Verteilung verwenden, weil wir mit einer Schätzung "
+"der Varianz arbeiten."
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "**Example**"
+msgstr "**Beispiel**"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"Returning :ref:`back to our ongoing example <LS-class-example>`, we can calculate the confidence "
+"interval for :math:`\\beta_0` and :math:`\\beta_1`. We calculated earlier already that |b0| = 3.0 "
+"and |b1| = 0.5. Using these values we can calculate the standard error:"
+msgstr ""
+"Zurück zu :ref:`unserem fortlaufenden Beispiel <LS-class-example>`: Wir können das "
+"Konfidenzintervall für :math:`\\beta_0` und :math:`\\beta_1` berechnen. Weiter oben haben wir "
+"bereits |b0| = 3,0 und |b1| = 0,5 berechnet. Mit diesen Werten können wir den Standardfehler "
+"berechnen:"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"Use that :math:`S_E` value to calculate the confidence intervals for :math:`\\beta_0` and "
+":math:`\\beta_1`, and use that :math:`c_t = 2.26` at the 95% confidence level. You can calculate "
+"this value with ``scipy.stats.t.ppf(0.975, df=n-2)``. There are :math:`n-2` degrees of freedom, "
+"the number of degrees of freedom used to calculate :math:`S_E`."
+msgstr ""
+"Verwenden Sie diesen Wert von :math:`S_E`, um die Konfidenzintervalle für :math:`\\beta_0` und "
+":math:`\\beta_1` zu berechnen; beim Konfidenzniveau von 95 % ist :math:`c_t = 2.26`. Diesen Wert "
+"können Sie mit ``scipy.stats.t.ppf(0.975, df=n-2)`` berechnen. Es gibt :math:`n-2` Freiheitsgrade,"
+" dieselbe Zahl, mit der :math:`S_E` berechnet wird."
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"First calculate the :math:`S_E` value and the standard errors for the |b0| and |b1|. Substitute "
+"these into the equation for the confidence interval and calculate:"
+msgstr ""
+"Berechnen Sie zuerst den Wert von :math:`S_E` und die Standardfehler von |b0| und |b1|. Setzen Sie"
+" diese in die Gleichung für das Konfidenzintervall ein und berechnen Sie:"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "The 95% confidence interval for :math:`\\beta_0`:"
+msgstr "Das 95-%-Konfidenzintervall für :math:`\\beta_0`:"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "The confidence interval for :math:`\\beta_1`:"
+msgstr "Das Konfidenzintervall für :math:`\\beta_1`:"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"The plot shows the effect of varying the slope parameter, :math:`b_1`, from its lower bound to its"
+" upper bound. Notice that the line always passes through the mean of the data "
+":math:`(\\overline{x}, \\overline{y})`."
+msgstr ""
+"Das Diagramm zeigt, wie es sich auswirkt, wenn die Steigung, :math:`b_1`, von ihrer unteren bis zu"
+" ihrer oberen Grenze verändert wird. Beachten Sie, dass die Gerade immer durch den Mittelwert der "
+"Daten, :math:`(\\overline{x}, \\overline{y})`, geht."
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"A scatter plot of 11 points, y against x, with three straight lines that cross at a star at the "
+"mean of the data, x = 9 and y = 7.5. The solid line is the least squares fit, from y = 3 at x = 0 "
+"to y = 10 at x = 14. The dotted line, with the slope at its lower bound, is flatter. The dashed "
+"line, with the slope at its upper bound, is steeper."
+msgstr ""
+"Ein Streudiagramm mit 11 Punkten, y gegen x, mit drei Geraden, die sich beim Mittelwert der Daten "
+"schneiden, x = 9 und y = 7,5, der mit einem Stern markiert ist. Die durchgezogene Gerade ist die "
+"Kleinste-Quadrate-Anpassung, von y = 3 bei x = 0 bis y = 10 bei x = 14. Die gepunktete Gerade, mit"
+" der Steigung an ihrer unteren Grenze, ist flacher. Die gestrichelte Gerade, mit der Steigung an "
+"ihrer oberen Grenze, ist steiler."
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"In many cases the confidence interval for the intercept is not of any value because the data for "
+"|x| is so far away from zero, or the true value of the intercept is not of concern for us."
+msgstr ""
+"In vielen Fällen ist das Konfidenzintervall für den Achsenabschnitt nicht von Nutzen, weil die "
+"Daten von |x| so weit von null entfernt sind oder weil uns der wahre Wert des Achsenabschnitts "
+"nicht interessiert."
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "Prediction error estimates for the y-variable"
+msgstr "Schätzungen des Vorhersagefehlers für die y-Variable"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"Apart from understanding the error in the model's coefficient, we also would like an estimate of "
+"the error when predicting :math:`\\hat{y}_i` from the model, :math:`y_i = b_0 + b_1 x_i + e_i` for"
+" a new value of :math:`x_i`. This is known as the :index:`prediction interval`, or "
+":index:`prediction error interval`."
+msgstr ""
+"Wir möchten nicht nur den Fehler in den Koeffizienten des Modells verstehen, sondern auch den "
+"Fehler schätzen, der entsteht, wenn wir :math:`\\hat{y}_i` mit dem Modell :math:`y_i = b_0 + b_1 "
+"x_i + e_i` für einen neuen Wert von :math:`x_i` vorhersagen. Dies nennt man das "
+":index:`Vorhersageintervall <prediction interval>` oder das :index:`Intervall des "
+"Vorhersagefehlers <prediction error interval>`."
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "A naive first attempt"
+msgstr "Ein naiver erster Versuch"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"We might expect the error is related to the average size of the residuals. After all, :ref:`our "
+"assumptions we made earlier <LS-assumptions>` showed the standard error of the residuals was the "
+"standard error of the |y|: :math:`S_E^2 = \\mathcal{V}\\left\\{e_i\\right\\} = "
+"\\mathcal{V}\\left\\{y_i\\right\\} = \\dfrac{\\sum{e_i^2}}{n-k}`."
+msgstr ""
+"Man könnte erwarten, dass der Fehler mit der mittleren Größe der Residuen zusammenhängt. "
+"Schließlich haben :ref:`unsere früheren Annahmen <LS-assumptions>` gezeigt, dass der "
+"Standardfehler der Residuen der Standardfehler von |y| ist: :math:`S_E^2 = "
+"\\mathcal{V}\\left\\{e_i\\right\\} = \\mathcal{V}\\left\\{y_i\\right\\} = "
+"\\dfrac{\\sum{e_i^2}}{n-k}`."
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "Histogram of residuals centered at zero, beside a normal q-q plot of the same residuals"
+msgstr ""
+"Histogramm der um null zentrierten Residuen, daneben ein Normal-Q-Q-Diagramm derselben Residuen"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"A typical histogram of the residuals is shown here. The residuals of a model with an intercept "
+"always average zero; whether they are normally distributed has to be checked, for example with the"
+" q-q plot in the right panel. So we could expect to write our prediction error as "
+":math:`\\hat{y}_\\text{new} = \\left(b_0 + b_1 x_\\text{new}\\right) \\pm c \\cdot S_E`, where "
+":math:`c` is the number of standard deviations around the average residual, for example we could "
+"have set :math:`c=2`, approximating the 95% confidence limit."
+msgstr ""
+"Hier ist ein typisches Histogramm der Residuen gezeigt. Die Residuen eines Modells mit "
+"Achsenabschnitt haben immer den Mittelwert null; ob sie normalverteilt sind, muss geprüft werden, "
+"zum Beispiel mit dem Q-Q-Diagramm im rechten Teilbild. Wir könnten also erwarten, dass sich unser "
+"Vorhersagefehler als :math:`\\hat{y}_\\text{new} = \\left(b_0 + b_1 x_\\text{new}\\right) \\pm c "
+"\\cdot S_E` schreiben lässt, wobei :math:`c` die Anzahl der Standardabweichungen um das mittlere "
+"Residuum ist; zum Beispiel hätten wir :math:`c=2` setzen können, als Näherung für die "
+"95-%-Konfidenzgrenze."
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"But there is something wrong with that error estimate. It says that our prediction error is "
+"constant at any value of :math:`x_i`, even at values far outside the range where we built the "
+"model. This is a naive estimate of the prediction error. We have forgotten that coefficients "
+":math:`b_0` and :math:`b_1` have error, and that error must be propagated into "
+":math:`\\hat{y}_\\text{new}`."
+msgstr ""
+"Mit dieser Fehlerschätzung stimmt aber etwas nicht. Sie besagt, dass unser Vorhersagefehler bei "
+"jedem Wert von :math:`x_i` konstant ist, auch bei Werten weit außerhalb des Bereichs, in dem wir "
+"das Modell erstellt haben. Das ist eine naive Schätzung des Vorhersagefehlers. Wir haben "
+"vergessen, dass die Koeffizienten :math:`b_0` und :math:`b_1` einen Fehler haben, und dieser "
+"Fehler muss sich auf :math:`\\hat{y}_\\text{new}` fortpflanzen."
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"This estimate is however a reasonable guess for the prediction interval when you only know the "
+"model's :math:`S_E` and don't have access to a calculator or computer to calculate the proper "
+"prediction interval, shown next. The proper interval adds two terms to :math:`S_E^2`: one that "
+"shrinks as the number of observations grows, and one that grows with the distance of "
+":math:`x_\\text{new}` from the average |x|. It also replaces :math:`c` with a critical value from "
+"the :math:`t`-distribution with :math:`n-k` degrees of freedom, which is larger than the normal "
+"value, by more when :math:`n` is small. Near the center of the data, with many observations, both "
+"terms are small, the two critical values are close, and the naive interval is close to the proper "
+"one. Away from the center it is too narrow, and increasingly so the further out you predict."
+msgstr ""
+"Diese Schätzung ist jedoch eine vertretbare Näherung für das Vorhersageintervall, wenn Sie nur den"
+" :math:`S_E` des Modells kennen und weder Taschenrechner noch Computer haben, um das eigentliche "
+"Vorhersageintervall zu berechnen, das wir als Nächstes zeigen. Das eigentliche Intervall fügt zu "
+":math:`S_E^2` zwei Terme hinzu: einen, der mit wachsender Anzahl der Beobachtungen kleiner wird, "
+"und einen, der mit dem Abstand von :math:`x_\\text{new}` vom Mittelwert von |x| wächst. Außerdem "
+"ersetzt es :math:`c` durch einen kritischen Wert der :math:`t`-Verteilung mit :math:`n-k` "
+"Freiheitsgraden. Dieser ist größer als der Wert der Normalverteilung, und der Unterschied ist umso"
+" größer, je kleiner :math:`n` ist. Nahe der Mitte der Daten und bei vielen Beobachtungen sind "
+"beide Terme klein, die beiden kritischen Werte liegen nahe beieinander, und das naive Intervall "
+"kommt dem eigentlichen nahe. Abseits der Mitte ist es zu schmal, und zwar umso mehr, je weiter "
+"außen Sie vorhersagen."
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "A better attempt to construct prediction intervals for the least squares model"
+msgstr "Ein besserer Versuch, Vorhersageintervalle für das Kleinste-Quadrate-Modell aufzustellen"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"A good reference for this section is Draper and Smith, *Applied Regression Analysis*, page 79."
+msgstr ""
+"Gute Literatur zu diesem Abschnitt ist Draper und Smith, *Applied Regression Analysis*, Seite 79."
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"The derivation for the :index:`prediction interval` is similar to that for |b1|. We require an "
+"estimate for the variance of the predicted |y| at a given value of |x|. Let's fix our |x| value at"
+" :math:`x_*` and since :math:`b_0 = \\overline{\\mathrm{y}} - b_1 \\overline{\\mathrm{x}}`, we can"
+" write the prediction at this fixed |x| value as :math:`\\hat{y}_* = b_0 + b_1 x_* = "
+"\\overline{\\mathrm{y}} + b_1(x_* - \\overline{\\mathrm{x}})`."
+msgstr ""
+"Die Herleitung des :index:`Vorhersageintervalls <prediction interval>` ähnelt der für |b1|. Wir "
+"brauchen eine Schätzung der Varianz des vorhergesagten |y| bei einem gegebenen Wert von |x|. Wir "
+"setzen unseren |x|-Wert auf :math:`x_*` fest. Da :math:`b_0 = \\overline{\\mathrm{y}} - b_1 "
+"\\overline{\\mathrm{x}}` gilt, können wir die Vorhersage bei diesem festen |x|-Wert als "
+":math:`\\hat{y}_* = b_0 + b_1 x_* = \\overline{\\mathrm{y}} + b_1(x_* - \\overline{\\mathrm{x}})` "
+"schreiben."
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"You may read the reference texts for the interesting derivation of this variance. However, this is"
+" only the variance of the fitted line at :math:`x_*`: how far the estimated average |y| at "
+":math:`x_*` would move if the model were rebuilt on a fresh set of data. A single new observation "
+"at :math:`x_*`, written :math:`y_\\text{new}`, also carries its own error, of variance "
+":math:`S_E^2`, and that is usually the larger part of the variance of its prediction error:"
+msgstr ""
+"Die interessante Herleitung dieser Varianz können Sie in der genannten Literatur nachlesen. Dies "
+"ist jedoch nur die Varianz der angepassten Geraden bei :math:`x_*`: wie weit sich der geschätzte "
+"Mittelwert von |y| bei :math:`x_*` verschieben würde, wenn das Modell mit neuen Daten noch einmal "
+"erstellt würde. Eine einzelne neue Beobachtung bei :math:`x_*`, geschrieben :math:`y_\\text{new}`,"
+" hat zusätzlich ihren eigenen Fehler mit der Varianz :math:`S_E^2`, und das ist meist der größere "
+"Teil der Varianz ihres Vorhersagefehlers:"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+":math:`\\mathcal{V}\\{y_\\text{new} - \\hat{y}_*\\} = S_E^2\\left(1 + \\dfrac{1}{n} + \\dfrac{(x_*"
+" - \\overline{\\mathrm{x}})^2}{\\sum_j{\\left( x_j - \\overline{\\mathrm{x}} "
+"\\right)^2}}\\right)`, where :math:`j` is the index for all points used to build the least squares"
+" model."
+msgstr ""
+":math:`\\mathcal{V}\\{y_\\text{new} - \\hat{y}_*\\} = S_E^2\\left(1 + \\dfrac{1}{n} + \\dfrac{(x_*"
+" - \\overline{\\mathrm{x}})^2}{\\sum_j{\\left( x_j - \\overline{\\mathrm{x}} "
+"\\right)^2}}\\right)`, wobei :math:`j` der Index für alle Punkte ist, mit denen das Kleinste-"
+"Quadrate-Modell erstellt wurde."
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"We may construct a prediction interval in the standard manner. The quantity being bracketed is the"
+" new observation itself, :math:`y_\\text{new}`: the difference :math:`y_\\text{new} - \\hat{y}_*` "
+"is normally distributed with mean zero and the variance :math:`\\mathcal{V}\\{y_\\text{new} - "
+"\\hat{y}_*\\}` given above. This holds when the new observation follows the same model as the data"
+" used to build it, with an independent error of the same variance, and when the errors are "
+"normally distributed; the prediction interval contains one raw error, so it is more sensitive to "
+"non-normal errors than the intervals for the coefficients, which average over all :math:`n` "
+"observations. We will use an estimate of this variance since we do not know the population "
+"variance. This requires we use the :math:`t`-distribution with :math:`n-k` degrees of freedom, at "
+"a given degree of confidence, e.g. 95%."
+msgstr ""
+"Ein Vorhersageintervall können wir auf die übliche Weise aufstellen. Eingegrenzt wird die neue "
+"Beobachtung selbst, :math:`y_\\text{new}`: Die Differenz :math:`y_\\text{new} - \\hat{y}_*` ist "
+"normalverteilt mit dem Mittelwert null und der oben angegebenen Varianz "
+":math:`\\mathcal{V}\\{y_\\text{new} - \\hat{y}_*\\}`. Das gilt, wenn die neue Beobachtung "
+"demselben Modell folgt wie die Daten, mit denen es erstellt wurde, mit einem unabhängigen Fehler "
+"derselben Varianz, und wenn die Fehler normalverteilt sind. Das Vorhersageintervall enthält einen "
+"einzelnen, ungemittelten Fehler und reagiert deshalb empfindlicher auf nicht normalverteilte "
+"Fehler als die Intervalle für die Koeffizienten, die über alle :math:`n` Beobachtungen mitteln. Da"
+" wir die Varianz der Grundgesamtheit nicht kennen, verwenden wir eine Schätzung dieser Varianz. "
+"Deshalb müssen wir die :math:`t`-Verteilung mit :math:`n-k` Freiheitsgraden verwenden, bei einem "
+"gegebenen Konfidenzniveau, z. B. 95 %."
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"This is a prediction interval for a new observation, :math:`y_\\text{new}`, at a new |x| value, "
+":math:`x_*`. For example, if :math:`\\hat{y}_*` = 20 at a given value of :math:`x_*`, and if "
+":math:`c_t \\sqrt{\\mathcal{V}\\{y_\\text{new} - \\hat{y}_*\\}}` = 5, then you will usually see "
+"written in reports and documents that, the prediction was :math:`20 \\pm 5`. A more correct way of"
+" expressing this concept is to say the actual observation at the value of :math:`x_*` will lie "
+"within a bound from 15 to 25, with 95% confidence."
+msgstr ""
+"Dies ist ein Vorhersageintervall für eine neue Beobachtung, :math:`y_\\text{new}`, bei einem neuen"
+" |x|-Wert, :math:`x_*`. Wenn zum Beispiel :math:`\\hat{y}_*` = 20 bei einem gegebenen Wert von "
+":math:`x_*` ist und :math:`c_t \\sqrt{\\mathcal{V}\\{y_\\text{new} - \\hat{y}_*\\}}` = 5, dann "
+"steht in Berichten und Dokumenten meist, die Vorhersage sei :math:`20 \\pm 5` gewesen. Richtiger "
+"drückt man es so aus: Die tatsächliche Beobachtung beim Wert :math:`x_*` liegt mit einer Konfidenz"
+" von 95 % in einem Bereich von 15 bis 25."
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "Implications of the prediction error of a new |y|"
+msgstr "Was der Vorhersagefehler eines neuen |y| bedeutet"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"Let's understand the interpretation of :math:`\\mathcal{V}\\{y_\\text{new} - \\hat{y}_*\\} = S_E^2"
+" \\left(1 + \\dfrac{1}{n} + \\dfrac{(x_* - \\overline{\\mathrm{x}})^2}{\\sum_j{\\left( x_j - "
+"\\overline{\\mathrm{x}} \\right)^2}}\\right)` as the variance of the prediction error, "
+":math:`y_\\text{new} - \\hat{y}_*`, at the given value of :math:`x_*`. Using the previous example "
+"where we calculated the least squares line, now:"
+msgstr ""
+"Sehen wir uns an, wie :math:`\\mathcal{V}\\{y_\\text{new} - \\hat{y}_*\\} = S_E^2 \\left(1 + "
+"\\dfrac{1}{n} + \\dfrac{(x_* - \\overline{\\mathrm{x}})^2}{\\sum_j{\\left( x_j - "
+"\\overline{\\mathrm{x}} \\right)^2}}\\right)` als Varianz des Vorhersagefehlers, "
+":math:`y_\\text{new} - \\hat{y}_*`, beim gegebenen Wert von :math:`x_*` zu interpretieren ist. Wir"
+" verwenden das vorige Beispiel, in dem wir die Kleinste-Quadrate-Gerade berechnet haben:"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"Now let's say our :math:`x_\\text{new}` happens to be :math:`\\overline{\\mathrm{x}}`, the center "
+"point of our data. Write down the upper and lower value of the prediction bounds for the "
+"corresponding :math:`\\hat{y}`, given that :math:`c_t = 2.26` at the 95% confidence level."
+msgstr ""
+"Angenommen, unser :math:`x_\\text{new}` ist gerade :math:`\\overline{\\mathrm{x}}`, der "
+"Mittelpunkt unserer Daten. Schreiben Sie den oberen und den unteren Wert der Vorhersagegrenzen für"
+" das zugehörige :math:`\\hat{y}` auf, wobei beim Konfidenzniveau von 95 % :math:`c_t = 2.26` gilt."
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"The LB = :math:`\\hat{y}_* - c_t \\sqrt{\\mathcal{V}\\{y_\\text{new} - \\hat{y}_*\\}} = 7.50 - "
+"2.26 \\times \\sqrt{(1.237)^2  \\left(1+\\dfrac{1}{11} + 0\\right)} = 7.50 - 2.26  \\times 1.292 ="
+" 7.50 - 2.92 = 4.58`"
+msgstr ""
+"Die untere Grenze (LB, englisch *lower bound*) = :math:`\\hat{y}_* - c_t "
+"\\sqrt{\\mathcal{V}\\{y_\\text{new} - \\hat{y}_*\\}} = 7.50 - 2.26 \\times \\sqrt{(1.237)^2  "
+"\\left(1+\\dfrac{1}{11} + 0\\right)} = 7.50 - 2.26  \\times 1.292 = 7.50 - 2.92 = 4.58`"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"The UB = :math:`\\hat{y}_* + c_t \\sqrt{\\mathcal{V}\\{y_\\text{new} - \\hat{y}_*\\}} = 7.50 + "
+"2.26 \\times \\sqrt{(1.237)^2  \\left(1+\\dfrac{1}{11} + 0\\right)} = 7.50 + 2.26 \\times 1.292 = "
+"7.50 + 2.92 = 10.42`"
+msgstr ""
+"Die obere Grenze (UB, englisch *upper bound*) = :math:`\\hat{y}_* + c_t "
+"\\sqrt{\\mathcal{V}\\{y_\\text{new} - \\hat{y}_*\\}} = 7.50 + 2.26 \\times \\sqrt{(1.237)^2  "
+"\\left(1+\\dfrac{1}{11} + 0\\right)} = 7.50 + 2.26 \\times 1.292 = 7.50 + 2.92 = 10.42`"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"Now move left and right, away from :math:`\\overline{\\mathrm{x}}`, and mark the prediction "
+"intervals. What general shape do they have?"
+msgstr ""
+"Gehen Sie nun von :math:`\\overline{\\mathrm{x}}` aus nach links und rechts und zeichnen Sie die "
+"Vorhersageintervalle ein. Welche allgemeine Form haben sie?"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"The prediction bounds are curved: the term :math:`(x_* - \\overline{\\mathrm{x}})^2` under the "
+"square root is smallest at the center of the model and grows as :math:`x_*` moves away from "
+":math:`\\overline{\\mathrm{x}}` in either direction. The narrowest prediction interval therefore "
+"occurs at the center of the model, and the interval widens progressively as one moves away from "
+"the model center. This is illustrated in the figure and makes intuitive sense as well."
+msgstr ""
+"Die Vorhersagegrenzen sind gekrümmt: Der Term :math:`(x_* - \\overline{\\mathrm{x}})^2` unter der "
+"Quadratwurzel ist in der Mitte des Modells am kleinsten und wächst, wenn sich :math:`x_*` in einer"
+" der beiden Richtungen von :math:`\\overline{\\mathrm{x}}` entfernt. Das schmalste "
+"Vorhersageintervall liegt deshalb in der Mitte des Modells, und das Intervall wird immer breiter, "
+"je weiter man sich von der Modellmitte entfernt. Die Abbildung veranschaulicht dies, und es ist "
+"auch intuitiv einleuchtend."
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"The variance is :math:`S_E^2` times the sum of three terms, and only the last one depends on "
+":math:`x_*`:"
+msgstr ""
+"Die Varianz ist :math:`S_E^2` mal der Summe von drei Termen, und nur der letzte hängt von "
+":math:`x_*` ab:"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "the 1 is the error of the new observation itself;"
+msgstr "die 1 ist der Fehler der neuen Beobachtung selbst;"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ":math:`1/n` is the uncertainty in the level of the line;"
+msgstr ":math:`1/n` ist die Unsicherheit in der Höhe der Geraden;"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+":math:`(x_* - \\overline{\\mathrm{x}})^2 / \\sum_j{(x_j - \\overline{\\mathrm{x}})^2}` is the "
+"uncertainty in the slope of the line. It is zero at the center of the model, and grows with the "
+"square of the distance from it."
+msgstr ""
+":math:`(x_* - \\overline{\\mathrm{x}})^2 / \\sum_j{(x_j - \\overline{\\mathrm{x}})^2}` ist die "
+"Unsicherheit in der Steigung der Geraden. Sie ist in der Mitte des Modells null und wächst mit dem"
+" Quadrat des Abstands davon."
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"The :ref:`naive interval <LS_naive_prediction_interval>`, :math:`\\hat{y}_* \\pm 2 S_E`, has the "
+"first term only. Its width is a constant, here :math:`\\pm 2 \\times 1.237 = \\pm 2.47`: it does "
+"not show that a prediction far from the center is more uncertain than one at the center."
+msgstr ""
+"Das :ref:`naive Intervall <LS_naive_prediction_interval>`, :math:`\\hat{y}_* \\pm 2 S_E`, enthält "
+"nur den ersten Term. Seine Breite ist konstant, hier :math:`\\pm 2 \\times 1.237 = \\pm 2.47`: Es "
+"zeigt nicht, dass eine Vorhersage weit von der Mitte unsicherer ist als eine in der Mitte."
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"Left: 11 points with the least squares line and two intervals around it. The true prediction "
+"interval is narrowest at the mean of x, where it is plus and minus 2.92, and wider on both sides: "
+"plus and minus 3.62 at x = 17. The naive interval is plus and minus 2.47 at both places. Right: "
+"the three terms of the variance as bars. At the mean of x they are 1, 0.091 and 0, and at x = 17 "
+"they are 1, 0.091 and 0.582."
+msgstr ""
+"Links: 11 Punkte mit der Kleinste-Quadrate-Geraden und zwei Intervallen darum. Das wahre "
+"Vorhersageintervall ist beim Mittelwert von x am schmalsten, dort beträgt es plus und minus 2,92, "
+"und auf beiden Seiten breiter: plus und minus 3,62 bei x = 17. Das naive Intervall beträgt an "
+"beiden Stellen plus und minus 2,47. Rechts: die drei Terme der Varianz als Balken. Beim Mittelwert"
+" von x sind sie 1, 0,091 und 0, und bei x = 17 sind sie 1, 0,091 und 0,582."
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"The true prediction interval gets wider away from the mean of x, because the third term grows. The"
+" naive interval has the first term only, so its width is the same at every x."
+msgstr ""
+"Das wahre Vorhersageintervall wird mit dem Abstand vom Mittelwert von x breiter, weil der dritte "
+"Term wächst. Das naive Intervall enthält nur den ersten Term, deshalb ist seine Breite bei jedem x"
+" gleich."
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "Interpretation of software output"
+msgstr "Die Softwareausgabe interpretieren"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"To complete this section we show how to interpret the output from computer software packages. Most"
+" packages have very standardized output, and you should make sure that whatever package you use, "
+"that you can interpret the estimates of the parameters, their confidence intervals and get a "
+"feeling for the model's performance."
+msgstr ""
+"Zum Abschluss dieses Abschnitts zeigen wir, wie die Ausgabe von Softwarepaketen zu interpretieren "
+"ist. Die meisten Pakete haben eine stark standardisierte Ausgabe. Vergewissern Sie sich, dass Sie "
+"bei dem Paket, das Sie verwenden, die Schätzungen der Parameter und ihre Konfidenzintervalle "
+"interpretieren und die Güte des Modells einschätzen können."
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"The following code fits the :ref:`example <LS-class-example>` we have been using in this section "
+"with the ``OLS`` class of ``process_improve``, and prints the summary of the model. The "
+"``statsmodels`` version follows below."
+msgstr ""
+"Der folgende Code passt das :ref:`Beispiel <LS-class-example>`, das wir in diesem Abschnitt "
+"verwenden, mit der Klasse ``OLS`` aus ``process_improve`` an und gibt die Zusammenfassung des "
+"Modells aus. Die Version mit ``statsmodels`` folgt weiter unten."
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"Make sure you can calculate the following values using the equations developed so far, based on "
+"the above software output:"
+msgstr ""
+"Vergewissern Sie sich, dass Sie die folgenden Werte mit den bisher hergeleiteten Gleichungen und "
+"anhand der obigen Softwareausgabe berechnen können:"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "The intercept term |b0| = 3.00009."
+msgstr "Der Achsenabschnitt |b0| = 3,00009."
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "The slope term |b1| = 0.50009."
+msgstr "Die Steigung |b1| = 0,50009."
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"The standard error of the model, :math:`S_E` = 1.237, using :math:`n-k = 11 - 2 = 9` degrees of "
+"freedom."
+msgstr ""
+"Der Standardfehler des Modells, :math:`S_E` = 1,237, mit :math:`n-k = 11 - 2 = 9` Freiheitsgraden."
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"Using the standard error, calculate the standard error for the intercept = :math:`S_E(b_0) = "
+"1.12475`."
+msgstr ""
+"Berechnen Sie mit dem Standardfehler des Modells den Standardfehler des Achsenabschnitts = "
+":math:`S_E(b_0) = 1.12475`."
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"Using the standard error, calculate the standard error for the slope = :math:`S_E(b_1) = 0.11791`."
+msgstr ""
+"Berechnen Sie mit dem Standardfehler des Modells den Standardfehler der Steigung = :math:`S_E(b_1)"
+" = 0.11791`."
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"The :math:`z`-value for the |b0| term is 2.66735 (the printout calls this the ``t value``, but in "
+"our notes we have called this :math:`z = \\dfrac{b_0 - \\beta_0}{S_E(b_0)}`, evaluated here for "
+"the hypothesis :math:`\\beta_0 = 0`, so it is :math:`b_0 / S_E(b_0)`. It follows the "
+":math:`t`-distribution with :math:`n-k = 9` degrees of freedom, and is compared with the critical "
+"value :math:`c_t` of that distribution)."
+msgstr ""
+"Der :math:`z`-Wert für den Term |b0| ist 2,66735 (in der Ausgabe heißt er ``t value``, in diesem "
+"Text haben wir ihn aber :math:`z = \\dfrac{b_0 - \\beta_0}{S_E(b_0)}` genannt; hier wird er für "
+"die Hypothese :math:`\\beta_0 = 0` berechnet und ist deshalb :math:`b_0 / S_E(b_0)`. Er folgt der "
+":math:`t`-Verteilung mit :math:`n-k = 9` Freiheitsgraden und wird mit dem kritischen Wert "
+":math:`c_t` dieser Verteilung verglichen)."
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "The :math:`z`-value for the |b1| term is 4.24146 (see the above comment again)."
+msgstr "Der :math:`z`-Wert für den Term |b1| ist 4,24146 (siehe wieder die vorige Bemerkung)."
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"The two probability values, ``Pr(>|t|)``, for |b0| and |b1| should be familiar to you; each is the"
+" probability of observing a :math:`z`-value (called ``t value`` in the output above) at least as "
+"far from zero as the one calculated, *if the true coefficient were zero*. A small number is "
+"evidence the coefficient differs from zero; equivalently, the confidence interval for that "
+"coefficient does not contain zero."
+msgstr ""
+"Die beiden Wahrscheinlichkeitswerte, ``Pr(>|t|)``, für |b0| und |b1| sollten Ihnen vertraut sein; "
+"jeder ist die Wahrscheinlichkeit, einen :math:`z`-Wert (in der obigen Ausgabe ``t value`` genannt)"
+" zu beobachten, der mindestens so weit von null entfernt ist wie der berechnete, *wenn der wahre "
+"Koeffizient null wäre*. Eine kleine Zahl spricht dafür, dass sich der Koeffizient von null "
+"unterscheidet; gleichbedeutend damit ist, dass das Konfidenzintervall für diesen Koeffizienten die"
+" Null nicht enthält."
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"You can construct the confidence interval for :math:`\\beta_0` or :math:`\\beta_1` from the "
+"estimate, its reported standard error and the critical value :math:`c_t` of the "
+":math:`t`-distribution. For example, if you want 99% confidence limits, then look up the 99% "
+"values for the :math:`t`-distribution using :math:`n-k` degrees of freedom, in this case it would "
+"be ``scipy.stats.t.ppf((1-0.99)/2, df=9)``, which is :math:`\\pm 3.25`. So the 99% confidence "
+"limits for the slope coefficient would be :math:`[0.5 - 3.25 \\times 0.1179; 0.5 + 3.25 \\times "
+"0.1179] = [0.12; 0.88]`."
+msgstr ""
+"Das Konfidenzintervall für :math:`\\beta_0` oder :math:`\\beta_1` können Sie aus der Schätzung, "
+"ihrem ausgegebenen Standardfehler und dem kritischen Wert :math:`c_t` der :math:`t`-Verteilung "
+"aufstellen. Wenn Sie zum Beispiel 99-%-Konfidenzgrenzen möchten, schlagen Sie die 99-%-Werte der "
+":math:`t`-Verteilung mit :math:`n-k` Freiheitsgraden nach; in diesem Fall ist das "
+"``scipy.stats.t.ppf((1-0.99)/2, df=9)``, also :math:`\\pm 3.25`. Die 99-%-Konfidenzgrenzen für die"
+" Steigung wären dann :math:`[0.5 - 3.25 \\times 0.1179; 0.5 + 3.25 \\times 0.1179] = [0.12; "
+"0.88]`."
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "The :math:`R^2 = 0.6665` value."
+msgstr "Der Wert :math:`R^2 = 0.6665`."
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"The line ``F-statistic: 17.99 on 1 and 9 DF`` is the ratio of mean squares from the :ref:`ANOVA "
+"table <LS-ANOVA-table>`: :math:`F_0 = \\dfrac{\\text{RegSS}/(k-1)}{\\text{RSS}/(n-k)}` on "
+":math:`k-1 = 1` and :math:`n-k = 9` degrees of freedom, with its p-value alongside. That p-value "
+"tests the hypothesis that all the slope coefficients are zero. With one :math:`x`-variable this is"
+" the same test as the one on |b1|: :math:`F_0 = 4.24146^2 = 17.99`, with the same p-value of "
+"0.00217."
+msgstr ""
+"Die Zeile ``F-statistic: 17.99 on 1 and 9 DF`` ist das Verhältnis der mittleren Quadrate aus der "
+":ref:`ANOVA-Tabelle <LS-ANOVA-table>`: :math:`F_0 = "
+"\\dfrac{\\text{RegSS}/(k-1)}{\\text{RSS}/(n-k)}` mit :math:`k-1 = 1` und :math:`n-k = 9` "
+"Freiheitsgraden, daneben steht der p-Wert. Dieser p-Wert prüft die Hypothese, dass alle "
+"Steigungskoeffizienten null sind. Bei einer einzigen :math:`x`-Variable ist das derselbe Test wie "
+"der für |b1|: :math:`F_0 = 4.24146^2 = 17.99`, mit demselben p-Wert von 0,00217."
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"Be able to calculate the residuals: :math:`e_i = y_i - \\hat{y}_i = y_i - b_0 - b_1 x_i`. We "
+"expect the median of the residuals to be around 0, and the rest of the summary of the residuals "
+"gives a feeling for how far the residuals range about zero."
+msgstr ""
+"Sie sollten die Residuen berechnen können: :math:`e_i = y_i - \\hat{y}_i = y_i - b_0 - b_1 x_i`. "
+"Wir erwarten, dass der Median der Residuen bei etwa 0 liegt; die übrigen Angaben in der "
+"Zusammenfassung der Residuen vermitteln einen Eindruck davon, wie weit die Residuen um null "
+"streuen."
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "Using ``statsmodels``, you can run the following code:"
+msgstr "Mit ``statsmodels`` können Sie den folgenden Code ausführen:"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "which produces the following output:"
+msgstr "der die folgende Ausgabe erzeugt:"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "As for the first output, we can see at a glance:"
+msgstr "Wie bei der ersten Ausgabe sehen wir auf einen Blick:"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "The intercept term |b0| = 3.0001."
+msgstr "Der Achsenabschnitt |b0| = 3,0001."
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "The slope term |b1| = 0.5001."
+msgstr "Die Steigung |b1| = 0,5001."
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"The standard error of the model, :math:`S_E` = 1.237, using :math:`n-k = 11 - 2 = 9` degrees of "
+"freedom. The summary output table does not show the standard error, but you can get it from "
+"``np.sqrt(results.scale)``, where ``results`` is the Python object from fitting the linear model."
+msgstr ""
+"Der Standardfehler des Modells, :math:`S_E` = 1,237, mit :math:`n-k = 11 - 2 = 9` Freiheitsgraden."
+" Die Ausgabetabelle zeigt den Standardfehler nicht, Sie erhalten ihn aber mit "
+"``np.sqrt(results.scale)``, wobei ``results`` das Python-Objekt aus der Anpassung des linearen "
+"Modells ist."
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"Using the standard error, calculate the standard error for the intercept = :math:`S_E(b_0) = "
+"1.1247`, which is reported directly in the table."
+msgstr ""
+"Berechnen Sie mit dem Standardfehler des Modells den Standardfehler des Achsenabschnitts = "
+":math:`S_E(b_0) = 1.1247`, der direkt in der Tabelle steht."
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"Using the standard error, calculate the standard error for the slope = :math:`S_E(b_1) = 0.1179`, "
+"which is reported directly in the table."
+msgstr ""
+"Berechnen Sie mit dem Standardfehler des Modells den Standardfehler der Steigung = :math:`S_E(b_1)"
+" = 0.1179`, der direkt in der Tabelle steht."
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"The :math:`z`-value for the |b0| term is 2.667 (``statsmodels`` calls this ``t`` in the printout, "
+"but in our notes we have called this :math:`z = \\dfrac{b_0 - \\beta_0}{S_E(b_0)}`, evaluated here"
+" for the hypothesis :math:`\\beta_0 = 0`, so it is :math:`b_0 / S_E(b_0)`. It follows the "
+":math:`t`-distribution with :math:`n-k = 9` degrees of freedom, and is compared with the critical "
+"value :math:`c_t` of that distribution)."
+msgstr ""
+"Der :math:`z`-Wert für den Term |b0| ist 2,667 (``statsmodels`` nennt ihn in der Ausgabe ``t``, in"
+" diesem Text haben wir ihn aber :math:`z = \\dfrac{b_0 - \\beta_0}{S_E(b_0)}` genannt; hier wird "
+"er für die Hypothese :math:`\\beta_0 = 0` berechnet und ist deshalb :math:`b_0 / S_E(b_0)`. Er "
+"folgt der :math:`t`-Verteilung mit :math:`n-k = 9` Freiheitsgraden und wird mit dem kritischen "
+"Wert :math:`c_t` dieser Verteilung verglichen)."
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "The :math:`z`-value for the |b1| term is 4.241 (see the above comment again)."
+msgstr "Der :math:`z`-Wert für den Term |b1| ist 4,241 (siehe wieder die vorige Bemerkung)."
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"The two probability values, ``P>|t|``, for |b0| and |b1| should be familiar to you; each is the "
+"probability of observing a :math:`z`-value (called ``t`` in the output above) at least as far from"
+" zero as the one calculated, *if the true coefficient were zero*. A small number is evidence the "
+"coefficient differs from zero; equivalently, the confidence interval for that coefficient does not"
+" contain zero."
+msgstr ""
+"Die beiden Wahrscheinlichkeitswerte, ``P>|t|``, für |b0| und |b1| sollten Ihnen vertraut sein; "
+"jeder ist die Wahrscheinlichkeit, einen :math:`z`-Wert (in der obigen Ausgabe ``t`` genannt) zu "
+"beobachten, der mindestens so weit von null entfernt ist wie der berechnete, *wenn der wahre "
+"Koeffizient null wäre*. Eine kleine Zahl spricht dafür, dass sich der Koeffizient von null "
+"unterscheidet; gleichbedeutend damit ist, dass das Konfidenzintervall für diesen Koeffizienten die"
+" Null nicht enthält."
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"You can construct the confidence interval for :math:`\\beta_0` or :math:`\\beta_1` from the "
+"estimate, its reported standard error and the critical value :math:`c_t` of the "
+":math:`t`-distribution. For example, if you want 99% confidence limits, then look up the 99% "
+"values for the :math:`t`-distribution using :math:`n-k` degrees of freedom, in this case it would "
+"be ``from scipy.stats import t; t.ppf(1-(1-0.99)/2, df=9)``, which is :math:`\\pm 3.25`. So the "
+"99% confidence limits for the slope coefficient would be :math:`[0.5 - 3.25 \\times 0.1179; 0.5 + "
+"3.25 \\times 0.1179] = [0.117; 0.883]`. However, the table output gives you the 95% confidence "
+"interval. Under the column ``0.025`` and ``0.975`` (leaving 2.5% in the lower and upper tail "
+"respectively). For the slope coefficient, for example, this interval is [0.233; 0.767]. If you "
+"desire, for example, the 99% confidence interval, you can adjust the code: "
+"``print(results.summary(alpha=1-0.99))``"
+msgstr ""
+"Das Konfidenzintervall für :math:`\\beta_0` oder :math:`\\beta_1` können Sie aus der Schätzung, "
+"ihrem ausgegebenen Standardfehler und dem kritischen Wert :math:`c_t` der :math:`t`-Verteilung "
+"aufstellen. Wenn Sie zum Beispiel 99-%-Konfidenzgrenzen möchten, schlagen Sie die 99-%-Werte der "
+":math:`t`-Verteilung mit :math:`n-k` Freiheitsgraden nach; in diesem Fall ist das ``from "
+"scipy.stats import t; t.ppf(1-(1-0.99)/2, df=9)``, also :math:`\\pm 3.25`. Die "
+"99-%-Konfidenzgrenzen für die Steigung wären dann :math:`[0.5 - 3.25 \\times 0.1179; 0.5 + 3.25 "
+"\\times 0.1179] = [0.117; 0.883]`. Die Ausgabetabelle zeigt jedoch das 95-%-Konfidenzintervall, in"
+" den Spalten ``0.025`` und ``0.975`` (es bleiben also jeweils 2,5 % im unteren und im oberen "
+"Ausläufer der Verteilung). Für die Steigung ist dieses Intervall zum Beispiel [0,233; 0,767]. Wenn"
+" Sie zum Beispiel das 99-%-Konfidenzintervall möchten, können Sie den Code anpassen: "
+"``print(results.summary(alpha=1-0.99))``"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "The :math:`R^2 = 0.667` value."
+msgstr "Der Wert :math:`R^2 = 0.667`."
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "Be able to calculate the residuals: :math:`e_i = y_i - \\hat{y}_i = y_i - b_0 - b_1 x_i`."
+msgstr ""
+"Sie sollten die Residuen berechnen können: :math:`e_i = y_i - \\hat{y}_i = y_i - b_0 - b_1 x_i`."
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "Visualizing the fit"
+msgstr "Die Anpassung visualisieren"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"Returning to the larger distillation example from the :ref:`prior section "
+"<LS_single_x_sklearn_distillation>`, the seaborn library has a useful function, ``regplot``, that "
+"draws the scatter plot of the raw data, overlays the least squares line, and shades the confidence"
+" interval for the regression line in a single call. Note which band this is: it is the interval "
+"for the *average* predicted |y| at each |x|, and it is narrower than the :ref:`prediction interval"
+" <LS-prediction-interval>` for a single new observation, which carries the extra :math:`S_E^2` "
+"term. Software packages differ in which of the two they shade by default, so it is worth checking."
+msgstr ""
+"Zurück zum größeren Destillationsbeispiel aus dem :ref:`vorigen Abschnitt "
+"<LS_single_x_sklearn_distillation>`: Die Bibliothek seaborn hat eine nützliche Funktion, "
+"``regplot``, die in einem einzigen Aufruf das Streudiagramm der Rohdaten zeichnet, die Kleinste-"
+"Quadrate-Gerade darüberlegt und das Konfidenzintervall der Regressionsgeraden schattiert. Beachten"
+" Sie, welches Band das ist: Es ist das Intervall für den *Mittelwert* des vorhergesagten |y| bei "
+"jedem |x|, und es ist schmaler als das :ref:`Vorhersageintervall <LS-prediction-interval>` für "
+"eine einzelne neue Beobachtung, das zusätzlich den Term :math:`S_E^2` enthält. Softwarepakete "
+"unterscheiden sich darin, welches der beiden sie standardmäßig schattieren; es lohnt sich also, "
+"das zu prüfen."
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"A common upgrade is the ``jointplot``, which adds a histogram (or kernel density estimate) of each"
+" variable to the margins of the plot:"
+msgstr ""
+"Eine häufige Erweiterung ist der ``jointplot``, der an den Rändern des Diagramms für jede Variable"
+" ein Histogramm (oder eine Kerndichteschätzung) hinzufügt:"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "Residuals, standard error and :math:`R^2` for the model"
+msgstr "Residuen, Standardfehler und :math:`R^2` des Modells"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"Once the ``OLS`` model object has been fitted, the residuals on the building data are obtained by "
+"subtracting the predictions from the observed values. Two simple summaries of the residuals are "
+"useful: their average absolute size, and their standard deviation. Both are \"smaller is better\","
+" and the standard deviation is the model's standard error :math:`S_E`."
+msgstr ""
+"Sobald das ``OLS``-Modellobjekt angepasst ist, erhält man die Residuen auf den "
+"Modellbildungsdaten, indem man die Vorhersagen von den beobachteten Werten abzieht. Zwei einfache "
+"Zusammenfassungen der Residuen sind nützlich: ihr mittlerer Absolutbetrag und ihre "
+"Standardabweichung. Bei beiden gilt \"kleiner ist besser\", und die Standardabweichung ist der "
+"Standardfehler des Modells, :math:`S_E`."
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"We continue with the model fitted in the :ref:`prior section <LS_single_x_sklearn_distillation>`:"
+msgstr ""
+"Wir machen mit dem Modell weiter, das im :ref:`vorigen Abschnitt "
+"<LS_single_x_sklearn_distillation>` angepasst wurde:"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"The :math:`R^2` value can be read off directly from the model object, using its ``.score(...)`` "
+"method:"
+msgstr ""
+"Der :math:`R^2`-Wert lässt sich mit der Methode ``.score(...)`` direkt aus dem Modellobjekt "
+"ablesen:"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"As set out in the :ref:`subsection on matching the metric to the purpose "
+"<LS_metric_matched_to_purpose>`, a high :math:`R^2` value is not a measure of prediction accuracy:"
+" it reports how strongly :math:`x` and :math:`y` are linearly associated. Here the model returns "
+":math:`R^2 = 0.781` on the building data, with :math:`S_E = 2.94` kPa against a spread of "
+":math:`s_y = 6.25` kPa in the vapour pressure column. The prediction quality on **new** data is a "
+"more demanding test, and that is what we turn to in the :ref:`next section "
+"<LS_test_set_predictions_with_sklearn>`."
+msgstr ""
+"Wie im :ref:`Unterabschnitt über die zum Zweck passende Kennzahl <LS_metric_matched_to_purpose>` "
+"dargelegt, ist ein hoher :math:`R^2`-Wert kein Maß für die Vorhersagegenauigkeit: Er gibt an, wie "
+"stark :math:`x` und :math:`y` linear zusammenhängen. Hier ergibt das Modell auf den "
+"Modellbildungsdaten :math:`R^2 = 0.781`, mit :math:`S_E = 2.94` kPa gegenüber einer Streuung von "
+":math:`s_y = 6.25` kPa in der Spalte des Dampfdrucks. Die Vorhersagequalität bei **neuen** Daten "
+"ist eine strengere Prüfung, und ihr wenden wir uns im :ref:`nächsten Abschnitt "
+"<LS_test_set_predictions_with_sklearn>` zu."

@@ -124,6 +124,8 @@ html:
 	# sit in the same folder, and the canonical link still names /pid/contents.
 	# The copy is made after Pagefind, so search does not index the page twice.
 	cp $(BUILDDIR)/html/contents $(BUILDDIR)/html/index.html
+	# The same for each language that has a contents page, for /pid/es/ and so on.
+	for page in $(BUILDDIR)/html/*/contents; do [ ! -f "$$page" ] || cp "$$page" "$${page%contents}index.html"; done
 	@echo
 	@echo "Build finished. The HTML pages are in $(BUILDDIR)/html."
 

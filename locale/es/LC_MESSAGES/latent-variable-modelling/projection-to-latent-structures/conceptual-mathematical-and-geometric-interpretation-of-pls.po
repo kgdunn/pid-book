@@ -1,0 +1,314 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: latent-variable-modelling/projection-to-latent-structures/conceptual-mathematical-and-geometric-interpretation-of-pls.rst
+msgid "A conceptual explanation of PLS"
+msgstr "Explicación conceptual de PLS"
+
+#: latent-variable-modelling/projection-to-latent-structures/conceptual-mathematical-and-geometric-interpretation-of-pls.rst
+msgid ""
+"Now that you are comfortable with the concept of a latent variable using PCA and PCR, you can "
+"interpret PLS as a latent variable model, but one that has a different objective function. In PCA "
+"the objective function was to calculate each latent variable so that it best explains the "
+"available variance in :math:`\\mathbf{X}_a`, where the subscript :math:`a` refers to the matrix "
+":math:`\\mathbf{X}` *before* extracting the :math:`a^\\text{th}` component."
+msgstr ""
+"Ahora que ya conoce el concepto de variable latente a partir del PCA y la PCR, puede interpretar "
+"PLS como un modelo de variables latentes, pero con una función objetivo distinta. En el PCA, la "
+"función objetivo consistía en calcular cada variable latente de modo que explicara lo mejor "
+"posible la varianza disponible en :math:`\\mathbf{X}_a`, donde el subíndice :math:`a` se refiere a"
+" la matriz :math:`\\mathbf{X}` *antes* de extraer el componente :math:`a^\\text{th}`."
+
+#: latent-variable-modelling/projection-to-latent-structures/conceptual-mathematical-and-geometric-interpretation-of-pls.rst
+msgid ""
+"In PLS, we also find these latent variables, but we find them so they explain "
+":math:`\\mathbf{X}_a` well and explain :math:`\\mathbf{Y}_a` well, and so that these latent "
+"variables have a strong relationship between :math:`\\mathbf{X}_a` and :math:`\\mathbf{Y}_a`."
+msgstr ""
+"En PLS también buscamos estas variables latentes, pero de modo que expliquen bien "
+":math:`\\mathbf{X}_a` y expliquen bien :math:`\\mathbf{Y}_a`, y que establezcan una relación "
+"fuerte entre :math:`\\mathbf{X}_a` e :math:`\\mathbf{Y}_a`."
+
+#: latent-variable-modelling/projection-to-latent-structures/conceptual-mathematical-and-geometric-interpretation-of-pls.rst
+msgid "In other words, each PLS component is a trade-off among three objectives:"
+msgstr "En otras palabras, cada componente de PLS es un compromiso entre tres objetivos:"
+
+#: latent-variable-modelling/projection-to-latent-structures/conceptual-mathematical-and-geometric-interpretation-of-pls.rst
+msgid "A good explanation of the |X|-space."
+msgstr "Una buena explicación del espacio |X|."
+
+#: latent-variable-modelling/projection-to-latent-structures/conceptual-mathematical-and-geometric-interpretation-of-pls.rst
+msgid "A good explanation of the |Y|-space."
+msgstr "Una buena explicación del espacio |Y|."
+
+#: latent-variable-modelling/projection-to-latent-structures/conceptual-mathematical-and-geometric-interpretation-of-pls.rst
+msgid "A strong relationship between the |X|- and |Y|-space."
+msgstr "Una relación fuerte entre el espacio |X| y el espacio |Y|."
+
+#: latent-variable-modelling/projection-to-latent-structures/conceptual-mathematical-and-geometric-interpretation-of-pls.rst
+msgid ""
+"None of the three is maximized on its own; the next section shows that it is their product which "
+"is maximized."
+msgstr ""
+"Ninguno de los tres se maximiza por sí solo; la sección siguiente muestra que lo que se maximiza "
+"es su producto."
+
+#: latent-variable-modelling/projection-to-latent-structures/conceptual-mathematical-and-geometric-interpretation-of-pls.rst
+msgid "A mathematical/statistical interpretation of PLS"
+msgstr "Interpretación matemática y estadística de PLS"
+
+#: latent-variable-modelling/projection-to-latent-structures/conceptual-mathematical-and-geometric-interpretation-of-pls.rst
+msgid ""
+"We will get back to the :ref:`mathematical details later on <LVM_PLS_calculation>`, but we will "
+"consider our conceptual explanation above in terms of mathematical symbols."
+msgstr ""
+"Más adelante volveremos a los :ref:`detalles matemáticos <LVM_PLS_calculation>`, pero ahora "
+"expresaremos la explicación conceptual anterior con símbolos matemáticos."
+
+#: latent-variable-modelling/projection-to-latent-structures/conceptual-mathematical-and-geometric-interpretation-of-pls.rst
+msgid ""
+"In PCA, the objective was to best explain :math:`\\mathbf{X}_a`. To do this we calculated scores, "
+"|T|, and loadings |P|, so that each component, :math:`\\mathbf{t}_a`, had the greatest variance, "
+"while keeping the loading direction, :math:`\\mathbf{p}_a`, constrained to a unit vector."
+msgstr ""
+"En el PCA, el objetivo era explicar lo mejor posible :math:`\\mathbf{X}_a`. Para ello calculamos "
+"puntuaciones (*scores*), |T|, y cargas (*loadings*), |P|, de modo que cada componente, "
+":math:`\\mathbf{t}_a`, tuviera la mayor varianza, con la restricción de que la dirección de las "
+"cargas, :math:`\\mathbf{p}_a`, fuera un vector unitario."
+
+#: latent-variable-modelling/projection-to-latent-structures/conceptual-mathematical-and-geometric-interpretation-of-pls.rst
+msgid ""
+"The above was shown to be a concise mathematical way to state that these scores and loadings best "
+"explain |X|; no other loading direction will have greater variance of :math:`\\mathbf{t}_a`. (The "
+"scores have mean of zero, so their variance is proportional to :math:`\\mathbf{t}'_a "
+"\\mathbf{t}_a`)."
+msgstr ""
+"Se mostró que lo anterior es una forma matemática concisa de decir que estas puntuaciones y cargas"
+" son las que mejor explican |X|; ninguna otra dirección de las cargas dará una varianza mayor de "
+":math:`\\mathbf{t}_a`. (Las puntuaciones tienen media cero, por lo que su varianza es proporcional"
+" a :math:`\\mathbf{t}'_a \\mathbf{t}_a`)."
+
+#: latent-variable-modelling/projection-to-latent-structures/conceptual-mathematical-and-geometric-interpretation-of-pls.rst
+msgid ""
+"For PCA, for the :math:`a^\\text{th}` component, we can calculate the scores as follows (we are "
+"projecting the values in :math:`\\mathbf{X}_a` onto the loading direction :math:`\\mathbf{p}_a`):"
+msgstr ""
+"En el PCA, para el componente :math:`a^\\text{th}`, podemos calcular las puntuaciones como sigue "
+"(proyectamos los valores de :math:`\\mathbf{X}_a` sobre la dirección de las cargas "
+":math:`\\mathbf{p}_a`):"
+
+#: latent-variable-modelling/projection-to-latent-structures/conceptual-mathematical-and-geometric-interpretation-of-pls.rst
+msgid ""
+"Now let's look at PLS. Earlier we said that PLS extracts a single set of scores, |T|, from |X| and"
+" |Y| simultaneously. That was a simplification.  PLS actually extracts two sets of scores, one set"
+" for |X| and another set for |Y|. We write these scores for each space as:"
+msgstr ""
+"Veamos ahora PLS. Antes dijimos que PLS extrae un solo conjunto de puntuaciones, |T|, de |X| e |Y|"
+" simultáneamente. Eso era una simplificación. En realidad, PLS extrae dos conjuntos de "
+"puntuaciones, uno para |X| y otro para |Y|. Escribimos las puntuaciones de cada espacio así:"
+
+#: latent-variable-modelling/projection-to-latent-structures/conceptual-mathematical-and-geometric-interpretation-of-pls.rst
+msgid ""
+"The objective of PLS is to extract these scores so that they have *maximal covariance*. Let's take"
+" a look at this. :ref:`Covariance was shown <LS_covariance>` to be:"
+msgstr ""
+"El objetivo de PLS es extraer estas puntuaciones de modo que tengan *covarianza máxima*. Veamos "
+"qué significa. :ref:`Ya se mostró que la covarianza <LS_covariance>` es:"
+
+#: latent-variable-modelling/projection-to-latent-structures/conceptual-mathematical-and-geometric-interpretation-of-pls.rst
+msgid ""
+"Using the fact that these scores have mean of zero, the covariance is proportional (with a "
+"constant scaling factor of :math:`1/(N-1)`) to :math:`\\mathbf{t}'_a \\mathbf{u}_a`. So in "
+"summary, each component in PLS is maximizing that covariance, or the dot product: "
+":math:`\\mathbf{t}'_a \\mathbf{u}_a`."
+msgstr ""
+"Como estas puntuaciones tienen media cero, la covarianza es proporcional (con un factor de escala "
+"constante de :math:`1/(N-1)`) a :math:`\\mathbf{t}'_a \\mathbf{u}_a`. En resumen, cada componente "
+"de PLS maximiza esa covarianza, es decir, el producto escalar: :math:`\\mathbf{t}'_a "
+"\\mathbf{u}_a`."
+
+#: latent-variable-modelling/projection-to-latent-structures/conceptual-mathematical-and-geometric-interpretation-of-pls.rst
+msgid ""
+"Now covariance is a hard number to interpret; a large covariance can come from a strong "
+"relationship, or *correlation*, between two vectors, or from large variances in either of them. So"
+" it is actually more informative to rewrite covariance in terms of :ref:`correlations "
+"<LS_correlation>` and variances:"
+msgstr ""
+"La covarianza es un número difícil de interpretar; una covarianza grande puede deberse a una "
+"relación fuerte, o *correlación*, entre dos vectores, o a una varianza grande en cualquiera de "
+"ellos. Por eso es más informativo reescribir la covarianza en términos de :ref:`correlaciones "
+"<LS_correlation>` y varianzas:"
+
+#: latent-variable-modelling/projection-to-latent-structures/conceptual-mathematical-and-geometric-interpretation-of-pls.rst
+msgid ""
+"As this shows then, maximizing the covariance between :math:`\\mathbf{t}_a` and "
+":math:`\\mathbf{u}_a` is maximizing the product of the 3 objectives mentioned earlier:"
+msgstr ""
+"Como se ve, maximizar la covarianza entre :math:`\\mathbf{t}_a` y :math:`\\mathbf{u}_a` es "
+"maximizar el producto de los 3 objetivos mencionados antes:"
+
+#: latent-variable-modelling/projection-to-latent-structures/conceptual-mathematical-and-geometric-interpretation-of-pls.rst
+msgid "The explanation of the |X|-space: given by :math:`\\sqrt{\\mathbf{t}'_a \\mathbf{t}_a}`"
+msgstr "La explicación del espacio |X|: dada por :math:`\\sqrt{\\mathbf{t}'_a \\mathbf{t}_a}`"
+
+#: latent-variable-modelling/projection-to-latent-structures/conceptual-mathematical-and-geometric-interpretation-of-pls.rst
+msgid "The explanation of the |Y|-space: given by :math:`\\sqrt{\\mathbf{u}'_a \\mathbf{u}_a}`"
+msgstr "La explicación del espacio |Y|: dada por :math:`\\sqrt{\\mathbf{u}'_a \\mathbf{u}_a}`"
+
+#: latent-variable-modelling/projection-to-latent-structures/conceptual-mathematical-and-geometric-interpretation-of-pls.rst
+msgid ""
+"The relationship between the |X|- and |Y|-space: given by "
+":math:`\\text{correlation}\\left(\\mathbf{t}_a, \\mathbf{u}_a\\right)`"
+msgstr ""
+"La relación entre el espacio |X| y el espacio |Y|: dada por "
+":math:`\\text{correlation}\\left(\\mathbf{t}_a, \\mathbf{u}_a\\right)`"
+
+#: latent-variable-modelling/projection-to-latent-structures/conceptual-mathematical-and-geometric-interpretation-of-pls.rst
+msgid ""
+"Maximizing a product does not maximize each of its factors. A PLS component gives up some of the "
+"variance it could explain in |X| (the PCA direction explains more), and some of the correlation it"
+" could have with |Y|, to make the product of the three as large as possible."
+msgstr ""
+"Maximizar un producto no maximiza cada uno de sus factores. Un componente de PLS renuncia a una "
+"parte de la varianza que podría explicar en |X| (la dirección del PCA explica más), y a una parte "
+"de la correlación que podría tener con |Y|, para que el producto de los tres sea lo mayor posible."
+
+#: latent-variable-modelling/projection-to-latent-structures/conceptual-mathematical-and-geometric-interpretation-of-pls.rst
+msgid ""
+"These scores, :math:`\\mathbf{t}_a` and :math:`\\mathbf{u}_a`, are found subject to the "
+"constraints that :math:`\\mathbf{\\mathbf{w}'_a \\mathbf{w}_a} = 1.0` and "
+":math:`\\mathbf{\\mathbf{c}'_a \\mathbf{c}_a} = 1.0`. This is similar to PCA, where the loadings "
+":math:`\\mathbf{p}_a` were constrained to unit length. In this statement of the objective we "
+"constrain the weights for |X|, called :math:`\\mathbf{w}_a`, and the loadings for |Y|, called "
+":math:`\\mathbf{c}_a`, to unit length. The :ref:`NIPALS algorithm <LVM_PLS_calculation>` finds the"
+" same directions, but keeps only :math:`\\mathbf{w}_a` at unit length: it leaves "
+":math:`\\mathbf{c}_a` as the regression slopes of :math:`\\mathbf{Y}_a` on :math:`\\mathbf{t}_a`, "
+"so the :math:`\\mathbf{c}_a` and :math:`\\mathbf{u}_a` it reports differ from the unit-length "
+"versions by a scale factor."
+msgstr ""
+"Estas puntuaciones, :math:`\\mathbf{t}_a` y :math:`\\mathbf{u}_a`, se obtienen con las "
+"restricciones :math:`\\mathbf{\\mathbf{w}'_a \\mathbf{w}_a} = 1.0` y "
+":math:`\\mathbf{\\mathbf{c}'_a \\mathbf{c}_a} = 1.0`. Esto es similar al PCA, donde las cargas "
+":math:`\\mathbf{p}_a` estaban restringidas a longitud unitaria. En esta formulación del objetivo "
+"restringimos a longitud unitaria los pesos de |X|, llamados :math:`\\mathbf{w}_a`, y las cargas de"
+" |Y|, llamadas :math:`\\mathbf{c}_a`. El :ref:`algoritmo NIPALS <LVM_PLS_calculation>` encuentra "
+"las mismas direcciones, pero solo mantiene :math:`\\mathbf{w}_a` con longitud unitaria: deja "
+":math:`\\mathbf{c}_a` como las pendientes de la regresión de :math:`\\mathbf{Y}_a` sobre "
+":math:`\\mathbf{t}_a`, así que los valores de :math:`\\mathbf{c}_a` y :math:`\\mathbf{u}_a` que "
+"entrega difieren de las versiones de longitud unitaria en un factor de escala."
+
+#: latent-variable-modelling/projection-to-latent-structures/conceptual-mathematical-and-geometric-interpretation-of-pls.rst
+msgid ""
+"The above is the criterion that each component of the NIPALS algorithm satisfies, on the deflated "
+"matrices :math:`\\mathbf{X}_a` and :math:`\\mathbf{Y}_a`. A closely related variant, `known as "
+"SIMPLS <https://literature.learnche.org/item/79/simpls-an-alternative-approach-to-partial-least-"
+"squares-regression>`_, maximizes the same covariance without deflating |X| and |Y|, with the "
+"scores constrained to be orthogonal; the two give the same model for a single |y|-variable, and "
+"slightly different models for several."
+msgstr ""
+"Lo anterior es el criterio que cumple cada componente del algoritmo NIPALS, sobre las matrices "
+"deflactadas :math:`\\mathbf{X}_a` e :math:`\\mathbf{Y}_a`. Una variante muy cercana, `conocida "
+"como SIMPLS <https://literature.learnche.org/item/79/simpls-an-alternative-approach-to-partial-"
+"least-squares-regression>`__, maximiza la misma covarianza sin deflactar |X| ni |Y|, con la "
+"restricción de que las puntuaciones sean ortogonales; las dos dan el mismo modelo cuando hay una "
+"sola variable |y|, y modelos ligeramente distintos cuando hay varias."
+
+#: latent-variable-modelling/projection-to-latent-structures/conceptual-mathematical-and-geometric-interpretation-of-pls.rst
+msgid "A geometric interpretation of PLS"
+msgstr "Interpretación geométrica de PLS"
+
+#: latent-variable-modelling/projection-to-latent-structures/conceptual-mathematical-and-geometric-interpretation-of-pls.rst
+msgid ""
+":ref:`As we did with PCA <LVM_PCA_geometric_interpretation>`, let's take a geometric look at the "
+"PLS model space. In the illustration below we happen to have :math:`K=3` variables in |X|, and "
+":math:`M=3` variables in |Y|. (In general :math:`K \\neq M`, but :math:`K=M=3` make explanation in"
+" the figures easier.)  Once the data are centered and scaled we have just shifted our coordinate "
+"system to the origin. Notice that there is one dot in |X| for each dot in |Y|. Each dot represents"
+" a row from the corresponding |X| and |Y| matrix."
+msgstr ""
+":ref:`Como hicimos con el PCA <LVM_PCA_geometric_interpretation>`, veamos el espacio del modelo "
+"PLS desde un punto de vista geométrico. En la ilustración siguiente hay :math:`K=3` variables en "
+"|X| y :math:`M=3` variables en |Y|. (En general :math:`K \\neq M`, pero :math:`K=M=3` facilita la "
+"explicación en las figuras). Al centrar y escalar los datos, simplemente hemos trasladado nuestro "
+"sistema de coordenadas al origen. Observe que hay un punto en |X| por cada punto en |Y|. Cada "
+"punto representa una fila de la matriz |X| o |Y| correspondiente."
+
+#: latent-variable-modelling/projection-to-latent-structures/conceptual-mathematical-and-geometric-interpretation-of-pls.rst
+msgid ""
+"Two panels. Left: a centred swarm of points in the axes x1, x2 and x3. Right: a second centred "
+"swarm of points, in the axes y1, y2 and y3, which lies in a narrow band."
+msgstr ""
+"Dos paneles. Izquierda: una nube de puntos centrada en los ejes x1, x2 y x3. Derecha: una segunda "
+"nube de puntos centrada, en los ejes y1, y2 e y3, situada en una banda estrecha."
+
+#: latent-variable-modelling/projection-to-latent-structures/conceptual-mathematical-and-geometric-interpretation-of-pls.rst
+msgid ""
+"We assume here that you understand how the scores are the perpendicular projection of each data "
+"point onto each direction vector (if not, please review the :ref:`relevant section "
+"<LVM_PCA_geometric_interpretation>` in the PCA section). In PLS though, the direction vectors, "
+":math:`\\mathbf{w}_1` and :math:`\\mathbf{c}_1`, are found and each observation is projected onto "
+"the direction. The point at which each observation lands is called the |X|-space score, "
+":math:`t_i`, or the |Y|-space score, :math:`u_i`. These scores are found so that the covariance "
+"between the :math:`t`-values and :math:`u`-values is maximized."
+msgstr ""
+"Suponemos aquí que usted entiende que las puntuaciones son la proyección perpendicular de cada "
+"punto de los datos sobre cada vector de dirección (si no es así, repase la :ref:`sección "
+"correspondiente <LVM_PCA_geometric_interpretation>` en la parte sobre el PCA). En PLS, en cambio, "
+"se encuentran los vectores de dirección :math:`\\mathbf{w}_1` y :math:`\\mathbf{c}_1`, y cada "
+"observación se proyecta sobre la dirección. El punto donde cae cada observación se llama "
+"puntuación del espacio |X|, :math:`t_i`, o puntuación del espacio |Y|, :math:`u_i`. Estas "
+"puntuaciones se obtienen de modo que se maximice la covarianza entre los valores de :math:`t` y "
+"los valores de :math:`u`."
+
+#: latent-variable-modelling/projection-to-latent-structures/conceptual-mathematical-and-geometric-interpretation-of-pls.rst
+msgid ""
+"Two panels. Left: the swarm of points in the X-space with a line through the origin labelled 1st "
+"component (w1); perpendicular lines join two points to it, and one of them marks a score t_i. "
+"Right: the swarm of points in the Y-space with a line through the origin labelled 1st component "
+"(c1); a perpendicular line from one point marks a score u_i."
+msgstr ""
+"Dos paneles. Izquierda: la nube de puntos en el espacio X con una recta que pasa por el origen, "
+"rotulada 1st component (w1); líneas perpendiculares unen dos puntos a ella, y una de ellas marca "
+"una puntuación t_i. Derecha: la nube de puntos en el espacio Y con una recta que pasa por el "
+"origen, rotulada 1st component (c1); una línea perpendicular desde un punto marca una puntuación "
+"u_i."
+
+#: latent-variable-modelling/projection-to-latent-structures/conceptual-mathematical-and-geometric-interpretation-of-pls.rst
+msgid ""
+"As :ref:`explained above <LVM-PLS-conceptual-interpretation>`, this means that the latent variable"
+" directions are oriented as a trade-off between explaining |X|, explaining |Y|, and having a "
+"strong relationship between |X| and |Y|."
+msgstr ""
+"Como se :ref:`explicó antes <LVM-PLS-conceptual-interpretation>`, esto significa que las "
+"direcciones de las variables latentes se orientan como un compromiso entre explicar |X|, explicar "
+"|Y| y tener una relación fuerte entre |X| e |Y|."
+
+#: latent-variable-modelling/projection-to-latent-structures/conceptual-mathematical-and-geometric-interpretation-of-pls.rst
+msgid ""
+"The second component is then found so that it is orthogonal to the first component in the |X| "
+"space (in the |Y|-space the directions :math:`\\mathbf{c}_1` and :math:`\\mathbf{c}_2` are in "
+"general not orthogonal). For this second component the points are first deflated, that is, the "
+"part along the first component is removed, and then projected onto :math:`\\mathbf{w}_2`; see the "
+":ref:`difference between W and R <LVM_PLS_W_and_R>`."
+msgstr ""
+"Después se encuentra el segundo componente, de modo que sea ortogonal al primer componente en el "
+"espacio |X| (en el espacio |Y|, las direcciones :math:`\\mathbf{c}_1` y :math:`\\mathbf{c}_2` no "
+"son ortogonales en general). Para este segundo componente, los puntos primero se deflactan, es "
+"decir, se elimina la parte situada a lo largo del primer componente, y luego se proyectan sobre "
+":math:`\\mathbf{w}_2`; véase la :ref:`diferencia entre W y R <LVM_PLS_W_and_R>`."
+
+#: latent-variable-modelling/projection-to-latent-structures/conceptual-mathematical-and-geometric-interpretation-of-pls.rst
+msgid ""
+"Two panels. Left: the X-space with the 1st component (w1), a 2nd component (w2) perpendicular to "
+"it, and a dotted rectangle that outlines the plane they span. Right: the Y-space with the 1st "
+"component (c1) and a 2nd component (c2) that crosses it at the origin."
+msgstr ""
+"Dos paneles. Izquierda: el espacio X con el 1.er componente (w1), un 2.º componente (w2) "
+"perpendicular a él, y un rectángulo punteado que delimita el plano que generan. Derecha: el "
+"espacio Y con el 1.er componente (c1) y un 2.º componente (c2) que lo cruza en el origen."

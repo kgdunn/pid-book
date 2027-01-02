@@ -1,0 +1,109 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: latent-variable-modelling/principal-component-analysis/latent-variable-contribution-plots.rst
+msgid "Latent variable contribution plots"
+msgstr "潜在変数の寄与プロット"
+
+#: latent-variable-modelling/principal-component-analysis/latent-variable-contribution-plots.rst
+msgid ""
+"We have previously seen how :index:`contribution plots` are constructed for a :ref:`score value "
+"<LVM_interpreting_scores>` and for the :ref:`SPE <LVM-interpreting-SPE-residuals>`. This section "
+"repeats both and adds the contribution to |T2|. We break down the value, such as SPE, into its "
+"individual terms, one from each variable. Then we plot these |K| contribution values as a bar "
+"chart."
+msgstr ""
+":ref:`スコアの値 <LVM_interpreting_scores>`\\ と :ref:`SPE <LVM-interpreting-SPE-residuals>` について、\\ "
+":index:`寄与プロット <contribution plots>`\\ の作り方はすでに見ました。この節では、その両方をもう一度取り上げ、\\ |T2| への寄与を加えます。SPE "
+"などの値を、変数ごとに一つずつの個々の項に分解します。そして、この |K| 個の寄与の値を棒グラフで描きます。"
+
+#: latent-variable-modelling/principal-component-analysis/latent-variable-contribution-plots.rst
+msgid ""
+"There are :math:`K` contribution terms for a score: :math:`t_{i,a} = \\mathbf{x}'_{i} "
+"\\mathbf{p}_a`:"
+msgstr "スコア :math:`t_{i,a} = \\mathbf{x}'_{i} \\mathbf{p}_a` には、\\ :math:`K` 個の寄与の項があります。"
+
+#: latent-variable-modelling/principal-component-analysis/latent-variable-contribution-plots.rst
+msgid ""
+"The contribution to |T2| is similar to a score contribution, except we sum the score contributions"
+" over all :math:`A` components, each weighted by :math:`t_{i,a}/s_a^2`, where :math:`s_a^2` is the"
+" variance of the :math:`a^\\text{th}` score. The :math:`K` contributions are the terms of the "
+"outer sum, and they add up to :math:`T^2_i`:"
+msgstr ""
+"|T2| への寄与はスコアへの寄与と似ていますが、\\ :math:`A` 個の成分すべてについてスコアへの寄与を足し合わせ、それぞれに :math:`t_{i,a}/s_a^2` "
+"の重みを付ける点が異なります。ここで :math:`s_a^2` は :math:`a^\\text{th}` 番目のスコアの分散です。\\ :math:`K` "
+"個の寄与は外側の和の各項で、合計すると :math:`T^2_i` になります。"
+
+#: latent-variable-modelling/principal-component-analysis/latent-variable-contribution-plots.rst
+msgid ""
+"For SPE = :math:`\\sqrt{\\mathbf{e}'_{i}\\mathbf{e}_{i}}`, where :math:`\\mathbf{e}'_{i} = "
+"\\mathbf{x}'_i - \\widehat{\\mathbf{x}}'_{i}`, the bars in the contribution plots are:"
+msgstr ""
+"SPE = :math:`\\sqrt{\\mathbf{e}'_{i}\\mathbf{e}_{i}}`\\ （ここで :math:`\\mathbf{e}'_{i} = "
+"\\mathbf{x}'_i - \\widehat{\\mathbf{x}}'_{i}`\\ ）については、寄与プロットの棒は次のようになります。"
+
+#: latent-variable-modelling/principal-component-analysis/latent-variable-contribution-plots.rst
+msgid ""
+"These are the signed residuals, :math:`e_{i,k} = (x_{i,k} - \\hat{x}_{i,k})`, and they are what "
+"``spe_contributions`` in ``process_improve`` returns. Their squares add up to the square of the "
+"SPE. Some software packages plot each bar as :math:`\\text{sign}(e_{i,k}) \\times e^2_{i,k}` "
+"instead: the squared values are the shares of :math:`\\text{SPE}^2` from each variable, and the "
+"sign shows whether the variable was above or below the model's prediction."
+msgstr ""
+"これらは符号付きの残差 :math:`e_{i,k} = (x_{i,k} - \\hat{x}_{i,k})` で、\\ ``process_improve`` の "
+"``spe_contributions`` が返すものです。これらの二乗を合計すると、SPE の二乗になります。代わりに、それぞれの棒を :math:`\\text{sign}(e_{i,k}) "
+"\\times e^2_{i,k}` として描くソフトウェアもあります。二乗した値は、\\ :math:`\\text{SPE}^2` "
+"のうち各変数が占める部分であり、符号は、その変数がモデルの予測値より上だったか下だったかを示します。"
+
+#: latent-variable-modelling/principal-component-analysis/latent-variable-contribution-plots.rst
+msgid ""
+"The other point to mention here is that contributions are calculated *from* one point *to* another"
+" point. Most often, the *from* point is the model center or the model plane. So for SPE, the "
+"contributions are *from* the model plane *to* the :math:`i^\\text{th}` observation off the model "
+"plane. The score contributions are *from* the model center *to* the observation's projection on "
+"the (hyper)plane."
+msgstr ""
+"ここで述べておくべきもう一つの点は、寄与は、ある点\\ **から**\\ 別の点\\ **まで**\\ "
+"について計算するということです。多くの場合、起点はモデルの中心またはモデル平面です。したがって、SPE の場合、寄与はモデル平面\\ **から**\\ 、モデル平面から離れた "
+":math:`i^\\text{th}` 番目の観測\\ **まで**\\ のものです。スコアへの寄与は、モデルの中心\\ **から**\\ 、観測の（超）平面への射影\\ **まで**\\ "
+"のものです。"
+
+#: latent-variable-modelling/principal-component-analysis/latent-variable-contribution-plots.rst
+msgid ""
+"But sometimes we would like to know, as in the figure below, what the contributions are from one "
+"point to another. And these start and end points need not be an actual point; for a group of "
+"points we can use a suitable average of the points in the cluster. So there are point-to-point, "
+"point-to-group, group-to-point, and group-to-group contributions in the scores."
+msgstr ""
+"しかし、下の図のように、ある点から別の点までの寄与がどうなっているかを知りたいこともあります。この起点と終点は、実際の点である必要はありません。点のグループについては、そのクラスターの点の適切な平均を使うことができます。したがって、スコアについては、点から点、点からグループ、グループから点、グループからグループへの寄与があります。"
+
+#: latent-variable-modelling/principal-component-analysis/latent-variable-contribution-plots.rst
+msgid ""
+"Three score plots of t2 against t1, each with a dotted ellipse around the points. Left: an arrow "
+"from the model centre to one point outside the ellipse. Middle: four arrows from a circled group "
+"of points, one to each of four open points. Right: an arrow from one circled group of points to "
+"another circled group."
+msgstr ""
+"t1 に対する t2 "
+"のスコアプロットが三つ。それぞれ、点の周りに点線の楕円があります。左：モデルの中心から、楕円の外側の一つの点への矢印。中央：丸で囲んだ点のグループから、四つの白抜きの点のそれぞれへの四本の矢印。右：丸で囲んだ点のグループから、丸で囲んだ別のグループへの矢印。"
+
+#: latent-variable-modelling/principal-component-analysis/latent-variable-contribution-plots.rst
+msgid ""
+"The calculation procedure is actually the same in all cases: for a group of points, collapse it "
+"down to the center point in the group, then calculate the point-to-point contribution. For "
+"component :math:`a`, the contribution of variable :math:`k` from point :math:`j` to point "
+":math:`i` is :math:`(x_{i,k} - x_{j,k})\\,p_{k,a}`, and these :math:`K` terms add up to "
+":math:`t_{i,a} - t_{j,a}`; a move in a score plot of two components has one such set of bars for "
+"each component. If the starting point is not specified, then the contribution will be from the "
+"model center, i.e. :math:`(t_a, t_b) = (0, 0)` to the point."
+msgstr ""
+"計算の手順は、実はどの場合も同じです。点のグループについては、それをグループの中心の点にまとめてから、点から点への寄与を計算します。成分 :math:`a` について、点 :math:`j` "
+"から点 :math:`i` への変数 :math:`k` の寄与は :math:`(x_{i,k} - x_{j,k})\\,p_{k,a}` で、この :math:`K` 個の項を合計すると "
+":math:`t_{i,a} - t_{j,a}` になります。二つの成分のスコアプロットの中での移動には、成分ごとにこのような棒の組が一つあります。起点を指定しない場合は、モデルの中心、すなわち"
+" :math:`(t_a, t_b) = (0, 0)` からその点までの寄与になります。"

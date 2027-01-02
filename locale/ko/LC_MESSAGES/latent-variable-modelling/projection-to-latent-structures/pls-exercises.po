@@ -1,0 +1,251 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid "PLS Exercises"
+msgstr "PLS 연습문제"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid "The taste of cheddar cheese"
+msgstr "체더치즈의 맛"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid "`Link to cheese data <https://openmv.net/info/cheddar-cheese>`_"
+msgstr "`치즈 데이터의 링크 <https://openmv.net/info/cheddar-cheese>`__"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid ""
+"Description: This very simple case study considers the taste of mature cheddar cheese. There are 3"
+" measurements taken on each cheese: lactic acid, acetic acid and :math:`\\text{H}_2\\text{S}`."
+msgstr ""
+"설명: 이 매우 간단한 사례 연구는 숙성된 체더치즈의 맛을 다룹니다. 치즈마다 젖산(lactic acid), 아세트산(acetic acid), "
+":math:`\\text{H}_2\\text{S}`\\ 의 3가지를 측정했습니다."
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid "Import the data."
+msgstr "데이터를 가져오십시오."
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid "Plot a scatter plot matrix of the raw data:"
+msgstr "원자료의 산점도 행렬을 그리십시오."
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid "Scatterplot matrix of acetic acid, H2S, lactic acid and taste for the 30 cheeses"
+msgstr "치즈 30개의 아세트산, H2S, 젖산, 맛에 대한 산점도 행렬"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid ""
+"Using this figure, how many components do you expect to have in a PCA model on the 3 |X| "
+"variables: ``Acetic``, ``H2S`` and ``Lactic``?"
+msgstr "이 그림으로 볼 때, 3개의 |X|-변수 ``Acetic``, ``H2S``, ``Lactic``\\ 에 대한 PCA 모형에는 성분이 몇 개 있을 것으로 예상합니까?"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid "What would the loadings look like?"
+msgstr "로딩은 어떤 모습이겠습니까?"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid "Build a PCA model now to verify your answers."
+msgstr "이제 PCA 모형을 만들어 답을 확인하십시오."
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid ""
+"Before building the PLS model, how many components would you expect?  And what would the weights "
+"look like (:math:`\\mathbf{r}_1`, and :math:`\\mathbf{c}_1`)?"
+msgstr ""
+"PLS 모형을 만들기 전에, 성분은 몇 개일 것으로 예상합니까? 그리고 가중치(:math:`\\mathbf{r}_1`\\ 과 :math:`\\mathbf{c}_1`)는 어떤 "
+"모습이겠습니까?"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid "Build a PLS model and plot the :math:`\\mathbf{r:c}_1` bar plot. Interpret it."
+msgstr "PLS 모형을 만들고 :math:`\\mathbf{r:c}_1`\\ 의 막대 그림을 그리십시오. 그림을 해석하십시오."
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid ""
+"Now plot the SPE plot; these are the SPE values for the projections onto the |X|-space. Any "
+"outliers apparent?"
+msgstr "이제 SPE 그림을 그리십시오. 이것은 |X|-공간 위로 투영한 것에 대한 SPE 값입니다. 뚜렷한 이상치가 있습니까?"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid ""
+"Build a least squares model that regresses the ``Taste`` variable on to the other 3 |X| variables."
+msgstr "변수 ``Taste``\\ 를 나머지 3개의 |X|-변수에 대해 회귀시키는 최소제곱 모형을 만드십시오."
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid ""
+"Report each coefficient :math:`\\pm 2 S_E(b_i)`. Which coefficients are significant in MLR? (The "
+"fitted model's ``conf_int()`` method gives the confidence intervals too.)"
+msgstr ""
+"각 계수를 :math:`\\pm 2 S_E(b_i)`\\ 와 함께 보고하십시오. MLR에서 유의한 계수는 무엇입니까? (적합된 모형의 ``conf_int()`` 메서드로도 "
+"신뢰구간을 얻을 수 있습니다.)"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid "Report the standard error and the :math:`R^2_y` value for this model."
+msgstr "이 모형의 표준오차와 :math:`R^2_y` 값을 보고하십시오."
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid "Compare this to the PLS model's :math:`R^2_y` value."
+msgstr "이를 PLS 모형의 :math:`R^2_y` 값과 비교하십시오."
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid ""
+"Now build a PCR model using only 1 component, then using 2 components. Again calculate the "
+"standard error and :math:`R^2_y` values."
+msgstr "이제 성분을 1개만 사용하여 PCR 모형을 만들고, 그다음에 성분을 2개 사용하여 만드십시오. 이번에도 표준오차와 :math:`R^2_y` 값을 계산하십시오."
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid "Plot the observed |y| values against the predicted |y| values for the PLS model."
+msgstr "PLS 모형에서 |y|\\ 의 예측값에 대해 |y|\\ 의 관측값을 그리십시오."
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid ""
+"PLS models do not have a standard error, since the degrees of freedom are not as easily defined. "
+"But you can calculate the RMSEE (root mean square error of estimation) = "
+":math:`\\sqrt{\\dfrac{\\mathbf{e}'\\mathbf{e}}{N}}`. Compare the RMSEE values for all the models "
+"just built."
+msgstr ""
+"PLS 모형은 자유도를 정의하기가 쉽지 않으므로 표준오차가 없습니다. 그러나 추정 평균제곱근오차(RMSEE, *root mean square error of "
+"estimation*) = :math:`\\sqrt{\\dfrac{\\mathbf{e}'\\mathbf{e}}{N}}`\\ 는 계산할 수 있습니다. 방금 만든 모든 모형의 "
+"RMSEE 값을 비교하십시오."
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid ""
+"Testing data that the model has not seen (e.g. 10 observations kept aside) give the root mean "
+"square error of prediction (RMSEP). With only 30 cheeses a single split is noisy, so compare it "
+"with the cross-validated error from ``PLS.select_n_components``."
+msgstr ""
+"모형이 보지 않은 시험 데이터(예: 따로 남겨 둔 관측값 10개)로는 예측 평균제곱근오차(RMSEP, *root mean square error of prediction*)를 "
+"구할 수 있습니다. 치즈가 30개뿐이면 한 번만 나눈 결과에는 잡음이 많으므로, ``PLS.select_n_components``\\ 에서 얻은 교차검증 오차와 비교하십시오."
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid "Comparing the loadings from a PCA model to a PLS model"
+msgstr "PCA 모형의 로딩과 PLS 모형의 로딩 비교"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid ""
+"PLS explains both the |X| and |Y| spaces, as well as building a predictive model between the two "
+"spaces. In this question we explore two models: a PCA model and a PLS model on the same data set."
+msgstr ""
+"PLS는 |X|-공간과 |Y|-공간을 모두 설명하며, 두 공간 사이의 예측 모형도 만듭니다. 이 문제에서는 같은 데이터 집합에 대한 두 모형, 즉 PCA 모형과 PLS 모형을 "
+"살펴봅니다."
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid ""
+"The data are from the :ref:`plastic pellets troubleshooting example <LVM-process-troubleshooting-"
+"plastic-pellets>`."
+msgstr "데이터는 :ref:`플라스틱 펠릿의 문제 해결 예 <LVM-process-troubleshooting-plastic-pellets>`\\ 에서 가져온 것입니다."
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid ":math:`K = 6 + 1` designation of process outcome"
+msgstr ":math:`K = 6 + 1`\\ (마지막 하나는 공정 결과의 구분)"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid "`Link to raw materials data <https://openmv.net/info/raw-material-characterization>`_"
+msgstr "`원료 데이터의 링크 <https://openmv.net/info/raw-material-characterization>`__"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid ""
+"Description: 3 of the 6 measurements are size values for the plastic pellets, while the other 3 "
+"are the outputs from thermogravimetric analysis (TGA), differential scanning calorimetry (DSC) and"
+" thermomechanical analysis (TMA), measured in a laboratory. These 6 measurements are thought to "
+"adequately characterize the raw material. Also provided is a designation ``Adequate`` or ``Poor`` "
+"that reflects the process engineer's opinion of the yield from that lot of materials."
+msgstr ""
+"설명: 6가지 측정값 가운데 3가지는 플라스틱 펠릿의 크기 값이고, 나머지 3가지는 실험실에서 측정한 열중량 분석(TGA), 시차 주사 열량측정(DSC), 열기계 "
+"분석(TMA)의 출력입니다. 이 6가지 측정값은 원료의 특성을 충분히 나타내는 것으로 생각됩니다. 또한 그 원료 로트에서 얻은 수율에 대한 공정 엔지니어의 의견을 나타내는 "
+"``Adequate``\\ (적절함) 또는 ``Poor``\\ (나쁨)라는 구분도 제공됩니다."
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid ""
+"First code the ``Outcome`` column as 1 for ``Adequate`` and 0 for ``Poor``. Build a PCA model on "
+"all seven variables, including this 0-1 process outcome variable in the |X| space. Previously we "
+"omitted that variable from the model, this time include it."
+msgstr ""
+"먼저 ``Outcome`` 열을 ``Adequate``\\ 이면 1, ``Poor``\\ 이면 0으로 코드화하십시오. 이 0-1 공정 결과 변수를 |X|-공간에 포함하여, 일곱"
+" 개의 변수 모두로 PCA 모형을 만드십시오. 앞에서는 이 변수를 모형에서 제외했지만, 이번에는 포함하십시오."
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid "How do the loadings look for the first, second and third components?"
+msgstr "첫 번째, 두 번째, 세 번째 성분의 로딩은 어떤 모습입니까?"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid ""
+"Now build a PLS model, where the |Y|-variable is the 0-1 process outcome variable. In the previous"
+" PCA model the loadings were oriented in the directions of greatest variance. For the PLS model "
+"the loadings must be oriented so that they *also* explain the |Y| variable and the relationship "
+"between |X| and |Y|. Interpret the PLS loadings in light of this fact."
+msgstr ""
+"이제 |Y|-변수가 0-1 공정 결과 변수인 PLS 모형을 만드십시오. 앞의 PCA 모형에서 로딩은 분산이 가장 큰 방향을 향했습니다. PLS 모형에서 로딩은 |Y|-변수, "
+"그리고 |X|\\ 와 |Y| 사이의 관계도 **함께** 설명하는 방향을 향해야 합니다. 이 사실에 비추어 PLS의 로딩을 해석하십시오."
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid "How many components were required by cross-validation for the PLS model?"
+msgstr "교차검증에 따르면 PLS 모형에는 성분이 몇 개 필요했습니까?"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid "Explain why the PLS loadings are different to the PCA loadings."
+msgstr "PLS의 로딩이 PCA의 로딩과 다른 이유를 설명하십시오."
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid "Predicting final quality from on-line process data: LDPE system"
+msgstr "온라인 공정 데이터로 최종 품질 예측하기: LDPE 시스템"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid "`Link to dataset website <https://openmv.net/info/LDPE>`_ and description of the data."
+msgstr "`데이터 집합 웹사이트의 링크 <https://openmv.net/info/LDPE>`__\\ 와 데이터에 대한 설명."
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid "Build a PCA model on the 14 |X|-variables and the first 50 observations."
+msgstr "14개의 |X|-변수와 처음 50개의 관측값으로 PCA 모형을 만드십시오."
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid ""
+"Build a PCA model on the 5 |Y|-variables: ``Conv``, ``Mn``, ``Mw``, ``LCB``, and ``SCB``. Use only"
+" the first 50 observations"
+msgstr "5개의 |Y|-변수 ``Conv``, ``Mn``, ``Mw``, ``LCB``, ``SCB``\\ 로 PCA 모형을 만드십시오. 처음 50개의 관측값만 사용하십시오."
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid ""
+"Build a PLS model relating the |X| variables to the |Y| variables (using :math:`N=50`). How many "
+"components are required for each of these 3 models?"
+msgstr "|X|-변수들을 |Y|-변수들과 관련짓는 PLS 모형을 만드십시오(:math:`N=50` 사용). 이 3개의 모형 각각에 성분이 몇 개 필요합니까?"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid ""
+"Compare the loadings plot from PCA on the |Y| space to the weights plot (:math:`\\mathbf{c}_1` vs "
+":math:`\\mathbf{c}_2`) from the PLS model."
+msgstr "|Y|-공간에 대한 PCA의 로딩 그림을 PLS 모형의 가중치 그림(:math:`\\mathbf{c}_1` 대 :math:`\\mathbf{c}_2`)과 비교하십시오."
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid "What is the :math:`R^2_X` (not for |Y|) for the first few components?"
+msgstr "처음 몇 개의 성분에서 :math:`R^2_X`\\ (|Y|\\ 에 대한 값이 아님)는 얼마입니까?"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid ""
+"Now let's look at the interpretation between the |X| and |Y| space. Which plot would you use?"
+msgstr "이제 |X|-공간과 |Y|-공간 사이의 해석을 살펴봅시다. 어떤 그림을 사용하겠습니까?"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid ""
+"Which variable(s) in |X| are strongly related to the conversion of the product (``Conv``)?  In "
+"other words, as an engineer, which of the 14 |X| variables would you consider adjusting to improve"
+" conversion."
+msgstr ""
+"|X|\\ 의 변수 가운데 제품의 전환율(``Conv``)과 강하게 관련된 것은 무엇입니까? 다시 말해, 여러분이 엔지니어라면 전환율을 높이기 위해 14개의 |X|-변수 가운데"
+" 어느 것을 조정하겠습니까?"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid ""
+"Would these adjustments affect any other quality variables? How would they affect the other "
+"quality variables?"
+msgstr "이렇게 조정하면 다른 품질 변수에도 영향을 줍니까? 다른 품질 변수에 어떤 영향을 줍니까?"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid ""
+"How would you adjust the quality variable called ``Mw`` (the weight average molecular weight)?"
+msgstr "``Mw``\\ (중량평균분자량)라는 품질 변수는 어떻게 조정하겠습니까?"

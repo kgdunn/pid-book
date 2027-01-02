@@ -1,0 +1,115 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: latent-variable-modelling/principal-component-analysis/more-about-the-direction-vectors-loadings.rst
+msgid "More about the direction vectors (loadings)"
+msgstr "방향 벡터(로딩)에 대한 추가 설명"
+
+#: latent-variable-modelling/principal-component-analysis/more-about-the-direction-vectors-loadings.rst
+msgid ""
+"The direction vectors |p1|, :math:`\\mathbf{p}_2` and so on, are each :math:`K \\times 1` unit "
+"vectors. These are vectors in the original coordinate space (the :math:`K`-dimensional real-world)"
+" where the observations are recorded."
+msgstr ""
+"방향 벡터 |p1|, :math:`\\mathbf{p}_2` 등은 각각 :math:`K \\times 1` 단위 벡터입니다. 이들은 관측값을 기록한 원래의 좌표 "
+"공간(:math:`K`\\ 차원의 실제 세계)에 있는 벡터입니다."
+
+#: latent-variable-modelling/principal-component-analysis/more-about-the-direction-vectors-loadings.rst
+msgid ""
+"But these direction vectors are also our link to the latent-variable coordinate system. These "
+"direction vectors create a (hyper)plane that is embedded inside the :math:`K`-dimensional space of"
+" the :math:`K` original variables. You will see the terminology of *loadings* - this is just "
+"another name for these direction vectors:"
+msgstr ""
+"그러나 이 방향 벡터들은 잠재변수 좌표계로 이어지는 연결 고리이기도 합니다. 이 방향 벡터들은 원래 변수 :math:`K`\\ 개의 :math:`K`\\ 차원 공간 안에 놓인 "
+"(초)평면을 만듭니다. **로딩**\\ (*loading*)이라는 용어를 보게 될 텐데, 이는 이 방향 벡터들의 다른 이름일 뿐입니다."
+
+#: latent-variable-modelling/principal-component-analysis/more-about-the-direction-vectors-loadings.rst
+msgid ""
+"Once this hyperplane is mapped out, then we start to consider how each of the observations lie on "
+"this hyperplane. We start to be more and more interested in this reduced dimensional plane, "
+"because it is an :math:`A`-dimensional plane, where :math:`A` is often much smaller than "
+":math:`K`. Returning back to the case of the thermometers in a room: we had 4 thermometers "
+"(:math:`K=4`), but only one latent variable, :math:`A=1`. Rather than concern ourselves with the "
+"original 4 measurements, we only focus on the single column of score values, since this single "
+"variable is the best summary possible of the 4 original variables."
+msgstr ""
+"이 초평면이 정해지면, 각 관측값이 이 초평면 위의 어디에 놓이는지 생각하기 시작합니다. 우리는 이렇게 차원이 줄어든 평면에 점점 더 관심을 갖게 됩니다. 이 평면은 "
+":math:`A`\\ 차원이고, :math:`A`\\ 는 흔히 :math:`K`\\ 보다 훨씬 작기 때문입니다. 방 안의 온도계 예로 돌아가면, 온도계는 "
+"4개(:math:`K=4`)였지만 잠재변수는 하나(:math:`A=1`)뿐이었습니다. 원래의 측정값 4개에 신경 쓰는 대신 스코어 값의 열 하나에만 집중합니다. 이 하나의 "
+"변수가 원래 변수 4개를 가장 잘 요약하기 때문입니다."
+
+#: latent-variable-modelling/principal-component-analysis/more-about-the-direction-vectors-loadings.rst
+msgid ""
+"How do we get the score value(s)? We use the :ref:`equation from the prior section <LVM_eqn_LVM-"
+"score-values>` (repeated here). It is the multiplication of the pre-processed data by the loadings"
+" vectors:"
+msgstr ""
+"스코어 값은 어떻게 구합니까? :ref:`앞 절의 식 <LVM_eqn_LVM-score-values>`\\ 을 사용합니다(여기에 다시 씁니다). 전처리한 데이터에 로딩 벡터를 "
+"곱한 것입니다."
+
+#: latent-variable-modelling/principal-component-analysis/more-about-the-direction-vectors-loadings.rst
+msgid ""
+"and it shows how the loadings are our link from the :math:`K`-dimensional, real-world, coordinate "
+"system to the :math:`A`-dimensional, latent variable-world, coordinates."
+msgstr "이 식은 로딩이 :math:`K`\\ 차원인 실제 세계의 좌표계에서 :math:`A`\\ 차원인 잠재변수 세계의 좌표로 이어지는 연결 고리임을 보여 줍니다."
+
+#: latent-variable-modelling/principal-component-analysis/more-about-the-direction-vectors-loadings.rst
+msgid ""
+"Let's return to the :ref:`example of the 4 temperatures <LVM_room_temperature_example>`. We "
+"derived there that a plausible summary of the 4 temperatures could be found from:"
+msgstr ""
+":ref:`온도 4개의 예 <LVM_room_temperature_example>`\\ 로 돌아가 봅시다. 거기서 온도 4개의 타당한 요약을 다음에서 구할 수 있음을 "
+"유도했습니다."
+
+#: latent-variable-modelling/principal-component-analysis/more-about-the-direction-vectors-loadings.rst
+msgid ""
+"So the loading vector for this example points in the direction :math:`\\mathbf{p}'_1 = [0.25, "
+"0.25, 0.25, 0.25]`. This isn't a unit vector though; but we can make it one:"
+msgstr ""
+"따라서 이 예의 로딩 벡터는 :math:`\\mathbf{p}'_1 = [0.25, 0.25, 0.25, 0.25]` 방향을 가리킵니다. 그런데 이것은 단위 벡터가 아닙니다. "
+"하지만 단위 벡터로 만들 수 있습니다."
+
+#: latent-variable-modelling/principal-component-analysis/more-about-the-direction-vectors-loadings.rst
+msgid "Current magnitude of vector = :math:`\\sqrt{0.25^2 + 0.25^2 + 0.25^2 + 0.25^2} = 0.50`"
+msgstr "벡터의 현재 크기 = :math:`\\sqrt{0.25^2 + 0.25^2 + 0.25^2 + 0.25^2} = 0.50`"
+
+#: latent-variable-modelling/principal-component-analysis/more-about-the-direction-vectors-loadings.rst
+msgid ""
+"Divide the vector by current magnitude: :math:`\\mathbf{p}_1 = \\dfrac{1}{0.5} \\cdot [0.25, 0.25,"
+" 0.25, 0.25]`"
+msgstr "벡터를 현재 크기로 나눔: :math:`\\mathbf{p}_1 = \\dfrac{1}{0.5} \\cdot [0.25, 0.25, 0.25, 0.25]`"
+
+#: latent-variable-modelling/principal-component-analysis/more-about-the-direction-vectors-loadings.rst
+msgid "New, unit vector = :math:`\\mathbf{p}_1 = [0.5, 0.5, 0.5, 0.5]`"
+msgstr "새로운 단위 벡터 = :math:`\\mathbf{p}_1 = [0.5, 0.5, 0.5, 0.5]`"
+
+#: latent-variable-modelling/principal-component-analysis/more-about-the-direction-vectors-loadings.rst
+msgid "Check new magnitude = :math:`\\sqrt{0.5^2 + 0.5^2 + 0.5^2 + 0.5^2} = 1.0`"
+msgstr "새로운 크기 확인 = :math:`\\sqrt{0.5^2 + 0.5^2 + 0.5^2 + 0.5^2} = 1.0`"
+
+#: latent-variable-modelling/principal-component-analysis/more-about-the-direction-vectors-loadings.rst
+msgid ""
+"What would be the entries in the |p1| loading vector if we had 6 thermometers? (*Ans* = 0.41; in "
+"general, for :math:`K` thermometers, :math:`1/\\sqrt{K}`)."
+msgstr ""
+"온도계가 6개라면 로딩 벡터 |p1|\\ 의 원소는 얼마입니까? (**답** = 0.41. 일반적으로 온도계가 :math:`K`\\ 개이면 "
+":math:`1/\\sqrt{K}`\\ 입니다.)"
+
+#: latent-variable-modelling/principal-component-analysis/more-about-the-direction-vectors-loadings.rst
+msgid ""
+"This is very useful, because now instead of dealing with :math:`K` thermometers we can reduce the "
+"columns of data down to just a single score, which is proportional to the average temperature. "
+"This isn't a particularly interesting case though; you would have likely done this anyway as an "
+"engineer facing this problem. But the next :ref:`food texture example <LVM_food_texture_example>` "
+"will illustrate a more realistic case."
+msgstr ""
+"이것은 매우 유용합니다. 이제 온도계 :math:`K`\\ 개를 다루는 대신 데이터의 열들을 하나의 스코어로 줄일 수 있고, 이 스코어는 평균 온도에 비례하기 때문입니다. 물론"
+" 이것은 특별히 흥미로운 경우는 아닙니다. 이 문제를 만난 엔지니어라면 아마 어차피 평균을 사용했을 것입니다. 그러나 다음에 나오는 :ref:`식품 조직감의 예 "
+"<LVM_food_texture_example>`\\ 는 더 현실적인 경우를 보여 줍니다."

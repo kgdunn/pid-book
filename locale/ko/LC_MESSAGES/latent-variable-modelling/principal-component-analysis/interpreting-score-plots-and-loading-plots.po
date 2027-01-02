@@ -1,0 +1,637 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid "Interpreting score plots"
+msgstr "스코어 그림의 해석"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"Before summarizing some points about how to interpret a score plot, let's quickly repeat what a "
+"score value is. There is one score value for each observation (row) in the data set, so there are "
+":math:`N` score values for the first component, another :math:`N` for the second component, and so"
+" on."
+msgstr ""
+"스코어 그림을 해석하는 방법의 요점을 정리하기 전에, 스코어 값이 무엇인지 간단히 다시 살펴봅시다. 데이터 집합의 관측값(행)마다 스코어 값이 하나씩 있습니다. 따라서 첫 번째"
+" 성분에는 :math:`N`\\ 개의 스코어 값이 있고, 두 번째 성분에도 :math:`N`\\ 개가 있으며, 그 뒤의 성분도 마찬가지입니다."
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"The score value for an observation, for say the first component, is the distance from the origin, "
+"along the direction (loading vector) of the first component, up to the point where that "
+"observation projects onto the direction vector. We repeat :ref:`an earlier figure here "
+"<LVM_PCA_geometric_interpretation>`, which shows the projected values for 2 of the observations."
+msgstr ""
+"예를 들어 첫 번째 성분에 대한 한 관측값의 스코어 값은, 첫 번째 성분의 방향(로딩 벡터)을 따라 원점에서 그 관측값이 방향 벡터 위로 투영되는 점까지 잰 거리입니다. 관측값"
+" 2개의 투영된 값을 보여 주는 :ref:`앞의 그림을 여기에 다시 나타냈습니다 <LVM_PCA_geometric_interpretation>`."
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"A centred swarm of points in the axes x1, x2 and x3, with a line through the origin labelled 1st "
+"component. Two points are joined to the line by perpendicular lines; the distance from the origin "
+"to where each perpendicular meets the line is the score of that point."
+msgstr ""
+"축이 x1, x2, x3인 공간에 있는 중심화한 점 무리와, 원점을 지나며 1st component(첫 번째 성분)라고 표시된 직선. 두 점이 직선에 수직선으로 이어져 있으며,"
+" 원점에서 각 수직선이 직선과 만나는 곳까지의 거리가 그 점의 스코어입니다."
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"We used :ref:`geometric concepts in another section <LVM_mathematical_geometric_derivation>` that "
+"showed we can write: :math:`\\mathbf{T} = \\mathbf{X}\\mathbf{P}` to get all the scores value in "
+"one go. In this section we are plotting values from the columns of :math:`\\mathbf{T}`. In "
+"particular, for a single observation, for the :math:`a^\\text{th}` component:"
+msgstr ""
+":ref:`다른 절의 기하학적 개념 <LVM_mathematical_geometric_derivation>`\\ 을 사용하여, :math:`\\mathbf{T} = "
+"\\mathbf{X}\\mathbf{P}`\\ 로 쓰면 모든 스코어 값을 한 번에 얻을 수 있음을 보였습니다. 이 절에서는 :math:`\\mathbf{T}`\\ 의 열에 있는"
+" 값을 그립니다. 구체적으로 하나의 관측값에 대해 :math:`a^\\text{th}`\\ 번째 성분은 다음과 같습니다."
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"The first score vector, :math:`\\mathbf{t}_1`, explains the greatest variation in the data; it is "
+"considered the most important score from that point of view, at least when we look at a data set "
+"for the first time. (After that we may find other scores that are more interesting). Then we look "
+"at the second score, which explains the next greatest amount of variation in the data, then the "
+"third score, and so on. Most often we will plot:"
+msgstr ""
+"첫 번째 스코어 벡터 :math:`\\mathbf{t}_1`\\ 은 데이터에서 가장 큰 변동을 설명합니다. 그런 점에서, 적어도 데이터 집합을 처음 살펴볼 때에는 가장 중요한 "
+"스코어로 여깁니다. (그 뒤에는 더 흥미로운 다른 스코어를 발견할 수도 있습니다.) 그다음에는 그다음으로 큰 변동을 설명하는 두 번째 스코어를, 그다음에는 세 번째 스코어를 "
+"보는 식으로 이어 갑니다. 가장 자주 그리는 그림은 다음과 같습니다."
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"time-series plots of the scores, or sequence order plots, depending on how the rows of |X| are "
+"ordered"
+msgstr "|X|\\ 의 행이 어떤 순서로 되어 있는지에 따라, 스코어의 시계열 그림 또는 순서 그림"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid "scatter plots of one score against another score"
+msgstr "한 스코어를 다른 스코어에 대해 그린 산점도"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"An important point with PCA is that every row of |X| is multiplied by the same loadings in |P|, so"
+" two rows that are similar in |X| have similar scores in :math:`\\mathbf{T}`. We can see this "
+"quite easily using the previous equation. Imagine two similar observations taken from a process at"
+" different points in time. It would be quite hard to identify those similar points by looking at "
+"the :math:`K` columns of raw data, especially when the two rows are not close to each other. But "
+"with PCA, these two similar rows are multiplied by the same coefficients in |P| and will therefore"
+" give similar values of :math:`t`. So score plots allow us to rapidly locate similar observations."
+msgstr ""
+"PCA에서 중요한 점은 |X|\\ 의 모든 행에 |P|\\ 의 같은 로딩을 곱한다는 것입니다. 따라서 |X|\\ 에서 비슷한 두 행은 :math:`\\mathbf{T}`\\ "
+"에서도 스코어가 비슷합니다. 이것은 앞의 식을 사용하면 쉽게 알 수 있습니다. 한 공정에서 서로 다른 시점에 얻은 비슷한 관측값 두 개를 상상해 보십시오. 원자료의 "
+":math:`K`\\ 개 열을 보고 이 비슷한 점들을 찾아내기는 상당히 어렵습니다. 두 행이 서로 가까이 있지 않으면 특히 그렇습니다. 그러나 PCA에서는 이 비슷한 두 행에 "
+"|P|\\ 의 같은 계수를 곱하므로 :math:`t`\\ 의 값도 비슷해집니다. 그래서 스코어 그림을 사용하면 비슷한 관측값을 빨리 찾을 수 있습니다."
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"The converse needs care. Two rows with similar scores are similar only in the part of |X| that the"
+" :math:`A` components describe, so check that both also have a small :ref:`SPE "
+"<LVM_geometric_predictions>`, their distance off the model plane."
+msgstr ""
+"그 역은 주의해야 합니다. 스코어가 비슷한 두 행은 |X| 가운데 :math:`A`\\ 개의 성분이 설명하는 부분에서만 비슷합니다. 따라서 두 행의 :ref:`SPE "
+"<LVM_geometric_predictions>`, 즉 모형 평면에서 떨어진 거리도 모두 작은지 확인하십시오."
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"When investigating score plots we look for *clustering*, *outliers*, time-based *patterns*. We can"
+" also colour-code our plots to be more informative. Let's take a look at each of these."
+msgstr ""
+"스코어 그림을 조사할 때는 **군집**, **이상치**, 시간에 따른 **패턴**\\ 을 찾습니다. 그림에 색을 사용하여 정보를 더할 수도 있습니다. 하나씩 살펴봅시다."
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid "**Clustering**"
+msgstr "**군집**"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"We usually start by looking at the :math:`(\\mathbf{t}_1, \\mathbf{t}_2)` scatterplot of the "
+"scores, the two directions of greatest variation in the data. As just previously explained, "
+"observations in the rows of |X| that are similar will fall close to each other, i.e. they cluster "
+"together, in these score plots. Here is an example of a score plot, calculated from data from a "
+"fluidized catalytic cracking (FCC) process [Taken from the Masters thesis of Carol Slama (McMaster"
+" University, p 78, 1991)]."
+msgstr ""
+"보통 데이터에서 변동이 가장 큰 두 방향인 스코어 :math:`(\\mathbf{t}_1, \\mathbf{t}_2)`\\ 의 산점도부터 봅니다. 바로 앞에서 설명했듯이, "
+"|X|\\ 의 행에 있는 비슷한 관측값들은 이런 스코어 그림에서 서로 가까이 놓입니다. 즉 군집을 이룹니다. 다음은 유동층 접촉 분해(FCC, *fluidized "
+"catalytic cracking*) 공정의 데이터로 계산한 스코어 그림의 예입니다[Carol Slama의 석사학위논문(McMaster University, p 78, "
+"1991)에서 가져옴]."
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid "Screenshot from thesis; used with permission (see gmail email on 16 December 2011)"
+msgstr "학위논문의 화면 캡처. 허락을 받아 사용함(2011년 12월 16일자 gmail 이메일 참조)"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"It shows how the process was operating in region A, then moved to region B and finally region C. "
+"This provides a 2-dimensional window into the movements from the :math:`K=147` original variables."
+msgstr ""
+"이 그림은 공정이 영역 A에서 운전되다가 영역 B로, 마지막으로 영역 C로 이동한 것을 보여 줍니다. 이로써 원래 변수 :math:`K=147`\\ 개의 움직임을 2차원으로 볼"
+" 수 있습니다."
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid "**Outliers**"
+msgstr "**이상치**"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"Outliers are readily detected in a score plot, and using the equation below we can see why. Recall"
+" that the data in |X| have been centered and scaled, so the :math:`x`-value for a variable that is"
+" operating at the mean level will be roughly zero. An observation that is at the mean value for "
+"all :math:`K` variables will have a score vector of :math:`\\mathbf{t}_i = [0, 0, \\ldots, 0]`. An"
+" observation that is unusual when the variables are considered together is called a "
+":index:`multivariate outlier <single: multivariate outlier>`; it need not be unusual in any single"
+" variable. One kind has one or more score values that are far from zero, and will show up on the "
+"outer edges of the score scatterplots. The other kind lies far off the model plane, and shows up "
+"in the :ref:`SPE <LVM_geometric_predictions>` instead."
+msgstr ""
+"이상치는 스코어 그림에서 쉽게 탐지할 수 있으며, 아래의 식을 사용하면 그 이유를 알 수 있습니다. |X|\\ 의 데이터는 중심화하고 척도화했으므로, 평균 수준에서 운전되는 "
+"변수의 :math:`x`-값은 대략 0이라는 점을 떠올리십시오. :math:`K`\\ 개의 변수 모두에서 평균값에 있는 관측값의 스코어 벡터는 "
+":math:`\\mathbf{t}_i = [0, 0, \\ldots, 0]`\\ 입니다. 변수들을 함께 고려할 때 비정상적인 관측값을 :index:`다변량 이상치 "
+"<single: multivariate outlier>`\\ 라고 합니다. 이런 관측값이 개별 변수에서 반드시 비정상적인 것은 아닙니다. 한 종류는 0에서 멀리 떨어진 스코어 "
+"값을 하나 이상 가지며, 스코어 산점도의 바깥쪽 가장자리에 나타납니다. 다른 종류는 모형 평면에서 멀리 떨어져 있으며, 스코어 그림 대신 :ref:`SPE "
+"<LVM_geometric_predictions>`\\ 에 나타납니다."
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"Sometimes all it takes is for one variable, :math:`x_{i,k}` to be far away from its average to "
+"cause :math:`t_{i,a}` to be large:"
+msgstr "때로는 변수 하나(:math:`x_{i,k}`)가 평균에서 멀리 떨어져 있는 것만으로도 :math:`t_{i,a}`\\ 가 커집니다."
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"But usually it is a combination of more than one :math:`x`-variable. There are :math:`K` terms in "
+"this equation, each of which *contribute* to the score value. A bar plot of each of these "
+":math:`K` terms, :math:`x_{i,k} \\,\\, p_{k,a}`, is called a :index:`contribution plot <single: "
+"contribution plot>`. It shows which variable(s) most contribute to the large score value."
+msgstr ""
+"그러나 보통은 둘 이상의 :math:`x`-변수가 결합된 결과입니다. 이 식에는 :math:`K`\\ 개의 항이 있으며, 각 항이 스코어 값에 **기여합니다**. 이 "
+":math:`K`\\ 개의 항 :math:`x_{i,k} \\,\\, p_{k,a}` 각각을 그린 막대 그림을 :index:`기여도 그림 <single: contribution"
+" plot>`\\ 이라고 합니다. 이 그림은 큰 스코어 값에 가장 많이 기여한 변수가 무엇인지 보여 줍니다."
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"As an example from the :ref:`food texture data <LVM_food_texture_example>` from earlier, we saw "
+"that observation 33 had a large negative :math:`\\mathbf{t}_1` value. From :ref:`that prior "
+"equation <LVM_eqn_LVM_t1_food_texture>`:"
+msgstr ""
+"앞에서 다룬 :ref:`식품 조직감 데이터 <LVM_food_texture_example>`\\ 의 예에서, 관측값 33의 :math:`\\mathbf{t}_1` 값은 큰 "
+"음수였습니다. :ref:`앞의 그 식 <LVM_eqn_LVM_t1_food_texture>`\\ 에서 다음을 얻습니다."
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"The model itself reports :math:`t_{33,1} = -4.17`; the small gap comes from rounding the loadings "
+"to two decimals. The :math:`K=5` terms that contribute to this value are illustrated as a bar "
+"plot, where the sum of the bar heights add up to :math:`-4.17`:"
+msgstr ""
+"모형 자체는 :math:`t_{33,1} = -4.17`\\ 을 보고합니다. 작은 차이는 로딩을 소수 둘째 자리까지 반올림했기 때문입니다. 이 값에 기여하는 "
+":math:`K=5`\\ 개의 항을 막대 그림으로 나타냈으며, 막대 높이의 합은 :math:`-4.17`\\ 입니다."
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid "Contribution of each variable to the first score of observation 33, all negative"
+msgstr "관측값 33의 첫 번째 스코어에 대한 각 변수의 기여도. 모두 음수입니다."
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid "``score_contributions`` computes those :math:`K` terms, one row per observation:"
+msgstr "``score_contributions``\\ 는 관측값마다 한 행씩 이 :math:`K`\\ 개의 항을 계산합니다."
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"The bars summing to the score is what makes them contributions: each one is the amount of "
+":math:`t_{33,1}` that a single variable supplied. Notice also that this is not the loading plot. A"
+" loading describes the whole data set, while a contribution describes one observation, so a "
+"variable with a large loading contributes nothing to an observation that sits at that variable's "
+"average value."
+msgstr ""
+"막대들을 더하면 스코어가 되므로 이를 기여도라고 부릅니다. 각 막대는 :math:`t_{33,1}` 가운데 변수 하나가 차지하는 양입니다. 이것은 로딩 그림이 아니라는 점에도 "
+"유의하십시오. 로딩은 데이터 집합 전체를 설명하지만, 기여도는 관측값 하나를 설명합니다. 따라서 로딩이 큰 변수라도, 그 변수의 평균값에 있는 관측값에는 아무것도 기여하지 "
+"않습니다."
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"This gives a more accurate indication of exactly how the low :math:`t_{33,1}` value was achieved. "
+"Previously we had said that pastry 33 was denser than the other pastries, and had a higher "
+"fracture angle; now we can see the relative contributions from each variable more clearly."
+msgstr ""
+"이 그림은 낮은 :math:`t_{33,1}` 값이 정확히 어떻게 나왔는지를 더 정확하게 보여 줍니다. 앞에서는 페이스트리 33이 다른 페이스트리보다 밀도가 높고 파단 각도가 "
+"크다고 했습니다. 이제 각 변수의 상대적인 기여도를 더 분명하게 볼 수 있습니다."
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"In the figure from the FCC process (in the :ref:`preceding subsection on clustering "
+"<LVM_slama_thesis_screenshot_>`), the cluster marked C was far from the origin, relative to the "
+"other observations. This indicates that the process was operating differently around that time. If"
+" the model is built only from normal operation, then normal operation is found around the center "
+"of the score plot. These outlying observations can be investigated as to why they are unusual by "
+"constructing contribution bar plots for a few of the points in cluster C."
+msgstr ""
+"FCC 공정의 그림(:ref:`앞의 군집에 대한 부분 <LVM_slama_thesis_screenshot_>` 참조)에서 C로 표시한 군집은 다른 관측값에 비해 원점에서 멀리 "
+"떨어져 있었습니다. 이는 그 무렵 공정이 다르게 운전되고 있었음을 나타냅니다. 정상 운전의 데이터만으로 모형을 만들면, 정상 운전은 스코어 그림의 중심 주위에 나타납니다. "
+"이렇게 멀리 떨어진 관측값이 왜 비정상적인지는, 군집 C에 있는 점 몇 개의 기여도 막대 그림을 만들어 조사할 수 있습니다."
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid "**Time-based or sequence-based trends**"
+msgstr "**시간 또는 순서에 따른 추세**"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"Any strong and consistent time-based or sequence-order trends in the raw data will be reflected in"
+" the scores also. Visual observation of each score vector may show interesting phenomena such as "
+"oscillations, spikes or other patterns of interest. As just described, contribution plots can be "
+"used to see which of the original variables in |X| are most related with these phenomena."
+msgstr ""
+"원자료에 시간이나 순서에 따른 강하고 일관된 추세가 있으면 스코어에도 나타납니다. 각 스코어 벡터를 눈으로 살펴보면 진동, 스파이크 등 관심을 끄는 패턴을 발견할 수 있습니다."
+" 바로 앞에서 설명했듯이, 기여도 그림을 사용하면 |X|\\ 의 원래 변수 가운데 어느 것이 이런 현상과 가장 관련이 깊은지 알 수 있습니다."
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid "**Colour-coding**"
+msgstr "**색 구분**"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"Plotting any two score variables on a scatter plot shows how the observations are spread in those "
+"two uncorrelated directions. Additional information can be provided by :ref:`colour-coding the "
+"points on the plot <reference_to_use_of_colour>` by some other, 3rd variable of interest. For "
+"example, a binary colour scheme could denote success or failure of each observation."
+msgstr ""
+"두 스코어 변수를 산점도로 그리면 관측값이 상관없는 그 두 방향으로 어떻게 퍼져 있는지 알 수 있습니다. 관심 있는 다른 3번째 변수에 따라 :ref:`그림의 점을 색으로 구분"
+" <reference_to_use_of_colour>`\\ 하면 정보를 더할 수 있습니다. 예를 들어 두 가지 색으로 각 관측값의 성공 또는 실패를 나타낼 수 있습니다."
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"A continuous 3rd variable can be implied using a sequential colour scale, going from light to "
+"dark, together with an accompanying legend. For example profitability of operation at that point, "
+"or some other process variable. A 4th dimension could be inferred by plotting smaller or larger "
+"points. We saw an example of these :ref:`high-density visualizations <reference_to_use_of_colour>`"
+" earlier."
+msgstr ""
+"연속형인 3번째 변수는 옅은 색에서 짙은 색으로 변하는 순차적인 색 척도와 범례를 함께 사용하여 나타낼 수 있습니다. 예를 들면 그 시점에서의 운전 수익성이나 다른 공정 "
+"변수입니다. 점의 크기를 작거나 크게 하여 4번째 차원을 나타낼 수도 있습니다. 이러한 :ref:`고밀도 시각화 <reference_to_use_of_colour>`\\ 의 "
+"예는 앞에서 보았습니다."
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid "**Summary**"
+msgstr "**요약**"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid "Points close to the average appear at the origin of the score plot."
+msgstr "평균에 가까운 점은 스코어 그림의 원점에 나타납니다."
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid "Scores further out are either outliers or naturally extreme observations."
+msgstr "멀리 떨어진 스코어는 이상치이거나, 자연스럽게 생기는 극단적인 관측값입니다."
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"We can infer, *in general*, why a point is at the outer edge of a score plot by cross-referencing "
+"with the loadings. This is because the scores are a linear combination of the data in |X| as given"
+" by the coefficients in |P|."
+msgstr ""
+"점이 왜 스코어 그림의 바깥쪽 가장자리에 있는지는 로딩과 대조하여 **일반적으로** 추론할 수 있습니다. 스코어는 |P|\\ 의 계수를 사용한 |X| 데이터의 선형결합이기 "
+"때문입니다."
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"We can *determine exactly why* a point is at the outer edge of a score plot by constructing a "
+"contribution plot to see which of the original variables in |X| are most related with a particular"
+" score. This provides a more precise indication of exactly why a score is at its given position."
+msgstr ""
+"점이 **정확히 왜** 스코어 그림의 바깥쪽 가장자리에 있는지는, 기여도 그림을 만들어 |X|\\ 의 원래 변수 가운데 어느 것이 특정 스코어와 가장 관련이 깊은지 살펴보면 "
+"**알아낼 수 있습니다**. 이 방법은 스코어가 그 위치에 있는 이유를 더 정밀하게 알려 줍니다."
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"Original observations in |X| that are similar to each other will be similar in the score plot, "
+"while observations much further apart are dissimilar. This comes from the way the scores are "
+"computed: every row is multiplied by the same loadings. Two observations that are close in the "
+"score plot are similar in the part of |X| the model describes, provided both have a small SPE. It "
+"is much easier to detect this similarity in an :math:`A`-dimensional space than the original "
+":math:`K`-dimensional space."
+msgstr ""
+"|X|\\ 에서 서로 비슷한 원래 관측값들은 스코어 그림에서도 비슷하고, 훨씬 멀리 떨어진 관측값들은 비슷하지 않습니다. 이는 스코어를 계산하는 방법에서 나옵니다. 모든 행에 "
+"같은 로딩을 곱하기 때문입니다. 스코어 그림에서 가까운 두 관측값은, 둘 다 SPE가 작다면 |X| 가운데 모형이 설명하는 부분에서 비슷합니다. 이러한 유사성은 원래의 "
+":math:`K`\\ 차원 공간보다 :math:`A`\\ 차원 공간에서 훨씬 쉽게 탐지할 수 있습니다."
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid "Interpreting loading plots"
+msgstr "로딩 그림의 해석"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"Recall that the :index:`loadings plot <pair: loadings plot, interpretation of; latent variable "
+"modelling>` is a plot of the direction vectors that define the model. Returning back to a previous"
+" illustration:"
+msgstr ""
+":index:`로딩 그림 <pair: loadings plot, interpretation of; latent variable modelling>`\\ 은 모형을 정의하는 방향"
+" 벡터를 그린 것임을 떠올리십시오. 앞에서 본 그림으로 돌아가 봅시다."
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"A centred swarm of points in the axes x1, x2 and x3, with two perpendicular lines through the "
+"origin, labelled 1st component and 2nd component, and a dotted rectangle that outlines the plane "
+"they span. Two points are joined to each line by perpendicular lines."
+msgstr ""
+"축이 x1, x2, x3인 공간에 있는 중심화한 점 무리와, 원점을 지나며 서로 수직인 두 직선 1st component(첫 번째 성분)와 2nd component(두 번째 "
+"성분), 그리고 두 직선이 이루는 평면의 윤곽을 나타내는 점선 직사각형. 두 점이 각 직선에 수직선으로 이어져 있습니다."
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"In this system the first component, :math:`\\mathbf{p}_1`, is oriented primarily in the "
+":math:`x_2` direction, with smaller amounts in the other directions. A loadings plot would show a "
+"large coefficient (negative or positive) for the :math:`x_2` variable and smaller coefficients for"
+" the others. Imagine this were the only component in the model, i.e. it is a one-component model. "
+"Suppose also that these three variables are in the same units and were centered but not scaled. "
+"Then :math:`x_2` varies far more than the other two, so most of the total variance in the system "
+"is in :math:`x_2`. Say these 3 variables represented the quality of our product, and we had been "
+"getting complaints about the variability of it. This model indicates that most of that "
+"variability, in these units, is in :math:`x_2`."
+msgstr ""
+"이 시스템에서 첫 번째 성분 :math:`\\mathbf{p}_1`\\ 은 주로 :math:`x_2` 방향을 향하며, 다른 방향으로는 그보다 적게 향합니다. 로딩 그림에서는 "
+"변수 :math:`x_2`\\ 의 계수가 크고(음수 또는 양수) 다른 변수의 계수는 더 작을 것입니다. 이것이 모형의 유일한 성분이라고, 즉 성분이 하나인 모형이라고 상상해 "
+"보십시오. 또한 이 세 변수의 단위가 같고, 중심화는 했지만 척도화는 하지 않았다고 가정합시다. 그러면 :math:`x_2`\\ 는 다른 두 변수보다 훨씬 크게 변하므로, "
+"시스템의 전체 분산 가운데 대부분이 :math:`x_2`\\ 에 있습니다. 이 3개의 변수가 제품의 품질을 나타내고, 품질의 변동에 대한 불만이 접수되고 있었다고 합시다. 이 "
+"모형은 이 단위로 볼 때 그 변동의 대부분이 :math:`x_2`\\ 에 있음을 나타냅니다."
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"With centered and scaled data this cannot be read from a loading. Every variable then has a "
+"variance of 1.0, and a variable with a small coefficient in the first loading is one that the "
+"first component explains poorly (its :ref:`R2 value <LVM_PCA_R2_values>` is low), not one that "
+"varies little."
+msgstr ""
+"중심화하고 척도화한 데이터에서는 로딩에서 이것을 읽어 낼 수 없습니다. 그때는 모든 변수의 분산이 1.0입니다. 첫 번째 로딩에서 계수가 작은 변수는 거의 변하지 않는 변수가 "
+"아니라, 첫 번째 성분이 잘 설명하지 못하는(:ref:`R2 값 <LVM_PCA_R2_values>`\\ 이 낮은) 변수입니다."
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"Let's consider another visual example where two variables, :math:`x_1` and :math:`x_2`, are the "
+"predominant directions in which the observations vary; the :math:`x_3` variable is only \"noise\"."
+" Further, let the relationship between :math:`x_1` and :math:`x_2` have a negative correlation."
+msgstr ""
+"눈으로 볼 수 있는 다른 예를 생각해 봅시다. 관측값은 주로 두 변수 :math:`x_1`\\ 과 :math:`x_2`\\ 의 방향으로 변하고, 변수 :math:`x_3`\\ "
+"은 \"잡음\"일 뿐입니다. 또한 :math:`x_1`\\ 과 :math:`x_2` 사이에는 음의 상관이 있다고 합시다."
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"The axes x1, x2 and x3, each drawn in its positive and its negative direction. The points lie "
+"along a line labelled 1st component, which runs between the +x1 and -x2 directions on one side and"
+" between -x1 and +x2 on the other, with almost no spread in the x3 direction."
+msgstr ""
+"양의 방향과 음의 방향으로 각각 그린 축 x1, x2, x3. 점들은 1st component(첫 번째 성분)라고 표시된 직선을 따라 놓여 있습니다. 이 직선은 한쪽에서는 "
+"+x1 방향과 -x2 방향 사이로, 다른 쪽에서는 -x1 방향과 +x2 방향 사이로 지나며, x3 방향으로는 거의 퍼져 있지 않습니다."
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"A model of such a system would have a loading vector with roughly equal weight in the :math:`+x_1`"
+" direction as it has in the :math:`-x_2` direction. The direction could be represented as "
+":math:`\\mathbf{p}_1 = [+1,\\, -1,\\, 0]`, or rescaled as a unit vector:  :math:`\\mathbf{p}_1 = "
+"[+0.707,\\, -0.707,\\, 0]`. An equivalent representation, with exactly the same interpretation, "
+"could be :math:`\\mathbf{p}_1 = [-0.707,\\, +0.707,\\, 0]`."
+msgstr ""
+"이러한 시스템의 모형에서 로딩 벡터는 :math:`+x_1` 방향과 :math:`-x_2` 방향의 가중치가 대략 같습니다. 이 방향은 :math:`\\mathbf{p}_1 = "
+"[+1,\\, -1,\\, 0]`\\ 으로, 또는 단위 벡터로 척도를 바꾸어 :math:`\\mathbf{p}_1 = [+0.707,\\, -0.707,\\, 0]`\\ 으로 "
+"나타낼 수 있습니다. 해석이 정확히 같은 동등한 표현으로 :math:`\\mathbf{p}_1 = [-0.707,\\, +0.707,\\, 0]`\\ 도 가능합니다."
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid "This illustrates three points:"
+msgstr "이 예는 세 가지를 보여 줍니다."
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"Variables which have little contribution to a direction have almost zero weight in that loading."
+msgstr "어떤 방향에 거의 기여하지 않는 변수는 그 로딩에서 가중치가 거의 0입니다."
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"Strongly correlated variables, will have approximately the same weight value when they are "
+"positively correlated. In a loadings plot of :math:`p_a` vs :math:`p_b` they will appear near each"
+" other, while negatively correlated variables will appear diagonally opposite each other. This "
+"holds for variables far from the origin of the loadings plot, that is, variables which those two "
+"components explain well."
+msgstr ""
+"강하게 상관된 변수들은 상관이 양일 때 가중치 값이 거의 같습니다. :math:`p_a` 대 :math:`p_b`\\ 의 로딩 그림에서 이 변수들은 서로 가까이 나타나고, 음의"
+" 상관이 있는 변수들은 대각선으로 서로 반대쪽에 나타납니다. 이는 로딩 그림의 원점에서 멀리 있는 변수, 즉 그 두 성분이 잘 설명하는 변수에 대해 성립합니다."
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"Signs of the loading variables are useful to compare within a direction vector; but a loading "
+"vector and its score vector can both be multiplied by :math:`-1` without changing the model or its"
+" interpretation."
+msgstr ""
+"로딩 변수의 부호는 한 방향 벡터 안에서 비교할 때 유용합니다. 그러나 로딩 벡터와 그 스코어 벡터에 모두 :math:`-1`\\ 을 곱해도 모형이나 그 해석은 변하지 "
+"않습니다."
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"This is why they are called loadings: they show how the original variables load, (contribute), to "
+"creating the component."
+msgstr "그래서 이를 로딩이라고 부릅니다. 로딩은 원래 변수들이 성분을 만드는 데 얼마나 실리는지(*load*), 즉 기여하는지를 보여 줍니다."
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"Another issue to consider is the case when one has many highly correlated variables. Consider the "
+":ref:`room temperature example <LVM_room_temperature_example>` where the four temperatures are "
+"highly correlated with each other. The first component from the PCA model is shown here:"
+msgstr ""
+"상관이 높은 변수가 많은 경우도 생각해 보아야 합니다. 네 온도가 서로 강하게 상관된 :ref:`실내 온도의 예 <LVM_room_temperature_example>`\\ 를"
+" 봅시다. PCA 모형의 첫 번째 성분은 다음과 같습니다."
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid "First loading vector: the four corners carry almost equal weight"
+msgstr "첫 번째 로딩 벡터: 네 모서리의 가중치가 거의 같습니다."
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"Notice how the model spreads the weights out evenly over all the correlated variables. Each "
+"variable is individually important. A method that selects variables might keep one thermometer and"
+" drop the other three. PCA does not: the direction of greatest variance weights the four almost "
+"equally. This is a common feature in latent variable models: variables which have roughly equal "
+"influence on defining a direction are correlated with each other and will have roughly equal "
+"numeric weights."
+msgstr ""
+"모형이 상관된 모든 변수에 가중치를 고르게 나누어 준다는 점에 주목하십시오. 각 변수는 개별적으로 중요합니다. 변수를 선택하는 방법이라면 온도계 하나만 남기고 나머지 세 개를 "
+"버릴 수도 있습니다. PCA는 그렇게 하지 않습니다. 분산이 가장 큰 방향은 네 온도계에 거의 같은 가중치를 줍니다. 이는 잠재변수 모형의 공통된 특징입니다. 한 방향을 "
+"정의하는 데 대략 같은 영향을 주는 변수들은 서로 상관되어 있으며, 가중치의 값도 대략 같습니다."
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"Finally, a variable with small weights in every one of the :math:`A` components kept is poorly "
+"explained by the model: its :ref:`R2 value <LVM_PCA_R2_values>` is low, and it is nearly "
+"uncorrelated with the patterns the model describes. Whether to remove it depends on the purpose of"
+" the model; first check that a further component does not pick it up."
+msgstr ""
+"마지막으로, 모형에 남긴 :math:`A`\\ 개의 성분 모두에서 가중치가 작은 변수는 모형이 잘 설명하지 못하는 변수입니다. 그 :ref:`R2 값 "
+"<LVM_PCA_R2_values>`\\ 은 낮고, 모형이 설명하는 패턴과 거의 상관이 없습니다. 이 변수를 제거할지는 모형의 목적에 따라 다릅니다. 먼저 성분을 하나 더 "
+"추가해도 이 변수를 설명하지 못하는지 확인하십시오."
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid "Interpreting loadings and scores together"
+msgstr "로딩과 스코어의 공동 해석"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"It is helpful to visualize any two score vectors, e.g. :math:`\\mathbf{t}_1` *vs* "
+":math:`\\mathbf{t}_2`, in a scatterplot: the :math:`N` points in the scatterplot are the "
+"projection of the raw data onto the model plane described by the two loadings vectors, "
+":math:`\\mathbf{p}_1` and :math:`\\mathbf{p}_2`."
+msgstr ""
+"두 스코어 벡터를, 예를 들어 :math:`\\mathbf{t}_1` 대 :math:`\\mathbf{t}_2`\\ 의 산점도로 시각화하는 것이 도움이 됩니다. 산점도의 점 "
+":math:`N`\\ 개는 두 로딩 벡터 :math:`\\mathbf{p}_1`\\ 과 :math:`\\mathbf{p}_2`\\ 로 나타낸 모형 평면 위로 원자료를 투영한 "
+"것입니다."
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"Any two loadings can also be shown in a scatterplot and interpreted by recalling that each loading"
+" direction is orthogonal to the other direction."
+msgstr "두 로딩도 산점도로 나타낼 수 있으며, 각 로딩 방향이 다른 방향과 직교한다는 점을 떠올리면서 해석합니다."
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid "Score plot and loading plot of the first two components, side by side"
+msgstr "나란히 놓은, 처음 두 성분의 스코어 그림과 로딩 그림"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"Side-by-side, these 2 plots very helpfully characterize all the observations in the data set. "
+"Recall observation 33 had a large, negative :math:`t_1` value. It had an above average fracture "
+"angle, an above average density, a below average crispiness value of 7, and below average oil "
+"level of 15.5."
+msgstr ""
+"이 2개의 그림을 나란히 놓으면 데이터 집합에 있는 모든 관측값의 특징을 파악하는 데 큰 도움이 됩니다. 관측값 33의 :math:`t_1` 값이 큰 음수였던 것을 "
+"떠올리십시오. 이 관측값은 파단 각도와 밀도가 평균보다 높고, 바삭함 값은 7로 평균보다 낮으며, 기름 함량도 15.5로 평균보다 낮았습니다."
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"It is no coincidence that we can mentally superimpose these two plots and come to exactly the same"
+" conclusions, using only the plots. This result comes from the fact that the scores (left) are "
+"just a linear combination of the raw data, with weighting given by the loadings (right)."
+msgstr ""
+"두 그림을 머릿속에서 겹쳐 보고, 그림만으로 정확히 같은 결론에 이를 수 있는 것은 우연이 아닙니다. 스코어(왼쪽)가 로딩(오른쪽)을 가중치로 사용한 원자료의 선형결합일 뿐이기"
+" 때문입니다."
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"Use these two plots to characterize what values the 5 measurements would have been for these "
+"observations:"
+msgstr "이 두 그림을 사용하여, 다음 관측값에서 5개의 측정값이 어떠했을지 설명해 보십시오."
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid "sample 8:"
+msgstr "표본 8:"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid "sample 20:"
+msgstr "표본 20:"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid "sample 35:"
+msgstr "표본 35:"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid "sample 42:"
+msgstr "표본 42:"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"Check your answers against the centered and scaled data, where 0 is the average of a variable and "
+"the units are standard deviations. Sample 42 is close to the origin of the score plot, and all "
+"five of its measurements are within 0.3 standard deviations of average."
+msgstr ""
+"여러분의 답을 중심화하고 척도화한 데이터와 비교하여 확인하십시오. 이 데이터에서 0은 변수의 평균이고 단위는 표준편차입니다. 표본 42는 스코어 그림의 원점에 가까우며, 다섯 "
+"측정값 모두 평균에서 표준편차의 0.3배 이내에 있습니다."
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid "The biplot: scores and loadings on one plot"
+msgstr "바이플롯: 한 그림에 나타낸 스코어와 로딩"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"A biplot draws the two plots on one pair of axes: a point for the scores of each observation, and "
+"an arrow from the origin for the loadings of each variable. An observation that lies far out in "
+"the direction of an arrow is high in that variable, and one that lies far out in the opposite "
+"direction is low. Observation 33 lies in the direction of the arrows for density and fracture, and"
+" opposite to those for oil and crispy, as the two separate plots showed."
+msgstr ""
+"바이플롯(*biplot*)은 두 그림을 한 쌍의 축에 그립니다. 각 관측값의 스코어는 점으로, 각 변수의 로딩은 원점에서 나오는 화살표로 나타냅니다. 어떤 화살표의 방향으로 "
+"멀리 있는 관측값은 그 변수의 값이 높고, 반대 방향으로 멀리 있는 관측값은 그 변수의 값이 낮습니다. 관측값 33은 밀도(density)와 파단 각도(fracture)의 "
+"화살표 방향에 있고, 기름 함량(oil)과 바삭함(crispy)의 화살표와는 반대 방향에 있습니다. 이는 따로 그린 두 그림에서 본 것과 같습니다."
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"The product of a score and a loading does not change if the score is divided by a number and the "
+"loading is multiplied by the same number. A biplot can therefore be scaled in more than one way, "
+"and the scaling decides what its distances and angles mean (Gabriel, 1971). Two scalings are "
+"common:"
+msgstr ""
+"스코어를 어떤 수로 나누고 로딩에 같은 수를 곱하면 스코어와 로딩의 곱은 변하지 않습니다. 따라서 바이플롯은 여러 가지 방법으로 척도화할 수 있으며, 그 방법에 따라 거리와 "
+"각도의 의미가 달라집니다(Gabriel, 1971). 흔히 쓰는 척도화 방법은 두 가지입니다."
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"**The scores and loadings as they are**, :math:`t_{i,a}` and :math:`p_{k,a}`. The distance between"
+" two points approximates the distance between those two observations in the centered and scaled "
+"data."
+msgstr ""
+"**스코어와 로딩을 그대로 사용**\\ (:math:`t_{i,a}`\\ 와 :math:`p_{k,a}`). 두 점 사이의 거리는 중심화하고 척도화한 데이터에서 그 두 관측값 "
+"사이의 거리를 근사합니다."
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"**The scores divided by their standard deviation**, :math:`t_{i,a}/s_a`, **and the loadings "
+"multiplied by it**, :math:`s_a\\,p_{k,a}`. The cosine of the angle between two arrows approximates"
+" the correlation between those two variables: a small angle is a strong positive correlation, 180 "
+"degrees a strong negative one, and 90 degrees no correlation."
+msgstr ""
+"**스코어는 표준편차로 나누고**\\ (:math:`t_{i,a}/s_a`) **로딩에는 표준편차를 곱함**\\ (:math:`s_a\\,p_{k,a}`). 두 화살표 사이의 "
+"각도의 코사인은 그 두 변수 사이의 상관을 근사합니다. 각도가 작으면 강한 양의 상관, 180도이면 강한 음의 상관, 90도이면 상관이 없는 것입니다."
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"Both approximations are good only for the observations and variables that the two components "
+"describe well: a low SPE, or a high :ref:`R2 value <LVM_PCA_R2_values>`. In both scalings, all the"
+" arrows may be made longer by the same factor, so that they can be seen among the points, and the "
+"two axes must have the same scale."
+msgstr ""
+"두 근사는 모두 두 성분이 잘 설명하는 관측값과 변수, 즉 SPE가 낮거나 :ref:`R2 값 <LVM_PCA_R2_values>`\\ 이 높은 경우에만 좋습니다. 두 척도화 "
+"방법 모두에서, 화살표가 점들 사이에서 잘 보이도록 모든 화살표를 같은 배수만큼 길게 그릴 수 있으며, 두 축의 척도는 같아야 합니다."
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"Two biplots of the food texture model, each with 50 points for the observations and five arrows "
+"for the variables. The axes are component 1, 61%, and component 2, 26%. In both, crispy points to "
+"the right and fracture to the opposite side, oil points to the lower right and density to the "
+"opposite side, and hardness points up. Observation 33 is the point furthest to the left, between "
+"the arrows for fracture and density. In the left panel the angle between oil and hardness is about"
+" 118 degrees; in the right panel it is about 102 degrees."
+msgstr ""
+"식품 조직감 모형의 바이플롯 두 개. 각각 관측값을 나타내는 점 50개와 변수를 나타내는 화살표 다섯 개가 있습니다. 축은 성분 1(61%)과 성분 2(26%)입니다. 두 그림"
+" 모두에서 바삭함(crispy)은 오른쪽을, 파단 각도(fracture)는 그 반대쪽을 가리키고, 기름 함량(oil)은 오른쪽 아래를, 밀도(density)는 그 반대쪽을 "
+"가리키며, 경도(hardness)는 위쪽을 가리킵니다. 관측값 33은 가장 왼쪽에 있는 점으로, 파단 각도와 밀도의 화살표 사이에 있습니다. 기름 함량과 경도 사이의 각도는 "
+"왼쪽 패널에서 약 118도이고, 오른쪽 패널에서 약 102도입니다."
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"The same model in two scalings. Read the distances between the points from the left panel, and the"
+" angles between the arrows from the right panel."
+msgstr "같은 모형을 두 가지로 척도화한 것. 점 사이의 거리는 왼쪽 패널에서, 화살표 사이의 각도는 오른쪽 패널에서 읽으십시오."
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"The two panels hold the same model, and lead to different readings. Oil and hardness are almost "
+"uncorrelated. The angle between their arrows in the right panel agrees with that, while the angle "
+"in the left panel suggests a clear negative correlation. Before you read a distance or an angle "
+"from a biplot that someone else drew, find out which scaling it uses."
+msgstr ""
+"두 패널은 같은 모형을 나타내지만 서로 다르게 읽힙니다. 기름 함량과 경도는 거의 상관이 없습니다. 오른쪽 패널에서 두 화살표 사이의 각도는 이와 일치하지만, 왼쪽 패널의 "
+"각도는 뚜렷한 음의 상관이 있는 것처럼 보입니다. 다른 사람이 그린 바이플롯에서 거리나 각도를 읽기 전에, 어떤 척도화 방법을 사용했는지 알아보십시오."
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"A biplot of a :ref:`company's product and that of its competitor <APPS_competitor_biplot>` shows "
+"how much can be learned from one."
+msgstr ""
+":ref:`한 회사의 제품과 경쟁사 제품 <APPS_competitor_biplot>`\\ 의 바이플롯은 바이플롯 하나에서 얼마나 많은 것을 알 수 있는지 보여 줍니다."

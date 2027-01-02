@@ -1,0 +1,204 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: latent-variable-modelling/principal-component-analysis/geometric-explanation-of-pca.rst
+msgid "Geometric explanation of PCA"
+msgstr "PCA の幾何学的な説明"
+
+#: latent-variable-modelling/principal-component-analysis/geometric-explanation-of-pca.rst
+msgid ""
+"We refer to a :math:`K`-dimensional space when referring to the data in |X|. We will start by "
+"looking at the geometric interpretation of PCA when |X| has 3 columns, in other words a "
+"3-dimensional space, using measurements: :math:`[x_1, x_2, x_3]`."
+msgstr ""
+"|X| のデータについて述べるとき、\\ :math:`K` 次元空間という言い方をします。まず、\\ |X| に 3 列がある場合、つまり測定値 :math:`[x_1, x_2, x_3]` "
+"を使った 3 次元空間の場合について、PCA の幾何学的な解釈を見ていきます。"
+
+#: latent-variable-modelling/principal-component-analysis/geometric-explanation-of-pca.rst
+msgid ""
+"Two panels with the axes x1, x2 and x3. Left: a swarm of points that lies away from the origin. "
+"Right: the same swarm, with its centre marked by a point of another colour."
+msgstr "軸 x1、x2、x3 をもつ二つの図。左：原点から離れた位置にある点の群れ。右：同じ点の群れで、その中心を別の色の点で示したもの。"
+
+#: latent-variable-modelling/principal-component-analysis/geometric-explanation-of-pca.rst
+msgid ""
+"The raw data in the cloud swarm show how the 3 variables move together. The first step in PCA is "
+"to move the data to the center of the coordinate system. This is called mean-centering and removes"
+" the arbitrary bias from measurements that we don't wish to model. We also scale the data, usually"
+" to unit-variance. This removes the fact that the variables are in different units of measurement."
+" Additional discussion on centering and scaling is :ref:`in the section on data preprocessing "
+"<LVM_preprocessing>`."
+msgstr ""
+"点の群れとなった生データは、3 個の変数が一緒にどのように動くかを示しています。PCA "
+"の最初の段階では、データを座標系の中心に移します。これは平均による中心化と呼ばれ、モデル化したくない任意の偏りを測定値から取り除きます。データのスケーリングも行い、通常は単位分散にします。これにより、変数の測定単位が異なることの影響がなくなります。中心化とスケーリングについては、\\"
+" :ref:`データの前処理の節 <LVM_preprocessing>`\\ でさらに説明します。"
+
+#: latent-variable-modelling/principal-component-analysis/geometric-explanation-of-pca.rst
+msgid ""
+"After centering and scaling we have moved our raw data to the center of the coordinate system and "
+"each variable has equal scaling."
+msgstr "中心化とスケーリングをすると、生データは座標系の中心に移り、どの変数も同じ尺度になります。"
+
+#: latent-variable-modelling/principal-component-analysis/geometric-explanation-of-pca.rst
+msgid ""
+"The best-fit line is drawn through the swarm of points. The more correlated the original data, the"
+" better this line will explain the actual values of the observed measurements. This best-fit line "
+"will *best explain* all the observations with minimum residual error.  Another, but equivalent, "
+"way of expressing this is that the line goes in the direction of *maximum variance of the "
+"projections onto the line*. Let's take a look at what that phrase means."
+msgstr ""
+"点の群れを通るように、最もよく当てはまる直線を引きます。元のデータの相関が強いほど、この直線は、観測された測定値の実際の値をよく説明します。この最もよく当てはまる直線は、残差を最小にして、すべての観測を\\"
+" **最もよく説明します**\\ 。これと同じことを別の言い方で表すと、直線は\\ **直線への射影の分散が最大になる**\\ 方向を向いています。この言い方の意味を見ていきましょう。"
+
+#: latent-variable-modelling/principal-component-analysis/geometric-explanation-of-pca.rst
+msgid ""
+"Two panels with the axes x1, x2 and x3. Left: the swarm of points moved so that its centre is at "
+"the origin. Right: the same swarm with a best-fit line through the origin, labelled 1st component."
+msgstr ""
+"軸 x1、x2、x3 をもつ二つの図。左：中心が原点に来るように移した点の群れ。右：同じ点の群れと、原点を通る最もよく当てはまる直線。直線には「1st "
+"component」（第一成分）と書かれています。"
+
+#: latent-variable-modelling/principal-component-analysis/geometric-explanation-of-pca.rst
+msgid ""
+"When the direction of the best-fit line is found we can mark the location of each observation "
+"along the line. We find the 90 degree projection of each observation onto the line (see the next "
+"illustration). The distance from the origin to this projected point along the line is called the "
+"*score*. Each observation gets its own score value. When we say the best-fit line is in the "
+"direction of maximum variance, what we are saying is that the variance of these scores will be "
+"maximal. (There is one score for each observation, so there are :math:`N` score values; the "
+"variance of these :math:`N` values is at a maximum). Notice that some score values will be "
+"positive and others negative."
+msgstr ""
+"最もよく当てはまる直線の方向が見つかれば、直線に沿った各観測の位置に印を付けることができます。各観測を直線へ 90 "
+"度の角度で射影します（次の図を参照）。直線に沿った、原点からこの射影された点までの距離を\\ **スコア**\\ "
+"と呼びます。それぞれの観測が、自分のスコアの値をもちます。最もよく当てはまる直線が分散の最大の方向にあるというのは、これらのスコアの分散が最大になるという意味です。（スコアは観測ごとに一つあるので、\\"
+" :math:`N` 個のスコアの値があり、この :math:`N` 個の値の分散が最大になります。）スコアの値には正のものも負のものもあることに注意してください。"
+
+#: latent-variable-modelling/principal-component-analysis/geometric-explanation-of-pca.rst
+msgid ""
+"After we have added this best-fit line to the data, we have calculated the first principal "
+"component, also called the first latent variable. Each principal component consists of two parts:"
+msgstr "この最もよく当てはまる直線をデータに加えると、第一主成分、別名では第一の潜在変数を計算したことになります。それぞれの主成分は、次の二つの部分からなります。"
+
+#: latent-variable-modelling/principal-component-analysis/geometric-explanation-of-pca.rst
+msgid ""
+"The direction vector that defines the best-fit line. This is a :math:`K`-dimensional vector that "
+"tells us which direction that best-fit line points, in the :math:`K`-dimensional coordinate "
+"system. We call this direction vector |p1|, it is a :math:`K \\times 1` vector. This vector starts"
+" at the origin and moves along the best-fit line. Since vectors have both magnitude and direction,"
+" we chose to rescale this vector so that it has magnitude of exactly 1, making it a unit-vector."
+msgstr ""
+"最もよく当てはまる直線を定義する方向ベクトル。これは :math:`K` 次元のベクトルで、最もよく当てはまる直線が :math:`K` "
+"次元の座標系でどの方向を向いているかを示します。この方向ベクトルを |p1| と呼びます。これは :math:`K \\times 1` "
+"のベクトルです。このベクトルは原点から始まり、最もよく当てはまる直線に沿って伸びます。ベクトルには大きさと方向の両方があるので、大きさがちょうど 1 "
+"になるようにスケーリングし直して、単位ベクトルにします。"
+
+#: latent-variable-modelling/principal-component-analysis/geometric-explanation-of-pca.rst
+msgid ""
+"The collection of :math:`N` score values along this line. We call this our score vector, "
+":math:`\\mathbf{t}_1`, and it is an :math:`N \\times 1` vector."
+msgstr ""
+"この直線に沿った :math:`N` 個のスコアの値の集まり。これをスコアベクトル :math:`\\mathbf{t}_1` と呼びます。これは :math:`N \\times 1` "
+"のベクトルです。"
+
+#: latent-variable-modelling/principal-component-analysis/geometric-explanation-of-pca.rst
+msgid "The subscript of \"1\" emphasizes that this is the first latent variable."
+msgstr "添字の「1」は、これが第一の潜在変数であることを強調しています。"
+
+#: latent-variable-modelling/principal-component-analysis/geometric-explanation-of-pca.rst
+msgid ""
+"Two panels. Left: the centred swarm of points with the 1st component line, and two points joined "
+"to that line by perpendicular lines. Right: a second line through the origin, labelled 2nd "
+"component, perpendicular to the first."
+msgstr ""
+"二つの図。左：中心化された点の群れと「1st component」（第一成分）の直線。二つの点が、垂線でこの直線と結ばれています。右：原点を通る二本目の直線。「2nd "
+"component」（第二成分）と書かれ、最初の直線に垂直です。"
+
+#: latent-variable-modelling/principal-component-analysis/geometric-explanation-of-pca.rst
+msgid ""
+"This first principal component is fixed and we now add a second component to the system. We find "
+"the second component so that it is perpendicular to the first component's direction. Notice that "
+"this vector also starts at the origin, and can point in any direction as long as it remains "
+"perpendicular to the first component. We keep rotating the second component's direction vector "
+"around until we find a direction that gives the greatest variance in the score values when "
+"projected on this new direction vector."
+msgstr ""
+"この第一主成分は固定して、系に第二成分を加えます。第二成分は、第一成分の方向に垂直になるように求めます。このベクトルも原点から始まり、第一成分に垂直である限り、どの方向を向いてもかまわないことに注意してください。第二成分の方向ベクトルを回転させ続け、この新しい方向ベクトルに射影したときのスコアの値の分散が最大になる方向を見つけます。"
+
+#: latent-variable-modelling/principal-component-analysis/geometric-explanation-of-pca.rst
+msgid ""
+"Two panels. Left: the swarm of points with both component lines, and two points joined to each "
+"line by perpendicular lines. Right: the same drawing with a dotted rectangle that outlines the "
+"plane the two components span."
+msgstr "二つの図。左：点の群れと二つの成分の直線。二つの点が、垂線でそれぞれの直線と結ばれています。右：同じ図に、二つの成分が張る平面の輪郭を点線の長方形で示したもの。"
+
+#: latent-variable-modelling/principal-component-analysis/geometric-explanation-of-pca.rst
+msgid ""
+"What that means is that once we have settled on a direction for the second component, we calculate"
+" the scores values by perpendicularly projecting each observation towards this second direction "
+"vector. The score values for the second component are the locations along this line. As before, "
+"there will be some positive and some negative score values. This completes our second component:"
+msgstr ""
+"つまり、第二成分の方向が決まったら、各観測をこの第二の方向ベクトルに垂直に射影して、スコアの値を計算します。第二成分のスコアの値は、この直線に沿った位置です。前と同じように、正のスコアの値も負のスコアの値もあります。これで第二成分が完成します。"
+
+#: latent-variable-modelling/principal-component-analysis/geometric-explanation-of-pca.rst
+msgid ""
+"This second direction vector, called :math:`\\mathbf{p}_2`, is also a :math:`K \\times 1` vector. "
+"It is a unit vector that points in the direction of next-greatest variation."
+msgstr ""
+"この第二の方向ベクトルを :math:`\\mathbf{p}_2` と呼びます。これも :math:`K \\times 1` "
+"のベクトルです。単位ベクトルで、次に変動が大きい方向を向いています。"
+
+#: latent-variable-modelling/principal-component-analysis/geometric-explanation-of-pca.rst
+msgid ""
+"The scores (distances), collected in the vector called :math:`\\mathbf{t}_2`, are found by taking "
+"a perpendicular projection from each observation onto the :math:`\\mathbf{p}_2` vector."
+msgstr "スコア（距離）は、\\ :math:`\\mathbf{t}_2` と呼ばれるベクトルにまとめられ、各観測を :math:`\\mathbf{p}_2` ベクトルに垂直に射影して求めます。"
+
+#: latent-variable-modelling/principal-component-analysis/geometric-explanation-of-pca.rst
+msgid ""
+"Notice that the |p1| and :math:`\\mathbf{p}_2` vectors jointly define a plane. This plane is the "
+"*latent variable model* with two components. With one component the latent variable model is just "
+"a line, with two components, the model is a plane, and with 3 or more components, the model is a "
+"higher-dimensional plane, loosely called a hyperplane. We will use the letter :math:`a` to index "
+"the components: :math:`a = 1, 2, 3, \\ldots A`, where :math:`A` is the number of components, or "
+"latent variables, in the PCA model."
+msgstr ""
+"ベクトル |p1| と :math:`\\mathbf{p}_2` が合わさって一つの平面を定義することに注目してください。この平面が、二つの成分をもつ\\ **潜在変数モデル**\\ "
+"です。成分が一つの場合、潜在変数モデルは一本の直線にすぎません。成分が二つの場合、モデルは平面です。成分が 3 "
+"つ以上の場合、モデルはより高い次元の平面で、大まかに超平面と呼ばれます。成分の番号には文字 :math:`a` を使います。\\ :math:`a = 1, 2, 3, \\ldots A` "
+"であり、\\ :math:`A` は PCA モデルの成分、つまり潜在変数の数です。"
+
+#: latent-variable-modelling/principal-component-analysis/geometric-explanation-of-pca.rst
+msgid ""
+"This hyperplane is really just the best approximation we can make of the original data. The "
+"perpendicular distance from each point onto the plane is called the *residual distance* or "
+"*residual error*. So what a principal component model does is break down our raw data into two "
+"parts:"
+msgstr ""
+"この超平面は、元のデータに対してできる最も良い近似にほかなりません。各点から平面への垂直距離を、\\ **残差距離**\\ または\\ **残差**\\ "
+"と呼びます。したがって、主成分モデルがしているのは、生データを次の二つの部分に分けることです。"
+
+#: latent-variable-modelling/principal-component-analysis/geometric-explanation-of-pca.rst
+msgid "a latent variable model (given by vectors :math:`\\mathbf{p}` and :math:`\\mathbf{t}`), and"
+msgstr "潜在変数モデル（ベクトル :math:`\\mathbf{p}` と :math:`\\mathbf{t}` で与えられる）"
+
+#: latent-variable-modelling/principal-component-analysis/geometric-explanation-of-pca.rst
+msgid "a residual error."
+msgstr "残差"
+
+#: latent-variable-modelling/principal-component-analysis/geometric-explanation-of-pca.rst
+msgid ""
+"A principal component model is one type of latent variable model. A PCA model is computed in such "
+"a way that the latent variables are oriented in the *direction that gives greatest variance* of "
+"the scores.  There are other latent variable models, but they are computed with different "
+"objectives."
+msgstr ""
+"主成分モデルは、潜在変数モデルの一種です。PCA モデルは、潜在変数がスコアの\\ **分散が最大になる方向**\\ "
+"を向くように計算されます。潜在変数モデルはほかにもありますが、それらは別の目的に基づいて計算されます。"

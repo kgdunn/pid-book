@@ -1,0 +1,293 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid "PCA example: Food texture analysis"
+msgstr "PCA 示例：食品质地分析"
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid ""
+"Let's take a look at an example to consolidate and extend the ideas introduced so far. This `data "
+"set is simulated <https://openmv.net/info/food-texture>`_, with the characteristics of data from a"
+" food manufacturer making a pastry product. Each sample (row) in the data set is taken from a "
+"batch of product where 5 quality attributes are measured:"
+msgstr ""
+"让我们通过一个例子来巩固并扩展到目前为止介绍的概念。这个\\ `数据集是模拟得到的 <https://openmv.net/info/food-texture>`__\\ "
+"，具有一家生产糕点产品的食品制造商的数据特征。数据集中的每个样品（行）取自一批产品，并测量了 5 个质量属性："
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid "Percentage oil in the pastry"
+msgstr "糕点中的油分百分比"
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid "The product's density (the higher the number, the more dense the product)"
+msgstr "产品的密度（数值越大，产品越致密）"
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid "A crispiness measurement, on a scale from 7 to 15, with 15 being more crispy."
+msgstr "酥脆度的测量值，刻度为 7 到 15，15 表示更酥脆。"
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid ""
+"The product's fracturability: the angle, in degrees, through which the pastry can be slowly bent "
+"before it fractures."
+msgstr "产品的易断裂性：缓慢弯曲糕点，直到断裂之前所能弯曲的角度，以度为单位。"
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid ""
+"Hardness: a sharp point is used to measure the amount of force required before breakage occurs."
+msgstr "硬度：用一个尖头测量使产品破裂所需的力。"
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid ""
+"A scatter plot matrix of these :math:`K = 5` measurements is shown for the :math:`N=50` "
+"observations."
+msgstr "下面是 :math:`N=50` 个观测的这 :math:`K = 5` 个测量的散点图矩阵。"
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid "Scatterplot matrix of the five pastry quality attributes"
+msgstr "五个糕点质量属性的散点图矩阵"
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid ""
+"We can get by with this visualization of the data because :math:`K` is small in this case. This is"
+" also a good starting example, because you can refer back to these scatterplots to confirm your "
+"findings."
+msgstr "这里使用这种数据可视化方法就够了，因为本例中 :math:`K` 很小。这也是一个很好的入门例子，因为您可以回头查看这些散点图，来确认自己的发现。"
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid "**Preprocessing the data**"
+msgstr "**数据的预处理**"
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid ""
+"The first step with PCA is to center and scale the data. The box plots show how the raw data are "
+"located at different levels and have arbitrary units."
+msgstr "PCA 的第一步是对数据进行中心化和缩放。箱线图显示，原始数据位于不同的水平，并且单位是任意的。"
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid "Box plots of the raw data, after centering, and after centering and scaling"
+msgstr "原始数据、中心化之后的数据、中心化并缩放之后的数据的箱线图"
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid ""
+"Centering removes any bias terms from the data by subtracting the mean value from each column in "
+"the matrix |X|. For the :math:`k^\\text{th}` column:"
+msgstr "中心化从矩阵 |X| 的每一列中减去该列的平均值，从而去除数据中的偏差项。对于第 :math:`k^\\text{th}` 列："
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid "Scaling removes the fact that the raw data could be in diverse units:"
+msgstr "缩放消除了原始数据可能具有各种不同单位的影响："
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid ""
+"Then each column :math:`\\mathbf{x}_{k}` is collected back to form matrix |X|. This preprocessing "
+"is so common it is called :index:`autoscaling`: center each column to zero mean and then scale it "
+"to have unit variance. After this preprocessing each column will have a mean of 0.0 and a variance"
+" of 1.0. (Note the box plots don't quite show this final result, because they use the median "
+"instead of the mean, and show the interquartile range instead of the standard deviation)."
+msgstr ""
+"然后把各列 :math:`\\mathbf{x}_{k}` 重新组合成矩阵 |X|\\ 。这种预处理非常常用，被称为\\ :index:`自动缩放 <autoscaling>`\\ "
+"：把每一列中心化到平均值为零，再缩放到方差为一。经过这种预处理后，每一列的平均值为 0.0，方差为 "
+"1.0。（请注意，箱线图并没有完全显示出这一最终结果，因为箱线图使用中位数而不是平均值，并且显示的是四分位距而不是标准差。）"
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid ""
+"Centering and scaling does not alter the overall interpretation of the data: if two variables were"
+" strongly correlated before preprocessing they will still be strongly correlated after "
+"preprocessing."
+msgstr "中心化和缩放不会改变对数据的总体解释：如果两个变量在预处理之前强相关，那么在预处理之后它们仍然强相关。"
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid ""
+"For reference, the mean and standard deviation of each variable is recorded below. In the last 3 "
+"columns we show the raw data for observation 33, the raw data after centering, and the raw data "
+"after centering and scaling:"
+msgstr "下表记录了每个变量的平均值和标准差，以供参考。最后 3 列显示观测 33 的原始数据、中心化之后的数据，以及中心化并缩放之后的数据："
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid "Variable"
+msgstr "变量"
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid "Mean"
+msgstr "平均值"
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid "Standard deviation"
+msgstr "标准差"
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid "Raw data"
+msgstr "原始数据"
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid "After centering"
+msgstr "中心化之后"
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid "After autoscaling"
+msgstr "自动缩放之后"
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid "Oil"
+msgstr "油分（Oil）"
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid "Density"
+msgstr "密度（Density）"
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid "Crispy"
+msgstr "酥脆度（Crispy）"
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid "Fracture"
+msgstr "断裂角（Fracture）"
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid "Hardness"
+msgstr "硬度（Hardness）"
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid "**Loadings:** :math:`\\,\\mathbf{p}_1`"
+msgstr "**载荷：** :math:`\\,\\mathbf{p}_1`"
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid ""
+"We will discuss how to determine the number of components to use :ref:`in a future section "
+"<LVM_number_of_components>`, and :ref:`how to compute them <LVM_algorithms_for_PCA>`, but for now "
+"we accept there are two important components, |p1| and :math:`\\mathbf{p}_2`. They are:"
+msgstr ""
+"如何确定要使用的成分个数，将在\\ :ref:`后面的一节 <LVM_number_of_components>`\\ 讨论，\\ :ref:`如何计算这些成分 "
+"<LVM_algorithms_for_PCA>`\\ 也将另行讨论；现在我们先接受有两个重要的成分，即 |p1| 和 :math:`\\mathbf{p}_2`\\ 。它们是："
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid "Where we might visualize that first component by a bar plot:"
+msgstr "第一成分可以用条形图来显示："
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid "First loading vector: oil and crispy positive, density and fracture negative, hardness small"
+msgstr "第一个载荷向量：油分和酥脆度为正，密度和断裂角为负，硬度很小"
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid ""
+"This plot shows the first component. All variables, except for hardness have large values in "
+":math:`\\mathbf{p}_1`. If we write out the equation for :math:`t_1` for an observation :math:`i`:"
+msgstr "这幅图显示第一成分。除硬度以外，所有变量在 :math:`\\mathbf{p}_1` 中的值都很大。如果写出观测 :math:`i` 的 :math:`t_1` 的公式："
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid ""
+"Once we have centered and scaled the data, remember that a negative :math:`x`-value is a value "
+"below the average, and that a positive :math:`x`-value lies above the average."
+msgstr "请记住，对数据进行中心化和缩放之后，负的 :math:`x` 值表示低于平均值，正的 :math:`x` 值表示高于平均值。"
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid ""
+"For a pastry product to have a high :math:`t_1` value would require it to have some combination of"
+" above-average oil level, low density, and/or be more crispy and/or only have a small angle by "
+"which it can be bent before it fractures, i.e. low fracturability. So pastry observations with "
+"high :math:`t_1` values sound like they are brittle, flaky and light. Conversely, a product with "
+"low :math:`t_1` value would have the opposite sort of conditions: it would be a heavier, more "
+"chewy pastry (higher fracture angle) and less crispy."
+msgstr ""
+"一个糕点产品要有较高的 :math:`t_1` 值，需要具备以下条件的某种组合：油分高于平均水平，密度低，和/或更酥脆，和/或断裂前只能弯曲很小的角度，即断裂角小。因此，\\ "
+":math:`t_1` 值高的糕点观测，听起来是脆的、酥松的、轻的。反过来，\\ :math:`t_1` 值低的产品则具有相反的条件：它是较重、更有嚼劲的糕点（断裂角较大），并且不那么酥脆。"
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid "**Scores:** :math:`\\,\\mathbf{t}_1`"
+msgstr "**得分：** :math:`\\,\\mathbf{t}_1`"
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid ""
+"Let's examine the score values calculated. As shown in equation :eq:`LVM_t1_food_texture`, the "
+"score value is a linear combination of the data, :math:`\\mathbf{x}`, given by the weights in the "
+"loadings matrix, |P|. For the first component, :math:`\\mathbf{t}_1 = \\mathbf{X} \\mathbf{p}_1`. "
+"The plot here shows the values in vector :math:`\\mathbf{t}_1` (an :math:`N \\times 1` vector) as "
+"a sequence plot"
+msgstr ""
+"让我们来看计算出的得分值。如公式 :eq:`LVM_t1_food_texture` 所示，得分值是数据 :math:`\\mathbf{x}` 的线性组合，其权重由载荷矩阵 |P| "
+"给出。对于第一成分，\\ :math:`\\mathbf{t}_1 = \\mathbf{X} \\mathbf{p}_1`\\ 。这里的图以顺序图的形式显示向量 "
+":math:`\\mathbf{t}_1`\\ （一个 :math:`N \\times 1` 向量）中的值。"
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid "First component scores in sequence order, with samples 33 and 36 marked"
+msgstr "按顺序排列的第一成分得分，标出了样品 33 和 36"
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid ""
+"The samples appear to be evenly spread, some high and some low on the :math:`t_1` scale. Sample 33"
+" has a :math:`t_1` value of -4.2, indicating it was much denser than the other pastries, and had a"
+" high fracture angle (it could be bent more than others). In fact, if we `refer to the raw data "
+"<https://openmv.net/info/food-texture>`_ we can confirm these findings: :math:`\\mathbf{x}_{i=33} "
+"= [15.5, \\,\\, 3125, \\,\\, 7, \\,\\, 33, \\,\\, 92]`. Also refer back to the scatterplot matrix "
+"and mark the point which has density of 3125, and fracture angle of 33. This pastry also has a low"
+" oil percentage (15.5%) and low crispy value (7)."
+msgstr ""
+"各样品看起来分布均匀，在 :math:`t_1` 刻度上有高有低。样品 33 的 :math:`t_1` 值为 "
+"-4.2，表明它的密度比其他糕点大得多，并且断裂角大（它能比其他糕点弯曲得更多）。实际上，如果\\ `查看原始数据 <https://openmv.net/info/food-"
+"texture>`__\\ ，就可以确认这些发现：\\ :math:`\\mathbf{x}_{i=33} = [15.5, \\,\\, 3125, \\,\\, 7, \\,\\, 33, "
+"\\,\\, 92]`\\ 。也请回到散点图矩阵，标出密度为 3125、断裂角为 33 的点。这个糕点的油分百分比（15.5%）和酥脆度（7）也很低。"
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid ""
+"We can also investigate sample 36, with a :math:`t_1` value of 3.6. The raw data again confirm "
+"that this pastry follows the trends of other, high :math:`t_1` value pastries. It has a high oil "
+"level, low density, high crispiness, and a low fracture angle: :math:`x_{36} = [21.2, \\,\\, 2570,"
+" \\,\\, 14, \\,\\, 13, \\,\\, 105]`. Locate again on the scatterplot matrices sample 36 where oil "
+"level is 21.2 and the crispiness is 14. Also mark the point where density = 2570 and the fracture "
+"value = 13 for this sample."
+msgstr ""
+"我们还可以研究样品 36，它的 :math:`t_1` 值为 3.6。原始数据再次确认，这个糕点符合其他 :math:`t_1` 值高的糕点的趋势。它的油分高，密度低，酥脆度高，断裂角小：\\ "
+":math:`x_{36} = [21.2, \\,\\, 2570, \\,\\, 14, \\,\\, 13, \\,\\, 105]`\\ 。请再次在散点图矩阵中找到样品 36，其油分为 "
+"21.2，酥脆度为 14。还请标出该样品密度 = 2570、断裂角 = 13 的点。"
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid ""
+"We note here that this component explains 61% of the original variability in the data. It's hard "
+"to say whether this is high or low, because we are unsure of the degree of error in the raw data, "
+"but the point is that a single variable summarizes about 60% of the variability from all 5 columns"
+" of raw data."
+msgstr ""
+"这里我们注意到，这个成分解释了数据中原有变异的 61%。很难说这是高还是低，因为我们不确定原始数据中误差的大小；但要点是，单独一个变量就概括了全部 5 列原始数据中约 60% 的变异。"
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid "**Loadings:** :math:`\\,\\mathbf{p}_2`"
+msgstr "**载荷：** :math:`\\,\\mathbf{p}_2`"
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid "The second loading vector is shown as a bar plot:"
+msgstr "第二个载荷向量用条形图表示："
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid "Second loading vector, dominated by hardness"
+msgstr "第二个载荷向量，以硬度为主"
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid ""
+"This direction is aligned mainly with the hardness variable (0.80). Oil (-0.37) and density "
+"(+0.36) have smaller coefficients in :math:`\\mathbf{p}_2`, of opposite sign, and crispiness and "
+"fracture have the smallest. A high :math:`t_2` value implies mainly that the pastry has a high "
+"value on the hardness scale and, to a lesser degree, that it is dense with little oil. Also, this "
+"component explains an additional 26% of the variability in the dataset."
+msgstr ""
+"这个方向主要与硬度变量一致（0.80）。油分（-0.37）和密度（+0.36）在 :math:`\\mathbf{p}_2` 中的系数较小，符号相反；酥脆度和断裂角的系数最小。\\ "
+":math:`t_2` 值高，主要意味着糕点的硬度值高，其次意味着它密度较大而油分较少。此外，这个成分又解释了数据集中 26% 的变异。"
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid ""
+"The second component is uncorrelated with the first, as every pair of components in a PCA model "
+"is. In these pastries the variation in hardness is mostly unrelated to the oil, density, "
+"crispiness and fracture pattern described by :math:`\\mathbf{p}_1`. Whether hardness can be "
+"changed without changing those other properties is a question about cause, which these data "
+":ref:`cannot answer <LVM_non_causal_data>`; a designed experiment can."
+msgstr ""
+"第二成分与第一成分不相关，PCA 模型中的任意两个成分都是如此。在这些糕点中，硬度的变化大多与 :math:`\\mathbf{p}_1` "
+"所描述的油分、密度、酥脆度和断裂角的模式无关。能否改变硬度而不改变其他这些性质，是一个关于因果关系的问题，这些数据\\ :ref:`无法回答 <LVM_non_causal_data>`\\ "
+"；设计实验则可以回答。"

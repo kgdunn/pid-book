@@ -1,0 +1,755 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid "Interpreting score plots"
+msgstr "Score-Diagramme interpretieren"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"Before summarizing some points about how to interpret a score plot, let's quickly repeat what a "
+"score value is. There is one score value for each observation (row) in the data set, so there are "
+":math:`N` score values for the first component, another :math:`N` for the second component, and so"
+" on."
+msgstr ""
+"Bevor wir einige Punkte zur Interpretation eines Score-Diagramms zusammenfassen, wiederholen wir "
+"kurz, was ein Score-Wert ist. Für jede Beobachtung (Zeile) im Datensatz gibt es einen Score-Wert. "
+"Es gibt also :math:`N` Score-Werte für die erste Komponente, weitere :math:`N` für die zweite "
+"Komponente und so weiter."
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"The score value for an observation, for say the first component, is the distance from the origin, "
+"along the direction (loading vector) of the first component, up to the point where that "
+"observation projects onto the direction vector. We repeat :ref:`an earlier figure here "
+"<LVM_PCA_geometric_interpretation>`, which shows the projected values for 2 of the observations."
+msgstr ""
+"Der Score-Wert einer Beobachtung, zum Beispiel für die erste Komponente, ist der Abstand vom "
+"Ursprung, entlang der Richtung (des Ladungsvektors) der ersten Komponente, bis zu dem Punkt, an "
+"dem diese Beobachtung auf den Richtungsvektor projiziert wird. Wir wiederholen hier :ref:`eine "
+"frühere Abbildung <LVM_PCA_geometric_interpretation>`, die die projizierten Werte für 2 der "
+"Beobachtungen zeigt."
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"A centred swarm of points in the axes x1, x2 and x3, with a line through the origin labelled 1st "
+"component. Two points are joined to the line by perpendicular lines; the distance from the origin "
+"to where each perpendicular meets the line is the score of that point."
+msgstr ""
+"Eine zentrierte Punktwolke in den Achsen x1, x2 und x3, mit einer Geraden durch den Ursprung, "
+"beschriftet mit \"1st component\" (erste Komponente). Zwei Punkte sind durch senkrechte Linien mit"
+" der Geraden verbunden; der Abstand vom Ursprung bis zu der Stelle, an der die jeweilige "
+"Senkrechte auf die Gerade trifft, ist der Score dieses Punktes."
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"We used :ref:`geometric concepts in another section <LVM_mathematical_geometric_derivation>` that "
+"showed we can write: :math:`\\mathbf{T} = \\mathbf{X}\\mathbf{P}` to get all the scores value in "
+"one go. In this section we are plotting values from the columns of :math:`\\mathbf{T}`. In "
+"particular, for a single observation, for the :math:`a^\\text{th}` component:"
+msgstr ""
+"In einem :ref:`anderen Abschnitt haben wir mit geometrischen Überlegungen "
+"<LVM_mathematical_geometric_derivation>` gezeigt, dass wir :math:`\\mathbf{T} = "
+"\\mathbf{X}\\mathbf{P}` schreiben können, um alle Score-Werte auf einmal zu erhalten. In diesem "
+"Abschnitt stellen wir Werte aus den Spalten von :math:`\\mathbf{T}` grafisch dar. Für eine "
+"einzelne Beobachtung und die :math:`a^\\text{th}` Komponente gilt:"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"The first score vector, :math:`\\mathbf{t}_1`, explains the greatest variation in the data; it is "
+"considered the most important score from that point of view, at least when we look at a data set "
+"for the first time. (After that we may find other scores that are more interesting). Then we look "
+"at the second score, which explains the next greatest amount of variation in the data, then the "
+"third score, and so on. Most often we will plot:"
+msgstr ""
+"Der erste Score-Vektor, :math:`\\mathbf{t}_1`, erklärt die größte Variation in den Daten; in "
+"dieser Hinsicht gilt er als der wichtigste Score, zumindest wenn wir einen Datensatz zum ersten "
+"Mal betrachten. (Danach finden wir vielleicht andere Scores, die interessanter sind.) Dann "
+"betrachten wir den zweiten Score, der die nächstgrößte Variation in den Daten erklärt, dann den "
+"dritten Score und so weiter. Meistens erstellen wir:"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"time-series plots of the scores, or sequence order plots, depending on how the rows of |X| are "
+"ordered"
+msgstr ""
+"Zeitreihendiagramme der Scores oder Diagramme in der Reihenfolge der Beobachtungen, je nachdem, "
+"wie die Zeilen von |X| geordnet sind"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid "scatter plots of one score against another score"
+msgstr "Streudiagramme eines Scores gegen einen anderen Score"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"An important point with PCA is that every row of |X| is multiplied by the same loadings in |P|, so"
+" two rows that are similar in |X| have similar scores in :math:`\\mathbf{T}`. We can see this "
+"quite easily using the previous equation. Imagine two similar observations taken from a process at"
+" different points in time. It would be quite hard to identify those similar points by looking at "
+"the :math:`K` columns of raw data, especially when the two rows are not close to each other. But "
+"with PCA, these two similar rows are multiplied by the same coefficients in |P| and will therefore"
+" give similar values of :math:`t`. So score plots allow us to rapidly locate similar observations."
+msgstr ""
+"Ein wichtiger Punkt bei der PCA ist, dass jede Zeile von |X| mit denselben Ladungen (*loadings*) "
+"in |P| multipliziert wird. Zwei Zeilen, die in |X| ähnlich sind, haben deshalb ähnliche Scores in "
+":math:`\\mathbf{T}`. Das lässt sich mit der vorigen Gleichung leicht erkennen. Stellen Sie sich "
+"zwei ähnliche Beobachtungen vor, die zu verschiedenen Zeitpunkten an einem Prozess aufgenommen "
+"wurden. Es wäre recht schwierig, diese ähnlichen Punkte in den :math:`K` Spalten der Rohdaten zu "
+"finden, besonders wenn die beiden Zeilen nicht nahe beieinanderliegen. Bei der PCA werden diese "
+"beiden ähnlichen Zeilen aber mit denselben Koeffizienten in |P| multipliziert und ergeben deshalb "
+"ähnliche Werte von :math:`t`. Mit Score-Diagrammen können wir ähnliche Beobachtungen also schnell "
+"finden."
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"The converse needs care. Two rows with similar scores are similar only in the part of |X| that the"
+" :math:`A` components describe, so check that both also have a small :ref:`SPE "
+"<LVM_geometric_predictions>`, their distance off the model plane."
+msgstr ""
+"Beim Umkehrschluss ist Vorsicht nötig. Zwei Zeilen mit ähnlichen Scores sind nur in dem Teil von "
+"|X| ähnlich, den die :math:`A` Komponenten beschreiben. Prüfen Sie daher, ob beide auch einen "
+"kleinen :ref:`SPE <LVM_geometric_predictions>` haben, also einen kleinen Abstand von der "
+"Modellebene."
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"When investigating score plots we look for *clustering*, *outliers*, time-based *patterns*. We can"
+" also colour-code our plots to be more informative. Let's take a look at each of these."
+msgstr ""
+"Bei der Untersuchung von Score-Diagrammen suchen wir nach *Clustern*, *Ausreißern* und zeitlichen "
+"*Mustern*. Wir können die Diagramme auch farblich kodieren, damit sie mehr Information enthalten. "
+"Sehen wir uns diese Punkte einzeln an."
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid "**Clustering**"
+msgstr "**Clusterbildung**"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"We usually start by looking at the :math:`(\\mathbf{t}_1, \\mathbf{t}_2)` scatterplot of the "
+"scores, the two directions of greatest variation in the data. As just previously explained, "
+"observations in the rows of |X| that are similar will fall close to each other, i.e. they cluster "
+"together, in these score plots. Here is an example of a score plot, calculated from data from a "
+"fluidized catalytic cracking (FCC) process [Taken from the Masters thesis of Carol Slama (McMaster"
+" University, p 78, 1991)]."
+msgstr ""
+"Normalerweise beginnen wir mit dem Streudiagramm der Scores :math:`(\\mathbf{t}_1, "
+"\\mathbf{t}_2)`, den beiden Richtungen der größten Variation in den Daten. Wie eben erklärt, "
+"liegen Beobachtungen in den Zeilen von |X|, die ähnlich sind, in diesen Score-Diagrammen nahe "
+"beieinander, d. h. sie bilden Cluster. Hier ist ein Beispiel für ein Score-Diagramm, berechnet aus"
+" den Daten eines Prozesses zum katalytischen Cracken im Fließbett (FCC, englisch *fluidized "
+"catalytic cracking*) [aus der Masterarbeit von Carol Slama (McMaster University, S. 78, 1991)]."
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid "Screenshot from thesis; used with permission (see gmail email on 16 December 2011)"
+msgstr ""
+"Bildschirmfoto aus der Masterarbeit; Verwendung mit Genehmigung (siehe Gmail-Nachricht vom 16. "
+"Dezember 2011)"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"It shows how the process was operating in region A, then moved to region B and finally region C. "
+"This provides a 2-dimensional window into the movements from the :math:`K=147` original variables."
+msgstr ""
+"Es zeigt, dass der Prozess zunächst im Bereich A betrieben wurde, dann in den Bereich B und "
+"schließlich in den Bereich C wechselte. So erhalten wir ein 2-dimensionales Fenster auf die "
+"Bewegungen der :math:`K=147` ursprünglichen Variablen."
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid "**Outliers**"
+msgstr "**Ausreißer**"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"Outliers are readily detected in a score plot, and using the equation below we can see why. Recall"
+" that the data in |X| have been centered and scaled, so the :math:`x`-value for a variable that is"
+" operating at the mean level will be roughly zero. An observation that is at the mean value for "
+"all :math:`K` variables will have a score vector of :math:`\\mathbf{t}_i = [0, 0, \\ldots, 0]`. An"
+" observation that is unusual when the variables are considered together is called a "
+":index:`multivariate outlier <single: multivariate outlier>`; it need not be unusual in any single"
+" variable. One kind has one or more score values that are far from zero, and will show up on the "
+"outer edges of the score scatterplots. The other kind lies far off the model plane, and shows up "
+"in the :ref:`SPE <LVM_geometric_predictions>` instead."
+msgstr ""
+"Ausreißer sind in einem Score-Diagramm leicht zu erkennen, und die folgende Gleichung zeigt, "
+"warum. Zur Erinnerung: Die Daten in |X| sind zentriert und skaliert. Der :math:`x`-Wert einer "
+"Variable, die auf ihrem Mittelwert liegt, ist deshalb ungefähr null. Eine Beobachtung, die bei "
+"allen :math:`K` Variablen auf dem Mittelwert liegt, hat den Score-Vektor :math:`\\mathbf{t}_i = "
+"[0, 0, \\ldots, 0]`. Eine Beobachtung, die ungewöhnlich ist, wenn man die Variablen gemeinsam "
+"betrachtet, heißt :index:`multivariater Ausreißer <single: multivariate outlier>`; sie muss in "
+"keiner einzelnen Variable ungewöhnlich sein. Eine Art hat einen oder mehrere Score-Werte, die weit"
+" von null entfernt sind, und erscheint am äußeren Rand der Streudiagramme der Scores. Die andere "
+"Art liegt weit außerhalb der Modellebene und zeigt sich stattdessen im :ref:`SPE "
+"<LVM_geometric_predictions>`."
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"Sometimes all it takes is for one variable, :math:`x_{i,k}` to be far away from its average to "
+"cause :math:`t_{i,a}` to be large:"
+msgstr ""
+"Manchmal genügt es, dass eine einzige Variable, :math:`x_{i,k}`, weit von ihrem Mittelwert "
+"entfernt ist, damit :math:`t_{i,a}` groß wird:"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"But usually it is a combination of more than one :math:`x`-variable. There are :math:`K` terms in "
+"this equation, each of which *contribute* to the score value. A bar plot of each of these "
+":math:`K` terms, :math:`x_{i,k} \\,\\, p_{k,a}`, is called a :index:`contribution plot <single: "
+"contribution plot>`. It shows which variable(s) most contribute to the large score value."
+msgstr ""
+"Meistens ist es aber eine Kombination aus mehr als einer :math:`x`-Variable. Diese Gleichung hat "
+":math:`K` Terme, von denen jeder zum Score-Wert *beiträgt*. Ein Balkendiagramm dieser :math:`K` "
+"Terme, :math:`x_{i,k} \\,\\, p_{k,a}`, heißt :index:`Beitragsdiagramm <single: contribution "
+"plot>`. Es zeigt, welche Variablen am meisten zu dem großen Score-Wert beitragen."
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"As an example from the :ref:`food texture data <LVM_food_texture_example>` from earlier, we saw "
+"that observation 33 had a large negative :math:`\\mathbf{t}_1` value. From :ref:`that prior "
+"equation <LVM_eqn_LVM_t1_food_texture>`:"
+msgstr ""
+"Als Beispiel dienen die :ref:`Daten zur Lebensmitteltextur <LVM_food_texture_example>` von vorhin:"
+" Dort hatte Beobachtung 33 einen großen negativen Wert von :math:`\\mathbf{t}_1`. Aus :ref:`der "
+"damaligen Gleichung <LVM_eqn_LVM_t1_food_texture>` folgt:"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"The model itself reports :math:`t_{33,1} = -4.17`; the small gap comes from rounding the loadings "
+"to two decimals. The :math:`K=5` terms that contribute to this value are illustrated as a bar "
+"plot, where the sum of the bar heights add up to :math:`-4.17`:"
+msgstr ""
+"Das Modell selbst gibt :math:`t_{33,1} = -4.17` aus; der kleine Unterschied entsteht, weil die "
+"Ladungen auf zwei Dezimalstellen gerundet sind. Die :math:`K=5` Terme, die zu diesem Wert "
+"beitragen, sind als Balkendiagramm dargestellt; die Summe der Balkenhöhen ergibt :math:`-4.17`:"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid "Contribution of each variable to the first score of observation 33, all negative"
+msgstr "Beitrag jeder Variable zum ersten Score von Beobachtung 33, alle negativ"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid "``score_contributions`` computes those :math:`K` terms, one row per observation:"
+msgstr "``score_contributions`` berechnet diese :math:`K` Terme, eine Zeile je Beobachtung:"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"The bars summing to the score is what makes them contributions: each one is the amount of "
+":math:`t_{33,1}` that a single variable supplied. Notice also that this is not the loading plot. A"
+" loading describes the whole data set, while a contribution describes one observation, so a "
+"variable with a large loading contributes nothing to an observation that sits at that variable's "
+"average value."
+msgstr ""
+"Weil die Summe der Balken den Score ergibt, sind es Beiträge: Jeder Balken ist der Teil von "
+":math:`t_{33,1}`, den eine einzelne Variable geliefert hat. Beachten Sie auch, dass dies nicht das"
+" Ladungsdiagramm ist. Eine Ladung beschreibt den gesamten Datensatz, ein Beitrag dagegen eine "
+"einzelne Beobachtung. Eine Variable mit einer großen Ladung trägt deshalb nichts zu einer "
+"Beobachtung bei, die beim Mittelwert dieser Variable liegt."
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"This gives a more accurate indication of exactly how the low :math:`t_{33,1}` value was achieved. "
+"Previously we had said that pastry 33 was denser than the other pastries, and had a higher "
+"fracture angle; now we can see the relative contributions from each variable more clearly."
+msgstr ""
+"So lässt sich genauer angeben, wie der niedrige Wert von :math:`t_{33,1}` zustande kam. Zuvor "
+"hatten wir gesagt, dass Gebäckstück 33 dichter war als die anderen und einen größeren Bruchwinkel "
+"hatte; jetzt sehen wir die relativen Beiträge der einzelnen Variablen deutlicher."
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"In the figure from the FCC process (in the :ref:`preceding subsection on clustering "
+"<LVM_slama_thesis_screenshot_>`), the cluster marked C was far from the origin, relative to the "
+"other observations. This indicates that the process was operating differently around that time. If"
+" the model is built only from normal operation, then normal operation is found around the center "
+"of the score plot. These outlying observations can be investigated as to why they are unusual by "
+"constructing contribution bar plots for a few of the points in cluster C."
+msgstr ""
+"In der Abbildung zum FCC-Prozess (im :ref:`vorigen Unterabschnitt über Clusterbildung "
+"<LVM_slama_thesis_screenshot_>`) lag der mit C markierte Cluster im Vergleich zu den anderen "
+"Beobachtungen weit vom Ursprung entfernt. Das weist darauf hin, dass der Prozess in dieser Zeit "
+"anders lief. Wenn das Modell nur mit Daten aus dem Normalbetrieb erstellt wird, dann liegt der "
+"Normalbetrieb um die Mitte des Score-Diagramms. Warum diese abseits liegenden Beobachtungen "
+"ungewöhnlich sind, lässt sich untersuchen, indem man für einige der Punkte in Cluster C "
+"Beitragsdiagramme erstellt."
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid "**Time-based or sequence-based trends**"
+msgstr "**Trends über die Zeit oder die Reihenfolge**"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"Any strong and consistent time-based or sequence-order trends in the raw data will be reflected in"
+" the scores also. Visual observation of each score vector may show interesting phenomena such as "
+"oscillations, spikes or other patterns of interest. As just described, contribution plots can be "
+"used to see which of the original variables in |X| are most related with these phenomena."
+msgstr ""
+"Alle starken und beständigen Trends über die Zeit oder die Reihenfolge in den Rohdaten zeigen sich"
+" auch in den Scores. Wenn man jeden Score-Vektor grafisch betrachtet, können interessante "
+"Erscheinungen wie Schwingungen, Spitzen oder andere auffällige Muster sichtbar werden. Wie eben "
+"beschrieben, lässt sich mit Beitragsdiagrammen erkennen, welche der ursprünglichen Variablen in "
+"|X| am stärksten mit diesen Erscheinungen zusammenhängen."
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid "**Colour-coding**"
+msgstr "**Farbkodierung**"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"Plotting any two score variables on a scatter plot shows how the observations are spread in those "
+"two uncorrelated directions. Additional information can be provided by :ref:`colour-coding the "
+"points on the plot <reference_to_use_of_colour>` by some other, 3rd variable of interest. For "
+"example, a binary colour scheme could denote success or failure of each observation."
+msgstr ""
+"Ein Streudiagramm zweier beliebiger Score-Variablen zeigt, wie sich die Beobachtungen in diesen "
+"beiden unkorrelierten Richtungen verteilen. Zusätzliche Information erhält man, wenn man :ref:`die"
+" Punkte im Diagramm farblich kodiert <reference_to_use_of_colour>`, und zwar nach einer weiteren, "
+"3. Variable, die von Interesse ist. Ein Schema mit zwei Farben könnte zum Beispiel Erfolg oder "
+"Misserfolg jeder Beobachtung anzeigen."
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"A continuous 3rd variable can be implied using a sequential colour scale, going from light to "
+"dark, together with an accompanying legend. For example profitability of operation at that point, "
+"or some other process variable. A 4th dimension could be inferred by plotting smaller or larger "
+"points. We saw an example of these :ref:`high-density visualizations <reference_to_use_of_colour>`"
+" earlier."
+msgstr ""
+"Eine stetige 3. Variable lässt sich durch eine sequenzielle Farbskala von hell nach dunkel mit "
+"einer zugehörigen Legende darstellen, zum Beispiel die Rentabilität des Betriebs an diesem Punkt "
+"oder eine andere Prozessvariable. Eine 4. Dimension ließe sich durch kleinere oder größere Punkte "
+"darstellen. Ein Beispiel für solche :ref:`Visualisierungen mit hoher Datendichte "
+"<reference_to_use_of_colour>` haben wir bereits gesehen."
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid "**Summary**"
+msgstr "**Zusammenfassung**"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid "Points close to the average appear at the origin of the score plot."
+msgstr "Punkte nahe am Mittelwert erscheinen am Ursprung des Score-Diagramms."
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid "Scores further out are either outliers or naturally extreme observations."
+msgstr "Scores weiter außen sind entweder Ausreißer oder von Natur aus extreme Beobachtungen."
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"We can infer, *in general*, why a point is at the outer edge of a score plot by cross-referencing "
+"with the loadings. This is because the scores are a linear combination of the data in |X| as given"
+" by the coefficients in |P|."
+msgstr ""
+"*Im Allgemeinen* können wir durch den Vergleich mit den Ladungen ableiten, warum ein Punkt am "
+"äußeren Rand eines Score-Diagramms liegt. Der Grund ist, dass die Scores eine Linearkombination "
+"der Daten in |X| mit den Koeffizienten in |P| sind."
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"We can *determine exactly why* a point is at the outer edge of a score plot by constructing a "
+"contribution plot to see which of the original variables in |X| are most related with a particular"
+" score. This provides a more precise indication of exactly why a score is at its given position."
+msgstr ""
+"Wir können *genau bestimmen, warum* ein Punkt am äußeren Rand eines Score-Diagramms liegt, indem "
+"wir ein Beitragsdiagramm erstellen und sehen, welche der ursprünglichen Variablen in |X| am "
+"stärksten mit einem bestimmten Score zusammenhängen. Das zeigt präziser, warum ein Score genau an "
+"seiner Stelle liegt."
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"Original observations in |X| that are similar to each other will be similar in the score plot, "
+"while observations much further apart are dissimilar. This comes from the way the scores are "
+"computed: every row is multiplied by the same loadings. Two observations that are close in the "
+"score plot are similar in the part of |X| the model describes, provided both have a small SPE. It "
+"is much easier to detect this similarity in an :math:`A`-dimensional space than the original "
+":math:`K`-dimensional space."
+msgstr ""
+"Ursprüngliche Beobachtungen in |X|, die einander ähnlich sind, sind auch im Score-Diagramm "
+"ähnlich, während viel weiter voneinander entfernte Beobachtungen unähnlich sind. Das ergibt sich "
+"aus der Berechnung der Scores: Jede Zeile wird mit denselben Ladungen multipliziert. Zwei "
+"Beobachtungen, die im Score-Diagramm nahe beieinanderliegen, sind in dem Teil von |X| ähnlich, den"
+" das Modell beschreibt, sofern beide einen kleinen SPE haben. Diese Ähnlichkeit ist in einem "
+":math:`A`-dimensionalen Raum viel leichter zu erkennen als im ursprünglichen "
+":math:`K`-dimensionalen Raum."
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid "Interpreting loading plots"
+msgstr "Ladungsdiagramme interpretieren"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"Recall that the :index:`loadings plot <pair: loadings plot, interpretation of; latent variable "
+"modelling>` is a plot of the direction vectors that define the model. Returning back to a previous"
+" illustration:"
+msgstr ""
+"Zur Erinnerung: Das :index:`Ladungsdiagramm <pair: loadings plot, interpretation of; latent "
+"variable modelling>` ist ein Diagramm der Richtungsvektoren, die das Modell definieren. Kehren wir"
+" zu einer früheren Darstellung zurück:"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"A centred swarm of points in the axes x1, x2 and x3, with two perpendicular lines through the "
+"origin, labelled 1st component and 2nd component, and a dotted rectangle that outlines the plane "
+"they span. Two points are joined to each line by perpendicular lines."
+msgstr ""
+"Eine zentrierte Punktwolke in den Achsen x1, x2 und x3, mit zwei zueinander senkrechten Geraden "
+"durch den Ursprung, beschriftet mit \"1st component\" (erste Komponente) und \"2nd component\" "
+"(zweite Komponente), und einem gepunkteten Rechteck, das die von ihnen aufgespannte Ebene umreißt."
+" Zwei Punkte sind durch senkrechte Linien mit jeder der Geraden verbunden."
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"In this system the first component, :math:`\\mathbf{p}_1`, is oriented primarily in the "
+":math:`x_2` direction, with smaller amounts in the other directions. A loadings plot would show a "
+"large coefficient (negative or positive) for the :math:`x_2` variable and smaller coefficients for"
+" the others. Imagine this were the only component in the model, i.e. it is a one-component model. "
+"Suppose also that these three variables are in the same units and were centered but not scaled. "
+"Then :math:`x_2` varies far more than the other two, so most of the total variance in the system "
+"is in :math:`x_2`. Say these 3 variables represented the quality of our product, and we had been "
+"getting complaints about the variability of it. This model indicates that most of that "
+"variability, in these units, is in :math:`x_2`."
+msgstr ""
+"In diesem System ist die erste Komponente, :math:`\\mathbf{p}_1`, hauptsächlich in Richtung von "
+":math:`x_2` ausgerichtet, mit kleineren Anteilen in den anderen Richtungen. Ein Ladungsdiagramm "
+"würde einen großen (negativen oder positiven) Koeffizienten für die Variable :math:`x_2` und "
+"kleinere Koeffizienten für die anderen zeigen. Stellen Sie sich vor, dies wäre die einzige "
+"Komponente im Modell, es handelte sich also um ein Modell mit einer Komponente. Nehmen wir "
+"außerdem an, dass diese drei Variablen dieselben Einheiten haben und zentriert, aber nicht "
+"skaliert wurden. Dann variiert :math:`x_2` viel stärker als die anderen beiden, und der größte "
+"Teil der Gesamtvarianz im System liegt in :math:`x_2`. Angenommen, diese 3 Variablen stünden für "
+"die Qualität unseres Produkts und wir hätten Beschwerden über dessen Variabilität erhalten. Dieses"
+" Modell zeigt dann, dass der größte Teil dieser Variabilität, in diesen Einheiten, in :math:`x_2` "
+"liegt."
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"With centered and scaled data this cannot be read from a loading. Every variable then has a "
+"variance of 1.0, and a variable with a small coefficient in the first loading is one that the "
+"first component explains poorly (its :ref:`R2 value <LVM_PCA_R2_values>` is low), not one that "
+"varies little."
+msgstr ""
+"Bei zentrierten und skalierten Daten lässt sich das nicht an einer Ladung ablesen. Jede Variable "
+"hat dann eine Varianz von 1,0, und eine Variable mit einem kleinen Koeffizienten in der ersten "
+"Ladung ist eine, die die erste Komponente schlecht erklärt (ihr :ref:`R2-Wert <LVM_PCA_R2_values>`"
+" ist niedrig), und nicht eine, die wenig variiert."
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"Let's consider another visual example where two variables, :math:`x_1` and :math:`x_2`, are the "
+"predominant directions in which the observations vary; the :math:`x_3` variable is only \"noise\"."
+" Further, let the relationship between :math:`x_1` and :math:`x_2` have a negative correlation."
+msgstr ""
+"Betrachten wir ein weiteres anschauliches Beispiel, in dem zwei Variablen, :math:`x_1` und "
+":math:`x_2`, die vorherrschenden Richtungen sind, in denen die Beobachtungen variieren; die "
+"Variable :math:`x_3` ist nur \"Rauschen\". Außerdem soll zwischen :math:`x_1` und :math:`x_2` eine"
+" negative Korrelation bestehen."
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"The axes x1, x2 and x3, each drawn in its positive and its negative direction. The points lie "
+"along a line labelled 1st component, which runs between the +x1 and -x2 directions on one side and"
+" between -x1 and +x2 on the other, with almost no spread in the x3 direction."
+msgstr ""
+"Die Achsen x1, x2 und x3, jeweils in positiver und in negativer Richtung gezeichnet. Die Punkte "
+"liegen entlang einer Geraden, beschriftet mit \"1st component\" (erste Komponente), die auf der "
+"einen Seite zwischen den Richtungen +x1 und -x2 und auf der anderen zwischen -x1 und +x2 verläuft,"
+" fast ohne Streuung in Richtung von x3."
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"A model of such a system would have a loading vector with roughly equal weight in the :math:`+x_1`"
+" direction as it has in the :math:`-x_2` direction. The direction could be represented as "
+":math:`\\mathbf{p}_1 = [+1,\\, -1,\\, 0]`, or rescaled as a unit vector:  :math:`\\mathbf{p}_1 = "
+"[+0.707,\\, -0.707,\\, 0]`. An equivalent representation, with exactly the same interpretation, "
+"could be :math:`\\mathbf{p}_1 = [-0.707,\\, +0.707,\\, 0]`."
+msgstr ""
+"Ein Modell eines solchen Systems hätte einen Ladungsvektor mit ungefähr gleichem Gewicht in "
+"Richtung :math:`+x_1` wie in Richtung :math:`-x_2`. Die Richtung ließe sich als "
+":math:`\\mathbf{p}_1 = [+1,\\, -1,\\, 0]` darstellen oder, als Einheitsvektor umskaliert, als "
+":math:`\\mathbf{p}_1 = [+0.707,\\, -0.707,\\, 0]`. Eine gleichwertige Darstellung mit genau "
+"derselben Interpretation wäre :math:`\\mathbf{p}_1 = [-0.707,\\, +0.707,\\, 0]`."
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid "This illustrates three points:"
+msgstr "Das veranschaulicht drei Punkte:"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"Variables which have little contribution to a direction have almost zero weight in that loading."
+msgstr ""
+"Variablen, die wenig zu einer Richtung beitragen, haben in dieser Ladung ein Gewicht von fast "
+"null."
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"Strongly correlated variables, will have approximately the same weight value when they are "
+"positively correlated. In a loadings plot of :math:`p_a` vs :math:`p_b` they will appear near each"
+" other, while negatively correlated variables will appear diagonally opposite each other. This "
+"holds for variables far from the origin of the loadings plot, that is, variables which those two "
+"components explain well."
+msgstr ""
+"Stark korrelierte Variablen haben ungefähr denselben Gewichtswert, wenn sie positiv korreliert "
+"sind. In einem Ladungsdiagramm von :math:`p_a` gegen :math:`p_b` erscheinen sie nahe beieinander, "
+"während negativ korrelierte Variablen einander diagonal gegenüberliegen. Das gilt für Variablen, "
+"die weit vom Ursprung des Ladungsdiagramms entfernt sind, also für Variablen, die diese beiden "
+"Komponenten gut erklären."
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"Signs of the loading variables are useful to compare within a direction vector; but a loading "
+"vector and its score vector can both be multiplied by :math:`-1` without changing the model or its"
+" interpretation."
+msgstr ""
+"Die Vorzeichen der Ladungen sind nützlich, um Variablen innerhalb eines Richtungsvektors zu "
+"vergleichen; ein Ladungsvektor und der zugehörige Score-Vektor können aber beide mit :math:`-1` "
+"multipliziert werden, ohne dass sich das Modell oder seine Interpretation ändert."
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"This is why they are called loadings: they show how the original variables load, (contribute), to "
+"creating the component."
+msgstr ""
+"Daher kommt der Name Ladungen: Sie zeigen, wie stark die ursprünglichen Variablen die Komponente "
+"laden, also zu ihrer Bildung beitragen."
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"Another issue to consider is the case when one has many highly correlated variables. Consider the "
+":ref:`room temperature example <LVM_room_temperature_example>` where the four temperatures are "
+"highly correlated with each other. The first component from the PCA model is shown here:"
+msgstr ""
+"Ein weiterer Punkt ist der Fall, dass viele Variablen hoch korreliert sind. Betrachten Sie das "
+":ref:`Beispiel der Raumtemperatur <LVM_room_temperature_example>`, in dem die vier Temperaturen "
+"stark miteinander korreliert sind. Die erste Komponente des PCA-Modells ist hier dargestellt:"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid "First loading vector: the four corners carry almost equal weight"
+msgstr "Erster Ladungsvektor: Die vier Ecken haben fast gleiches Gewicht"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"Notice how the model spreads the weights out evenly over all the correlated variables. Each "
+"variable is individually important. A method that selects variables might keep one thermometer and"
+" drop the other three. PCA does not: the direction of greatest variance weights the four almost "
+"equally. This is a common feature in latent variable models: variables which have roughly equal "
+"influence on defining a direction are correlated with each other and will have roughly equal "
+"numeric weights."
+msgstr ""
+"Beachten Sie, wie das Modell die Gewichte gleichmäßig auf alle korrelierten Variablen verteilt. "
+"Jede Variable ist für sich genommen wichtig. Ein Verfahren, das Variablen auswählt, würde "
+"vielleicht ein Thermometer behalten und die anderen drei weglassen. Die PCA tut das nicht: Die "
+"Richtung der größten Varianz gewichtet die vier fast gleich. Das ist ein häufiges Merkmal von "
+"Modellen mit latenten Variablen: Variablen, die etwa gleich viel Einfluss auf die Festlegung einer"
+" Richtung haben, sind miteinander korreliert und haben etwa gleich große Zahlenwerte als Gewichte."
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"Finally, a variable with small weights in every one of the :math:`A` components kept is poorly "
+"explained by the model: its :ref:`R2 value <LVM_PCA_R2_values>` is low, and it is nearly "
+"uncorrelated with the patterns the model describes. Whether to remove it depends on the purpose of"
+" the model; first check that a further component does not pick it up."
+msgstr ""
+"Schließlich wird eine Variable, die in jeder der :math:`A` beibehaltenen Komponenten kleine "
+"Gewichte hat, vom Modell schlecht erklärt: Ihr :ref:`R2-Wert <LVM_PCA_R2_values>` ist niedrig, und"
+" sie ist nahezu unkorreliert mit den Mustern, die das Modell beschreibt. Ob man sie entfernt, "
+"hängt vom Zweck des Modells ab; prüfen Sie zuerst, dass keine weitere Komponente sie erfasst."
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid "Interpreting loadings and scores together"
+msgstr "Ladungen und Scores gemeinsam interpretieren"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"It is helpful to visualize any two score vectors, e.g. :math:`\\mathbf{t}_1` *vs* "
+":math:`\\mathbf{t}_2`, in a scatterplot: the :math:`N` points in the scatterplot are the "
+"projection of the raw data onto the model plane described by the two loadings vectors, "
+":math:`\\mathbf{p}_1` and :math:`\\mathbf{p}_2`."
+msgstr ""
+"Es ist hilfreich, zwei beliebige Score-Vektoren, z. B. :math:`\\mathbf{t}_1` *gegen* "
+":math:`\\mathbf{t}_2`, in einem Streudiagramm darzustellen: Die :math:`N` Punkte im Streudiagramm "
+"sind die Projektion der Rohdaten auf die Modellebene, die durch die beiden Ladungsvektoren "
+":math:`\\mathbf{p}_1` und :math:`\\mathbf{p}_2` beschrieben wird."
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"Any two loadings can also be shown in a scatterplot and interpreted by recalling that each loading"
+" direction is orthogonal to the other direction."
+msgstr ""
+"Auch zwei beliebige Ladungen lassen sich in einem Streudiagramm darstellen. Bei der Interpretation"
+" ist zu bedenken, dass jede Ladungsrichtung orthogonal zur anderen Richtung ist."
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid "Score plot and loading plot of the first two components, side by side"
+msgstr "Score-Diagramm und Ladungsdiagramm der ersten beiden Komponenten nebeneinander"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"Side-by-side, these 2 plots very helpfully characterize all the observations in the data set. "
+"Recall observation 33 had a large, negative :math:`t_1` value. It had an above average fracture "
+"angle, an above average density, a below average crispiness value of 7, and below average oil "
+"level of 15.5."
+msgstr ""
+"Nebeneinander charakterisieren diese 2 Diagramme auf sehr hilfreiche Weise alle Beobachtungen im "
+"Datensatz. Zur Erinnerung: Beobachtung 33 hatte einen großen, negativen Wert von :math:`t_1`. Ihr "
+"Bruchwinkel und ihre Dichte lagen über dem Durchschnitt, ihre Knusprigkeit mit dem Wert 7 und ihr "
+"Ölgehalt mit 15,5 unter dem Durchschnitt."
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"It is no coincidence that we can mentally superimpose these two plots and come to exactly the same"
+" conclusions, using only the plots. This result comes from the fact that the scores (left) are "
+"just a linear combination of the raw data, with weighting given by the loadings (right)."
+msgstr ""
+"Es ist kein Zufall, dass wir diese beiden Diagramme in Gedanken übereinanderlegen können und "
+"allein mit den Diagrammen zu genau denselben Schlüssen kommen. Das liegt daran, dass die Scores "
+"(links) nur eine Linearkombination der Rohdaten sind, wobei die Ladungen (rechts) die Gewichtung "
+"angeben."
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"Use these two plots to characterize what values the 5 measurements would have been for these "
+"observations:"
+msgstr ""
+"Beschreiben Sie anhand dieser beiden Diagramme, welche Werte die 5 Messgrößen bei diesen "
+"Beobachtungen gehabt hätten:"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid "sample 8:"
+msgstr "Probe 8:"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid "sample 20:"
+msgstr "Probe 20:"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid "sample 35:"
+msgstr "Probe 35:"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid "sample 42:"
+msgstr "Probe 42:"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"Check your answers against the centered and scaled data, where 0 is the average of a variable and "
+"the units are standard deviations. Sample 42 is close to the origin of the score plot, and all "
+"five of its measurements are within 0.3 standard deviations of average."
+msgstr ""
+"Vergleichen Sie Ihre Antworten mit den zentrierten und skalierten Daten, in denen 0 der Mittelwert"
+" einer Variable ist und die Einheiten Standardabweichungen sind. Probe 42 liegt nahe am Ursprung "
+"des Score-Diagramms, und alle fünf Messwerte liegen innerhalb von 0,3 Standardabweichungen vom "
+"Mittelwert."
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid "The biplot: scores and loadings on one plot"
+msgstr "Der Biplot: Scores und Ladungen in einem Diagramm"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"A biplot draws the two plots on one pair of axes: a point for the scores of each observation, and "
+"an arrow from the origin for the loadings of each variable. An observation that lies far out in "
+"the direction of an arrow is high in that variable, and one that lies far out in the opposite "
+"direction is low. Observation 33 lies in the direction of the arrows for density and fracture, and"
+" opposite to those for oil and crispy, as the two separate plots showed."
+msgstr ""
+"Ein Biplot zeichnet die beiden Diagramme in ein gemeinsames Achsenpaar: einen Punkt für die Scores"
+" jeder Beobachtung und einen Pfeil vom Ursprung aus für die Ladungen jeder Variable. Eine "
+"Beobachtung, die weit außen in Richtung eines Pfeils liegt, hat einen hohen Wert dieser Variable, "
+"und eine, die weit außen in der entgegengesetzten Richtung liegt, einen niedrigen. Beobachtung 33 "
+"liegt in Richtung der Pfeile für Dichte und Bruchwinkel und entgegengesetzt zu denen für Öl und "
+"Knusprigkeit, wie schon die beiden getrennten Diagramme zeigten."
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"The product of a score and a loading does not change if the score is divided by a number and the "
+"loading is multiplied by the same number. A biplot can therefore be scaled in more than one way, "
+"and the scaling decides what its distances and angles mean (Gabriel, 1971). Two scalings are "
+"common:"
+msgstr ""
+"Das Produkt aus einem Score und einer Ladung ändert sich nicht, wenn der Score durch eine Zahl "
+"geteilt und die Ladung mit derselben Zahl multipliziert wird. Ein Biplot kann daher auf mehr als "
+"eine Weise skaliert werden, und die Skalierung bestimmt, was seine Abstände und Winkel bedeuten "
+"(Gabriel, 1971). Zwei Skalierungen sind üblich:"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"**The scores and loadings as they are**, :math:`t_{i,a}` and :math:`p_{k,a}`. The distance between"
+" two points approximates the distance between those two observations in the centered and scaled "
+"data."
+msgstr ""
+"**Die Scores und Ladungen, wie sie sind**, :math:`t_{i,a}` und :math:`p_{k,a}`. Der Abstand "
+"zwischen zwei Punkten ist eine Näherung für den Abstand zwischen diesen beiden Beobachtungen in "
+"den zentrierten und skalierten Daten."
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"**The scores divided by their standard deviation**, :math:`t_{i,a}/s_a`, **and the loadings "
+"multiplied by it**, :math:`s_a\\,p_{k,a}`. The cosine of the angle between two arrows approximates"
+" the correlation between those two variables: a small angle is a strong positive correlation, 180 "
+"degrees a strong negative one, and 90 degrees no correlation."
+msgstr ""
+"**Die Scores geteilt durch ihre Standardabweichung**, :math:`t_{i,a}/s_a`, **und die Ladungen "
+"damit multipliziert**, :math:`s_a\\,p_{k,a}`. Der Kosinus des Winkels zwischen zwei Pfeilen ist "
+"eine Näherung für die Korrelation zwischen diesen beiden Variablen: Ein kleiner Winkel bedeutet "
+"eine starke positive Korrelation, 180 Grad eine starke negative und 90 Grad keine Korrelation."
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"Both approximations are good only for the observations and variables that the two components "
+"describe well: a low SPE, or a high :ref:`R2 value <LVM_PCA_R2_values>`. In both scalings, all the"
+" arrows may be made longer by the same factor, so that they can be seen among the points, and the "
+"two axes must have the same scale."
+msgstr ""
+"Beide Näherungen sind nur für die Beobachtungen und Variablen gut, die die beiden Komponenten gut "
+"beschreiben: mit einem niedrigen SPE oder einem hohen :ref:`R2-Wert <LVM_PCA_R2_values>`. Bei "
+"beiden Skalierungen dürfen alle Pfeile um denselben Faktor verlängert werden, damit sie zwischen "
+"den Punkten zu erkennen sind, und die beiden Achsen müssen denselben Maßstab haben."
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"Two biplots of the food texture model, each with 50 points for the observations and five arrows "
+"for the variables. The axes are component 1, 61%, and component 2, 26%. In both, crispy points to "
+"the right and fracture to the opposite side, oil points to the lower right and density to the "
+"opposite side, and hardness points up. Observation 33 is the point furthest to the left, between "
+"the arrows for fracture and density. In the left panel the angle between oil and hardness is about"
+" 118 degrees; in the right panel it is about 102 degrees."
+msgstr ""
+"Zwei Biplots des Modells zur Lebensmitteltextur, jeweils mit 50 Punkten für die Beobachtungen und "
+"fünf Pfeilen für die Variablen. Die Achsen sind Komponente 1 mit 61 % und Komponente 2 mit 26 %. "
+"In beiden zeigt Knusprigkeit (Crispy) nach rechts und Bruchwinkel (Fracture) zur entgegengesetzten"
+" Seite, Öl (Oil) nach rechts unten und Dichte (Density) zur entgegengesetzten Seite, und Härte "
+"(Hardness) nach oben. Beobachtung 33 ist der Punkt ganz links, zwischen den Pfeilen für "
+"Bruchwinkel und Dichte. Im linken Diagramm beträgt der Winkel zwischen Öl und Härte etwa 118 Grad,"
+" im rechten etwa 102 Grad."
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"The same model in two scalings. Read the distances between the points from the left panel, and the"
+" angles between the arrows from the right panel."
+msgstr ""
+"Dasselbe Modell in zwei Skalierungen. Lesen Sie die Abstände zwischen den Punkten im linken "
+"Diagramm ab und die Winkel zwischen den Pfeilen im rechten."
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"The two panels hold the same model, and lead to different readings. Oil and hardness are almost "
+"uncorrelated. The angle between their arrows in the right panel agrees with that, while the angle "
+"in the left panel suggests a clear negative correlation. Before you read a distance or an angle "
+"from a biplot that someone else drew, find out which scaling it uses."
+msgstr ""
+"Die beiden Diagramme enthalten dasselbe Modell und führen beim Ablesen zu unterschiedlichen "
+"Schlüssen. Öl und Härte sind fast unkorreliert. Der Winkel zwischen ihren Pfeilen im rechten "
+"Diagramm stimmt damit überein, während der Winkel im linken Diagramm eine deutliche negative "
+"Korrelation nahelegt. Bevor Sie einen Abstand oder einen Winkel aus einem Biplot ablesen, den "
+"jemand anderes gezeichnet hat, sollten Sie herausfinden, welche Skalierung er verwendet."
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"A biplot of a :ref:`company's product and that of its competitor <APPS_competitor_biplot>` shows "
+"how much can be learned from one."
+msgstr ""
+"Ein Biplot des :ref:`Produkts eines Unternehmens und des Produkts seiner Konkurrenz "
+"<APPS_competitor_biplot>` zeigt, wie viel man aus einem einzigen Biplot lernen kann."

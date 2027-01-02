@@ -1,0 +1,108 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: latent-variable-modelling/principal-component-analysis/mathematical-derivation-for-pca.rst
+msgid "Mathematical derivation for PCA"
+msgstr "PCA の数学的な導出"
+
+#: latent-variable-modelling/principal-component-analysis/mathematical-derivation-for-pca.rst
+msgid ""
+"Geometrically, when finding the *best-fit line* for the swarm of points, our objective was to "
+"minimize the error, i.e. the sum of the squared residual distances from each point to the best-fit"
+" line is the smallest possible. This is also mathematically equivalent to maximizing the variance "
+"of the scores, :math:`\\mathbf{t}_a`: for each centered row, Pythagoras gives "
+":math:`\\|\\mathbf{x}_i\\|^2 = t_i^2 + \\|\\mathbf{e}_i\\|^2`, and the left side does not depend "
+"on the direction of the line, so the smallest sum of squared residuals goes with the largest sum "
+"of squared scores. How that direction is found is derived in the section on the :ref:`eigenvalue "
+"decomposition <LVM-eigenvalue-decomposition>`."
+msgstr ""
+"幾何学的には、点の群れに\\ **最もよく当てはまる直線**\\ "
+"を求めるとき、目的は誤差を最小にすること、つまり、各点から最もよく当てはまる直線までの残差距離の平方和をできるだけ小さくすることでした。これは数学的に、スコア "
+":math:`\\mathbf{t}_a` の分散を最大にすることとも等価です。中心化した各行について、ピタゴラスの定理から :math:`\\|\\mathbf{x}_i\\|^2 = "
+"t_i^2 + \\|\\mathbf{e}_i\\|^2` "
+"が成り立ち、左辺は直線の方向によらないので、残差の平方和が最小になるのは、スコアの平方和が最大になるときです。その方向をどのように求めるかは、\\ :ref:`固有値分解 <LVM-"
+"eigenvalue-decomposition>`\\ の節で導きます。"
+
+#: latent-variable-modelling/principal-component-analysis/mathematical-derivation-for-pca.rst
+msgid ""
+"We briefly review here what that means. Let :math:`\\mathbf{x}'_i` be a row from our data, so "
+":math:`\\mathbf{x}'_i` is a :math:`1 \\times K` vector. We defined the score value for this "
+"observation as the distance from the origin, along the direction vector, |p1|, to the point where "
+"we find the perpendicular projection onto |p1|. This is illustrated below, where the score value "
+"for observation :math:`\\mathbf{x}_i` has a value of :math:`t_{i,1}`."
+msgstr ""
+"その意味を、ここで簡単に振り返ります。\\ :math:`\\mathbf{x}'_i` をデータの一つの行とします。したがって、\\ :math:`\\mathbf{x}'_i` は "
+":math:`1 \\times K` のベクトルです。この観測のスコアの値は、原点から方向ベクトル |p1| に沿って、\\ |p1| "
+"への垂直な射影の点までの距離と定義しました。これを下の図に示します。観測 :math:`\\mathbf{x}_i` のスコアの値は :math:`t_{i,1}` です。"
+
+#: latent-variable-modelling/principal-component-analysis/mathematical-derivation-for-pca.rst
+msgid ""
+"A right-angled triangle. The vector to the observation x_i is the hypotenuse, at an angle theta to"
+" the direction vector p1. A dashed perpendicular drops from x_i onto p1, and the distance from the"
+" origin to where it meets p1 is the score t_i,1."
+msgstr ""
+"直角三角形。観測 x_i へのベクトルが斜辺で、方向ベクトル p1 と角度 theta をなしています。x_i から p1 へ破線の垂線が下ろされ、原点から、垂線が p1 "
+"と交わる位置までの距離がスコア t_i,1 です。"
+
+#: latent-variable-modelling/principal-component-analysis/mathematical-derivation-for-pca.rst
+msgid ""
+"Recall from geometry that the cosine of an angle in a right-angled triangle is the ratio of the "
+"adjacent side to the hypotenuse. But the cosine of an angle is also used in linear algebra to "
+"define the dot-product. Mathematically:"
+msgstr "幾何学で習ったように、直角三角形の角の余弦は、隣辺と斜辺の比です。一方、線形代数では、角の余弦は内積の定義にも使われます。数学的には次のようになります。"
+
+#: latent-variable-modelling/principal-component-analysis/mathematical-derivation-for-pca.rst
+msgid ""
+"where :math:`\\| \\cdot \\|` indicates the length of the enclosed vector, and the length of the "
+"direction vector, |p1| is 1.0, by definition."
+msgstr "ここで :math:`\\| \\cdot \\|` は、囲まれたベクトルの長さを表します。方向ベクトル |p1| の長さは、定義により 1.0 です。"
+
+#: latent-variable-modelling/principal-component-analysis/mathematical-derivation-for-pca.rst
+msgid ""
+"Note that :math:`t_{i,1} = \\mathbf{x}'_i \\mathbf{p}_1` represents a :ref:`linear combination "
+"<LVM_linear_combination>`"
+msgstr ""
+":math:`t_{i,1} = \\mathbf{x}'_i \\mathbf{p}_1` は\\ :ref:`線形結合 <LVM_linear_combination>`\\ "
+"を表すことに注意してください。"
+
+#: latent-variable-modelling/principal-component-analysis/mathematical-derivation-for-pca.rst
+msgid ""
+"So :math:`t_{i,1}` is the score value for the :math:`i^\\text{th}` observation along the first "
+"component, and is a linear combination of the :math:`i^\\text{th}` row of data, "
+":math:`\\mathbf{x}_i` and the direction vector |p1|. Notice that there are :math:`K` terms in the "
+"linear combination: each of the :math:`K` variables *contributes* to the overall score."
+msgstr ""
+"したがって、\\ :math:`t_{i,1}` は :math:`i^\\text{th}` 番目の観測の、第一成分に沿ったスコアの値であり、\\ :math:`i^\\text{th}` "
+"番目の行のデータ :math:`\\mathbf{x}_i` と方向ベクトル |p1| の線形結合です。この線形結合には :math:`K` 個の項があることに注目してください。\\ "
+":math:`K` 個の変数のそれぞれが、全体のスコアに\\ **寄与**\\ します。"
+
+#: latent-variable-modelling/principal-component-analysis/mathematical-derivation-for-pca.rst
+msgid ""
+"We can calculate the second score value for the :math:`i^\\text{th}` observation in a similar way:"
+msgstr ":math:`i^\\text{th}` 番目の観測の第二のスコアの値も、同じように計算できます。"
+
+#: latent-variable-modelling/principal-component-analysis/mathematical-derivation-for-pca.rst
+msgid ""
+"And so on, for the third and subsequent components. We can compactly write in matrix form for the "
+":math:`i^\\text{th}` observation that:"
+msgstr "第三の成分以降も同様です。\\ :math:`i^\\text{th}` 番目の観測について、行列の形で簡潔に次のように書けます。"
+
+#: latent-variable-modelling/principal-component-analysis/mathematical-derivation-for-pca.rst
+msgid ""
+"which calculates all :math:`A` score values for that observation in one go. This is exactly what "
+"we :ref:`derived earlier <LVM_linear_combination>` in the example with the 4 thermometers in the "
+"room."
+msgstr ""
+"これにより、その観測の :math:`A` 個のスコアの値すべてを一度に計算できます。これは、部屋に 4 つの温度計がある例で\\ :ref:`先に導いた "
+"<LVM_linear_combination>`\\ ものとまったく同じです。"
+
+#: latent-variable-modelling/principal-component-analysis/mathematical-derivation-for-pca.rst
+msgid ""
+"Finally, for an entire matrix of data, |X|, we can calculate all scores, for all observations:"
+msgstr "最後に、データの行列 |X| 全体について、すべての観測のすべてのスコアを計算できます。"

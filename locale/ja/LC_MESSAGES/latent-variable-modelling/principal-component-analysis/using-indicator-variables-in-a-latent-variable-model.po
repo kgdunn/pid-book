@@ -1,0 +1,63 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: latent-variable-modelling/principal-component-analysis/using-indicator-variables-in-a-latent-variable-model.rst
+msgid "Using indicator variables in a latent variable model"
+msgstr "潜在変数モデルで指示変数を使う"
+
+#: latent-variable-modelling/principal-component-analysis/using-indicator-variables-in-a-latent-variable-model.rst
+msgid ""
+"Indicator variables, also called dummy variables, are most often binary variables that indicate "
+"the presence or absence of a certain effect. For example, a variable that shows if reactor A or "
+"reactor B was used. Its value is either a 0 or a 1 in the data matrix |X|. A variable with more "
+"than two categories, such as three reactors, is entered as one 0/1 column per category: a single "
+"column that numbers the categories 1, 2, 3 would impose an order and an equal spacing on them. "
+"It's valid to include these sort of variables in a principal component analysis model where they "
+"are used and interpreted as any other continuous variable."
+msgstr ""
+"指示変数はダミー変数とも呼ばれ、多くの場合、ある影響の有無を示す二値の変数です。たとえば、反応器 A と反応器 B のどちらを使ったかを示す変数です。その値は、データ行列 |X| では 0 か 1"
+" になります。三つの反応器のように、カテゴリーが三つ以上ある変数は、カテゴリーごとに一つの 0/1 の列として入力します。カテゴリーに 1、2、3 "
+"と番号を付けた一つの列を使うと、カテゴリーに順序と等しい間隔を押し付けることになるからです。この種の変数を主成分分析モデルに含めるのは妥当で、ほかの連続変数と同じように使い、解釈します。"
+
+#: latent-variable-modelling/principal-component-analysis/using-indicator-variables-in-a-latent-variable-model.rst
+msgid ""
+"Sometimes these variables are imported into the computer software, but *not used in the model*. "
+"They are only used in the display of results, where the indicator variable is shown in a different"
+" colour or with a different marker shape. We will see :ref:`an example of this for process "
+"troubleshooting <LVM_troubleshooting>`, to help isolate causes for poor yield from a process:"
+msgstr ""
+"これらの変数をソフトウェアに取り込んでも、\\ **モデルでは使わない**\\ "
+"こともあります。その場合は結果の表示だけに使い、指示変数を異なる色や異なる形のマーカーで示します。プロセスの収率が低い原因を突き止めるのに役立つ例として、\\ "
+":ref:`プロセスのトラブルシューティングの例 <LVM_troubleshooting>`\\ を後で見ます。"
+
+#: latent-variable-modelling/principal-component-analysis/using-indicator-variables-in-a-latent-variable-model.rst
+msgid "Score plot with the poor-yield lots marked, beside the loadings plot of the six measurements"
+msgstr "収率の低いロットに印を付けたスコアプロットと、その横に並べた六つの測定値のローディングプロット"
+
+#: latent-variable-modelling/principal-component-analysis/using-indicator-variables-in-a-latent-variable-model.rst
+msgid ""
+"If the variable is included in the model then it is centered and scaled (preprocessed) like any "
+"other variable. Care must be taken to make sure this variable is reasonably balanced. There is no "
+"guide as to how balanced it needs to be, but there should be a good number of observations of both"
+" zeros and ones. The extreme case is where there are :math:`N` observations, and only 1 of them is"
+" a zero or a one, and the other :math:`N-1` observations are the rest. You are not likely to learn"
+" much from this variable in any case; furthermore, the scaling for this variable will be poor: "
+"after unit-variance scaling the single different observation has a value of about "
+":math:`\\sqrt{N}` standard deviations, so one component can end up describing that one row."
+msgstr ""
+"この変数をモデルに含める場合は、ほかの変数と同じように中心化とスケーリング（前処理）をします。この変数のバランスがある程度取れていることを、注意して確認しなければなりません。どの程度のバランスが必要かについての目安はありませんが、ゼロの観測と一の観測の両方が十分な数だけ必要です。極端な例は、\\"
+" :math:`N` 個の観測があり、そのうち 1 個だけがゼロ（または一）で、残りの :math:`N-1` "
+"個の観測がもう一方の値である場合です。いずれにしても、この変数から多くのことが分かる見込みはありません。さらに、この変数のスケーリングもうまくいきません。単位分散にスケーリングした後、一つだけ異なる観測の値は標準偏差の約"
+" :math:`\\sqrt{N}` 倍になるので、ある成分がその一つの行だけを記述することになりかねません。"
+
+#: latent-variable-modelling/principal-component-analysis/using-indicator-variables-in-a-latent-variable-model.rst
+msgid ""
+"Interpreting these sort of variables in a loading plot is also no different; strong correlations "
+"with this variable are interpreted in the usual way."
+msgstr "ローディングプロットでのこの種の変数の解釈も、ほかと変わりません。この変数との強い相関は、通常どおりに解釈します。"

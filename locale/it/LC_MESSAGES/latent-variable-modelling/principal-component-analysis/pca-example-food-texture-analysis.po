@@ -1,0 +1,435 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: it\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid "PCA example: Food texture analysis"
+msgstr "Esempio di PCA: analisi della consistenza degli alimenti"
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid ""
+"Let's take a look at an example to consolidate and extend the ideas introduced so far. This `data "
+"set is simulated <https://openmv.net/info/food-texture>`_, with the characteristics of data from a"
+" food manufacturer making a pastry product. Each sample (row) in the data set is taken from a "
+"batch of product where 5 quality attributes are measured:"
+msgstr ""
+"Vediamo un esempio per consolidare e ampliare le idee introdotte finora. Questo `insieme di dati è"
+" simulato <https://openmv.net/info/food-texture>`__ e ha le caratteristiche dei dati di un'azienda"
+" alimentare che realizza un prodotto di pasticceria. Ogni campione (riga) dell'insieme di dati è "
+"prelevato da un lotto di prodotto, in cui si misurano 5 attributi di qualità:"
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid "Percentage oil in the pastry"
+msgstr "Percentuale di olio (*oil*) nel pasticcino"
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid "The product's density (the higher the number, the more dense the product)"
+msgstr "La densità (*density*) del prodotto (più alto è il numero, più denso è il prodotto)"
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid "A crispiness measurement, on a scale from 7 to 15, with 15 being more crispy."
+msgstr "Una misura della croccantezza (*crispy*), su una scala da 7 a 15, dove 15 è più croccante."
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid ""
+"The product's fracturability: the angle, in degrees, through which the pastry can be slowly bent "
+"before it fractures."
+msgstr ""
+"La fratturabilità (*fracture*) del prodotto: l'angolo, in gradi, fino al quale il pasticcino si "
+"può piegare lentamente prima che si rompa."
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid ""
+"Hardness: a sharp point is used to measure the amount of force required before breakage occurs."
+msgstr ""
+"Durezza (*hardness*): si usa una punta acuminata per misurare la forza necessaria perché avvenga "
+"la rottura."
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid ""
+"A scatter plot matrix of these :math:`K = 5` measurements is shown for the :math:`N=50` "
+"observations."
+msgstr ""
+"Una matrice di grafici a dispersione di queste :math:`K = 5` misure è mostrata per le :math:`N=50`"
+" osservazioni."
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid "Scatterplot matrix of the five pastry quality attributes"
+msgstr "Matrice di grafici a dispersione dei cinque attributi di qualità dei pasticcini"
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid ""
+"We can get by with this visualization of the data because :math:`K` is small in this case. This is"
+" also a good starting example, because you can refer back to these scatterplots to confirm your "
+"findings."
+msgstr ""
+"Questa visualizzazione dei dati è sufficiente perché in questo caso :math:`K` è piccolo. È anche "
+"un buon esempio iniziale, perché si può tornare a questi grafici a dispersione per confermare i "
+"risultati."
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid "**Preprocessing the data**"
+msgstr "**Pretrattamento dei dati**"
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid ""
+"The first step with PCA is to center and scale the data. The box plots show how the raw data are "
+"located at different levels and have arbitrary units."
+msgstr ""
+"Il primo passo della PCA è centrare e scalare i dati. I diagrammi a scatola (*box plot*) mostrano "
+"che i dati grezzi si trovano a livelli diversi e hanno unità arbitrarie."
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid "Box plots of the raw data, after centering, and after centering and scaling"
+msgstr ""
+"Diagrammi a scatola dei dati grezzi, dopo la centratura, e dopo la centratura e la scalatura"
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid ""
+"Centering removes any bias terms from the data by subtracting the mean value from each column in "
+"the matrix |X|. For the :math:`k^\\text{th}` column:"
+msgstr ""
+"La centratura rimuove dai dati eventuali scostamenti costanti, sottraendo da ogni colonna della "
+"matrice |X| il suo valore medio. Per la :math:`k^\\text{th}` colonna:"
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid "Scaling removes the fact that the raw data could be in diverse units:"
+msgstr "La scalatura elimina il fatto che i dati grezzi possano essere in unità diverse:"
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid ""
+"Then each column :math:`\\mathbf{x}_{k}` is collected back to form matrix |X|. This preprocessing "
+"is so common it is called :index:`autoscaling`: center each column to zero mean and then scale it "
+"to have unit variance. After this preprocessing each column will have a mean of 0.0 and a variance"
+" of 1.0. (Note the box plots don't quite show this final result, because they use the median "
+"instead of the mean, and show the interquartile range instead of the standard deviation)."
+msgstr ""
+"Poi le colonne :math:`\\mathbf{x}_{k}` vengono riunite di nuovo per formare la matrice |X|. Questo"
+" pretrattamento è così comune che ha un nome, :index:`autoscalatura <autoscaling>`: si centra ogni"
+" colonna in modo che abbia media zero e poi la si scala in modo che abbia varianza unitaria. Dopo "
+"questo pretrattamento ogni colonna ha una media di 0,0 e una varianza di 1,0. (Si noti che i "
+"diagrammi a scatola non mostrano esattamente questo risultato finale, perché usano la mediana al "
+"posto della media e mostrano l'intervallo interquartile al posto della deviazione standard.)"
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid ""
+"Centering and scaling does not alter the overall interpretation of the data: if two variables were"
+" strongly correlated before preprocessing they will still be strongly correlated after "
+"preprocessing."
+msgstr ""
+"La centratura e la scalatura non alterano l'interpretazione complessiva dei dati: se due variabili"
+" erano fortemente correlate prima del pretrattamento, lo saranno ancora dopo."
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid ""
+"For reference, the mean and standard deviation of each variable is recorded below. In the last 3 "
+"columns we show the raw data for observation 33, the raw data after centering, and the raw data "
+"after centering and scaling:"
+msgstr ""
+"Come riferimento, la media e la deviazione standard di ogni variabile sono riportate qui sotto. "
+"Nelle ultime 3 colonne si mostrano i dati grezzi dell'osservazione 33, i dati grezzi dopo la "
+"centratura e i dati grezzi dopo la centratura e la scalatura:"
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid "Variable"
+msgstr "Variabile"
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid "Mean"
+msgstr "Media"
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid "Standard deviation"
+msgstr "Deviazione standard"
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid "Raw data"
+msgstr "Dati grezzi"
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid "After centering"
+msgstr "Dopo la centratura"
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid "After autoscaling"
+msgstr "Dopo l'autoscalatura"
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid "Oil"
+msgstr "Olio"
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid "17.2"
+msgstr "17,2"
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid "1.59"
+msgstr "1,59"
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid "15.5"
+msgstr "15,5"
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid "-1.702"
+msgstr "-1,702"
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid "-1.069"
+msgstr "-1,069"
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid "Density"
+msgstr "Densità"
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid "2857.6"
+msgstr "2857,6"
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid "124.5"
+msgstr "124,5"
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid "267.4"
+msgstr "267,4"
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid "+2.148"
+msgstr "+2,148"
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid "Crispy"
+msgstr "Croccantezza"
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid "11.52"
+msgstr "11,52"
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid "1.78"
+msgstr "1,78"
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid "-4.52"
+msgstr "-4,52"
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid "-2.546"
+msgstr "-2,546"
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid "Fracture"
+msgstr "Frattura"
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid "20.86"
+msgstr "20,86"
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid "5.47"
+msgstr "5,47"
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid "12.14"
+msgstr "12,14"
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid "+2.221"
+msgstr "+2,221"
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid "Hardness"
+msgstr "Durezza"
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid "128.18"
+msgstr "128,18"
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid "31.13"
+msgstr "31,13"
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid "-36.18"
+msgstr "-36,18"
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid "-1.162"
+msgstr "-1,162"
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid "**Loadings:** :math:`\\,\\mathbf{p}_1`"
+msgstr "**Loading:** :math:`\\,\\mathbf{p}_1`"
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid ""
+"We will discuss how to determine the number of components to use :ref:`in a future section "
+"<LVM_number_of_components>`, and :ref:`how to compute them <LVM_algorithms_for_PCA>`, but for now "
+"we accept there are two important components, |p1| and :math:`\\mathbf{p}_2`. They are:"
+msgstr ""
+"Si discuterà come determinare il numero di componenti da usare :ref:`in una sezione successiva "
+"<LVM_number_of_components>`, e anche :ref:`come calcolarle <LVM_algorithms_for_PCA>`, ma per ora "
+"accettiamo che ci siano due componenti importanti, |p1| e :math:`\\mathbf{p}_2`. Sono:"
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid "Where we might visualize that first component by a bar plot:"
+msgstr "Si può visualizzare questa prima componente con un grafico a barre:"
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid "First loading vector: oil and crispy positive, density and fracture negative, hardness small"
+msgstr ""
+"Primo vettore dei loading: olio e croccantezza positivi, densità e frattura negative, durezza "
+"piccola"
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid ""
+"This plot shows the first component. All variables, except for hardness have large values in "
+":math:`\\mathbf{p}_1`. If we write out the equation for :math:`t_1` for an observation :math:`i`:"
+msgstr ""
+"Questo grafico mostra la prima componente. Tutte le variabili, tranne la durezza, hanno valori "
+"grandi in :math:`\\mathbf{p}_1`. Se si scrive l'equazione di :math:`t_1` per un'osservazione "
+":math:`i`:"
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid ""
+"Once we have centered and scaled the data, remember that a negative :math:`x`-value is a value "
+"below the average, and that a positive :math:`x`-value lies above the average."
+msgstr ""
+"Una volta centrati e scalati i dati, si ricordi che un valore negativo di :math:`x` è un valore al"
+" di sotto della media e che un valore positivo di :math:`x` è al di sopra della media."
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid ""
+"For a pastry product to have a high :math:`t_1` value would require it to have some combination of"
+" above-average oil level, low density, and/or be more crispy and/or only have a small angle by "
+"which it can be bent before it fractures, i.e. low fracturability. So pastry observations with "
+"high :math:`t_1` values sound like they are brittle, flaky and light. Conversely, a product with "
+"low :math:`t_1` value would have the opposite sort of conditions: it would be a heavier, more "
+"chewy pastry (higher fracture angle) and less crispy."
+msgstr ""
+"Perché un pasticcino abbia un valore alto di :math:`t_1`, deve avere una qualche combinazione di "
+"contenuto di olio superiore alla media, bassa densità e/o maggiore croccantezza e/o soltanto un "
+"angolo piccolo fino al quale si può piegare prima che si rompa, cioè bassa fratturabilità. Le "
+"osservazioni con valori alti di :math:`t_1` sembrano quindi corrispondere a pasticcini friabili, "
+"sfogliati e leggeri. Viceversa, un prodotto con un valore basso di :math:`t_1` avrebbe condizioni "
+"opposte: sarebbe un pasticcino più pesante, più gommoso (angolo di frattura maggiore) e meno "
+"croccante."
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid "**Scores:** :math:`\\,\\mathbf{t}_1`"
+msgstr "**Score:** :math:`\\,\\mathbf{t}_1`"
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid ""
+"Let's examine the score values calculated. As shown in equation :eq:`LVM_t1_food_texture`, the "
+"score value is a linear combination of the data, :math:`\\mathbf{x}`, given by the weights in the "
+"loadings matrix, |P|. For the first component, :math:`\\mathbf{t}_1 = \\mathbf{X} \\mathbf{p}_1`. "
+"The plot here shows the values in vector :math:`\\mathbf{t}_1` (an :math:`N \\times 1` vector) as "
+"a sequence plot"
+msgstr ""
+"Esaminiamo i valori di score calcolati. Come mostra l'equazione :eq:`LVM_t1_food_texture`, il "
+"valore di score è una combinazione lineare dei dati, :math:`\\mathbf{x}`, data dai pesi nella "
+"matrice dei *loading*, |P|. Per la prima componente, :math:`\\mathbf{t}_1 = \\mathbf{X} "
+"\\mathbf{p}_1`. Qui i valori del vettore :math:`\\mathbf{t}_1` (un vettore :math:`N \\times 1`) "
+"sono mostrati in un grafico di sequenza"
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid "First component scores in sequence order, with samples 33 and 36 marked"
+msgstr ""
+"Score della prima componente nell'ordine della sequenza, con i campioni 33 e 36 contrassegnati"
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid ""
+"The samples appear to be evenly spread, some high and some low on the :math:`t_1` scale. Sample 33"
+" has a :math:`t_1` value of -4.2, indicating it was much denser than the other pastries, and had a"
+" high fracture angle (it could be bent more than others). In fact, if we `refer to the raw data "
+"<https://openmv.net/info/food-texture>`_ we can confirm these findings: :math:`\\mathbf{x}_{i=33} "
+"= [15.5, \\,\\, 3125, \\,\\, 7, \\,\\, 33, \\,\\, 92]`. Also refer back to the scatterplot matrix "
+"and mark the point which has density of 3125, and fracture angle of 33. This pastry also has a low"
+" oil percentage (15.5%) and low crispy value (7)."
+msgstr ""
+"I campioni appaiono distribuiti in modo uniforme, alcuni in alto e altri in basso sulla scala di "
+":math:`t_1`. Il campione 33 ha un valore di :math:`t_1` di -4,2, il che indica che era molto più "
+"denso degli altri pasticcini e aveva un angolo di frattura alto (si poteva piegare più degli "
+"altri). Infatti, se si `consultano i dati grezzi <https://openmv.net/info/food-texture>`__ si "
+"possono confermare questi risultati: :math:`\\mathbf{x}_{i=33} = [15.5, \\,\\, 3125, \\,\\, 7, "
+"\\,\\, 33, \\,\\, 92]`. Tornare anche alla matrice di grafici a dispersione e segnare il punto con"
+" densità di 3125 e angolo di frattura di 33. Questo pasticcino ha anche una bassa percentuale di "
+"olio (15,5%) e un valore di croccantezza basso (7)."
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid ""
+"We can also investigate sample 36, with a :math:`t_1` value of 3.6. The raw data again confirm "
+"that this pastry follows the trends of other, high :math:`t_1` value pastries. It has a high oil "
+"level, low density, high crispiness, and a low fracture angle: :math:`x_{36} = [21.2, \\,\\, 2570,"
+" \\,\\, 14, \\,\\, 13, \\,\\, 105]`. Locate again on the scatterplot matrices sample 36 where oil "
+"level is 21.2 and the crispiness is 14. Also mark the point where density = 2570 and the fracture "
+"value = 13 for this sample."
+msgstr ""
+"Si può esaminare anche il campione 36, con un valore di :math:`t_1` di 3,6. I dati grezzi "
+"confermano di nuovo che questo pasticcino segue gli andamenti degli altri pasticcini con un valore"
+" alto di :math:`t_1`. Ha un alto contenuto di olio, bassa densità, alta croccantezza e un angolo "
+"di frattura basso: :math:`x_{36} = [21.2, \\,\\, 2570, \\,\\, 14, \\,\\, 13, \\,\\, 105]`. "
+"Individuare di nuovo nelle matrici di grafici a dispersione il campione 36, dove il contenuto di "
+"olio è 21,2 e la croccantezza è 14. Segnare anche il punto in cui la densità = 2570 e il valore di"
+" frattura = 13 per questo campione."
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid ""
+"We note here that this component explains 61% of the original variability in the data. It's hard "
+"to say whether this is high or low, because we are unsure of the degree of error in the raw data, "
+"but the point is that a single variable summarizes about 60% of the variability from all 5 columns"
+" of raw data."
+msgstr ""
+"Si noti che questa componente spiega il 61% della variabilità originale dei dati. È difficile dire"
+" se sia un valore alto o basso, perché non si conosce con certezza il grado di errore nei dati "
+"grezzi, ma il punto è che una singola variabile riassume circa il 60% della variabilità di tutte "
+"le 5 colonne di dati grezzi."
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid "**Loadings:** :math:`\\,\\mathbf{p}_2`"
+msgstr "**Loading:** :math:`\\,\\mathbf{p}_2`"
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid "The second loading vector is shown as a bar plot:"
+msgstr "Il secondo vettore dei loading è mostrato in un grafico a barre:"
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid "Second loading vector, dominated by hardness"
+msgstr "Secondo vettore dei loading, dominato dalla durezza"
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid ""
+"This direction is aligned mainly with the hardness variable (0.80). Oil (-0.37) and density "
+"(+0.36) have smaller coefficients in :math:`\\mathbf{p}_2`, of opposite sign, and crispiness and "
+"fracture have the smallest. A high :math:`t_2` value implies mainly that the pastry has a high "
+"value on the hardness scale and, to a lesser degree, that it is dense with little oil. Also, this "
+"component explains an additional 26% of the variability in the dataset."
+msgstr ""
+"Questa direzione è allineata principalmente con la variabile durezza (0,80). L'olio (-0,37) e la "
+"densità (+0,36) hanno coefficienti più piccoli in :math:`\\mathbf{p}_2`, di segno opposto, e la "
+"croccantezza e la frattura hanno i più piccoli. Un valore alto di :math:`t_2` implica soprattutto "
+"che il pasticcino ha un valore alto sulla scala della durezza e, in misura minore, che è denso e "
+"con poco olio. Inoltre questa componente spiega un ulteriore 26% della variabilità dell'insieme di"
+" dati."
+
+#: latent-variable-modelling/principal-component-analysis/pca-example-food-texture-analysis.rst
+msgid ""
+"The second component is uncorrelated with the first, as every pair of components in a PCA model "
+"is. In these pastries the variation in hardness is mostly unrelated to the oil, density, "
+"crispiness and fracture pattern described by :math:`\\mathbf{p}_1`. Whether hardness can be "
+"changed without changing those other properties is a question about cause, which these data "
+":ref:`cannot answer <LVM_non_causal_data>`; a designed experiment can."
+msgstr ""
+"La seconda componente non è correlata con la prima, come avviene per ogni coppia di componenti di "
+"un modello PCA. In questi pasticcini la variazione della durezza è in gran parte non legata "
+"all'andamento di olio, densità, croccantezza e frattura descritto da :math:`\\mathbf{p}_1`. Se la "
+"durezza si possa cambiare senza cambiare quelle altre proprietà è una domanda sulla causa, a cui "
+"questi dati :ref:`non possono rispondere <LVM_non_causal_data>`; un esperimento pianificato può "
+"farlo."

@@ -1,0 +1,109 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: latent-variable-modelling/principal-component-analysis/mathematical-derivation-for-pca.rst
+msgid "Mathematical derivation for PCA"
+msgstr "PCA의 수학적 유도"
+
+#: latent-variable-modelling/principal-component-analysis/mathematical-derivation-for-pca.rst
+msgid ""
+"Geometrically, when finding the *best-fit line* for the swarm of points, our objective was to "
+"minimize the error, i.e. the sum of the squared residual distances from each point to the best-fit"
+" line is the smallest possible. This is also mathematically equivalent to maximizing the variance "
+"of the scores, :math:`\\mathbf{t}_a`: for each centered row, Pythagoras gives "
+":math:`\\|\\mathbf{x}_i\\|^2 = t_i^2 + \\|\\mathbf{e}_i\\|^2`, and the left side does not depend "
+"on the direction of the line, so the smallest sum of squared residuals goes with the largest sum "
+"of squared scores. How that direction is found is derived in the section on the :ref:`eigenvalue "
+"decomposition <LVM-eigenvalue-decomposition>`."
+msgstr ""
+"점 무리에 **가장 잘 맞는 직선**\\ 을 찾을 때의 기하학적 목적은 오차를 최소화하는 것, 즉 각 점에서 가장 잘 맞는 직선까지의 잔차 거리의 제곱합을 가능한 한 작게 하는"
+" 것이었습니다. 이것은 스코어 :math:`\\mathbf{t}_a`\\ 의 분산을 최대화하는 것과 수학적으로 동등합니다. 중심화한 각 행에 대해 피타고라스 정리에 따라 "
+":math:`\\|\\mathbf{x}_i\\|^2 = t_i^2 + \\|\\mathbf{e}_i\\|^2`\\ 이고, 좌변은 직선의 방향에 따라 달라지지 않으므로, 잔차의 "
+"제곱합이 가장 작을 때 스코어의 제곱합이 가장 큽니다. 그 방향을 어떻게 찾는지는 :ref:`고윳값 분해 <LVM-eigenvalue-decomposition>`\\ 에 대한 "
+"절에서 유도합니다."
+
+#: latent-variable-modelling/principal-component-analysis/mathematical-derivation-for-pca.rst
+msgid ""
+"We briefly review here what that means. Let :math:`\\mathbf{x}'_i` be a row from our data, so "
+":math:`\\mathbf{x}'_i` is a :math:`1 \\times K` vector. We defined the score value for this "
+"observation as the distance from the origin, along the direction vector, |p1|, to the point where "
+"we find the perpendicular projection onto |p1|. This is illustrated below, where the score value "
+"for observation :math:`\\mathbf{x}_i` has a value of :math:`t_{i,1}`."
+msgstr ""
+"이것이 무슨 뜻인지 여기서 간단히 살펴봅니다. :math:`\\mathbf{x}'_i`\\ 를 데이터의 한 행이라고 하면, :math:`\\mathbf{x}'_i`\\ 는 "
+":math:`1 \\times K` 벡터입니다. 이 관측값의 스코어 값은, 방향 벡터 |p1|\\ 을 따라 원점에서 |p1| 위로 수직 투영한 점까지의 거리로 정의했습니다. "
+"아래 그림이 이를 보여 주며, 관측값 :math:`\\mathbf{x}_i`\\ 의 스코어 값은 :math:`t_{i,1}`\\ 입니다."
+
+#: latent-variable-modelling/principal-component-analysis/mathematical-derivation-for-pca.rst
+msgid ""
+"A right-angled triangle. The vector to the observation x_i is the hypotenuse, at an angle theta to"
+" the direction vector p1. A dashed perpendicular drops from x_i onto p1, and the distance from the"
+" origin to where it meets p1 is the score t_i,1."
+msgstr ""
+"직각삼각형. 관측값 x_i로 가는 벡터가 빗변이며, 방향 벡터 p1과 각도 theta를 이룹니다. x_i에서 p1로 파선 수직선이 내려오고, 원점에서 그 수직선이 p1과 만나는"
+" 곳까지의 거리가 스코어 t_i,1입니다."
+
+#: latent-variable-modelling/principal-component-analysis/mathematical-derivation-for-pca.rst
+msgid ""
+"Recall from geometry that the cosine of an angle in a right-angled triangle is the ratio of the "
+"adjacent side to the hypotenuse. But the cosine of an angle is also used in linear algebra to "
+"define the dot-product. Mathematically:"
+msgstr ""
+"기하학에서 직각삼각형의 한 각의 코사인은 빗변에 대한 이웃한 변의 비라는 것을 떠올리십시오. 그런데 각의 코사인은 선형대수학에서 내적을 정의하는 데도 사용합니다. 수학적으로는 "
+"다음과 같습니다."
+
+#: latent-variable-modelling/principal-component-analysis/mathematical-derivation-for-pca.rst
+msgid ""
+"where :math:`\\| \\cdot \\|` indicates the length of the enclosed vector, and the length of the "
+"direction vector, |p1| is 1.0, by definition."
+msgstr "여기서 :math:`\\| \\cdot \\|`\\ 는 안에 있는 벡터의 길이를 나타내며, 방향 벡터 |p1|\\ 의 길이는 정의에 따라 1.0입니다."
+
+#: latent-variable-modelling/principal-component-analysis/mathematical-derivation-for-pca.rst
+msgid ""
+"Note that :math:`t_{i,1} = \\mathbf{x}'_i \\mathbf{p}_1` represents a :ref:`linear combination "
+"<LVM_linear_combination>`"
+msgstr ""
+":math:`t_{i,1} = \\mathbf{x}'_i \\mathbf{p}_1`\\ 은 :ref:`선형결합 <LVM_linear_combination>`\\ 을 나타낸다는 "
+"점에 주목하십시오."
+
+#: latent-variable-modelling/principal-component-analysis/mathematical-derivation-for-pca.rst
+msgid ""
+"So :math:`t_{i,1}` is the score value for the :math:`i^\\text{th}` observation along the first "
+"component, and is a linear combination of the :math:`i^\\text{th}` row of data, "
+":math:`\\mathbf{x}_i` and the direction vector |p1|. Notice that there are :math:`K` terms in the "
+"linear combination: each of the :math:`K` variables *contributes* to the overall score."
+msgstr ""
+"따라서 :math:`t_{i,1}`\\ 은 첫 번째 성분에 대한 :math:`i^\\text{th}`\\ 번째 관측값의 스코어 값이며, 데이터의 "
+":math:`i^\\text{th}`\\ 번째 행 :math:`\\mathbf{x}_i`\\ 와 방향 벡터 |p1|\\ 의 선형결합입니다. 선형결합에는 :math:`K`\\ "
+"개의 항이 있다는 점에 주목하십시오. 즉 :math:`K`\\ 개의 변수 각각이 전체 스코어에 **기여합니다**."
+
+#: latent-variable-modelling/principal-component-analysis/mathematical-derivation-for-pca.rst
+msgid ""
+"We can calculate the second score value for the :math:`i^\\text{th}` observation in a similar way:"
+msgstr ":math:`i^\\text{th}`\\ 번째 관측값의 두 번째 스코어 값도 비슷한 방법으로 계산할 수 있습니다."
+
+#: latent-variable-modelling/principal-component-analysis/mathematical-derivation-for-pca.rst
+msgid ""
+"And so on, for the third and subsequent components. We can compactly write in matrix form for the "
+":math:`i^\\text{th}` observation that:"
+msgstr "세 번째와 그 뒤의 성분도 마찬가지입니다. :math:`i^\\text{th}`\\ 번째 관측값에 대해 행렬 형태로 간결하게 쓰면 다음과 같습니다."
+
+#: latent-variable-modelling/principal-component-analysis/mathematical-derivation-for-pca.rst
+msgid ""
+"which calculates all :math:`A` score values for that observation in one go. This is exactly what "
+"we :ref:`derived earlier <LVM_linear_combination>` in the example with the 4 thermometers in the "
+"room."
+msgstr ""
+"이 식은 그 관측값의 스코어 값 :math:`A`\\ 개를 모두 한 번에 계산합니다. 이것은 방에 온도계가 4개 있는 예에서 :ref:`앞서 유도한 것 "
+"<LVM_linear_combination>`\\ 과 정확히 같습니다."
+
+#: latent-variable-modelling/principal-component-analysis/mathematical-derivation-for-pca.rst
+msgid ""
+"Finally, for an entire matrix of data, |X|, we can calculate all scores, for all observations:"
+msgstr "마지막으로 전체 데이터 행렬 |X|\\ 에 대해 모든 관측값의 모든 스코어를 계산할 수 있습니다."

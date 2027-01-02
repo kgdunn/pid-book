@@ -1,0 +1,636 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid "Interpreting score plots"
+msgstr "スコアプロットの解釈"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"Before summarizing some points about how to interpret a score plot, let's quickly repeat what a "
+"score value is. There is one score value for each observation (row) in the data set, so there are "
+":math:`N` score values for the first component, another :math:`N` for the second component, and so"
+" on."
+msgstr ""
+"スコアプロットの解釈の要点をまとめる前に、スコアの値とは何かを簡単に振り返りましょう。データセットの観測（行）ごとに一つのスコアの値があります。したがって、第一成分には :math:`N` "
+"個のスコアの値があり、第二成分にも別の :math:`N` 個があり、以下同様です。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"The score value for an observation, for say the first component, is the distance from the origin, "
+"along the direction (loading vector) of the first component, up to the point where that "
+"observation projects onto the direction vector. We repeat :ref:`an earlier figure here "
+"<LVM_PCA_geometric_interpretation>`, which shows the projected values for 2 of the observations."
+msgstr ""
+"たとえば第一成分について、ある観測のスコアの値とは、原点から第一成分の方向（ローディングベクトル）に沿って、その観測が方向ベクトルに射影される点までの距離です。ここで\\ :ref:`前に示した図"
+" <LVM_PCA_geometric_interpretation>`\\ をもう一度示します。この図には、観測のうち 2 個の射影された値が示されています。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"A centred swarm of points in the axes x1, x2 and x3, with a line through the origin labelled 1st "
+"component. Two points are joined to the line by perpendicular lines; the distance from the origin "
+"to where each perpendicular meets the line is the score of that point."
+msgstr ""
+"軸 x1、x2、x3 の中にある、中心化された点の群れ。原点を通る直線に「1st "
+"component」（第一成分）と書かれています。二つの点が、垂線でこの直線と結ばれています。原点から、垂線が直線と交わる位置までの距離が、その点のスコアです。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"We used :ref:`geometric concepts in another section <LVM_mathematical_geometric_derivation>` that "
+"showed we can write: :math:`\\mathbf{T} = \\mathbf{X}\\mathbf{P}` to get all the scores value in "
+"one go. In this section we are plotting values from the columns of :math:`\\mathbf{T}`. In "
+"particular, for a single observation, for the :math:`a^\\text{th}` component:"
+msgstr ""
+":ref:`別の節では幾何学的な考え方 <LVM_mathematical_geometric_derivation>`\\ を使い、\\ :math:`\\mathbf{T} = "
+"\\mathbf{X}\\mathbf{P}` と書けること、つまりすべてのスコアの値を一度に求められることを示しました。この節でプロットするのは、\\ :math:`\\mathbf{T}` "
+"の列の値です。具体的には、一つの観測の :math:`a^\\text{th}` 番目の成分については、次のようになります。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"The first score vector, :math:`\\mathbf{t}_1`, explains the greatest variation in the data; it is "
+"considered the most important score from that point of view, at least when we look at a data set "
+"for the first time. (After that we may find other scores that are more interesting). Then we look "
+"at the second score, which explains the next greatest amount of variation in the data, then the "
+"third score, and so on. Most often we will plot:"
+msgstr ""
+"最初のスコアベクトル :math:`\\mathbf{t}_1` "
+"は、データの中で最も大きな変動を説明します。その意味で、少なくともあるデータセットを初めて見るときには、最も重要なスコアと考えられます。（その後で、もっと興味深い別のスコアが見つかることもあります。）次に、データの中でその次に大きな変動を説明する二番目のスコアを見て、それから三番目のスコアを見る、というように進みます。最もよく描くのは次のプロットです。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"time-series plots of the scores, or sequence order plots, depending on how the rows of |X| are "
+"ordered"
+msgstr "スコアの時系列プロット、または順序プロット（どちらになるかは、\\ |X| の行の並び方によります）"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid "scatter plots of one score against another score"
+msgstr "あるスコアと別のスコアの散布図"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"An important point with PCA is that every row of |X| is multiplied by the same loadings in |P|, so"
+" two rows that are similar in |X| have similar scores in :math:`\\mathbf{T}`. We can see this "
+"quite easily using the previous equation. Imagine two similar observations taken from a process at"
+" different points in time. It would be quite hard to identify those similar points by looking at "
+"the :math:`K` columns of raw data, especially when the two rows are not close to each other. But "
+"with PCA, these two similar rows are multiplied by the same coefficients in |P| and will therefore"
+" give similar values of :math:`t`. So score plots allow us to rapidly locate similar observations."
+msgstr ""
+"PCA の重要な点は、\\ |X| のどの行にも |P| の同じローディングが掛けられることです。そのため、\\ |X| の中で似ている二つの行は、\\ :math:`\\mathbf{T}` "
+"でも似たスコアになります。このことは、先ほどの式から簡単に分かります。あるプロセスから、異なる時点で得られた二つの似た観測を考えてください。\\ :math:`K` "
+"列の生データを眺めても、こうした似た点を見つけるのはかなり困難です。二つの行が互いに離れている場合はなおさらです。しかし PCA では、この二つの似た行に |P| の同じ係数が掛けられるので、似た"
+" :math:`t` の値が得られます。したがって、スコアプロットを使うと、似た観測をすばやく見つけることができます。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"The converse needs care. Two rows with similar scores are similar only in the part of |X| that the"
+" :math:`A` components describe, so check that both also have a small :ref:`SPE "
+"<LVM_geometric_predictions>`, their distance off the model plane."
+msgstr ""
+"逆については注意が必要です。スコアが似ている二つの行は、\\ |X| のうち :math:`A` 個の成分が記述する部分においてのみ似ています。そのため、両方の :ref:`SPE "
+"<LVM_geometric_predictions>`\\ 、つまりモデル平面からの距離も小さいことを確認してください。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"When investigating score plots we look for *clustering*, *outliers*, time-based *patterns*. We can"
+" also colour-code our plots to be more informative. Let's take a look at each of these."
+msgstr ""
+"スコアプロットを調べるときは、\\ **クラスター**\\ 、\\ **外れ値**\\ 、時間に関する\\ **パターン**\\ "
+"を探します。プロットを色分けして、より多くの情報をもたせることもできます。それぞれを見ていきましょう。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid "**Clustering**"
+msgstr "**クラスター**"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"We usually start by looking at the :math:`(\\mathbf{t}_1, \\mathbf{t}_2)` scatterplot of the "
+"scores, the two directions of greatest variation in the data. As just previously explained, "
+"observations in the rows of |X| that are similar will fall close to each other, i.e. they cluster "
+"together, in these score plots. Here is an example of a score plot, calculated from data from a "
+"fluidized catalytic cracking (FCC) process [Taken from the Masters thesis of Carol Slama (McMaster"
+" University, p 78, 1991)]."
+msgstr ""
+"通常は、データの変動が最も大きい二つの方向である、スコアの :math:`(\\mathbf{t}_1, \\mathbf{t}_2)` "
+"の散布図から見始めます。先ほど説明したように、これらのスコアプロットでは、\\ |X| "
+"の行の中で似ている観測は互いに近くに位置し、クラスターを作ります。次に、流動接触分解（FCC）プロセスのデータから計算したスコアプロットの例を示します [Carol Slama "
+"の修士論文（McMaster University、78 ページ、1991 年）より]。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid "Screenshot from thesis; used with permission (see gmail email on 16 December 2011)"
+msgstr "論文の画面の写し。許可を得て使用（2011 年 12 月 16 日の gmail のメールを参照）"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"It shows how the process was operating in region A, then moved to region B and finally region C. "
+"This provides a 2-dimensional window into the movements from the :math:`K=147` original variables."
+msgstr ""
+"この図から、プロセスは最初に領域 A で運転され、次に領域 B へ、最後に領域 C へ移ったことが分かります。この図は、元の :math:`K=147` 個の変数の動きを見るための 2 "
+"次元の窓になっています。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid "**Outliers**"
+msgstr "**外れ値**"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"Outliers are readily detected in a score plot, and using the equation below we can see why. Recall"
+" that the data in |X| have been centered and scaled, so the :math:`x`-value for a variable that is"
+" operating at the mean level will be roughly zero. An observation that is at the mean value for "
+"all :math:`K` variables will have a score vector of :math:`\\mathbf{t}_i = [0, 0, \\ldots, 0]`. An"
+" observation that is unusual when the variables are considered together is called a "
+":index:`multivariate outlier <single: multivariate outlier>`; it need not be unusual in any single"
+" variable. One kind has one or more score values that are far from zero, and will show up on the "
+"outer edges of the score scatterplots. The other kind lies far off the model plane, and shows up "
+"in the :ref:`SPE <LVM_geometric_predictions>` instead."
+msgstr ""
+"スコアプロットでは外れ値を簡単に見つけることができます。その理由は、下の式から分かります。\\ |X| のデータは中心化とスケーリングを済ませてあるので、平均の水準にある変数の :math:`x`"
+" の値は、ほぼゼロになることを思い出してください。\\ :math:`K` 個の変数すべてが平均値にある観測のスコアベクトルは、\\ :math:`\\mathbf{t}_i = [0, 0, "
+"\\ldots, 0]` です。変数をまとめて考えたときに普通と異なる観測を、\\ :index:`多変量外れ値 <single: multivariate outlier>`\\ "
+"と呼びます。個々の変数のどれについても、普通と異なる必要はありません。一つ目の種類は、ゼロから大きく離れたスコアの値を一つ以上もち、スコアの散布図の外縁に現れます。もう一つの種類は、モデル平面から大きく離れていて、代わりに"
+" :ref:`SPE <LVM_geometric_predictions>` に現れます。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"Sometimes all it takes is for one variable, :math:`x_{i,k}` to be far away from its average to "
+"cause :math:`t_{i,a}` to be large:"
+msgstr "一つの変数 :math:`x_{i,k}` が平均から大きく離れているだけで、\\ :math:`t_{i,a}` が大きくなることもあります。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"But usually it is a combination of more than one :math:`x`-variable. There are :math:`K` terms in "
+"this equation, each of which *contribute* to the score value. A bar plot of each of these "
+":math:`K` terms, :math:`x_{i,k} \\,\\, p_{k,a}`, is called a :index:`contribution plot <single: "
+"contribution plot>`. It shows which variable(s) most contribute to the large score value."
+msgstr ""
+"しかし、通常は二つ以上の :math:`x` 変数の組み合わせによるものです。この式には :math:`K` 個の項があり、それぞれがスコアの値に\\ **寄与**\\ します。この "
+":math:`K` 個の項 :math:`x_{i,k} \\,\\, p_{k,a}` をそれぞれ棒グラフで表したものを、\\ :index:`寄与プロット <single: "
+"contribution plot>`\\ と呼びます。大きなスコアの値に、どの変数が最も寄与しているかを示します。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"As an example from the :ref:`food texture data <LVM_food_texture_example>` from earlier, we saw "
+"that observation 33 had a large negative :math:`\\mathbf{t}_1` value. From :ref:`that prior "
+"equation <LVM_eqn_LVM_t1_food_texture>`:"
+msgstr ""
+"前に出てきた\\ :ref:`食品の食感のデータ <LVM_food_texture_example>`\\ を例にとると、観測 33 の :math:`\\mathbf{t}_1` "
+"は、負の大きな値でした。\\ :ref:`前に示した式 <LVM_eqn_LVM_t1_food_texture>`\\ から、次のようになります。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"The model itself reports :math:`t_{33,1} = -4.17`; the small gap comes from rounding the loadings "
+"to two decimals. The :math:`K=5` terms that contribute to this value are illustrated as a bar "
+"plot, where the sum of the bar heights add up to :math:`-4.17`:"
+msgstr ""
+"モデル自体が報告する値は :math:`t_{33,1} = -4.17` です。わずかな差は、ローディングを小数点以下二桁に丸めたために生じています。この値に寄与する :math:`K=5` "
+"個の項を棒グラフで示します。棒の高さを合計すると :math:`-4.17` になります。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid "Contribution of each variable to the first score of observation 33, all negative"
+msgstr "観測 33 の最初のスコアに対する各変数の寄与。すべて負"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid "``score_contributions`` computes those :math:`K` terms, one row per observation:"
+msgstr "``score_contributions`` は、この :math:`K` 個の項を、観測ごとに一行として計算します。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"The bars summing to the score is what makes them contributions: each one is the amount of "
+":math:`t_{33,1}` that a single variable supplied. Notice also that this is not the loading plot. A"
+" loading describes the whole data set, while a contribution describes one observation, so a "
+"variable with a large loading contributes nothing to an observation that sits at that variable's "
+"average value."
+msgstr ""
+"棒の合計がスコアになることが、これらを寄与と呼ぶ理由です。それぞれの棒は、\\ :math:`t_{33,1}` "
+"のうち一つの変数が与えた量を表します。また、これはローディングプロットではないことにも注意してください。ローディングはデータセット全体を記述し、寄与は一つの観測を記述します。そのため、ローディングが大きい変数でも、その変数が平均値にある観測に対しては、まったく寄与しません。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"This gives a more accurate indication of exactly how the low :math:`t_{33,1}` value was achieved. "
+"Previously we had said that pastry 33 was denser than the other pastries, and had a higher "
+"fracture angle; now we can see the relative contributions from each variable more clearly."
+msgstr ""
+"これにより、\\ :math:`t_{33,1}` の低い値がどのようにして生じたのかが、より正確に分かります。前に、ペストリー 33 "
+"はほかのペストリーより密度が高く、破断角も大きいと述べました。今度は、各変数の相対的な寄与がより明確に分かります。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"In the figure from the FCC process (in the :ref:`preceding subsection on clustering "
+"<LVM_slama_thesis_screenshot_>`), the cluster marked C was far from the origin, relative to the "
+"other observations. This indicates that the process was operating differently around that time. If"
+" the model is built only from normal operation, then normal operation is found around the center "
+"of the score plot. These outlying observations can be investigated as to why they are unusual by "
+"constructing contribution bar plots for a few of the points in cluster C."
+msgstr ""
+"FCC プロセスの図（\\ :ref:`クラスターについての前の小節 <LVM_slama_thesis_screenshot_>`\\ を参照）では、C "
+"と記されたクラスターが、ほかの観測に比べて原点から遠く離れていました。これは、その時期の前後にプロセスが異なる状態で運転されていたことを示しています。通常の運転だけからモデルを構築した場合、通常の運転はスコアプロットの中心付近に位置します。このような外側にある観測がなぜ普通と異なるのかは、クラスター"
+" C のいくつかの点について寄与の棒グラフを描いて調べることができます。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid "**Time-based or sequence-based trends**"
+msgstr "**時間や順序に沿った傾向**"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"Any strong and consistent time-based or sequence-order trends in the raw data will be reflected in"
+" the scores also. Visual observation of each score vector may show interesting phenomena such as "
+"oscillations, spikes or other patterns of interest. As just described, contribution plots can be "
+"used to see which of the original variables in |X| are most related with these phenomena."
+msgstr ""
+"生データに、時間や順序に沿った強く一貫した傾向があれば、それはスコアにも反映されます。各スコアベクトルを目で見て調べると、振動、スパイク、その他の注目すべきパターンなど、興味深い現象が見つかることがあります。先ほど述べたように、寄与プロットを使えば、\\"
+" |X| の元の変数のうち、どれがこうした現象と最も関係しているかが分かります。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid "**Colour-coding**"
+msgstr "**色分け**"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"Plotting any two score variables on a scatter plot shows how the observations are spread in those "
+"two uncorrelated directions. Additional information can be provided by :ref:`colour-coding the "
+"points on the plot <reference_to_use_of_colour>` by some other, 3rd variable of interest. For "
+"example, a binary colour scheme could denote success or failure of each observation."
+msgstr ""
+"任意の二つのスコア変数を散布図に描くと、互いに無相関なこの二つの方向に、観測がどのように広がっているかが分かります。関心のある別の変数、すなわち第 3 の変数によって\\ "
+":ref:`プロット上の点を色分けする <reference_to_use_of_colour>`\\ "
+"と、さらに情報を加えることができます。たとえば、二色に分けて、各観測の成功と失敗を表すことができます。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"A continuous 3rd variable can be implied using a sequential colour scale, going from light to "
+"dark, together with an accompanying legend. For example profitability of operation at that point, "
+"or some other process variable. A 4th dimension could be inferred by plotting smaller or larger "
+"points. We saw an example of these :ref:`high-density visualizations <reference_to_use_of_colour>`"
+" earlier."
+msgstr ""
+"連続的な第 3 の変数は、明るい色から暗い色へと連続的に変わる色のスケールと、それに添えた凡例で表すことができます。たとえば、その点での運転の収益性や、その他のプロセス変数です。第 4 "
+"の次元は、点を小さくしたり大きくしたりして表せます。このような\\ :ref:`高密度の可視化 <reference_to_use_of_colour>`\\ の例は、前に見ました。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid "**Summary**"
+msgstr "**まとめ**"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid "Points close to the average appear at the origin of the score plot."
+msgstr "平均に近い点は、スコアプロットの原点に現れます。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid "Scores further out are either outliers or naturally extreme observations."
+msgstr "原点から離れたスコアは、外れ値か、自然に生じた極端な観測のどちらかです。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"We can infer, *in general*, why a point is at the outer edge of a score plot by cross-referencing "
+"with the loadings. This is because the scores are a linear combination of the data in |X| as given"
+" by the coefficients in |P|."
+msgstr ""
+"ある点がスコアプロットの外縁にある理由は、ローディングと照らし合わせることで、\\ **おおまかに**\\ 推測できます。スコアは、\\ |P| の係数による、\\ |X| "
+"のデータの線形結合だからです。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"We can *determine exactly why* a point is at the outer edge of a score plot by constructing a "
+"contribution plot to see which of the original variables in |X| are most related with a particular"
+" score. This provides a more precise indication of exactly why a score is at its given position."
+msgstr ""
+"寄与プロットを描いて、\\ |X| の元の変数のうちどれが特定のスコアと最も関係しているかを見れば、ある点がスコアプロットの外縁にある\\ **理由を正確に特定**\\ "
+"できます。これにより、スコアがなぜその位置にあるのかが、より正確に分かります。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"Original observations in |X| that are similar to each other will be similar in the score plot, "
+"while observations much further apart are dissimilar. This comes from the way the scores are "
+"computed: every row is multiplied by the same loadings. Two observations that are close in the "
+"score plot are similar in the part of |X| the model describes, provided both have a small SPE. It "
+"is much easier to detect this similarity in an :math:`A`-dimensional space than the original "
+":math:`K`-dimensional space."
+msgstr ""
+"|X| "
+"の中で互いに似ている元の観測は、スコアプロットでも似た位置にあり、大きく離れた観測は似ていません。これは、スコアの計算方法によるものです。どの行にも同じローディングが掛けられます。スコアプロットで近くにある二つの観測は、両方の"
+" SPE が小さければ、\\ |X| のうちモデルが記述する部分において似ています。この類似性は、元の :math:`K` 次元空間よりも、\\ :math:`A` "
+"次元空間のほうがはるかに見つけやすくなります。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid "Interpreting loading plots"
+msgstr "ローディングプロットの解釈"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"Recall that the :index:`loadings plot <pair: loadings plot, interpretation of; latent variable "
+"modelling>` is a plot of the direction vectors that define the model. Returning back to a previous"
+" illustration:"
+msgstr ""
+":index:`ローディングプロット <pair: loadings plot, interpretation of; latent variable modelling>`\\ "
+"は、モデルを定義する方向ベクトルのプロットであることを思い出してください。前に示した図に戻ります。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"A centred swarm of points in the axes x1, x2 and x3, with two perpendicular lines through the "
+"origin, labelled 1st component and 2nd component, and a dotted rectangle that outlines the plane "
+"they span. Two points are joined to each line by perpendicular lines."
+msgstr ""
+"軸 x1、x2、x3 の中にある、中心化された点の群れ。原点を通る互いに垂直な二本の直線に、「1st component」（第一成分）と「2nd "
+"component」（第二成分）と書かれ、二本の直線が張る平面の輪郭が点線の長方形で示されています。二つの点が、垂線でそれぞれの直線と結ばれています。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"In this system the first component, :math:`\\mathbf{p}_1`, is oriented primarily in the "
+":math:`x_2` direction, with smaller amounts in the other directions. A loadings plot would show a "
+"large coefficient (negative or positive) for the :math:`x_2` variable and smaller coefficients for"
+" the others. Imagine this were the only component in the model, i.e. it is a one-component model. "
+"Suppose also that these three variables are in the same units and were centered but not scaled. "
+"Then :math:`x_2` varies far more than the other two, so most of the total variance in the system "
+"is in :math:`x_2`. Say these 3 variables represented the quality of our product, and we had been "
+"getting complaints about the variability of it. This model indicates that most of that "
+"variability, in these units, is in :math:`x_2`."
+msgstr ""
+"この系では、第一成分 :math:`\\mathbf{p}_1` は主に :math:`x_2` の方向を向き、ほかの方向の大きさはそれより小さくなっています。ローディングプロットでは、変数 "
+":math:`x_2` "
+"の係数が（負または正に）大きく、ほかの変数の係数は小さくなります。モデルの成分がこれだけ、つまり一成分のモデルだとします。また、この三つの変数は単位が同じで、中心化はしたがスケーリングはしていないとします。すると、\\"
+" :math:`x_2` はほかの二つよりはるかに大きく変動するので、系の全体の分散の大部分は :math:`x_2` にあります。この 3 "
+"個の変数が製品の品質を表し、そのばらつきについて苦情を受けていたとしましょう。このモデルは、これらの単位で見ると、ばらつきの大部分が :math:`x_2` にあることを示しています。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"With centered and scaled data this cannot be read from a loading. Every variable then has a "
+"variance of 1.0, and a variable with a small coefficient in the first loading is one that the "
+"first component explains poorly (its :ref:`R2 value <LVM_PCA_R2_values>` is low), not one that "
+"varies little."
+msgstr ""
+"中心化とスケーリングをしたデータでは、ローディングからこのことを読み取ることはできません。その場合、どの変数の分散も 1.0 "
+"です。最初のローディングで係数が小さい変数は、第一成分によってあまり説明されない（\\ :ref:`R2 値 <LVM_PCA_R2_values>`\\ "
+"が低い）変数であり、変動が小さい変数ではありません。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"Let's consider another visual example where two variables, :math:`x_1` and :math:`x_2`, are the "
+"predominant directions in which the observations vary; the :math:`x_3` variable is only \"noise\"."
+" Further, let the relationship between :math:`x_1` and :math:`x_2` have a negative correlation."
+msgstr ""
+"図で分かる別の例を考えましょう。観測は主に二つの変数 :math:`x_1` と :math:`x_2` の方向に変動し、変数 :math:`x_3` は「ノイズ」にすぎません。さらに、\\ "
+":math:`x_1` と :math:`x_2` の間には負の相関があるとします。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"The axes x1, x2 and x3, each drawn in its positive and its negative direction. The points lie "
+"along a line labelled 1st component, which runs between the +x1 and -x2 directions on one side and"
+" between -x1 and +x2 on the other, with almost no spread in the x3 direction."
+msgstr ""
+"軸 x1、x2、x3。それぞれ正の方向と負の方向が描かれています。点は、「1st component」（第一成分）と書かれた直線に沿って並んでいます。この直線は、一方の側では +x1 と -x2 "
+"の方向の間を、もう一方の側では -x1 と +x2 の方向の間を通り、x3 の方向の広がりはほとんどありません。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"A model of such a system would have a loading vector with roughly equal weight in the :math:`+x_1`"
+" direction as it has in the :math:`-x_2` direction. The direction could be represented as "
+":math:`\\mathbf{p}_1 = [+1,\\, -1,\\, 0]`, or rescaled as a unit vector:  :math:`\\mathbf{p}_1 = "
+"[+0.707,\\, -0.707,\\, 0]`. An equivalent representation, with exactly the same interpretation, "
+"could be :math:`\\mathbf{p}_1 = [-0.707,\\, +0.707,\\, 0]`."
+msgstr ""
+"このような系のモデルは、\\ :math:`+x_1` 方向の重みと :math:`-x_2` 方向の重みがほぼ等しいローディングベクトルをもちます。この方向は "
+":math:`\\mathbf{p}_1 = [+1,\\, -1,\\, 0]` と表すことも、単位ベクトルになるようにスケーリングし直して :math:`\\mathbf{p}_1 = "
+"[+0.707,\\, -0.707,\\, 0]` と表すこともできます。\\ :math:`\\mathbf{p}_1 = [-0.707,\\, +0.707,\\, 0]` "
+"も等価な表し方で、解釈はまったく同じです。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid "This illustrates three points:"
+msgstr "このことから、次の三点が分かります。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"Variables which have little contribution to a direction have almost zero weight in that loading."
+msgstr "ある方向への寄与がほとんどない変数は、そのローディングでの重みがほぼゼロです。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"Strongly correlated variables, will have approximately the same weight value when they are "
+"positively correlated. In a loadings plot of :math:`p_a` vs :math:`p_b` they will appear near each"
+" other, while negatively correlated variables will appear diagonally opposite each other. This "
+"holds for variables far from the origin of the loadings plot, that is, variables which those two "
+"components explain well."
+msgstr ""
+"強く相関している変数は、正の相関であれば、重みの値がほぼ同じになります。\\ :math:`p_a` と :math:`p_b` "
+"のローディングプロットでは、これらの変数は互いに近くに現れ、負の相関がある変数は対角線上の反対側に現れます。これが成り立つのは、ローディングプロットの原点から離れた変数、つまりこの二つの成分によってよく説明される変数についてです。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"Signs of the loading variables are useful to compare within a direction vector; but a loading "
+"vector and its score vector can both be multiplied by :math:`-1` without changing the model or its"
+" interpretation."
+msgstr ""
+"ローディングの変数の符号は、一つの方向ベクトルの中で比較するときに役立ちます。ただし、ローディングベクトルとそのスコアベクトルの両方に :math:`-1` "
+"を掛けても、モデルもその解釈も変わりません。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"This is why they are called loadings: they show how the original variables load, (contribute), to "
+"creating the component."
+msgstr ""
+"これが、ローディング（\\ *loadings*\\ ）と呼ばれる理由です。元の変数がその成分にどのように負荷をかけているか（\\ *load*\\ "
+"）、つまり成分を作るのにどのように寄与しているかを示しているのです。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"Another issue to consider is the case when one has many highly correlated variables. Consider the "
+":ref:`room temperature example <LVM_room_temperature_example>` where the four temperatures are "
+"highly correlated with each other. The first component from the PCA model is shown here:"
+msgstr ""
+"もう一つ考えておきたいのは、強く相関した変数が数多くある場合です。四つの温度が互いに強く相関している\\ :ref:`室温の例 <LVM_room_temperature_example>`\\ "
+"を考えましょう。PCA モデルの第一成分を次に示します。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid "First loading vector: the four corners carry almost equal weight"
+msgstr "最初のローディングベクトル。四隅の重みはほぼ等しい"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"Notice how the model spreads the weights out evenly over all the correlated variables. Each "
+"variable is individually important. A method that selects variables might keep one thermometer and"
+" drop the other three. PCA does not: the direction of greatest variance weights the four almost "
+"equally. This is a common feature in latent variable models: variables which have roughly equal "
+"influence on defining a direction are correlated with each other and will have roughly equal "
+"numeric weights."
+msgstr ""
+"モデルが、相関しているすべての変数に重みを均等に分配していることに注目してください。それぞれの変数は、単独でも重要です。変数を選択する方法であれば、温度計を一つ残し、ほかの三つを除くかもしれません。PCA"
+" "
+"はそうしません。分散が最大になる方向では、四つの重みがほぼ等しくなります。これは潜在変数モデルによく見られる特徴です。ある方向を定めるうえでほぼ等しい影響をもつ変数は、互いに相関していて、重みの数値もほぼ等しくなります。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"Finally, a variable with small weights in every one of the :math:`A` components kept is poorly "
+"explained by the model: its :ref:`R2 value <LVM_PCA_R2_values>` is low, and it is nearly "
+"uncorrelated with the patterns the model describes. Whether to remove it depends on the purpose of"
+" the model; first check that a further component does not pick it up."
+msgstr ""
+"最後に、採用した :math:`A` 個の成分のすべてで重みが小さい変数は、モデルによってあまり説明されていません。その :ref:`R2 値 <LVM_PCA_R2_values>`\\ "
+"は低く、モデルが記述するパターンとほぼ無相関です。その変数を除くかどうかは、モデルの目的によります。まず、成分をもう一つ加えてもその変数が捉えられないことを確認してください。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid "Interpreting loadings and scores together"
+msgstr "ローディングとスコアを合わせて解釈する"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"It is helpful to visualize any two score vectors, e.g. :math:`\\mathbf{t}_1` *vs* "
+":math:`\\mathbf{t}_2`, in a scatterplot: the :math:`N` points in the scatterplot are the "
+"projection of the raw data onto the model plane described by the two loadings vectors, "
+":math:`\\mathbf{p}_1` and :math:`\\mathbf{p}_2`."
+msgstr ""
+"任意の二つのスコアベクトル、たとえば :math:`\\mathbf{t}_1` と :math:`\\mathbf{t}_2` を散布図で見ると役に立ちます。散布図の :math:`N` "
+"個の点は、二つのローディングベクトル :math:`\\mathbf{p}_1` と :math:`\\mathbf{p}_2` で記述されるモデル平面への、生データの射影です。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"Any two loadings can also be shown in a scatterplot and interpreted by recalling that each loading"
+" direction is orthogonal to the other direction."
+msgstr "任意の二つのローディングも散布図で示すことができます。解釈するときは、それぞれのローディングの方向がもう一方の方向と直交していることを思い出してください。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid "Score plot and loading plot of the first two components, side by side"
+msgstr "最初の二つの成分のスコアプロットとローディングプロットを並べた図"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"Side-by-side, these 2 plots very helpfully characterize all the observations in the data set. "
+"Recall observation 33 had a large, negative :math:`t_1` value. It had an above average fracture "
+"angle, an above average density, a below average crispiness value of 7, and below average oil "
+"level of 15.5."
+msgstr ""
+"この 2 つのプロットを並べると、データセットのすべての観測の特徴がとてもよく分かります。観測 33 の :math:`t_1` "
+"が負の大きな値だったことを思い出してください。この観測は、破断角が平均より大きく、密度も平均より高く、サクサク感の値は 7 で平均より低く、油分も 15.5 で平均より低くなっていました。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"It is no coincidence that we can mentally superimpose these two plots and come to exactly the same"
+" conclusions, using only the plots. This result comes from the fact that the scores (left) are "
+"just a linear combination of the raw data, with weighting given by the loadings (right)."
+msgstr ""
+"この二つのプロットを頭の中で重ね合わせ、プロットだけを使ってまったく同じ結論に達することができるのは、偶然ではありません。スコア（左）は生データの線形結合にほかならず、その重みがローディング（右）で与えられるからです。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"Use these two plots to characterize what values the 5 measurements would have been for these "
+"observations:"
+msgstr "この二つのプロットを使って、次の観測の 5 つの測定値がどのような値だったと考えられるか、特徴を述べてください。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid "sample 8:"
+msgstr "サンプル 8："
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid "sample 20:"
+msgstr "サンプル 20："
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid "sample 35:"
+msgstr "サンプル 35："
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid "sample 42:"
+msgstr "サンプル 42："
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"Check your answers against the centered and scaled data, where 0 is the average of a variable and "
+"the units are standard deviations. Sample 42 is close to the origin of the score plot, and all "
+"five of its measurements are within 0.3 standard deviations of average."
+msgstr ""
+"答えを、中心化とスケーリングをしたデータと照らし合わせてください。このデータでは 0 が変数の平均で、単位は標準偏差です。サンプル 42 "
+"はスコアプロットの原点に近く、五つの測定値はすべて平均から標準偏差の 0.3 倍以内にあります。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid "The biplot: scores and loadings on one plot"
+msgstr "バイプロット：スコアとローディングを一つのプロットに示す"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"A biplot draws the two plots on one pair of axes: a point for the scores of each observation, and "
+"an arrow from the origin for the loadings of each variable. An observation that lies far out in "
+"the direction of an arrow is high in that variable, and one that lies far out in the opposite "
+"direction is low. Observation 33 lies in the direction of the arrows for density and fracture, and"
+" opposite to those for oil and crispy, as the two separate plots showed."
+msgstr ""
+"バイプロット（\\ *biplot*\\ "
+"）は、二つのプロットを一組の軸の上に描いたものです。各観測のスコアを点で、各変数のローディングを原点からの矢印で表します。ある矢印の方向に遠く離れた観測は、その変数の値が高く、反対の方向に遠く離れた観測は、その変数の値が低くなります。観測"
+" 33 "
+"は、密度（Density）と破断角（Fracture）の矢印の方向にあり、油分（Oil）とサクサク感（Crispy）の矢印とは反対の方向にあります。これは、二つの別々のプロットが示したとおりです。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"The product of a score and a loading does not change if the score is divided by a number and the "
+"loading is multiplied by the same number. A biplot can therefore be scaled in more than one way, "
+"and the scaling decides what its distances and angles mean (Gabriel, 1971). Two scalings are "
+"common:"
+msgstr ""
+"スコアをある数で割り、ローディングに同じ数を掛けても、スコアとローディングの積は変わりません。したがって、バイプロットのスケーリングには二つ以上のやり方があり、どのスケーリングを使うかによって、距離と角度の意味が決まります（Gabriel,"
+" 1971）。よく使われるスケーリングは次の二つです。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"**The scores and loadings as they are**, :math:`t_{i,a}` and :math:`p_{k,a}`. The distance between"
+" two points approximates the distance between those two observations in the centered and scaled "
+"data."
+msgstr ""
+"**スコアとローディングをそのまま使う**\\ 。つまり :math:`t_{i,a}` と :math:`p_{k,a}` "
+"です。二つの点の間の距離は、中心化とスケーリングをしたデータでの、その二つの観測の間の距離を近似します。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"**The scores divided by their standard deviation**, :math:`t_{i,a}/s_a`, **and the loadings "
+"multiplied by it**, :math:`s_a\\,p_{k,a}`. The cosine of the angle between two arrows approximates"
+" the correlation between those two variables: a small angle is a strong positive correlation, 180 "
+"degrees a strong negative one, and 90 degrees no correlation."
+msgstr ""
+"**スコアをその標準偏差で割り**\\ 、\\ :math:`t_{i,a}/s_a` とし、\\ **ローディングに同じ標準偏差を掛けて**\\ 、\\ "
+":math:`s_a\\,p_{k,a}` とする。二つの矢印の間の角度の余弦は、その二つの変数の間の相関を近似します。角度が小さければ強い正の相関、180 度なら強い負の相関、90 "
+"度なら相関がないことを表します。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"Both approximations are good only for the observations and variables that the two components "
+"describe well: a low SPE, or a high :ref:`R2 value <LVM_PCA_R2_values>`. In both scalings, all the"
+" arrows may be made longer by the same factor, so that they can be seen among the points, and the "
+"two axes must have the same scale."
+msgstr ""
+"どちらの近似も、二つの成分がよく記述している観測と変数、つまり SPE が低い観測や :ref:`R2 値 <LVM_PCA_R2_values>`\\ "
+"が高い変数についてのみ、良い近似になります。どちらのスケーリングでも、点の中で矢印が見えるように、すべての矢印を同じ倍率で長くしてかまいません。また、二つの軸の目盛りの縮尺は同じでなければなりません。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"Two biplots of the food texture model, each with 50 points for the observations and five arrows "
+"for the variables. The axes are component 1, 61%, and component 2, 26%. In both, crispy points to "
+"the right and fracture to the opposite side, oil points to the lower right and density to the "
+"opposite side, and hardness points up. Observation 33 is the point furthest to the left, between "
+"the arrows for fracture and density. In the left panel the angle between oil and hardness is about"
+" 118 degrees; in the right panel it is about 102 degrees."
+msgstr ""
+"食品の食感のモデルの二つのバイプロット。それぞれに、観測を表す 50 個の点と、変数を表す五本の矢印があります。軸は成分 1（61%）と成分 "
+"2（26%）です。どちらの図でも、Crispy（サクサク感）は右を向き、Fracture（破断角）はその反対側を向いています。Oil（油分）は右下を向き、Density（密度）はその反対側を向いています。Hardness（硬さ）は上を向いています。観測"
+" 33 は最も左にある点で、Fracture と Density の矢印の間にあります。Oil と Hardness の間の角度は、左の図では約 118 度、右の図では約 102 度です。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"The same model in two scalings. Read the distances between the points from the left panel, and the"
+" angles between the arrows from the right panel."
+msgstr "同じモデルを二つのスケーリングで示した図。点の間の距離は左の図から、矢印の間の角度は右の図から読み取ってください。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"The two panels hold the same model, and lead to different readings. Oil and hardness are almost "
+"uncorrelated. The angle between their arrows in the right panel agrees with that, while the angle "
+"in the left panel suggests a clear negative correlation. Before you read a distance or an angle "
+"from a biplot that someone else drew, find out which scaling it uses."
+msgstr ""
+"二つの図は同じモデルを表していますが、読み取れることは異なります。油分と硬さはほぼ無相関です。右の図の矢印の間の角度はこれと一致しますが、左の図の角度は、はっきりした負の相関があるように見えます。ほかの人が描いたバイプロットから距離や角度を読み取る前に、どのスケーリングを使っているかを確かめてください。"
+
+#: latent-variable-modelling/principal-component-analysis/interpreting-score-plots-and-loading-plots.rst
+msgid ""
+"A biplot of a :ref:`company's product and that of its competitor <APPS_competitor_biplot>` shows "
+"how much can be learned from one."
+msgstr ":ref:`ある会社の製品と競合他社の製品 <APPS_competitor_biplot>`\\ のバイプロットは、一つのバイプロットからどれだけ多くのことが分かるかを示しています。"

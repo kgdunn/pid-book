@@ -1,0 +1,264 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
+msgid "Hotelling's T²"
+msgstr "Hotelling T²"
+
+#: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
+msgid ""
+"The final quantity from a PCA model that we need to consider is called Hotelling's |T2| value. "
+"Some PCA models will have many components, :math:`A`, so an initial screening of these components "
+"using score scatterplots will require reviewing :math:`A(A-1)/2` scatterplots. The |T2| value for "
+"the :math:`i^\\text{th}` observation is defined as:"
+msgstr ""
+"PCA 模型中我们需要考虑的最后一个量，称为 Hotelling |T2| 值。有些 PCA 模型的成分数 :math:`A` 很多，用得分散点图对这些成分作初步筛查，就需要查看 "
+":math:`A(A-1)/2` 幅散点图。第 :math:`i^\\text{th}` 个观测的 |T2| 值定义为："
+
+#: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
+msgid ""
+"where the :math:`s_a^2` values are constants: :math:`s_a^2` is the variance of the "
+":math:`a^\\text{th}` score, calculated from the :math:`N` observations used to build the model, "
+"with :math:`N-1` in the denominator. The easiest interpretation is that |T2| is a scalar number "
+"that summarizes all the score values. Some other properties regarding |T2|:"
+msgstr ""
+"其中各个 :math:`s_a^2` 值是常数：\\ :math:`s_a^2` 是第 :math:`a^\\text{th}` 个得分的方差，由用于建立模型的 :math:`N` "
+"个观测计算，分母为 :math:`N-1`\\ 。最简单的解释是，\\ |T2| 是一个标量，它概括了所有的得分值。\\ |T2| 还有以下一些性质："
+
+#: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
+msgid "It is a positive number, greater than or equal to zero."
+msgstr "它是一个大于或等于零的正数。"
+
+#: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
+msgid ""
+"It is a squared distance, measured within the (hyper)plane from its center to the projection of "
+"the observation, with each score first divided by its standard deviation, so that every component "
+"counts equally."
+msgstr "它是平方距离，在（超）平面内从平面的中心量到观测的投影点；每个得分先除以其标准差，使每个成分的权重相同。"
+
+#: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
+msgid ""
+"An observation that projects onto the model's center (usually the observation where every value is"
+" at the mean), has :math:`T^2 = 0`."
+msgstr "投影到模型中心的观测（通常是每个值都处于平均值的观测），其 :math:`T^2 = 0`\\ 。"
+
+#: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
+msgid ""
+"The limit for |T2| depends on which observations it judges. Below the 95% limit we expect, under "
+"normal conditions, to find 95% of the observations. For a model built from :math:`N` observations "
+"with :math:`A` components, the 95% limit for a new observation, one not used to build the model, "
+"comes from the :math:`F`-distribution:"
+msgstr ""
+"|T2| 的限值取决于它用来判断哪些观测。在正常条件下，我们预期 95% 的观测低于 95% 限值。对于由 :math:`N` 个观测建立、有 :math:`A` "
+"个成分的模型，用于新观测（即没有用来建立模型的观测）的 95% 限值来自 :math:`F` 分布："
+
+#: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
+msgid ""
+"where :math:`F_{0.95}(A, N-A)` is the 95th percentile of the :math:`F`-distribution with :math:`A`"
+" and :math:`N-A` degrees of freedom. The 95% limit for one of the :math:`N` observations used to "
+"build the model comes from the beta distribution, and is smaller:"
+msgstr ""
+"其中 :math:`F_{0.95}(A, N-A)` 是自由度为 :math:`A` 和 :math:`N-A` 的 :math:`F` 分布的第 95 百分位数。对于用来建立模型的 "
+":math:`N` 个观测中的某一个，95% 限值来自 β 分布，数值较小："
+
+#: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
+msgid ""
+"where :math:`B_{0.95}(a, b)` is the 95th percentile of the beta distribution with shape parameters"
+" :math:`a` and :math:`b`. Tracy, Young and Mason give both in \"Multivariate control charts for "
+"individual observations\", *Journal of Quality Technology*, **24** (2), 88-95, 1992. The section "
+"on :ref:`why a new observation needs a wider limit <LVM-Hotellings-T2-judged-rows>` explains the "
+"difference. The 460 tablets in the figure below were used to build the model, so they are drawn "
+"against the beta limit, at 95% and at 99%. The model has three components, so |T2| and both limits"
+" in the figure are for :math:`A=3`."
+msgstr ""
+"其中 :math:`B_{0.95}(a, b)` 是形状参数为 :math:`a` 和 :math:`b` 的 β 分布的第 95 百分位数。Tracy、Young 和 Mason "
+"在以下论文中给出了这两个限值：\"Multivariate control charts for individual observations\", *Journal of Quality "
+"Technology*, **24** (2), 88-95, 1992。\\ :ref:`为什么新观测需要更宽的限值 <LVM-Hotellings-T2-judged-rows>`\\ "
+"一节解释了两者的差别。下图中的 460 片药片用于建立模型，因此图中画出的是 β 分布的限值，分别为 95% 和 99%。该模型有三个成分，因此图中的 |T2| 和两个限值都对应于 "
+":math:`A=3`\\ 。"
+
+#: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
+msgid "Hotelling's T-squared per tablet against the 95% and 99% limits"
+msgstr "每片药片的 Hotelling T² 值，与 95% 和 99% 限值相比较"
+
+#: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
+msgid ""
+"It is useful to consider the case when :math:`A=2`, and fix the |T2| value at its 95% limit, for "
+"example, call that :math:`T^2_{A=2, 0.95}`. Using the definition for |T2|:"
+msgstr ""
+"考虑 :math:`A=2` 的情形，并把 |T2| 值固定在某个限值（例如 95% 限值）上，会很有帮助；把这个值记为 :math:`T^2_{A=2, 0.95}`\\ 。根据 |T2| "
+"的定义："
+
+#: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
+msgid ""
+"On a scatterplot of :math:`t_1` vs :math:`t_2` for all observations, this would be the equation of"
+" an ellipse, centered at the origin. You will often see this ellipse shown on :math:`t_a` vs "
+":math:`t_b` scatterplots of the scores. For a model with two components, points inside this "
+"elliptical region are below the 95% limit for |T2|. For a model with more components, the ellipse "
+"judges only the two scores that are plotted."
+msgstr ""
+"在所有观测的 :math:`t_1` 对 :math:`t_2` 散点图上，这就是一个以原点为中心的椭圆的方程。您会经常在得分的 :math:`t_a` 对 :math:`t_b` "
+"散点图上看到这个椭圆。对于有两个成分的模型，位于这个椭圆区域之内的点低于 |T2| 的 95% 限值。对于有更多成分的模型，椭圆只判断图中画出的两个得分。"
+
+#: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
+msgid ""
+"The same principle holds for :math:`A>2`, except the ellipse becomes an ellipsoid (think of a "
+"rugby-ball shaped object for :math:`A=3`). The general interpretation is that if a point is within"
+" this ellipsoid, then it is also below the |T2| limit, if |T2| were to be plotted on a line."
+msgstr ""
+"同样的原理也适用于 :math:`A>2`\\ ，只是椭圆变成了椭球（对于 :math:`A=3`\\ ，可以想象一个橄榄球形状的物体）。一般的解释是：如果一个点位于这个椭球之内，那么把 |T2|"
+" 画成折线图时，它也低于 |T2| 的限值。"
+
+#: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
+msgid "Score plot of the tablet spectra with the 95% and 99% T-squared ellipses for two components"
+msgstr "药片光谱的得分图，带有两个成分的 95% 和 99% T² 椭圆"
+
+#: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
+msgid "Why a new observation needs a wider T² limit"
+msgstr "为什么新观测需要更宽的 T² 限值"
+
+#: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
+msgid ""
+"A new observation needs a wider |T2| limit than an observation used to build the model, because "
+"the :math:`N` observations that build the model also set the centre and the spread that |T2| is "
+"measured against. Each of them takes part in both estimates, and a new observation takes part in "
+"neither."
+msgstr ""
+"新观测所需的 |T2| 限值，比用于建立模型的观测更宽，因为建立模型的 :math:`N` 个观测同时也决定了衡量 |T2| "
+"所依据的中心和散布程度。其中每个观测都参与了这两个估计，而新观测则两个都没有参与。"
+
+#: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
+msgid ""
+"**The centre.** The model's centre is the average of the :math:`N` observations, so the variance "
+"of an observation's deviation from it is :math:`\\sigma^2(N-1)/N` for one of them, and "
+":math:`\\sigma^2(N+1)/N` for a new one."
+msgstr ""
+"**中心。**\\ 模型的中心是 :math:`N` 个观测的平均值，因此，对于其中的一个观测，它与中心的偏离的方差为 :math:`\\sigma^2(N-1)/N`\\ ；对于新观测，则为 "
+":math:`\\sigma^2(N+1)/N`\\ 。"
+
+#: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
+msgid ""
+"**The spread.** The score variances :math:`s_a^2` are estimated from the same :math:`N` "
+"observations, so an observation far out along a component raises that component's variance, which "
+"pulls its own |T2| back."
+msgstr ""
+"**散布程度。**\\ 得分的方差 :math:`s_a^2` 由同样这 :math:`N` 个观测估计，因此，沿某个成分离中心很远的观测会增大该成分的方差，从而把它自己的 |T2| 拉低。"
+
+#: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
+msgid ""
+"As a result, the |T2| of an observation used to build the model can never exceed "
+":math:`(N-1)^2/N`, and it follows the scaled beta distribution. Nothing bounds the |T2| of a new "
+"observation, which follows the heavier tail of the :math:`F`-distribution. For the two limits to "
+"flag the same 5% of observations, the limit for a new observation has to be the larger one."
+msgstr ""
+"因此，用于建立模型的观测，其 |T2| 绝不会超过 :math:`(N-1)^2/N`\\ ，并且服从经过缩放的 β 分布。新观测的 |T2| 则没有上界，它服从尾部更重的 :math:`F` "
+"分布。要使两个限值都标出同样 5% 的观测，用于新观测的限值就必须是较大的那一个。"
+
+#: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
+msgid ""
+"For a model of :math:`N = 10` observations with :math:`A = 2` components, no observation used to "
+"build it can have a |T2| above :math:`9^2/10 = 8.1`. The 95% limit for those observations is 4.66,"
+" and for a new observation it is 11.04."
+msgstr ""
+"对于由 :math:`N = 10` 个观测建立、有 :math:`A = 2` 个成分的模型，用于建立模型的任何观测的 |T2| 都不可能高于 :math:`9^2/10 = 8.1`\\ "
+"。95% 限值对于这些观测为 4.66，对于新观测为 11.04。"
+
+#: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
+msgid ""
+"A third limit, :math:`A(N-1)/(N-A) \\, F_{0.95}(A, N-A)`, is often drawn for the observations used"
+" to build the model. It is the limit for an observation measured against a known centre and a "
+"spread estimated from other observations, so it lies close to the limit for a new observation: "
+"10.03 for the model of 10 observations. That is more than 8.1, the largest |T2| any of those 10 "
+"observations can have, so this limit can never flag one of them."
+msgstr ""
+"对于用来建立模型的观测，人们还常常画出第三种限值，即 :math:`A(N-1)/(N-A) \\, F_{0.95}(A, N-A)`\\ "
+"。它适用于这样的观测：衡量它所依据的中心是已知的，散布程度则由其他观测估计。因此它接近新观测的限值：对于由 10 个观测建立的模型，它是 10.03。这大于 8.1，即这 10 "
+"个观测中任何一个可能达到的最大 |T2|\\ ，所以这个限值永远不会标出其中任何一个观测。"
+
+#: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
+msgid ""
+"The code below computes the three 95% limits, and the largest |T2| of an observation used to build"
+" the model, for three model sizes:"
+msgstr "下面的代码针对三种模型规模，计算这三个 95% 限值，以及用于建立模型的观测的最大 |T2|\\ ："
+
+#: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
+msgid ""
+"The 95% limits for |T2|, and the largest |T2| that an observation used to build the model can "
+"have."
+msgstr "|T2| 的 95% 限值，以及用于建立模型的观测可能达到的最大 |T2|\\ 。"
+
+#: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
+msgid "Model"
+msgstr "模型"
+
+#: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
+msgid "Observation used to build the model (beta)"
+msgstr "用于建立模型的观测（β 分布）"
+
+#: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
+msgid "New observation (:math:`F`)"
+msgstr "新观测（\\ :math:`F` 分布）"
+
+#: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
+msgid "Largest |T2| of an observation used to build the model"
+msgstr "用于建立模型的观测的最大 |T2|"
+
+#: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
+msgid ""
+"Drawn against :math:`N` for :math:`A = 2`, the three limits show where the third one falls below "
+"the largest |T2| an observation used to build the model can have:"
+msgstr "对于 :math:`A = 2`\\ ，以 :math:`N` 为横轴画出这三个限值，可以看出第三个限值在哪里低于用于建立模型的观测可能达到的最大 |T2|\\ ："
+
+#: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
+msgid ""
+"The three 95% limits for T-squared with two components, against the number of observations from 4 "
+"to 30, with the largest T-squared an observation used to build the model can have; the middle "
+"limit lies above that bound up to 11 observations."
+msgstr "有两个成分时 T² 的三个 95% 限值随观测数（从 4 到 30）的变化，以及用于建立模型的观测可能达到的最大 T²；在观测数不超过 11 时，中间的限值高于这个上界。"
+
+#: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
+msgid ""
+"The three 95% limits for |T2| of a two-component model, against the number of observations "
+":math:`N` used to build it, with the largest |T2| one of those observations can have (dotted). Up "
+"to :math:`N = 11` the :math:`A(N-1)/(N-A) \\, F` limit lies above that bound, so it cannot flag "
+"any of them. As :math:`N` grows, the three limits approach each other."
+msgstr ""
+"两成分模型的 |T2| 的三个 95% 限值，随用于建立模型的观测数 :math:`N` 的变化，以及其中一个观测可能达到的最大 |T2|\\ （点线）。在 :math:`N = 11` "
+"及以下，\\ :math:`A(N-1)/(N-A) \\, F` 限值高于这个上界，因此不可能标出其中任何一个观测。随着 :math:`N` 增大，三个限值彼此接近。"
+
+#: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
+msgid ""
+"The beta and :math:`F` limits are exact when the :math:`A` scores are a fixed set of normally "
+"distributed variables. The scores of a PCA or PLS model are not fixed: the loadings that define "
+"them are calculated from the same :math:`N` observations. For these scores both limits are "
+"approximations, which improve as :math:`N` grows, and the beta limit still respects the bound "
+":math:`(N-1)^2/N`. The components are chosen to have the largest variance among the :math:`N` "
+"observations, so :math:`s_a^2` overstates the variance a new observation has along them, and the "
+":math:`F` limit for a new observation is somewhat too wide when :math:`N` is small."
+msgstr ""
+"当 :math:`A` 个得分是一组固定的、服从正态分布的变量时，β 分布限值和 :math:`F` 分布限值是精确的。PCA 或 PLS 模型的得分并不是固定的：定义得分的载荷，是由同样这 "
+":math:`N` 个观测计算出来的。对于这些得分，两种限值都是近似值，随着 :math:`N` 增大而更准确；β 分布限值仍然不会超过上界 :math:`(N-1)^2/N`\\ "
+"。各成分的选取，是使其在这 :math:`N` 个观测中的方差最大，因此 :math:`s_a^2` 高估了新观测沿这些成分的方差；当 :math:`N` 较小时，用于新观测的 :math:`F`"
+" 分布限值会偏宽一些。"
+
+#: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
+msgid ""
+"In ``process_improve``, every function that returns or draws a |T2| limit "
+"(``hotellings_t2_limit``, ``ellipse_coordinates``, ``score_plot``, ``t2_plot`` and "
+"``detect_outliers``) takes the argument ``judged_rows``, which says which observations the limit "
+"judges. ``judged_rows=\"fitted\"`` gives the beta limit, for the observations the model was fitted"
+" to, such as the points of a score plot or the values in ``hotellings_t2_``. "
+"``judged_rows=\"new\"`` gives the :math:`F` limit, for observations the model was not fitted to, "
+"such as those projected with ``diagnose``. Every example in this book passes one of the two."
+msgstr ""
+"在 ``process_improve`` 中，凡是返回或绘制 |T2| 限值的函数（\\ ``hotellings_t2_limit``\\ 、\\ "
+"``ellipse_coordinates``\\ 、\\ ``score_plot``\\ 、\\ ``t2_plot`` 和 ``detect_outliers``\\ ），都接受参数 "
+"``judged_rows``\\ ，用来说明该限值判断的是哪些观测。\\ ``judged_rows=\"fitted\"`` 给出 β 分布限值，用于拟合模型时所用的观测，例如得分图中的点，或"
+" ``hotellings_t2_`` 中的值。\\ ``judged_rows=\"new\"`` 给出 :math:`F` 分布限值，用于拟合模型时没有用到的观测，例如用 "
+"``diagnose`` 投影的观测。本书中的每个示例都会传入这两者之一。"

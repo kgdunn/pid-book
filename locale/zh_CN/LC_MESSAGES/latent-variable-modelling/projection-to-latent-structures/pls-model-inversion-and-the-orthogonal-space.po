@@ -1,0 +1,1371 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid "Using a PLS model backwards: model inversion and the null space"
+msgstr "反向使用 PLS 模型：模型反演与零空间"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid ""
+"So far we have used a PLS model in the forward direction: given the inputs in |X|, predict the "
+"outputs in |Y|. Many design problems ask the reverse question. We fix the quality we want and "
+"solve for the inputs that would achieve it. Finding the inputs that give a chosen output is called"
+" *model inversion*, and it is the basis of latent-variable product and process design (`Jaeckle "
+"and MacGregor, 1998 <https://literature.learnche.org/item/61/product-design-through-multivariate-"
+"statistical-analysis-of-process-data>`_, with industrial applications in `Jaeckle and MacGregor, "
+"2000 <https://literature.learnche.org/item/180/industrial-applications-of-product-design-through-"
+"the-inversion-of-latent-variable-models>`_)."
+msgstr ""
+"到目前为止，我们都是正向使用 PLS 模型：给定 |X| 中的输入，预测 |Y| "
+"中的输出。许多设计问题提出的是相反的问题：先确定所希望的质量，再求能够实现这一质量的输入。求出能得到选定输出的输入，称为\\ **模型反演**\\ （\\ *model inversion*\\ "
+"），它是基于潜变量的产品设计和过程设计的基础（\\ `Jaeckle and MacGregor, 1998 "
+"<https://literature.learnche.org/item/61/product-design-through-multivariate-statistical-analysis-"
+"of-process-data>`__\\ ，工业应用见 `Jaeckle and MacGregor, 2000 "
+"<https://literature.learnche.org/item/180/industrial-applications-of-product-design-through-the-"
+"inversion-of-latent-variable-models>`__\\ ）。"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid ""
+"Inversion returns not a single set of inputs but a whole set of them, every one of which the model"
+" says will hit the target. That is possible because a model captures systematic variation in the "
+"inputs that turns out to have no bearing on the response, the part usually filtered out to make a "
+"model easier to read. For these cheeses it is 18.3% of the variation in the inputs, and moving "
+"within it changes the recipe while leaving the prediction exactly where it was. Those directions "
+"are the null space. Where that freedom comes from, what it is worth, and how much of it the data "
+"support is the subject of this section."
+msgstr ""
+"反演给出的不是单独一组输入，而是一整套输入；按照模型，其中每一组都能达到目标。之所以有这种可能，是因为模型捕捉到了输入中的某些系统性变异，而这部分变异对响应没有影响；为了使模型更容易解读，通常会把这部分滤除。对于这里的奶酪，这部分占输入变异的"
+" 18.3%；在其中移动会改变配方，而预测值完全不变。这些方向就是零空间。本节讨论这种自由度从何而来、有什么价值，以及数据能在多大程度上支持它。"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid ""
+"The running example is the same :ref:`cheddar-cheese data <LVM-cheddar-cheese-example>` as before."
+" Thirty cheeses were each measured for acetic acid, hydrogen sulfide and lactic acid, and given a "
+"taste score by a panel; the acetic acid and hydrogen sulfide columns hold the logarithm of the "
+"concentration. The forward question was \"what taste do these three measurements imply?\" The "
+"inversion question is \"which three measurements would give me a taste I have chosen?\""
+msgstr ""
+"贯穿本节的例子，仍是前面用过的\\ :ref:`切达奶酪数据 <LVM-cheddar-cheese-example>`\\ "
+"。对三十块奶酪分别测量了乙酸、硫化氢和乳酸，并由评价小组给出口味得分；乙酸列和硫化氢列中存放的是浓度的对数。正向的问题是“这三个测量值意味着什么样的口味？”反演的问题则是“哪三个测量值能给出我所选定的口味？”"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid ""
+"Scatterplot matrix of the cheddar-cheese data: acetic acid, hydrogen sulfide, lactic acid and "
+"taste"
+msgstr "切达奶酪数据的散点图矩阵：乙酸、硫化氢、乳酸和口味"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid ""
+"The 30 cheeses in the raw data. The diagonal shows each variable's distribution; the panels below "
+"it are the pairwise scatter plots, and the panels above it give the corresponding correlation "
+"coefficients. The three inputs rise together, and each rises with Taste. It is these correlations "
+"that give the inverted model room to return more than one set of inputs for a target taste."
+msgstr ""
+"原始数据中的 30 "
+"块奶酪。对角线上显示每个变量的分布；对角线下方的子图是两两变量的散点图，上方的子图给出相应的相关系数。三个输入一同上升，并且每一个都随口味一同上升。正是这些相关性，使反演后的模型有余地为一个目标口味给出不止一组输入。"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid "Why inversion needs more than the predictive number of components"
+msgstr "为什么反演所需的成分个数多于预测所需的个数"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid ""
+"When we chose the number of components for prediction in :ref:`the section above <LVM-PLS-number-"
+"of-components>`, cross-validation kept a single component: one component is enough to predict "
+"Taste, and a second does not improve prediction. Inversion places a second and different demand on"
+" the model, though. To rebuild a complete set of three input values from one target number, the "
+"model has to describe the |X|-space well enough to map a score back into it, not merely describe "
+"the |Y|-space. A one-component model spans only a line in the input space, so it can return "
+"exactly one recipe, and the whole question of equivalent designs never arises."
+msgstr ""
+"在\\ :ref:`前面的一节 <LVM-PLS-number-of-components>`\\ "
+"中为预测选择成分个数时，交叉验证只保留一个成分：一个成分足以预测口味，第二个成分不能改进预测。但反演对模型提出了另一种不同的要求。要由一个目标数值重建出完整的三个输入值，模型对 |X| "
+"空间的描述必须足够好，能够把得分映射回该空间，而不能只是描述 |Y| 空间。只有一个成分的模型，在输入空间中只张成一条直线，因此只能给出唯一的一个配方，也就根本谈不上等价的设计方案。"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid ""
+"A second component lets the model describe the plane on which the calibration cheeses actually "
+"lie, and that is what opens up the set of equivalent designs. So a two-component model is fitted "
+"here even though the second did not earn its place on predictive grounds."
+msgstr "第二个成分使模型能够描述校准用的奶酪实际所在的平面，正是这一点带来了一整套等价的设计方案。因此，尽管从预测的角度看没有理由保留第二个成分，这里仍然拟合两个成分的模型。"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid ""
+"So that the targets stay independent of the model, the first four cheeses are set aside and never "
+"shown to it. They become the targets: for each one we ask the model to design a cheese with that "
+"taste, then compare what it proposes against what that cheese actually was. Their tastes span most"
+" of the range, which matters later, because designing toward an extreme target turns out to cost "
+"more than designing toward a middling one."
+msgstr ""
+"为了使目标独立于模型，我们把前四块奶酪放在一边，模型从未见过它们。它们用作目标：对其中每一块，我们要求模型设计一块具有该口味的奶酪，然后把模型提出的结果与那块奶酪的实际情况进行比较。它们的口味覆盖了数据范围的大部分，这一点在后面很重要，因为事实表明，以极端的口味为目标进行设计，代价高于以中等的口味为目标。"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid ""
+"The four held-out cheeses, used only as targets. The model is fitted on the other 26, whose tastes"
+" run from 0.7 to 57.2 with a mean of 23.7."
+msgstr "留出的四块奶酪，仅用作目标。模型用其余 26 块奶酪拟合，它们的口味从 0.7 到 57.2，均值为 23.7。"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid "Cheese"
+msgstr "奶酪"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid "Acetic"
+msgstr "乙酸"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid "Lactic"
+msgstr "乳酸"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid "Taste"
+msgstr "口味"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid ""
+"It explains about 67% of the variation in Taste, which is enough for what follows: the null space "
+"is a property of the model's geometry rather than of its predictive accuracy. That geometry is "
+"itself estimated from the same 26 cheeses, though, so it carries one caveat, which we return to "
+":ref:`once the geometry is on the table <LVM-PLS-null-space-uncertainty>`."
+msgstr ""
+"它解释了口味变异的约 67%，对下面的内容来说已经足够：零空间是模型几何结构的性质，而不是其预测准确度的性质。不过，这种几何结构本身也是由同样的 26 块奶酪估计的，因此有一点需要注意，等\\ "
+":ref:`介绍完几何结构之后 <LVM-PLS-null-space-uncertainty>`\\ 再来讨论。"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid "The null space: many recipes, one target"
+msgstr "零空间：多个配方，一个目标"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid ""
+"Held-out cheese 2 has a taste of 20.9. We invert the model to find the inputs that the model "
+"predicts will give that taste."
+msgstr "留出的奶酪 2 的口味为 20.9。我们对模型进行反演，求出模型预测能给出这一口味的输入。"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid ""
+"A recipe comes back, which is unremarkable. It is ``null_space_dimension``, printed on the line "
+"after it, that is interesting. The null space has dimension 1, which is the model saying that this"
+" is not *the* answer but one point on a line of answers. Two score directions, one target: the "
+"target fixes one of them and leaves the other free. Anything we do along that free direction "
+"changes the recipe while leaving the prediction exactly where it was. That free direction is the "
+"*null space*, and its dimension is the number of components minus the rank of the "
+":math:`y`-loadings, here :math:`2 - 1 = 1`."
+msgstr ""
+"模型给出了一个配方，这并不特别。值得注意的是下一行打印出的 ``null_space_dimension``\\ 。零空间的维数为 1，也就是说，模型告诉我们，这不是\\ **唯一的**\\ "
+"答案，而只是一条由答案构成的直线上的一个点。有两个得分方向，却只有一个目标：目标固定了其中一个方向，另一个仍是自由的。沿这个自由方向所作的任何移动，都会改变配方，而预测值完全不变。这个自由方向就是\\"
+" **零空间**\\ ，它的维数等于成分个数减去 :math:`y` 载荷的秩，这里为 :math:`2 - 1 = 1`\\ 。"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid "We can walk along it by passing coordinates along its basis. Stepping one unit either way:"
+msgstr "给出沿零空间的基的坐标，就可以沿着它移动。向两个方向各移动一个单位："
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid "Collecting those points, and putting the measured cheese alongside for comparison:"
+msgstr "把这些点汇集起来，并把实际测量的奶酪放在旁边进行比较："
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid "Cheese 2, and three points along its null space. All four rows predict a taste of 20.9."
+msgstr "奶酪 2，以及沿其零空间的三个点。四行的口味预测值都是 20.9。"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid "Row"
+msgstr "行"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid "Target taste"
+msgstr "目标口味"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid "Input-space deviation"
+msgstr "输入空间偏离量"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid "Measured cheese"
+msgstr "测量的奶酪"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid "Design, step -1"
+msgstr "设计方案，步长 -1"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid "Design, step 0"
+msgstr "设计方案，步长 0"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid "Design, step +1"
+msgstr "设计方案，步长 +1"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid ""
+"Read down the three designs and the inputs move substantially. Acetic acid climbs from about 5 to "
+"6 while hydrogen sulfide falls from 6.10 to 5.02, with lactic acid rising slightly. These are not "
+"small adjustments, and yet every one of the three still reaches a taste of 20.9. That is the "
+"practical content of the null space: if several recipes all hit the target, we are free to choose "
+"among them on grounds the model never saw, such as cost, safety, or whichever raw material happens"
+" to be available. This same trade-off comes back when we reach :ref:`O-PLS <LVM-PLS-orthogonal-"
+"space>` below, where it appears directly as one of the model's axes."
+msgstr ""
+"从上到下查看这三个设计方案，可以看到输入有很大的变化。乙酸从约 5 上升到 6，硫化氢从 6.10 下降到 5.02，乳酸则略有上升。这些调整并不小，但三个方案都仍然达到 20.9 "
+"的口味。这就是零空间的实际意义：如果有多个配方都能达到目标，就可以根据模型从未见过的理由在其中自由选择，例如成本、安全性，或者恰好可以得到的原材料。下文讨论 :ref:`O-PLS <LVM-"
+"PLS-orthogonal-space>` 时，会再次遇到同样的权衡，在那里它直接表现为模型的一个坐标轴。"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid ""
+"Two columns need reading carefully. The SPE of exactly zero is a property of the arithmetic, not a"
+" claim about cheese: the inversion rebuilds the inputs from their scores, so the result lies on "
+"the model plane by construction. Every real cheese carries variation the two components miss, "
+"which is why the measured row shows 0.68. So a design is an idealised point on the plane. A cheese"
+" later made to that specification will land near the plane, not exactly on it, and its own SPE is "
+"what measures the gap."
+msgstr ""
+"有两列需要仔细解读。SPE "
+"恰好为零是计算方式造成的，并不说明奶酪本身有什么性质：反演是由得分重建输入的，因此按照构造，结果就位于模型平面上。每一块真实的奶酪都带有这两个成分没有捕捉到的变异，所以测量的那一行显示为 "
+"0.68。因此，设计方案是平面上的一个理想化的点。以后按照该方案制作的奶酪会落在平面附近，而不会恰好在平面上，它自己的 SPE 就度量了这一差距。"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid ""
+":math:`T^2` is the column that does change, and it measures how far each design sits from the "
+"centre of the calibration data. Step 0, the direct-inversion solution, has the smallest at 0.06; "
+"stepping either way moves the design outward, to 1.63 and 2.44. The freedom along the null space "
+"is free in terms of predicted taste, but not in terms of how much the data support the design. All"
+" rows sit well inside the 99% limits of :math:`T^2` and SPE."
+msgstr ""
+":math:`T^2` 这一列才有变化，它度量每个设计方案离校准数据的中心有多远。步长为 0 的是直接反演解，其值最小，为 0.06；向任何一个方向移动都会使设计方案向外移动，值分别为 1.63 "
+"和 2.44。沿零空间移动，不影响口味的预测值，但会影响数据对设计方案的支持程度。所有各行都远低于 :math:`T^2` 和 SPE 的 99% 限值。"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid ""
+"One quantity is worth defining now, because it recurs. Comparing recipes in raw units is hard to "
+"read: a gap of 0.5 in hydrogen sulfide is not the same as a gap of 0.5 in lactic acid. Centring "
+"and scaling each input puts them on a common footing where one unit is one standard deviation, and"
+" the sum of squared differences in those units is the *input-space deviation*. For cheese 2 "
+"against its design it is 0.66, so the held-out cheese sits about 0.8 standard deviations from the "
+"proposed recipe."
+msgstr ""
+"有一个量值得现在就定义，因为它会多次出现。用原始单位比较配方不容易解读：硫化氢相差 0.5 与乳酸相差 0.5 "
+"并不是一回事。对每个输入进行中心化和缩放，就把它们放在同样的基础上，这时一个单位就是一个标准差；用这种单位计算的差值的平方和，就是\\ **输入空间偏离量**\\ 。对于奶酪 2 "
+"与它的设计方案，这个量为 0.66，因此留出的奶酪与所提出的配方相距约 0.8 个标准差。"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid ""
+"A score plot shows the picture directly. The calibration cheeses are the points, the orange square"
+" is the direct-inversion solution, and the orange line is the null space: the set of scores that "
+"all predict a taste of 20.9."
+msgstr "得分图可以直接显示这种情形。各个点是校准用的奶酪，橙色方块是直接反演解，橙色直线是零空间，即口味预测值都为 20.9 的所有得分的集合。"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid "Score plot showing the null space and the O-PLS orthogonal space overlapping"
+msgstr "得分图，显示零空间与 O-PLS 正交空间重叠"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid ""
+"Score plot of the two-component model (cheeses 5 to 30). Each cheese is drawn with an area "
+"proportional to its measured taste, the legend marker being the size for a taste of 20. The orange"
+" line is the null space for a target taste of 20.9, and the orange square is the direct-inversion "
+"solution. The two triangles are the -1 step (pointing down) and the +1 step (pointing up) from the"
+" code above; both predict a taste of 20.9. The red dashed and purple dotted lines are the null "
+"spaces for two other target tastes, 47.9 and 12.3. All three are parallel: a single-response model"
+" has one null-space direction, and only the position shifts with the target. The green circles are"
+" the O-PLS orthogonal space, described in the section that follows."
+msgstr ""
+"两个成分的模型的得分图（奶酪 5 到 30）。每块奶酪所画的面积与其测得的口味成正比，图例中的标记是口味为 20 时的大小。橙色直线是目标口味为 20.9 "
+"时的零空间，橙色方块是直接反演解。两个三角形是上面代码中的 -1 步（尖端向下）和 +1 步（尖端向上）；两者的口味预测值都是 20.9。红色虚线和紫色点线是另外两个目标口味 47.9 和 "
+"12.3 的零空间。三条直线相互平行：单响应模型只有一个零空间方向，随目标变化的只是直线的位置。绿色圆圈是 O-PLS 正交空间，在后面的一节中介绍。"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid "Where the null-space line comes from"
+msgstr "零空间直线从何而来"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid ""
+"The line has to run somewhere, and its direction is not arbitrary. It is fixed entirely by the "
+":math:`y`-loadings, the two numbers that convert scores into a predicted taste."
+msgstr "这条直线总要有一个方向，而这个方向不是任意的。它完全由 :math:`y` 载荷决定，即把得分转换为口味预测值的两个数。"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid ""
+"Start from how the model predicts. For a two-component model the prediction is a weighted sum of "
+"the two scores, with the :math:`y`-loadings :math:`q_1` and :math:`q_2` as the weights (with one "
+"response, :math:`q_a` is the single entry of the vector written :math:`\\mathbf{c}_a` in the "
+":ref:`section on the algorithm <LVM_PLS_calculation>`):"
+msgstr ""
+"先看模型如何进行预测。对于两个成分的模型，预测值是两个得分的加权和，权重是 :math:`y` 载荷 :math:`q_1` 和 :math:`q_2`\\ （只有一个响应时，\\ "
+":math:`q_a` 就是\\ :ref:`关于算法的一节 <LVM_PLS_calculation>`\\ 中写作 :math:`\\mathbf{c}_a` 的向量的唯一元素）："
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid ""
+"For this model :math:`q_1 = 0.546` and :math:`q_2 = -0.262`, both on the centred and scaled taste "
+"scale. Asking for a particular taste sets that expression equal to a constant. Cheese 2's taste of"
+" 20.9 is :math:`(20.9 - 23.69) / 16.4 = -0.17` in scaled units, so the inversion is asking for "
+"every pair :math:`(t_1, t_2)` that satisfies:"
+msgstr ""
+"对于这个模型，\\ :math:`q_1 = 0.546`\\ ，\\ :math:`q_2 = -0.262`\\ "
+"，两者都是在经过中心化和缩放的口味尺度上的值。要求得到某一特定的口味，就是令该表达式等于一个常数。奶酪 2 的口味为 20.9，在缩放后的单位中是 :math:`(20.9 - 23.69) / "
+"16.4 = -0.17`\\ ，因此反演所求的是满足下式的所有 :math:`(t_1, t_2)`\\ ："
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid ""
+"That is one linear equation in two unknowns, which is the whole reason a line appears. One "
+"equation cannot pin down two coordinates: it removes one degree of freedom and leaves the other "
+"free. Rearranged into the familiar form, the free coordinate traces out"
+msgstr "这是含有两个未知数的一个线性方程，这正是出现一条直线的全部原因。一个方程不能确定两个坐标：它去掉一个自由度，留下另一个。改写为常见的形式，自由坐标的轨迹为"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid ""
+"so the line climbs 2.08 units of :math:`t_2` for every unit of :math:`t_1`. That is the diagonal "
+"in the score plot, and it comes from the ratio of the two :math:`y`-loadings alone, "
+":math:`-q_1/q_2`."
+msgstr ""
+"因此，\\ :math:`t_1` 每增加一个单位，直线就上升 2.08 个单位的 :math:`t_2`\\ 。这就是得分图中的那条斜线，它只取决于两个 :math:`y` 载荷的比值 "
+":math:`-q_1/q_2`\\ 。"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid ""
+"There is a matching geometric statement. Take any two points on the line and subtract their "
+"equations. The constant cancels, leaving"
+msgstr "还有一种与此对应的几何表述。在直线上任取两点，把它们的方程相减。常数抵消，剩下"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid ""
+"Any step along the line is therefore perpendicular to the vector :math:`\\mathbf{q} = (q_1, q_2)`."
+" That vector has a meaning: since :math:`\\hat{y} = \\mathbf{q}' \\mathbf{t}`, it is the gradient "
+"of the prediction, the direction in the score plot along which the predicted taste changes "
+"fastest. Moving at right angles to a gradient is what keeps a quantity constant. It is like "
+"walking a path on a hill where you stay at exactly the same elevation (the output value) while "
+"your latitude and longitude change (a different set of inputs). So the null space is that contour "
+"line: the predicted taste stays the same even though you are at different coordinates in the score"
+" plot. Every parallel line in the score plot is another contour, for another target taste, which "
+"is why the three lines in the :ref:`score plot <LVM-PLS-null-space-figure>` do not converge."
+msgstr ""
+"因此，沿直线的任何一步都与向量 :math:`\\mathbf{q} = (q_1, q_2)` 垂直。这个向量有明确的含义：由于 :math:`\\hat{y} = \\mathbf{q}' "
+"\\mathbf{t}`\\ "
+"，它是预测值的梯度，即在得分图中口味预测值变化最快的方向。沿着与梯度成直角的方向移动，就能使一个量保持不变。这就像在山坡上沿着一条路行走，始终保持完全相同的海拔（输出值），而经度和纬度在变化（不同的输入）。因此，零空间就是那条等高线：即使您在得分图中处于不同的坐标，口味的预测值也保持不变。得分图中每一条与之平行的直线，是对应于另一个目标口味的另一条等高线，所以\\"
+" :ref:`得分图 <LVM-PLS-null-space-figure>`\\ 中的三条直线不会相交。"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid "The gradient vector q with the null space and further contours drawn perpendicular to it"
+msgstr "梯度向量 q，以及与它垂直的零空间和其他等高线"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid ""
+"Left: the same score plot, with the areas again proportional to taste and both axes drawn to the "
+"same scale so that angles are true. The maroon arrow is the gradient :math:`\\mathbf{q}`, the "
+"direction in which the predicted taste rises fastest. The orange line is the null space for a "
+"taste of 20.9, at right angles to it, and the grey dotted lines are the contours for tastes of 10,"
+" 30 and 40. The orange square is the direct-inversion solution and the two orange triangles are "
+"the -1 and +1 steps, the same points marked in the score plot above, so the two figures can be "
+"read against each other."
+msgstr ""
+"左：同一幅得分图，面积仍与口味成正比，两条坐标轴采用相同的尺度，使角度保持真实。栗色箭头是梯度 :math:`\\mathbf{q}`\\ ，即口味预测值上升最快的方向。橙色直线是口味为 20.9"
+" 时的零空间，与梯度成直角；灰色点线是口味为 10、30 和 40 的等高线。橙色方块是直接反演解，两个橙色三角形是 -1 步和 +1 步，与上面得分图中标出的点相同，因此两幅图可以对照阅读。"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid ""
+"Right: the boxed region enlarged, at the scale the next argument needs. The three arrows form a "
+"right triangle, from the origin to the direct-inversion solution, from there along the contour to "
+"the +1 step, and back to the origin."
+msgstr "右：方框标出的区域的放大图，其尺度适合下面的论证。三个箭头构成一个直角三角形：从原点到直接反演解，再从那里沿等高线到 +1 步，然后回到原点。"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid "We can confirm both the slope and the perpendicularity from the fitted model."
+msgstr "可以由拟合模型验证斜率和垂直性。"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid ""
+"The particular solution the inversion returns is the shortest one, and the same picture shows "
+"where it comes from. Split any candidate :math:`\\boldsymbol{\\tau}` into a part along "
+":math:`\\mathbf{q}` and a part perpendicular to it. The perpendicular part contributes nothing to "
+"the prediction, since :math:`\\hat{y} = \\mathbf{q}' \\boldsymbol{\\tau}` ignores it, but it does "
+"add to the length of :math:`\\boldsymbol{\\tau}`. The shortest solution therefore carries no "
+"perpendicular part at all, which is to say it lies along :math:`\\mathbf{q}`. Writing it as "
+":math:`\\boldsymbol{\\tau} = c\\, \\mathbf{q}` and requiring :math:`\\mathbf{q}' "
+"\\boldsymbol{\\tau} = y_\\text{des}` gives :math:`c\\, \\mathbf{q}' \\mathbf{q} = y_\\text{des}`, "
+"so that"
+msgstr ""
+"反演给出的特解是最短的那个解，从同一幅图中可以看出它从何而来。把任何一个候选解 :math:`\\boldsymbol{\\tau}` 分为沿 :math:`\\mathbf{q}` "
+"的部分和与之垂直的部分。垂直的部分对预测没有贡献，因为 :math:`\\hat{y} = \\mathbf{q}' \\boldsymbol{\\tau}` 不受它影响，但它会增加 "
+":math:`\\boldsymbol{\\tau}` 的长度。因此，最短的解完全不含垂直的部分，也就是说，它沿着 :math:`\\mathbf{q}`\\ 。把它写为 "
+":math:`\\boldsymbol{\\tau} = c\\, \\mathbf{q}`\\ ，并要求 :math:`\\mathbf{q}' \\boldsymbol{\\tau} = "
+"y_\\text{des}`\\ ，得到 :math:`c\\, \\mathbf{q}' \\mathbf{q} = y_\\text{des}`\\ ，因此"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid ""
+"Geometrically that is the point where a perpendicular dropped from the origin meets the line. Here"
+" :math:`\\mathbf{q}' \\mathbf{q} = 0.367` and :math:`y_\\text{des} = -0.17`, which gives "
+":math:`\\boldsymbol{\\tau}_\\text{DI} = (-0.253, 0.121)`. It points opposite to "
+":math:`\\mathbf{q}` because the requested taste of 20.9 sits below the training average of 23.7."
+msgstr ""
+"从几何上看，它是从原点向该直线所作垂线的垂足。这里 :math:`\\mathbf{q}' \\mathbf{q} = 0.367`\\ ，\\ :math:`y_\\text{des} = "
+"-0.17`\\ ，由此得到 :math:`\\boldsymbol{\\tau}_\\text{DI} = (-0.253, 0.121)`\\ 。它的方向与 "
+":math:`\\mathbf{q}` 相反，因为所要求的口味 20.9 低于训练数据的平均值 23.7。"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid ""
+"Calling it the smallest-norm solution takes two further steps that are easy to skip. The norm "
+":math:`\\|\\boldsymbol{\\tau}\\|` is the distance from the origin of the score plot out to the "
+"point, so asking for the smallest norm is asking which design on the null-space line sits closest "
+"to the origin. Writing a general solution as :math:`\\boldsymbol{\\tau}_\\text{DI} + "
+"s\\,\\mathbf{g}`, for a step of size :math:`s` along the unit null-space direction "
+":math:`\\mathbf{g}`, the two parts are at right angles, so Pythagoras applies:"
+msgstr ""
+"把它称为最小范数解，还需要两个容易被略过的步骤。范数 :math:`\\|\\boldsymbol{\\tau}\\|` "
+"是得分图的原点到该点的距离，因此求最小范数，就是求零空间直线上哪个设计方案离原点最近。把一般解写为 :math:`\\boldsymbol{\\tau}_\\text{DI} + "
+"s\\,\\mathbf{g}`\\ ，即沿单位零空间方向 :math:`\\mathbf{g}` 移动步长 :math:`s`\\ ；这两部分成直角，因此可以应用勾股定理："
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid ""
+"The step contributes :math:`s^2`, which is positive for every step other than none at all. The "
+"norm is therefore smallest at :math:`s = 0`, and it grows in either direction. Here "
+":math:`\\|\\boldsymbol{\\tau}_\\text{DI}\\| = 0.281`, while the :math:`-1` and :math:`+1` steps "
+"both sit at :math:`\\sqrt{0.281^2 + 1^2} = 1.039`. The right angle is the reason: had the null "
+"space met the solution at any other angle, moving one way along it would have carried the design "
+"closer to the origin than :math:`\\boldsymbol{\\tau}_\\text{DI}`."
+msgstr ""
+"这一步贡献了 :math:`s^2`\\ ，只要移动，它就为正。因此，范数在 :math:`s = 0` 时最小，并且向任何一个方向移动都会增大。这里 "
+":math:`\\|\\boldsymbol{\\tau}_\\text{DI}\\| = 0.281`\\ ，而 :math:`-1` 步和 :math:`+1` 步的范数都是 "
+":math:`\\sqrt{0.281^2 + 1^2} = 1.039`\\ 。原因就在于直角：如果零空间与该解的向量成其他任何角度，那么沿零空间向某一侧移动时，设计方案就会比 "
+":math:`\\boldsymbol{\\tau}_\\text{DI}` 更靠近原点。"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid ""
+"The score norm is not the only way to measure how far a design sits from the centre of the model. "
+"Hotelling's :math:`T^2` measures the same thing, but it divides each score by that score's "
+"standard deviation before squaring, so a component with little spread counts for more. It is a "
+"weighted sum of squares rather than a plain one. Both can be plotted against the step size, which "
+"shows what the walk along the null space costs."
+msgstr ""
+"得分的范数并不是衡量设计方案离模型中心有多远的唯一方式。Hotelling :math:`T^2` "
+"衡量的是同样的内容，但它在平方之前，先把每个得分除以该得分的标准差，因此散布较小的成分所占的比重更大。它是加权的平方和，而不是普通的平方和。两者都可以对步长作图，由此显示沿零空间移动的代价。"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid "Squared score norm and Hotelling's T2 plotted against the step along the null space"
+msgstr "得分范数的平方和 Hotelling T2 随沿零空间的步长的变化"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid ""
+"Two measures of how far a design sits from the centre of the model, as a step of size :math:`s` is"
+" taken along the null space from the direct-inversion solution. The predicted taste is 20.9 at "
+"every point on the horizontal axis. The orange curve is the squared score norm, least exactly at "
+":math:`s = 0`. The blue curve is Hotelling's :math:`T^2`, least at :math:`s = -0.103`. The three "
+"blue markers are the rows tabulated earlier for steps of :math:`-1`, :math:`0` and :math:`+1`."
+msgstr ""
+"从直接反演解出发沿零空间移动步长 :math:`s` 时，衡量设计方案离模型中心有多远的两种度量。在横轴上的每一点，口味预测值都是 20.9。橙色曲线是得分范数的平方，恰好在 :math:`s ="
+" 0` 处最小。蓝色曲线是 Hotelling :math:`T^2`\\ ，在 :math:`s = -0.103` 处最小。三个蓝色标记是前面表中步长为 :math:`-1`\\ 、\\ "
+":math:`0` 和 :math:`+1` 的各行。"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid ""
+"Both curves are parabolas in :math:`s`, but they are not the same parabola. The orange one is "
+":math:`\\|\\boldsymbol{\\tau}_\\text{DI}\\|^2 + s^2`, the Pythagoras result, so its lowest point "
+"is exactly the direct-inversion solution. The blue one is tilted, and reaches its lowest point at "
+":math:`s = -0.103` instead. The two scores have standard deviations of 1.468 and 0.657, so "
+":math:`t_2` counts for more in :math:`T^2` than in the plain norm, and the null-space direction "
+":math:`\\mathbf{g} = (0.433, 0.902)` is mostly :math:`t_2`."
+msgstr ""
+"两条曲线都是 :math:`s` 的抛物线，但不是同一条抛物线。橙色曲线是 :math:`\\|\\boldsymbol{\\tau}_\\text{DI}\\|^2 + s^2`\\ "
+"，即由勾股定理得到的结果，因此它的最低点恰好是直接反演解。蓝色曲线是倾斜的，在 :math:`s = -0.103` 处达到最低点。两个得分的标准差分别为 1.468 和 0.657，因此 "
+":math:`t_2` 在 :math:`T^2` 中所占的比重大于在普通范数中的比重，而零空间方向 :math:`\\mathbf{g} = (0.433, 0.902)` 以 "
+":math:`t_2` 为主。"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid ""
+"The distinction is worth keeping straight, because it says what the direct-inversion solution does"
+" and does not give. It is the smallest-norm design, exactly. It is not quite the design of "
+"smallest :math:`T^2`."
+msgstr "这一区别值得分清楚，因为它说明了直接反演解给出了什么，又没有给出什么。它恰好就是范数最小的设计方案，但并不完全是 :math:`T^2` 最小的设计方案。"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid ""
+"Two further points are worth making. First, the perpendicularity is a statement about the score "
+"coordinates, so it reads as a right angle on the page only when both axes are drawn to the same "
+"scale, as they are in the :ref:`contour figure <LVM-PLS-null-space-geometry-figure>` but not in "
+"the :ref:`score plot <LVM-PLS-null-space-figure>`, where the two scores have different spreads. "
+"Second, the same reasoning is what the code performs in general. For one response, "
+"``null_space_basis`` comes from a singular value decomposition of the :math:`y`-loadings: the "
+"first left singular vector points along :math:`\\mathbf{q}`, and the remaining :math:`A-1` span "
+"everything perpendicular to it. With two components that leaves a single perpendicular direction, "
+"a line; with three components it leaves a plane, and so on."
+msgstr ""
+"还有两点值得说明。第一，垂直性是关于得分坐标的表述，因此只有当两条坐标轴采用相同的尺度时，它在页面上看起来才是直角；\\ :ref:`等高线的图 <LVM-PLS-null-space-"
+"geometry-figure>`\\ 就是这样，而\\ :ref:`得分图 <LVM-PLS-null-space-figure>`\\ "
+"则不是，其中两个得分的散布不同。第二，代码在一般情况下执行的也是同样的推理。对于一个响应，\\ ``null_space_basis`` 来自 :math:`y` "
+"载荷的奇异值分解：第一个左奇异向量沿 :math:`\\mathbf{q}` 方向，其余 :math:`A-1` "
+"个向量张成与它垂直的整个空间。有两个成分时，只剩下一个垂直方向，即一条直线；有三个成分时，剩下一个平面，依此类推。"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid ""
+"Finally, it is worth asking what that direction means for the inputs, rather than in the scores. "
+"Multiplying the direction by the |X|-loadings maps it back to the three measurements, and a step "
+"of :math:`+1` moves acetic acid by :math:`+0.57`, hydrogen sulfide by :math:`-0.54`, and lactic "
+"acid by only :math:`+0.06`, in the units of the data table. Moving along the null space therefore "
+"trades acetic acid up against hydrogen sulfide down, with a small rise in lactic acid. Multiplying"
+" each move by that input's regression coefficient, in the units of the data table, gives its share"
+" of the change in predicted taste:"
+msgstr ""
+"最后，值得问一问，这个方向对于输入（而不是得分）意味着什么。把该方向乘以 |X| 载荷，就把它映射回三个测量值：以数据表中的单位计，\\ :math:`+1` 步使乙酸变化 "
+":math:`+0.57`\\ ，硫化氢变化 :math:`-0.54`\\ ，乳酸只变化 :math:`+0.06`\\ "
+"。因此，沿零空间移动，就是以乙酸的上升换取硫化氢的下降，同时乳酸略有上升。把每个变化量乘以该输入的回归系数（以数据表中的单位计），就得到它对口味预测值变化的贡献："
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid ""
+"Small as it is, the rise in lactic acid matters: lactic acid has the largest coefficient per unit,"
+" and its :math:`+1.20` offsets a little over half of the :math:`-2.15` from hydrogen sulfide, with"
+" the :math:`+0.96` from acetic acid offsetting the rest. The three add up to zero, so the "
+"predicted taste stays where it was. That trade-off is what the diagonal line is recording."
+msgstr ""
+"乳酸的上升虽然很小，却很重要：乳酸每单位的系数最大，它的 :math:`+1.20` 抵消了硫化氢的 :math:`-2.15` 的一半多一点，其余部分由乙酸的 :math:`+0.96` "
+"抵消。三者相加为零，因此口味的预测值保持不变。这条斜线所记录的，就是这种权衡。"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid "How well is that direction determined?"
+msgstr "这个方向确定得有多好？"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid ""
+"This is the caveat promised earlier. Every number quoted so far comes from one model fitted to 26 "
+"cheeses, and the direction of the null space is set by the second :math:`y`-loading, :math:`q_2 = "
+"-0.262`. That component was the one cross-validation did not keep. It adds 3.0% to :math:`R^2Y`, "
+"against 64.2% for the first. It is worth asking how much of the geometry survives if the 26 "
+"cheeses had come out slightly differently."
+msgstr ""
+"这就是前面所说的需要注意的一点。到目前为止引用的每个数字，都来自用 26 块奶酪拟合的一个模型，而零空间的方向由第二个 :math:`y` 载荷 :math:`q_2 = -0.262` "
+"决定。这个成分正是交叉验证没有保留的那一个。它使 :math:`R^2Y` 增加 3.0%，而第一个成分贡献了 64.2%。值得一问的是：如果这 26 "
+"块奶酪的结果稍有不同，这种几何结构还有多少能够保留下来？"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid ""
+"Refitting the model on bootstrap resamples of the calibration set answers that directly. One step "
+"in the loop below is worth explaining first. A PLS component carries no inherent sign: negating "
+":math:`\\mathbf{w}_a`, :math:`\\mathbf{p}_a`, :math:`\\mathbf{t}_a` and :math:`q_a` together "
+"leaves the predictions and the geometry exactly as they were, and which of the two versions the "
+"algorithm returns depends on the sample it was given. Coordinates can only be compared across "
+"refits once that convention is fixed, by aligning each refit's components with those of the model "
+"fitted to all 26 cheeses."
+msgstr ""
+"用校准数据集的自助法（\\ *bootstrap*\\ ）重抽样重新拟合模型，可以直接回答这个问题。下面循环中的一个步骤值得先作说明。PLS 成分没有固有的符号：把 "
+":math:`\\mathbf{w}_a`\\ 、\\ :math:`\\mathbf{p}_a`\\ 、\\ :math:`\\mathbf{t}_a` 和 :math:`q_a` "
+"同时取负，预测值和几何结构完全不变，而算法返回两种形式中的哪一种，取决于给它的样本。只有先确定这一约定，即把每次重新拟合的成分与用全部 26 "
+"块奶酪拟合的模型的成分对齐，才能在各次重新拟合之间比较坐标。"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid ""
+"Quantities that are already free of sign need no such care. The angle below is measured between "
+"lines in the input space, where a flip of :math:`\\mathbf{p}_a` cancels against the flip of the "
+"null-space coordinate multiplying it, so the alignment leaves those numbers untouched."
+msgstr ""
+"本身就与符号无关的量不需要这样处理。下面的角度是在输入空间中的直线之间测量的，其中 :math:`\\mathbf{p}_a` "
+"的符号翻转，与乘在它前面的零空间坐标的符号翻转相互抵消，因此对齐不会改变这些数值。"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid ""
+"That alignment matters here: the second component comes back reversed in a quarter of the refits, "
+"and without the correction each of those would be counted as a disagreement it is not."
+msgstr "对齐在这里很重要：在四分之一的重新拟合中，第二个成分返回时是反向的；如果不作修正，其中每一次都会被算作不一致，而实际上并非如此。"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid ""
+"The direction is poorly determined even so. A 95% bootstrap interval for :math:`q_2` runs from "
+":math:`-0.573` to :math:`+0.112`, so it straddles zero, and 4% of the resamples place it on the "
+"far side. The slope of the null-space line is a ratio with that near-zero quantity in the "
+"denominator, so its interval, :math:`-3.8` to :math:`+6.4`, is wide enough to be of little use. "
+"Read as a line in the inputs, the resampled null space sits a median of 21 degrees away from the "
+"direction reported here, and more than 45 degrees away in 15% of the resamples."
+msgstr ""
+"即便如此，这个方向仍然确定得不好。\\ :math:`q_2` 的 95% 自助法区间从 :math:`-0.573` 到 :math:`+0.112`\\ ，因此跨越零，并且 4% "
+"的重抽样使它落在零的另一侧。零空间直线的斜率是一个比值，其分母就是这个接近零的量，因此它的区间为 :math:`-3.8` 到 :math:`+6.4`\\ "
+"，宽得几乎没有用处。如果把它看作输入空间中的一条直线，重抽样得到的零空间与这里报告的方向之间的夹角，中位数为 21 度；在 15% 的重抽样中，夹角超过 45 度。"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid ""
+"The direct-inversion solution itself holds up much better. Its 95% intervals are 5.24 to 5.74 for "
+"acetic acid, 4.97 to 6.26 for hydrogen sulfide, and 1.30 to 1.49 for lactic acid, each narrow next"
+" to the spread of the calibration cheeses, which run from 4.48 to 6.46 in acetic acid and from "
+"3.00 to 10.20 in hydrogen sulfide. The reason for the difference is worth seeing: the solution "
+"depends mostly on :math:`q_1`, which is estimated well, while the null-space direction depends on "
+"the ratio of :math:`q_1` to :math:`q_2`."
+msgstr ""
+"直接反演解本身则稳定得多。它的 95% 区间，乙酸为 5.24 到 5.74，硫化氢为 4.97 到 6.26，乳酸为 1.30 到 1.49；与校准用奶酪的散布范围（乙酸从 4.48 到 "
+"6.46，硫化氢从 3.00 到 10.20）相比，每个区间都很窄。造成这种差别的原因值得了解：该解主要取决于估计得很好的 :math:`q_1`\\ ，而零空间的方向取决于 "
+":math:`q_1` 与 :math:`q_2` 之比。"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid ""
+"Drawing every one of those refits says the same thing without any percentiles. Each is a line, so "
+"plotting all 2000 of them faintly enough to overlap turns the spread into a density."
+msgstr "把所有这些重新拟合的结果画出来，不用任何百分位数也能说明同样的情况。每一次都对应一条直线，因此把全部 2000 条直线画得足够淡，使它们可以重叠，散布就表现为疏密程度。"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid "A fan of bootstrap null-space lines, and a histogram of their angles"
+msgstr "自助法得到的零空间直线构成的扇形，以及它们的角度的直方图"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid ""
+"Left: one faint line for each of 2000 refits, each the null space that refit would have returned. "
+"The fan pinches near the direct-inversion solution and spreads from there. Right: the same spread "
+"measured as an angle from the direction the full calibration set gives, compared without sign "
+"since a direction and its negative describe the same line. The shaded band holds the 15% of refits"
+" that land more than 45 degrees away."
+msgstr ""
+"左：2000 "
+"次重新拟合中的每一次用一条淡线表示，即该次拟合会给出的零空间。扇形在直接反演解附近收窄，并由此向外展开。右：同样的散布，以相对于完整校准数据集所给方向的角度来度量；比较时不考虑符号，因为一个方向与它的反方向描述的是同一条直线。阴影带包含"
+" 15% 的重新拟合，其角度超过 45 度。"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid ""
+"That pinch is the point-and-direction asymmetry in one picture. The refits nearly agree on where "
+"the solution sits, and disagree widely on which way the line runs through it."
+msgstr "这种收窄用一幅图显示了点与方向之间的不对称。各次重新拟合对解的位置几乎一致，而对直线以什么方向穿过该解则差别很大。"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid ""
+"The geometry itself is not in question: for a given model the null space is exactly what the "
+"algebra says it is. What these 26 cheeses settle is a different matter, and they settle it "
+"unevenly. Where the design sits, they support; which way the line runs through it, they do not. "
+"That sets the terms on which the method is used rather than ruling it out. Design at the direct-"
+"inversion solution and the ground is firm. Walk a long way along the null space and it is worth "
+"refitting the model first, because the direction being walked is the part the data pin down least."
+msgstr ""
+"几何结构本身没有疑问：对于给定的模型，零空间正是代数推导所说的那样。这 26 "
+"块奶酪能够确定什么，则是另一回事，而且它们对不同内容的支持程度并不相同。设计方案位于哪里，它们能够支持；直线以什么方向穿过它，它们不能支持。这并不排除使用该方法，而是决定了使用该方法的条件。在直接反演解处进行设计，结果有可靠的依据。如果要沿零空间移动很远，则值得先重新拟合模型，因为移动所沿的方向，正是数据最不能确定的部分。"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid "The same space, reached a different way: O-PLS"
+msgstr "用另一种方式得到同一个空间：O-PLS"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid ""
+"Orthogonal projections to latent structures (O-PLS) was developed in a separate line of work, for "
+"a different reason: to make a model easier to interpret. What it does is quickest to see by "
+"starting from the PLS model already fitted here, and taking one step at a time."
+msgstr ""
+"正交潜结构投影（O-PLS，\\ *orthogonal projections to latent structures*\\ "
+"）是在另一条研究路线中、出于不同的原因发展起来的：为了使模型更容易解释。要了解它的作用，最快的办法是从这里已经拟合的 PLS 模型出发，一步一步地进行。"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid ""
+"Start with a single PLS component, which carries two vectors rather than one. The weight "
+":math:`\\mathbf{w}_1` is the direction we choose to look along, picked so that the score it "
+"produces lines up with the response. The loading :math:`\\mathbf{p}_1` is what we find afterwards:"
+" regress the inputs back onto that score, and the loading records how strongly each input moved "
+"with it. The weight is an instruction, the loading is a measurement."
+msgstr ""
+"从单个 PLS 成分开始，它带有两个向量，而不是一个。权重 :math:`\\mathbf{w}_1` 是我们选定的观察方向，选择时要使它产生的得分与响应相一致。载荷 "
+":math:`\\mathbf{p}_1` 是之后求出的：把各输入再对该得分作回归，载荷就记录了每个输入随得分变动的程度。权重是一种指令，载荷是一种测量结果。"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid ""
+"For the first component of the cheese model those two vectors are close, but they are not the "
+"same."
+msgstr "对于奶酪模型的第一个成分，这两个向量很接近，但并不相同。"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid ""
+"The two vectors of the first PLS component, their difference, and what that difference becomes. "
+"Entries are in the mean-centred, unit-variance units the model works in."
+msgstr "第一个 PLS 成分的两个向量、它们之差，以及由这个差得到的向量。各元素采用模型所用的均值中心化、单位方差的单位。"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid "Vector"
+msgstr "向量"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid "Angle to :math:`\\mathbf{w}_1`, in degrees"
+msgstr "与 :math:`\\mathbf{w}_1` 的夹角（度）"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid "Weight :math:`\\mathbf{w}_1`"
+msgstr "权重 :math:`\\mathbf{w}_1`"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid "Loading :math:`\\mathbf{p}_1`"
+msgstr "载荷 :math:`\\mathbf{p}_1`"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid "Difference :math:`\\mathbf{p}_1 - \\mathbf{w}_1`"
+msgstr "差 :math:`\\mathbf{p}_1 - \\mathbf{w}_1`"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid "That difference, scaled to unit length"
+msgstr "上述差值，缩放为单位长度"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid ""
+"Why should they differ at all? The weight was aimed at taste. But it was not aimed only at taste, "
+"and :ref:`the mathematical interpretation of PLS <LVM_PLS_mathematical_interpretation>` says why. "
+"Each component is chosen to maximise the *covariance* between the |X|-score and the |Y|-score, and"
+" covariance factors into three parts: the correlation between the two scores, the variation the "
+"score captures in |X|, and the variation it captures in |Y|. Maximising covariance is therefore "
+"not the same as maximising correlation. A direction that lines up slightly less well with taste, "
+"but which accounts for more of the spread among the cheeses, can give the larger covariance, so "
+"the weight settles somewhere between pointing at taste and pointing where the inputs vary most."
+msgstr ""
+"它们为什么会不同呢？权重是针对口味选定的。但它并不只针对口味，\\ :ref:`PLS 的数学解释 <LVM_PLS_mathematical_interpretation>`\\ "
+"一节说明了原因。选择每个成分时，是使 |X| 得分与 |Y| 得分之间的\\ **协方差**\\ 最大，而协方差可以分解为三部分：两个得分之间的相关性、得分在 |X| 中捕捉到的变异，以及得分在 "
+"|Y| "
+"中捕捉到的变异。因此，使协方差最大并不等同于使相关性最大。一个方向即使与口味的一致性稍差，但如果能解释奶酪之间更多的散布，就可能给出更大的协方差。所以，权重的方向介于指向口味的方向与输入变化最大的方向之间。"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid ""
+"The score that direction produces consequently carries along whatever else happens to vary in that"
+" same pattern across the cheeses. The loading is a plain regression of the inputs back onto that "
+"score, so it records all of it, the part related to taste and the part not. The difference between"
+" the loading and the weight is therefore the part of the variation that travelled with the score "
+"without being about taste."
+msgstr ""
+"因此，该方向产生的得分，也带上了在这些奶酪中恰好以同样模式变化的其他一切。载荷只是把各输入再对该得分作普通回归的结果，因此它把这一切都记录下来，既包括与口味有关的部分，也包括与口味无关的部分。所以，载荷与权重之差，就是随得分一同变化、但与口味无关的那部分变异。"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid ""
+"That difference is simpler to write down than it looks. For every PLS component the weight and its"
+" own loading satisfy :math:`\\mathbf{w}'_a \\mathbf{p}_a = 1`:"
+msgstr "写出这个差，比看上去要简单。对于每个 PLS 成分，权重与它自己的载荷都满足 :math:`\\mathbf{w}'_a \\mathbf{p}_a = 1`\\ ："
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid ""
+"where :math:`\\mathbf{X}_a` is the matrix deflated :math:`a-1` times, as in the :ref:`algorithm "
+"<LVM_PLS_calculation>`, so that :math:`\\mathbf{t}_a = \\mathbf{X}_a \\mathbf{w}_a`. Taking away "
+"from the loading the part of it that lies along the weight therefore leaves a plain subtraction, "
+"and what is left is exactly perpendicular to the weight:"
+msgstr ""
+"其中 :math:`\\mathbf{X}_a` 是经过 :math:`a-1` 次压缩（\\ *deflation*\\ ）的矩阵，与\\ :ref:`算法 "
+"<LVM_PLS_calculation>`\\ 中相同，因此 :math:`\\mathbf{t}_a = \\mathbf{X}_a \\mathbf{w}_a`\\ "
+"。这样，从载荷中去掉沿权重的部分，就成为简单的减法，而剩下的部分与权重严格垂直："
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid ""
+"That perpendicular difference gives the orthogonal weight: the direction |X| is projected onto to "
+"get the orthogonal score. It is simply the amount by which the first PLS loading misses the first "
+"PLS weight. For these cheeses the difference is :math:`(0.078, -0.057, 0.001)`, which scaled to "
+"unit length is :math:`(0.808, -0.590, 0.008)`. Nothing was searched for or optimised to get it: it"
+" is a subtraction between two vectors the PLS model had already produced."
+msgstr ""
+"这个垂直的差给出正交权重，即为了得到正交得分而把 |X| 投影到其上的方向。它就是第一个 PLS 载荷与第一个 PLS 权重之间的偏离。对于这些奶酪，差为 :math:`(0.078, "
+"-0.057, 0.001)`\\ ，缩放为单位长度后为 :math:`(0.808, -0.590, 0.008)`\\ 。得到它并不需要任何搜索或优化：它只是 PLS "
+"模型已经产生的两个向量相减的结果。"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid ""
+"O-PLS is what follows from taking that direction seriously. Instead of leaving the non-taste "
+"variation mixed into the first component, it removes that direction from |X| first, and computes "
+"the predictive component afterwards, on what is left."
+msgstr "进一步利用这个方向，就得到 O-PLS。它不把与口味无关的变异留在第一个成分中，而是先从 |X| 中去除这个方向，然后根据剩下的部分计算预测成分。"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid ""
+"The fitted model reports the two directions as ``opls.predictive_weights_`` and "
+"``opls.orthogonal_weights_``, the second carrying one column per orthogonal component asked for."
+msgstr ""
+"拟合模型把这两个方向报告为 ``opls.predictive_weights_`` 和 ``opls.orthogonal_weights_``\\ ，后者对所要求的每个正交成分各有一列。"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid ""
+"The predictive weight :math:`\\mathbf{w}_\\text{p} = (0.474, 0.657, 0.586)` has three positive "
+"entries of similar size, which restates the raw-data picture: the three inputs rise together, and "
+"each rises with taste. The orthogonal weight :math:`\\mathbf{w}_\\text{o} = (0.808, -0.590, "
+"0.008)` is the direction |X| is projected onto to get the orthogonal score :math:`t_\\text{o}`: "
+"that score is high for a cheese with high acetic acid and low hydrogen sulfide. It is not the "
+"direction the inputs move in when :math:`t_\\text{o}` changes. That direction is the orthogonal "
+"loading, :math:`\\mathbf{p}_\\text{o} = (1.044, -0.263, 0.232)`: raise acetic acid, lower hydrogen"
+" sulfide a little, raise lactic acid a little. It is :math:`\\mathbf{p}_\\text{o}`, not "
+":math:`\\mathbf{w}_\\text{o}`, that leaves the predicted taste unchanged and matches the trade-off"
+" in the :ref:`table of null-space steps <LVM-PLS-null-space-steps-table>`, arrived at here without"
+" inverting anything. A step along :math:`\\mathbf{w}_\\text{o}` changes the predicted taste, by "
+":math:`q_2 = -0.262` per unit step in the scaled units."
+msgstr ""
+"预测权重 :math:`\\mathbf{w}_\\text{p} = (0.474, 0.657, 0.586)` "
+"有三个大小相近的正元素，这再次表达了原始数据的情形：三个输入一同上升，并且每一个都随口味一同上升。正交权重 :math:`\\mathbf{w}_\\text{o} = (0.808, "
+"-0.590, 0.008)` 是为了得到正交得分 :math:`t_\\text{o}` 而把 |X| 投影到其上的方向：乙酸高而硫化氢低的奶酪，这个得分较高。它并不是 "
+":math:`t_\\text{o}` 变化时各输入移动的方向。后者是正交载荷 :math:`\\mathbf{p}_\\text{o} = (1.044, -0.263, 0.232)`\\ "
+"：提高乙酸，略微降低硫化氢，略微提高乳酸。使口味预测值保持不变，并且与\\ :ref:`零空间各步的表格 <LVM-PLS-null-space-steps-table>`\\ 中的权衡相符的，是"
+" :math:`\\mathbf{p}_\\text{o}`\\ ，而不是 :math:`\\mathbf{w}_\\text{o}`\\ ；这里没有进行任何反演就得到了它。沿 "
+":math:`\\mathbf{w}_\\text{o}` 移动一步会改变口味的预测值，在缩放后的单位中，每单位步长的改变量为 :math:`q_2 = -0.262`\\ 。"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid ""
+"The two methods are less different than they appear. The columns of ``pls.x_weights_`` *are* the "
+"two O-PLS weights, in the same order and to the same digits, and both models return regression "
+"coefficients that agree to floating-point round-off, so they predict a new cheese identically. "
+"What differs is the order the directions are peeled off |X|: PLS removes the predictive component "
+"first, O-PLS the orthogonal one, computing the predictive score on what is left. That score "
+"therefore absorbs all of the taste information."
+msgstr ""
+"这两种方法的差别比看上去要小。\\ ``pls.x_weights_`` 的各列\\ **就是**\\ 两个 O-PLS "
+"权重，次序相同，各位数字也相同；两个模型给出的回归系数在浮点舍入误差范围内一致，因此它们对新奶酪的预测完全相同。不同的是从 |X| 中依次取出各方向的次序：PLS 先去除预测成分，O-PLS "
+"先去除正交成分，再根据剩下的部分计算预测得分。因此，该得分吸收了全部的口味信息。"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid "The consequence shows up in the scores, not the weights."
+msgstr "其结果体现在得分上，而不是权重上。"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid ""
+"How each score correlates with taste. The two predictive scores are close, correlating with each "
+"other at 0.978, but only O-PLS drives the second correlation to zero."
+msgstr "每个得分与口味的相关性。两个预测得分很接近，彼此的相关系数为 0.978，但只有 O-PLS 使第二个相关系数变为零。"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid "Score"
+msgstr "得分"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid "Correlation with taste"
+msgstr "与口味的相关性"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid "PLS, first component"
+msgstr "PLS，第一个成分"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid "PLS, second component"
+msgstr "PLS，第二个成分"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid "O-PLS, predictive"
+msgstr "O-PLS，预测成分"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid "O-PLS, orthogonal"
+msgstr "O-PLS，正交成分"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid ""
+"Both models explain the same amount of taste; they differ in how many components it takes. PLS "
+"reaches an :math:`R^2` of 0.672 with two: the first component gets to 0.642, and the second "
+"supplies the remaining 0.030, which is why it still correlates with taste rather than sitting at "
+"zero. The O-PLS predictive score reaches the same 0.672 on its own in one component, since "
+":math:`0.820^2 = 0.672`. Nothing has been created or lost, the same explained variance is packaged"
+" into one O-PLS component instead of two."
+msgstr ""
+"两个模型解释的口味变异一样多，区别在于所需的成分个数。PLS 用两个成分达到 0.672 的 :math:`R^2`\\ ：第一个成分达到 0.642，第二个成分提供其余的 "
+"0.030，所以第二个成分仍与口味相关，而不是为零。O-PLS 的预测得分只用一个成分就达到同样的 0.672，因为 :math:`0.820^2 = 0.672`\\ "
+"。没有增加什么，也没有失去什么，只是同样的解释方差集中在一个 O-PLS 成分中，而不是分布在两个成分中。"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid ""
+"What O-PLS ends up with is a single |X| matrix split three ways, the pieces adding back up to |X|."
+" There is one |X| here, not two blocks of data side by side:"
+msgstr "O-PLS 最终把单个 |X| 矩阵分为三部分，各部分相加又得到 |X|\\ 。这里只有一个 |X|\\ ，而不是并排的两个数据块："
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid ""
+"Here :math:`\\mathbf{T}_\\text{o}` and :math:`\\mathbf{P}_\\text{o}` carry one column per "
+"orthogonal component, and :math:`\\mathbf{E}` and :math:`\\mathbf{f}` hold what no component "
+"explains. What the split does not show is the order the pieces are found in. The orthogonal score "
+"comes first, from |X| itself, then the predictive score from what is left, which is what lets it "
+"absorb all of the taste information:"
+msgstr ""
+"这里 :math:`\\mathbf{T}_\\text{o}` 和 :math:`\\mathbf{P}_\\text{o}` 对每个正交成分各有一列，\\ "
+":math:`\\mathbf{E}` 和 :math:`\\mathbf{f}` 包含没有被任何成分解释的内容。这种分解没有显示的，是求出各部分的次序。首先由 |X| "
+"本身求出正交得分，然后由剩下的部分求出预测得分，正因为如此，预测得分才能吸收全部的口味信息："
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid "Substituting this cheese model's coefficients, with |X| centred and scaled:"
+msgstr "代入这个奶酪模型的系数，其中 |X| 经过中心化和缩放："
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid ""
+"In the scaled units the model works in, the predictive piece carries 68.7% of the sum of squares "
+"in |X|, the orthogonal piece 18.3%, and the residual 13.0%. Those percentages describe |X| alone. "
+"The first is not the share of the input variation that is about taste: most of it is the joint "
+"spread of three correlated measurements, which would be there whether or not taste had been "
+"recorded. How much of taste the model accounts for is the separate :math:`R^2` of 0.672."
+msgstr ""
+"在模型所用的缩放后的单位中，预测部分占 |X| 的平方和的 68.7%，正交部分占 18.3%，残差占 13.0%。这些百分比只描述 |X|\\ "
+"。第一个百分比并不是输入变异中与口味有关的比例：其中大部分是三个相关测量值的共同散布，无论是否记录了口味，它都会存在。模型解释了口味的多少变异，由单独的 :math:`R^2` 给出，其值为 "
+"0.672。"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid ""
+"The predictive loading closes the loop. In the PLS model the first weight and its loading sat 5.49"
+" degrees apart, and that gap was the starting point. The O-PLS pair, :math:`\\mathbf{w}_\\text{p} "
+"= (0.474, 0.657, 0.586)` and :math:`\\mathbf{p}_\\text{p} = (0.472, 0.654, 0.591)`, sit 0.31 "
+"degrees apart: with the orthogonal variation already out of |X|, there is almost nothing left for "
+"the loading to drift towards. That is the interpretability O-PLS was built to deliver."
+msgstr ""
+"最后来看预测载荷，这又回到了出发点。在 PLS 模型中，第一个权重与它的载荷相差 5.49 度，这一差距就是我们的出发点。O-PLS 的这一对向量 "
+":math:`\\mathbf{w}_\\text{p} = (0.474, 0.657, 0.586)` 和 :math:`\\mathbf{p}_\\text{p} = (0.472, "
+"0.654, 0.591)` 相差 0.31 度：由于已经从 |X| 中去除了正交变异，几乎没有剩下什么能使载荷发生偏离。这就是建立 O-PLS 时所追求的可解释性。"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid ""
+"The zero in the table is exact rather than merely small, and it holds by algebra rather than by "
+"fitting. The predictive weight is read straight off the response, :math:`\\mathbf{w}_\\text{p} = "
+"\\mathbf{X}' \\mathbf{y}` scaled to unit length, so each entry is proportional to the covariance "
+"between one input and taste (Trygg and Wold, 2002); that direction is settled first and never "
+"revised. The subtraction that produced :math:`\\mathbf{w}_\\text{o}` already makes it "
+"perpendicular to :math:`\\mathbf{w}_\\text{p}`, and the zero correlation then follows in one line:"
+msgstr ""
+"表中的零是精确的零，而不只是很小的数，并且它由代数关系保证，而不是由拟合得到。预测权重直接由响应得出，即把 :math:`\\mathbf{w}_\\text{p} = \\mathbf{X}' "
+"\\mathbf{y}` 缩放为单位长度，因此每个元素与一个输入和口味之间的协方差成正比（Trygg and Wold, 2002）；这个方向首先确定，之后不再修改。得到 "
+":math:`\\mathbf{w}_\\text{o}` 的减法已经使它与 :math:`\\mathbf{w}_\\text{p}` 垂直，由此用一行公式就能得出相关性为零："
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid ""
+"Perpendicular in the space of the inputs therefore means uncorrelated with the response in the "
+"space of the observations. The argument survives the removal step: what is taken out of |X| "
+"changes :math:`\\mathbf{X}'\\mathbf{y}` by :math:`\\mathbf{p}_\\text{o}(\\mathbf{t}'_\\text{o} "
+"\\mathbf{y})`, which the line above makes zero, so the same reasoning applies at every further "
+"orthogonal component."
+msgstr ""
+"因此，在输入空间中垂直，就意味着在观测空间中与响应不相关。在去除步骤之后，这一论证仍然成立：从 |X| 中去掉的部分，使 :math:`\\mathbf{X}'\\mathbf{y}` 改变 "
+":math:`\\mathbf{p}_\\text{o}(\\mathbf{t}'_\\text{o} \\mathbf{y})`\\ "
+"，而由上面那一行可知它为零，因此同样的推理适用于后面的每一个正交成分。"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid ""
+"That difference between the two models is visible in the :math:`y`-loadings. PLS spread the "
+"response across both components, :math:`\\mathbf{q} = (0.546, -0.262)`, so predicting taste needed"
+" both scores. O-PLS puts all of it on the first and none on the second, :math:`\\hat{y} = 0.571\\,"
+" t_\\text{p}`, so the gradient of the prediction points exactly along the predictive axis. "
+"Plotting the same cheeses in each set of coordinates shows what that does to the geometry."
+msgstr ""
+"两个模型之间的这一区别，可以在 :math:`y` 载荷中看到。PLS 把响应分布在两个成分上，\\ :math:`\\mathbf{q} = (0.546, -0.262)`\\ "
+"，因此预测口味需要两个得分。O-PLS 把响应全部放在第一个成分上，第二个成分上没有，即 :math:`\\hat{y} = 0.571\\, t_\\text{p}`\\ "
+"，因此预测值的梯度恰好沿预测轴的方向。把同样的奶酪分别画在两种坐标中，就可以看出这对几何结构有什么影响。"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid "The same set of solutions drawn in PLS score coordinates and in O-PLS score coordinates"
+msgstr "同一组解，分别画在 PLS 得分坐标和 O-PLS 得分坐标中"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid ""
+"The same 26 cheeses and the same set of designs reaching a taste of 20.9, drawn in each model's "
+"coordinates. Left: PLS spreads the response over both components, the gradient :math:`\\mathbf{q}`"
+" points diagonally, and the solutions form a diagonal line, so inversion solves one equation in "
+"two unknowns. Right: O-PLS puts the whole response on the predictive component, so the gradient "
+"points along that axis and the same solutions become a line at a fixed predictive score. Only the "
+"axes have moved; the set of designs described is identical."
+msgstr ""
+"同样的 26 块奶酪，以及达到 20.9 口味的同一组设计方案，分别画在两个模型各自的坐标中。左：PLS 把响应分布在两个成分上，梯度 :math:`\\mathbf{q}` "
+"指向对角方向，各个解构成一条斜线，因此反演要求解含两个未知数的一个方程。右：O-PLS "
+"把全部响应放在预测成分上，因此梯度沿该轴的方向，同样的解成为预测得分固定的一条直线。改变的只是坐标轴；所描述的这组设计方案完全相同。"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid ""
+"Fixing the taste in O-PLS coordinates therefore leaves one equation with one unknown, since the "
+"orthogonal score does not appear in it, and the predictive score follows by division:"
+msgstr "因此，在 O-PLS 坐标中固定口味，得到的是含一个未知数的一个方程，因为正交得分不出现在其中，而预测得分由除法得到："
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid ""
+"The orthogonal score is left free, to be chosen on any grounds we like. The subspace holding the "
+"orthogonal components is called the *orthogonal space*, and by construction, moving along it "
+"changes |X| but not the predicted |Y|. That is the same property that defines the null space of "
+"the inverted PLS model. García-Carrión and co-authors (2025) proved that, for a single response, "
+"the two subspaces are the same linear space: both are exactly the set of score directions the "
+"model maps to no change in the response."
+msgstr ""
+"正交得分仍是自由的，可以按照我们希望的任何理由来选择。包含正交成分的子空间称为\\ **正交空间**\\ ；按照构造，沿正交空间移动会改变 |X|\\ ，但不会改变 |Y| 的预测值。这与定义反演"
+" PLS 模型的零空间的性质相同。García-Carrión 及其合著者（2025）证明，对于单个响应，这两个子空间是同一个线性空间：两者恰好都是在模型中不引起响应变化的所有得分方向的集合。"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid ""
+"The O-PLS design, (Acetic 5.46, H2S 5.62, Lactic 1.39), differs from the PLS direct-inversion "
+"design, but lies on the same line and gives the same predicted taste. The two methods simply "
+"report different representative points on it: PLS the point of smallest score norm, O-PLS the "
+"point whose orthogonal score is zero. Written as unit vectors in the inputs both bases come out as"
+" :math:`(0.948,\\ -0.238,\\ 0.211)`, with a cosine of 1.0 between them. That vector is the "
+"orthogonal loading :math:`\\mathbf{p}_\\text{o}` scaled to unit length. This is what the green "
+"circles in the :ref:`score plot <LVM-PLS-null-space-figure>` show: the orthogonal space projected "
+"into the PLS score plot, lying on the orange null-space line."
+msgstr ""
+"O-PLS 的设计方案（乙酸 5.46，H2S 5.62，乳酸 1.39）不同于 PLS "
+"直接反演的设计方案，但位于同一条直线上，并给出相同的口味预测值。两种方法只是给出了直线上不同的代表点：PLS 给出得分范数最小的点，O-PLS "
+"给出正交得分为零的点。写成输入空间中的单位向量，两个基都是 :math:`(0.948,\\ -0.238,\\ 0.211)`\\ ，它们之间的余弦为 "
+"1.0。这个向量就是缩放为单位长度的正交载荷 :math:`\\mathbf{p}_\\text{o}`\\ 。\\ :ref:`得分图 <LVM-PLS-null-space-"
+"figure>`\\ 中的绿色圆圈显示的就是这一点：把正交空间投影到 PLS 得分图中，它位于橙色的零空间直线上。"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid ""
+"What neither method settles is which point on that line to build. Every design on it predicts the "
+"same taste, and the model has nothing further to say about them. Choosing between them means "
+"asking a different question: how far each one sits from the cheeses the model was built on."
+msgstr ""
+"两种方法都没有解决的问题是，应当采用这条直线上的哪一个点。直线上的每个设计方案都预测相同的口味，关于它们，模型不能提供更多信息。要在它们之间作出选择，就要提出另一个问题：每个设计方案与建立模型所用的奶酪相距多远。"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid "Reading the result: how far is the design from the data?"
+msgstr "解读结果：设计方案离数据有多远？"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid ""
+"Inversion always returns a set of inputs, whatever taste we ask for, so we need a way to judge "
+"whether those inputs are reasonable. Hotelling's :math:`T^2` answers this: it measures how far a "
+"point sits from the centre of the calibration data, in the same units as the :ref:`score "
+"diagnostics <LVM-Hotellings-T2>` used elsewhere. Let's take a look with all four held-out cheeses,"
+" repeating for each of them what we did for cheese 2."
+msgstr ""
+"无论要求什么口味，反演总会给出一组输入，因此我们需要一种方法来判断这些输入是否合理。Hotelling :math:`T^2` "
+"回答了这个问题：它度量一个点离校准数据的中心有多远，所用的单位与其他地方使用的\\ :ref:`得分诊断量 <LVM-Hotellings-T2>`\\ "
+"相同。下面来看留出的全部四块奶酪，对每一块重复前面对奶酪 2 所作的计算。"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid ""
+"Two different :math:`T^2` values appear once we do that, and they are worth keeping apart. Each "
+"held-out cheese was really made and really measured, so its three measurements can be projected "
+"onto the model to give scores, and a :math:`T^2` from those scores. Call that the :math:`T^2` of "
+"the cheese: it says how unusual that cheese is compared with the 26 cheeses the model was "
+"calibrated on. Inverting toward the same target taste produces a different set of three inputs, "
+"the recipe the model proposes, which has its own scores and its own :math:`T^2`. Call that the "
+":math:`T^2` of the design: it says how far the proposed recipe sits from the centre of the "
+"calibration data. The two are computed from different points in the input space, so there is no "
+"reason for them to agree, and the table below shows that they often do not."
+msgstr ""
+"这样做之后，会出现两个不同的 :math:`T^2` 值，值得把它们区分开。每块留出的奶酪都是实际制作、实际测量的，因此可以把它的三个测量值投影到模型上，得到得分，再由这些得分得到 "
+":math:`T^2`\\ 。把它称为奶酪的 :math:`T^2`\\ ：它表明与校准模型所用的 26 "
+"块奶酪相比，这块奶酪有多么不寻常。针对同一个目标口味进行反演，会得到另外一组三个输入，即模型提出的配方，它有自己的得分和自己的 :math:`T^2`\\ 。把它称为设计方案的 "
+":math:`T^2`\\ ：它表明所提出的配方离校准数据的中心有多远。两者由输入空间中不同的点计算得到，因此没有理由要求它们一致；下表显示，它们常常并不一致。"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid ""
+"A third quantity compares those two points with each other. It is the :ref:`input-space deviation "
+"<LVM-PLS-input-space-deviation>` defined earlier: centre and scale the three measurements, then "
+"sum the squared differences between the measured cheese and the proposed recipe. Note that it is "
+"not a comparison of the two :math:`T^2` values. The two :math:`T^2` values are distances in the "
+"score space, each measured from the centre of the calibration data; the input-space deviation is a"
+" distance in the input space, measured between the two recipes themselves."
+msgstr ""
+"第三个量把这两个点相互比较。它就是前面定义的\\ :ref:`输入空间偏离量 <LVM-PLS-input-space-deviation>`\\ "
+"：对三个测量值进行中心化和缩放，然后求测量的奶酪与所提出的配方之间的差值的平方和。请注意，它并不是两个 :math:`T^2` 值的比较。两个 :math:`T^2` "
+"值是得分空间中的距离，都是从校准数据的中心量起；输入空间偏离量是输入空间中的距离，在两个配方之间度量。"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid ""
+"The four held-out cheeses. Each row compares the recipe the inversion proposes for that cheese's "
+"taste against the cheese as it was actually measured. The two :math:`T^2` columns are distances "
+"from the centre of the calibration data, one for each of those two points; the last column is the "
+"distance between the two points. The 99% limit on :math:`T^2` is 12.14."
+msgstr ""
+"留出的四块奶酪。每一行把反演针对该奶酪的口味所提出的配方，与实际测量的奶酪进行比较。两个 :math:`T^2` 列是到校准数据中心的距离，两个点各有一列；最后一列是这两个点之间的距离。\\ "
+":math:`T^2` 的 99% 限值为 12.14。"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid ":math:`T^2` of the design"
+msgstr "设计方案的 :math:`T^2`"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid ":math:`T^2` of the measured cheese"
+msgstr "测量的奶酪的 :math:`T^2`"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid ""
+"Reading down the :math:`T^2` of the design, the moderate tastes near the middle of the calibration"
+" range give designs with small :math:`T^2`, while the more extreme tastes push the design further "
+"from the data: asking for a taste of 47.9 gives the largest value, 4.82. A large :math:`T^2` does "
+"not make a design wrong, but it flags that the model is extrapolating and that less data stand "
+"behind the predicted taste. All four are well inside the 99% limit of 12.14."
+msgstr ""
+"从上到下查看设计方案的 :math:`T^2`\\ ：接近校准范围中间的适中口味，所给出的设计方案的 :math:`T^2` 较小，而较为极端的口味则使设计方案离数据更远：要求口味为 47.9 "
+"时，得到最大的值 4.82。\\ :math:`T^2` 大并不说明设计方案是错误的，但它提示模型在进行外推，支持该口味预测值的数据较少。四个值都远低于 99% 限值 12.14。"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid ""
+"The input-space deviation compares each design with the cheese that actually had that taste. "
+"Cheese 2 is the closest match, at 0.66, which is the case we worked through. Cheese 1 is the "
+"furthest, at 4.50, or :math:`\\sqrt{4.50} = 2.1` standard deviations. The :math:`T^2` of the "
+"measured cheese explains part of that: cheese 1 has the largest :math:`T^2` of the four cheeses, "
+"4.08, so it is an unusual cheese to begin with, sitting well away from the centre of the "
+"calibration data while the design does not."
+msgstr ""
+"输入空间偏离量把每个设计方案与实际具有该口味的奶酪进行比较。奶酪 2 最接近，为 0.66，这就是我们前面详细讨论的例子。奶酪 1 相差最远，为 4.50，即 "
+":math:`\\sqrt{4.50} = 2.1` 个标准差。测量的奶酪的 :math:`T^2` 可以解释其中的一部分：奶酪 1 的 :math:`T^2` 是四块奶酪中最大的，为 "
+"4.08，因此它本来就是一块不寻常的奶酪，离校准数据的中心很远，而设计方案并非如此。"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid ""
+"A large input-space deviation is not a failure of the inversion. The model returns the solution of"
+" smallest score norm, whereas nature produced whichever inputs it produced, and the null space "
+"means both can carry the same predicted taste while sitting some distance apart. The input-space "
+"deviation measures how far apart the two recipes are, not how wrong either of them is."
+msgstr ""
+"输入空间偏离量大，并不意味着反演失败。模型给出的是得分范数最小的解，而实际的奶酪具有什么样的输入，则由自然过程决定；由于存在零空间，两者可以具有相同的口味预测值，却相距一定的距离。输入空间偏离量度量的是两个配方相距多远，而不是其中哪一个有多大的错误。"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid ""
+"For a single response, then, PLS model inversion and O-PLS model inversion lead to the same set of"
+" designs. They differ in how they reach it: PLS inversion solves an underdetermined system and "
+"returns the minimum-norm point, while O-PLS inversion is a single division once the orthogonal "
+"space has been separated during fitting."
+msgstr ""
+"因此，对于单个响应，PLS 模型反演和 O-PLS 模型反演得到同一组设计方案。两者的区别在于得到它的方式：PLS 反演求解一个欠定方程组，并给出最小范数的点；而在 O-PLS "
+"中，拟合时已经把正交空间分离出来，之后的反演只需一次除法。"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid "Turning the inversion around: a specification region"
+msgstr "反过来使用反演：规格区域"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid ""
+"Everything so far has aimed at a single target taste. In practice a product is rarely specified by"
+" one number: it is accepted over a range. Once we ask for a range instead of a point, the "
+"inversion answers a different and often more useful question. Rather than \"which inputs give a "
+"taste of 20.9?\", we ask \"which inputs give a taste we would accept?\" The set of inputs that "
+"answer it is called a :index:`multivariate specification region <single: multivariate "
+"specification region>`, and for incoming raw materials it is a statement of what we are prepared "
+"to buy."
+msgstr ""
+"到目前为止，所有的讨论都针对单个目标口味。实际上，产品很少由一个数值来规定，而是在一个范围内都可以接受。一旦我们要求的是一个范围而不是一个点，反演所回答的就是一个不同的、往往更有用的问题。我们不再问“哪些输入能给出"
+" 20.9 的口味？”，而是问“哪些输入能给出我们可以接受的口味？”。回答这个问题的输入的集合，称为\\ :index:`多变量规格区域 <single: multivariate "
+"specification region>`\\ ；对于进厂的原材料，它说明了我们愿意购买什么样的原材料。"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid ""
+"It is a region of *predicted* taste. The cheese model's prediction error, about 11 taste units in "
+":ref:`cross-validation <LVM-PLS-number-of-components>`, is as large as the 10-unit range of taste "
+"used below, so this example shows the geometry of such a region. A region used to accept lots "
+"needs a more precise model."
+msgstr ""
+"这是口味\\ **预测值**\\ 的区域。奶酪模型的预测误差，在\\ :ref:`交叉验证 <LVM-PLS-number-of-components>`\\ 中约为 11 "
+"个口味单位，与下面所用的 10 个单位的口味范围一样大，因此这个例子只用来说明这种区域的几何特征。如果要用规格区域来验收原材料，就需要更精确的模型。"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid ""
+"Building it needs nothing new. Each acceptable taste has its own null space, and those null spaces"
+" are parallel, as the :ref:`score plot <LVM-PLS-null-space-figure>` shows. Sweeping the target "
+"across the acceptable range sweeps its null space across the score plot, and the swept lines fill "
+"out a region."
+msgstr ""
+"构造这个区域不需要任何新的方法。每个可以接受的口味都有自己的零空间，并且这些零空间相互平行，如\\ :ref:`得分图 <LVM-PLS-null-space-figure>`\\ "
+"所示。让目标值扫过可以接受的范围，它的零空间就扫过得分图，扫过的直线填满一个区域。"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid ""
+"Two boundaries close the region off. The acceptable range of taste bounds it in one direction. In "
+"the other direction, along each null space, the region would run on without limit, so we bound it "
+"by the Hotelling's :math:`T^2` limit for a new observation, since a candidate is not one of the "
+"cheeses the model was fitted to (:ref:`which observations a limit judges <LVM-"
+"Hotellings-T2-judged-rows>`). Solutions beyond it are extrapolations, as :ref:`the previous "
+"section <LVM-PLS-inversion-in-practice>` described. `Paris and co-workers (2021) "
+"<https://literature.learnche.org/item/181/establishing-multivariate-specification-regions-for-"
+"incoming-raw-materials-using-projection-to-latent-structure-models-comparison-between-direct-"
+"mapping-and-model-inversion>`_ do exactly this, constraining the region by the 95% :math:`T^2` "
+"limit so it stays inside the space the data support."
+msgstr ""
+"有两个边界使该区域封闭。在一个方向上，它由可以接受的口味范围限定。在另一个方向上，即沿每个零空间的方向，区域会无限延伸，因此我们用针对新观测的 Hotelling :math:`T^2` "
+"限值来限定它，因为候选方案不属于拟合模型所用的奶酪（见\\ :ref:`限值用于判断哪些观测 <LVM-Hotellings-T2-judged-rows>`\\ ）。如\\ :ref:`上一节 "
+"<LVM-PLS-inversion-in-practice>`\\ 所述，超出该限值的解属于外推。\\ `Paris 等人（2021） "
+"<https://literature.learnche.org/item/181/establishing-multivariate-specification-regions-for-"
+"incoming-raw-materials-using-projection-to-latent-structure-models-comparison-between-direct-"
+"mapping-and-model-inversion>`__ 正是这样做的，他们用 95% 的 :math:`T^2` 限值来约束该区域，使它保持在数据所支持的空间之内。"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid ""
+"When the target cannot be reached exactly, or the inputs have limits of their own, the choice of a"
+" point is usually written as a constrained optimization: minimize the distance to the target, "
+"subject to limits on :math:`T^2`, on the SPE and on the inputs (García-Muñoz and co-workers, `2006"
+" <https://doi.org/10.1021/ie060314g>`__ and `2008 <https://doi.org/10.1021/ie071437j>`__; Tomba, "
+"Barolo and García-Muñoz, `2012 <https://doi.org/10.1021/ie301214c>`__)."
+msgstr ""
+"当目标不能精确达到，或者输入本身也有限制时，点的选择通常表述为有约束的优化问题：在 :math:`T^2`\\ 、SPE 和各输入的限制之下，使与目标的距离最小（García-Muñoz "
+"及其合著者，\\ `2006 <https://doi.org/10.1021/ie060314g>`__ 和 `2008 "
+"<https://doi.org/10.1021/ie071437j>`__\\ ；Tomba、Barolo 和 García-Muñoz，\\ `2012 "
+"<https://doi.org/10.1021/ie301214c>`__\\ ）。"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid ""
+"The idea is as old as the method. Jaeckle and MacGregor called the result a *window of process "
+"operating conditions*: they moved along the null space over a range that kept the conditions "
+"within those seen in the past, then applied engineering judgement to pick a point in that window, "
+"such as the most economical or most energy-efficient one. Bounding by :math:`T^2` is a way of "
+"making \"within the range of past operating conditions\" a single, testable number."
+msgstr ""
+"这种想法与该方法本身一样早就有了。Jaeckle 和 MacGregor 把所得的结果称为\\ **过程操作条件的窗口**\\ "
+"：他们沿零空间在一定范围内移动，使操作条件保持在过去出现过的条件之内，然后运用工程判断，在该窗口中选取一个点，例如最经济的点或能源效率最高的点。用 :math:`T^2` "
+"来限定，就是把“在过去操作条件的范围之内”变成一个可以检验的数值。"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid "Suppose a taste between 20 and 30 is acceptable."
+msgstr "假设 20 到 30 之间的口味是可以接受的。"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid ""
+"A cheese whose inputs fall in this region is predicted to have an acceptable taste. A measured "
+"cheese does not lie exactly on the model plane, so to test one, project it onto the model: the "
+"taste predicted from its scores must be in the acceptable range, its :math:`T^2` below the limit, "
+"and its SPE below the SPE limit. Note that these minima and maxima are the box that encloses the "
+"region, not the region itself. The region is a slanted band in the three inputs, so a lot may sit "
+"inside every one of the three ranges while still lying outside the band."
+msgstr ""
+"如果一块奶酪的输入落在这个区域内，就预测它具有可以接受的口味。测量的奶酪并不恰好位于模型平面上，因此要检验一块奶酪，就要把它投影到模型上：由其得分预测的口味必须在可以接受的范围内，其 "
+":math:`T^2` 必须低于限值，其 SPE 也必须低于 SPE "
+"限值。请注意，这些最小值和最大值构成的是包围该区域的长方体，而不是该区域本身。在三个输入构成的空间中，该区域是一条倾斜的带，因此一批原材料可能在三个范围中的每一个之内，却仍然位于这条带之外。"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid "Both the region and the box it is reported as can be drawn."
+msgstr "可以把该区域以及用来报告它的长方体都画出来。"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid ""
+"The specification region in the score plot, and the same region inside the box of three ranges"
+msgstr "得分图中的规格区域，以及位于由三个范围构成的长方体内的同一区域"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid ""
+"Left: eleven acceptable tastes, each inverted at fifty points along its own null space, so the "
+"swept lines fill out the region. The 95% :math:`T^2` limit closes it off along the other "
+"direction. Right: the same region in the three inputs, with the box of three ranges drawn around "
+"it. The region is flat, because every point on it is rebuilt from two scores, while the box is a "
+"solid."
+msgstr ""
+"左：十一个可以接受的口味，每个都沿自己的零空间在五十个点上进行反演，因此扫过的直线填满该区域。95% 的 :math:`T^2` "
+"限值在另一个方向上使它封闭。右：三个输入构成的空间中的同一区域，周围画出了由三个范围构成的长方体。该区域是平的，因为其中每个点都由两个得分重建，而长方体是立体的。"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid ""
+"Five points are marked in both panels with the same shape and colour, so a location in the score "
+"plot can be followed to the recipe it stands for: the four corners of the region, where the outer "
+"null spaces meet the :math:`T^2` limit, and its centre, the direct-inversion solution for a taste "
+"of 25. Colour gives the target taste, and the triangle points down at the low end of that taste's "
+"null space and up at the high end. Each corner of the box carries the taste it is predicted to "
+"have, dark red where that taste is outside the window and blue where it is acceptable but the "
+"recipe lies beyond the :math:`T^2` limit."
+msgstr ""
+"有五个点在两个子图中用相同的形状和颜色标出，因此可以由得分图中的位置找到它所代表的配方：区域的四个角，即最外侧的零空间与 :math:`T^2` 限值相交之处，以及区域的中心，即口味为 25 "
+"时的直接反演解。颜色表示目标口味；三角形在该口味的零空间的低端尖端向下，在高端尖端向上。长方体的每个顶点都标有它的口味预测值：口味在窗口之外的为深红色；口味可以接受但配方超出 "
+":math:`T^2` 限值的为蓝色。"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid ""
+"The eight corners make the difference concrete. Every one of them satisfies all three ranges, "
+"since each coordinate is either the reported minimum or the reported maximum, and not one of them "
+"is an acceptable lot. They fail in two different ways. Six predict a taste outside the window, "
+"running from 11.9 at one corner to 37.9 at another; two of the six miss the window narrowly, at "
+"19.75 and 30.03, which the figure labels 20 and 30. The other two predict a taste that would be "
+"perfectly acceptable, 23.8 and 26.0, but they sit at :math:`T^2` values of 10.5 and 10.3 against a"
+" limit of 7.36. A recipe that far from the centre of the calibration data is an extrapolation, and"
+" the model carries no evidence about what it would really taste like."
+msgstr ""
+"八个顶点具体地说明了这一区别。它们每一个都满足全部三个范围，因为每个坐标不是所报告的最小值，就是所报告的最大值，但其中没有一个代表可以接受的原材料。它们不合格的原因分为两种。六个顶点的口味预测值在窗口之外，从一个顶点的"
+" 11.9 到另一个顶点的 37.9；六个中有两个只是略微超出窗口，为 19.75 和 30.03，图中分别标为 20 和 30。另外两个顶点的口味预测值 23.8 和 26.0 "
+"完全可以接受，但它们的 :math:`T^2` 值为 10.5 和 10.3，而限值为 7.36。离校准数据中心这么远的配方属于外推，关于它实际的口味如何，模型没有任何依据。"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid ""
+"Three ranges are the smallest box that contains the region, and a box that contains a flat, "
+"slanted set is mostly not that set. This is why a multivariate specification is stated as a region"
+" rather than as a table of limits per input: the limits are a summary of the region, and reading "
+"them as though they were the specification accepts lots the model would reject."
+msgstr ""
+"三个范围构成包含该区域的最小长方体，而包含一个平坦、倾斜的集合的长方体，其大部分并不属于该集合。因此，多变量规格用一个区域来表述，而不是用各输入的限值表来表述：这些限值是对该区域的概括，如果把它们当作规格本身，就会接受模型本来会拒绝的原材料。"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid ""
+"Inversion is not the only route to a specification region. The inputs can also be mapped directly "
+"into a region without inverting a model, an approach known as direct mapping. Paris and co-workers"
+" (2021) compare the two on simulated data and find neither is better in every case: model "
+"inversion accepted more of the genuinely good lots in their study, while direct mapping is simpler"
+" to compute and leaves more freedom in the shape of the region. Which suits a given problem "
+"depends on the relative cost of accepting a lot that turns out to be bad and rejecting one that "
+"would have been fine."
+msgstr ""
+"反演并不是得到规格区域的唯一途径。也可以把输入直接映射到一个区域，而不对模型进行反演，这种方法称为直接映射。Paris "
+"等人（2021）用模拟数据比较了这两种方法，发现没有哪一种在所有情况下都更好：在他们的研究中，模型反演接受了更多确实合格的原材料，而直接映射计算更简单，并且在区域形状方面有更大的自由度。哪种方法适合某个给定的问题，取决于两种代价的相对大小：接受了结果不合格的原材料，以及拒绝了本来合格的原材料。"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid "More than one response"
+msgstr "多个响应"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid ""
+"The equivalence above is for a single response. Model inversion itself is not limited to one "
+"output. Consider the `solvents data set <https://openmv.net/info/solvents>`_: 103 solvents "
+"described by seven physical properties, with two further properties we might want to target, the "
+"octanol-water partition coefficient (:math:`\\log P`) and the logarithm of an aqueous solubility. "
+"We invert the model to ask which physical properties give a solvent with a chosen :math:`\\log P` "
+"and solubility."
+msgstr ""
+"上述等价性针对的是单个响应。模型反演本身并不限于一个输出。考虑\\ `溶剂数据集 <https://openmv.net/info/solvents>`__\\ ：用七个物理性质描述 103 "
+"种溶剂，另外还有两个可能作为目标的性质，即辛醇-水分配系数（\\ :math:`\\log P`\\ ）和水溶解度的对数。我们对模型进行反演，以求出什么样的物理性质能使溶剂具有选定的 "
+":math:`\\log P` 和溶解度。"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid ""
+"Two things change with two responses. First, the target now pins down two score directions instead"
+" of one, so the null space has dimension :math:`A - \\text{rank}(\\mathbf{Q})`, where the columns "
+"of :math:`\\mathbf{Q}` hold the :math:`y`-loadings; that rank equals "
+":math:`\\text{rank}(\\mathbf{Y})` when the model has at least as many components as independent "
+"responses. Here that is :math:`3 - 2 = 1`: a line of solvent designs, all giving the same "
+":math:`\\log P` and solubility. With only two components the null space would collapse to a single"
+" point, because both score directions would be fixed by the two targets. Second, the O-PLS route "
+"does not carry over as one division. With one response O-PLS has a single predictive component, "
+"which is what made its inversion one division. With several responses O-PLS can have several "
+"predictive components, and one division no longer fixes them; with two responses we solve the "
+"inversion directly, as above. The proof that the null space and the orthogonal space coincide was "
+"given for the single-response case; extending it to several responses is noted as open work by "
+"García-Carrión et al. (2025)."
+msgstr ""
+"有两个响应时，有两点不同。第一，目标现在确定两个得分方向，而不是一个，因此零空间的维数为 :math:`A - \\text{rank}(\\mathbf{Q})`\\ ，其中 "
+":math:`\\mathbf{Q}` 的各列是 :math:`y` 载荷；当模型的成分个数不少于独立响应的个数时，这个秩等于 "
+":math:`\\text{rank}(\\mathbf{Y})`\\ 。这里为 :math:`3 - 2 = 1`\\ ：溶剂设计方案构成一条直线，其中所有方案都给出相同的 "
+":math:`\\log P` 和溶解度。如果只有两个成分，零空间就会收缩为一个点，因为两个得分方向都被两个目标固定了。第二，O-PLS 的做法不能照搬为一次除法。只有一个响应时，O-PLS "
+"只有一个预测成分，因此它的反演只需一次除法。有多个响应时，O-PLS "
+"可以有多个预测成分，一次除法不再能确定它们；对于两个响应，我们像上面那样直接求解反演问题。零空间与正交空间重合的证明，是针对单响应情形给出的；García-Carrión et al. "
+"(2025) 指出，把它推广到多个响应，仍是有待研究的工作。"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid "References"
+msgstr "参考文献"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid ""
+"C. M. Jaeckle and J. F. MacGregor, \"`Product design through multivariate statistical analysis of "
+"process data <https://literature.learnche.org/item/61/product-design-through-multivariate-"
+"statistical-analysis-of-process-data>`_\", *AIChE Journal*, **44** (1998): 1105-1118."
+msgstr ""
+"C\\. M. Jaeckle and J. F. MacGregor, \"`Product design through multivariate statistical analysis "
+"of process data <https://literature.learnche.org/item/61/product-design-through-multivariate-"
+"statistical-analysis-of-process-data>`__\", *AIChE Journal*, **44** (1998): 1105-1118."
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid ""
+"C. M. Jaeckle and J. F. MacGregor, \"`Industrial applications of product design through the "
+"inversion of latent variable models <https://literature.learnche.org/item/180/industrial-"
+"applications-of-product-design-through-the-inversion-of-latent-variable-models>`_\", *Chemometrics"
+" and Intelligent Laboratory Systems*, **50** (2000): 199-210."
+msgstr ""
+"C\\. M. Jaeckle and J. F. MacGregor, \"`Industrial applications of product design through the "
+"inversion of latent variable models <https://literature.learnche.org/item/180/industrial-"
+"applications-of-product-design-through-the-inversion-of-latent-variable-models>`__\", "
+"*Chemometrics and Intelligent Laboratory Systems*, **50** (2000): 199-210."
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid ""
+"J. Trygg and S. Wold, \"Orthogonal projections to latent structures (O-PLS)\", *Journal of "
+"Chemometrics*, 16 (2002): 119-128, `doi:10.1002/cem.695 <https://doi.org/10.1002/cem.695>`_."
+msgstr ""
+"J\\. Trygg and S. Wold, \"Orthogonal projections to latent structures (O-PLS)\", *Journal of "
+"Chemometrics*, 16 (2002): 119-128, `doi:10.1002/cem.695 <https://doi.org/10.1002/cem.695>`__."
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid ""
+"A. Paris, C. Duchesne, and É. Poulin, \"`Establishing multivariate specification regions for "
+"incoming raw materials using projection to latent structure models: comparison between direct "
+"mapping and model inversion <https://literature.learnche.org/item/181/establishing-multivariate-"
+"specification-regions-for-incoming-raw-materials-using-projection-to-latent-structure-models-"
+"comparison-between-direct-mapping-and-model-inversion>`_\", *Frontiers in Analytical Science*, "
+"**1** (2021): 729732."
+msgstr ""
+"A\\. Paris, C. Duchesne, and É. Poulin, \"`Establishing multivariate specification regions for "
+"incoming raw materials using projection to latent structure models: comparison between direct "
+"mapping and model inversion <https://literature.learnche.org/item/181/establishing-multivariate-"
+"specification-regions-for-incoming-raw-materials-using-projection-to-latent-structure-models-"
+"comparison-between-direct-mapping-and-model-inversion>`__\", *Frontiers in Analytical Science*, "
+"**1** (2021): 729732."
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-model-inversion-and-the-orthogonal-space.rst
+msgid ""
+"S. García-Carrión, F. Sartori, J. Borràs-Ferrís, P. Facco, M. Barolo, and A. Ferrer, \"On the "
+"equivalence between null space and orthogonal space in latent variable regression modeling\", "
+"*Journal of Chemometrics*, 39 (2025): e70057, `doi:10.1002/cem.70057 "
+"<https://doi.org/10.1002/cem.70057>`_."
+msgstr ""
+"S\\. García-Carrión, F. Sartori, J. Borràs-Ferrís, P. Facco, M. Barolo, and A. Ferrer, \"On the "
+"equivalence between null space and orthogonal space in latent variable regression modeling\", "
+"*Journal of Chemometrics*, 39 (2025): e70057, `doi:10.1002/cem.70057 "
+"<https://doi.org/10.1002/cem.70057>`__."
