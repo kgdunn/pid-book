@@ -62,7 +62,7 @@ async function swipe(page, places) {
   await touch("touchEnd", []);
 }
 /** Names, units and the columns of a data file, which are the same in every language. */
-const NAMES = /\b((Inv)?Temp(C)?\d+|FlowC\d|(Inv)?PressureC?\d|OC1|VapourPressure|LSL|USL|LCL|UCL|PCR|Cpk|pk|EWMA|CUSUM|Shewhart|TSS|RSS|RegSS|SPE|AB|AC|BC|cP|ppm|kPa|kg|min|log)\b/g;
+const NAMES = /\b((Inv)?Temp(C)?\d+|FlowC\d|(Inv)?PressureC?\d|OC1|VapourPressure|LSL|USL|LCL|UCL|PCR|Cpk|pk|EWMA|CUSUM|Shewhart|TSS|RSS|RegSS|SPE|PCA|PLS|AB|AC|BC|cP|ppm|kPa|kg|min|log)\b/g;
 const scrolled = (page) => page.evaluate(() => Math.round(scrollY));
 /** The model that a tool shows as a formula, and where each of its terms and names stands. */
 const tex = (tool) => tool.locator(".model").getAttribute("aria-label"), standing = (tool) => tool.locator(".model").evaluate((e) => [...e.querySelectorAll(".term, .term > *")].map((t) => { const { left, top, right } = t.getBoundingClientRect(), own = e.getBoundingClientRect(); return [left - own.left, right - own.left, top - own.top].map((v) => v.toFixed(1)); }).join());

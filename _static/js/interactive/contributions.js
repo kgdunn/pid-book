@@ -2,16 +2,16 @@
 // its loading. The reader picks a pastry and sees its terms, and changes one of its measurements: the point then moves in
 // the direction of that variable's loading, and no other. Data, model and numbers are those of the food texture example.
 
-import { arrows, glide, result, t, written } from "./parts.js";
+import { arrows, glide, pinned, result, t, written } from "./parts.js";
 import { autoplay } from "./play.js";
 import { clamp, drag, frame, redrawOn } from "./plot.js";
 import { autoscale, components, dot } from "./matrix.js";
 
 /** Oil, density, crispiness, fracture angle and hardness of 50 pastries. */
 export const FOOD = [[16.5,2955,10,23,97],[17.7,2660,14,9,139],[16.2,2870,12,17,143],[16.7,2920,10,31,95],[16.3,2975,11,26,143],[19.1,2790,13,16,189],[18.4,2750,13,17,114],[17.5,2770,10,26,63],[15.7,2955,11,23,123],[16.4,2945,11,24,132],[18,2830,12,15,121],[17.4,2835,12,18,172],[18.4,2860,14,11,170],[13.9,2965,12,19,169],[15.8,2930,9,26,65],[16.4,2770,15,16,183],[18.9,2650,14,20,114],[17.3,2890,12,17,142],[16.7,2695,13,13,111],[19.1,2755,14,10,140],[13.7,3000,10,27,177],[14.7,2980,10,20,133],[18.1,2780,13,14,150],[17.2,2705,8,27,113],[18.7,2825,13,20,166],[18.1,2875,12,15,150],[16.6,2945,10,25,100],[17.1,2920,10,25,123],[17.4,2845,13,19,129],[19.4,2645,12,18,68],[15.9,3080,10,23,106],[17.1,2825,10,28,131],[15.5,3125,7,33,92],[17.7,2780,13,22,141],[15.9,2900,12,21,192],[21.2,2570,14,13,105],[19.5,2635,13,22,101],[20.5,2725,14,16,145],[17,2865,11,22,100],[16.7,2975,10,26,105],[16.8,2980,10,24,144],[16.8,2870,12,20,123],[16.3,2920,11,22,136],[16.2,3100,8,27,140],[18.1,2910,12,21,120],[16.6,2865,11,25,120],[16.4,2995,12,20,165],[15.1,2925,10,29,118],[21.1,2700,13,16,116],[16.3,2845,10,26,75]];
-const { centre, scale, x: X } = autoscale(FOOD);
+const X = autoscale(FOOD).x;
 export const MODEL = components(X).slice(0, 2).map((c, a) => (Math.sign(c.vector[4]) === 1 || a === 0 ? c : { ...c, vector: c.vector.map((v) => -v) }));
-const P = MODEL.map((c) => c.vector), DIGITS = [1, 0, 1, 0, 0], UNITS = ["%", "", "", "°", ""], MOST = 3, LONGEST = 1.7;  // scaled units; the longest bar
+const P = MODEL.map((c) => c.vector), MOST = 3, LONGEST = 1.7;  // scaled units; the longest bar
 /** The scores of an observation, and what each variable contributes to them. */
 export const scores = (x) => P.map((p) => dot(x, p));
 export const terms = (x, a) => x.map((v, k) => v * P[a][k]);
@@ -35,14 +35,14 @@ export default function (stage) {
         <p class="pid-tool__axis">${t("Score t₁")} [61%]</p></div>
       <div class="pid-tool__side">
         <div class="pid-tool__buttons titled flat"><span>${t("Contributions to")}</span><div><button type="button" class="choice" data-score="0">t₁</button><button type="button" class="choice second" data-score="1">t₂</button></div></div>
-        ${names.map((n, k) => `<label class="pid-tool__slider term" data-term="${k}"><span>${n} <b class="raw"></b></span><output></output>
+        ${names.map((n, k) => `<label class="pid-tool__slider term" data-term="${k}"><span>${n}</span><output></output>
           <span class="track"><i></i></span><input type="range" id="term-${k}" min="${-MOST}" max="${MOST}" step="0.01" value="0"><small></small></label>`).join("")}
         <hr class="pid-tool__rule">
         ${result("total", '<span class="total-name"></span>', '<span class="sum"></span>')}
         <button type="button" class="pid-tool__play"></button>
       </div>
     </div>
-    <p class="pid-tool__hint">${t("Tap any pastry. Drag the sliders to change its measurements, or drag the pastry itself.")}</p>`;
+    <p class="pid-tool__hint">${t("Tap any pastry. Drag a slider to change one of its scaled measurements, or drag the pastry itself.")}</p>`;
   const find = (s) => stage.querySelector(s), canvas = find("canvas"), rows = [...stage.querySelectorAll("[data-term]")], sliders = rows.map((r) => r.querySelector("input"));
   let chosen = 33, x = observation(33), which = 0, touched = null, plot, halt = () => {};
   const changed = () => x.some((v, k) => Math.abs(v - X[chosen - 1][k]) > 0.006);
@@ -75,11 +75,10 @@ export default function (stage) {
 
     const own5 = terms(x, which), shown = adding(own5), total = shown.reduce((s, v) => s + v, 0);
     rows.forEach((row, k) => {
-      const raw = centre[k] + x[k] * scale[k], bar = row.querySelector("i");
+      const bar = row.querySelector("i");
       row.classList.toggle("second", which === 1);
-      row.querySelector(".raw").textContent = `${raw.toFixed(DIGITS[k])}${UNITS[k]}`;
       row.querySelector("output").textContent = written(shown[k], 2, true);
-      row.querySelector("small").textContent = `= ${written(P[which][k], 2)} × ${written(x[k], 2)}`;
+      row.querySelector("small").innerHTML = `= ${pinned(P[which][k])} × ${pinned(x[k])}`;
       bar.style.left = `${50 + 50 * clamp(Math.min(own5[k], 0) / LONGEST, -1, 0)}%`;
       bar.style.width = `${50 * clamp(Math.abs(own5[k]) / LONGEST, 0.006, 1)}%`;
       sliders[k].value = x[k];
@@ -87,7 +86,7 @@ export default function (stage) {
     find(".total-name").textContent = t("Score {0}, their sum", ["t₁", "t₂"][which]);
     find("output.total").textContent = written(total, 2);
     find("output.total").style.color = own;
-    find(".sum").textContent = shown.map((v, k) => (k ? (v < 0 ? " − " : " + ") + Math.abs(v).toFixed(2) : written(v, 2))).join("");
+    find(".sum").textContent = shown.map((v) => `${v < 0 ? "−" : "+"}${Math.abs(v).toFixed(2)}`).join(" ");
     for (const b of stage.querySelectorAll("[data-pick]")) b.setAttribute("aria-pressed", Number(b.dataset.pick) === chosen && !changed());
     for (const b of stage.querySelectorAll("[data-score]")) b.setAttribute("aria-pressed", Number(b.dataset.score) === which);
     find(".back").disabled = !changed();

@@ -3,7 +3,7 @@
 // largest covariance: the product of the two, which gives up a little of each. Below, the curves of the three appear as
 // the reader turns the line.
 
-import { arrows, clampAngle, measure, meter, t, written } from "./parts.js";
+import { arrows, clampAngle, measure, meter, pinned, t, written } from "./parts.js";
 import { autoplay } from "./play.js";
 import { clamp, drag, frame, redrawOn } from "./plot.js";
 import { autoscale, dot, size, spread } from "./matrix.js";
@@ -25,7 +25,7 @@ const MOST = CURVES.map((c) => Math.max(...c)), LONG = 2.75, KEYS = ["accent", "
 
 export default function (stage) {
   const choice = (i, name) => `<button type="button" class="choice" data-peak="${i}"${i ? ` style="--accent: var(--${KEYS[i]})"` : ""}>${name}</button>`;
-  stage.innerHTML = `<div class="pid-tool__buttons">${choice(0, t("PCA: most spread"))}${choice(2, t("PLS: most covariance"))}${choice(1, t("Least squares: most correlation"))}</div>
+  stage.innerHTML = `<div class="pid-tool__buttons">${choice(0, "PCA")}${choice(2, "PLS")}${choice(1, t("Least squares"))}</div>
     <div class="pid-tool__grid">
       <div class="pid-tool__plot"><p class="pid-tool__invite" aria-hidden="true">${t("Touch or click to take over")}</p>
         <canvas class="space" data-main tabindex="0" role="application" style="aspect-ratio: 1" aria-label="${t("Thirty observations of two x-variables, colored by y, with a line through the center. The arrow keys turn the line.")}"></canvas>
@@ -82,7 +82,7 @@ export default function (stage) {
     measure(stage, "accent", sd.toFixed(3), sd / MOST[0]);
     measure(stage, "third", written(r, 3), Math.abs(r) / MOST[1]);
     measure(stage, "fourth", written(Math.sign(r) * covariance, 2), covariance / MOST[2]);
-    find(".product").textContent = t("their product: {0} × {1}", sd.toFixed(3), written(r, 3));
+    find(".product").innerHTML = t("their product: {0} × {1}", sd.toFixed(3), pinned(r, 3));
     for (const b of stage.querySelectorAll("[data-peak]")) b.setAttribute("aria-pressed", Math.round(angle) === PEAKS[b.dataset.peak]);
   }
   /** Turn to an angle; all angles on the way count as seen. */

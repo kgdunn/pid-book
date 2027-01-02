@@ -11,6 +11,9 @@ export function written(v, digits = 2, plus = false) {
   return (sign > 0 && plus ? "+" : sign < 0 ? "−" : "") + text.replace("-", "");
 }
 
+/** A number for a line whose values change: its sign has a place of its own, so that nothing beside it moves. */
+export const pinned = (v, digits = 2) => { const text = written(v, digits); return `<span class="sign">${text.startsWith("−") ? "−" : ""}</span>${text.replace("−", "")}`; };
+
 /** A named number with its bar; `meaning` says what it is. Its colour is the CSS variable --<key>. */
 export const meter = (key, name, meaning = "") => `
   <div class="meter" data-meter="${key}" style="--own: var(--${key})"><b>${name}</b><output></output>

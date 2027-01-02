@@ -809,14 +809,15 @@ html[data-theme="dark"] .pid-interactive {
 	height: 1.5rem;
 }
 .pid-tool__slider.term small {
-	min-width: 7.2em;
+	min-width: 8.6em;
 	color: var(--muted);
 	font-variant-numeric: tabular-nums;
 	text-align: right;
 }
-.pid-tool__slider .raw {
-	font-weight: 400;
-	color: var(--muted);
+/* The place of a minus sign, also where a number has none. */
+.pid-tool .sign {
+	display: inline-block;
+	width: 0.65em;
 }
 /* The second component has its own color, also on its button. */
 .pid-tool :is(.choice, .term).second {

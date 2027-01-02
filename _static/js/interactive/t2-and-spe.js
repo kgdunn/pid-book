@@ -3,7 +3,7 @@
 // A cold front, or one wrong thermometer, breaks their correlation: SPE notices that, even where every thermometer by
 // itself reads an ordinary temperature. Data, model and limits are those of the room temperature example.
 
-import { arrows, glide, measure, meter, result, t, written } from "./parts.js";
+import { arrows, glide, measure, meter, pinned, result, t, written } from "./parts.js";
 import { autoplay } from "./play.js";
 import { clamp, drag, frame, redrawOn } from "./plot.js";
 import { autoscale, components, dot, size, spread } from "./matrix.js";
@@ -67,7 +67,7 @@ export default function (stage) {
     sliders.forEach((s, k) => { s.value = now[k]; s.closest("label").querySelector("output").textContent = now[k].toFixed(1); });
     measure(stage, "accent", t2.toFixed(2), t2 / 8, MODEL.t2 / 8);
     measure(stage, "ochre", spe.toFixed(2), spe / 4, MODEL.spe / 4);
-    find(".t2-sum").textContent = `= (${written(score, 3)} / ${MODEL.s.toFixed(3)})²`;
+    find(".t2-sum").innerHTML = `= (${pinned(score, 3)} / ${MODEL.s.toFixed(3)})²`;
     find(".spe-sum").textContent = `= √(${e.map((v) => `${Math.abs(two(v)).toFixed(2)}²`).join(" + ")})`;
     find("output.largest").textContent = `${written((Math.round(10 * now[largest]) / 10 - two(centre[largest])) / two(scale[largest]), 2, true)}`;
     find(".largest-sum").textContent = t("{0}, scaled: ({1} − {2}) / {3}", corners[largest], now[largest].toFixed(1), centre[largest].toFixed(2), scale[largest].toFixed(2));
