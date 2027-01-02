@@ -178,7 +178,7 @@ msgid ""
 msgstr ""
 "파레토 그림은 효과의 순위를 매기지만, 기준선은 눈으로 판단해야 합니다. 설계에 반복실험이 없어 표준오차를 구할 자유도가 없을 때에도 :index:`효과 희소성 <effect "
 "sparsity>`\\ 의 개념을 사용하면 객관적인 기준선을 정할 수 있습니다. 효과 희소성이란 대부분의 시스템에서 많은 효과 가운데 소수만 실제 효과이고, 나머지는 실험 "
-"잡음의 크기로 영 주위에 흩어져 있다는 것입니다. 따라서 영에 가까운 이 많은 효과를 사용하여 잡음을 추정할 수 있고, 그 잡음보다 뚜렷하게 큰 효과를 유의하다고 판단합니다."
+"잡음의 크기로 0 주위에 흩어져 있다는 것입니다. 따라서 0에 가까운 이 많은 효과를 사용하여 잡음을 추정할 수 있고, 그 잡음보다 뚜렷하게 큰 효과를 유의하다고 판단합니다."
 
 #: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst
 msgid ""
@@ -383,7 +383,7 @@ msgstr ""
 "구하면 각 모형 계수의 표준오차도 계산할 수 있고, 각 주효과와 교호작용의 신뢰구간을 만들 수 있습니다. 또한 모형 행렬의 열이 직교하므로 각 효과의 추정치는 다른 효과의 "
 "추정치와 상관이 없습니다. 추정치의 분산-공분산 행렬이 :math:`\\mathcal{V}\\left(\\mathbf{b}\\right) = "
 "\\left(\\mathbf{X}^T\\mathbf{X}\\right)^{-1}S_E^2`\\ 이고 :math:`\\mathbf{X}^T\\mathbf{X}`\\ 의 비대각 "
-"원소가 영이기 때문입니다. 따라서 각 계수의 신뢰구간은 :math:`b_i \\pm c_t \\sqrt{\\mathcal{V}(b_i)}`\\ 입니다."
+"원소가 0이기 때문입니다. 따라서 각 계수의 신뢰구간은 :math:`b_i \\pm c_t \\sqrt{\\mathcal{V}(b_i)}`\\ 입니다."
 
 #: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst
 msgid ""
@@ -553,7 +553,7 @@ msgid ""
 "significant. Some general advice is to first exclude effects that are definitely small, and then "
 "retain medium-size effects in the model until you can confirm they are not significant."
 msgstr ""
-"여기에는 어느 정도 순환 논리가 있습니다. 하나 이상의 효과가 영이라고 가정하고 그 모수를 제거하여 자유도를 늘리는데, 그 목적은 남은 효과가 유의함을 확인하는 것이기 "
+"여기에는 어느 정도 순환 논리가 있습니다. 하나 이상의 효과가 0이라고 가정하고 그 모수를 제거하여 자유도를 늘리는데, 그 목적은 남은 효과가 유의함을 확인하는 것이기 "
 "때문입니다. 일반적으로는 먼저 확실히 작은 효과를 제외하고, 중간 크기의 효과는 유의하지 않다는 것을 확인할 수 있을 때까지 모형에 남겨 두는 것이 좋습니다."
 
 #: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst
