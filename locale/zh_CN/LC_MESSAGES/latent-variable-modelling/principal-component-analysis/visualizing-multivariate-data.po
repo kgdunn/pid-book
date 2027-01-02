@@ -1,0 +1,87 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: latent-variable-modelling/principal-component-analysis/visualizing-multivariate-data.rst
+msgid "Visualizing multivariate data"
+msgstr "多变量数据的可视化"
+
+#: latent-variable-modelling/principal-component-analysis/visualizing-multivariate-data.rst
+msgid ""
+"The data, collected in a matrix |X|, contains rows that represent an *object* of some sort. We "
+"usually call each row an *observation*. The observations in |X| could be a collection of "
+"measurements from a chemical process at a particular point in time, various properties of a final "
+"product, or properties from a sample of raw material. The columns in |X| are the values recorded "
+"for each observation. We call these the *variables*."
+msgstr ""
+"数据收集在矩阵 |X| 中，矩阵的各行代表某种\\ **对象**\\ 。我们通常把每一行称为一个\\ **观测**\\ 。\\ |X| "
+"中的观测可以是某个时间点上化工过程的一组测量值、最终产品的各种性质，或者一个原料样品的各种性质。\\ |X| 的各列是为每个观测记录的值，我们称之为\\ **变量**\\ 。"
+
+#: latent-variable-modelling/principal-component-analysis/visualizing-multivariate-data.rst
+msgid ""
+"Which variables should you use, and how many observations do you require? We address this issue "
+"later. For now though we consider that you have your data organized in this manner:"
+msgstr "应该使用哪些变量？需要多少个观测？我们稍后再讨论这个问题。现在先假定您的数据是按以下方式组织的："
+
+#: latent-variable-modelling/principal-component-analysis/visualizing-multivariate-data.rst
+msgid "A rectangle labelled X, with N marked on its rows and K on its columns."
+msgstr "一个标有 X 的矩形，行方向标有 N，列方向标有 K。"
+
+#: latent-variable-modelling/principal-component-analysis/visualizing-multivariate-data.rst
+msgid ""
+"Consider the case of 2 variables, :math:`K=2` (left) and :math:`K=3` variables (right) for the "
+"room thermometers example :ref:`from earlier <LVM_room_temperature_example>`:"
+msgstr ""
+"考虑\\ :ref:`前面 <LVM_room_temperature_example>`\\ 室内温度计的例子中有 2 个变量（\\ :math:`K=2`\\ ，左图）和有 "
+":math:`K=3` 个变量（右图）的情形："
+
+#: latent-variable-modelling/principal-component-analysis/visualizing-multivariate-data.rst
+msgid "Two thermometers plotted against each other, and three of them as a data swarm"
+msgstr "两支温度计的读数相互对照的图，以及其中三支温度计构成的数据点云"
+
+#: latent-variable-modelling/principal-component-analysis/visualizing-multivariate-data.rst
+msgid ""
+"Each point in the plot represents one *object*, also called an *observation*. There are about 150 "
+"observations in each plot here. We sometimes call these plots *data swarms*, but they are really "
+"just ordinary scatterplots that we saw in the :ref:`visualization section <SECTION-data-"
+"visualization>`. Notice how the variables are correlated with each other, there is a definite "
+"trend. If we want to explain this trend, we could draw a line through the cloud swarm that *best "
+"explains* the data. This is not the least squares line of the :ref:`regression section <SECTION-"
+"least-squares-modelling>`: there the distance from a point to the line is measured along :math:`y`"
+" only, while here it is measured perpendicular to the line, so no variable is singled out as the "
+"one to be predicted.  This line now represents our best summary and estimate of what the data "
+"points are describing. If we wanted to describe that relationship to our colleagues we could just "
+"give them the equation of the best-fit line."
+msgstr ""
+"图中的每个点代表一个\\ **对象**\\ ，也称为一个\\ **观测**\\ 。这里每幅图中约有 150 个观测。我们有时把这类图称为\\ **数据点云**\\ ，但它们其实就是我们在\\ "
+":ref:`可视化部分 <SECTION-data-visualization>`\\ "
+"见过的普通散点图。请注意各变量之间是如何相关的，存在明确的趋势。如果想要解释这一趋势，可以画一条穿过点云、能够\\ **最好地解释**\\ 数据的直线。这不是\\ :ref:`回归部分 "
+"<SECTION-least-squares-modelling>`\\ 中的最小二乘直线：在那里，点到直线的距离只沿 :math:`y` "
+"方向测量，而在这里，距离是沿垂直于直线的方向测量的，因此没有哪个变量被单独指定为要预测的变量。这条直线就是我们对这些数据点所描述内容的最佳概括和估计。如果想向同事描述这种关系，只需把最佳拟合直线的方程告诉他们即可。"
+
+#: latent-variable-modelling/principal-component-analysis/visualizing-multivariate-data.rst
+msgid ""
+"Another effective way to visualize small multivariate data sets is to use a scatterplot matrix. "
+"Below is an example for :math:`K = 5` measurements on :math:`N=50` observations. Scatterplot "
+"matrices require :math:`K(K-1)/2` plots and can be enhanced with a univariate summary on the "
+"diagonal plots, and linear regressions and loess smoothers on the off-diagonals to indicate the "
+"level of correlation between any two variables. The diagonal here carries a smoothed density curve"
+" over a rug: a short tick for every value recorded. The rug is worth having alongside the curve, "
+"since it shows where the readings actually fall. Look at the ticks under ``Crispy`` and "
+"``Fracture``: they are evenly spaced, because those two variables take only a few distinct whole-"
+"number values, which a smooth curve on its own would hide."
+msgstr ""
+"对小型多变量数据集进行可视化的另一种有效方法，是使用散点图矩阵。下面的例子是对 :math:`N=50` 个观测的 :math:`K = 5` 个测量。散点图矩阵需要 "
+":math:`K(K-1)/2` 幅图；还可以在对角线的图上加入单变量概括，在非对角线的图上加入线性回归直线和 loess "
+"平滑曲线，以显示任意两个变量之间的相关程度。这里的对角线上是一条平滑的密度曲线，下面是一幅轴须图（\\ *rug*\\ "
+"），即为每个记录值画一条短刻度线。在曲线之外再画出轴须图是值得的，因为它显示读数实际落在哪里。请看 ``Crispy`` 和 ``Fracture`` "
+"下方的刻度线：它们是等间距的，因为这两个变量只取少数几个不同的整数值，而只画平滑曲线就会掩盖这一点。"
+
+#: latent-variable-modelling/principal-component-analysis/visualizing-multivariate-data.rst
+msgid "Scatterplot matrix of the five pastry quality attributes"
+msgstr "五个糕点质量属性的散点图矩阵"

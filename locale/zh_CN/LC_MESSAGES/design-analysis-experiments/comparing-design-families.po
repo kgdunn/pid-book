@@ -1,0 +1,715 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "An omnibus comparison across design families"
+msgstr "各类设计的综合比较"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"The :ref:`two-design comparison <DOE-dsd-omars-comparison>` made its point on a narrow contest. "
+"Widen it now to the six families a practitioner would actually shortlist for **five** factors on "
+"the same main-effects-and-quadratic model (eleven terms: an intercept, five linear, and five pure "
+"quadratic, with no two-factor interactions): a full :math:`2^5` factorial, a resolution-V "
+":math:`2^{5-1}` fractional factorial, a :ref:`central composite design "
+"<DOE_central_composite_designs>`, a :ref:`Box-Behnken design <DOE-box-behnken-designs>`, a "
+":ref:`definitive screening design <DOE-definitive-screening-designs>`, and an :ref:`OMARS design "
+"<DOE-omars-designs>`. The run counts differ, and we do not pad them to match: comparing designs at"
+" their natural sizes is the whole point. Every design here is confined to the coded range "
+":math:`[-1, 1]` on each factor, so the contest is like-for-like on one fixed experimental region. "
+"The fuller second-order story, with all the two-factor interactions, is where *strong* OMARS "
+"designs and composite designs really compete: Goos (2025) calls an OMARS design strong when its "
+"two-factor interactions are also orthogonal to one another and to the quadratic effects. The "
+"comparison below holds to main-effects-and-quadratics so it lines up with the rest of the chapter."
+" Holding the two-factor interactions out is an assumption: if they are in fact present, they bias "
+"the eleven estimated coefficients by the :ref:`alias matrix <DOE-alias-bias>`, and the table below"
+" records how large that bias can be for each design."
+msgstr ""
+":ref:`两个设计的比较 <DOE-dsd-omars-comparison>`\\ 只在很小的范围内说明了要点。现在把比较扩大到从业者面对\\ **五个**\\ "
+"因子时真正会列入候选的六类设计，并采用相同的主效应加二次项模型（十一项：一个截距、五个线性项和五个纯二次项，不含二因子交互作用）：\\ :math:`2^5` 完全析因设计、分辨度 V 的 "
+":math:`2^{5-1}` 部分析因设计、\\ :ref:`中心复合设计 <DOE_central_composite_designs>`\\ 、\\ :ref:`Box-Behnken 设计"
+" <DOE-box-behnken-designs>`\\ 、\\ :ref:`确定性筛选设计 <DOE-definitive-screening-designs>`\\ 和 "
+":ref:`OMARS 设计 <DOE-omars-designs>`\\ "
+"。它们的实验次数各不相同，我们也不通过增加实验来使次数相等：按各自本来的规模比较设计，正是这里的目的。这里的每个设计中，各因子都限制在编码范围 :math:`[-1, 1]` "
+"之内，因此是在同一个固定的实验区域上进行同等条件的比较。如果考虑包含全部二因子交互作用的完整二阶模型，那才是\\ **强** OMARS "
+"设计与复合设计真正相互竞争的地方：Goos（2025）把二因子交互作用彼此正交、并且与二次效应也正交的 OMARS "
+"设计称为强设计。下面的比较只限于主效应和二次项，以便与本章其余部分保持一致。不考虑二因子交互作用是一个假设：如果它们实际存在，就会通过\\ :ref:`别名矩阵 <DOE-alias-"
+"bias>`\\ 使十一个系数的估计值产生偏差，下面的表记录了每个设计的这种偏差可能有多大。"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "Can the design fit the model?"
+msgstr "设计能否拟合该模型？"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"Start with the question that decides whether a design belongs in the contest at all: can it even "
+"fit the model?"
+msgstr "首先要问的问题，决定了一个设计究竟能不能参加比较：它能拟合这个模型吗？"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "Which designs can fit the five-factor main-effects-and-quadratic model."
+msgstr "哪些设计能够拟合五因子的主效应加二次项模型。"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "Design (5 factors)"
+msgstr "设计（5 个因子）"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "Runs"
+msgstr "实验次数"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "Fits the 11-term model?"
+msgstr "能否拟合 11 项模型？"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "Residual degrees of freedom"
+msgstr "残差自由度"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "Full factorial, :math:`2^5` + 2 centre"
+msgstr "完全析因，\\ :math:`2^5` + 2 个中心点"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "no (rank 7)"
+msgstr "否（秩为 7）"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "27, reduced model only"
+msgstr "27，仅限简化模型"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "Fractional, :math:`2^{5-1}` + 2 centre"
+msgstr "部分析因，\\ :math:`2^{5-1}` + 2 个中心点"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "11, reduced model only"
+msgstr "11，仅限简化模型"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "CCD, face-centred"
+msgstr "面心 CCD"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "yes"
+msgstr "能"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "Box-Behnken"
+msgstr "Box-Behnken"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"Both two-level factorials fail outright, and adding centre points does not rescue them. At two "
+"levels every :math:`x_i^2` column equals 1, and at the centre it equals 0, so all five quadratic "
+"columns are *identical*: the eleven-term model collapses to rank 7 (the intercept, five linear "
+"terms, and a single lumped curvature direction). The centre runs still earn their place, they "
+"supply an estimate of :math:`\\sigma^2`, a few residual degrees of freedom, a check on between-run"
+" drift, and a one-degree-of-freedom test for *overall* curvature, but they cannot tell the five "
+"quadratics apart. That single curvature signal is precisely the cue to augment the factorial with "
+"axial runs, which is how the face-centred composite design in the same table is born. The four "
+"remaining designs are full rank and carry the comparison from here."
+msgstr ""
+"两个二水平析因设计都完全无法拟合该模型，加入中心点也无济于事。在两个水平上，每个 :math:`x_i^2` 列都等于 1，在中心点则等于 0，因此五个二次项列\\ **完全相同**\\ "
+"：十一项模型的秩降为 7（截距、五个线性项，以及合并在一起的单独一个弯曲方向）。中心点实验仍然有其价值：它们提供 :math:`\\sigma^2` "
+"的估计值、若干残差自由度、对各次实验之间漂移的检查，以及对\\ **总体**\\ "
+"弯曲的单自由度检验，但它们无法把五个二次项区分开。这个单独的弯曲信号，正是应当用轴向点实验来扩充析因设计的提示，同一张表中的面心复合设计就是这样得到的。其余四个设计都是满秩的，下面的比较就在它们之间进行。"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "Power to detect an effect"
+msgstr "检测效应的功效"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"**Lead with power, because it is what the experiment is for.** The figure below reads off the four"
+" designs' ability to flag a true effect of one noise standard deviation (:math:`\\delta = "
+"\\sigma`) at :math:`\\alpha = 0.05`."
+msgstr ""
+"**首先看功效，因为实验的目的就在于此。**\\ 下图显示在 :math:`\\alpha = 0.05` 下，四个设计能够检出大小为一个噪声标准差（\\ :math:`\\delta = "
+"\\sigma`\\ ）的真实效应的能力。"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"The four response-surface designs are built once here and reused for the table and the FDS panels "
+"that follow. ``process_improve`` builds the Box-Behnken design and the DSD directly, builds the "
+"face-centred CCD on a resolution-V half-fraction cube with ``cube=\"fractional\"`` (the standard "
+"five-factor CCD; the library's default cube is the full factorial), and builds the OMARS design "
+"with ``generate_omars``. We ask it for a twenty-five-run, five-factor member on the main-effects-"
+"and-quadratic model, selected for precision (A-optimality); the definitive screening design is the"
+" minimal member of the same foldover family, and the twenty-four design runs are folded around one"
+" centre run. It has the defining OMARS property, main effects orthogonal to every second-order "
+"term, which the library's ``is_omars`` verifier confirms. This is one member of a large family: "
+"the :ref:`OMARS catalogue <DOE-omars-designs>` holds many twenty-five-run members that place their"
+" runs differently and so score differently on the metrics below, and the generator returns the one"
+" its A-optimality search settles on."
+msgstr ""
+"四个响应曲面设计在这里一次构造完成，并在后面的表和 FDS 图中重复使用。\\ ``process_improve`` 直接构造 Box-Behnken 设计和 DSD；用 "
+"``cube=\"fractional\"`` 在分辨度 V 的半分式立方体上构造面心 CCD（这是标准的五因子 CCD；该软件库默认的立方体部分是完全析因设计）；并用 "
+"``generate_omars`` 构造 OMARS 设计。我们要求它针对主效应加二次项模型，给出一个二十五次实验的五因子 OMARS "
+"设计，并按精度（A-最优性）来选择；确定性筛选设计是同一折叠系列中最小的成员，而这里的二十四次设计实验围绕一次中心点实验折叠而成。它具有 OMARS "
+"设计的定义性质，即主效应与每个二阶项正交，软件库的检验函数 ``is_omars`` 确认了这一点。这只是一个庞大系列中的一个成员：\\ :ref:`OMARS 目录 <DOE-omars-"
+"designs>`\\ 中有许多二十五次实验的成员，它们的实验布置不同，因此在下面各项度量上的得分也不同；生成程序返回的是它按 A-最优性搜索所得到的那一个。"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"The designs are not padded with centre runs to equalise the comparison. The Box-Behnken design has"
+" six (the canonical 46-run design is forty design runs plus six centre runs) and the face-centred "
+"CCD has six, against one each for the definitive screening and OMARS designs. Six is more than the"
+" face-centred CCD needs for prediction: :ref:`Montgomery <DOE_references>` (section 11.4.2 of the "
+"eighth edition) gives two or three centre runs as sufficient for that design, and notes that more "
+"are sometimes run to estimate the experimental error. The centre runs set the pure-error degrees "
+"of freedom and steady the prediction variance near the centre of the region. In practice one might"
+" add two or three further centre runs for a firmer estimate of the noise; here each design is held"
+" to the count just given."
+msgstr ""
+"我们没有为了使比较对等而给各设计增加中心点实验。Box-Behnken 设计有六次中心点实验（标准的 46 次实验设计由四十次设计实验加六次中心点实验组成），面心 CCD "
+"也有六次，而确定性筛选设计和 OMARS 设计各只有一次。就预测而言，六次超过了面心 CCD 的需要：\\ :ref:`Montgomery <DOE_references>`\\ （第八版第 "
+"11.4.2 "
+"节）认为，对这种设计来说，两到三次中心点实验就已足够，并指出有时会做更多次，以便估计实验误差。中心点实验决定了纯误差自由度，并使区域中心附近的预测方差保持稳定。在实践中，可以再增加两到三次中心点实验，以便更可靠地估计噪声；这里每个设计都保持上面给出的次数。"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"One consequence is worth keeping in view when reading the table: the six-versus-one difference in "
+"centre runs is itself part of the contrast, not a controlled-for constant. The extra centre "
+"replication lowers the larger designs' prediction variance near the centre and adds residual "
+"degrees of freedom, so some of that advantage comes from the replication rather than from where "
+"the non-centre points are placed."
+msgstr ""
+"阅读下表时，需要记住由此带来的一点：中心点实验次数六次与一次的差别，本身就是这种对比的一部分，而不是一个已经控制不变的量。额外的中心点重复实验降低了较大设计在中心附近的预测方差，并增加了残差自由度，因此这种优势有一部分来自重复实验，而不是来自非中心点的布置位置。"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"The power comes from ``evaluate_design``, given the eleven-term model as an explicit formula so "
+"the library scores exactly this model and not the full second-order one:"
+msgstr "功效由 ``evaluate_design`` 计算，并以显式公式的形式给出十一项模型，这样软件库评价的正是这个模型，而不是完整的二阶模型："
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"Grouped bars of the power to detect a one-sigma main effect and a one-sigma quadratic effect, for "
+"each of the four response-surface designs"
+msgstr "分组柱状图，显示四个响应曲面设计各自检出大小为一个标准差的主效应和大小为一个标准差的二次效应的功效"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"Power to detect a one-sigma main effect and a one-sigma quadratic effect, for the four response-"
+"surface designs on the five-factor model. Power broadly rises with the number of runs, and "
+"curvature is the harder target."
+msgstr "四个响应曲面设计在五因子模型上检出大小为一个标准差的主效应和大小为一个标准差的二次效应的功效。功效大体上随实验次数的增加而提高，而弯曲更难检出。"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"The thirteen-run DSD is visibly underpowered: a :math:`0.42` chance on a one-sigma main effect and"
+" only :math:`0.15` on a quadratic of the same size. The run-richer designs all reach :math:`0.96` "
+"or more on main effects, and the Box-Behnken design, the largest at forty-six runs, has the "
+"strongest chance on curvature at :math:`0.82`, with the twenty-five-run OMARS design next at "
+":math:`0.53`. Power broadly rewards the larger designs, though not strictly in run order: on "
+"curvature the twenty-five-run OMARS design is ahead of the thirty-two-run CCD. That is the "
+"practical reading, and exactly what an efficiency score that normalises out the number of runs "
+"would have hidden."
+msgstr ""
+"十三次实验的 DSD 功效明显不足：检出大小为一个标准差的主效应的概率为 :math:`0.42`\\ ，而对于同样大小的二次效应只有 :math:`0.15`\\ "
+"。实验次数较多的设计，在主效应上的功效都达到 :math:`0.96` 或更高。Box-Behnken 设计规模最大，有四十六次实验，它检出弯曲的概率最高，为 :math:`0.82`\\ "
+"；其次是二十五次实验的 OMARS 设计，为 :math:`0.53`\\ 。功效大体上对较大的设计有利，但并不严格按照实验次数排列：在弯曲方面，二十五次实验的 OMARS 设计优于三十二次实验的"
+" CCD。这就是实用的解读，而如果使用按实验次数归一化的效率得分，恰恰会把这一点掩盖起来。"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"One caveat in the definitive screening design's favour, since its numbers look stark. A DSD is "
+"built on an assumption of effect sparsity, not for this nearly saturated eleven-term fit, which "
+"leaves two residual degrees of freedom: its design intent (Jones and Nachtsheim, 2011) is to "
+"project onto the few factors that turn out to be active and estimate their quadratics cleanly, "
+"rather than to test all five quadratics at once on thirteen runs. Held to the full model here it "
+"is being asked for more than it was built to give; the comparison keeps it on the same model as "
+"the others to make that trade-off visible, not to mark it a poor design."
+msgstr ""
+"由于确定性筛选设计的数值看起来相差很大，有必要为它作一点说明。DSD 是基于效应稀疏性假设构造的，而不是为这里接近饱和的十一项拟合构造的，这个拟合只留下两个残差自由度。它的设计意图（Jones "
+"and Nachtsheim, "
+"2011）是投影到最终活跃的少数几个因子上，并清楚地估计它们的二次效应，而不是用十三次实验同时检验全部五个二次效应。这里让它拟合完整的模型，就是要求它做超出其构造目的的事情；比较时让它与其他设计采用相同的模型，是为了使这种权衡清楚可见，而不是要说它是一个不好的设计。"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "Quality metrics for the four designs"
+msgstr "四个设计的质量度量"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "Quality metrics for the four response-surface designs (five factors)."
+msgstr "四个响应曲面设计（五个因子）的质量度量。"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "Metric (arrow shows the preferred direction)"
+msgstr "度量（箭头表示较好的方向）"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ":math:`\\uparrow` Power, main effect at :math:`\\delta = \\sigma`"
+msgstr ":math:`\\uparrow` 功效，主效应，\\ :math:`\\delta = \\sigma`"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ":math:`\\uparrow` Power, quadratic at :math:`\\delta = \\sigma`"
+msgstr ":math:`\\uparrow` 功效，二次效应，\\ :math:`\\delta = \\sigma`"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ":math:`\\downarrow` Average prediction variance, :math:`\\sigma^2` units"
+msgstr ":math:`\\downarrow` 平均预测方差，以 :math:`\\sigma^2` 为单位"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ":math:`\\downarrow` Maximum prediction variance, :math:`\\sigma^2` units"
+msgstr ":math:`\\downarrow` 最大预测方差，以 :math:`\\sigma^2` 为单位"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ":math:`\\downarrow` Maximum scaled prediction variance :math:`G`"
+msgstr ":math:`\\downarrow` 最大标度预测方差 :math:`G`"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ":math:`\\downarrow` Summed coefficient variance :math:`A`"
+msgstr ":math:`\\downarrow` 系数方差之和 :math:`A`"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ":math:`\\uparrow\\ E`, smallest eigenvalue of :math:`\\mathbf{X}^T\\mathbf{X}`"
+msgstr ":math:`\\uparrow\\ E`\\ ，\\ :math:`\\mathbf{X}^T\\mathbf{X}` 的最小特征值"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ":math:`\\downarrow` Maximum :math:`|r|` among model terms"
+msgstr ":math:`\\downarrow` 模型各项之间的最大 :math:`|r|`"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ":math:`\\downarrow` Maximum VIF"
+msgstr ":math:`\\downarrow` 最大 VIF"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ":math:`\\downarrow` Maximum alias :math:`|\\mathbf{A}|`, omitted interactions"
+msgstr ":math:`\\downarrow` 最大别名 :math:`|\\mathbf{A}|`\\ ，来自省略的交互作用"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ":math:`\\uparrow` D-optimal information :math:`|\\mathbf{X}^T\\mathbf{X}|^{1/p}`"
+msgstr ":math:`\\uparrow` D-最优信息量 :math:`|\\mathbf{X}^T\\mathbf{X}|^{1/p}`"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ":math:`\\uparrow` D-efficiency, per run (explained below the table)"
+msgstr ":math:`\\uparrow` D-效率，按每次实验计（在表的下方解释）"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"Let's focus on the last row first. Recall what D-efficiency measures: it takes the determinant of "
+"the information matrix :math:`\\mathbf{X}^T\\mathbf{X}`, raises it to the power :math:`1/p` to put"
+" it on a per-coefficient scale, and then divides by the run count :math:`N`, reported as a "
+"percentage. Dividing by :math:`N` measures information *per experiment*, not total information, "
+"and that single normalisation flips the ranking. One more point on the scale: for this absolute "
+"percentage, 100% would be a hypothetical orthogonal design (:math:`|\\mathbf{X}^T\\mathbf{X}| = "
+"N^p`), not the D-optimal design. That ceiling is out of reach for a model with pure-quadratic "
+"terms on the coded cube, since the squared columns cannot be made orthogonal to the intercept, "
+"which is why even the strongest designs here sit near 30 to 40%. (A separate *relative* "
+"D-efficiency convention instead takes the D-optimal design as 100%, so it is worth checking which "
+"one a given package reports.)"
+msgstr ""
+"我们先来看最后一行。回想一下 D-效率衡量的是什么：它取信息矩阵 :math:`\\mathbf{X}^T\\mathbf{X}` 的行列式，求其 :math:`1/p` "
+"次幂，换算到每个系数的尺度，再除以实验次数 :math:`N`\\ ，并以百分比表示。除以 :math:`N`\\ ，衡量的就是\\ **每次实验**\\ "
+"的信息，而不是总信息量，仅仅这一步归一化就颠倒了排名。关于这个尺度还有一点：对于这种绝对百分比，100% 对应的是一个假想的正交设计（\\ "
+":math:`|\\mathbf{X}^T\\mathbf{X}| = N^p`\\ ），而不是 "
+"D-最优设计。对于编码立方体上含有纯二次项的模型，这个上限是无法达到的，因为平方列不可能与截距正交，所以这里即使是最好的设计也只在 30 到 40% 附近。（另有一种\\ **相对** "
+"D-效率的约定，以 D-最优设计为 100%，因此有必要弄清楚某个软件包报告的是哪一种。）"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"A small example shows the two conventions side by side, on three factors of its own: a face-"
+"centred central composite design with one centre run, and a D-optimal design with the same fifteen"
+" runs, both for the full quadratic model. With equal run counts, the relative D-efficiency of one "
+"design against the other is the ratio of their absolute D-efficiencies."
+msgstr ""
+"用一个小例子可以把两种约定并排比较。这个例子有自己的三个因子：一个是含一次中心点实验的面心中心复合设计，另一个是同样有十五次实验的 "
+"D-最优设计，两者都针对完整二次模型。当实验次数相等时，一个设计相对于另一个设计的相对 D-效率，就是它们的绝对 D-效率之比。"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"On the absolute scale both designs sit near 45%, because no quadratic design on the cube reaches "
+"the orthogonal ceiling. On the relative scale the composite design reaches 97.3% of the best "
+"design that fifteen runs allow for this model. The absolute number compares designs on a fixed "
+"scale that no quadratic design attains; the relative number says how much a different choice of "
+"the same number of runs could gain."
+msgstr ""
+"在绝对尺度上，两个设计都在 45% 附近，因为立方体上没有任何二次设计能达到正交的上限。在相对尺度上，复合设计达到了十五次实验对该模型所允许的最佳设计的 "
+"97.3%。绝对数值在一个固定的尺度上比较各设计，而没有二次设计能达到该尺度的上限；相对数值则说明，在实验次数相同的情况下，换一种选择还能提高多少。"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"The two D rows make this concrete. The **unscaled** D-optimal information "
+":math:`|\\mathbf{X}^T\\mathbf{X}|^{1/p}` puts the Box-Behnken design highest at :math:`14.0` and "
+"the thirteen-run DSD lowest at :math:`5.19`, the ranking the real-unit rows broadly agree on. "
+"Divide that same determinant through by the run count and the row directly beneath it tells a "
+"different story: per-run D-efficiency puts the twenty-five-run OMARS and the thirteen-run DSD "
+"highest, at :math:`40.1\\,\\%` and :math:`39.9\\,\\%`, ahead of the forty-six-run Box-Behnken at "
+":math:`30.5\\,\\%`. The number is not wrong; it is answering a different question. Dividing by the"
+" run count measures information per experiment, so a design that spends few experiments scores "
+"well on this row even when, like the DSD, it carries the least total information and the weakest "
+"power. Scaled prediction variance carries the same concern, and for the same reason it has been "
+"questioned in the design literature (Anderson-Cook, Borror and Montgomery, 2009, and its published"
+" discussion; Goos and Núñez Ares, 2025)."
+msgstr ""
+"表中关于 D 的两行具体说明了这一点。\\ **未标度的** D-最优信息量 :math:`|\\mathbf{X}^T\\mathbf{X}|^{1/p}` 中，Box-Behnken "
+"设计最高，为 :math:`14.0`\\ ，十三次实验的 DSD 最低，为 :math:`5.19`\\ "
+"，这一排名与实际单位的各行大体一致。把同一个行列式除以实验次数，紧接在它下面的那一行就给出了不同的结论：按每次实验计的 D-效率中，二十五次实验的 OMARS 设计和十三次实验的 DSD "
+"最高，分别为 :math:`40.1\\,\\%` 和 :math:`39.9\\,\\%`\\ ，高于四十六次实验的 Box-Behnken 设计的 :math:`30.5\\,\\%`\\ "
+"。这个数值并没有错，它回答的是另一个问题。除以实验次数，衡量的是每次实验的信息，因此，实验次数少的设计在这一行得分较高，即使它像 DSD "
+"那样总信息量最少、功效最弱。标度预测方差也有同样的问题，并且由于同样的原因，它在实验设计文献中受到了质疑（Anderson-Cook, Borror and Montgomery, "
+"2009，及其发表的讨论；Goos and Núñez Ares, 2025）。"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"The quantities in real units, the average **unscaled prediction variance** in :math:`\\sigma^2`, "
+"the summed coefficient variance :math:`A`, and the power on curvature, all favour the larger Box-"
+"Behnken design, which is the reading that matches what the experiments can actually deliver."
+msgstr ""
+"以实际单位表示的各个量，即以 :math:`\\sigma^2` 为单位的平均\\ **未标度预测方差**\\ 、系数方差之和 :math:`A` 以及检出弯曲的功效，都对较大的 Box-"
+"Behnken 设计有利，这种解读与各实验实际能够提供的结果相符。"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"The two maximum-variance rows are maxima over the whole cube, searched for as in the :ref:`running"
+" comparison <DOE-worst-case-search>`: for three of these designs the maximum sits inside a face of"
+" the cube, where neither the sample nor the vertices land."
+msgstr ""
+"两个最大方差行给出的是整个立方体上的最大值，搜索方法与\\ :ref:`贯穿始终的比较 <DOE-worst-case-search>`\\ "
+"中相同：其中三个设计的最大值位于立方体某个面的内部，随机取样的点和顶点都不会落在那里。"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"The two rows report the worst case under each scaling, and they disagree most for the designs at "
+"the extremes of run count. In real :math:`\\sigma^2` units the thirteen-run DSD has the highest "
+"maximum (:math:`1.07`), the worst single-point prediction at the bench, while the OMARS design has"
+" the lowest (:math:`0.53`). The scaled maximum :math:`G`, which multiplies the worst-case variance"
+" by the run count, moves the DSD from worst to nearly best: it sits at :math:`13.9`, just above "
+"the OMARS design's :math:`13.2`, while the forty-six-run Box-Behnken, with a moderate unscaled "
+"maximum of :math:`0.84`, has the highest :math:`G` at :math:`38.8`. The reversal for the DSD and "
+"the Box-Behnken is the same per-run normalisation seen in the two D rows: information is divided "
+"by the run count and variance is multiplied by it, and either way the scaling rewards the design "
+"that spends fewer experiments. Read the unscaled maximum for the variance obtained at the bench, "
+"and the scaled :math:`G` to compare worst cases per experiment."
+msgstr ""
+"这两行分别报告每种标度下的最坏情况，而对于实验次数最多和最少的设计，两者的差异最大。以实际的 :math:`\\sigma^2` 单位计，十三次实验的 DSD 的最大值最高（\\ "
+":math:`1.07`\\ ），即实际实验中单个点的预测最差，而 OMARS 设计的最大值最低（\\ :math:`0.53`\\ ）。标度后的最大值 :math:`G` "
+"是最坏情况的方差乘以实验次数，它使 DSD 从最差变为接近最好：其值为 :math:`13.9`\\ ，仅略高于 OMARS 设计的 :math:`13.2`\\ ；而四十六次实验的 Box-"
+"Behnken 设计，未标度的最大值 :math:`0.84` 处于中等，它的 :math:`G` 却最高，为 :math:`38.8`\\ 。DSD 与 Box-Behnken "
+"设计的这种颠倒，就是在关于 D "
+"的两行中看到的那种按每次实验的归一化：信息量除以实验次数，方差乘以实验次数，无论哪一种，这种标度都对实验次数较少的设计有利。要了解实际实验中得到的方差，请看未标度的最大值；要按每次实验比较最坏情况，请看标度后的"
+" :math:`G`\\ 。"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "Aliasing from the omitted interactions"
+msgstr "省略的交互作用造成的别名"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"The alias row makes the cost of the reduced model explicit. The model fits no two-factor "
+"interactions, so any that are present bias the coefficients we keep, by the :ref:`alias matrix "
+"<DOE-alias-bias>`. The Box-Behnken and composite designs hold that bias at zero on this model "
+"(:math:`|\\mathbf{A}| = 0`): their quadratics are balanced against the omitted interactions, so a "
+"present interaction leaves the fitted coefficients untouched. The definitive screening and OMARS "
+"designs instead protect the main effects, whose alias is zero, but let a present interaction shift"
+" a quadratic by up to :math:`0.77` times the interaction's coefficient here for the OMARS design "
+"and :math:`1.09` times for the definitive screening design, and the intercept by up to "
+":math:`0.70` and :math:`0.43` times. Whether that matters is a question about the system rather "
+"than the design: it is the price of setting the interactions aside, and it is why a follow-up "
+"design is run once a screening study has flagged the active factors."
+msgstr ""
+"别名那一行明确显示了简化模型的代价。该模型不拟合任何二因子交互作用，因此，只要存在交互作用，就会通过\\ :ref:`别名矩阵 <DOE-alias-bias>`\\ "
+"使我们保留的系数产生偏差。在这个模型上，Box-Behnken 设计和复合设计使这种偏差保持为零（\\ :math:`|\\mathbf{A}| = 0`\\ "
+"）：它们的二次项与省略的交互作用相互平衡，因此，存在的交互作用不会影响拟合的系数。确定性筛选设计和 OMARS "
+"设计保护的则是主效应，其别名为零，但存在的交互作用会使二次项系数发生偏移：在这里，偏移量最多可达该交互作用系数的 :math:`0.77` 倍（OMARS 设计）和 :math:`1.09` "
+"倍（确定性筛选设计）；截距的偏移最多分别为 :math:`0.70` 倍和 :math:`0.43` "
+"倍。这是否重要，取决于所研究的系统，而不是设计：这是不考虑交互作用的代价，也正是在筛选研究找出活跃因子之后要再做一个后续设计的原因。"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"The pattern is easier to see than to tabulate. The figure below shows the absolute alias matrix "
+"for each design as a heatmap, the eleven fitted terms down the rows and the ten omitted two-factor"
+" interactions across the columns:"
+msgstr "这种模式用图来看比用表格更容易。下图以热图的形式显示每个设计的绝对别名矩阵，各行是十一个拟合项，各列是十个省略的二因子交互作用："
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "Absolute alias-matrix heatmaps for the four candidate designs"
+msgstr "四个候选设计的绝对别名矩阵热图"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"Absolute alias matrix :math:`|\\mathbf{A}|` for the four designs (rows: the eleven fitted terms; "
+"columns: the ten omitted two-factor interactions). The Box-Behnken and composite designs hold "
+"every entry at zero on this model; the OMARS and definitive screening designs keep the main-effect"
+" rows at zero and carry the bias on the intercept and quadratic rows, up to :math:`0.77` and "
+":math:`1.09` respectively, both on a quadratic."
+msgstr ""
+"四个设计的绝对别名矩阵 :math:`|\\mathbf{A}|`\\ （行：十一个拟合项；列：十个省略的二因子交互作用）。在这个模型上，Box-Behnken "
+"设计和复合设计的每个元素都为零；OMARS 设计和确定性筛选设计的主效应行保持为零，偏差出现在截距行和二次项行，最大分别为 :math:`0.77` 和 :math:`1.09`\\ "
+"，两者都出现在二次项上。"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"The same entanglement can also be shown as a correlation, which has no direction. The figure below"
+" shows the absolute correlation among the twenty model-effect columns, in three blocks separated "
+"by lines: the five main effects, the five quadratics, and the ten two-factor interactions the "
+"model leaves out. Pearson correlation centres each column, so the quadratics' positive mean does "
+"not inflate the values:"
+msgstr ""
+"同样的纠缠也可以用相关性来表示，相关性是没有方向的。下图显示二十个模型效应列之间的绝对相关性，分为由线隔开的三组：五个主效应、五个二次项，以及模型省略的十个二因子交互作用。Pearson "
+"相关会对每一列进行中心化，因此二次项列的平均值为正，并不会使相关值增大："
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "Absolute correlation colour maps among model-effect columns for the four designs"
+msgstr "四个设计的模型效应列之间的绝对相关性色图"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"Absolute correlation among the twenty model-effect columns, in three blocks (the main effects, the"
+" quadratics, and the two-factor interactions the model omits), separated by lines. The main-effect"
+" block is orthogonal to everything for every design. The main-effect and quadratic blocks are the "
+"fitted terms, so their worst off-diagonal is the table's maximum :math:`|r|` row (:math:`0.15`, "
+":math:`0.75`, :math:`0.31`, :math:`0.13`); the stronger correlations, :math:`0.83` for the OMARS "
+"design and :math:`0.50` for the definitive screening design, sit in the blocks that involve the "
+"omitted interactions, the same aliasing the matrix above measures."
+msgstr ""
+"二十个模型效应列之间的绝对相关性，分为三组（主效应、二次项，以及模型省略的二因子交互作用），由线隔开。对每个设计来说，主效应组都与其他所有列正交。主效应组和二次项组是拟合的项，因此它们非对角元素中的最大值就是表中最大"
+" :math:`|r|` 那一行（\\ :math:`0.15`\\ 、\\ :math:`0.75`\\ 、\\ :math:`0.31`\\ 、\\ :math:`0.13`\\ "
+"）；更强的相关性，即 OMARS 设计的 :math:`0.83` 和确定性筛选设计的 :math:`0.50`\\ ，出现在涉及省略的交互作用的各组中，也就是上面的矩阵所衡量的同一种别名关系。"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "What the table compares"
+msgstr "这张表比较的是什么"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"It is worth being clear about what the table compares. The model is already settled: we have "
+"committed to the eleven-term main-effects-plus-quadratics model and are comparing point-placement "
+"strategies, the designs, for estimating its coefficients and predicting from it. The criteria "
+"split along exactly that line. For *estimation*, the determinant criterion :math:`D` (unscaled and"
+" per run) and the summed coefficient variance :math:`A` summarise the whole parameter set, and "
+":math:`E`-optimality adds the worst single coefficient direction, the smallest eigenvalue of "
+":math:`\\mathbf{X}^T\\mathbf{X}`. It is the coefficient-space counterpart to the maximum "
+"prediction variance; like :math:`A` and the prediction rows it places the DSD clearly last "
+"(:math:`E = 0.85`), though at the top it ranks the OMARS design marginally above the Box-Behnken "
+"(:math:`2.64` versus :math:`2.54`). For *prediction*, the average and maximum prediction variance "
+"are the working analogues of :math:`I`- and :math:`G`-optimality. A model-discrimination criterion"
+" such as :math:`T`-optimality has no place here: it is defined only against a second, rival model,"
+" measuring the lack of fit of one against the other, so once a single model is settled there is no"
+" rival curve to be far from."
+msgstr ""
+"有必要说清楚这张表比较的是什么。模型已经确定：我们已选定十一项的主效应加二次项模型，比较的是布置实验点的各种策略，即各个设计，看它们如何估计该模型的系数并用该模型进行预测。各准则正是沿着这条界线分开的。对于\\"
+" **估计**\\ ，行列式准则 :math:`D`\\ （未标度的和按每次实验计的）以及系数方差之和 :math:`A` 概括了整组参数，\\ "
+":math:`E`-最优性则补充了最差的单个系数方向，即 :math:`\\mathbf{X}^T\\mathbf{X}` 的最小特征值。它是最大预测方差在系数空间中的对应量；与 "
+":math:`A` 和关于预测的各行一样，它明显把 DSD 排在最后（\\ :math:`E = 0.85`\\ ），不过在排名前列，它把 OMARS 设计排在略高于 Box-Behnken "
+"设计的位置（\\ :math:`2.64` 对 :math:`2.54`\\ ）。对于\\ **预测**\\ ，平均预测方差和最大预测方差就是 :math:`I`-最优性和 "
+":math:`G`-最优性在实际使用中的对应量。像 "
+":math:`T`-最优性这样的模型判别准则在这里没有位置：它只有在存在第二个竞争模型时才有定义，衡量的是一个模型相对于另一个模型的失拟，因此，一旦确定了单独一个模型，就没有竞争模型的曲线可供拉开距离了。"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"Two design-specific cautions sit alongside this. The composite design here is **face-centred** "
+"(axial runs at :math:`\\pm 1`) so that it stays on the same :math:`[-1, 1]` region as the others; "
+"a rotatable CCD would place those runs at :math:`\\pm 2`, scoring much better only by quietly "
+"spending experiments on a region twice as wide, which is not a fair comparison and explains the "
+"face-centred design's weaker curvature precision (its :math:`|r| = 0.75` and VIF of :math:`3.20`)."
+" And the families overlap: a face-centred composite design built on a resolution-V fraction is "
+"itself a strong OMARS design (its two-factor interactions are orthogonal to one another and to the"
+" quadratic effects), while a definitive screening design is a special case within the OMARS "
+"family, so think of these as a spectrum."
+msgstr ""
+"此外还有两点针对具体设计的注意事项。这里的复合设计是\\ **面心**\\ 的（轴向点实验位于 :math:`\\pm 1`\\ ），这样它与其他设计处在同一个区域 :math:`[-1, 1]`"
+" 中；可旋转的 CCD 会把这些实验放在 :math:`\\pm 2`\\ "
+"，它的得分会高得多，但这只是因为它把实验用在了宽度为两倍的区域上，这样的比较并不公平。这也解释了面心设计对弯曲的估计精度为什么较低（它的 :math:`|r| = 0.75`\\ ，VIF 为 "
+":math:`3.20`\\ ）。另外，各类设计之间是有重叠的：在分辨度 V 的部分析因设计上构造的面心复合设计，本身就是一个强 OMARS "
+"设计（它的二因子交互作用彼此正交，并且与二次效应也正交），而确定性筛选设计是 OMARS 系列中的一个特例，因此，应当把它们看作一个连续的谱系。"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "Two views of prediction variance"
+msgstr "预测方差的两种视角"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"The two views of prediction variance are worth seeing side by side, because the scaling by run "
+"count is exactly what leaves out the cost of running too few experiments."
+msgstr "把预测方差的两种视角并排来看是值得的，因为按实验次数进行标度，恰恰略去了实验次数过少的代价。"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"Reusing the four designs and the ``fds`` helper, the two panels are the same curves on the two "
+"scales:"
+msgstr "重复使用这四个设计和辅助函数 ``fds``\\ ，两幅图就是同样的曲线在两种尺度上的样子："
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"Two panels of fraction-of-design-space curves for the four response-surface designs: prediction "
+"variance scaled by the run count on the left, unscaled on the right"
+msgstr "四个响应曲面设计的两幅设计空间比例曲线图：左图为按实验次数标度的预测方差，右图为未标度的预测方差"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"FDS curves for the four response-surface designs, scaled (left) and unscaled (right). Scaling by "
+"the run count lowers the small DSD's curve; in real :math:`\\sigma^2` units the DSD curve is the "
+"highest and the larger Box-Behnken design's is the lowest over most of the region."
+msgstr ""
+"四个响应曲面设计的 FDS 曲线，标度的（左）和未标度的（右）。按实验次数标度会使小型 DSD 的曲线降低；以实际的 :math:`\\sigma^2` 单位计，DSD "
+"的曲线最高，而在区域的大部分范围内，较大的 Box-Behnken 设计的曲线最低。"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"Within either panel the rule from before still holds: a low and flat curve is what you want, and "
+"the right tail shows the worst case the sample found. The two panels differ only in how they put "
+"the designs on a common footing. The left panel is scaled, normalised by the number of runs, so it"
+" compares the designs per experiment; on that footing the thirteen-run DSD curve sits among the "
+"rest rather than far above them, and the lowest right tail belongs to the OMARS design. The "
+"table's :math:`G`, the maximum over the whole cube, puts it at :math:`13.2`, with the DSD just "
+"behind at :math:`13.9`. The right panel is unscaled, in real :math:`\\sigma^2` units, so it "
+"compares the variance actually obtained at the bench; there the DSD curve is the highest and the "
+"forty-six-run Box-Behnken the lowest over most of the region. The two views answer different "
+"questions, and they diverge because adding runs lowers the variance you obtain while leaving the "
+"per-run figure roughly fixed."
+msgstr ""
+"在每幅图中，前面的规则仍然成立：曲线低而平坦是理想的，右侧尾部显示取样中找到的最坏情况。两幅图的区别只在于用什么共同的基础来比较各设计。左图是标度的，按实验次数归一化，因此是按每次实验来比较各设计；在这个基础上，十三次实验的"
+" DSD 曲线位于其他曲线之间，而不是远高于它们，右侧尾部最低的是 OMARS 设计。表中的 :math:`G` 是整个立方体上的最大值，对 OMARS 设计为 :math:`13.2`\\ "
+"，DSD 紧随其后，为 :math:`13.9`\\ 。右图是未标度的，采用实际的 :math:`\\sigma^2` 单位，因此比较的是实际实验中真正得到的方差；在那里，DSD "
+"的曲线最高，而在区域的大部分范围内，四十六次实验的 Box-Behnken 设计最低。两种视角回答不同的问题，它们之所以不同，是因为增加实验会降低实际得到的方差，而按每次实验计的数值则大致不变。"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "A checklist for choosing among designs"
+msgstr "选择设计的检查清单"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "Let the purpose of the experiment set the priorities."
+msgstr "让实验的目的来决定优先次序。"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"**Screening** (which factors and effects matter): prioritise the power to detect a main effect, "
+"keep the correlations among any terms you might promote into the model low, and insist on a few "
+"residual degrees of freedom so that you can actually test significance. A saturated design with "
+"zero residual degrees of freedom fits its own data exactly and leaves *nothing* to estimate "
+":math:`\\sigma^2` with: no standard errors, no :math:`t`- or :math:`F`-tests, no power. Favour "
+"D-optimality here."
+msgstr ""
+"**筛选**\\ "
+"（哪些因子和效应重要）：优先考虑检测主效应的功效，使可能纳入模型的各项之间的相关性保持较低，并且一定要留有几个残差自由度，这样才能真正检验显著性。残差自由度为零的饱和设计会完全拟合自己的数据，\\"
+" **没有任何**\\ 信息可以用来估计 :math:`\\sigma^2`\\ ：没有标准误，没有 :math:`t` 检验或 :math:`F` 检验，也没有功效。这里宜采用 D-最优性。"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"**Optimization / response surfaces** (map the surface and find the optimum): lead with the FDS "
+"plot and I-optimality (the average prediction variance over the region), then quadratic "
+"estimability, then how the design behaves when projected onto the subset of factors that turn out "
+"to be active. Favour a design whose FDS curve is low and flat."
+msgstr ""
+"**优化 / 响应曲面**\\ （描绘曲面并找到最优点）：首先看 FDS 图和 I-最优性（区域内的平均预测方差），然后看二次效应的可估性，再看把设计投影到最终活跃的那部分因子上时表现如何。宜采用"
+" FDS 曲线低而平坦的设计。"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"Two rules of thumb close the loop. First, use **D for estimation and I for prediction**; they "
+"frequently disagree, so choose by what you will actually do with the model. Second, **compare "
+"D-efficiency only between designs of the same number of runs**: across different run counts it "
+"gives the larger design no credit for its extra runs, so a small design can score as high as a "
+"large one that estimates and predicts more precisely. Judge larger-versus-smaller on the "
+"quantities that carry real units: average coefficient variance, prediction variance, power, and "
+"the number of residual degrees of freedom."
+msgstr ""
+"最后是两条经验法则。第一，\\ **估计用 D，预测用 I**\\ ；两者常常不一致，因此应根据您实际要用模型做什么来选择。第二，\\ **只在实验次数相同的设计之间比较 D-效率**\\ "
+"：当实验次数不同时，它不会因为较大的设计多做了实验而给予任何加分，因此，一个小设计的得分可能与一个大设计一样高，而后者的估计和预测都更精确。判断较大与较小的设计时，应依据带有实际单位的量：平均系数方差、预测方差、功效和残差自由度的个数。"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"Read the whole comparison as an illustration of the process, not as a ranking of the design "
+"families. The table orders these particular designs on one model and one region; it is not a claim"
+" that a family is best. That is clearest for the OMARS row: the catalogue holds many OMARS designs"
+" for five factors, of different run sizes and aliasing trade-offs, and the twenty-five-run design "
+"here is just the one the generator's A-optimality search returns, so its numbers describe that "
+"member rather than OMARS designs as a class. Change the member, the model, or the region and the "
+"rows shift. What carries from one study to the next is the method, building the information matrix"
+" and reading precision, separability, bias, and power from it."
+msgstr ""
+"请把整个比较看作对这一过程的说明，而不是对各类设计的排名。这张表是在一个模型和一个区域上对这几个具体设计的排序，并不是说某一类设计最好。这一点在 OMARS 那一行最为明显：目录中有许多五因子的 "
+"OMARS 设计，它们的实验次数和别名方面的权衡各不相同，这里的二十五次实验设计只是生成程序按 A-最优性搜索所返回的那一个，因此它的数值描述的是这个成员，而不是整个 OMARS "
+"设计类别。如果更换成员、模型或区域，各行的数值就会改变。能从一项研究带到下一项研究的是方法，即构造信息矩阵，并从中读出精度、可分离性、偏差和功效。"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"`Factorial <https://factori.al/>`__, the designed-experiments app, builds this kind of comparison "
+"in the browser for other factors and models: it generates each design the factor count allows and "
+"reports the :ref:`nine measures <DOE-omars-metric-choice>`, with FDS curves and correlation colour"
+" maps."
+msgstr ""
+"实验设计应用 `Factorial <https://factori.al/>`__ 可以在浏览器中针对其他因子和模型进行这样的比较：它会生成因子个数所允许的每一种设计，并报告\\ "
+":ref:`九种度量 <DOE-omars-metric-choice>`\\ ，同时给出 FDS 曲线和相关性色图。"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "**Readings**"
+msgstr "**阅读材料**"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"Box, Hunter and Hunter, *Statistics for Experimenters*, 2nd edition, for the factorial and "
+"response-surface groundwork."
+msgstr "Box, Hunter and Hunter, *Statistics for Experimenters*, 2nd edition，介绍析因设计和响应曲面的基础知识。"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"Myers, Montgomery and Anderson-Cook, *Response Surface Methodology*, for prediction variance, the "
+"scaled prediction variance, and FDS plots."
+msgstr "Myers, Montgomery and Anderson-Cook, *Response Surface Methodology*\\ ，介绍预测方差、标度预测方差和 FDS 图。"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"Anderson-Cook, Borror and Montgomery, \"Response surface design evaluation and comparison\", "
+"*Journal of Statistical Planning and Inference*, **139**, 629--641, 2009 "
+"(`doi:10.1016/j.jspi.2008.04.004 <https://doi.org/10.1016/j.jspi.2008.04.004>`__), and its "
+"published discussion, for the fraction-of-design-space comparison and the case for judging designs"
+" on prediction variance."
+msgstr ""
+"Anderson-Cook, Borror and Montgomery, \"Response surface design evaluation and comparison\", "
+"*Journal of Statistical Planning and Inference*, **139**, 629--641, 2009（\\ "
+"`doi:10.1016/j.jspi.2008.04.004 <https://doi.org/10.1016/j.jspi.2008.04.004>`__\\ "
+"），及其发表的讨论，介绍设计空间比例的比较，以及用预测方差评价设计的理由。"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"Goos and Núñez Ares, \"Response to Letter to the Editor\", *Technometrics*, **67**, 189--191, 2025"
+" (`doi:10.1080/00401706.2024.2379849 <https://doi.org/10.1080/00401706.2024.2379849>`__), on why "
+"absolute efficiencies and scaled prediction variance mislead when designs differ in run size, and "
+"why power and unscaled prediction variance are the comparisons that hold up."
+msgstr ""
+"Goos and Núñez Ares, \"Response to Letter to the Editor\", *Technometrics*, **67**, 189--191, "
+"2025（\\ `doi:10.1080/00401706.2024.2379849 <https://doi.org/10.1080/00401706.2024.2379849>`__\\ "
+"），说明当设计的实验次数不同时，绝对效率和标度预测方差为什么会产生误导，以及为什么功效和未标度的预测方差才是站得住脚的比较依据。"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"Goos and Jones, *Optimal Design of Experiments: A Case Study Approach*, for the information-matrix"
+" view of the optimality criteria."
+msgstr "Goos and Jones, *Optimal Design of Experiments: A Case Study Approach*\\ ，从信息矩阵的角度介绍各种最优性准则。"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"Jones and Nachtsheim, \"A Class of Three-Level Designs for Definitive Screening in the Presence of"
+" Second-Order Effects\", *Journal of Quality Technology*, **43**, 1--15, 2011 "
+"(`doi:10.1080/00224065.2011.11917841 <https://doi.org/10.1080/00224065.2011.11917841>`__), for the"
+" effect-sparsity and projection rationale behind definitive screening designs."
+msgstr ""
+"Jones and Nachtsheim, \"A Class of Three-Level Designs for Definitive Screening in the Presence of"
+" Second-Order Effects\", *Journal of Quality Technology*, **43**, 1--15, 2011（\\ "
+"`doi:10.1080/00224065.2011.11917841 <https://doi.org/10.1080/00224065.2011.11917841>`__\\ "
+"），介绍确定性筛选设计背后的效应稀疏性和投影依据。"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"Núñez Ares and Goos, \"Enumeration and Multicriteria Selection of Orthogonal Minimally Aliased "
+"Response Surface Designs\", *Technometrics*, **62**, 21--36, 2020 "
+"(`doi:10.1080/00401706.2018.1549103 <https://doi.org/10.1080/00401706.2018.1549103>`__), and the "
+"review by Goos, \"OMARS designs for factor screening and response surface experimentation in one "
+"step: A review\", *WIREs Computational Statistics*, **17**, e70018, 2025 (`doi:10.1002/wics.70018 "
+"<https://doi.org/10.1002/wics.70018>`__), for the OMARS family used in the comparison above."
+msgstr ""
+"Núñez Ares and Goos, \"Enumeration and Multicriteria Selection of Orthogonal Minimally Aliased "
+"Response Surface Designs\", *Technometrics*, **62**, 21--36, 2020（\\ "
+"`doi:10.1080/00401706.2018.1549103 <https://doi.org/10.1080/00401706.2018.1549103>`__\\ ），以及 Goos "
+"的综述 \"OMARS designs for factor screening and response surface experimentation in one step: A "
+"review\", *WIREs Computational Statistics*, **17**, e70018, 2025（\\ `doi:10.1002/wics.70018 "
+"<https://doi.org/10.1002/wics.70018>`__\\ ），介绍上面的比较中使用的 OMARS 系列。"

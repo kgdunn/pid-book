@@ -1,0 +1,151 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: latent-variable-modelling/projection-to-latent-structures/coefficient-plots-in-pls.rst
+msgid "Coefficient plots in PLS"
+msgstr "PLS의 계수 그림"
+
+#: latent-variable-modelling/projection-to-latent-structures/coefficient-plots-in-pls.rst
+msgid ""
+"After building an initial PLS model some of the most informative plots to investigate are plots of"
+" the :math:`\\mathbf{r:c}` vectors: using either bar plots or scatter plots. (The notation "
+":math:`\\mathbf{r:c}` implies we superimpose a plot of :math:`\\mathbf{r}` on a plot of "
+":math:`\\mathbf{c}`.) These plots show the relationship between variables in |X|, between "
+"variables in |Y|, as well as the latent variable relationship between these two spaces. The number"
+" of latent variables, |A|, is a much smaller number than the original variables, :math:`K + M`, "
+"effectively compressing the data into a small number of informative plots."
+msgstr ""
+"처음으로 PLS 모형을 만든 뒤에 살펴볼 그림 가운데 가장 많은 정보를 주는 것은 벡터 :math:`\\mathbf{r:c}`\\ 를 막대 그림이나 산점도로 나타낸 그림입니다."
+" (표기 :math:`\\mathbf{r:c}`\\ 는 :math:`\\mathbf{r}`\\ 의 그림과 :math:`\\mathbf{c}`\\ 의 그림을 겹쳐 그린다는 "
+"뜻입니다.) 이 그림들은 |X|-변수들 사이의 관계와 |Y|-변수들 사이의 관계, 그리고 이 두 공간 사이의 잠재변수 관계를 보여 줍니다. 잠재변수의 수 |A|\\ 는 원래 "
+"변수의 수 :math:`K + M`\\ 보다 훨씬 작으므로, 데이터를 많은 정보를 담은 몇 개의 그림으로 압축하는 효과가 있습니다."
+
+#: latent-variable-modelling/projection-to-latent-structures/coefficient-plots-in-pls.rst
+msgid ""
+"There are models where the number of components is of moderate size, around |A| = 4 to 8, in which"
+" case there are several combinations of :math:`\\mathbf{r:c}` plots to view. If we truly want to "
+"understand how all the |X| and |Y| variables are related, then we must spend time investigating "
+"all these plots. However, the coefficient plot can be a useful compromise if one wants to learn, "
+"in a single plot, how the |X| variables are related to the |Y| variables using *all* |A| "
+"*components*."
+msgstr ""
+"성분의 수가 |A| = 4에서 8 정도로 어느 정도 많은 모형에서는 살펴볼 :math:`\\mathbf{r:c}`\\ 의 조합이 여러 개 있습니다. 모든 |X|-변수와 "
+"|Y|-변수가 어떻게 관련되는지 제대로 이해하려면 시간을 들여 이 그림들을 모두 조사해야 합니다. 그러나 |A|\\ **개의 성분을 모두** 사용했을 때 |X|-변수들이 "
+"|Y|-변수들과 어떻게 관련되는지를 그림 하나에서 알아보려면, 계수 그림이 유용한 절충안이 될 수 있습니다."
+
+#: latent-variable-modelling/projection-to-latent-structures/coefficient-plots-in-pls.rst
+msgid "Caution using the coefficients"
+msgstr "계수를 사용할 때의 주의 사항"
+
+#: latent-variable-modelling/projection-to-latent-structures/coefficient-plots-in-pls.rst
+msgid ""
+"The coefficients turn PLS into something like multiple linear regression: they go directly from "
+"the |X|'s to the |Y|'s, using :math:`\\widehat{\\mathbf{y}}'_\\text{new} = "
+"\\mathbf{x}'_\\text{new} \\beta`. The prediction is the same as the one through the scores, but "
+"the checks on the way are lost."
+msgstr ""
+"계수를 사용하면 PLS는 다중선형회귀와 비슷해집니다. :math:`\\widehat{\\mathbf{y}}'_\\text{new} = "
+"\\mathbf{x}'_\\text{new} \\beta`\\ 를 사용하여 |X|\\ 에서 |Y|\\ 로 바로 갑니다. 예측값은 스코어를 거쳐 구한 것과 같지만, 그 과정에서 "
+"할 수 있는 점검을 잃게 됩니다."
+
+#: latent-variable-modelling/projection-to-latent-structures/coefficient-plots-in-pls.rst
+msgid ""
+"One of the major benefits of a PLS model is that we first calculate the scores, then verify |T2| "
+"and SPE are below their critical limits, e.g. 95% limits. If so, then we go ahead and calculate "
+"the predictions of |Y|. Direct calculation of |Y| bypasses this helpful information. Furthermore, "
+"using the :math:`\\beta` coefficients directly means that we cannot handle missing data."
+msgstr ""
+"PLS 모형의 주요 이점 가운데 하나는 먼저 스코어를 계산한 다음, |T2|\\ 와 SPE가 임계값(예: 95% 한계)보다 작은지 확인한다는 것입니다. 그렇다면 이어서 "
+"|Y|\\ 의 예측값을 계산합니다. |Y|\\ 를 직접 계산하면 이 유용한 정보를 건너뛰게 됩니다. 또한 계수 :math:`\\beta`\\ 를 직접 사용하면 결측 데이터를 "
+"다룰 수 없습니다."
+
+#: latent-variable-modelling/projection-to-latent-structures/coefficient-plots-in-pls.rst
+msgid "*Use the coefficients to learn about your system*, and predict through the scores."
+msgstr "**계수는 시스템에 대해 배우는 데 사용하고**, 예측은 스코어를 거쳐서 하십시오."
+
+#: latent-variable-modelling/projection-to-latent-structures/coefficient-plots-in-pls.rst
+msgid ""
+"The coefficient plot is derived as follows. First preprocess the new observation, "
+":math:`\\mathbf{x}_\\text{new,raw}`, to obtain :math:`\\mathbf{x}_\\text{new}`."
+msgstr ""
+"계수 그림은 다음과 같이 유도합니다. 먼저 새로운 관측값 :math:`\\mathbf{x}_\\text{new,raw}`\\ 를 전처리하여 "
+":math:`\\mathbf{x}_\\text{new}`\\ 를 얻습니다."
+
+#: latent-variable-modelling/projection-to-latent-structures/coefficient-plots-in-pls.rst
+msgid ""
+"Project the new observation onto the model to get scores: :math:`\\mathbf{t}'_\\text{new} = "
+"\\mathbf{x}'_\\text{new} \\mathbf{R}`."
+msgstr ""
+"새로운 관측값을 모형 위로 투영하여 스코어를 얻습니다: :math:`\\mathbf{t}'_\\text{new} = \\mathbf{x}'_\\text{new} "
+"\\mathbf{R}`."
+
+#: latent-variable-modelling/projection-to-latent-structures/coefficient-plots-in-pls.rst
+msgid ""
+"Calculate the predicted :math:`\\widehat{\\mathbf{y}}'_\\text{new} = \\mathbf{t}'_\\text{new} "
+"\\mathbf{C}'` using these scores."
+msgstr ""
+"이 스코어를 사용하여 예측값을 계산합니다: :math:`\\widehat{\\mathbf{y}}'_\\text{new} = \\mathbf{t}'_\\text{new} "
+"\\mathbf{C}'`."
+
+#: latent-variable-modelling/projection-to-latent-structures/coefficient-plots-in-pls.rst
+msgid "Now combine these steps:"
+msgstr "이제 이 단계들을 결합합니다."
+
+#: latent-variable-modelling/projection-to-latent-structures/coefficient-plots-in-pls.rst
+msgid ""
+"where the matrix :math:`\\beta` is a :math:`K \\times M` matrix: each column in :math:`\\beta` "
+"contains the regression coefficients for all |K| of the |X| variables, showing how they are "
+"related to each of the |M| |Y|-variables."
+msgstr ""
+"여기서 행렬 :math:`\\beta`\\ 는 :math:`K \\times M` 행렬입니다. :math:`\\beta`\\ 의 각 열에는 |K|\\ 개의 |X|-변수 모두에 "
+"대한 회귀계수가 들어 있으며, 이 변수들이 |M|\\ 개의 |Y|-변수 각각과 어떻게 관련되는지 보여 줍니다."
+
+#: latent-variable-modelling/projection-to-latent-structures/coefficient-plots-in-pls.rst
+msgid ""
+"From this derivation we see these regression coefficients are a function of *all* the latent "
+"variables in the model, since :math:`\\mathbf{R} = "
+"\\mathbf{W}\\left(\\mathbf{P}'\\mathbf{W}\\right)^{-1}` as shown in :ref:`an earlier section "
+"<LVM_PLS_W_and_R>`."
+msgstr ""
+"이 유도에서 회귀계수는 모형에 있는 **모든** 잠재변수의 함수라는 것을 알 수 있습니다. :ref:`앞의 절 <LVM_PLS_W_and_R>`\\ 에서 보았듯이 "
+":math:`\\mathbf{R} = \\mathbf{W}\\left(\\mathbf{P}'\\mathbf{W}\\right)^{-1}`\\ 이기 때문입니다."
+
+#: latent-variable-modelling/projection-to-latent-structures/coefficient-plots-in-pls.rst
+msgid ""
+"In the example below there were :math:`A=6` components, and :math:`K=14` and :math:`M=5`. The "
+"model was fitted to all :math:`N=54` rows of the LDPE data, with |X| and |Y| centered and scaled, "
+"so the coefficients are for the scaled variables. Investigating all 6 of the  "
+":math:`\\mathbf{r:c}` vectors is informative, but the coefficient plot provides an efficient way "
+"to understand how the |X| variables are related to this particular |Y| variable across all the "
+"components in the model."
+msgstr ""
+"아래 예에서는 성분이 :math:`A=6`\\ 개이고, :math:`K=14`, :math:`M=5`\\ 입니다. 이 모형은 |X|\\ 와 |Y|\\ 를 중심화하고 척도화한 "
+"다음 LDPE 데이터의 :math:`N=54`\\ 개 행을 모두 사용하여 적합한 것입니다. 따라서 이 계수는 척도화한 변수에 대한 것입니다. 6개의 벡터 "
+":math:`\\mathbf{r:c}`\\ 를 모두 조사하면 많은 정보를 얻을 수 있지만, 계수 그림을 사용하면 모형의 모든 성분에 걸쳐 |X|-변수들이 이 특정한 "
+"|Y|-변수와 어떻게 관련되는지를 효율적으로 이해할 수 있습니다."
+
+#: latent-variable-modelling/projection-to-latent-structures/coefficient-plots-in-pls.rst
+msgid ""
+"Regression coefficients of the fourteen X-variables for conversion, sorted and coloured by sign"
+msgstr "전환율에 대한 X-변수 열네 개의 회귀계수. 크기순으로 정렬하고 부호에 따라 색을 달리했습니다."
+
+#: latent-variable-modelling/projection-to-latent-structures/coefficient-plots-in-pls.rst
+msgid ""
+"In this example the ``Tin``, ``z2``, ``Tcin2`` and ``Tmax2``, ``Fi2``, ``Fi1``, ``Tmax1``, and "
+"``Press`` variables are all related to conversion, the |y| variable. This does not imply cause and"
+" effect. A coefficient shows how the model's prediction of conversion changes with that variable "
+"when the other variables are held fixed. With correlated |X|-variables it can differ in size, and "
+"even in sign, from the simple correlation between that variable and conversion: ``Tin`` has the "
+"largest coefficient in the plot, yet its simple correlation with conversion is the weakest of "
+"these eight variables."
+msgstr ""
+"이 예에서는 ``Tin``, ``z2``, ``Tcin2``, ``Tmax2``, ``Fi2``, ``Fi1``, ``Tmax1``, ``Press`` 변수가 모두 "
+"|y|-변수인 전환율과 관련되어 있습니다. 이것이 원인과 결과를 뜻하지는 않습니다. 계수는 다른 변수들을 고정했을 때 그 변수에 따라 모형의 전환율 예측값이 어떻게 변하는지를 "
+"보여 줍니다. |X|-변수들이 상관되어 있으면 계수는 그 변수와 전환율 사이의 단순 상관과 크기가 다를 수 있고, 부호까지 다를 수 있습니다. ``Tin``\\ 은 이 그림에서"
+" 계수가 가장 크지만, 전환율과의 단순 상관은 이 여덟 변수 가운데 가장 약합니다."

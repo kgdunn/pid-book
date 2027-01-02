@@ -1,0 +1,265 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: design-analysis-experiments/blocking-and-confounding-for-disturbances.rst
+msgid "Blocking and confounding for disturbances"
+msgstr "用划分区组和混杂处理干扰"
+
+#: design-analysis-experiments/blocking-and-confounding-for-disturbances.rst
+msgid "Characterization of disturbances"
+msgstr "干扰的表征"
+
+#: design-analysis-experiments/blocking-and-confounding-for-disturbances.rst
+msgid ""
+"External disturbances will always have an effect on our response variable, :math:`y`. Operators, "
+"ambient conditions, physical equipment, lab analyses, and time-dependent effects (catalyst "
+"deactivation, fouling), will impact the response. This is why it is crucial to :ref:`randomize "
+"<DOE-randomization>` the order of experiments: so that these **unknown, unmeasurable, and "
+"uncontrollable** disturbances cannot systematically affect the response."
+msgstr ""
+"外部干扰总会对响应变量 :math:`y` 产生影响。操作人员、环境条件、设备、实验室分析以及随时间变化的效应（催化剂失活、结垢）都会影响响应。因此，将实验顺序\\ :ref:`随机化 <DOE-"
+"randomization>`\\ 至关重要：这样，这些\\ **未知、无法测量且无法控制**\\ 的干扰就不会系统性地影响响应。"
+
+#: design-analysis-experiments/blocking-and-confounding-for-disturbances.rst
+msgid ""
+"However, certain disturbances are **known, or controllable, or measurable**. For these cases we "
+"perform pairing and blocking. We have already discussed pairing in the :ref:`univariate section "
+"<univariate_paired_tests>`: pairing is when two experiments are run on the same subject and we "
+"analyze the differences in the two response values, rather than the actual response values. If the"
+" effect of the disturbance has the same magnitude on both experiments, then that disturbance will "
+"cancel out when calculating the difference. The magnitude of the disturbance is expected to be "
+"different between paired experiments, but is expected to be the same within the two values of the "
+"pair."
+msgstr ""
+"不过，有些干扰是\\ **已知的、可控制的或可测量的**\\ 。对于这些情况，我们采用配对和划分区组。我们已经在\\ :ref:`单变量一节 "
+"<univariate_paired_tests>`\\ "
+"中讨论过配对：配对是指在同一个对象上进行两次实验，然后分析两个响应值之差，而不是分析响应值本身。如果干扰对两次实验的影响大小相同，那么在计算差值时，这种干扰就会抵消。预期不同配对之间的干扰大小有所不同，但在同一配对的两个值之内，干扰大小应当相同。"
+
+#: design-analysis-experiments/blocking-and-confounding-for-disturbances.rst
+msgid ""
+"Blocking is slightly different: blocking is a special way of running the experiment so that the "
+"disturbance actually does affect the response, but we construct the experiment so that this effect"
+" is not misleading."
+msgstr "划分区组略有不同：它是一种特殊的实验安排方式，干扰确实会影响响应，但我们通过构造实验，使这种影响不会产生误导。"
+
+#: design-analysis-experiments/blocking-and-confounding-for-disturbances.rst
+msgid ""
+"Finally, a disturbance can be characterized as a **controlled disturbance**, in which case it "
+"isn't a disturbance anymore, as it is held constant for all experiments, and its effect cancels "
+"out. But it might be important to investigate  the controlled disturbance, especially if the "
+"system is operated later on when this disturbance is at a different level."
+msgstr ""
+"最后，有的干扰可以称为\\ **受控干扰**\\ "
+"，这时它就不再是干扰了，因为它在所有实验中都保持恒定，其影响会抵消。但是，研究受控干扰可能很重要，尤其是当系统以后要在该干扰处于不同水平的情况下运行时。"
+
+#: design-analysis-experiments/blocking-and-confounding-for-disturbances.rst
+msgid "Blocking and confounding"
+msgstr "划分区组与混杂"
+
+#: design-analysis-experiments/blocking-and-confounding-for-disturbances.rst
+msgid ""
+"It is common for known, or controllable or measurable factors to have an effect on the response. "
+"However these disturbance factors might not be of interest to us during the experiment. Cases are:"
+msgstr "已知的、可控制的或可测量的因子对响应产生影响，这种情况很常见。不过，在实验中，我们可能并不关心这些干扰因子。具体情况有："
+
+#: design-analysis-experiments/blocking-and-confounding-for-disturbances.rst
+msgid ""
+"*Known and measurable, not controlled*: Reactor vessel A is known to achieve a slightly better "
+"response, on average, than reactor B. However both reactors must be used to complete the "
+"experiments in the short time available."
+msgstr "**已知且可测量，但未受控制**\\ ：已知反应器 A 的响应平均略好于反应器 B。但为了在有限的时间内完成实验，两个反应器都必须使用。"
+
+#: design-analysis-experiments/blocking-and-confounding-for-disturbances.rst
+msgid ""
+"*Known, but not measurable nor controlled*: There is not enough material to perform all "
+":math:`2^3` runs, there is only enough for 4 runs. The impurity in either the first batch (batch "
+"1) for 4 experiments, or the second batch (batch 2) for the other 4 runs will be different, and "
+"might either increase or decrease the response variable (we don't know the effect it will have)."
+msgstr ""
+"**已知，但既不可测量，也未受控制**\\ ：原料不够进行全部 :math:`2^3` 次实验，只够 4 次实验。用于 4 次实验的第一批原料（批次 1）与用于另外 4 次实验的第二批原料（批次 "
+"2），其中的杂质会有所不同，可能使响应变量增大，也可能使其减小（我们不知道它会产生什么影响）。"
+
+#: design-analysis-experiments/blocking-and-confounding-for-disturbances.rst
+msgid ""
+"*Known, measurable and controlled*: Reactor vessel A and B have a known, measurable effect on the "
+"output, :math:`y`. To control for this effect we perform all experiments in either reactor A or B,"
+" to prevent the reactor effect from :index:`confounding` (confusing) our results."
+msgstr ""
+"**已知、可测量且受控制**\\ ：反应器 A 和 B 对输出 :math:`y` 有已知的、可测量的影响。为了控制这种影响，我们把所有实验都放在反应器 A 或都放在反应器 B "
+"中进行，以防止反应器的影响与我们的结果\\ :index:`混杂 <confounding>`\\ （混淆）在一起。"
+
+#: design-analysis-experiments/blocking-and-confounding-for-disturbances.rst
+msgid ""
+"Cube showing a two-level, three-factor factorial split into two blocks on the ABC interaction"
+msgstr "立方体，显示按 ABC 交互作用划分为两个区组的二水平三因子析因设计"
+
+#: design-analysis-experiments/blocking-and-confounding-for-disturbances.rst
+msgid ""
+"In this section then we will deal with disturbances that are known, but their effect may or may "
+"not be measurable. We will also assume that we cannot control that disturbance, but we would like "
+"to minimize its effect."
+msgstr "本节将讨论已知的干扰，其影响可能可以测量，也可能无法测量。我们还假设无法控制这种干扰，但希望尽量减小它的影响。"
+
+#: design-analysis-experiments/blocking-and-confounding-for-disturbances.rst
+msgid ""
+"For example, if we don't have enough material for all :math:`2^3` runs, but only enough for 4 "
+"runs, the question is how to arrange the 2 sets of 4 runs so that the known, but unmeasurable "
+"disturbance from the impurity has the least effect on our results and interpretation of the 3 "
+"factors."
+msgstr ""
+"例如，如果原料不够进行全部 :math:`2^3` 次实验，而只够 4 次实验，那么问题就是：如何安排这 2 组各 4 次的实验，使来自杂质的已知但不可测量的干扰对结果以及对 3 "
+"个因子的解释影响最小。"
+
+#: design-analysis-experiments/blocking-and-confounding-for-disturbances.rst
+msgid ""
+"Our approach is to intentionally *confound*  the effect of the disturbance with an effect that is "
+"expected to be the least significant. The :math:`A \\times B \\times C` interaction term is almost"
+" always going to be small for many systems, so we will split the runs that the first 4 are run at "
+"the low level of :math:`ABC` and the other four at the high level, as illustrated."
+msgstr ""
+"我们的做法是，有意让干扰的影响与预期最不显著的效应\\ **混杂**\\ （\\ *confound*\\ ）。对许多系统来说，\\ :math:`A \\times B \\times C` "
+"交互作用项几乎总是很小，因此我们这样划分各次实验：前 4 次实验在 :math:`ABC` 的低水平下进行，另外四次在其高水平下进行，如图所示。"
+
+#: design-analysis-experiments/blocking-and-confounding-for-disturbances.rst
+msgid ""
+"Each group of 4 runs is called a *block* and the process of creating these 2 blocks is called "
+":index:`blocking <pair: blocking; experiments>`. The experiments within each block must be run in "
+"random order."
+msgstr ""
+"每组 4 次实验称为一个\\ **区组**\\ （\\ *block*\\ ），构造这 2 个区组的过程称为\\ :index:`划分区组 <pair: blocking; "
+"experiments>`\\ （\\ *blocking*\\ ）。每个区组内的实验必须按随机顺序进行。"
+
+#: design-analysis-experiments/blocking-and-confounding-for-disturbances.rst
+msgid "Experiment"
+msgstr "实验"
+
+#: design-analysis-experiments/blocking-and-confounding-for-disturbances.rst
+msgid "Response, :math:`y`"
+msgstr "响应 :math:`y`"
+
+#: design-analysis-experiments/blocking-and-confounding-for-disturbances.rst
+msgid "|-| (batch 1)"
+msgstr "|-|\\ （批次 1）"
+
+#: design-analysis-experiments/blocking-and-confounding-for-disturbances.rst
+msgid "|+| (batch 2)"
+msgstr "|+|\\ （批次 2）"
+
+#: design-analysis-experiments/blocking-and-confounding-for-disturbances.rst
+msgid ""
+"If the raw material has a significant effect on the response variable, then we will not be able to"
+" tell whether it was due to the :math:`A \\times B \\times C` interaction, or due to the raw "
+"material, since :math:`\\hat{\\beta}_{ABC} \\rightarrow \\underbrace{\\text{ABC "
+"interaction}}_{\\text{expected to be small}} + \\text{raw material effect}`."
+msgstr ""
+"如果原料对响应变量有显著影响，那么我们将无法判断这是由 :math:`A \\times B \\times C` 交互作用引起的，还是由原料引起的，因为 "
+":math:`\\hat{\\beta}_{ABC} \\rightarrow \\underbrace{\\text{ABC interaction}}_{\\text{expected to "
+"be small}} + \\text{raw material effect}`\\ 。"
+
+#: design-analysis-experiments/blocking-and-confounding-for-disturbances.rst
+msgid ""
+"But the small loss due to this confusion of effects, is the gain that we can still estimate the "
+"main effects and two-factor interactions without bias, provided the effect of the disturbance is "
+"constant. Let's see how we get this result by denoting :math:`\\widetilde{y}_i` as a :math:`y` "
+"response from the first batch of materials and let :math:`\\mathring{y}_i` denote a response from "
+"the second batch."
+msgstr ""
+"不过，效应混淆带来的这点小损失换来的是：只要干扰的影响是恒定的，我们仍然可以无偏地估计主效应和二因子交互作用。让我们看看这个结果是如何得到的：用 :math:`\\widetilde{y}_i` "
+"表示使用第一批原料得到的响应 :math:`y`\\ ，用 :math:`\\mathring{y}_i` 表示使用第二批原料得到的响应。"
+
+#: design-analysis-experiments/blocking-and-confounding-for-disturbances.rst
+msgid ""
+"Each estimate is the corresponding column of :math:`\\pm 1` signs applied to the responses. A "
+":index:`contrast <pair: contrast; experiments>` is a weighted sum of the responses in which the "
+"weights add to zero. Each main effect and each interaction of a two-level factorial is a contrast,"
+" with weights from its column of plus and minus signs, which holds as many plus signs as minus "
+"signs. Writing :math:`\\widetilde{y}` for a batch 1 response and :math:`\\mathring{y}` for a batch"
+" 2 response, the seven contrasts, :math:`c_A` to :math:`c_{ABC}`, are:"
+msgstr ""
+"每个估计值都是把相应列的 :math:`\\pm 1` 符号作用于各个响应而得到的。\\ :index:`对比 <pair: contrast; experiments>`\\ （\\ "
+"*contrast*\\ ）是响应的加权和，其中各权重之和为零。二水平析因设计的每个主效应和每个交互作用都是一个对比，其权重来自相应的正负号列，该列中正号与负号的个数相等。用 "
+":math:`\\widetilde{y}` 表示批次 1 的响应，用 :math:`\\mathring{y}` 表示批次 2 的响应，则从 :math:`c_A` 到 "
+":math:`c_{ABC}` 的七个对比为："
+
+#: design-analysis-experiments/blocking-and-confounding-for-disturbances.rst
+msgid ""
+"Each coefficient is its contrast divided by 8, the number of runs: :math:`\\hat{\\beta}_A = c_A / "
+"8`, and likewise for the other six."
+msgstr "每个系数等于相应的对比除以实验次数 8：\\ :math:`\\hat{\\beta}_A = c_A / 8`\\ ，其余六个也是如此。"
+
+#: design-analysis-experiments/blocking-and-confounding-for-disturbances.rst
+msgid ""
+"Now imagine the :math:`y` response was raised by :math:`g` units for every batch 1 experiment and "
+"by :math:`h` units for every batch 2 experiment. The bias this adds to a contrast is :math:`g` "
+"times the sum of that contrast's signs on the batch 1 runs, plus :math:`h` times the sum of its "
+"signs on the batch 2 runs. Take :math:`c_A`: its batch 1 runs are 1, 4, 6, 7 with signs :math:`-, "
+"+, +, -` which sum to zero, and its batch 2 runs are 2, 3, 5, 8 with signs :math:`+, -, -, +` "
+"which also sum to zero, so the bias is :math:`0 \\cdot g + 0 \\cdot h = 0`. The same holds for "
+"every main effect and every two-factor interaction: each is orthogonal to the :math:`ABC` column "
+"that defines the blocks, so its signs balance within each batch and the biases :math:`g` and "
+":math:`h` cancel exactly."
+msgstr ""
+"现在设想，批次 1 的每次实验，其响应 :math:`y` 都升高了 :math:`g` 个单位；批次 2 的每次实验，其响应都升高了 :math:`h` 个单位。由此给一个对比带来的偏差，等于 "
+":math:`g` 乘以该对比在批次 1 各次实验上的符号之和，再加上 :math:`h` 乘以它在批次 2 各次实验上的符号之和。以 :math:`c_A` 为例：批次 1 的实验为 "
+"1、4、6、7，符号为 :math:`-, +, +, -`\\ ，其和为零；批次 2 的实验为 2、3、5、8，符号为 :math:`+, -, -, +`\\ ，其和也为零。因此，偏差为 "
+":math:`0 \\cdot g + 0 \\cdot h = 0`\\ 。每个主效应和每个二因子交互作用都是如此：它们都与定义区组的 :math:`ABC` "
+"列正交，因此其符号在每个批次内是平衡的，偏差 :math:`g` 和 :math:`h` 恰好抵消。"
+
+#: design-analysis-experiments/blocking-and-confounding-for-disturbances.rst
+msgid ""
+"The :math:`ABC` contrast is the exception. By construction batch 1 is the four runs with "
+":math:`ABC = -1` and batch 2 the four with :math:`ABC = +1`, so :math:`c_{ABC}` has all :math:`-1`"
+" signs on batch 1 and all :math:`+1` on batch 2. Its bias is :math:`(-4)g + (+4)h = 4(h - g)`, "
+"which is a bias of :math:`(h - g)/2` on the coefficient :math:`\\hat{\\beta}_{ABC}`: the whole "
+"batch-to-batch difference lands on :math:`\\hat{\\beta}_{ABC}`, which is why the block is "
+"confounded with the three-factor interaction and nowhere else. This is exactly the outcome we "
+"wanted: the disturbance is quarantined in the one effect we expected to be negligible, leaving all"
+" the main effects and two-factor interactions clean."
+msgstr ""
+":math:`ABC` 对比是例外。按照构造方式，批次 1 是 :math:`ABC = -1` 的四次实验，批次 2 是 :math:`ABC = +1` 的四次实验，因此 "
+":math:`c_{ABC}` 在批次 1 上的符号全为 :math:`-1`\\ ，在批次 2 上的符号全为 :math:`+1`\\ 。它的偏差为 :math:`(-4)g + (+4)h ="
+" 4(h - g)`\\ ，对应于系数 :math:`\\hat{\\beta}_{ABC}` 上 :math:`(h - g)/2` 的偏差：批次之间的全部差异都落在 "
+":math:`\\hat{\\beta}_{ABC}` "
+"上，所以区组只与三因子交互作用混杂，而不与其他任何效应混杂。这正是我们想要的结果：干扰被限制在我们预期可以忽略的那一个效应中，所有主效应和二因子交互作用都不受影响。"
+
+#: design-analysis-experiments/blocking-and-confounding-for-disturbances.rst
+msgid ""
+"Another way to view this problem is that the first batch of materials and the second batch of "
+"materials can be represented by a new variable, called :math:`D` with value of :math:`D_{-} =` "
+"batch 1 and :math:`D_{+} =` batch 2. Batch 1 holds the runs with :math:`ABC = -1` and batch 2 the "
+"runs with :math:`ABC = +1`, so this new factor is generated from the other three: **D = ABC**."
+msgstr ""
+"看待这个问题的另一种方式是，用一个新变量 :math:`D` 来表示第一批原料和第二批原料，其取值为 :math:`D_{-} =` 批次 1 和 :math:`D_{+} =` 批次 2。批次 "
+"1 包含 :math:`ABC = -1` 的各次实验，批次 2 包含 :math:`ABC = +1` 的各次实验，因此这个新因子由另外三个因子生成：\\ **D = ABC**\\ 。"
+
+#: design-analysis-experiments/blocking-and-confounding-for-disturbances.rst
+msgid ""
+"Representing the batch by the single column **D = ABC** relies on an :index:`additive block effect"
+" <pair: additive block effect; experiments>`: the batch raises or lowers every response in its "
+"block by the same amount (:math:`g` in batch 1, :math:`h` in batch 2), whatever the settings of "
+"**A**, **B** and **C**, so the block does not interact with the factors. If the impurity in batch "
+"2 also changed how strongly **A** acts, that change is an interaction of **A** with **D**, and "
+"since **AD = A** :math:`\\times` **ABC = BC**, it is confounded with the **BC** interaction. A "
+"large **BC** estimate from this blocked design can then be the batch changing the effect of **A**,"
+" rather than an interaction between **B** and **C**."
+msgstr ""
+"用单独一列 **D = ABC** 来表示批次，依赖于\\ :index:`可加的区组效应 <pair: additive block effect; experiments>`\\ "
+"这一假设：无论 **A**\\ 、\\ **B** 和 **C** 如何设置，批次都使其区组内的每个响应升高或降低相同的量（批次 1 为 :math:`g`\\ ，批次 2 为 "
+":math:`h`\\ ），因此区组与各因子之间没有交互作用。如果批次 2 中的杂质还改变了 **A** 的作用强度，那么这种改变就是 **A** 与 **D** 的交互作用；由于 **AD = "
+"A** :math:`\\times` **ABC = BC**\\ ，它与 **BC** 交互作用混杂。这样，从这个划分了区组的设计中得到的较大的 **BC** 估计值，可能是由于批次改变了 "
+"**A** 的效应，而不是由于 **B** 与 **C** 之间存在交互作用。"
+
+#: design-analysis-experiments/blocking-and-confounding-for-disturbances.rst
+msgid ""
+"The case of more than two blocks is addressed in the section on :ref:`blocking into more than two "
+"groups <kg-blocking-into-more-than-two-blocks>`. For example, what should we do if we have to run "
+"a :math:`2^3` factorial but with only enough material for 2 experiments at a time?"
+msgstr ""
+"多于两个区组的情况，将在\\ :ref:`划分为多于两个区组 <kg-blocking-into-more-than-two-blocks>`\\ 一节中讨论。例如，如果必须进行一个 "
+":math:`2^3` 析因设计，但原料每次只够 2 次实验，应该怎么办？"

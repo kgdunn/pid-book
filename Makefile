@@ -111,6 +111,8 @@ html:
 	$(SPHINXBUILD) -b html $(ALLSPHINXOPTS) $(BUILDDIR)/html
 	$(SPHINXBUILD) -b text $(ALLSPHINXOPTS) $(BUILDDIR)/text
 	cp -R $(BUILDDIR)/text/* $(BUILDDIR)/html/_sources/
+	# The pages that exist in other languages: _build/html/es/ and so on.
+	uv run python tools/build_translations.py $(BUILDDIR)/html
 	# With html_file_suffix="" Sphinx emits extensionless pages that
 	# Pagefind's default **/*.html glob misses. --glob "**" indexes all
 	# files; Pagefind skips non-HTML content automatically. Sphinx's own
@@ -122,6 +124,8 @@ html:
 	# sit in the same folder, and the canonical link still names /pid/contents.
 	# The copy is made after Pagefind, so search does not index the page twice.
 	cp $(BUILDDIR)/html/contents $(BUILDDIR)/html/index.html
+	# The same for each language that has a contents page, for /pid/es/ and so on.
+	for page in $(BUILDDIR)/html/*/contents; do [ ! -f "$$page" ] || cp "$$page" "$${page%contents}index.html"; done
 	@echo
 	@echo "Build finished. The HTML pages are in $(BUILDDIR)/html."
 

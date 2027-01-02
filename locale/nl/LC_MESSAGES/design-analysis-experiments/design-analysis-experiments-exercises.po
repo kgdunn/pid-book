@@ -1,0 +1,3345 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: nl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "Exercises"
+msgstr "Oefeningen"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "Question"
+msgstr "Vraag"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"These readings are to illustrate the profound effect that designed experiments have had in some "
+"areas."
+msgstr ""
+"Deze teksten laten zien hoe groot de invloed van ontworpen experimenten op sommige gebieden is "
+"geweest."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"`Application of Statistical Design of Experiments Methods in Drug Discovery "
+"<https://dx.doi.org/10.1016/S1359-6446(04)03086-7>`_ and `using DOE for high-throughput screening "
+"to locate new drug compounds <https://dx.doi.org/10.1016/1359-6446(96)10025-8>`_."
+msgstr ""
+"`Application of Statistical Design of Experiments Methods in Drug Discovery "
+"<https://dx.doi.org/10.1016/S1359-6446(04)03086-7>`__ en `het gebruik van proefopzet bij high-"
+"throughput screening om nieuwe werkzame stoffen te vinden "
+"<https://dx.doi.org/10.1016/1359-6446(96)10025-8>`__."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"High traffic websites offer a unique opportunity to perform testing and optimization. This is "
+"because each visitor to the site is independent of the others (randomized), and these tests can be"
+" run in parallel. Read more in this `brief writeup <https://youtube.googleblog.com/2009/08/look-"
+"inside-1024-recipe-multivariate.html>`_ on how Google uses testing tools to optimize YouTube, one "
+"of their web properties. The post calls this a multivariate test, the term in web testing for what"
+" this chapter calls a factorial experiment in several factors. This test ran 1,024 combinations; a"
+" fractional factorial is used when the full set of combinations is too large to run."
+msgstr ""
+"Websites met veel bezoekers bieden een unieke gelegenheid om te testen en te optimaliseren. Dat "
+"komt doordat elke bezoeker van de site onafhankelijk is van de andere (gerandomiseerd) en doordat "
+"deze tests parallel kunnen worden uitgevoerd. Lees meer in dit `korte artikel "
+"<https://youtube.googleblog.com/2009/08/look-inside-1024-recipe-multivariate.html>`__ over hoe "
+"Google testhulpmiddelen gebruikt om YouTube, een van zijn websites, te optimaliseren. Het artikel "
+"noemt dit een multivariate test, de term bij het testen van websites voor wat dit hoofdstuk een "
+"factorieel experiment met meerdere factoren noemt. Deze test bestond uit 1.024 combinaties; een "
+"fractioneel factorieel ontwerp wordt gebruikt als de volledige set combinaties te groot is om uit "
+"te voeren."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"See three chemical engineering examples of factorial designs in Box, Hunter, and Hunter: Chapter "
+"11 (1st edition), or page 173 to 183 in the second edition."
+msgstr ""
+"Zie drie voorbeelden van factoriële ontwerpen uit de chemische technologie in Box, Hunter en "
+"Hunter: hoofdstuk 11 (1e druk), of pagina 173 tot en met 183 in de tweede druk."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Your family runs a small business selling low dollar value products over the web. They want to "
+"improve sales. There is a known effect from the day of the week, so to avoid that effect they run "
+"the following designed experiment every Tuesday for the past eight weeks. The first factor of "
+"interest is whether to provide free shipping over $30 or over $50. The second factor is whether or"
+" not the purchaser must first create a profile (user name, password, address, etc) before "
+"completing the transaction. At the low level of this factor no profile is needed: the purchaser "
+"can complete the transaction without one."
+msgstr ""
+"Uw familie heeft een klein bedrijf dat goedkope producten via internet verkoopt. De familie wil de"
+" omzet verhogen. Het is bekend dat de dag van de week een effect heeft. Om dat effect te "
+"vermijden, is het volgende ontworpen experiment de afgelopen acht weken elke dinsdag uitgevoerd. "
+"De eerste factor die van belang is, is of de verzending gratis is boven 30 dollar of boven 50 "
+"dollar. De tweede factor is of de koper eerst een profiel moet aanmaken (gebruikersnaam, "
+"wachtwoord, adres enzovoort) voordat de transactie kan worden afgerond. Op het lage niveau van "
+"deze factor is geen profiel nodig: de koper kan de transactie zonder profiel afronden."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "These are the data collected:"
+msgstr "Dit zijn de verzamelde gegevens:"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "Date"
+msgstr "Datum"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "Free shipping over ..."
+msgstr "Gratis verzending boven ..."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "Profile required before transaction"
+msgstr "Profiel vereist vóór de transactie"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "Total sales made"
+msgstr "Totale omzet"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "05 January 2010"
+msgstr "05 januari 2010"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "Yes"
+msgstr "Ja"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "12 January 2010"
+msgstr "12 januari 2010"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "No"
+msgstr "Nee"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "19 January 2010"
+msgstr "19 januari 2010"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "26 January 2010"
+msgstr "26 januari 2010"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "02 February 2010"
+msgstr "02 februari 2010"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "09 February 2010"
+msgstr "09 februari 2010"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "16 February 2010"
+msgstr "16 februari 2010"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "23 February 2010"
+msgstr "23 februari 2010"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"You can check your analysis with :factorial:`web-sales`, the designed-experiments app, which opens"
+" these eight days with their sales."
+msgstr ""
+"U kunt uw analyse controleren met :factorial:`web-sales`, de app voor proefopzet, die deze acht "
+"dagen met hun omzet opent."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "Calculate the average response from replicate experiments to calculate the 4 corner points."
+msgstr ""
+"Bereken de gemiddelde respons van de gerepliceerde experimenten om de 4 hoekpunten te krijgen."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "Calculate and interpret the main effects in the design."
+msgstr "Bereken en interpreteer de hoofdeffecten van het ontwerp."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "Show the interaction plot for the 2 factors."
+msgstr "Teken de interactiegrafiek voor de 2 factoren."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Confidence intervals for each effect are covered in :ref:`the section on assessing significance "
+"<DOE-replicate_points>`; for now, would you say there is an interaction effect here?  How would "
+"you interpret the interaction (whether there is one or not)?"
+msgstr ""
+"Betrouwbaarheidsintervallen voor elk effect worden behandeld in :ref:`het gedeelte over het "
+"beoordelen van de significantie <DOE-replicate_points>`. Zou u voorlopig zeggen dat hier een "
+"interactie-effect is? Hoe zou u de interactie interpreteren (of die er nu is of niet)?"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "What is the recommendation to increase sales?"
+msgstr "Wat beveelt u aan om de omzet te verhogen?"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Calculate the main effects and interactions by hand using a least squares model. You may confirm "
+"your result using software, but your answer should not just be the computer software output."
+msgstr ""
+"Bereken de hoofdeffecten en interacties met de hand, met een kleinste-kwadratenmodel. U mag uw "
+"resultaat met software controleren, maar uw antwoord moet niet alleen uit de uitvoer van de "
+"software bestaan."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "Solution"
+msgstr "Oplossing"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"This is a :math:`2^2` factorial system with a replicate at each point. Average the :ref:`replicate"
+" points <DOE-replicate_points>` and then calculate the main effects and other terms for this "
+"system. You will get the same result if you analyze it as two separate factorials and then average"
+" the results - it's just more work that way though."
+msgstr ""
+"Dit is een factorieel :math:`2^2`-systeem met een replicaat in elk punt. Neem het gemiddelde van "
+"de :ref:`gerepliceerde punten <DOE-replicate_points>` en bereken dan de hoofdeffecten en de andere"
+" termen voor dit systeem. U krijgt hetzelfde resultaat als u het als twee afzonderlijke factoriële"
+" ontwerpen analyseert en daarna de resultaten middelt; dat is alleen meer werk."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "The experiment results in standard form with 4 corner points:"
+msgstr "De resultaten van het experiment in standaardvorm, met 4 hoekpunten:"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "Average sales"
+msgstr "Gemiddelde omzet"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"where :math:`\\mathbf{A}` = free shipping over $30 (low level) and $50 (high level), and let "
+":math:`\\mathbf{B} = -1` if no profile is required, or :math:`+1` if a profile is required before "
+"completing the transaction."
+msgstr ""
+"waarbij :math:`\\mathbf{A}` = gratis verzending boven 30 dollar (laag niveau) en boven 50 dollar "
+"(hoog niveau), en stel :math:`\\mathbf{B} = -1` als er geen profiel vereist is, of :math:`+1` als "
+"er een profiel vereist is voordat de transactie wordt afgerond."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"The main effect for free shipping (**A**) is = :math:`\\tfrac{1}{2}(3610 - 3500 + 2505 - 3120) = "
+"\\dfrac{-505}{2} = -252.50`"
+msgstr ""
+"Het hoofdeffect van gratis verzending (**A**) is = :math:`\\tfrac{1}{2}(3610 - 3500 + 2505 - 3120)"
+" = \\dfrac{-505}{2} = -252.50`"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"This indicates that sales decrease by $252.50, on average, when going from free shipping over $30 "
+"to $50. One might expect, within reason, that higher sales are made when the free shipping value "
+"is higher (people add purchases so they reach the free shipping limit). That is shown by the small"
+" increase in sales, $110, from raising the threshold to $50 when no profile is required. However "
+"when a profile is required, we see the opposite: a drop in sales!"
+msgstr ""
+"Dit geeft aan dat de omzet gemiddeld met 252,50 dollar daalt als de grens voor gratis verzending "
+"van 30 dollar naar 50 dollar gaat. Men zou, binnen redelijke grenzen, verwachten dat de omzet "
+"hoger is als het bedrag voor gratis verzending hoger ligt (mensen kopen meer om de grens voor "
+"gratis verzending te halen). Dat is te zien aan de kleine stijging van de omzet, 110 dollar, als "
+"de grens naar 50 dollar gaat en er geen profiel vereist is. Maar als er wel een profiel vereist "
+"is, zien we het tegenovergestelde: een daling van de omzet!"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"The main effect of creating a profile  :math:`\\mathbf{B} = \\tfrac{1}{2}(3120 - 3500 + 2505 - "
+"3610) = \\dfrac{-1485}{2} = -742.50`"
+msgstr ""
+"Het hoofdeffect van het aanmaken van een profiel :math:`\\mathbf{B} = \\tfrac{1}{2}(3120 - 3500 + "
+"2505 - 3610) = \\dfrac{-1485}{2} = -742.50`"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Indicating that sales drop by $742.50 on average when requiring a profile before completing the "
+"transaction vs not requiring a profile. The drop in sales is less when offering free shipping over"
+" $30 than when free shipping is for $50 or more in purchases."
+msgstr ""
+"Dit geeft aan dat de omzet gemiddeld met 742,50 dollar daalt als er een profiel vereist is voordat"
+" de transactie wordt afgerond, vergeleken met geen vereist profiel. De daling van de omzet is "
+"kleiner bij gratis verzending boven 30 dollar dan bij gratis verzending vanaf 50 dollar aan "
+"aankopen."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Not required for this question, but one of the best ways to visualize a small factorial, or a "
+"subset of a larger factorial, is with a cube plot:"
+msgstr ""
+"Niet vereist voor deze vraag, maar een van de beste manieren om een klein factorieel ontwerp, of "
+"een deel van een groter ontwerp, te visualiseren is een kubusgrafiek:"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"A square with one sales value at each corner. The horizontal direction is the purchase amount "
+"above which shipping is free, 30 dollars on the left and 50 dollars on the right. The vertical "
+"direction is whether a profile is required before completing the purchase, No at the bottom and "
+"Yes at the top. Without a profile the sales are 3500 at 30 dollars and 3610 at 50 dollars. With a "
+"profile required they are 3120 at 30 dollars and 2505 at 50 dollars."
+msgstr ""
+"Een vierkant met in elke hoek een omzetwaarde. De horizontale richting is het aankoopbedrag "
+"waarboven de verzending gratis is, links 30 dollar en rechts 50 dollar. De verticale richting "
+"geeft aan of er een profiel vereist is voordat de aankoop wordt afgerond, No (nee) onderaan en Yes"
+" (ja) bovenaan. Zonder profiel is de omzet 3500 bij 30 dollar en 3610 bij 50 dollar. Met een "
+"vereist profiel is de omzet 3120 bij 30 dollar en 2505 bij 50 dollar."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "The interaction plot which visually shows the main effects described above is:"
+msgstr "De interactiegrafiek, die de hierboven beschreven hoofdeffecten zichtbaar maakt, is:"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"An interaction plot titled Effect on sales, in two panels. In the left panel the sales are plotted"
+" against the purchase amount for free shipping, 30 and 50 dollars: the line for no profile "
+"required rises from 3500 to 3610, and the line for profile required falls from 3120 to 2505. In "
+"the right panel the sales are plotted against whether a profile is required, No and Yes: the line "
+"for free shipping over 30 dollars falls from 3500 to 3120, and the line for free shipping over 50 "
+"dollars falls from 3610 to 2505. The two lines are not parallel in either panel."
+msgstr ""
+"Een interactiegrafiek met de titel Effect on sales (effect op de omzet), in twee deelgrafieken. In"
+" de linkergrafiek is de omzet uitgezet tegen het aankoopbedrag voor gratis verzending, 30 en 50 "
+"dollar: de lijn zonder vereist profiel stijgt van 3500 naar 3610, en de lijn met vereist profiel "
+"daalt van 3120 naar 2505. In de rechtergrafiek is de omzet uitgezet tegen het wel of niet vereisen"
+" van een profiel, No (nee) en Yes (ja): de lijn voor gratis verzending boven 30 dollar daalt van "
+"3500 naar 3120, en de lijn voor gratis verzending boven 50 dollar daalt van 3610 naar 2505. De "
+"twee lijnen zijn in geen van beide deelgrafieken evenwijdig."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"The interaction term can be calculated in two ways, both giving the same answer. Only one way is "
+"shown here:"
+msgstr ""
+"De interactieterm is op twee manieren te berekenen, die beide hetzelfde antwoord geven. Hier wordt"
+" maar één manier getoond:"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "**A** at high **B**: -$615.00"
+msgstr "**A** bij hoge **B**: -615,00 dollar"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "**A** at low **B**: $ 110.00"
+msgstr "**A** bij lage **B**: 110,00 dollar"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "**AB** interaction = :math:`\\tfrac{1}{2}\\left(-615 - 110\\right) = \\dfrac{-725}{2} =  - 362.50`"
+msgstr "**AB**-interactie = :math:`\\tfrac{1}{2}\\left(-615 - 110\\right) = \\dfrac{-725}{2} =  - 362.50`"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"This interaction term is larger than one of the main effects, and it is roughly 10% of the daily "
+"sales values, so I would judge it to be important."
+msgstr ""
+"Deze interactieterm is groter dan een van de hoofdeffecten en bedraagt ongeveer 10% van de "
+"dagelijkse omzet, dus ik zou die als belangrijk beoordelen."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"The replicate at each corner lets us check that judgement against the noise, as the section on "
+":ref:`replicate points <DOE-replicate_points>` shows. The four pairs give a pooled standard "
+"deviation of $127, with 4 degrees of freedom, so the 95% margin for an effect is about $250. The "
+"**B** effect (-742.5) and the **AB** interaction (-362.5) are clear of that margin; the **A** "
+"effect (-252.5) is at its edge."
+msgstr ""
+"Met het replicaat in elke hoek kunnen we dat oordeel toetsen aan de ruis, zoals het gedeelte over "
+":ref:`gerepliceerde punten <DOE-replicate_points>` laat zien. De vier paren geven een gepoolde "
+"standaardafwijking van 127 dollar, met 4 vrijheidsgraden, dus de 95%-foutmarge voor een effect is "
+"ongeveer 250 dollar. Het **B**-effect (-742,5) en de **AB**-interactie (-362,5) liggen duidelijk "
+"buiten die marge; het **A**-effect (-252,5) ligt op de grens ervan."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"In part 2 we showed the main effect of requiring a profile is to decrease sales. The strong "
+"negative interaction term here indicates that sales are even further reduced when free shipping is"
+" over $50, rather than $30. Maybe it's because customers \"give up\" making their purchase when "
+"free shipping is at a higher amount *and*  they need to create a profile - perhaps they figure "
+"this isn't worth it. If they get free shipping over $30, the penalty of creating a profile is not "
+"as great anymore. This last effect might be considered counterintuitive - but I'm not an expert on"
+" why people buy stuff."
+msgstr ""
+"In onderdeel 2 hebben we laten zien dat het hoofdeffect van een vereist profiel is dat de omzet "
+"daalt. De sterk negatieve interactieterm geeft hier aan dat de omzet nog verder daalt als de "
+"verzending pas boven 50 dollar gratis is, in plaats van boven 30 dollar. Misschien komt het "
+"doordat klanten hun aankoop \"opgeven\" als de gratis verzending een hoger bedrag vraagt *en* ze "
+"een profiel moeten aanmaken; misschien vinden ze dat niet de moeite waard. Als de verzending boven"
+" 30 dollar gratis is, weegt het nadeel van een profiel aanmaken niet meer zo zwaar. Dit laatste "
+"effect gaat misschien tegen de intuïtie in, maar ik ben geen expert in waarom mensen dingen kopen."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"In general, an interaction term indicates that the usual main effects are increased or decreased "
+"more or less than they would have been when acting on their own."
+msgstr ""
+"In het algemeen geeft een interactieterm aan dat de gebruikelijke hoofdeffecten meer of minder "
+"worden verhoogd of verlaagd dan wanneer ze op zichzelf zouden werken."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Sales can be definitely increased by not requiring the user to create a profile before completing "
+"the transaction (creating a profile is a strong deterrent to increasing sales, whether free "
+"shipping over $30 or $50 is offered). The effect of free shipping when not requiring a profile is "
+"small. The raw data for the case when no profile was required (below), show slightly higher sales "
+"when free shipping over $50 is offered. Further experimentation to assess if this is significant "
+"or not would be required."
+msgstr ""
+"De omzet is zeker te verhogen door van de gebruiker geen profiel te vragen voordat de transactie "
+"wordt afgerond (het aanmaken van een profiel remt de omzet sterk, of de gratis verzending nu boven"
+" 30 dollar of boven 50 dollar wordt aangeboden). Het effect van gratis verzending als er geen "
+"profiel vereist is, is klein. De ruwe gegevens voor het geval zonder vereist profiel (hieronder) "
+"laten een iets hogere omzet zien als de verzending boven 50 dollar gratis is. Om te beoordelen of "
+"dit significant is of niet, zijn meer experimenten nodig."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "Total sales made that day"
+msgstr "Totale omzet op die dag"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"A least squares model can be calculated from the average of each replicate. Then there are 4 "
+"observations and 4 unknowns. Using the design matrix, in standard order, we can set up the "
+"following least squares model:"
+msgstr ""
+"Uit het gemiddelde van elk replicaat is een kleinste-kwadratenmodel te berekenen. Dan zijn er 4 "
+"waarnemingen en 4 onbekenden. Met de ontwerpmatrix in standaardvolgorde kunnen we het volgende "
+"kleinste-kwadratenmodel opstellen:"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"And solving the regression coefficients (note the orthogonality in the "
+":math:`\\mathbf{X}^T\\mathbf{X}` matrix):"
+msgstr ""
+"En de oplossing voor de regressiecoëfficiënten (let op de orthogonaliteit in de matrix "
+":math:`\\mathbf{X}^T\\mathbf{X}`):"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "The final model is :math:`y = 3184 - 126 x_\\mathrm{A} - 371 x_\\mathrm{B} - 181 x_\\mathrm{AB}`."
+msgstr ""
+"Het uiteindelijke model is :math:`y = 3184 - 126 x_\\mathrm{A} - 371 x_\\mathrm{B} - 181 "
+"x_\\mathrm{AB}`."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Compare the values in the :math:`\\mathbf{X}^T\\mathbf{y}` vector to the calculations for the main"
+" effects and interactions to see the similarity. The least squares model parameters are half the "
+"size of the main effects and interactions reported above, because of how the parameters are "
+"interpreted in the least squares model."
+msgstr ""
+"Vergelijk de waarden in de vector :math:`\\mathbf{X}^T\\mathbf{y}` met de berekeningen van de "
+"hoofdeffecten en interacties om de overeenkomst te zien. De parameters van het kleinste-"
+"kwadratenmodel zijn half zo groot als de hierboven gegeven hoofdeffecten en interacties, door de "
+"manier waarop de parameters in het kleinste-kwadratenmodel worden geïnterpreteerd."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Particularly the effect of requiring a profile, :math:`x_B`, is to reduce sales by :math:`2 "
+"\\times $371 = $ 742`."
+msgstr ""
+"In het bijzonder is het effect van een vereist profiel, :math:`x_B`, dat de omzet daalt met "
+":math:`2 \\times $371 = $ 742`."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "More readings:"
+msgstr "Meer teksten:"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"It is worth reading this paper by Bisgaard to see how the same tools shown in this book were used "
+"to solve a real industrial problem: :ref:`designed experiments <SECTION-design-analysis-"
+"experiments>`, :ref:`autocorrelation plots <LS-autocorrelation-test>`, :ref:`data visualization "
+"<SECTION-data-visualization>`, and :ref:`quality control charts <SECTION-process-monitoring>`. "
+"Also he describes how the very real pressure from managers, time-constraints and interactions with"
+" team-members impacted the work."
+msgstr ""
+"Het is de moeite waard om dit artikel van Bisgaard te lezen, om te zien hoe dezelfde hulpmiddelen "
+"als in dit boek zijn gebruikt om een echt industrieel probleem op te lossen: :ref:`ontworpen "
+"experimenten <SECTION-design-analysis-experiments>`, :ref:`autocorrelatiegrafieken <LS-"
+"autocorrelation-test>`, :ref:`datavisualisatie <SECTION-data-visualization>` en "
+":ref:`kwaliteitsregelkaarten <SECTION-process-monitoring>`. Hij beschrijft ook hoe de zeer reële "
+"druk van leidinggevenden, tijdgebrek en de omgang met teamleden het werk hebben beïnvloed."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"\"`The Quality Detective: A Case Study <https://dx.doi.org/10.1098/rsta.1989.0006>`_\" (and "
+"discussion), *Philosophical Transactions of the Royal Society A*, **327**, 499-511, 1989."
+msgstr ""
+"\"`The Quality Detective: A Case Study <https://dx.doi.org/10.1098/rsta.1989.0006>`__\" (met "
+"discussie), *Philosophical Transactions of the Royal Society A*, **327**, 499-511, 1989."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"George Box, The R. A. Fisher Memorial Lecture, 1988, \"`Quality Improvement - An Expanding Domain "
+"for the Application of Scientific Method <https://dx.doi.org/10.1098/rsta.1989.0017>`_\", "
+"*Philosophical Transactions of the Royal Society - A*, **327**: pages 617-630, 1989."
+msgstr ""
+"George Box, The R. A. Fisher Memorial Lecture, 1988, \"`Quality Improvement - An Expanding Domain "
+"for the Application of Scientific Method <https://dx.doi.org/10.1098/rsta.1989.0017>`__\", "
+"*Philosophical Transactions of the Royal Society - A*, **327**: pagina 617-630, 1989."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"This is a tutorial-type question: all the sub-questions build on each other. All questions deal "
+"with a hypothetical bioreactor system, and we are investigating four factors:"
+msgstr ""
+"Deze vraag is bedoeld om stap voor stap te oefenen: alle deelvragen bouwen op elkaar voort. Alle "
+"vragen gaan over een hypothetisch bioreactorsysteem, en we onderzoeken vier factoren:"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "**A** = feed rate: slow or medium"
+msgstr "**A** = voedingssnelheid: laag of middelhoog"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "**B** = initial inoculant size (300g or 700g)"
+msgstr "**B** = beginhoeveelheid inoculum (300 g of 700 g)"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "**C** = feed substrate concentration (40 g/L or 60 g/L)"
+msgstr "**C** = substraatconcentratie in de voeding (40 g/L of 60 g/L)"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "**D** = dissolved oxygen set-point (4mg/L or 6 mg/L)"
+msgstr "**D** = setpoint voor de opgeloste zuurstof (4 mg/L of 6 mg/L)"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"The 16 experiments from a full factorial, :math:`2^4`, were randomly run, and the yields from the "
+"bioreactor, :math:`y`, are reported here in standard order:  y = [60, 59, 63, 61, 69, 61, 94, 93, "
+"56, 63, 70, 65, 44, 45, 78, 77]."
+msgstr ""
+"De 16 experimenten van een volledig factorieel ontwerp, :math:`2^4`, zijn in willekeurige volgorde"
+" uitgevoerd, en de opbrengsten van de bioreactor, :math:`y`, staan hier in standaardvolgorde: y = "
+"[60, 59, 63, 61, 69, 61, 94, 93, 56, 63, 70, 65, 44, 45, 78, 77]."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"You can check your analysis with :factorial:`bioreactor`, the designed-experiments app, which "
+"opens these 16 runs with their yields."
+msgstr ""
+"U kunt uw analyse controleren met :factorial:`bioreactor`, de app voor proefopzet, die deze 16 "
+"proeven met hun opbrengsten opent."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "Calculate the 15 main effects and interactions and the intercept, using computer software."
+msgstr "Bereken met software de 15 hoofdeffecten en interacties en het intercept."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Use a Pareto-plot to identify the significant effects. What would be your advice to your "
+"colleagues to improve the yield?"
+msgstr ""
+"Gebruik een Paretodiagram om de significante effecten aan te wijzen. Wat zou u uw collega's "
+"aanraden om de opbrengst te verbeteren?"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "Refit the model using only the significant terms identified in the second question."
+msgstr "Fit het model opnieuw met alleen de significante termen uit de tweede vraag."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "Explain why you don't actually have to recalculate the least squares model parameters."
+msgstr ""
+"Leg uit waarom u de parameters van het kleinste-kwadratenmodel eigenlijk niet opnieuw hoeft te "
+"berekenen."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Estimate the noise standard deviation and the standard errors of the coefficients, and confirm "
+"that the coefficients are indeed significant at the 95% level."
+msgstr ""
+"Schat de standaardafwijking van de ruis en de standaardfouten van de coëfficiënten, en bevestig "
+"dat de coëfficiënten inderdaad significant zijn op het 95%-niveau."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Write down the exact settings for **A**, **B**, **C**, and **D** you would provide to the graduate"
+" student running a half-fraction in 8 runs for this system."
+msgstr ""
+"Schrijf de precieze instellingen voor **A**, **B**, **C** en **D** op die u zou geven aan de "
+"promovendus die voor dit systeem een halve fractie in 8 proeven uitvoert."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Before the half-fraction experiments are even run you can calculate which variables will be "
+"confounded (aliased) with each other. Report the confounding pattern for these main effects and "
+"for these two-factor interactions. Your answer should be in this format:"
+msgstr ""
+"Nog voordat de experimenten van de halve fractie zijn uitgevoerd, kunt u berekenen welke "
+"variabelen met elkaar verstrengeld (aliassen van elkaar) zullen zijn. Geef het "
+"verstrengelingspatroon voor deze hoofdeffecten en voor deze tweefactorinteracties. Uw antwoord "
+"moet deze vorm hebben:"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "Generator ="
+msgstr "Generator ="
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "Defining relationship ="
+msgstr "Definiërende relatie ="
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "Confounding pattern:"
+msgstr "Verstrengelingspatroon:"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Now use the 8 yield values corresponding to your half fraction, and calculate as many parameters "
+"(intercept, main effects, interactions) as you can."
+msgstr ""
+"Gebruik nu de 8 opbrengstwaarden die bij uw halve fractie horen, en bereken zoveel mogelijk "
+"parameters (intercept, hoofdeffecten, interacties)."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "Report their numeric values."
+msgstr "Geef hun getalswaarden."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Compare your parameters from this half-fraction (8 runs) to those from the full factorial (16 "
+"runs). Was much lost by running the half fraction?"
+msgstr ""
+"Vergelijk uw parameters uit deze halve fractie (8 proeven) met die uit het volledige factoriële "
+"ontwerp (16 proeven). Is er veel verloren gegaan door de halve fractie uit te voeren?"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "What was the resolution of the half-fraction?"
+msgstr "Wat was de resolutie van de halve fractie?"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"What is the projectivity of this half-fraction? And what does this mean in light of the fact that "
+"factor **A** was shown to be unimportant?"
+msgstr ""
+"Wat is de projectiviteit van deze halve fractie? En wat betekent dat, gezien het feit dat factor "
+"**A** onbelangrijk bleek?"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Suppose you need an estimate of factor **C** that is not aliased with **ABD**. Obviously in this "
+"problem, the foldover set of experiments to run would be the *other half-fraction*. Use the "
+":ref:`foldover method for de-aliasing a single main effect <DOE-foldover-designs>` to show that "
+"the other 8 experiments to de-alias factor **C** would just be the other 8 experiments not "
+"included in your first half-fraction."
+msgstr ""
+"Stel dat u een schatting van factor **C** nodig hebt die geen alias is van **ABD**. Het is "
+"duidelijk dat de experimenten van de spiegeling in deze opgave de *andere halve fractie* zouden "
+"zijn. Gebruik de :ref:`spiegelingsmethode om de aliassen van één hoofdeffect op te heffen <DOE-"
+"foldover-designs>` om te laten zien dat de 8 andere experimenten die de aliassen van factor **C** "
+"opheffen, gewoon de 8 andere experimenten zijn die niet in uw eerste halve fractie zaten."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Using the computer code (at the end of the question), we found the complete model for all effects "
+"and interaction as:"
+msgstr ""
+"Met de code (aan het eind van de vraag) vonden we dit volledige model met alle effecten en "
+"interacties:"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"The Pareto plot shows the important main effects are **B**, **C**, **D** and these two-factor "
+"interactions: **BC** and **CD**."
+msgstr ""
+"Het Paretodiagram laat zien dat de belangrijke hoofdeffecten **B**, **C** en **D** zijn, en deze "
+"tweefactorinteracties: **BC** en **CD**."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "The advice to improve yield would be to:"
+msgstr "Het advies om de opbrengst te verbeteren zou zijn:"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "**A**: use either the slow or medium feedrate, whichever has the better process economics"
+msgstr ""
+"**A**: gebruik de lage of de middelhoge voedingssnelheid, afhankelijk van welke voor het proces "
+"het voordeligst is"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "**B**: operate with the larger inoculant size: 700g"
+msgstr "**B**: werk met de grotere hoeveelheid inoculum: 700 g"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "**C**: use a higher feed concentration 60 g/L"
+msgstr "**C**: gebruik een hogere concentratie in de voeding, 60 g/L"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "**D**: use the lower dissolved oxygen set point of 4 mg/L"
+msgstr "**D**: gebruik het lagere setpoint voor de opgeloste zuurstof, 4 mg/L"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "**BC**: in this case the **BC** interaction works in our favour (high :math:`\\times` high)"
+msgstr "**BC**: in dit geval werkt de **BC**-interactie in ons voordeel (hoog :math:`\\times` hoog)"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"**CD**: the **CD** interaction also works in our favour, since -5.25 :math:`\\times` (+1) "
+":math:`\\times` (-1) leads to an increased yield."
+msgstr ""
+"**CD**: ook de **CD**-interactie werkt in ons voordeel, want -5,25 :math:`\\times` (+1) "
+":math:`\\times` (-1) leidt tot een hogere opbrengst."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"At these conditions the expected yield is in the region of 93 to 94% (runs 7 and 8 from the "
+"standard order)."
+msgstr ""
+"Onder deze omstandigheden ligt de verwachte opbrengst rond 93 tot 94% (proeven 7 en 8 in de "
+"standaardvolgorde)."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Sorted magnitude of every effect in the bioreactor factorial, with B, BC, CD, C and D standing out"
+msgstr ""
+"Gesorteerde grootte van elk effect in het factoriële bioreactorexperiment, waarbij B, BC, CD, C en"
+" D eruit springen"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"The model does not have to be refitted because the columns in matrix :math:`\\mathbf{X}` are "
+"orthogonal, so each coefficient estimate is unaffected by which other terms are kept in, or "
+"dropped from, the model."
+msgstr ""
+"Het model hoeft niet opnieuw te worden gefit, omdat de kolommen in de matrix :math:`\\mathbf{X}` "
+"orthogonaal zijn. De schatting van elke coëfficiënt hangt dus niet af van welke andere termen in "
+"het model blijven of eruit worden gelaten."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"By dropping out the insignificant coefficients and keeping only the 5 parameters from the Pareto "
+"plus the intercept, we have 6 parameters, 16 data points, so 10 degrees of freedom. The residual "
+"vector is found from :math:`\\mathbf{e} = \\mathbf{y} - \\hat{\\mathbf{y}}`, where "
+":math:`\\hat{\\mathbf{y}} = \\underbrace{\\mathbf{X}_{\\text{sub}}}_{16 \\times 6}  "
+"\\underbrace{\\mathbf{b}_\\text{sub}}_{6 \\times 1}`."
+msgstr ""
+"Door de niet-significante coëfficiënten weg te laten en alleen de 5 parameters uit het "
+"Paretodiagram plus het intercept te houden, hebben we 6 parameters en 16 gegevenspunten, dus 10 "
+"vrijheidsgraden. De vector van residuen volgt uit :math:`\\mathbf{e} = \\mathbf{y} - "
+"\\hat{\\mathbf{y}}`, waarbij :math:`\\hat{\\mathbf{y}} = "
+"\\underbrace{\\mathbf{X}_{\\text{sub}}}_{16 \\times 6}  \\underbrace{\\mathbf{b}_\\text{sub}}_{6 "
+"\\times 1}`."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"The subset matrix of :math:`\\mathbf{X}_{\\text{sub}}` is found by sub-sampling from the full "
+":math:`16 \\times 16` matrix; similarly for the coefficient vector :math:`\\mathbf{b}`. From this "
+"we can calculate:"
+msgstr ""
+"De deelmatrix :math:`\\mathbf{X}_{\\text{sub}}` krijgen we door kolommen te kiezen uit de "
+"volledige :math:`16 \\times 16`-matrix; hetzelfde geldt voor de vector van coëfficiënten "
+":math:`\\mathbf{b}`. Hieruit kunnen we berekenen:"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"The noise standard deviation is estimated as :math:`S_E = 3.1`, which is pretty tight, considering"
+" the ranges of y-values in the data set"
+msgstr ""
+"De standaardafwijking van de ruis wordt geschat op :math:`S_E = 3.1`, wat vrij klein is, gezien "
+"het bereik van de y-waarden in de dataset"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "The critical :math:`t`-value for the 95% confidence level = 2.23"
+msgstr "De kritieke :math:`t`-waarde voor het 95%-betrouwbaarheidsniveau = 2,23"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"The variances of the parameters in the model are the diagonal of "
+":math:`\\left(\\mathbf{X}^T\\mathbf{X}\\right)^{-1}S_E^2`, and :math:`\\mathbf{X}^T\\mathbf{X} = "
+"16\\mathbf{I}` because the columns are orthogonal. So :math:`S_E(b_i) = "
+"\\sqrt{\\dfrac{3.1^2}{16}}` = 0.78."
+msgstr ""
+"De varianties van de parameters in het model staan op de diagonaal van "
+":math:`\\left(\\mathbf{X}^T\\mathbf{X}\\right)^{-1}S_E^2`, en :math:`\\mathbf{X}^T\\mathbf{X} = "
+"16\\mathbf{I}`, omdat de kolommen orthogonaal zijn. Dus :math:`S_E(b_i) = "
+"\\sqrt{\\dfrac{3.1^2}{16}}` = 0,78."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"The confidence intervals for the five coefficients are below. None includes zero. An effect is "
+"twice its coefficient, so its standard error is :math:`2 \\times 0.78 = 1.57` and its interval is "
+"twice as wide."
+msgstr ""
+"De betrouwbaarheidsintervallen voor de vijf coëfficiënten staan hieronder. Geen enkel interval "
+"bevat nul. Een effect is twee keer zo groot als de coëfficiënt ervan, dus de standaardfout is "
+":math:`2 \\times 0.78 = 1.57` en het interval is twee keer zo breed."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"A half-fraction of a :math:`2^4` factorial has 8 experiments. We can generate the levels for 3 of "
+"the factors, **A**, **B** and **C** from a full factorial in these 8 runs. The generating term for"
+" the fourth factor **D** is best set to the highest-order interaction, the **ABC** term."
+msgstr ""
+"Een halve fractie van een factorieel :math:`2^4`-ontwerp heeft 8 experimenten. De niveaus voor 3 "
+"van de factoren, **A**, **B** en **C**, kunnen we maken uit een volledig factorieel ontwerp in "
+"deze 8 proeven. De genererende term voor de vierde factor **D** kunnen we het best gelijkstellen "
+"aan de interactie van de hoogste orde, de **ABC**-term."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Using that concept, we would ask the graduate student to run these 8 experiments in *random "
+"order*:"
+msgstr ""
+"Volgens dat principe zouden we de promovendus vragen deze 8 experimenten in *willekeurige "
+"volgorde* uit te voeren:"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "Experiment"
+msgstr "Experiment"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "Feed rate"
+msgstr "Voedingssnelheid"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "Inoculant size"
+msgstr "Hoeveelheid inoculum"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "Feed concentration"
+msgstr "Concentratie in de voeding"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "DO set point"
+msgstr "Setpoint opgeloste zuurstof"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "Slow"
+msgstr "Laag"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "4 mg/L"
+msgstr "4 mg/L"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "Medium"
+msgstr "Middelhoog"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "6 mg/L"
+msgstr "6 mg/L"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+":factorial:`bioreactor-half-fraction`, the designed-experiments app, opens these eight runs with "
+"their yields."
+msgstr ""
+":factorial:`bioreactor-half-fraction`, de app voor proefopzet, opent deze acht proeven met hun "
+"opbrengsten."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "Generator = **D = ABC**"
+msgstr "Generator = **D = ABC**"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "Defining relationship =  **I = ABCD**"
+msgstr "Definiërende relatie = **I = ABCD**"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Selecting the rows from the full factorial design which correspond to the 8 runs from the half "
+"factorial we get :math:`y = [60, 63, 70, 61, 44, 61, 94, 77]` corresponding to the table order in "
+"part 4."
+msgstr ""
+"Als we uit het volledige factoriële ontwerp de rijen kiezen die overeenkomen met de 8 proeven van "
+"de halve fractie, krijgen we :math:`y = [60, 63, 70, 61, 44, 61, 94, 77]`, in de volgorde van de "
+"tabel in onderdeel 4."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Then forming the :math:`\\mathbf{X}` matrix from the table in part 4 we solve for the parameters "
+"as follows:"
+msgstr ""
+"Daarna maken we de matrix :math:`\\mathbf{X}` uit de tabel in onderdeel 4 en lossen we de "
+"parameters als volgt op:"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+":math:`\\widehat{b}_\\mathbf{A} = -0.75 \\rightarrow` **A + BCD** (previous estimate for **A**  "
+"was -0.625)"
+msgstr ""
+":math:`\\widehat{b}_\\mathbf{A} = -0.75 \\rightarrow` **A + BCD** (de vorige schatting voor **A** "
+"was -0,625)"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+":math:`\\widehat{b}_\\mathbf{B} = 9.25 \\rightarrow` **B + ACD** (previous estimate for **B**  was"
+" 9.0)"
+msgstr ""
+":math:`\\widehat{b}_\\mathbf{B} = 9.25 \\rightarrow` **B + ACD** (de vorige schatting voor **B** "
+"was 9,0)"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+":math:`\\widehat{b}_\\mathbf{C} = 2.75 \\rightarrow` **C + ABD** (previous estimate for **C**  was"
+" 4.0)"
+msgstr ""
+":math:`\\widehat{b}_\\mathbf{C} = 2.75 \\rightarrow` **C + ABD** (de vorige schatting voor **C** "
+"was 4,0)"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+":math:`\\widehat{b}_\\mathbf{D} = -2.75 \\rightarrow` **D + ABC** (previous estimate for **D**  "
+"was -3.875)"
+msgstr ""
+":math:`\\widehat{b}_\\mathbf{D} = -2.75 \\rightarrow` **D + ABC** (de vorige schatting voor **D** "
+"was -3,875)"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+":math:`\\widehat{b}_\\mathbf{AB} = -5.75 \\rightarrow` **AB + CD** (previous estimate for **AB**  "
+"was insignificant, while **CD** was -5.25)"
+msgstr ""
+":math:`\\widehat{b}_\\mathbf{AB} = -5.75 \\rightarrow` **AB + CD** (de vorige schatting voor "
+"**AB** was niet significant, die voor **CD** was -5,25)"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+":math:`\\widehat{b}_\\mathbf{AC} = 0.75 \\rightarrow` **AC + BD** (previous estimates for both "
+"**AC** and **BD**  were insignificant)"
+msgstr ""
+":math:`\\widehat{b}_\\mathbf{AC} = 0.75 \\rightarrow` **AC + BD** (de vorige schattingen voor "
+"**AC** en **BD** waren geen van beide significant)"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+":math:`\\widehat{b}_\\mathbf{AD} = 7.25 \\rightarrow` **AD + BC** (previous estimate for **AD**  "
+"was insignificant, while **BC** was 6.375)"
+msgstr ""
+":math:`\\widehat{b}_\\mathbf{AD} = 7.25 \\rightarrow` **AD + BC** (de vorige schatting voor **AD**"
+" was niet significant, die voor **BC** was 6,375)"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"You can verify for yourself that each coefficient from the half fraction is just the sum of the "
+"coefficients of its aliased terms in the full factorial. For example, "
+":math:`\\widehat{b}_\\mathbf{AD} = 7.25 \\rightarrow` **AD + BC** = 0.875 + 6.375 = 7.25."
+msgstr ""
+"U kunt zelf nagaan dat elke coëfficiënt uit de halve fractie gewoon de som is van de coëfficiënten"
+" van de bijbehorende aliassen in het volledige factoriële ontwerp. Bijvoorbeeld: "
+":math:`\\widehat{b}_\\mathbf{AD} = 7.25 \\rightarrow` **AD + BC** = 0,875 + 6,375 = 7,25."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"So these estimates from the half-fraction are comparable to the estimates from the full factorial."
+msgstr ""
+"Deze schattingen uit de halve fractie zijn dus vergelijkbaar met de schattingen uit het volledige "
+"factoriële ontwerp."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"The defining relationship **I = ABCD** has a single word, of length 4, so the half-fraction has "
+"resolution IV: main effects are aliased with three-factor interactions, and two-factor "
+"interactions with each other."
+msgstr ""
+"De definiërende relatie **I = ABCD** heeft één woord, met lengte 4, dus de halve fractie heeft "
+"resolutie IV: hoofdeffecten zijn aliassen van driefactorinteracties, en tweefactorinteracties zijn"
+" aliassen van elkaar."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Its projectivity is :math:`R - 1 = 3`: dropping any one factor leaves a full :math:`2^3` factorial"
+" in the other three. Since factor **A** was shown to be unimportant, the 8 runs are a full "
+"factorial in **B**, **C** and **D**, and the **AB + CD** and **AD + BC** estimates can be read as "
+"**CD** and **BC**: -5.75 and 7.25, close to the full factorial's -5.25 and 6.375."
+msgstr ""
+"De projectiviteit is :math:`R - 1 = 3`: laat een willekeurige factor weg, en er blijft een "
+"volledig factorieel :math:`2^3`-ontwerp in de andere drie over. Omdat factor **A** onbelangrijk "
+"bleek, zijn de 8 proeven een volledig factorieel ontwerp in **B**, **C** en **D**, en zijn de "
+"schattingen **AB + CD** en **AD + BC** te lezen als **CD** en **BC**: -5,75 en 7,25, dicht bij de "
+"-5,25 en 6,375 uit het volledige factoriële ontwerp."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"To de-alias **C**, re-run the 8 experiments with only the signs of column **C** flipped, leaving "
+"column **D** as it was. Every new run then has :math:`D = -ABC`, so the new runs are exactly the 8"
+" experiments of the other half-fraction, :math:`I = -ABCD`. Analysed together, the 16 runs are the"
+" full factorial, in which **C** is aliased with nothing."
+msgstr ""
+"Om de aliassen van **C** op te heffen, voeren we de 8 experimenten opnieuw uit en keren we daarbij"
+" alleen de tekens van kolom **C** om; kolom **D** blijft zoals die was. Elke nieuwe proef heeft "
+"dan :math:`D = -ABC`, dus de nieuwe proeven zijn precies de 8 experimenten van de andere halve "
+"fractie, :math:`I = -ABCD`. Samen geanalyseerd vormen de 16 proeven het volledige factoriële "
+"ontwerp, waarin **C** geen enkele alias heeft."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "**Python code for this question**"
+msgstr "**Python-code voor deze vraag**"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Your group is developing a new product, but have been struggling to get the product's stability, "
+"measured in days, to the level required. You are aiming for a stability value of 50 days or more. "
+"Four factors have been considered:"
+msgstr ""
+"Uw groep ontwikkelt een nieuw product, maar heeft moeite om de stabiliteit van het product, "
+"gemeten in dagen, op het vereiste niveau te krijgen. U streeft naar een stabiliteitswaarde van 50 "
+"dagen of meer. Er zijn vier factoren bekeken:"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "**A** = monomer concentration:  30% or 50%"
+msgstr "**A** = monomeerconcentratie: 30% of 50%"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "**B** = acid concentration: 4% or 8%"
+msgstr "**B** = zuurconcentratie: 4% of 8%"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "**C** = catalyst level: 2% or 3%"
+msgstr "**C** = hoeveelheid katalysator: 2% of 3%"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "**D** = temperature: 393K or 423K"
+msgstr "**D** = temperatuur: 393 K of 423 K"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "These eight experiments have been run so far:"
+msgstr "Deze acht experimenten zijn tot nu toe uitgevoerd:"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "Order"
+msgstr "Volgorde"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "Stability"
+msgstr "Stabiliteit"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"You can check your analysis with :factorial:`product-stability`, the designed-experiments app, "
+"which opens these eight runs with their results."
+msgstr ""
+"U kunt uw analyse controleren met :factorial:`product-stability`, de app voor proefopzet, die deze"
+" acht proeven met hun resultaten opent."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "Where would you run the next experiment to get the stability to 50 days or more?"
+msgstr ""
+"Waar zou u het volgende experiment uitvoeren om een stabiliteit van 50 dagen of meer te bereiken?"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"The eight runs are a half fraction with **D** = **ABC**. Each main effect is therefore confounded "
+"with a three-factor interaction, and the two-factor interactions are confounded in pairs."
+msgstr ""
+"De acht proeven zijn een halve fractie met **D** = **ABC**. Elk hoofdeffect is daarom verstrengeld"
+" met een driefactorinteractie, en de tweefactorinteracties zijn paarsgewijs verstrengeld."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"The monomer and the acid concentration have the largest effects, and both are negative. The "
+":ref:`path of steepest ascent <DOE-RSM-coding-and-path>` lowers them together, lowers the catalyst"
+" a little, and hardly changes the temperature."
+msgstr ""
+"De monomeer- en de zuurconcentratie hebben de grootste effecten, en beide zijn negatief. Het "
+":ref:`pad van de steilste stijging <DOE-RSM-coding-and-path>` verlaagt ze samen, verlaagt de "
+"hoeveelheid katalysator een beetje en verandert de temperatuur nauwelijks."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"The model reaches 50 days at 2.4 coded units from the centre, well outside the region of the eight"
+" runs, so that prediction is an extrapolation. Run the next experiment part of the way there, for "
+"example at 25% monomer, 4.0% acid, 2.3% catalyst and 411 K, where the model predicts 42 days. If "
+"the result agrees, take the next step along the path. If it is clearly lower, the surface is "
+"curved, and a new set of runs around the best point shows in which direction to continue."
+msgstr ""
+"Het model bereikt 50 dagen op 2,4 gecodeerde eenheden van het midden, ver buiten het gebied van de"
+" acht proeven, dus die voorspelling is een extrapolatie. Voer het volgende experiment op een deel "
+"van de weg daarheen uit, bijvoorbeeld bij 25% monomeer, 4,0% zuur, 2,3% katalysator en 411 K, waar"
+" het model 42 dagen voorspelt. Klopt het resultaat daarmee, neem dan de volgende stap langs het "
+"pad. Is het duidelijk lager, dan is het oppervlak gekromd, en laat een nieuwe set proeven rond het"
+" beste punt zien in welke richting u verder moet gaan."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"The following diagram shows data from a central composite design. The factorial runs were at the "
+"usual :math:`\\pm 1` levels, the axial runs at :math:`\\pm\\sqrt{2} = \\pm 1.41` coded units (a "
+"rotatable design), and there were 4 runs at the center point."
+msgstr ""
+"Het volgende diagram toont gegevens van een centraal samengesteld ontwerp. De factoriële proeven "
+"lagen op de gebruikelijke niveaus :math:`\\pm 1`, de axiale proeven op :math:`\\pm\\sqrt{2} = \\pm"
+" 1.41` gecodeerde eenheden (een draaibaar ontwerp), en er waren 4 proeven in het centrumpunt."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Calculate the parameters for a suitable quadratic model in these factors. Show your matrices for "
+":math:`\\mathbf{X}` and :math:`\\mathbf{y}`."
+msgstr ""
+"Bereken de parameters van een geschikt kwadratisch model in deze factoren. Laat uw matrices voor "
+":math:`\\mathbf{X}` en :math:`\\mathbf{y}` zien."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Draw a response surface plot of **A** *vs* **B** over a suitably wide range beyond the "
+"experimental region."
+msgstr ""
+"Teken een grafiek van het responsoppervlak van **A** *tegen* **B** over een voldoende breed "
+"bereik, tot buiten het experimentele gebied."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "Where would you move **A** and **B** if your objective is to increase the response value?"
+msgstr ""
+"Waarheen zou u **A** en **B** verplaatsen als het uw doel is om de waarde van de respons te "
+"verhogen?"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "Report your answer in coded units."
+msgstr "Geef uw antwoord in gecodeerde eenheden."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Report your answer in real-world units, if the full factorial portion of the experiments was run "
+"at:"
+msgstr ""
+"Geef uw antwoord in werkelijke eenheden, als het volledige factoriële deel van de experimenten is "
+"uitgevoerd bij:"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "**A** = *stirrer speed*, 200rpm and 340 rpm"
+msgstr "**A** = *roersnelheid*, 200 rpm en 340 rpm"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "**B** = *stirring time*, 30 minutes and 40 minutes"
+msgstr "**B** = *roertijd*, 30 minuten en 40 minuten"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"A central composite design in two factors, A on the horizontal axis and B on the vertical axis, "
+"with the response written at each of the 12 runs. The four corners of the square: 234 at low A and"
+" low B, 252 at high A and low B, 273 at low A and high B, and 231 at high A and high B. The four "
+"axial points, outside the square: 249 on the left, 243 on the right, 243 at the bottom and 240 at "
+"the top. Four runs at the centre: 261, 258, 258 and 267."
+msgstr ""
+"Een centraal samengesteld ontwerp in twee factoren, met A op de horizontale as en B op de "
+"verticale as, en de respons bij elk van de 12 proeven. De vier hoeken van het vierkant: 234 bij "
+"lage A en lage B, 252 bij hoge A en lage B, 273 bij lage A en hoge B, en 231 bij hoge A en hoge B."
+" De vier axiale punten buiten het vierkant: 249 links, 243 rechts, 243 onder en 240 boven. Vier "
+"proeven in het midden: 261, 258, 258 en 267."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"You can check your model with :factorial:`ccd-stirrer-question`, the designed-experiments app, "
+"which opens these twelve runs with their results."
+msgstr ""
+"U kunt uw model controleren met :factorial:`ccd-stirrer-question`, de app voor proefopzet, die "
+"deze twaalf proeven met hun resultaten opent."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"In Python, you can use the ``numpy.vstack(...)`` or ``numpy.column_stack(...)`` functions to build"
+" up your :math:`\\mathbf{X}` matrix row-by-row or column-by-column, and ``numpy.meshgrid(...)`` to"
+" create the grid of points for a surface plot. The code in the solution to the :ref:`chemical "
+"reaction exercise <DOE-exercise-chemical-reaction>` shows how to draw the contours of a fitted "
+"model."
+msgstr ""
+"In Python kunt u de functies ``numpy.vstack(...)`` of ``numpy.column_stack(...)`` gebruiken om uw "
+"matrix :math:`\\mathbf{X}` rij voor rij of kolom voor kolom op te bouwen, en "
+"``numpy.meshgrid(...)`` om het raster van punten voor een oppervlakgrafiek te maken. De code in de"
+" oplossing van de :ref:`oefening over de chemische reactie <DOE-exercise-chemical-reaction>` laat "
+"zien hoe u de contourlijnen van een gefit model tekent."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"The model is :math:`y = b_0 + b_A x_A + b_B x_B + b_{AB} x_A x_B + b_{AA} x_A^2 + b_{BB} x_B^2`."
+msgstr ""
+"Het model is :math:`y = b_0 + b_A x_A + b_B x_B + b_{AB} x_A x_B + b_{AA} x_A^2 + b_{BB} x_B^2`."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"A contour plot of the fitted response over A, stirrer speed, and B, stirring time, both from minus"
+" 3 to plus 3 in coded units. The contours are long and narrow, and run from the lower right to the"
+" upper left. The twelve runs are marked around the centre. An arrow from the centre runs along the"
+" ridge to the upper left, to A at minus 2.3 and B at plus 2.0, and the predicted response rises "
+"slowly along it, from 261 to 273."
+msgstr ""
+"Een contourgrafiek van de gefitte respons over A, de roersnelheid, en B, de roertijd, beide van "
+"min 3 tot plus 3 in gecodeerde eenheden. De contourlijnen zijn lang en smal en lopen van "
+"rechtsonder naar linksboven. De twaalf proeven zijn rond het midden gemarkeerd. Een pijl vanuit "
+"het midden loopt langs de richel naar linksboven, naar A op min 2,3 en B op plus 2,0, en de "
+"voorspelde respons stijgt daarlangs langzaam, van 261 naar 273."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"The surface is a :ref:`rising ridge <DOE-RSM-canonical-analysis>`: one eigenvalue is close to "
+"zero, and the stationary point is far outside the region of the runs. There is no best setting to "
+"read off. Instead, move along the ridge: lower the stirrer speed and lengthen the stirring time "
+"*together*. Changing either one alone by a coded unit leaves the ridge, and the model then "
+"predicts a lower response than at the centre."
+msgstr ""
+"Het oppervlak is een :ref:`stijgende richel <DOE-RSM-canonical-analysis>`: één eigenwaarde ligt "
+"dicht bij nul, en het stationaire punt ligt ver buiten het gebied van de proeven. Er is geen beste"
+" instelling af te lezen. Beweeg in plaats daarvan langs de richel: verlaag de roersnelheid en "
+"verleng de roertijd *tegelijk*. Als u alleen de ene of alleen de andere met een gecodeerde eenheid"
+" verandert, verlaat u de richel, en het model voorspelt dan een lagere respons dan in het midden."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"A next run two coded units along the ridge is at 164 rpm and 42 minutes. The predicted gain over "
+"the centre is 8 units, against a residual standard deviation of 5.4, so replicate that run before "
+"you conclude that the move helped."
+msgstr ""
+"Een volgende proef, twee gecodeerde eenheden verder langs de richel, ligt bij 164 rpm en 42 "
+"minuten. De voorspelde winst ten opzichte van het midden is 8 eenheden, tegen een residuele "
+"standaardafwijking van 5,4. Voer van die proef dus een replicaat uit voordat u concludeert dat de "
+"stap heeft geholpen."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "A full :math:`2^3` factorial was run as shown:"
+msgstr "Een volledig factorieel :math:`2^3`-ontwerp is uitgevoerd zoals hieronder:"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "Larry"
+msgstr "Larry"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "Terry"
+msgstr "Terry"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"What would be the D-optimal objective function value for the usual full :math:`2^3` factorial "
+"model?"
+msgstr ""
+"Wat zou de waarde van de D-optimale doelfunctie zijn voor het gebruikelijke volledige factoriële "
+":math:`2^3`-model?"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"If instead experiment 2 was run at (A,B,C) = (45%, 200, Larry), and experiment 3 run at (A, B, C) "
+"= (35%, 400, Larry); what would be the D-optimal objective function value?"
+msgstr ""
+"Stel dat experiment 2 in plaats daarvan is uitgevoerd bij (A,B,C) = (45%, 200, Larry), en "
+"experiment 3 bij (A, B, C) = (35%, 400, Larry); wat zou dan de waarde van de D-optimale "
+"doelfunctie zijn?"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "What is the ratio between the two objective function values?"
+msgstr "Wat is de verhouding tussen de twee waarden van de doelfunctie?"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"The D-optimal objective function is to maximize the determinant of the information matrix, "
+":math:`\\text{det}\\left(\\mathbf{X}^T\\mathbf{X}\\right)`."
+msgstr ""
+"De D-optimale doelfunctie is het maximaliseren van de determinant van de informatiematrix, "
+":math:`\\text{det}\\left(\\mathbf{X}^T\\mathbf{X}\\right)`."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Since this is a full factorial in 3 factors, with all runs perfectly at the :math:`-1` and "
+":math:`+1` levels, then the determinant is the product of the diagonal entries and is :math:`8^8 ="
+" 16777216`. In Python, this is ``numpy.linalg.det(8 * numpy.eye(8))``."
+msgstr ""
+"Omdat dit een volledig factorieel ontwerp in 3 factoren is, waarbij alle proeven precies op de "
+"niveaus :math:`-1` en :math:`+1` liggen, is de determinant het product van de diagonaalelementen: "
+":math:`8^8 = 16777216`. In Python is dit ``numpy.linalg.det(8 * numpy.eye(8))``."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Assuming the columns in :math:`\\mathbf{X}` are in the order of [intercept, **A**, **B**, **C**, "
+"**AB**, **AC**, **BC**, **ABC**], then row 2 in matrix :math:`\\mathbf{X}` would be :math:`[1, "
+"0.5, -1.356, -1, -0.678, -0.5, 1.356, 0.678]` and row 3 would be :math:`[1, -0.5, 0.867, -1, "
+"-0.433, 0.5, -0.867, 0.433]`"
+msgstr ""
+"Als de kolommen in :math:`\\mathbf{X}` in de volgorde [intercept, **A**, **B**, **C**, **AB**, "
+"**AC**, **BC**, **ABC**] staan, dan is rij 2 in de matrix :math:`\\mathbf{X}` gelijk aan "
+":math:`[1, 0.5, -1.356, -1, -0.678, -0.5, 1.356, 0.678]` en rij 3 gelijk aan :math:`[1, -0.5, "
+"0.867, -1, -0.433, 0.5, -0.867, 0.433]`"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "The determinant with these two rows replaced is now :math:`6.430 \\times 10^6`."
+msgstr "Met deze twee rijen vervangen is de determinant nu :math:`6.430 \\times 10^6`."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"The ratio is :math:`\\frac{6.430 \\times 10^6}{16777216} = 0.38`. The determinant is a product "
+"over the :math:`p = 8` parameters of the model, so two designs with the same number of runs are "
+"compared on the scale of the :ref:`D-efficiency <DOE-orthogonal-coding>`, which takes its "
+":math:`1/p` power: :math:`0.38^{1/8} = 0.89`. On that scale the two off-target runs cost about "
+"11%."
+msgstr ""
+"De verhouding is :math:`\\frac{6.430 \\times 10^6}{16777216} = 0.38`. De determinant is een "
+"product over de :math:`p = 8` parameters van het model. Daarom worden twee ontwerpen met hetzelfde"
+" aantal proeven vergeleken op de schaal van de :ref:`D-efficiëntie <DOE-orthogonal-coding>`, "
+"waarvoor de macht :math:`1/p` wordt genomen: :math:`0.38^{1/8} = 0.89`. Op die schaal kosten de "
+"twee proeven die hun beoogde waarden niet haalden ongeveer 11%."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"In your start-up company you are investigating treatment options for reducing the contamination "
+"level of soil that has been soaked with hydrocarbon products. You have two different heaps of "
+"contaminated soil from two different sites. You expect your treatment method to work on any soil "
+"type though."
+msgstr ""
+"In uw startup onderzoekt u behandelingen om de verontreiniging te verminderen van grond die met "
+"koolwaterstofproducten is doordrenkt. U hebt twee verschillende hopen verontreinigde grond van "
+"twee verschillende locaties. U verwacht wel dat uw behandelingsmethode voor elk type grond werkt."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Your limited line of credit allows only 9 experiments, even though you have identified at least 6 "
+"factors which you expect to have an effect on the treatment."
+msgstr ""
+"Uw beperkte kredietlijn laat maar 9 experimenten toe, hoewel u minstens 6 factoren hebt gevonden "
+"waarvan u een effect op de behandeling verwacht."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Write out the set of experiments that you believe will allow you to learn the most relevant "
+"information, given your limited budget. Explain your thinking, and present your answer with 7 "
+"columns: 6 columns showing the settings for the 6 factors and one column for the heap from which "
+"the test sample should be taken. There should be 9 rows in your table."
+msgstr ""
+"Schrijf de set experimenten op waarmee u volgens u de meest relevante informatie krijgt, gezien uw"
+" beperkte budget. Leg uw redenering uit en geef uw antwoord met 7 kolommen: 6 kolommen met de "
+"instellingen voor de 6 factoren en één kolom voor de hoop waaruit het testmonster moet worden "
+"genomen. Uw tabel moet 9 rijen hebben."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "What is the projectivity and resolution of your design?"
+msgstr "Wat zijn de projectiviteit en de resolutie van uw ontwerp?"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"When given a constraint on the number of experiments, we would like to examine the highest number "
+"of factors, but with the lowest tradeoff in the associated resolution."
+msgstr ""
+"Als het aantal experimenten beperkt is, willen we zo veel mogelijk factoren onderzoeken en daarbij"
+" zo weinig mogelijk resolutie inleveren."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"There are 6 factors to examine. As stated, we would like our treatment method to work on *any* "
+"contaminated soil sample, however we have testing soil only from 2 sites. This is a blocking "
+"variable, since we might expect differences due to the site where the soil came from, but we want "
+"it to have the least possible effect on our results."
+msgstr ""
+"Er zijn 6 factoren te onderzoeken. Zoals gezegd willen we dat onze behandelingsmethode werkt op "
+"*elk* monster van verontreinigde grond, maar we hebben alleen testgrond van 2 locaties. Dit is een"
+" blokvariabele: we kunnen verschillen verwachten door de locatie waar de grond vandaan komt, maar "
+"we willen dat die zo min mogelijk effect op onze resultaten heeft."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"An alternative way to view this problem is to assume that the heap of soil is an extra, seventh "
+"factor in the experiment. This latter interpretation makes it easier to use the trade-off table."
+msgstr ""
+"Een andere manier om naar dit probleem te kijken, is aan te nemen dat de hoop grond een extra, "
+"zevende factor in het experiment is. Met die tweede zienswijze is de afwegingstabel gemakkelijker "
+"te gebruiken."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Using the :ref:`trade-off table <DOE_design_trade_off_BHH_272>`, and looking down the column with "
+"7 factors, we are constrained to the cell with 8 experiments, since the next cell down has 16 "
+"experiments, which is too many. So a :math:`2^{7-4}_\\text{III}` design would be most appropriate."
+msgstr ""
+"Als we in de :ref:`afwegingstabel <DOE_design_trade_off_BHH_272>` de kolom met 7 factoren volgen, "
+"zijn we beperkt tot de cel met 8 experimenten, omdat de cel eronder 16 experimenten heeft, en dat "
+"is te veel. Een :math:`2^{7-4}_\\text{III}`-ontwerp is dus het meest geschikt."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"We would write out our usual :math:`2^3` full factorial, then assign **D=AB**, **E=AC**, **F=BC** "
+"and **G=ABC**. With six factors and the heap, all seven columns of the eight-run design are in "
+"use, so the heap is confounded with two-factor interactions whichever column it takes. We put it "
+"on the **ABC** column by convention, where it is aliased with **AF**, **BE** and **CD**; no column"
+" offers better protection."
+msgstr ""
+"We schrijven ons gebruikelijke volledige factoriële :math:`2^3`-ontwerp uit en wijzen dan "
+"**D=AB**, **E=AC**, **F=BC** en **G=ABC** toe. Met zes factoren en de hoop zijn alle zeven "
+"kolommen van het ontwerp van acht proeven in gebruik, dus de hoop is verstrengeld met "
+"tweefactorinteracties, welke kolom die ook krijgt. We zetten de hoop volgens afspraak in de kolom "
+"**ABC**, waar die een alias is van **AF**, **BE** en **CD**; geen enkele kolom biedt betere "
+"bescherming."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"We can run a 9th experiment. In this case, I would put all variables at the center point (if they "
+"are continuous), and use a 50/50 blend of the two soil samples. Also, I would run this experiment "
+"first, to iron out any experimental protocol issues that I did not think of; rather discover them "
+"on this first run, which can be discarded in the analysis later on."
+msgstr ""
+"We kunnen een 9e experiment uitvoeren. In dit geval zou ik alle variabelen op het centrumpunt "
+"zetten (als ze continu zijn) en een 50/50-mengsel van de twee grondmonsters gebruiken. Ook zou ik "
+"dit experiment als eerste uitvoeren, om problemen in de experimentele werkwijze op te lossen waar "
+"ik niet aan had gedacht; het is beter om die in deze eerste proef te ontdekken, die later bij de "
+"analyse kan worden weggelaten."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Alternatively, if I'm confident with my experimental procedure, I can choose to do experiment 9 "
+"last, if at all, as a replicate of any interesting previous experiment that gives an unexpected "
+"(good or bad) result."
+msgstr ""
+"Als ik vertrouwen heb in mijn experimentele werkwijze, kan ik er ook voor kiezen om experiment 9 "
+"als laatste uit te voeren, als ik het al uitvoer, als replicaat van een interessant eerder "
+"experiment dat een onverwacht (goed of slecht) resultaat gaf."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "A table for the experiments would be:"
+msgstr "Een tabel voor de experimenten zou zijn:"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "Heap 1"
+msgstr "Hoop 1"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "Heap 2"
+msgstr "Hoop 2"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"The design has resolution :math:`R = 3`, from the trade-off table. The projectivity is :math:`R-1 "
+"= 2`."
+msgstr ""
+"Het ontwerp heeft volgens de afwegingstabel resolutie :math:`R = 3`. De projectiviteit is "
+":math:`R-1 = 2`."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"A factorial experiment was run to investigate the settings that minimize the production of an "
+"unwanted side product. The two factors being investigated are called **A** and **B**  for "
+"simplicity, but are:"
+msgstr ""
+"Er is een factorieel experiment uitgevoerd om te onderzoeken bij welke instellingen er zo min "
+"mogelijk van een ongewenst bijproduct ontstaat. De twee onderzochte factoren heten voor het gemak "
+"**A** en **B**, maar het zijn:"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "**A** = reaction temperature: low level was 420 K, and high level was 440 K"
+msgstr "**A** = reactietemperatuur: het lage niveau was 420 K en het hoge niveau was 440 K"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "**B** = amount of surfactant: low level was 10 kg, high level was 12 kg"
+msgstr ""
+"**B** = hoeveelheid oppervlakteactieve stof: het lage niveau was 10 kg, het hoge niveau was 12 kg"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"A full factorial experiment was run, randomly, on the same batch of raw materials, in the same "
+"reactor. The system was run on two different days though, and the operator on day 2 was a "
+"different person. The recorded amount, in grams, of the side product was:"
+msgstr ""
+"Er is een volledig factorieel experiment uitgevoerd, in willekeurige volgorde, met dezelfde partij"
+" grondstoffen en in dezelfde reactor. De proeven zijn wel op twee verschillende dagen uitgevoerd, "
+"en op dag 2 was de operator iemand anders. De gemeten hoeveelheid bijproduct, in gram, was:"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "Run order"
+msgstr "Volgorde van de proeven"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "Day"
+msgstr "Dag"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "Side product formed"
+msgstr "Gevormd bijproduct"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "10 kg"
+msgstr "10 kg"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "12 kg"
+msgstr "12 kg"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "11 kg"
+msgstr "11 kg"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"You can check your analysis with :factorial:`side-product`, the designed-experiments app, which "
+"opens these six runs with their results, each on its day."
+msgstr ""
+"U kunt uw analyse controleren met :factorial:`side-product`, de app voor proefopzet, die deze zes "
+"proeven met hun resultaten opent, elk op de bijbehorende dag."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "What might have been the reason(s) for including experiments 5 and 6?"
+msgstr "Om welke reden of redenen kunnen de experimenten 5 en 6 zijn opgenomen?"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Was the blocking for a potential day-to-day effect implemented correctly in the design?  Please "
+"show your calculations."
+msgstr ""
+"Is de blokindeling voor een mogelijk effect van dag tot dag goed in het ontwerp verwerkt? Laat uw "
+"berekeningen zien."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Write out a model that will predict the amount of side product formed. The model should use coded "
+"values of **A** and **B**.  Also write out the :math:`\\mathbf{X}` matrix and :math:`\\mathbf{y}` "
+"vector that can be used to estimate the model coefficients using the equation :math:`\\mathbf{b} ="
+" \\left(\\mathbf{X'X}\\right)^{-1}\\mathbf{X'y}`."
+msgstr ""
+"Schrijf een model op dat de hoeveelheid gevormd bijproduct voorspelt. Het model moet gecodeerde "
+"waarden van **A** en **B** gebruiken. Schrijf ook de matrix :math:`\\mathbf{X}` en de vector "
+":math:`\\mathbf{y}` op waarmee de modelcoëfficiënten te schatten zijn met de vergelijking "
+":math:`\\mathbf{b} = \\left(\\mathbf{X'X}\\right)^{-1}\\mathbf{X'y}`."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Solve for the coefficients of your linear model, either by using :math:`\\mathbf{b} = "
+"\\left(\\mathbf{X'X}\\right)^{-1}\\mathbf{X'y}` directly, or by some other method."
+msgstr ""
+"Bepaal de coëfficiënten van uw lineaire model, rechtstreeks met :math:`\\mathbf{b} = "
+"\\left(\\mathbf{X'X}\\right)^{-1}\\mathbf{X'y}` of met een andere methode."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Assuming the blocking for the day-to-day effect was implemented correctly, does your model show "
+"whether this was an important effect on the response or not?  Explain your answer."
+msgstr ""
+"Als we aannemen dat de blokindeling voor het effect van dag tot dag goed is verwerkt, laat uw "
+"model dan zien of dit een belangrijk effect op de respons was of niet? Licht uw antwoord toe."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"You have permission to run two further experiments to find an operating point that reduces the "
+"unwanted side product. Where would you place your next two runs, and show how you select these "
+"values. Please give your answer in the original units of **A** and **B**."
+msgstr ""
+"U mag nog twee experimenten uitvoeren om een werkpunt te vinden met minder van het ongewenste "
+"bijproduct. Waar zou u uw volgende twee proeven plaatsen? Laat zien hoe u deze waarden kiest. Geef"
+" uw antwoord in de oorspronkelijke eenheden van **A** en **B**."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"As you move along the response surface, performing new experiments to approach the optimum, how do"
+" you know when you are reaching an optimum? How does your experimental strategy change? Please "
+"give specific details, and any model equations that might help illustrate your answer."
+msgstr ""
+"Terwijl u over het responsoppervlak beweegt en nieuwe experimenten uitvoert om het optimum te "
+"naderen: hoe weet u dat u een optimum bereikt? Hoe verandert uw experimentele strategie? Geef "
+"concrete details, en de modelvergelijkingen die uw antwoord kunnen verduidelijken."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Experiments 5 and 6 from the standard order might have been included as baseline experiments, "
+"since they appear at the center point for factors **A** and **B**."
+msgstr ""
+"De experimenten 5 en 6 in de standaardvolgorde kunnen zijn opgenomen als experimenten in het "
+"referentiepunt, omdat ze in het centrumpunt van de factoren **A** en **B** liggen."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"These two runs give 2 degrees of freedom as well. Had both been run on the same day, the one from "
+"the repeat would estimate the pure error, which helps with estimating confidence intervals on the "
+"least squares parameters. Here the repeats are on different days, so their difference of 19 g "
+"mixes the noise with the day-to-day (and operator) difference."
+msgstr ""
+"Deze twee proeven geven ook 2 vrijheidsgraden. Als beide op dezelfde dag waren uitgevoerd, zou de "
+"vrijheidsgraad uit de herhaling de zuivere fout schatten, wat helpt bij het schatten van "
+"betrouwbaarheidsintervallen voor de kleinste-kwadratenparameters. Hier liggen de herhalingen op "
+"verschillende dagen, dus hun verschil van 19 g vermengt de ruis met het verschil van dag tot dag "
+"(en van operator tot operator)."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Center points also check for curvature: the two center runs average 205.5 g, against an average of"
+" 246.0 g for the four corner runs. That difference of 40.5 g is not small next to the coefficients"
+" found in part 4."
+msgstr ""
+"Met centrumpunten is ook op kromming te controleren: de twee centrumproeven geven gemiddeld 205,5 "
+"g, tegen een gemiddelde van 246,0 g voor de vier proeven in de hoeken. Dat verschil van 40,5 g is "
+"niet klein vergeleken met de coëfficiënten uit onderdeel 4."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Also, since one of them was performed first, it could have been used to establish the experimental"
+" workflow. In other words, the experiment was used to see how to run the experiment the first "
+"time. If things go horribly wrong, then this data point can just be discarded. If we had started "
+"with a corner of the factorial, we would have had to repeat that experiment if it failed, or if it"
+" succeeded, had a duplicate experiment at the one corner but not the others."
+msgstr ""
+"Omdat een van de twee als eerste is uitgevoerd, kan die ook zijn gebruikt om de experimentele "
+"werkwijze vast te leggen. Met andere woorden: het experiment is gebruikt om de eerste keer te zien"
+" hoe het experiment moet worden uitgevoerd. Gaat er dan van alles mis, dan kan dit gegevenspunt "
+"gewoon worden weggelaten. Waren we met een hoek van het factoriële ontwerp begonnen, dan hadden we"
+" dat experiment bij een mislukking moeten herhalen, of hadden we bij succes een dubbel experiment "
+"in die ene hoek gehad en niet in de andere."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Finally, it could also have been used to assess the effect of the operators, since runs 5 and 6 "
+"are identical, though in this case runs 5 and 6 are on different days, with a different operator "
+"on each, so it is the day-to-day difference being measured here."
+msgstr ""
+"Ten slotte kunnen ze ook zijn gebruikt om het effect van de operators te beoordelen, omdat de "
+"proeven 5 en 6 identiek zijn. In dit geval liggen de proeven 5 en 6 echter op verschillende dagen,"
+" elk met een andere operator, dus hier wordt het verschil van dag tot dag gemeten."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Yes. If we consider the day effect to be a new factor, **C**, then we could treat runs 1 to 4 as a"
+" half fraction in 3 factors. The least disruptive generator would be **C = AB**. Using this we can"
+" see that runs 1 and 4 should be run on one day, and runs 2 and 3 on the next day: this is what "
+"was done. The center points can be run on either day, and in this case one was run on each day."
+msgstr ""
+"Ja. Als we het dageffect als een nieuwe factor **C** beschouwen, kunnen we de proeven 1 tot en met"
+" 4 behandelen als een halve fractie in 3 factoren. De generator die het minst verstoort, is **C = "
+"AB**. Daarmee zien we dat de proeven 1 en 4 op de ene dag moeten worden uitgevoerd en de proeven 2"
+" en 3 op de volgende dag, en zo is het ook gedaan. De centrumpunten kunnen op elk van beide dagen "
+"worden uitgevoerd; in dit geval was dat één op elke dag."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Using this generator confounds the interaction effect, **AB** with the day-to-day (and operator-"
+"to-operator) effect. The four factorial runs on their own cannot clear up that confounding."
+msgstr ""
+"Met deze generator is het interactie-effect **AB** verstrengeld met het effect van dag tot dag (en"
+" van operator tot operator). De vier factoriële proeven alleen kunnen die verstrengeling niet "
+"ophelderen."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "The model would have the form:"
+msgstr "Het model zou deze vorm hebben:"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "The matrices and vectors to solve this least squares model are:"
+msgstr "De matrices en vectoren om dit kleinste-kwadratenmodel op te lossen zijn:"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Using the above matrices we can calculate :math:`\\mathbf{b} = "
+"\\left(\\mathbf{X'X}\\right)^{-1}\\mathbf{X'y}`, even by hand!"
+msgstr ""
+"Met deze matrices kunnen we :math:`\\mathbf{b} = \\left(\\mathbf{X'X}\\right)^{-1}\\mathbf{X'y}` "
+"berekenen, zelfs met de hand!"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"The above least squares solution shows the two main effects are large: their coefficients are 112 "
+"and 67.5 per coded unit. Relative to these two, the interaction term of :math:`b_{AB} = 22.5` is "
+"small. From the four factorial runs it is the **AB** interaction plus half the day-to-day "
+"difference (which is confounded with the operator difference), so a small value does not show that"
+" each part is small."
+msgstr ""
+"De kleinste-kwadratenoplossing hierboven laat zien dat de twee hoofdeffecten groot zijn: hun "
+"coëfficiënten zijn 112 en 67,5 per gecodeerde eenheid. Vergeleken met deze twee is de "
+"interactieterm :math:`b_{AB} = 22.5` klein. Uit de vier factoriële proeven volgt de "
+"**AB**-interactie plus de helft van het verschil van dag tot dag (dat verstrengeld is met het "
+"verschil tussen de operators), dus een kleine waarde toont niet aan dat elk van beide delen klein "
+"is."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"The center runs, one on each day, give the only separate estimate of the day-to-day difference: "
+":math:`196 - 215 = -19` g, day 1 minus day 2. That puts the **AB** coefficient at :math:`22.5 + "
+"19/2 = 32.0`. Both numbers rest on one pair of runs, with no replicate within a day, so neither "
+"can be judged against the noise."
+msgstr ""
+"De centrumproeven, één op elke dag, geven de enige afzonderlijke schatting van het verschil van "
+"dag tot dag: :math:`196 - 215 = -19` g, dag 1 min dag 2. Daarmee wordt de **AB**-coëfficiënt "
+":math:`22.5 + 19/2 = 32.0`. Beide getallen berusten op één paar proeven, zonder replicaat binnen "
+"een dag, dus geen van beide is ten opzichte van de ruis te beoordelen."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"A new run in **A** and **B** would be at *lower* values of **A** and **B**, since we want to "
+"reduce the side product. We will make a move from the baseline point by reducing factor **A** by 1"
+" unit, and then ratio that with the necessary change in **B** to go down the direction of steepest"
+" descent:"
+msgstr ""
+"Een nieuwe proef in **A** en **B** zou bij *lagere* waarden van **A** en **B** liggen, omdat we "
+"het bijproduct willen verminderen. We verplaatsen ons vanaf het referentiepunt door factor **A** "
+"met 1 eenheid te verlagen, en bepalen dan via de verhouding de nodige verandering in **B** om in "
+"de richting van de steilste daling te gaan:"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Note that :math:`\\Delta_B \\neq \\Delta x_B`. The former is the range for factor **B**, the "
+"latter is the amount by which we change factor **B** from the baseline. One such step from the "
+"baseline is at:"
+msgstr ""
+"Merk op dat :math:`\\Delta_B \\neq \\Delta x_B`. Het eerste is het bereik van factor **B**, het "
+"tweede is de hoeveelheid waarmee we factor **B** vanaf het referentiepunt veranderen. Eén zo'n "
+"stap vanaf het referentiepunt komt uit op:"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "**B** = :math:`11 - 0.60` = 10.4 kg"
+msgstr "**B** = :math:`11 - 0.60` = 10,4 kg"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"That point is on the edge of the region already studied, 0.4 kg from run 1, so a run there would "
+"add little. With only two runs available, we place them further along the same direction, at 1.5 "
+"and 2 steps from the baseline:"
+msgstr ""
+"Dat punt ligt op de rand van het al onderzochte gebied, 0,4 kg van proef 1, dus een proef daar zou"
+" weinig toevoegen. Omdat er maar twee proeven beschikbaar zijn, plaatsen we ze verder in dezelfde "
+"richting, op 1,5 en 2 stappen van het referentiepunt:"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"**A** = 415 K and **B** = :math:`11 - 1.5 \\times 0.60` = 10.1 kg, where the model predicts 34 g"
+msgstr ""
+"**A** = 415 K en **B** = :math:`11 - 1.5 \\times 0.60` = 10,1 kg, waar het model 34 g voorspelt"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "**A** = 410 K and **B** = :math:`11 - 2 \\times 0.60` = 9.8 kg, where the model predicts -19 g"
+msgstr "**A** = 410 K en **B** = :math:`11 - 2 \\times 0.60` = 9,8 kg, waar het model -19 g voorspelt"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"A negative mass is impossible, so at the second point the planar model gives the direction to move"
+" in, not a prediction. The curvature found in part 1 is a second reason to read these "
+"extrapolations with care."
+msgstr ""
+"Een negatieve massa is onmogelijk, dus in het tweede punt geeft het vlakke model de richting aan "
+"waarin we moeten bewegen, en geen voorspelling. De kromming uit onderdeel 1 is een tweede reden om"
+" deze extrapolaties voorzichtig te lezen."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "An optimum is present in a factorial experiment if you notice that:"
+msgstr "Er is een optimum aanwezig in een factorieel experiment als u merkt dat:"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "interaction terms start to become large,"
+msgstr "de interactietermen groot worden,"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"the center point in the factorial has higher/lower values than any of the corner points (remember "
+"that with an optimum you are at the peak or in the valley)"
+msgstr ""
+"het centrumpunt van het factoriële ontwerp hogere of lagere waarden heeft dan alle hoekpunten "
+"(bedenk dat u zich bij een optimum op de top of in het dal bevindt)"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"the curvature estimate, the average of the corner runs minus the average of the center runs, "
+":math:`\\bar{y}_F - \\bar{y}_C`, becomes large relative to the main effects and to the noise."
+msgstr ""
+"de schatting van de kromming, het gemiddelde van de proeven in de hoeken min het gemiddelde van de"
+" centrumproeven, :math:`\\bar{y}_F - \\bar{y}_C`, groot wordt ten opzichte van de hoofdeffecten en"
+" van de ruis."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"The experimental strategy changes by including axial points into the factorial design. The "
+"factorial with center points gives only that single curvature estimate, the sum of the quadratic "
+"coefficients; the axial runs allow one to calculate each quadratic term in the model:"
+msgstr ""
+"De experimentele strategie verandert doordat er axiale punten aan het factoriële ontwerp worden "
+"toegevoegd. Het factoriële ontwerp met centrumpunten geeft alleen die ene schatting van de "
+"kromming, de som van de kwadratische coëfficiënten; met de axiale proeven is elke kwadratische "
+"term in het model te berekenen:"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "*Adapted from Box, Hunter and Hunter*"
+msgstr "*Bewerkt naar Box, Hunter en Hunter*"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"A liquid polymer formulation is being made that is applied as a polish to wood surfaces. The group"
+" responsible for the product have identified 3 elements to the formulation that have an effect on "
+"the liquid polish's final quality attributes (FQAs)."
+msgstr ""
+"Er wordt een vloeibare polymeerformulering gemaakt die als politoer op houten oppervlakken wordt "
+"aangebracht. De groep die voor het product verantwoordelijk is, heeft 3 elementen van de "
+"formulering gevonden die effect hebben op de uiteindelijke kwaliteitskenmerken van de vloeibare "
+"politoer (FQA's, Engels *final quality attributes*)."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"**A**: amount of reactive monomer in the recipe (10% at the low level and 30% at the high level)"
+msgstr ""
+"**A**: hoeveelheid reactief monomeer in het recept (10% op het lage niveau en 30% op het hoge "
+"niveau)"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "**B**: the amount of chain length regulator (1% at the low level and 4% at the high level)"
+msgstr "**B**: de hoeveelheid ketenlengteregelaar (1% op het lage niveau en 4% op het hoge niveau)"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"**C**: the type of chain length regulator (regulator P at the :math:`-` level or regulator Q at "
+"the :math:`+` level)"
+msgstr ""
+"**C**: het type ketenlengteregelaar (regelaar P op het niveau :math:`-` of regelaar Q op het "
+"niveau :math:`+`)"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"The :ref:`analysis of two-level factorials <DOE-two-level-factorials>` focused on the case where "
+"our :math:`y`-variable is continuous, but it could also be *descriptive*. In this question we also"
+" see what happens when we have more than one :math:`y`-variable."
+msgstr ""
+"De :ref:`analyse van factoriële ontwerpen op twee niveaus <DOE-two-level-factorials>` was gericht "
+"op het geval waarin onze :math:`y`-variabele continu is, maar die kan ook *beschrijvend* zijn. In "
+"deze vraag zien we ook wat er gebeurt als er meer dan één :math:`y`-variabele is."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ":math:`y_1` = Milky appearance: either *Yes* or *No*"
+msgstr ":math:`y_1` = Melkachtig uiterlijk: *Ja* of *Nee*"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ":math:`y_2` = Viscous: either *Yes* or *No*"
+msgstr ":math:`y_2` = Stroperig: *Ja* of *Nee*"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ":math:`y_3` = Yellow colour: either *No* or *Slightly*"
+msgstr ":math:`y_3` = Gele kleur: *Nee* of *Licht*"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"The following table captures the 8 experiments in standard order, although the experiments were "
+"run in a randomized order."
+msgstr ""
+"De volgende tabel geeft de 8 experimenten in standaardvolgorde, hoewel de experimenten in "
+"gerandomiseerde volgorde zijn uitgevoerd."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "Slightly"
+msgstr "Licht"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"You can check your reading of the table with Factorial, the designed-experiments app, which opens "
+"these eight runs with each answer entered as 1 (Yes, or Slightly) or 0 (No): the :factorial:`milky"
+" appearance <polish-milky>`, the :factorial:`viscosity <polish-viscous>` and the "
+":factorial:`yellow colour <polish-yellow>`."
+msgstr ""
+"U kunt controleren hoe u de tabel leest met Factorial, de app voor proefopzet, die deze acht "
+"proeven opent met elk antwoord ingevoerd als 1 (Ja of Licht) of 0 (Nee): het "
+":factorial:`melkachtige uiterlijk <polish-milky>`, de :factorial:`viscositeit <polish-viscous>` en"
+" de :factorial:`gele kleur <polish-yellow>`."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "What is the cause of a milky appearance?"
+msgstr "Wat is de oorzaak van een melkachtig uiterlijk?"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "What causes a more viscous product?"
+msgstr "Wat veroorzaakt een stroperiger product?"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "What is the cause of a slight yellow appearance?"
+msgstr "Wat is de oorzaak van een licht geel uiterlijk?"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Which conditions would you use to create a product that was *not* milky, was of low viscosity, and"
+" had no yellowness?"
+msgstr ""
+"Welke omstandigheden zou u gebruiken om een product te maken dat *niet* melkachtig is, een lage "
+"viscositeit heeft en geen gele kleur heeft?"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Which conditions would you use to create a product that was *not* milky, was of low viscosity, and"
+" had some yellowness?"
+msgstr ""
+"Welke omstandigheden zou u gebruiken om een product te maken dat *niet* melkachtig is, een lage "
+"viscositeit heeft en een enigszins gele kleur heeft?"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Tables are often frowned on by people, but the reality is they are sometimes one of the best forms"
+" of visualizing data. In this example we see:"
+msgstr ""
+"Tabellen staan vaak in een slecht daglicht, maar in werkelijkheid zijn ze soms een van de beste "
+"manieren om gegevens te visualiseren. In dit voorbeeld zien we:"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"The milky appearance is caused by low levels of **A** = amount of reactive monomer (10% in this "
+"recipe), since milky appearance is correlated with that column."
+msgstr ""
+"Het melkachtige uiterlijk wordt veroorzaakt door lage niveaus van **A** = hoeveelheid reactief "
+"monomeer (10% in dit recept), want het melkachtige uiterlijk is gecorreleerd met die kolom."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"A more viscous product is caused by low levels of **B** = amount of chain length regulator (1% in "
+"this recipe), since the change in signs in **B** match the viscous column."
+msgstr ""
+"Een stroperiger product wordt veroorzaakt door lage niveaus van **B** = hoeveelheid "
+"ketenlengteregelaar (1% in dit recept), want de tekenwisselingen in **B** komen overeen met de "
+"kolom voor de stroperigheid."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"The yellow appearance is due to an interaction: in this case only when using chain length "
+"regulator Q *and* when using high levels of reactive monomer in the recipe (30%) do we see the "
+"yellow appearance."
+msgstr ""
+"Het gele uiterlijk komt door een interactie: alleen als ketenlengteregelaar Q wordt gebruikt *en* "
+"er ook een hoog niveau van het reactieve monomeer in het recept zit (30%), zien we het gele "
+"uiterlijk."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "Such a product can be obtained by using"
+msgstr "Zo'n product krijgt u met"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "**A** = high amount of reactive monomer in the recipe (30%)"
+msgstr "**A** = grote hoeveelheid reactief monomeer in het recept (30%)"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "**B** = high amounts of chain length regulator (4%)"
+msgstr "**B** = grote hoeveelheid ketenlengteregelaar (4%)"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "**C** = use chain length regulator P"
+msgstr "**C** = gebruik ketenlengteregelaar P"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "These correspond to conditions in experiment 4."
+msgstr "Dit komt overeen met de omstandigheden in experiment 4."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "**C** = use chain length regulator Q"
+msgstr "**C** = gebruik ketenlengteregelaar Q"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "These correspond to conditions in experiment 8."
+msgstr "Dit komt overeen met de omstandigheden in experiment 8."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"In each case the response follows the factor, or the pair of factors, in every one of the eight "
+"runs, across all settings of the other factors, and the run order was randomized, so a causal "
+"reading is well supported."
+msgstr ""
+"In elk van deze gevallen volgt de respons de factor, of het paar factoren, in alle acht de "
+"proeven, bij alle instellingen van de andere factoren, en was de volgorde van de proeven "
+"gerandomiseerd. Een oorzakelijke interpretatie is dus goed onderbouwd."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Using a :math:`2^3` factorial design in 3 variables (**A** = temperature, **B** = pH and **C** = "
+"agitation rate), the conversion, :math:`y`, from a chemical reaction was recorded."
+msgstr ""
+"Met een factorieel :math:`2^3`-ontwerp in 3 variabelen (**A** = temperatuur, **B** = pH en **C** ="
+" roersnelheid) is de conversie, :math:`y`, van een chemische reactie vastgelegd."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"You can check your analysis with :factorial:`chemical-reaction`, the designed-experiments app, "
+"which opens these eight runs with their results."
+msgstr ""
+"U kunt uw analyse controleren met :factorial:`chemical-reaction`, de app voor proefopzet, die deze"
+" acht proeven met hun resultaten opent."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "Show a cube plot for the recorded data."
+msgstr "Teken een kubusgrafiek voor de vastgelegde gegevens."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "Estimate the main effects and interactions by hand."
+msgstr "Schat de hoofdeffecten en interacties met de hand."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "Interpret any results from part 2."
+msgstr "Interpreteer de resultaten uit onderdeel 2."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Show that a least squares model for the full factorial agrees with the effects and interactions "
+"calculated by hand."
+msgstr ""
+"Laat zien dat een kleinste-kwadratenmodel voor het volledige factoriële ontwerp overeenkomt met de"
+" effecten en interacties die met de hand zijn berekend."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Approximately, at what conditions (given in real-world units), would you run the next experiment "
+"to improve conversion. Give your settings in coded units, then unscale and uncenter them to get "
+"real-world units."
+msgstr ""
+"Bij welke omstandigheden ongeveer (in werkelijke eenheden) zou u het volgende experiment uitvoeren"
+" om de conversie te verbeteren? Geef uw instellingen in gecodeerde eenheden, en maak daarna de "
+"schaling en de centrering ongedaan om werkelijke eenheden te krijgen."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "A cube plot for the data from these 8 runs is:"
+msgstr "Een kubusgrafiek voor de gegevens van deze 8 proeven is:"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"A cube plot with one response value at each of its 8 corners. The axes are temperature, 140 to 160"
+" °C from left to right, pH, 7 to 8 from bottom to top, and agitation rate, 45 to 55 rpm from front"
+" to back. On the front face: 72 at the bottom left, 73 at the bottom right, 66 at the top left and"
+" 87 at the top right. On the back face: 70 at the bottom left, 73 at the bottom right, 67 at the "
+"top left and 87 at the top right."
+msgstr ""
+"Een kubusgrafiek met één responswaarde op elk van de 8 hoekpunten. De assen zijn de temperatuur, "
+"140 tot 160 °C van links naar rechts, de pH, 7 tot 8 van onder naar boven, en de roersnelheid, 45 "
+"tot 55 rpm van voor naar achter. Op het voorvlak: 72 linksonder, 73 rechtsonder, 66 linksboven en "
+"87 rechtsboven. Op het achtervlak: 70 linksonder, 73 rechtsonder, 67 linksboven en 87 rechtsboven."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"In this plot temperature, **A**, increases from left to right, pH, **B**, from bottom to top, and "
+"agitation rate, **C**, from front to back."
+msgstr ""
+"In deze grafiek neemt de temperatuur, **A**, toe van links naar rechts, de pH, **B**, van onder "
+"naar boven, en de roersnelheid, **C**, van voor naar achter."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "The main effects and interactions are:"
+msgstr "De hoofdeffecten en interacties zijn:"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"**A effect**: There are 4 estimates of :math:`A = \\displaystyle \\frac{(73-72) + (87-66) + "
+"(73-70) + (87-67)}{4} = \\frac{45}{4} = \\bf{11.25}`"
+msgstr ""
+"**A-effect**: er zijn 4 schattingen van :math:`A = \\displaystyle \\frac{(73-72) + (87-66) + "
+"(73-70) + (87-67)}{4} = \\frac{45}{4} = \\bf{11.25}`"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"**B effect**: There are 4 estimates of :math:`B = \\displaystyle \\frac{(66-72) + (87-73) + "
+"(67-70) + (87-73)}{4} = \\frac{19}{4} = \\bf{4.75}`"
+msgstr ""
+"**B-effect**: er zijn 4 schattingen van :math:`B = \\displaystyle \\frac{(66-72) + (87-73) + "
+"(67-70) + (87-73)}{4} = \\frac{19}{4} = \\bf{4.75}`"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"**C effect**: Again 4 estimates of :math:`C = \\displaystyle \\frac{(70-72) + (73-73) + (67-66) + "
+"(87-87)}{4} = \\frac{-1}{4} = \\bf{-0.25}`"
+msgstr ""
+"**C-effect**: weer 4 schattingen van :math:`C = \\displaystyle \\frac{(70-72) + (73-73) + (67-66) "
+"+ (87-87)}{4} = \\frac{-1}{4} = \\bf{-0.25}`"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"**AB interaction**: There are 2 estimates of :math:`AB`. Recall that an interaction is half the "
+"difference between the effect of one factor at the high level of the other and its effect at the "
+"low level. Consider the change in :math:`A` when"
+msgstr ""
+"**AB-interactie**: er zijn 2 schattingen van :math:`AB`. Ter herinnering: een interactie is de "
+"helft van het verschil tussen het effect van de ene factor op het hoge niveau van de andere en het"
+" effect ervan op het lage niveau. Bekijk de verandering in :math:`A` bij"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ":math:`B_\\text{high}` (at :math:`C` high) = 87 - 67 = 20"
+msgstr ":math:`B_\\text{high}` (bij hoge :math:`C`) = 87 - 67 = 20"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ":math:`B_\\text{low}` (at :math:`C` high) = 73-70 = 3"
+msgstr ":math:`B_\\text{low}` (bij hoge :math:`C`) = 73 - 70 = 3"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "First estimate = [(20) - (3)]/2 = 8.5"
+msgstr "Eerste schatting = [(20) - (3)]/2 = 8,5"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ":math:`B_\\text{high}` (at :math:`C` low) = 87 - 66 = 21"
+msgstr ":math:`B_\\text{high}` (bij lage :math:`C`) = 87 - 66 = 21"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ":math:`B_\\text{low}` (at :math:`C` low) = 73 - 72 = +1"
+msgstr ":math:`B_\\text{low}` (bij lage :math:`C`) = 73 - 72 = +1"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "Second estimate = [(21) - (1)]/2 = 10"
+msgstr "Tweede schatting = [(21) - (1)]/2 = 10"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "Average **AB** interaction = (8.5 + 10)/2 = **9.25**"
+msgstr "Gemiddelde **AB**-interactie = (8,5 + 10)/2 = **9,25**"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "You can interchange :math:`A` and :math:`B` and still get the same result."
+msgstr "U kunt :math:`A` en :math:`B` verwisselen en krijgt dan nog steeds hetzelfde resultaat."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"**AC interaction**: There are 2 estimates of :math:`AC`.  Consider the change in :math:`C` when"
+msgstr ""
+"**AC-interactie**: er zijn 2 schattingen van :math:`AC`. Bekijk de verandering in :math:`C` bij"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ":math:`A_\\text{high}` (at :math:`B` high) = 87 - 87 = 0"
+msgstr ":math:`A_\\text{high}` (bij hoge :math:`B`) = 87 - 87 = 0"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ":math:`A_\\text{low}` (at :math:`B` high) = 67 - 66 = 1"
+msgstr ":math:`A_\\text{low}` (bij hoge :math:`B`) = 67 - 66 = 1"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "First estimate = [(0) - (+1)]/2 = -0.5"
+msgstr "Eerste schatting = [(0) - (+1)]/2 = -0,5"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ":math:`A_\\text{high}` (at :math:`B` low) = 73 - 73 = 0"
+msgstr ":math:`A_\\text{high}` (bij lage :math:`B`) = 73 - 73 = 0"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ":math:`A_\\text{low}` (at :math:`B` low) = 70 - 72 = -2"
+msgstr ":math:`A_\\text{low}` (bij lage :math:`B`) = 70 - 72 = -2"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "Second estimate = [(0) - (-2)]/2 = 1"
+msgstr "Tweede schatting = [(0) - (-2)]/2 = 1"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "Average **AC** interaction = (-0.5 + 1)/2 = **0.25**"
+msgstr "Gemiddelde **AC**-interactie = (-0,5 + 1)/2 = **0,25**"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "You can interchange :math:`A` and :math:`C` and still get the same result."
+msgstr "U kunt :math:`A` en :math:`C` verwisselen en krijgt dan nog steeds hetzelfde resultaat."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"**BC interaction**: There are 2 estimates of :math:`BC`: 0 (at high **A**) and 1.5 (at low **A**),"
+" giving an average BC interaction of **0.75**."
+msgstr ""
+"**BC-interactie**: er zijn 2 schattingen van :math:`BC`: 0 (bij hoge **A**) en 1,5 (bij lage "
+"**A**), wat een gemiddelde BC-interactie van **0,75** geeft."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "**ABC interaction**: There is only a single estimate:"
+msgstr "**ABC-interactie**: er is maar één schatting:"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ":math:`AB` effect at high :math:`C` = 8.5"
+msgstr ":math:`AB`-effect bij hoge :math:`C` = 8,5"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ":math:`AB` effect at low :math:`C` = 10"
+msgstr ":math:`AB`-effect bij lage :math:`C` = 10"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ":math:`ABC` interaction = [(8.5) - (10)] / 2 = **-0.75**"
+msgstr ":math:`ABC`-interactie = [(8,5) - (10)] / 2 = **-0,75**"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"You can calculate this also by considering the :math:`AC` effect at the two levels of :math:`B`"
+msgstr ""
+"U kunt dit ook berekenen door het :math:`AC`-effect op de twee niveaus van :math:`B` te bekijken"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Or, you can calculate this by considering the :math:`BC` effect at the two levels of :math:`A`."
+msgstr "Of u berekent dit door het :math:`BC`-effect op de twee niveaus van :math:`A` te bekijken."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "All 3 approaches give the same result."
+msgstr "Alle 3 de manieren geven hetzelfde resultaat."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Temperature, **A**, and pH, **B**, interact strongly: the **AB** interaction of 9.25 is nearly as "
+"large as the main effect of **A** and about twice that of **B**, so the two factors are read "
+"together. At pH 8 raising the temperature from 140 °C to 160 °C raises the conversion by about 20 "
+"percentage points; at pH 7 it adds only 1 to 3 points. Raising the pH from 7.0 to 8.0 adds 14 "
+"points at 160 °C, and lowers the conversion by 3 to 6 points at 140 °C. Conversion is highest when"
+" both factors are at their high levels."
+msgstr ""
+"Tussen temperatuur, **A**, en pH, **B**, is er een sterke interactie: de **AB**-interactie van "
+"9,25 is bijna even groot als het hoofdeffect van **A** en ongeveer twee keer zo groot als dat van "
+"**B**, dus de twee factoren moeten samen worden bekeken. Bij pH 8 verhoogt een temperatuurstijging"
+" van 140 °C naar 160 °C de conversie met ongeveer 20 procentpunten; bij pH 7 komen er maar 1 tot 3"
+" punten bij. Een verhoging van de pH van 7,0 naar 8,0 geeft bij 160 °C 14 punten meer en verlaagt "
+"de conversie bij 140 °C met 3 tot 6 punten. De conversie is het hoogst als beide factoren op hun "
+"hoge niveau staan."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"The main effects are averages over those two cases: 11.25 points for temperature and 4.75 points "
+"for pH. Neither average describes a setting that was run."
+msgstr ""
+"De hoofdeffecten zijn gemiddelden over die twee gevallen: 11,25 punten voor de temperatuur en 4,75"
+" punten voor de pH. Geen van beide gemiddelden beschrijft een instelling die is uitgevoerd."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"The agitation rate, **C**, has a negligible effect. There are no interactions involving agitation "
+"rate either (the **BC** and **AC** interactions are both small), so we can safely drop the "
+"agitation, factor **C**, from future consideration in this system."
+msgstr ""
+"De roersnelheid, **C**, heeft een verwaarloosbaar effect. Er zijn ook geen interacties met de "
+"roersnelheid (de interacties **BC** en **AC** zijn allebei klein), dus we kunnen de roersnelheid, "
+"factor **C**, bij dit systeem voortaan zonder bezwaar buiten beschouwing laten."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"A least squares model was found by solving for :math:`\\mathbf{b} = "
+"\\left(\\mathbf{X}'\\mathbf{X}\\right)^{-1}\\mathbf{X}'\\mathbf{y}`, where"
+msgstr ""
+"Een kleinste-kwadratenmodel is gevonden door :math:`\\mathbf{b} = "
+"\\left(\\mathbf{X}'\\mathbf{X}\\right)^{-1}\\mathbf{X}'\\mathbf{y}` op te lossen, waarbij"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "which solved for :math:`\\mathbf{b}` gives the expected model:"
+msgstr "en opgelost voor :math:`\\mathbf{b}` geeft dit het verwachte model:"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"that agrees with the hand-calculations (where the effects are double those from the least squares "
+"model)."
+msgstr ""
+"dat overeenkomt met de handberekeningen (waarbij de effecten twee keer zo groot zijn als die uit "
+"het kleinste-kwadratenmodel)."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"The experiments can be run at any level of agitation, so it makes sense to use the current "
+"midpoint of 50 rpm. We are then left with selecting **A** and **B**."
+msgstr ""
+"De experimenten kunnen bij elke roersnelheid worden uitgevoerd, dus het ligt voor de hand om het "
+"huidige midden van 50 rpm te gebruiken. Dan hoeven we alleen nog **A** en **B** te kiezen."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Since we want to increase conversion, we would want to go in any direction that has higher levels "
+"of **A** and **B**. I would tentatively select **A** = 1.5 and **B** as 1.5 in coded units. I used"
+" the following code and figure to help my decision (we will see how to select the new point more "
+"formally in the section on :ref:`response surface methods<DOE-RSM>`)."
+msgstr ""
+"Omdat we de conversie willen verhogen, willen we in een richting gaan met hogere niveaus van **A**"
+" en **B**. Ik zou voorlopig **A** = 1,5 kiezen en **B** ook 1,5 in gecodeerde eenheden. Bij die "
+"keuze hielpen de volgende code en figuur (in het gedeelte over :ref:`responsoppervlakmethoden "
+"<DOE-RSM>` zien we hoe we het nieuwe punt op een formelere manier kiezen)."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Predicted conversion contours in A and B, with the four factorial runs and the next run at A = B ="
+" 1.5"
+msgstr ""
+"Contouren van de voorspelde conversie in A en B, met de vier factoriële proeven en de volgende "
+"proef bij A = B = 1,5"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "In real-world units these points correspond to:"
+msgstr "In werkelijke eenheden komen deze punten overeen met:"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ":math:`B_\\text{actual} = 1.5 \\times 0.5 + 7.5` = 8.25 pH units."
+msgstr ":math:`B_\\text{actual} = 1.5 \\times 0.5 + 7.5` = 8,25 pH-eenheden."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"The model predicts a conversion of 96.8% there. The point lies outside the cube of the "
+"experiments, so this prediction is an extrapolation, which the next run tests."
+msgstr ""
+"Het model voorspelt daar een conversie van 96,8%. Het punt ligt buiten de kubus van de "
+"experimenten, dus deze voorspelling is een extrapolatie, die de volgende proef toetst."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "Why do we block groups of experiments?"
+msgstr "Waarom delen we groepen experimenten in blokken in?"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Write a :math:`2^3` factorial design in two blocks of 4 runs, so that no main effect or 2 factor "
+"interaction is confounded with block differences."
+msgstr ""
+"Schrijf een factorieel :math:`2^3`-ontwerp op in twee blokken van 4 proeven, zodat geen enkel "
+"hoofdeffect en geen enkele 2-factorinteractie verstrengeld is met de verschillen tussen de "
+"blokken."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"When performing experiments in groups, for example, half the experiments are run on day one and "
+"the others on day 2, we must block the experiments we choose to run on each day, so that the day-"
+"to-day difference, which is present in the results either way, is not mixed with the effects we "
+"want to estimate. In other words, we must choose in a careful way the half group of runs we place "
+"on day 1 and day 2."
+msgstr ""
+"Als experimenten in groepen worden uitgevoerd, bijvoorbeeld de helft van de experimenten op de "
+"eerste dag en de andere op dag 2, moeten we de experimenten die we op elke dag uitvoeren in "
+"blokken indelen. Zo wordt het verschil van dag tot dag, dat hoe dan ook in de resultaten zit, niet"
+" vermengd met de effecten die we willen schatten. Met andere woorden: we moeten zorgvuldig kiezen "
+"welke helft van de proeven we op dag 1 en welke we op dag 2 uitvoeren."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Blocking applies in many other cases: sometimes we have to use two batches of raw materials to do "
+"an experiment, because there is not enough for the full factorial. We block so that the difference"
+" between the raw-material batches is confounded with an interaction we are willing to give up, "
+"instead of with the main effects."
+msgstr ""
+"Blokindeling is in veel andere gevallen van toepassing: soms moeten we twee partijen grondstof "
+"gebruiken voor een experiment, omdat één partij niet genoeg is voor het volledige factoriële "
+"ontwerp. We maken dan blokken, zodat het verschil tussen de partijen grondstof verstrengeld is met"
+" een interactie die we kunnen missen, in plaats van met de hoofdeffecten."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Or to run the experiments efficiently in a short time, we choose to do them in parallel in two "
+"different reactors. Here we must block against the reactor effect."
+msgstr ""
+"Of we kiezen ervoor de experimenten parallel in twee verschillende reactoren uit te voeren, om ze "
+"efficiënt in korte tijd te doen. Hier moeten we blokken maken tegen het reactoreffect."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"For a :math:`2^3` system we have factors **A**, **B** and **C**. To keep the main effects and the "
+"two-factor interactions clear of the difference between the blocks, we assign the blocks to the "
+"highest-order interaction, the **ABC** interaction."
+msgstr ""
+"Voor een :math:`2^3`-systeem hebben we de factoren **A**, **B** en **C**. Om de hoofdeffecten en "
+"de tweefactorinteracties vrij te houden van het verschil tussen de blokken, wijzen we de blokken "
+"toe aan de interactie van de hoogste orde, de **ABC**-interactie."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "Writing out the design in standard order:"
+msgstr "Het ontwerp uitgeschreven in standaardvolgorde:"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"This table indicates we should do all experiments in column **ABC** with a |-| in one block, and "
+"the experiments with a |+| should be done in the second block. In this case no main effect or two-"
+"factor interaction is confounded with the block difference; only the **ABC** interaction is."
+msgstr ""
+"Volgens deze tabel moeten alle experimenten met een |-| in de kolom **ABC** in het ene blok worden"
+" uitgevoerd, en de experimenten met een |+| in het tweede blok. In dit geval is geen enkel "
+"hoofdeffect en geen enkele tweefactorinteractie verstrengeld met het verschil tussen de blokken; "
+"alleen de **ABC**-interactie is dat."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Another way you can interpret blocking is as follows. Consider the block to be a new factor in "
+"your experiment, call it factor **D**, where **D** at the low level corresponds to experiments in "
+"the first block, and **D** at the high level would be experiments in the second block."
+msgstr ""
+"Blokindeling is ook op de volgende manier te interpreteren. Beschouw het blok als een nieuwe "
+"factor in uw experiment, en noem die factor **D**, waarbij **D** op het lage niveau overeenkomt "
+"met de experimenten in het eerste blok en **D** op het hoge niveau met de experimenten in het "
+"tweede blok."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"But we can only run 8 experiments, so we use the :ref:`trade-off table "
+"<DOE_design_trade_off_BHH_272>`, and see the layout that will cause least disruption is to assign "
+"**D = ABC**. This gives the same experimental layout as the table in this solution."
+msgstr ""
+"Maar we kunnen maar 8 experimenten uitvoeren, dus gebruiken we de :ref:`afwegingstabel "
+"<DOE_design_trade_off_BHH_272>` en zien we dat de indeling die het minst verstoort, is om **D = "
+"ABC** toe te wijzen. Dat geeft dezelfde indeling van de experimenten als de tabel in deze "
+"oplossing."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Factors related to the shrinkage of parts produced by injection molding are being investigated. "
+"The following factors have been identified by the engineer responsible:"
+msgstr ""
+"Er wordt onderzoek gedaan naar factoren die samenhangen met de krimp van spuitgegoten onderdelen. "
+"De verantwoordelijke ingenieur heeft de volgende factoren aangewezen:"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "**A** = mold temperature"
+msgstr "**A** = matrijstemperatuur"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "**B** = moisture content"
+msgstr "**B** = vochtgehalte"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "**C** = holding pressure"
+msgstr "**C** = nadruk"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "**D** = cavity thickness"
+msgstr "**D** = dikte van de matrijsholte"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "**E** = booster pressure"
+msgstr "**E** = boosterdruk"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "**F** = cycle time"
+msgstr "**F** = cyclustijd"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "**G** = gate size"
+msgstr "**G** = grootte van de aanspuiting"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "14.0"
+msgstr "14,0"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "16.8"
+msgstr "16,8"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "15.0"
+msgstr "15,0"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "15.4"
+msgstr "15,4"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "27.6"
+msgstr "27,6"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "24.0"
+msgstr "24,0"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "27.4"
+msgstr "27,4"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "22.6"
+msgstr "22,6"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"You can check your analysis with :factorial:`injection-molding`, the designed-experiments app, "
+"which opens these eight runs with their results."
+msgstr ""
+"U kunt uw analyse controleren met :factorial:`injection-molding`, de app voor proefopzet, die deze"
+" acht proeven met hun resultaten opent."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "How many experiments would have been required for a full factorial experiment?"
+msgstr "Hoeveel experimenten zouden er nodig zijn geweest voor een volledig factorieel experiment?"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"What type of fractional factorial is this (i.e. is it a half fraction, quarter fraction ...)?"
+msgstr ""
+"Wat voor type fractioneel factorieel ontwerp is dit (dat wil zeggen, is het een halve fractie, een"
+" kwartfractie ...)?"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Identify all the generators used to create this design. The :ref:`trade-off table "
+"<DOE_design_trade_off_BHH_272>` will help."
+msgstr ""
+"Bepaal alle generatoren waarmee dit ontwerp is gemaakt. De :ref:`afwegingstabel "
+"<DOE_design_trade_off_BHH_272>` helpt daarbij."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "Write out the complete defining relationship."
+msgstr "Schrijf de volledige definiërende relatie op."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "What is the resolution of this design?"
+msgstr "Wat is de resolutie van dit ontwerp?"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "Use a least squares approach to calculate a model that fits these 8 experiments."
+msgstr ""
+"Gebruik de kleinste-kwadratenmethode om een model te berekenen dat bij deze 8 experimenten past."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"What effects would you judge to be significant in this system?  The engineer will accept your "
+"advice and disregard the other factors, and spend the rest of the experimental budget only on the "
+"factors deemed significant."
+msgstr ""
+"Welke effecten zou u in dit systeem als significant beoordelen? De ingenieur zal uw advies "
+"overnemen, de andere factoren buiten beschouwing laten en de rest van het experimentele budget "
+"alleen besteden aan de factoren die significant worden geacht."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "What are these effects aliased with (use your defining relationship to find this)."
+msgstr "Waarvan zijn deze effecten een alias? (Gebruik uw definiërende relatie om dit te vinden.)"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "Why is it necessary to know the confounding pattern for a fractional factorial design."
+msgstr ""
+"Waarom is het nodig om bij een fractioneel factorieel ontwerp het verstrengelingspatroon te "
+"kennen?"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"There are 7 factors in this experiment, so a full factorial would require :math:`2^7 = 128` "
+"experiments."
+msgstr ""
+"Er zijn 7 factoren in dit experiment, dus een volledig factorieel ontwerp zou :math:`2^7 = 128` "
+"experimenten vergen."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "This is a one-sixteenth fraction, 8/128 = 1/16."
+msgstr "Dit is een zestiende fractie, 8/128 = 1/16."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Since there are 7 factors in 8 runs, the :ref:`DOE tradeoff table <DOE_design_trade_off_BHH_272>` "
+"indicates the possible generators are **D = AB**, **E = AC**, **F = BC** and **G = ABC**. However,"
+" that doesn't mean the experiments were generated with exactly those factors. For example, these "
+"experiments could have interchanged the **A** and **B** columns, in which case factors **E** and "
+"**F** would be different."
+msgstr ""
+"Omdat er 7 factoren in 8 proeven zijn, geeft de :ref:`afwegingstabel "
+"<DOE_design_trade_off_BHH_272>` aan dat de mogelijke generatoren **D = AB**, **E = AC**, **F = "
+"BC** en **G = ABC** zijn. Dat betekent echter niet dat de experimenten met precies die factoren "
+"zijn gegenereerd. In deze experimenten hadden bijvoorbeeld de kolommen **A** en **B** verwisseld "
+"kunnen zijn, en dan zouden de factoren **E** en **F** anders zijn."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"However, when checking the columns in our table against these generators we see that the "
+"experiments were derived from exactly these same generators. It is customary to record the "
+"generators in the form **I = ...**, so our generators are:"
+msgstr ""
+"Als we de kolommen in onze tabel echter met deze generatoren vergelijken, zien we dat de "
+"experimenten precies met deze generatoren zijn gemaakt. Het is gebruikelijk om de generatoren in "
+"de vorm **I = ...** te noteren, dus onze generatoren zijn:"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"The defining relationship is the product of all possible generator combinations. Since there are 4"
+" generators, there are :math:`2^4` words in the defining relationship. As in the :ref:`example of "
+"a highly fractionated design <DOE-highly-fractionated-designs>`, the defining relationship is:"
+msgstr ""
+"De definiërende relatie is het product van alle mogelijke combinaties van generatoren. Omdat er 4 "
+"generatoren zijn, zijn er :math:`2^4` woorden in de definiërende relatie. Net als in het "
+":ref:`voorbeeld van een sterk gefractioneerd ontwerp <DOE-highly-fractionated-designs>` is de "
+"definiërende relatie:"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"It is a resolution III design, by noting the shortest word in the defining relationship is of "
+"length 3 (and verified in the :ref:`trade-off table <DOE_design_trade_off_BHH_272>`)."
+msgstr ""
+"Het is een ontwerp met resolutie III, want het kortste woord in de definiërende relatie heeft "
+"lengte 3 (en de :ref:`afwegingstabel <DOE_design_trade_off_BHH_272>` bevestigt dit)."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"The least squares model would be found by setting |-| = :math:`-1` and |+| = :math:`+1` in the "
+"table above as the :math:`\\mathbf{X}` matrix, and adding an additional column of 1's to account "
+"for the intercept. This gives a total of 8 columns in the matrix. The "
+":math:`\\mathbf{X}^T\\mathbf{X}` will be diagonal, with 8's on the diagonal. The "
+":math:`\\mathbf{y}` vector is just the table of results above."
+msgstr ""
+"Het kleinste-kwadratenmodel vinden we door in de tabel hierboven |-| = :math:`-1` en |+| = "
+":math:`+1` te stellen, die tabel als matrix :math:`\\mathbf{X}` te gebruiken en voor het intercept"
+" een extra kolom toe te voegen met overal de waarde 1. Dat geeft in totaal 8 kolommen in de "
+"matrix. De matrix :math:`\\mathbf{X}^T\\mathbf{X}` is dan diagonaal, met overal de waarde 8 op de "
+"diagonaal. De vector :math:`\\mathbf{y}` is gewoon de tabel met resultaten hierboven."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"From this we calculate :math:`\\mathbf{b} = \\left(\\mathbf{X}^T\\mathbf{X}\\right)^{-1} "
+"\\mathbf{X}^T\\mathbf{y}` (Python code is given at the end)."
+msgstr ""
+"Hieruit berekenen we :math:`\\mathbf{b} = \\left(\\mathbf{X}^T\\mathbf{X}\\right)^{-1} "
+"\\mathbf{X}^T\\mathbf{y}` (de Python-code staat aan het eind)."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Judged with :ref:`Lenth's method <DOE-lenth-method>`, only effect **C** is significant: the pseudo"
+" standard error of the seven coefficients is 0.525, so the margin of error is ME = 1.98, which "
+"**C** (5.05) clears and **E** (-1.45) does not. Effects **E** and, to a smaller extent, **A** are "
+"the next largest, and an engineer may keep them as candidates for the next experiments."
+msgstr ""
+"Beoordeeld met de :ref:`methode van Lenth <DOE-lenth-method>` is alleen effect **C** significant: "
+"de pseudo-standaardfout van de zeven coëfficiënten is 0,525, dus de foutmarge is ME = 1,98 (Engels"
+" *margin of error*). **C** (5,05) ligt daarboven en **E** (-1,45) niet. De effecten **E** en, in "
+"mindere mate, **A** zijn daarna het grootst, en een ingenieur kan ze aanhouden als kandidaten voor"
+" de volgende experimenten."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "However, these main effects are aliased with:"
+msgstr "Deze hoofdeffecten zijn echter aliassen van:"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "**C** (multiply **C** by every word in the defining relationship)"
+msgstr "**C** (vermenigvuldig **C** met elk woord in de definiërende relatie)"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "**E** (reporting only the 2 factor interactions)"
+msgstr "**E** (alleen de 2-factorinteracties zijn gegeven)"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "**A** (reporting only the 2 factor interactions)"
+msgstr "**A** (alleen de 2-factorinteracties zijn gegeven)"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"It is necessary to know the confounding pattern because it helps to interpret the coefficients. "
+"For example, we see that factor **C** is aliased with the **AE** interaction, and factors **A** "
+"and **E** are the next largest effects. We cannot be sure though if that large coefficient for "
+"**C** is due purely to **C**, or if it is also due to the **AE** interaction."
+msgstr ""
+"Het is nodig om het verstrengelingspatroon te kennen, omdat het helpt om de coëfficiënten te "
+"interpreteren. We zien bijvoorbeeld dat factor **C** een alias is van de **AE**-interactie, en de "
+"factoren **A** en **E** hebben daarna de grootste effecten. We kunnen echter niet zeker weten of "
+"die grote coëfficiënt voor **C** zuiver van **C** komt, of ook van de **AE**-interactie."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"We can uncouple that coefficient only by adding runs, for example a :ref:`foldover <DOE-foldover-"
+"designs>` on **C** or an :ref:`optimal augmentation <DOE-augmenting-a-design>`."
+msgstr ""
+"We kunnen die coëfficiënt alleen ontkoppelen door proeven toe te voegen, bijvoorbeeld een "
+":ref:`spiegeling <DOE-foldover-designs>` op **C** of een :ref:`optimale uitbreiding <DOE-"
+"augmenting-a-design>`."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"The Python code for this question is given below. It fits the model, applies Lenth's method, and "
+"draws the Pareto plot to determine the most important coefficients."
+msgstr ""
+"De Python-code voor deze vraag staat hieronder. De code fit het model, past de methode van Lenth "
+"toe en tekent het Paretodiagram om de belangrijkste coëfficiënten te bepalen."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "Sorted magnitude of the seven main effects, with C much larger than the rest, then E and A"
+msgstr ""
+"Gesorteerde grootte van de zeven hoofdeffecten, met C veel groter dan de rest, gevolgd door E en A"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"One student's experiment project was understanding effects related to the preparation of uncooked,"
+" breaded chicken strips."
+msgstr ""
+"Het experimentele project van een student ging over het begrijpen van effecten bij de bereiding "
+"van rauwe, gepaneerde kipreepjes."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "The student investigated these 3 factors in a full factorial design :math:`^\\ast`:"
+msgstr "De student onderzocht deze 3 factoren in een volledig factorieel ontwerp :math:`^\\ast`:"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "**D** = duration: low level at 15 minutes; and high level = 22 minutes."
+msgstr "**D** = duur: laag niveau op 15 minuten, en hoog niveau = 22 minuten."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"**R** = position of oven rack: low level = use middle rack; high level = use low oven rack (this "
+"coding, *though unusual*, was used because the lower rack applies more heat to the food)."
+msgstr ""
+"**R** = positie van het ovenrooster: laag niveau = middelste stand; hoog niveau = onderste stand "
+"(deze codering is gebruikt, *ook al is ze ongebruikelijk*, omdat het eten in de onderste stand "
+"meer warmte krijgt)."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"**P** = preheated oven or not: low level = short preheat (30 seconds); high level = complete "
+"preheating."
+msgstr ""
+"**P** = oven voorverwarmd of niet: laag niveau = kort voorverwarmen (30 seconden); hoog niveau = "
+"volledig voorverwarmen."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+":math:`^\\ast` The student actually investigated 4 factors, but found the effect of oven "
+"temperature to be negligible!"
+msgstr ""
+":math:`^\\ast` De student onderzocht eigenlijk 4 factoren, maar vond dat het effect van de "
+"oventemperatuur verwaarloosbaar is!"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"The response variable was :math:`y` = taste, the average of several tasters, with higher values "
+"being more desirable."
+msgstr ""
+"De responsvariabele was :math:`y` = smaak, het gemiddelde van verschillende proevers, waarbij "
+"hogere waarden beter zijn."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "Taste"
+msgstr "Smaak"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"You can check your analysis with :factorial:`breaded-chicken`, the designed-experiments app, which"
+" opens these eight runs with their results."
+msgstr ""
+"U kunt uw analyse controleren met :factorial:`breaded-chicken`, de app voor proefopzet, die deze "
+"acht proeven met hun resultaten opent."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "A full factorial model, using the usual coding, was calculated from these 8 experiments:"
+msgstr ""
+"Uit deze 8 experimenten is met de gebruikelijke codering een volledig factorieel model berekend:"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "What is the physical interpretation of the :math:`+2.5 x_\\text{D}` term in the model?"
+msgstr "Wat is de fysische betekenis van de term :math:`+2.5 x_\\text{D}` in het model?"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"From the above table, at what real-world conditions should you run the system to get the highest "
+"taste level?"
+msgstr ""
+"Bij welke werkelijke omstandigheden moet u het systeem volgens de tabel hierboven gebruiken om de "
+"beste smaak te krijgen?"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Does your previous answer match the above model equation?  Explain, in particular, how the non-"
+"zero *two factor* interaction term affects taste, and whether the interaction term reinforces the "
+"taste response variable, or counteracts it, when the settings you identified in part 2 are used."
+msgstr ""
+"Komt uw vorige antwoord overeen met de modelvergelijking hierboven? Leg in het bijzonder uit hoe "
+"de *tweefactor*-interactieterm, die niet nul is, de smaak beïnvloedt, en of de interactieterm de "
+"smaak versterkt of tegenwerkt als de instellingen uit onderdeel 2 worden gebruikt."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"If you decided to investigate this system, but only had time to run 4 experiments, write out the "
+"fractional factorial table that would use factors **D** and **R** as your main effects and "
+"confound factor **P** on the **DR** interaction."
+msgstr ""
+"Stel dat u dit systeem wilt onderzoeken, maar slechts tijd hebt voor 4 experimenten. Schrijf dan "
+"de tabel op van het fractionele factoriële ontwerp dat de factoren **D** en **R** als "
+"hoofdeffecten gebruikt en factor **P** verstrengelt met de **DR**-interactie."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Now add to your table the response column for taste, extracting the relevant experiments from the "
+"above table."
+msgstr ""
+"Voeg nu aan uw tabel de responskolom voor de smaak toe, met de betreffende experimenten uit de "
+"tabel hierboven."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Next, write out the model equation and estimate the 4 model parameters from your reduced set of "
+"experiments. Compare and comment on your model coefficients, relative to the full model equation "
+"from all 8 experiments."
+msgstr ""
+"Schrijf daarna de modelvergelijking op en schat de 4 modelparameters uit uw kleinere set "
+"experimenten. Vergelijk uw modelcoëfficiënten met de volledige modelvergelijking uit alle 8 "
+"experimenten, en geef er commentaar op."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"A 3.5 minute increase in cooking time, half the range from 15 to 22 minutes, raises the taste by "
+"2.5 units on average."
+msgstr ""
+"Een 3,5 minuten langere bereidingstijd, de helft van het bereik van 15 tot 22 minuten, verhoogt de"
+" smaak gemiddeld met 2,5 eenheden."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "22 minutes, middle oven rack, with complete preheating."
+msgstr "22 minuten, rooster in de middelste stand, met volledig voorverwarmen."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Yes: the **D** and **P** coefficients are positive, so their high levels raise the taste, and the "
+"**R** coefficient is negative, so its low level, the middle rack, raises the taste. The **DR** "
+"interaction has a negative coefficient. This reinforces (improves) the taste, because with **D** ="
+" |+| and **R** = |-| the product :math:`x_\\text{D} x_\\text{R} = -1`, so the **DR** term *adds* "
+"to the taste. This term also makes physical sense: if **D** = |+| and **R** = |+|, then the taste "
+"deteriorates, likely due to the food being overcooked. Similarly, if **D** = |-| and **R** = |-|, "
+"then the chicken is undercooked."
+msgstr ""
+"Ja: de coëfficiënten van **D** en **P** zijn positief, dus hun hoge niveaus verhogen de smaak, en "
+"de coëfficiënt van **R** is negatief, dus het lage niveau ervan, de middelste stand, verhoogt de "
+"smaak. De **DR**-interactie heeft een negatieve coëfficiënt. Dat versterkt (verbetert) de smaak, "
+"want met **D** = |+| en **R** = |-| is het product :math:`x_\\text{D} x_\\text{R} = -1`, zodat de "
+"**DR**-term de smaak *verhoogt*. Deze term is ook fysisch zinvol: als **D** = |+| en **R** = |+|, "
+"dan gaat de smaak achteruit, waarschijnlijk doordat het eten te gaar wordt. En als **D** = |-| en "
+"**R** = |-|, dan is de kip niet gaar genoeg."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"With **P = DR**, the four runs are experiments 5, 2, 3 and 8 of the full factorial. In standard "
+"order of **D** and **R** they have :math:`y = 3, 9, 3, 7`, and the model is :math:`y = 5.5 + 2.5 "
+"x_D - 0.5 x_R - 0.5 x_P`. The defining relationship **I = DRP** aliases each coefficient with "
+"another term of the full model. The **D** and **R** coefficients are unchanged, because their "
+"aliases, **RP** and **DP**, are zero. The **P** coefficient is **P**:math:`_\\text{original}` + "
+"**DR**:math:`_\\text{original}` :math:`= +0.25 - 0.75 = -0.5`, and the intercept is "
+":math:`b_{0,\\text{original}}` + **DRP**:math:`_\\text{original}` :math:`= 5.75 - 0.25 = 5.5`."
+msgstr ""
+"Met **P = DR** zijn de vier proeven de experimenten 5, 2, 3 en 8 van het volledige factoriële "
+"ontwerp. In de standaardvolgorde van **D** en **R** hebben ze :math:`y = 3, 9, 3, 7`, en het model"
+" is :math:`y = 5.5 + 2.5 x_D - 0.5 x_R - 0.5 x_P`. Door de definiërende relatie **I = DRP** is "
+"elke coëfficiënt een alias van een andere term van het volledige model. De coëfficiënten van **D**"
+" en **R** veranderen niet, omdat hun aliassen, **RP** en **DP**, nul zijn. De coëfficiënt van "
+"**P** is **P**:math:`_\\text{original}` + **DR**:math:`_\\text{original}` :math:`= +0.25 - 0.75 = "
+"-0.5`, en het intercept is :math:`b_{0,\\text{original}}` + **DRP**:math:`_\\text{original}` "
+":math:`= 5.75 - 0.25 = 5.5`."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+":factorial:`breaded-chicken-half-fraction`, the designed-experiments app, opens these four runs "
+"with their results."
+msgstr ""
+":factorial:`breaded-chicken-half-fraction`, de app voor proefopzet, opent deze vier proeven met "
+"hun resultaten."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Your company is developing a microgel-hydrogel composite, used for controlled drug delivery with a"
+" magnetic field. A previous employee did the experimental work but she has since left the company."
+" You have been asked to analyze the existing experimental data."
+msgstr ""
+"Uw bedrijf ontwikkelt een composiet van microgel en hydrogel, dat wordt gebruikt om geneesmiddelen"
+" gecontroleerd af te geven met een magnetisch veld. Een vroegere medewerkster heeft het "
+"experimentele werk gedaan, maar zij werkt niet meer bij het bedrijf. U is gevraagd de bestaande "
+"experimentele gegevens te analyseren."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "Response variable: :math:`y` = sodium fluorescein (SF) released [mg], per gram of gel"
+msgstr "Responsvariabele: :math:`y` = vrijgekomen natriumfluoresceïne (SF) [mg], per gram gel"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "The data collected, in the original units:"
+msgstr "De verzamelde gegevens, in de oorspronkelijke eenheden:"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "**M** = microgel weight [%]"
+msgstr "**M** = gewichtspercentage microgel [%]"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "**H** = hydrogel weight [%]"
+msgstr "**H** = gewichtspercentage hydrogel [%]"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "3.2"
+msgstr "3,2"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "8.8"
+msgstr "8,8"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "17.2"
+msgstr "17,2"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"You can check your analysis with :factorial:`microgel`, the designed-experiments app, which opens "
+"these ten runs with their results."
+msgstr ""
+"U kunt uw analyse controleren met :factorial:`microgel`, de app voor proefopzet, die deze tien "
+"proeven met hun resultaten opent."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "What was likely the reason the experimenter added experiments 5 and 6?"
+msgstr "Waarom heeft de onderzoekster de experimenten 5 en 6 waarschijnlijk toegevoegd?"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Why might the experimenter have added experiments 7, 8, 9 and 10 after the first six?  Provide a "
+"rough sketch of the design, and all necessary calculations to justify your answer."
+msgstr ""
+"Waarom kan de onderzoekster na de eerste zes de experimenten 7, 8, 9 en 10 hebben toegevoegd? Geef"
+" een ruwe schets van het ontwerp, en alle berekeningen die nodig zijn om uw antwoord te "
+"onderbouwen."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"What is the name of the type of experimental design chosen by the employee for *all 10 experiments"
+" in the table*?"
+msgstr ""
+"Hoe heet het type experimenteel ontwerp dat de medewerkster heeft gekozen voor *alle 10 "
+"experimenten in de tabel*?"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Using these data, you wish to estimate a nonlinear approximation of the response surface using a "
+"model with quadratic terms. Write out the equation of such a model that can be calculated from "
+"these 10 experiments (*also read the next question*)."
+msgstr ""
+"Met deze gegevens wilt u een niet-lineaire benadering van het responsoppervlak schatten, met een "
+"model met kwadratische termen. Schrijf de vergelijking op van zo'n model dat uit deze 10 "
+"experimenten te berekenen is (*lees ook de volgende vraag*)."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "Write out"
+msgstr "Schrijf op:"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "the :math:`\\mathbf{X}` matrix,"
+msgstr "de matrix :math:`\\mathbf{X}`,"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "the corresponding symbolic entries in :math:`\\mathbf{b}`"
+msgstr "de bijbehorende symbolische elementen in :math:`\\mathbf{b}`"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "and the :math:`\\mathbf{y}` vector"
+msgstr "en de vector :math:`\\mathbf{y}`"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"that you would use to solve the equation :math:`\\mathbf{b} = \\left(\\mathbf{X}^T \\mathbf{X} "
+"\\right)^{-1} \\mathbf{X}^T \\mathbf{y}` to obtain the parameter estimates of the model you "
+"proposed in the previous part. You must use data from all 10 experiments."
+msgstr ""
+"waarmee u de vergelijking :math:`\\mathbf{b} = \\left(\\mathbf{X}^T \\mathbf{X} \\right)^{-1} "
+"\\mathbf{X}^T \\mathbf{y}` zou oplossen om de parameterschattingen te krijgen van het model dat u "
+"in het vorige onderdeel hebt voorgesteld. U moet de gegevens van alle 10 experimenten gebruiken."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"How many degrees of freedom will be available to estimate the noise standard deviation and the "
+"confidence intervals?"
+msgstr ""
+"Hoeveel vrijheidsgraden zijn er beschikbaar om de standaardafwijking van de ruis en de "
+"betrouwbaarheidsintervallen te schatten?"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"These are centerpoint (baseline) runs. They may have been run for some of the following reasons:"
+msgstr ""
+"Dit zijn proeven in het centrumpunt (het referentiepunt). Ze kunnen om enkele van de volgende "
+"redenen zijn uitgevoerd:"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"To give degrees of freedom for estimating the noise standard deviation and then confidence "
+"intervals for the slopes."
+msgstr ""
+"Om vrijheidsgraden te krijgen voor het schatten van de standaardafwijking van de ruis, en daarna "
+"van betrouwbaarheidsintervallen voor de richtingscoëfficiënten."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "Trial runs, though they were not done first, so that's unlikely."
+msgstr "Als oefenproeven, al zijn ze niet als eerste uitgevoerd, dus dat is onwaarschijnlijk."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "To obtain baseline values for later response surface optimization."
+msgstr ""
+"Om waarden in het referentiepunt te krijgen voor een latere optimalisatie met een "
+"responsoppervlak."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "To test the factorial model."
+msgstr "Om het factoriële model te toetsen."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "To assess repeatability at the center point."
+msgstr "Om de herhaalbaarheid in het centrumpunt te beoordelen."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"There might be one or more days that elapsed between the runs, so this assesses the robustness of "
+"the model over time"
+msgstr ""
+"Er kunnen een of meer dagen tussen de proeven hebben gezeten, zodat hiermee te beoordelen is hoe "
+"robuust het model in de tijd is"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"To test for curvature: if the average of the centerpoints, 86.5, is very different from the "
+"model's intercept, :math:`b_0 = 0.25(119+93+154+89) = 113.75`, as it is in this case, then there "
+"is evidence of curvature."
+msgstr ""
+"Om op kromming te toetsen: als het gemiddelde van de centrumpunten, 86,5, sterk afwijkt van het "
+"intercept van het model, :math:`b_0 = 0.25(119+93+154+89) = 113.75`, zoals hier het geval is, dan "
+"zijn er aanwijzingen voor kromming."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"It's clear that there is evidence of curvature, also, it is feasible the employee was wanting to "
+"optimize the response variable. In that case, she would likely use response surface techniques of "
+"climbing the path of steepest ascent."
+msgstr ""
+"Er zijn duidelijke aanwijzingen voor kromming, en het is ook aannemelijk dat de medewerkster de "
+"responsvariabele wilde optimaliseren. In dat geval zou ze waarschijnlijk responsoppervlakmethoden "
+"gebruiken en het pad van de steilste stijging volgen."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"In this model, the presence of curvature at the center point has already been shown. Also a quick "
+"calculation from the 4 corner points shows a large two-factor interaction, :math:`b_{MH} = (119 - "
+"93 - 154 + 89)/4 = -9.75`, compared with the main effects' coefficients :math:`b_M = -22.75` and "
+":math:`b_H = 7.75`."
+msgstr ""
+"Bij dit model is de kromming in het centrumpunt al aangetoond. Ook geeft een snelle berekening uit"
+" de 4 hoekpunten een grote tweefactorinteractie, :math:`b_{MH} = (119 - 93 - 154 + 89)/4 = -9.75`,"
+" vergeleken met de coëfficiënten van de hoofdeffecten :math:`b_M = -22.75` en :math:`b_H = 7.75`."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Using response surface methods with only the linear terms will be misleading in this case. That's "
+"why the employee decided to add the extra experiments; they are the axial experiments to support "
+"quadratic terms."
+msgstr ""
+"Responsoppervlakmethoden met alleen de lineaire termen zijn in dit geval misleidend. Daarom "
+"besloot de medewerkster de extra experimenten toe te voegen; het zijn de axiale experimenten die "
+"kwadratische termen mogelijk maken."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "Central composite design, with the full factorial experiment, in two factors."
+msgstr "Centraal samengesteld ontwerp, met het volledige factoriële experiment, in twee factoren."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"In coded units :math:`x_M = (M - 6)/2` and :math:`x_H = (H - 13)/3`, so the four axial runs are at"
+" :math:`\\pm 1.4` coded units. With the columns ordered as the terms of the model above, and the "
+"runs in the order of the table:"
+msgstr ""
+"In gecodeerde eenheden is :math:`x_M = (M - 6)/2` en :math:`x_H = (H - 13)/3`, dus de vier axiale "
+"proeven liggen op :math:`\\pm 1.4` gecodeerde eenheden. Met de kolommen in de volgorde van de "
+"termen van het model hierboven, en de proeven in de volgorde van de tabel:"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"There are 4 degrees of freedom (10 observations, 6 parameters), one of them pure error, from the "
+"two center runs."
+msgstr ""
+"Er zijn 4 vrijheidsgraden (10 waarnemingen, 6 parameters), waarvan er één voor de zuivere fout is,"
+" uit de twee centrumproeven."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"The four axial runs were made after the first six. If the two groups of runs are treated as "
+"blocks, a block term takes one more degree of freedom, leaving 3. Both center runs are in the "
+"first group; a center run in the axial group would have allowed a direct check for a shift between"
+" them."
+msgstr ""
+"De vier axiale proeven zijn na de eerste zes uitgevoerd. Als de twee groepen proeven als blokken "
+"worden behandeld, kost een blokterm nog een vrijheidsgraad, zodat er 3 overblijven. Beide "
+"centrumproeven zitten in de eerste groep; met een centrumproef in de axiale groep was een "
+"verschuiving tussen de groepen rechtstreeks te controleren geweest."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Biological drugs are rapidly growing in importance in the treatment of certain diseases, such as "
+"cancers and arthritis, since they are designed to target very specific sites in the human body. "
+"This can result in treating diseases with minimal side effects. Such drugs differ from traditional"
+" drugs in the way they are manufactured -- they are produced during the complex reactions that "
+"take place in live cell culture. The cells are grown in bioreactors; the product is then harvested"
+" from the culture, purified and packaged."
+msgstr ""
+"Biologische geneesmiddelen worden snel belangrijker bij de behandeling van bepaalde ziekten, zoals"
+" kanker en artritis, omdat ze zijn ontworpen om op heel specifieke plaatsen in het menselijk "
+"lichaam te werken. Daardoor kunnen ziekten met minimale bijwerkingen worden behandeld. Zulke "
+"geneesmiddelen verschillen van traditionele geneesmiddelen in de manier waarop ze worden gemaakt: "
+"ze ontstaan tijdens de complexe reacties die in een levende celkweek plaatsvinden. De cellen "
+"worden in bioreactoren gekweekt; het product wordt daarna uit de kweek geoogst, gezuiverd en "
+"verpakt."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Raising the yield of the cell culture lowers the cost of each dose. Your group has run an initial "
+"set of experiments to learn more about the system and find better operating conditions to boost "
+"the yield. The following factors were chosen in the usual factorial manner:"
+msgstr ""
+"Een hogere opbrengst van de celkweek verlaagt de kosten van elke dosis. Uw groep heeft een eerste "
+"set experimenten uitgevoerd om meer over het systeem te leren en betere bedrijfsomstandigheden te "
+"vinden om de opbrengst te verhogen. De volgende factoren zijn op de gebruikelijke factoriële "
+"manier gekozen:"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"**G** = glucose substrate choice: a binary factor, either **Gm** at the low level code or **Gp** "
+"at the high level."
+msgstr ""
+"**G** = keuze van het glucosesubstraat: een binaire factor, **Gm** op het lage niveau of **Gp** op"
+" het hoge niveau."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"**A** = agitation level: low level = 10 rpm and high level = 20 rpm, but can only be set at "
+"integer values."
+msgstr ""
+"**A** = roersnelheid: laag niveau = 10 rpm en hoog niveau = 20 rpm, maar alleen in te stellen op "
+"gehele waarden."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"**T** = growth temperature: 30°C at the low level, or 36°C at the high level, and can only be set "
+"at integer values in the future, with a maximum value of 40°C."
+msgstr ""
+"**T** = groeitemperatuur: 30 °C op het lage niveau of 36 °C op het hoge niveau, en in de toekomst "
+"alleen in te stellen op gehele waarden, met een maximum van 40 °C."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"**C** = starting culture concentration: low level = 1100 and high level = 1400, and can only be "
+"adjusted in multiples of 50 units and within a range of 1000 to 2000 units."
+msgstr ""
+"**C** = beginconcentratie van de kweek: laag niveau = 1100 en hoog niveau = 1400, en alleen aan te"
+" passen in veelvouden van 50 eenheden en binnen een bereik van 1000 tot 2000 eenheden."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"A fractional factorial in 8 runs at the above settings, created by aliasing **C = GAT**, gave the "
+"following model in coded units:"
+msgstr ""
+"Een fractioneel factorieel ontwerp in 8 proeven bij de bovenstaande instellingen, gemaakt met de "
+"alias **C = GAT**, gaf het volgende model in gecodeerde eenheden:"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"The aim is to find the next experiment that will improve the yield, measured in milligrams, the "
+"most."
+msgstr ""
+"Het doel is het volgende experiment te vinden dat de opbrengst, gemeten in milligram, het meest "
+"verbetert."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"What settings might have been used for the *baseline conditions* for this factorial experiment?"
+msgstr ""
+"Welke instellingen kunnen zijn gebruikt voor de *omstandigheden in het referentiepunt* van dit "
+"factoriële experiment?"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Using the method of steepest ascent, state all reasonable assumptions you need to find the "
+"experimental conditions for **all 4 factors** for the next experiment. Give these 4 conditions in "
+"both the real-world units, as well as in the usual coded units of the experiment. Note however "
+"that your manager has seen that temperature has a strong effect on yield, and he has requested the"
+" next experiment be run at 40°C."
+msgstr ""
+"Gebruik de methode van de steilste stijging en noem alle redelijke aannames die u nodig hebt om "
+"voor **alle 4 de factoren** de experimentele omstandigheden van het volgende experiment te vinden."
+" Geef deze 4 omstandigheden zowel in werkelijke eenheden als in de gebruikelijke gecodeerde "
+"eenheden van het experiment. Houd er wel rekening mee dat uw leidinggevende heeft gezien dat de "
+"temperatuur een sterk effect op de opbrengst heeft, en dat hij heeft gevraagd het volgende "
+"experiment bij 40 °C uit te voeren."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "Report the expected yield at these proposed experimental conditions."
+msgstr "Geef de verwachte opbrengst bij deze voorgestelde experimentele omstandigheden."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Baseline conditions are at **G** = **Gm** or **Gp** (either would work), **A** at 15 rpm, **T** at"
+" 33 °C, and **C** at 1250 concentration units."
+msgstr ""
+"De omstandigheden in het referentiepunt zijn **G** = **Gm** of **Gp** (beide zijn mogelijk), **A**"
+" bij 15 rpm, **T** bij 33 °C en **C** bij 1250 concentratie-eenheden."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"It is a four factor experiment, with 8 runs. Its defining relationship, **I = GATC**, has a single"
+" word of length 4, so it is a resolution IV design."
+msgstr ""
+"Het is een experiment met vier factoren en 8 proeven. De definiërende relatie, **I = GATC**, heeft"
+" één woord met lengte 4, dus het is een ontwerp met resolutie IV."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"We assume that we can ignore all 2fi and 3fi - i.e. that they are small. Specifically, this "
+"implies that the 3.5 coefficient is for **C** and not for the product of :math:`x_\\text{G} "
+"x_\\text{A} x_\\text{T}`"
+msgstr ""
+"We nemen aan dat we alle 2fi en 3fi (tweefactor- en driefactorinteracties) kunnen verwaarlozen, "
+"dat wil zeggen dat ze klein zijn. Dit betekent in het bijzonder dat de coëfficiënt 3,5 bij **C** "
+"hoort en niet bij het product :math:`x_\\text{G} x_\\text{A} x_\\text{T}`"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Fix temperature at 40°C, implying that :math:`T^\\text{(next)} = 40\\text{°C}` and "
+":math:`x_\\text{T}^\\text{(next)} = \\frac{40-33}{3} = 2.33`."
+msgstr ""
+"Zet de temperatuur vast op 40 °C, wat betekent dat :math:`T^\\text{(next)} = 40\\text{°C}` en "
+":math:`x_\\text{T}^\\text{(next)} = \\frac{40-33}{3} = 2.33`."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "Factor **G** must be run at the highest level possible, i.e. **G = Gp**"
+msgstr "Factor **G** moet op het hoogst mogelijke niveau staan, dus **G = Gp**"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Factor **A** must be run at a lower level, specifically :math:`\\Delta x_\\text{A} = -0.25 \\times"
+" 2.33 = -0.583` coded units, or a deviation of -2.9 rpm from the baseline. Since we have to use "
+"integer values, that implies :math:`A^\\text{(next)} = 12` rpm and "
+":math:`x_\\text{A}^\\text{(next)} = \\frac{12-15}{5} = -0.6`."
+msgstr ""
+"Factor **A** moet op een lagere waarde staan, namelijk :math:`\\Delta x_\\text{A} = -0.25 \\times "
+"2.33 = -0.583` gecodeerde eenheden, oftewel een afwijking van -2,9 rpm van het referentiepunt. "
+"Omdat we gehele waarden moeten gebruiken, betekent dat :math:`A^\\text{(next)} = 12` rpm en "
+":math:`x_\\text{A}^\\text{(next)} = \\frac{12-15}{5} = -0.6`."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Factor **C** must be run at a higher level, specifically :math:`\\Delta x_\\text{C} = 3.5/4 "
+"\\times 2.33 = 2.04` coded units, or a deviation of +306 in actual units from the baseline. Since "
+"we have to round to the closest 50, that implies :math:`C^\\text{(next)} = 1550` concentration "
+"units and :math:`x_\\text{C}^\\text{(next)} = \\frac{1550-1250}{150} = +2`."
+msgstr ""
+"Factor **C** moet op een hogere waarde staan, namelijk :math:`\\Delta x_\\text{C} = 3.5/4 \\times "
+"2.33 = 2.04` gecodeerde eenheden, oftewel een afwijking van +306 in werkelijke eenheden van het "
+"referentiepunt. Omdat we op het dichtstbijzijnde veelvoud van 50 moeten afronden, betekent dat "
+":math:`C^\\text{(next)} = 1550` concentratie-eenheden en :math:`x_\\text{C}^\\text{(next)} = "
+"\\frac{1550-1250}{150} = +2`."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"The predicted yield can be found by substituting the coded values into the model equation, "
+"choosing to either use or ignore the small interactions:"
+msgstr ""
+"De voorspelde opbrengst volgt door de gecodeerde waarden in de modelvergelijking in te vullen, "
+"waarbij de kleine interacties naar keuze worden meegenomen of verwaarloosd:"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "With the interactions:"
+msgstr "Met de interacties:"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"In this resolution IV design each two-factor interaction is aliased with another: **GA** with "
+"**TC**, **GT** with **AC**, and **AT** with **GC**. The prediction with interactions is therefore "
+"not unique: attributing the three coefficients to **TC**, **AC** and **GC** instead gives 43.4."
+msgstr ""
+"In dit ontwerp met resolutie IV is elke tweefactorinteractie een alias van een andere: **GA** van "
+"**TC**, **GT** van **AC**, en **AT** van **GC**. De voorspelling met interacties is daarom niet "
+"eenduidig: als de drie coëfficiënten in plaats daarvan aan **TC**, **AC** en **GC** worden "
+"toegeschreven, is de uitkomst 43,4."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "Without interactions:"
+msgstr "Zonder interacties:"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "y = 24 + 3 (+1) - 1.0 (-0.6) + 4.0 (2.33) + 3.5 (+2) = 43.9"
+msgstr "y = 24 + 3 (+1) - 1,0 (-0,6) + 4,0 (2,33) + 3,5 (+2) = 43,9"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"The proposed run is 2.33 coded units from the baseline in **T** and 2 coded units in **C**, about "
+"twice as far as any run of the experiment, so the prediction of 42.5 to 43.9 mg is an "
+"extrapolation, which the run itself tests."
+msgstr ""
+"De voorgestelde proef ligt 2,33 gecodeerde eenheden van het referentiepunt in **T** en 2 "
+"gecodeerde eenheden in **C**, ongeveer twee keer zo ver als elke proef van het experiment. De "
+"voorspelling van 42,5 tot 43,9 mg is dus een extrapolatie, die de proef zelf toetst."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"A coating process has been studied with a factorial design with center points in two factors, both"
+" coded to the usual :math:`-1` to :math:`+1` range: :math:`x_1` is the line speed and :math:`x_2` "
+"is the drying temperature. Two responses were measured on every run, and the following models were"
+" fitted:"
+msgstr ""
+"Een coatingproces is onderzocht met een factorieel ontwerp met centrumpunten in twee factoren, "
+"beide gecodeerd op het gebruikelijke bereik van :math:`-1` tot :math:`+1`: :math:`x_1` is de "
+"lijnsnelheid en :math:`x_2` is de droogtemperatuur. Bij elke proef zijn twee responsen gemeten, en"
+" de volgende modellen zijn gefit:"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ":math:`\\hat{y}_1` = coating yield [%] = :math:`80 + 6 x_1 + 2 x_2`"
+msgstr ":math:`\\hat{y}_1` = opbrengst van de coating [%] = :math:`80 + 6 x_1 + 2 x_2`"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ":math:`\\hat{y}_2` = unit cost [$/kg] = :math:`50 + 8 x_1 - 3 x_2`"
+msgstr ":math:`\\hat{y}_2` = kosten per eenheid [dollar/kg] = :math:`50 + 8 x_1 - 3 x_2`"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "The yield must be at least 84%, and the unit cost must be no more than $56/kg."
+msgstr ""
+"De opbrengst moet minstens 84% zijn, en de kosten per eenheid mogen niet hoger zijn dan 56 "
+"dollar/kg."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Where in the region is the yield highest, and where is the cost lowest? Show that no single "
+"setting achieves both."
+msgstr ""
+"Waar in het gebied is de opbrengst het hoogst, en waar zijn de kosten het laagst? Laat zien dat "
+"geen enkele instelling beide bereikt."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Two settings are proposed: :math:`R` at :math:`(x_1, x_2) = (+0.5, +1)` and :math:`S` at "
+":math:`(x_1, x_2) = (+1, +1)`. Does each one meet both requirements? What does the :ref:`sweet "
+"spot <DOE-sweet-spot>` tell you about which to prefer?"
+msgstr ""
+"Er worden twee instellingen voorgesteld: :math:`R` bij :math:`(x_1, x_2) = (+0.5, +1)` en "
+":math:`S` bij :math:`(x_1, x_2) = (+1, +1)`. Voldoet elk van beide aan beide eisen? Wat zegt het "
+":ref:`toelaatbare gebied <DOE-sweet-spot>` (*sweet spot*) over welke de voorkeur verdient?"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Using a :ref:`desirability <DOE-desirability>` ramp that runs from 84% to 90% for the yield, and "
+"from $56/kg down to $44/kg for the cost, calculate the individual desirabilities and the overall "
+"desirability at :math:`R` and at :math:`S`. Which setting does this prefer, and why does it differ"
+" from what the yield alone suggests?"
+msgstr ""
+"Gebruik voor de :ref:`wenselijkheid <DOE-desirability>` een helling die voor de opbrengst van 84% "
+"tot 90% loopt, en voor de kosten van 56 dollar/kg omlaag tot 44 dollar/kg, en bereken de "
+"afzonderlijke wenselijkheden en de totale wenselijkheid bij :math:`R` en bij :math:`S`. Welke "
+"instelling heeft hiermee de voorkeur, en waarom verschilt dat van wat de opbrengst alleen doet "
+"vermoeden?"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"A third setting :math:`P` at :math:`(x_1, x_2) = (+1, 0)` gives a yield of 86% and a cost of "
+"$58/kg. Calculate its overall desirability and explain the result."
+msgstr ""
+"Een derde instelling, :math:`P` bij :math:`(x_1, x_2) = (+1, 0)`, geeft een opbrengst van 86% en "
+"kosten van 58 dollar/kg. Bereken de totale wenselijkheid ervan en verklaar het resultaat."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Both models are planar, so each response is extreme at a corner of the region. The yield rises "
+"with both factors, so it is highest at :math:`(+1, +1)`, giving :math:`80 + 6 + 2 = 88\\%`. The "
+"cost falls as :math:`x_1` decreases and as :math:`x_2` increases, so it is lowest at :math:`(-1, "
+"+1)`, giving :math:`50 - 8 - 3 = 39` $/kg. These are different corners: at :math:`(+1, +1)` the "
+"cost is :math:`50 + 8 - 3 = 55` $/kg, and at :math:`(-1, +1)` the yield is only :math:`80 - 6 + 2 "
+"= 76\\%`, which fails the 84% requirement. Line speed helps the yield and hurts the cost, so no "
+"setting can be best for both."
+msgstr ""
+"Beide modellen zijn vlak, dus elke respons heeft de uiterste waarden in een hoek van het gebied. "
+"De opbrengst stijgt met beide factoren en is dus het hoogst bij :math:`(+1, +1)`, met :math:`80 + "
+"6 + 2 = 88\\%`. De kosten dalen als :math:`x_1` afneemt en als :math:`x_2` toeneemt, en zijn dus "
+"het laagst bij :math:`(-1, +1)`, met :math:`50 - 8 - 3 = 39` dollar/kg. Dit zijn verschillende "
+"hoeken: bij :math:`(+1, +1)` zijn de kosten :math:`50 + 8 - 3 = 55` dollar/kg, en bij :math:`(-1, "
+"+1)` is de opbrengst slechts :math:`80 - 6 + 2 = 76\\%`, wat niet aan de eis van 84% voldoet. Een "
+"hogere lijnsnelheid is gunstig voor de opbrengst en ongunstig voor de kosten, dus geen enkele "
+"instelling kan voor beide de beste zijn."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"At :math:`R = (+0.5, +1)`: yield :math:`= 80 + 3 + 2 = 85\\%` and cost :math:`= 50 + 4 - 3 = 51` "
+"$/kg. At :math:`S = (+1, +1)`: yield :math:`= 88\\%` and cost :math:`= 55` $/kg. Both settings "
+"meet both requirements, so both lie inside the sweet spot. That is all the sweet spot has to say: "
+"it marks out the acceptable region but does not rank the settings within it."
+msgstr ""
+"Bij :math:`R = (+0.5, +1)`: opbrengst :math:`= 80 + 3 + 2 = 85\\%` en kosten :math:`= 50 + 4 - 3 ="
+" 51` dollar/kg. Bij :math:`S = (+1, +1)`: opbrengst :math:`= 88\\%` en kosten :math:`= 55` "
+"dollar/kg. Beide instellingen voldoen aan beide eisen, dus beide liggen binnen het toelaatbare "
+"gebied. Meer zegt het toelaatbare gebied niet: het bakent de aanvaardbare instellingen af, maar "
+"rangschikt ze niet."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"The yield is being maximized, so :math:`d_1 = (y_1 - 84)/(90 - 84)`. The cost is being minimized, "
+"so :math:`d_2 = (56 - y_2)/(56 - 44)`. The overall desirability is the geometric mean, :math:`D = "
+"\\sqrt{d_1 d_2}`, with equal importance on each."
+msgstr ""
+"De opbrengst wordt gemaximaliseerd, dus :math:`d_1 = (y_1 - 84)/(90 - 84)`. De kosten worden "
+"geminimaliseerd, dus :math:`d_2 = (56 - y_2)/(56 - 44)`. De totale wenselijkheid is het meetkundig"
+" gemiddelde, :math:`D = \\sqrt{d_1 d_2}`, met een gelijk belang voor beide."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"At :math:`R`: :math:`d_1 = 1/6 = 0.167` and :math:`d_2 = 5/12 = 0.417`, so :math:`D = "
+"\\sqrt{(1/6)(5/12)} = 0.264`."
+msgstr ""
+"Bij :math:`R`: :math:`d_1 = 1/6 = 0.167` en :math:`d_2 = 5/12 = 0.417`, dus :math:`D = "
+"\\sqrt{(1/6)(5/12)} = 0.264`."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"At :math:`S`: :math:`d_1 = 4/6 = 0.667` and :math:`d_2 = 1/12 = 0.083`, so :math:`D = "
+"\\sqrt{(4/6)(1/12)} = 0.236`."
+msgstr ""
+"Bij :math:`S`: :math:`d_1 = 4/6 = 0.667` en :math:`d_2 = 1/12 = 0.083`, dus :math:`D = "
+"\\sqrt{(4/6)(1/12)} = 0.236`."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Desirability prefers :math:`R`, even though :math:`S` has the higher yield. The cost at :math:`S`,"
+" $55/kg, is only $1/kg inside its limit, which leaves :math:`d_2` very small. The geometric mean "
+"penalises that imbalance: a setting that is barely acceptable on one response scores poorly "
+"overall however well it does on the other. Note that this ranking follows from the ramps chosen; "
+"different limits would give a different answer, which is why the ramps have to be stated."
+msgstr ""
+"De wenselijkheid geeft de voorkeur aan :math:`R`, ook al heeft :math:`S` de hogere opbrengst. De "
+"kosten bij :math:`S`, 55 dollar/kg, liggen maar 1 dollar/kg onder de grens, waardoor :math:`d_2` "
+"erg klein is. Het meetkundig gemiddelde straft die onbalans af: een instelling die op de ene "
+"respons nauwelijks aanvaardbaar is, scoort in totaal slecht, hoe goed die het op de andere ook "
+"doet. Merk op dat deze rangorde volgt uit de gekozen hellingen; andere grenzen zouden een ander "
+"antwoord geven, en daarom moeten de hellingen worden vermeld."
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"At :math:`P` the cost of $58/kg is above the $56/kg limit, so :math:`d_2 = 0` and therefore "
+":math:`D = \\sqrt{d_1 \\times 0} = 0`, whatever the yield does. :math:`P` lies outside the sweet "
+"spot, and the overall desirability records that as a zero rather than as a low score. This is the "
+"property that makes the geometric mean the usual choice here: an arithmetic mean would have given "
+":math:`P` a score of :math:`(0.333 + 0)/2 = 0.167`, letting a good yield partly excuse a product "
+"that cannot be sold at that cost."
+msgstr ""
+"Bij :math:`P` liggen de kosten van 58 dollar/kg boven de grens van 56 dollar/kg, dus :math:`d_2 = "
+"0` en daarom :math:`D = \\sqrt{d_1 \\times 0} = 0`, wat de opbrengst ook is. :math:`P` ligt buiten"
+" het toelaatbare gebied, en de totale wenselijkheid geeft dat weer als nul en niet als een lage "
+"score. Door deze eigenschap is het meetkundig gemiddelde hier de gebruikelijke keuze: een "
+"rekenkundig gemiddelde zou :math:`P` een score van :math:`(0.333 + 0)/2 = 0.167` hebben gegeven, "
+"waarmee een goede opbrengst gedeeltelijk een product zou goedpraten dat voor die kosten niet te "
+"verkopen is."

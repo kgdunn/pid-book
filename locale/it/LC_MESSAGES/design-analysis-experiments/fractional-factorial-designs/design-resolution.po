@@ -1,0 +1,301 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: it\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: design-analysis-experiments/fractional-factorial-designs/design-resolution.rst
+msgid "Design resolution"
+msgstr "Risoluzione del piano"
+
+#: design-analysis-experiments/fractional-factorial-designs/design-resolution.rst
+msgid ""
+"The :index:`resolution <pair: design resolution; experiments>` of a design is given by the length "
+"of the shortest word in the defining relation. We normally write the resolution as a subscript to "
+"the factorial design using Roman numerals. Some examples:"
+msgstr ""
+"La :index:`risoluzione <pair: design resolution; experiments>` di un piano sperimentale è data "
+"dalla lunghezza della parola più corta nella relazione di definizione. Di norma la risoluzione si "
+"scrive come pedice del piano fattoriale, in numeri romani. Alcuni esempi:"
+
+#: design-analysis-experiments/fractional-factorial-designs/design-resolution.rst
+msgid ""
+"The :math:`2^{7-4}` *example 1* in the previous section had  the shortest word of 3 characters, so"
+" this would be called a :math:`2^{7-4}_\\text{III}` design. Main effects were confounded with "
+"2-factor interactions in that example."
+msgstr ""
+"Nell'*esempio 1* della sezione precedente, :math:`2^{7-4}`, la parola più corta aveva 3 caratteri,"
+" quindi si parlerebbe di un piano :math:`2^{7-4}_\\text{III}`. In quell'esempio gli effetti "
+"principali erano confusi con interazioni a 2 fattori."
+
+#: design-analysis-experiments/fractional-factorial-designs/design-resolution.rst
+msgid ""
+"The :math:`2^{8-4}` *example 2* had the shortest word of 4 characters, so this would be a "
+":math:`2^{8-4}_\\text{IV}` design. Main effects were confounded with 3-factor interactions."
+msgstr ""
+"Nell'*esempio 2*, :math:`2^{8-4}`, la parola più corta aveva 4 caratteri, quindi si tratterebbe di"
+" un piano :math:`2^{8-4}_\\text{IV}`. Gli effetti principali erano confusi con interazioni a 3 "
+"fattori."
+
+#: design-analysis-experiments/fractional-factorial-designs/design-resolution.rst
+msgid ""
+"Finally, imagine the case of :math:`2^{5-1}`, in other words a half-fraction design. The first "
+"four factors are written in the standard factorial way, but the fifth factor is generated from **E"
+" = ABCD**. So its defining relation is  **I = ABCDE**, where the shortest word, not counting the "
+"intercept, is 5 characters - it is a :math:`2^{5-1}_{\\text{V}}` design. You can verify for "
+"yourself that main effects will be confounded with 4-factor interactions in this design."
+msgstr ""
+"Infine, si immagini il caso di :math:`2^{5-1}`, cioè un piano a mezza frazione. I primi quattro "
+"fattori si scrivono nel modo fattoriale standard, mentre il quinto fattore è generato da **E = "
+"ABCD**. La sua relazione di definizione è quindi **I = ABCDE**, dove la parola più corta, senza "
+"contare l'intercetta, è di 5 caratteri: è un piano :math:`2^{5-1}_{\\text{V}}`. Si può verificare "
+"da soli che in questo piano gli effetti principali saranno confusi con interazioni a 4 fattori."
+
+#: design-analysis-experiments/fractional-factorial-designs/design-resolution.rst
+msgid ""
+"You can consider the resolution of a design to be an indication of how clearly the effects can be "
+"separated in a design. The higher the resolution, the lower the degree of confounding: this is "
+"desirable. Within reason, always aim for a higher resolution design given your experimental "
+"budget, but also accept a lower resolution, at least initially, in order to test for more factors."
+" We will discuss this further in the section on :ref:`screening designs <DOE-saturated-screening-"
+"designs>`."
+msgstr ""
+"La risoluzione di un piano si può considerare un'indicazione di quanto chiaramente gli effetti si "
+"possano separare in quel piano. Più alta è la risoluzione, più basso è il grado di confondimento, "
+"il che è desiderabile. Entro limiti ragionevoli, puntare sempre a un piano con una risoluzione più"
+" alta, compatibilmente con il budget sperimentale, ma accettare anche una risoluzione più bassa, "
+"almeno all'inizio, per poter provare più fattori. L'argomento è trattato più in dettaglio nella "
+"sezione sui :ref:`piani di screening <DOE-saturated-screening-designs>`."
+
+#: design-analysis-experiments/fractional-factorial-designs/design-resolution.rst
+msgid ""
+"You can interpret the resolution index as follows: let main effects = 1, two-factor interactions ="
+" 2, three-factor interactions = 3, *etc*. Then subtract this number from the resolution index to "
+"show how that effect is aliased. Consider a resolution IV design, since :math:`4-1=3`, it "
+"indicates that main effects are aliased with 3fi, but not with two-factor interactions; and "
+":math:`4-2 = 2` indicates that 2fi are aliased with each other. Here is a summary:"
+msgstr ""
+"L'indice di risoluzione si può interpretare così: si ponga effetti principali = 1, interazioni a "
+"due fattori = 2, interazioni a tre fattori = 3, *ecc.* Poi si sottragga questo numero dall'indice "
+"di risoluzione per vedere di che cosa è alias quell'effetto. Consideriamo un piano di risoluzione "
+"IV: poiché :math:`4-1=3`, gli effetti principali sono alias delle 3fi (*three-factor "
+"interactions*), ma non delle interazioni a due fattori; e :math:`4-2 = 2` indica che le 2fi (*two-"
+"factor interactions*) sono alias l'una dell'altra. Ecco un riepilogo:"
+
+#: design-analysis-experiments/fractional-factorial-designs/design-resolution.rst
+msgid "Resolution III designs: are good for screening"
+msgstr "Piani di risoluzione III: adatti allo screening"
+
+#: design-analysis-experiments/fractional-factorial-designs/design-resolution.rst
+msgid ""
+"Are excellent for initial screening: to separate out the important factors from the many potential"
+" factors. To identify important variables that can be studied in the next experiments."
+msgstr ""
+"Sono eccellenti per lo screening iniziale: per separare i fattori importanti dai molti fattori "
+"potenziali. Per individuare variabili importanti da studiare negli esperimenti successivi."
+
+#: design-analysis-experiments/fractional-factorial-designs/design-resolution.rst
+msgid "Main effects are not confounded with each other."
+msgstr "Gli effetti principali non sono confusi tra loro."
+
+#: design-analysis-experiments/fractional-factorial-designs/design-resolution.rst
+msgid "Main effects are aliased with two-factor interactions (:math:`3 - 1 = 2`)."
+msgstr "Gli effetti principali sono alias di interazioni a due fattori (:math:`3 - 1 = 2`)."
+
+#: design-analysis-experiments/fractional-factorial-designs/design-resolution.rst
+msgid "Two-factor interactions are aliased with main effects (:math:`3 - 2 = 1`)."
+msgstr "Le interazioni a due fattori sono alias di effetti principali (:math:`3 - 2 = 1`)."
+
+#: design-analysis-experiments/fractional-factorial-designs/design-resolution.rst
+msgid "Resolution IV designs: are good for characterizing"
+msgstr "Piani di risoluzione IV: adatti a caratterizzare"
+
+#: design-analysis-experiments/fractional-factorial-designs/design-resolution.rst
+msgid ""
+"Most useful for characterizing (learning about and understanding) a system, both the main effects "
+"and the interactions, since:"
+msgstr ""
+"Sono i più utili per caratterizzare un sistema (conoscerlo e comprenderlo), sia negli effetti "
+"principali sia nelle interazioni, poiché:"
+
+#: design-analysis-experiments/fractional-factorial-designs/design-resolution.rst
+msgid ""
+"Interactions are very interesting in many systems, since they go beyond just the main effects and "
+"can improve your process even more (or sometimes take away from it too!)."
+msgstr ""
+"Le interazioni sono molto interessanti in molti sistemi, perché vanno oltre i soli effetti "
+"principali e possono migliorare ancora di più il processo (o talvolta anche peggiorarlo!)."
+
+#: design-analysis-experiments/fractional-factorial-designs/design-resolution.rst
+msgid "Main effects are not aliased with two-factor interactions either (:math:`4-1=3`)."
+msgstr "Gli effetti principali non sono alias neanche di interazioni a due fattori (:math:`4-1=3`)."
+
+#: design-analysis-experiments/fractional-factorial-designs/design-resolution.rst
+msgid "Main effects are aliased with three-factor interactions though (:math:`4-1=3`)."
+msgstr "Gli effetti principali sono però alias di interazioni a tre fattori (:math:`4-1=3`)."
+
+#: design-analysis-experiments/fractional-factorial-designs/design-resolution.rst
+msgid "Two-factor interactions are still aliased with each other though (:math:`4-2=2`)."
+msgstr "Le interazioni a due fattori sono comunque ancora alias l'una dell'altra (:math:`4-2=2`)."
+
+#: design-analysis-experiments/fractional-factorial-designs/design-resolution.rst
+msgid "Resolution V designs: are good for optimizing"
+msgstr "Piani di risoluzione V: adatti a ottimizzare"
+
+#: design-analysis-experiments/fractional-factorial-designs/design-resolution.rst
+msgid ""
+"For optimizing a process, learning about complex effects, and developing high-accuracy predictive "
+"models, since:"
+msgstr ""
+"Per ottimizzare un processo, conoscere effetti complessi e sviluppare modelli predittivi di "
+"elevata accuratezza, poiché:"
+
+#: design-analysis-experiments/fractional-factorial-designs/design-resolution.rst
+msgid "Main effects are not aliased with two-factor interactions."
+msgstr "Gli effetti principali non sono alias di interazioni a due fattori."
+
+#: design-analysis-experiments/fractional-factorial-designs/design-resolution.rst
+msgid "Two-factor interactions are not aliased with each other either."
+msgstr "Neanche le interazioni a due fattori sono alias l'una dell'altra."
+
+#: design-analysis-experiments/fractional-factorial-designs/design-resolution.rst
+msgid "But two-factor interactions are aliased with three-factor interactions (:math:`5-2=3`)."
+msgstr "Le interazioni a due fattori sono però alias di interazioni a tre fattori (:math:`5-2=3`)."
+
+#: design-analysis-experiments/fractional-factorial-designs/design-resolution.rst
+msgid ""
+"The above guidance about using resolution IV and V designs for characterization and optimization "
+"is fairly general - there are many cases where a satisfactory optimization can be performed with a"
+" resolution IV experiment. A two-level design of any resolution cannot estimate the squared terms,"
+" so locating an optimum on a curved surface needs the second-order designs of the :ref:`response "
+"surface section <DOE_central_composite_designs>`."
+msgstr ""
+"Queste indicazioni sull'uso dei piani di risoluzione IV e V per la caratterizzazione e "
+"l'ottimizzazione sono piuttosto generali: ci sono molti casi in cui si può svolgere "
+"un'ottimizzazione soddisfacente con un esperimento di risoluzione IV. Un piano a due livelli, di "
+"qualsiasi risoluzione, non può stimare i termini al quadrato; per localizzare un ottimo su una "
+"superficie curva servono quindi i piani del secondo ordine della :ref:`sezione sulle superfici di "
+"risposta <DOE_central_composite_designs>`."
+
+#: design-analysis-experiments/fractional-factorial-designs/design-resolution.rst
+msgid ""
+":ref:`Plackett-Burman designs <kg-plackett-burman>` are another two-level screening family. "
+":ref:`Definitive screening designs <DOE-definitive-screening-designs>` use three levels, so they "
+"screen and also detect curvature. The :ref:`central composite <DOE_central_composite_designs>` and"
+" :ref:`Box-Behnken <DOE-box-behnken-designs>` designs, which fit the full quadratic model, are "
+"covered with response surface methods."
+msgstr ""
+"I :ref:`piani di Plackett-Burman <kg-plackett-burman>` sono un'altra famiglia di piani di "
+"screening a due livelli. I :ref:`piani di screening definitivo <DOE-definitive-screening-designs>`"
+" usano tre livelli, quindi servono allo screening e rilevano anche la curvatura. Il :ref:`piano "
+"composito centrale <DOE_central_composite_designs>` e il :ref:`piano di Box-Behnken <DOE-box-"
+"behnken-designs>`, che adattano il modello quadratico completo, sono trattati con i metodi della "
+"superficie di risposta."
+
+#: design-analysis-experiments/fractional-factorial-designs/design-resolution.rst
+msgid ""
+"You can use the following table to visualize the trade-off between design resolution, the number "
+"of factors (:math:`k`), the number of runs required, and the aliasing pattern. The table is "
+"adapted from the text by  Box, Hunter and Hunter (2nd edition, p 272), and (1st edition, p 410)."
+msgstr ""
+"La tabella seguente aiuta a visualizzare il compromesso tra la risoluzione del piano, il numero di"
+" fattori (:math:`k`), il numero di prove necessarie e lo schema degli alias. La tabella è adattata"
+" dal testo di Box, Hunter e Hunter (2ª edizione, p. 272) e (1ª edizione, p. 410)."
+
+#: design-analysis-experiments/fractional-factorial-designs/design-resolution.rst
+msgid ""
+"A table of two-level designs, with the number of factors, k, from 3 to 9 in the columns and the "
+"number of runs, 4, 8, 16, 32 and 64, in the rows. Arrows mark increasing cost down the rows, and "
+"increasing information about additional factors, with lower resolution and greater aliasing, along"
+" the columns. With 4 runs: 3 factors in a resolution III half fraction, C = AB. With 8 runs: 3 "
+"factors in a full factorial; 4 factors at resolution IV, D = ABC; 5 factors at resolution III, D ="
+" AB and E = AC; 6 factors at resolution III, adding F = BC; 7 factors at resolution III, adding G "
+"= ABC. With 16 runs: 3 factors twice over; 4 factors in a full factorial; 5 factors at resolution "
+"V, E = ABCD; 6 factors at resolution IV, E = ABC and F = ABD; 7 factors at resolution IV, adding G"
+" = ACD; 8 factors at resolution IV, adding H = BCD; 9 factors at resolution III. With 32 runs: 5 "
+"factors in a full factorial; 6 factors at resolution VI, F = ABCDE; 7 factors at resolution IV, F "
+"= ABC and G = ABDE; 8 factors at resolution IV, F = ABC, G = ABD and H = ACDE; 9 factors at "
+"resolution IV. With 64 runs: 6 factors in a full factorial; 7 factors at resolution VII, G = "
+"ABCDEF; 8 factors at resolution V, G = ABCD and H = ABEF; 9 factors at resolution IV. Each "
+"generator can take a plus or a minus sign."
+msgstr ""
+"Una tabella di piani a due livelli, con il numero di fattori, k, da 3 a 9 nelle colonne e il "
+"numero di prove, 4, 8, 16, 32 e 64, nelle righe. Alcune frecce indicano che il costo aumenta "
+"scendendo lungo le righe e che lungo le colonne aumenta l'informazione sui fattori aggiuntivi, con"
+" risoluzione più bassa e più alias. Con 4 prove: 3 fattori in una mezza frazione di risoluzione "
+"III, C = AB. Con 8 prove: 3 fattori in un piano fattoriale completo; 4 fattori con risoluzione IV,"
+" D = ABC; 5 fattori con risoluzione III, D = AB ed E = AC; 6 fattori con risoluzione III, "
+"aggiungendo F = BC; 7 fattori con risoluzione III, aggiungendo G = ABC. Con 16 prove: 3 fattori "
+"due volte; 4 fattori in un piano fattoriale completo; 5 fattori con risoluzione V, E = ABCD; 6 "
+"fattori con risoluzione IV, E = ABC e F = ABD; 7 fattori con risoluzione IV, aggiungendo G = ACD; "
+"8 fattori con risoluzione IV, aggiungendo H = BCD; 9 fattori con risoluzione III. Con 32 prove: 5 "
+"fattori in un piano fattoriale completo; 6 fattori con risoluzione VI, F = ABCDE; 7 fattori con "
+"risoluzione IV, F = ABC e G = ABDE; 8 fattori con risoluzione IV, F = ABC, G = ABD e H = ACDE; 9 "
+"fattori con risoluzione IV. Con 64 prove: 6 fattori in un piano fattoriale completo; 7 fattori con"
+" risoluzione VII, G = ABCDEF; 8 fattori con risoluzione V, G = ABCD e H = ABEF; 9 fattori con "
+"risoluzione IV. Ogni generatore può avere segno più o segno meno."
+
+#: design-analysis-experiments/fractional-factorial-designs/design-resolution.rst
+msgid ""
+"With :ref:`the code below <DOE-trade-off-table-in-code>`, ``process_improve`` gives the trade-off "
+"for up to 50 factors in 64 or 128 runs. From 256 runs up, a cell with 12 factors or more shows "
+"``?``, because the minimum-aberration generators for it are not stored."
+msgstr ""
+"Con :ref:`il codice seguente <DOE-trade-off-table-in-code>`, ``process_improve`` fornisce il "
+"compromesso per un massimo di 50 fattori in 64 o 128 prove. Da 256 prove in su, una cella con 12 o"
+" più fattori mostra ``?``, perché i relativi generatori di aberrazione minima non sono "
+"memorizzati."
+
+#: design-analysis-experiments/fractional-factorial-designs/design-resolution.rst
+msgid "Generating the trade-off table"
+msgstr "Generare la tabella dei compromessi"
+
+#: design-analysis-experiments/fractional-factorial-designs/design-resolution.rst
+msgid ""
+"The table is also computed, rather than read off the page, by ``process_improve``. The generators "
+"in each cell are those of the *minimum-aberration* design: for each candidate set of generators "
+"the defining relation is worked out, the lengths of its words are counted, and the set that has "
+"the fewest short words is kept. Where there are too many candidate sets to score, the design comes"
+" from a stored table, checked against the published minimum-aberration designs. The cells agree "
+"with :ref:`the printed table <DOE_design_trade_off_BHH_272>`."
+msgstr ""
+"La tabella non va soltanto letta sulla pagina: ``process_improve`` è anche in grado di calcolarla."
+" I generatori in ogni cella sono quelli del piano di *aberrazione minima*: per ogni insieme "
+"candidato di generatori si ricava la relazione di definizione, si contano le lunghezze delle sue "
+"parole e si conserva l'insieme che ha il minor numero di parole corte. Quando gli insiemi "
+"candidati sono troppi per essere valutati, il piano proviene da una tabella memorizzata, "
+"verificata rispetto ai piani di aberrazione minima pubblicati. Le celle concordano con :ref:`la "
+"tabella stampata <DOE_design_trade_off_BHH_272>`."
+
+#: design-analysis-experiments/fractional-factorial-designs/design-resolution.rst
+msgid ""
+"Two things follow from having the table as code rather than as an image. The first is that it can "
+"be widened past the edge of a printed page: ``trade_off_table(runs=(8, 16, 32), factors=range(3, "
+"12))`` carries it out to eleven factors. The second is that a single cell can be asked for its "
+"details, which the image can only summarise as a resolution:"
+msgstr ""
+"Avere la tabella come codice, anziché come immagine, ha due conseguenze. La prima è che si può "
+"ampliare oltre il bordo di una pagina stampata: ``trade_off_table(runs=(8, 16, 32), "
+"factors=range(3, 12))`` la estende fino a undici fattori. La seconda è che si possono chiedere i "
+"dettagli di una singola cella, che l'immagine può soltanto riassumere come una risoluzione:"
+
+#: design-analysis-experiments/fractional-factorial-designs/design-resolution.rst
+msgid ""
+"Read those two alias chains against the resolution. This is a :math:`2^{7-3}_\\text{IV}` design, "
+"so :math:`4 - 1 = 3` says the main effect **A** is aliased with three-factor interactions and not "
+"with any two-factor interaction, which is what the report prints; and :math:`4 - 2 = 2` says the "
+"two-factor interactions are aliased with each other, which is why the chain for **AB** opens with "
+"**CE** and **DF**. Passing ``display=False`` returns the same information as an object whose "
+"fields (``label``, ``resolution``, ``generators``, ``defining_relation``, ``aliases``) can be read"
+" in code."
+msgstr ""
+"Si leggano queste due catene di alias confrontandole con la risoluzione. Questo è un piano "
+":math:`2^{7-3}_\\text{IV}`, quindi :math:`4 - 1 = 3` dice che l'effetto principale **A** è un "
+"alias di interazioni a tre fattori e di nessuna interazione a due fattori, che è ciò che riporta "
+"il resoconto stampato; e :math:`4 - 2 = 2` dice che le interazioni a due fattori sono alias l'una "
+"dell'altra, ed è per questo che la catena di **AB** comincia con **CE** e **DF**. Con "
+"``display=False`` si ottiene la stessa informazione come oggetto i cui campi (``label``, "
+"``resolution``, ``generators``, ``defining_relation``, ``aliases``) si possono leggere nel codice."

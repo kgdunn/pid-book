@@ -1,0 +1,102 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: latent-variable-modelling/principal-component-analysis/mathematical-derivation-for-pca.rst
+msgid "Mathematical derivation for PCA"
+msgstr "PCA 的数学推导"
+
+#: latent-variable-modelling/principal-component-analysis/mathematical-derivation-for-pca.rst
+msgid ""
+"Geometrically, when finding the *best-fit line* for the swarm of points, our objective was to "
+"minimize the error, i.e. the sum of the squared residual distances from each point to the best-fit"
+" line is the smallest possible. This is also mathematically equivalent to maximizing the variance "
+"of the scores, :math:`\\mathbf{t}_a`: for each centered row, Pythagoras gives "
+":math:`\\|\\mathbf{x}_i\\|^2 = t_i^2 + \\|\\mathbf{e}_i\\|^2`, and the left side does not depend "
+"on the direction of the line, so the smallest sum of squared residuals goes with the largest sum "
+"of squared scores. How that direction is found is derived in the section on the :ref:`eigenvalue "
+"decomposition <LVM-eigenvalue-decomposition>`."
+msgstr ""
+"从几何上看，为点云寻找\\ **最佳拟合直线**\\ 时，我们的目标是使误差最小，即使每个点到最佳拟合直线的残差距离的平方和尽可能小。这在数学上也等价于使得分 "
+":math:`\\mathbf{t}_a` 的方差最大：对于每个经过中心化的行，由勾股定理可得 :math:`\\|\\mathbf{x}_i\\|^2 = t_i^2 + "
+"\\|\\mathbf{e}_i\\|^2`\\ ，而左边不依赖于直线的方向，因此残差平方和最小就对应于得分平方和最大。如何找到这个方向，在关于\\ :ref:`特征值分解 <LVM-"
+"eigenvalue-decomposition>`\\ 的一节中推导。"
+
+#: latent-variable-modelling/principal-component-analysis/mathematical-derivation-for-pca.rst
+msgid ""
+"We briefly review here what that means. Let :math:`\\mathbf{x}'_i` be a row from our data, so "
+":math:`\\mathbf{x}'_i` is a :math:`1 \\times K` vector. We defined the score value for this "
+"observation as the distance from the origin, along the direction vector, |p1|, to the point where "
+"we find the perpendicular projection onto |p1|. This is illustrated below, where the score value "
+"for observation :math:`\\mathbf{x}_i` has a value of :math:`t_{i,1}`."
+msgstr ""
+"这里简要回顾一下它的含义。设 :math:`\\mathbf{x}'_i` 是数据中的一行，因此 :math:`\\mathbf{x}'_i` 是一个 :math:`1 \\times K` "
+"向量。我们把这个观测的得分值定义为：从原点出发，沿方向向量 |p1|\\ ，到该观测在 |p1| 上的垂直投影点的距离。下图说明了这一点，图中观测 :math:`\\mathbf{x}_i` "
+"的得分值为 :math:`t_{i,1}`\\ 。"
+
+#: latent-variable-modelling/principal-component-analysis/mathematical-derivation-for-pca.rst
+msgid ""
+"A right-angled triangle. The vector to the observation x_i is the hypotenuse, at an angle theta to"
+" the direction vector p1. A dashed perpendicular drops from x_i onto p1, and the distance from the"
+" origin to where it meets p1 is the score t_i,1."
+msgstr ""
+"一个直角三角形。指向观测 x_i 的向量是斜边，它与方向向量 p1 的夹角为 theta。一条虚线从 x_i 垂直落到 p1 上，从原点到虚线与 p1 交点的距离就是得分 t_i,1。"
+
+#: latent-variable-modelling/principal-component-analysis/mathematical-derivation-for-pca.rst
+msgid ""
+"Recall from geometry that the cosine of an angle in a right-angled triangle is the ratio of the "
+"adjacent side to the hypotenuse. But the cosine of an angle is also used in linear algebra to "
+"define the dot-product. Mathematically:"
+msgstr "请回想几何学的知识：直角三角形中一个角的余弦是邻边与斜边之比。但在线性代数中，角的余弦也用来定义点积。数学上："
+
+#: latent-variable-modelling/principal-component-analysis/mathematical-derivation-for-pca.rst
+msgid ""
+"where :math:`\\| \\cdot \\|` indicates the length of the enclosed vector, and the length of the "
+"direction vector, |p1| is 1.0, by definition."
+msgstr "其中 :math:`\\| \\cdot \\|` 表示其中所含向量的长度；根据定义，方向向量 |p1| 的长度为 1.0。"
+
+#: latent-variable-modelling/principal-component-analysis/mathematical-derivation-for-pca.rst
+msgid ""
+"Note that :math:`t_{i,1} = \\mathbf{x}'_i \\mathbf{p}_1` represents a :ref:`linear combination "
+"<LVM_linear_combination>`"
+msgstr "请注意，\\ :math:`t_{i,1} = \\mathbf{x}'_i \\mathbf{p}_1` 表示一个\\ :ref:`线性组合 <LVM_linear_combination>`"
+
+#: latent-variable-modelling/principal-component-analysis/mathematical-derivation-for-pca.rst
+msgid ""
+"So :math:`t_{i,1}` is the score value for the :math:`i^\\text{th}` observation along the first "
+"component, and is a linear combination of the :math:`i^\\text{th}` row of data, "
+":math:`\\mathbf{x}_i` and the direction vector |p1|. Notice that there are :math:`K` terms in the "
+"linear combination: each of the :math:`K` variables *contributes* to the overall score."
+msgstr ""
+"因此，\\ :math:`t_{i,1}` 是第 :math:`i^\\text{th}` 个观测沿第一成分的得分值，它是第 :math:`i^\\text{th}` 行数据 "
+":math:`\\mathbf{x}_i` 与方向向量 |p1| 的线性组合。请注意，这个线性组合中有 :math:`K` 项：\\ :math:`K` 个变量中的每一个都对总的得分有\\ "
+"**贡献**\\ 。"
+
+#: latent-variable-modelling/principal-component-analysis/mathematical-derivation-for-pca.rst
+msgid ""
+"We can calculate the second score value for the :math:`i^\\text{th}` observation in a similar way:"
+msgstr "可以用类似的方法计算第 :math:`i^\\text{th}` 个观测的第二个得分值："
+
+#: latent-variable-modelling/principal-component-analysis/mathematical-derivation-for-pca.rst
+msgid ""
+"And so on, for the third and subsequent components. We can compactly write in matrix form for the "
+":math:`i^\\text{th}` observation that:"
+msgstr "第三个及以后的成分依此类推。对于第 :math:`i^\\text{th}` 个观测，可以简洁地写成矩阵形式："
+
+#: latent-variable-modelling/principal-component-analysis/mathematical-derivation-for-pca.rst
+msgid ""
+"which calculates all :math:`A` score values for that observation in one go. This is exactly what "
+"we :ref:`derived earlier <LVM_linear_combination>` in the example with the 4 thermometers in the "
+"room."
+msgstr ""
+"它一次计算出该观测的全部 :math:`A` 个得分值。这正是我们\\ :ref:`前面 <LVM_linear_combination>`\\ 在房间中有 4 支温度计的例子里推导出的结果。"
+
+#: latent-variable-modelling/principal-component-analysis/mathematical-derivation-for-pca.rst
+msgid ""
+"Finally, for an entire matrix of data, |X|, we can calculate all scores, for all observations:"
+msgstr "最后，对于整个数据矩阵 |X|\\ ，可以计算所有观测的所有得分："

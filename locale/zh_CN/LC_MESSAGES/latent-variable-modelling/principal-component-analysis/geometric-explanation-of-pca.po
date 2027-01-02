@@ -1,0 +1,190 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: latent-variable-modelling/principal-component-analysis/geometric-explanation-of-pca.rst
+msgid "Geometric explanation of PCA"
+msgstr "PCA 的几何解释"
+
+#: latent-variable-modelling/principal-component-analysis/geometric-explanation-of-pca.rst
+msgid ""
+"We refer to a :math:`K`-dimensional space when referring to the data in |X|. We will start by "
+"looking at the geometric interpretation of PCA when |X| has 3 columns, in other words a "
+"3-dimensional space, using measurements: :math:`[x_1, x_2, x_3]`."
+msgstr ""
+"谈到 |X| 中的数据时，我们说的是 :math:`K` 维空间。我们首先来看 |X| 有 3 列时 PCA 的几何解释，也就是 3 维空间，使用的测量为 :math:`[x_1, x_2, "
+"x_3]`\\ 。"
+
+#: latent-variable-modelling/principal-component-analysis/geometric-explanation-of-pca.rst
+msgid ""
+"Two panels with the axes x1, x2 and x3. Left: a swarm of points that lies away from the origin. "
+"Right: the same swarm, with its centre marked by a point of another colour."
+msgstr "两个子图，坐标轴为 x1、x2 和 x3。左：远离原点的点云。右：同一个点云，其中心用另一种颜色的点标出。"
+
+#: latent-variable-modelling/principal-component-analysis/geometric-explanation-of-pca.rst
+msgid ""
+"The raw data in the cloud swarm show how the 3 variables move together. The first step in PCA is "
+"to move the data to the center of the coordinate system. This is called mean-centering and removes"
+" the arbitrary bias from measurements that we don't wish to model. We also scale the data, usually"
+" to unit-variance. This removes the fact that the variables are in different units of measurement."
+" Additional discussion on centering and scaling is :ref:`in the section on data preprocessing "
+"<LVM_preprocessing>`."
+msgstr ""
+"点云中的原始数据显示了 3 个变量如何一起变动。PCA "
+"的第一步是把数据移到坐标系的中心。这称为均值中心化，它从测量值中去除我们不想建模的任意偏差。我们还要对数据进行缩放，通常缩放到单位方差。这样就消除了各变量测量单位不同的影响。关于中心化和缩放的更多讨论，见\\"
+" :ref:`数据预处理一节 <LVM_preprocessing>`\\ 。"
+
+#: latent-variable-modelling/principal-component-analysis/geometric-explanation-of-pca.rst
+msgid ""
+"After centering and scaling we have moved our raw data to the center of the coordinate system and "
+"each variable has equal scaling."
+msgstr "经过中心化和缩放之后，原始数据已移到坐标系的中心，并且每个变量的尺度相同。"
+
+#: latent-variable-modelling/principal-component-analysis/geometric-explanation-of-pca.rst
+msgid ""
+"The best-fit line is drawn through the swarm of points. The more correlated the original data, the"
+" better this line will explain the actual values of the observed measurements. This best-fit line "
+"will *best explain* all the observations with minimum residual error.  Another, but equivalent, "
+"way of expressing this is that the line goes in the direction of *maximum variance of the "
+"projections onto the line*. Let's take a look at what that phrase means."
+msgstr ""
+"穿过点云画出最佳拟合直线。原始数据的相关性越强，这条直线就越能解释所观测到的测量的实际值。这条最佳拟合直线能以最小的残差\\ **最好地解释**\\ 所有观测。另一种等价的表述是：这条直线指向\\"
+" **在直线上的投影的方差最大**\\ 的方向。下面来看这句话是什么意思。"
+
+#: latent-variable-modelling/principal-component-analysis/geometric-explanation-of-pca.rst
+msgid ""
+"Two panels with the axes x1, x2 and x3. Left: the swarm of points moved so that its centre is at "
+"the origin. Right: the same swarm with a best-fit line through the origin, labelled 1st component."
+msgstr "两个子图，坐标轴为 x1、x2 和 x3。左：点云已经移动，其中心位于原点。右：同一个点云，以及一条穿过原点的最佳拟合直线，标注为“1st component”（第一成分）。"
+
+#: latent-variable-modelling/principal-component-analysis/geometric-explanation-of-pca.rst
+msgid ""
+"When the direction of the best-fit line is found we can mark the location of each observation "
+"along the line. We find the 90 degree projection of each observation onto the line (see the next "
+"illustration). The distance from the origin to this projected point along the line is called the "
+"*score*. Each observation gets its own score value. When we say the best-fit line is in the "
+"direction of maximum variance, what we are saying is that the variance of these scores will be "
+"maximal. (There is one score for each observation, so there are :math:`N` score values; the "
+"variance of these :math:`N` values is at a maximum). Notice that some score values will be "
+"positive and others negative."
+msgstr ""
+"找到最佳拟合直线的方向之后，就可以标出每个观测在直线上的位置。我们求出每个观测在直线上的 90 度（垂直）投影（见下一幅图）。沿直线从原点到这个投影点的距离称为\\ **得分**\\ "
+"。每个观测都有自己的得分值。我们说最佳拟合直线位于方差最大的方向，意思就是这些得分的方差最大。（每个观测有一个得分，因此共有 :math:`N` 个得分值；这 :math:`N` "
+"个值的方差达到最大。）请注意，有些得分值为正，另一些为负。"
+
+#: latent-variable-modelling/principal-component-analysis/geometric-explanation-of-pca.rst
+msgid ""
+"After we have added this best-fit line to the data, we have calculated the first principal "
+"component, also called the first latent variable. Each principal component consists of two parts:"
+msgstr "把这条最佳拟合直线加到数据上之后，我们就计算出了第一主成分，也称为第一个潜变量。每个主成分由两部分组成："
+
+#: latent-variable-modelling/principal-component-analysis/geometric-explanation-of-pca.rst
+msgid ""
+"The direction vector that defines the best-fit line. This is a :math:`K`-dimensional vector that "
+"tells us which direction that best-fit line points, in the :math:`K`-dimensional coordinate "
+"system. We call this direction vector |p1|, it is a :math:`K \\times 1` vector. This vector starts"
+" at the origin and moves along the best-fit line. Since vectors have both magnitude and direction,"
+" we chose to rescale this vector so that it has magnitude of exactly 1, making it a unit-vector."
+msgstr ""
+"定义最佳拟合直线的方向向量。这是一个 :math:`K` 维向量，它告诉我们最佳拟合直线在 :math:`K` 维坐标系中指向哪个方向。我们把这个方向向量称为 |p1|\\ ，它是一个 "
+":math:`K \\times 1` 向量。这个向量从原点出发，沿最佳拟合直线延伸。由于向量既有大小又有方向，我们选择对它重新缩放，使其大小恰好为 1，成为单位向量。"
+
+#: latent-variable-modelling/principal-component-analysis/geometric-explanation-of-pca.rst
+msgid ""
+"The collection of :math:`N` score values along this line. We call this our score vector, "
+":math:`\\mathbf{t}_1`, and it is an :math:`N \\times 1` vector."
+msgstr "沿这条直线的 :math:`N` 个得分值的集合。我们把它称为得分向量 :math:`\\mathbf{t}_1`\\ ，它是一个 :math:`N \\times 1` 向量。"
+
+#: latent-variable-modelling/principal-component-analysis/geometric-explanation-of-pca.rst
+msgid "The subscript of \"1\" emphasizes that this is the first latent variable."
+msgstr "下标“1”强调这是第一个潜变量。"
+
+#: latent-variable-modelling/principal-component-analysis/geometric-explanation-of-pca.rst
+msgid ""
+"Two panels. Left: the centred swarm of points with the 1st component line, and two points joined "
+"to that line by perpendicular lines. Right: a second line through the origin, labelled 2nd "
+"component, perpendicular to the first."
+msgstr ""
+"两个子图。左：经过中心化的点云和标注为“1st component”（第一成分）的直线，有两个点用垂线与该直线相连。右：第二条穿过原点的直线，标注为“2nd "
+"component”（第二成分），与第一条直线垂直。"
+
+#: latent-variable-modelling/principal-component-analysis/geometric-explanation-of-pca.rst
+msgid ""
+"This first principal component is fixed and we now add a second component to the system. We find "
+"the second component so that it is perpendicular to the first component's direction. Notice that "
+"this vector also starts at the origin, and can point in any direction as long as it remains "
+"perpendicular to the first component. We keep rotating the second component's direction vector "
+"around until we find a direction that gives the greatest variance in the score values when "
+"projected on this new direction vector."
+msgstr ""
+"现在第一主成分固定不变，我们向系统中加入第二成分。求第二成分时，要使它与第一成分的方向垂直。请注意，这个向量也从原点出发，并且可以指向任意方向，只要与第一成分保持垂直。我们不断旋转第二成分的方向向量，直到找到一个方向，使观测投影到这个新的方向向量上时，得分值的方差最大。"
+
+#: latent-variable-modelling/principal-component-analysis/geometric-explanation-of-pca.rst
+msgid ""
+"Two panels. Left: the swarm of points with both component lines, and two points joined to each "
+"line by perpendicular lines. Right: the same drawing with a dotted rectangle that outlines the "
+"plane the two components span."
+msgstr "两个子图。左：点云和两条成分直线，有两个点分别用垂线与每条直线相连。右：同一幅图，并用虚线矩形勾勒出两个成分所张成的平面。"
+
+#: latent-variable-modelling/principal-component-analysis/geometric-explanation-of-pca.rst
+msgid ""
+"What that means is that once we have settled on a direction for the second component, we calculate"
+" the scores values by perpendicularly projecting each observation towards this second direction "
+"vector. The score values for the second component are the locations along this line. As before, "
+"there will be some positive and some negative score values. This completes our second component:"
+msgstr ""
+"这意味着，一旦确定了第二成分的方向，就可以把每个观测垂直投影到第二个方向向量上，从而计算得分值。第二成分的得分值就是沿这条直线的位置。与前面一样，得分值有正有负。这样就完成了第二成分："
+
+#: latent-variable-modelling/principal-component-analysis/geometric-explanation-of-pca.rst
+msgid ""
+"This second direction vector, called :math:`\\mathbf{p}_2`, is also a :math:`K \\times 1` vector. "
+"It is a unit vector that points in the direction of next-greatest variation."
+msgstr "第二个方向向量称为 :math:`\\mathbf{p}_2`\\ ，也是一个 :math:`K \\times 1` 向量。它是单位向量，指向变异次大的方向。"
+
+#: latent-variable-modelling/principal-component-analysis/geometric-explanation-of-pca.rst
+msgid ""
+"The scores (distances), collected in the vector called :math:`\\mathbf{t}_2`, are found by taking "
+"a perpendicular projection from each observation onto the :math:`\\mathbf{p}_2` vector."
+msgstr "得分（距离）收集在称为 :math:`\\mathbf{t}_2` 的向量中，通过把每个观测垂直投影到 :math:`\\mathbf{p}_2` 向量上得到。"
+
+#: latent-variable-modelling/principal-component-analysis/geometric-explanation-of-pca.rst
+msgid ""
+"Notice that the |p1| and :math:`\\mathbf{p}_2` vectors jointly define a plane. This plane is the "
+"*latent variable model* with two components. With one component the latent variable model is just "
+"a line, with two components, the model is a plane, and with 3 or more components, the model is a "
+"higher-dimensional plane, loosely called a hyperplane. We will use the letter :math:`a` to index "
+"the components: :math:`a = 1, 2, 3, \\ldots A`, where :math:`A` is the number of components, or "
+"latent variables, in the PCA model."
+msgstr ""
+"请注意，\\ |p1| 和 :math:`\\mathbf{p}_2` 这两个向量共同定义了一个平面。这个平面就是有两个成分的\\ **潜变量模型**\\ "
+"。只有一个成分时，潜变量模型只是一条直线；有两个成分时，模型是一个平面；有 3 个或更多成分时，模型是一个更高维的平面，通俗地称为超平面。我们用字母 :math:`a` 作为成分的下标：\\ "
+":math:`a = 1, 2, 3, \\ldots A`\\ ，其中 :math:`A` 是 PCA 模型中成分的个数，即潜变量的个数。"
+
+#: latent-variable-modelling/principal-component-analysis/geometric-explanation-of-pca.rst
+msgid ""
+"This hyperplane is really just the best approximation we can make of the original data. The "
+"perpendicular distance from each point onto the plane is called the *residual distance* or "
+"*residual error*. So what a principal component model does is break down our raw data into two "
+"parts:"
+msgstr "这个超平面实际上就是我们对原始数据所能作出的最佳近似。从每个点到平面的垂直距离称为\\ **残差距离**\\ 或\\ **残差**\\ 。因此，主成分模型所做的，就是把原始数据分解为两部分："
+
+#: latent-variable-modelling/principal-component-analysis/geometric-explanation-of-pca.rst
+msgid "a latent variable model (given by vectors :math:`\\mathbf{p}` and :math:`\\mathbf{t}`), and"
+msgstr "潜变量模型（由向量 :math:`\\mathbf{p}` 和 :math:`\\mathbf{t}` 给出），以及"
+
+#: latent-variable-modelling/principal-component-analysis/geometric-explanation-of-pca.rst
+msgid "a residual error."
+msgstr "残差。"
+
+#: latent-variable-modelling/principal-component-analysis/geometric-explanation-of-pca.rst
+msgid ""
+"A principal component model is one type of latent variable model. A PCA model is computed in such "
+"a way that the latent variables are oriented in the *direction that gives greatest variance* of "
+"the scores.  There are other latent variable models, but they are computed with different "
+"objectives."
+msgstr "主成分模型是潜变量模型的一种。PCA 模型的计算方式，使得各潜变量指向得分的\\ **方差最大的方向**\\ 。还有其他潜变量模型，但它们是按照不同的目标计算的。"

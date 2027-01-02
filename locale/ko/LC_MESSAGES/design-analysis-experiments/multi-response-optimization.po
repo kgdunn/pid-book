@@ -1,0 +1,681 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid "Multi-response optimization: the sweet spot and desirability"
+msgstr "여러 반응의 최적화: 적합 영역과 만족도"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"The :ref:`response surface section <DOE-RSM>` optimized a single number. That number was profit, "
+"and choosing it settled the trade-offs in advance: energy costs, raw material costs and product "
+"value were folded into one figure before any modelling began. Working with one response is what "
+"makes the contour plots and the path of steepest ascent straightforward."
+msgstr ""
+":ref:`반응 표면 절 <DOE-RSM>`\\ 에서는 하나의 숫자를 최적화했습니다. 그 숫자는 이익이었으며, 이익을 선택함으로써 절충을 미리 정했습니다. 모형을 만들기 전에 "
+"에너지 비용, 원재료 비용, 제품의 가치를 하나의 수치로 합친 것입니다. 하나의 반응만 다루면 등고선 그림과 최대 경사 상승 경로가 단순해집니다."
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"Sometimes that folding is not available. The costs may not be known well enough to combine the "
+"outcomes credibly, or a response may be a specification to be met rather than a quantity to be "
+"traded, such as a purity that a customer contract fixes at 90%. In those cases the responses are "
+"carried separately, each with its own model, and the settings are chosen with all of them in view "
+"at once."
+msgstr ""
+"때로는 이렇게 합칠 수 없습니다. 비용을 충분히 알지 못해 반응들을 믿을 만하게 결합할 수 없는 경우가 있습니다. 또는 반응이 절충할 수량이 아니라 충족해야 할 규격일 수도 "
+"있습니다. 예를 들면 고객 계약에서 90%로 정한 순도입니다. 이런 경우에는 반응마다 모형을 만들어 반응들을 따로 다루고, 모든 반응을 동시에 보면서 설정을 선택합니다."
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"This section covers three ways of doing that. The first is to find the region of factor space "
+"where every response meets its specification, which is commonly called the *sweet spot*. The "
+"second is to convert each response to a score between 0 and 1 and combine those scores into a "
+"single quantity that can be optimized, which is the *desirability* approach. The third optimizes "
+"one principal response with the others held within their limits. They answer different questions, "
+"and the last part of this section compares them against the fold-into-one-number approach the "
+"response surface section used."
+msgstr ""
+"이 절에서는 이를 위한 세 가지 방법을 다룹니다. 첫 번째는 모든 반응이 각각의 규격을 충족하는 요인 공간의 영역을 찾는 것이며, 이 영역을 흔히 **적합 영역**\\ "
+"(*sweet spot*)이라고 합니다. 두 번째는 각 반응을 0과 1 사이의 점수로 바꾸고 그 점수들을 최적화할 수 있는 하나의 수량으로 결합하는 것이며, 이것이 "
+"**만족도**\\ (*desirability*) 방법입니다. 세 번째는 다른 반응들을 각각의 한계 안에 유지하면서 하나의 주 반응을 최적화하는 것입니다. 이 방법들은 서로 다른"
+" 질문에 답합니다. 이 절의 마지막 부분에서는 이 방법들을 반응 표면 절에서 사용한, 하나의 숫자로 합치는 방법과 비교합니다."
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid "Continuing the bioreactor example"
+msgstr "생물반응기 예제 이어서 보기"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"The :ref:`response surface section <DOE-RSM>` finished by identifying :math:`T` = 343 K and "
+":math:`S` = 1.60 g/L as the place to run the next experiments. We take that as the centre of a new"
+" central composite design, with the same half-ranges as before, 4 K in temperature and 0.2 g/L in "
+"substrate concentration, and axial points :math:`\\sqrt{2} = 1.41` coded units out."
+msgstr ""
+":ref:`반응 표면 절 <DOE-RSM>`\\ 에서는 마지막에 다음 실험을 수행할 곳으로 :math:`T` = 343 K, :math:`S` = 1.60 g/L를 찾았습니다."
+" 이를 새로운 중심 합성 설계의 중심으로 합니다. 반범위는 이전과 같이 온도 4 K, 기질 농도 0.2 g/L이고, 축점은 중심에서 :math:`\\sqrt{2} = 1.41`"
+" 코드화 단위만큼 떨어져 있습니다."
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"This time a second response is recorded alongside profit: the purity of the product stream, as a "
+"percentage. Purity was being traded away inside the profit calculation; measuring it separately "
+"makes that trade explicit. The nine runs, in coded and actual units:"
+msgstr ""
+"이번에는 이익과 함께 두 번째 반응인 제품 흐름의 순도를 백분율로 기록합니다. 이전에는 순도와의 절충이 이익 계산 안에 들어 있었습니다. 순도를 따로 측정하면 이 절충이 "
+"명시적으로 드러납니다. 아홉 번의 실험을 코드화 단위와 실제 단위로 나타내면 다음과 같습니다."
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid "Experiment"
+msgstr "실험"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid "T (actual)"
+msgstr "T (실제 단위)"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid "S (actual)"
+msgstr "S (실제 단위)"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid "Profit [$/day]"
+msgstr "이익 [$/일]"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid "Purity [%]"
+msgstr "순도 [%]"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"Factorial, the designed-experiments app, opens these nine runs with their :factorial:`profit "
+"<multi-response-profit>` or their :factorial:`purity <multi-response-purity>` results, one "
+"response at a time."
+msgstr ""
+"실험계획 앱인 Factorial은 이 아홉 번의 실험을 :factorial:`이익 <multi-response-profit>` 결과 또는 :factorial:`순도 "
+"<multi-response-purity>` 결과와 함께, 한 번에 한 반응씩 엽니다."
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"Every figure in this section is reproducible with `process_improve "
+"<https://github.com/kgdunn/process-improve>`_ (``pip install 'process-improve[all]'``). Each block"
+" imports what it needs and reuses variables defined in the blocks before it, so paste them in "
+"order."
+msgstr ""
+"이 절의 모든 그림은 `process_improve <https://github.com/kgdunn/process-improve>`__\\ (``pip install "
+"'process-improve[all]'``)로 재현할 수 있습니다. 각 코드 블록은 필요한 것을 가져오고 앞의 블록에서 정의한 변수를 다시 사용하므로, 순서대로 붙여 "
+"넣으십시오."
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"Each response gets its own model, and there is no requirement that the two models contain the same"
+" terms. Fitting them on the coded factors keeps the coefficients comparable within a model, for "
+"the reasons given in the section on :ref:`least squares analysis of a factorial <DOE-analysis-by-"
+"least-squares>`:"
+msgstr ""
+"각 반응에는 고유한 모형이 있으며, 두 모형이 같은 항을 포함해야 할 필요는 없습니다. :ref:`요인 설계의 최소제곱 분석 <DOE-analysis-by-least-"
+"squares>` 절에서 설명한 이유로, 코드화된 요인에 모형을 적합하면 한 모형 안에서 계수들을 서로 비교할 수 있습니다."
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"The signs on :math:`x_T` are opposite. Profit rises with temperature; purity falls with it, "
+"because the product degrades thermally. That is what makes this a trade-off rather than a matter "
+"of reading two plots and finding they agree."
+msgstr ""
+":math:`x_T`\\ 의 부호는 서로 반대입니다. 온도가 높아지면 이익은 늘어나고, 제품이 열에 분해되므로 순도는 낮아집니다. 그래서 이것은 두 그림을 읽고 서로 일치한다는"
+" 것을 확인하는 문제가 아니라 절충의 문제입니다."
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"Two contour plots over the same axes, temperature from about 337 to 349 K and substrate "
+"concentration from about 1.3 to 1.9 g/L, each with the nine experimental runs marked: four corner "
+"points, four axial points and a centre point. In the left plot, titled Profit [dollars per day], "
+"the contours are closed curves from 705 to 740, with the highest contour near 346.5 K and 1.57 "
+"g/L. In the right plot, titled Purity [%], the contours run from 95.0 at the left to 80.0 at the "
+"lower right: the purity decreases as the temperature increases."
+msgstr ""
+"같은 축에 그린 두 개의 등고선 그림. 온도는 약 337 K에서 349 K까지, 기질 농도는 약 1.3 g/L에서 1.9 g/L까지이고, 각 그림에 아홉 번의 실험이 표시되어 "
+"있습니다: 꼭짓점 네 개, 축점 네 개, 중심점 한 개. 제목이 Profit [dollars per day](이익 [하루당 달러])인 왼쪽 그림에서 등고선은 705에서 "
+"740까지의 닫힌 곡선이며, 가장 높은 등고선은 346.5 K, 1.57 g/L 근처에 있습니다. 제목이 Purity [%](순도 [%])인 오른쪽 그림에서 등고선은 왼쪽의 "
+"95.0에서 오른쪽 아래의 80.0까지입니다. 온도가 높아질수록 순도는 낮아집니다."
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"The two fitted response surfaces over the same factor space, with the nine experimental runs "
+"marked. Profit is highest towards the middle and right of the temperature range; purity is highest"
+" at the left. The two surfaces disagree about where to operate."
+msgstr ""
+"같은 요인 공간에 그린 두 개의 적합된 반응 표면과 아홉 번의 실험. 이익은 온도 범위의 가운데에서 오른쪽으로 갈수록 높고, 순도는 왼쪽에서 가장 높습니다. 두 표면은 어디에서"
+" 운전해야 하는지에 대해 일치하지 않습니다."
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid "Optimizing either response on its own makes the conflict concrete."
+msgstr "각 반응을 따로 최적화하면 이 충돌이 구체적으로 드러납니다."
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"Within the region studied, profit is highest at :math:`T` = 346.7 K and :math:`S` = 1.56 g/L, "
+"reaching $740 per day. At that setting the fitted purity is 85.5%. Purity is highest at :math:`T` "
+"= 339.0 K and :math:`S` = 1.80 g/L, reaching 95.2%, where the fitted profit is $720 per day."
+msgstr ""
+"조사한 영역 안에서 이익은 :math:`T` = 346.7 K, :math:`S` = 1.56 g/L에서 하루 740달러로 가장 높습니다. 이 설정에서 적합된 순도는 "
+"85.5%입니다. 순도는 :math:`T` = 339.0 K, :math:`S` = 1.80 g/L에서 95.2%로 가장 높으며, 이때 적합된 이익은 하루 720달러입니다."
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"So each response, optimized alone, lands on a setting the other one would reject. Neither single-"
+"response answer is usable."
+msgstr "따라서 한 반응만 최적화하면 다른 반응에서는 받아들일 수 없는 설정에 이릅니다. 단일 반응에서 얻은 두 답은 모두 사용할 수 없습니다."
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid "The sweet spot"
+msgstr "적합 영역"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"Suppose the requirements are that profit must be at least $725 per day for the unit to be worth "
+"running, and purity must be at least 90% to meet the customer specification. Each requirement "
+"divides the factor space in two: the settings that meet it, and those that do not. The region "
+"where every requirement is met at once is the :index:`sweet spot`."
+msgstr ""
+"설비를 가동할 가치가 있으려면 이익이 하루 725달러 이상이어야 하고, 고객 규격을 충족하려면 순도가 90% 이상이어야 한다고 합시다. 각 요구 사항은 요인 공간을 둘로 "
+"나눕니다. 요구 사항을 충족하는 설정과 그렇지 않은 설정입니다. 모든 요구 사항을 동시에 충족하는 영역이 :index:`적합 영역 <sweet spot>`\\ 입니다."
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"Drawing it is a matter of putting both boundaries on the same axes and shading the intersection."
+msgstr "이 영역을 그리려면 두 경계를 같은 축에 그리고 겹치는 부분에 음영을 넣으면 됩니다."
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"A contour plot titled The sweet spot: where both specifications are met at once, over temperature "
+"from 339 to 347 K and substrate concentration from 1.40 to 1.80 g/L. Faint contours of the two "
+"responses lie under two heavy lines: profit = 725 dollars per day and purity = 90%. The region "
+"where both specifications are met is shaded: it lies on the left of the plot, bounded by the "
+"purity line on its right and by the profit line above and below. A star near 339.8 K and 1.64 g/L,"
+" inside the shaded region, is labelled highest overall desirability."
+msgstr ""
+"제목이 The sweet spot: where both specifications are met at once(적합 영역: 두 규격이 동시에 충족되는 곳)인 등고선 그림. "
+"온도는 339 K에서 347 K까지, 기질 농도는 1.40 g/L에서 1.80 g/L까지입니다. 두 반응의 흐린 등고선 위에 굵은 선 두 개가 있습니다: 이익 = 하루 "
+"725달러, 순도 = 90%. 두 규격이 모두 충족되는 영역에 음영이 있습니다. 이 영역은 그림의 왼쪽에 있으며, 오른쪽은 순도 선, 위쪽과 아래쪽은 이익 선이 경계입니다. "
+"음영 영역 안의 339.8 K, 1.64 g/L 근처에 있는 별표에는 highest overall desirability(가장 높은 종합 만족도)라고 적혀 있습니다."
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"The sweet spot. The two heavy lines are the specification limits, one per response, and the shaded"
+" region is where both are satisfied. The star marks the setting of highest overall desirability, "
+"defined in the next subsection."
+msgstr ""
+"적합 영역. 두 개의 굵은 선은 반응마다 하나씩인 규격 한계이며, 음영 영역은 두 규격이 모두 충족되는 곳입니다. 별표는 다음 소절에서 정의하는 종합 만족도가 가장 높은 설정을"
+" 나타냅니다."
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"About 40% of the region studied satisfies both requirements. That is the useful output here: not a"
+" single point, but a set of settings among which the operator can choose on other grounds, such as"
+" which is easiest to hold steady, which is furthest from a safety limit, or which the unit happens"
+" to be running at already."
+msgstr ""
+"조사한 영역의 약 40%가 두 요구 사항을 모두 충족합니다. 여기서 유용한 결과는 하나의 점이 아니라 설정의 집합입니다. 작업자는 이 가운데에서 다른 근거로 설정을 선택할 수 "
+"있습니다. 예를 들면 일정하게 유지하기 가장 쉬운 설정, 안전 한계에서 가장 멀리 떨어진 설정, 또는 설비가 이미 운전되고 있는 설정입니다."
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"Two properties of the sweet spot are worth stating plainly. It does not rank the settings inside "
+"it: every point in the shaded region meets both specifications, and the plot says nothing about "
+"which is preferable. And it can be empty. Tightening the requirements to a profit of at least $735"
+" per day and a purity of at least 94% leaves no region at all:"
+msgstr ""
+"적합 영역에는 분명히 말해 둘 두 가지 성질이 있습니다. 첫째, 적합 영역은 그 안의 설정에 순위를 매기지 않습니다. 음영 영역의 모든 점은 두 규격을 모두 충족하며, 그림은 "
+"어느 점이 더 나은지 알려 주지 않습니다. 둘째, 적합 영역은 비어 있을 수 있습니다. 요구 사항을 이익은 하루 735달러 이상, 순도는 94% 이상으로 더 엄격하게 하면 "
+"영역이 전혀 남지 않습니다."
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"An empty sweet spot is an answer, not a failure of the method. It says that within the region "
+"studied the requirements cannot be met together, and the next step is a decision rather than a "
+"calculation: relax one of the requirements, or widen the factor ranges and run more experiments, "
+"or change something about the process that the current factors do not describe."
+msgstr ""
+"비어 있는 적합 영역은 방법의 실패가 아니라 하나의 답입니다. 조사한 영역 안에서는 요구 사항을 함께 충족할 수 없다는 뜻이며, 다음 단계는 계산이 아니라 결정입니다. 요구 "
+"사항 가운데 하나를 완화하거나, 요인의 범위를 넓혀 실험을 더 수행하거나, 현재의 요인으로 나타내지 못하는 공정의 무언가를 바꾸는 것입니다."
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid "Desirability"
+msgstr "만족도"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"The sweet spot treats each requirement as pass or fail. Desirability instead grades how well a "
+"response does, on a scale from 0 to 1, and then combines the grades. The approach originates with "
+"Harrington (1965). The functions used here are those of :index:`Derringer <single: Derringer, "
+"George>` and :index:`Suich <single: Suich, Ronald>` (1980), who modified his."
+msgstr ""
+"적합 영역은 각 요구 사항을 합격 또는 불합격으로 다룹니다. 이와 달리 만족도는 반응이 얼마나 좋은지를 0에서 1까지의 척도로 평가한 다음, 그 점수들을 결합합니다. 이 방법은"
+" Harrington(1965)에서 시작되었습니다. 여기서 사용하는 함수는 그의 함수를 수정한 :index:`Derringer <single: Derringer, "
+"George>`\\ 와 :index:`Suich <single: Suich, Ronald>`\\ (1980)의 함수입니다."
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"For a response to be maximized, pick the value below which the result is of no use, and the value "
+"at or above which nothing further is gained. Call them :math:`L` and :math:`U`. The *individual "
+"desirability* :math:`d` is then 0 below :math:`L`, 1 above :math:`U`, and ramps between them:"
+msgstr ""
+"최대화할 반응에 대해, 그보다 낮으면 결과가 쓸모없는 값과, 그 이상이면 더 얻을 것이 없는 값을 정합니다. 이 값들을 :math:`L`\\ 과 :math:`U`\\ 라고 "
+"합시다. 그러면 **개별 만족도** :math:`d`\\ 는 :math:`L`\\ 보다 낮으면 0, :math:`U`\\ 보다 높으면 1이고, 그 사이에서는 경사를 이루며 "
+"올라갑니다."
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"The exponent :math:`w` is the :index:`weight <pair: weight; desirability>`. At :math:`w = 1` the "
+"ramp is a straight line. Above 1 the ramp is pushed towards the top end, so only values close to "
+":math:`U` score well. Below 1 the ramp rises steeply near :math:`L`, so a response only part of "
+"the way into the range already scores well. A response to be minimized uses the same expression "
+"with the ends exchanged. A response with a target value uses two ramps back to back, rising from "
+":math:`L` to the target and falling from the target to :math:`U`, and can carry a different weight"
+" on each side."
+msgstr ""
+"지수 :math:`w`\\ 는 :index:`가중치 <pair: weight; desirability>`\\ 입니다. :math:`w = 1`\\ 이면 경사는 직선입니다. "
+"1보다 크면 경사가 위쪽 끝으로 밀려, :math:`U`\\ 에 가까운 값만 높은 점수를 받습니다. 1보다 작으면 경사가 :math:`L` 근처에서 가파르게 올라가므로, 반응이"
+" 범위의 일부까지만 도달해도 이미 높은 점수를 받습니다. 최소화할 반응에는 양 끝을 서로 바꾼 같은 식을 사용합니다. 목표값이 있는 반응에는 두 개의 경사를 맞대어 사용합니다."
+" 하나는 :math:`L`\\ 에서 목표값까지 올라가고 다른 하나는 목표값에서 :math:`U`\\ 까지 내려가며, 양쪽에 서로 다른 가중치를 줄 수 있습니다."
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"Three plots of the desirability, d, from 0 to 1, against the purity in percent. In the plot titled"
+" Maximize the desirability is 0 up to a purity of 90%, rises in a straight line to 1 at 96%, and "
+"stays at 1 above that. In the plot titled Target, at 93% the desirability is 0 up to 90%, rises in"
+" a straight line to 1 at 93%, falls in a straight line to 0 at 96%, and stays at 0 above that. The"
+" plot titled Effect of the weight repeats the first plot for three weights: with a weight of 1 the"
+" rise is a straight line, with a weight of 0.3 the curve rises steeply just above 90% and then "
+"levels off, and with a weight of 3 the curve stays low at first and rises steeply just below 96%."
+msgstr ""
+"순도(백분율)에 대한 만족도 d를 0에서 1까지 나타낸 세 개의 그래프. 제목이 Maximize(최대화)인 그래프에서 만족도는 순도 90%까지 0이고, 96%에서 1이 될 "
+"때까지 직선으로 올라가며, 그 위에서는 1을 유지합니다. 제목이 Target, at 93%(목표값)인 그래프에서 만족도는 90%까지 0이고, 93%에서 1이 될 때까지 직선으로"
+" 올라갔다가, 96%에서 0이 될 때까지 직선으로 내려가며, 그 위에서는 0을 유지합니다. 제목이 Effect of the weight(가중치의 효과)인 그래프는 첫 번째 "
+"그래프를 세 가중치에 대해 반복합니다. 가중치가 1이면 직선으로 올라가고, 가중치가 0.3이면 곡선이 90% 바로 위에서 가파르게 올라간 다음 완만해지며, 가중치가 3이면 "
+"처음에는 낮게 머물다가 96% 바로 아래에서 가파르게 올라갑니다."
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"Individual desirability for purity. Left: a maximize goal, scoring 0 at or below 90% and 1 at or "
+"above 96%. Middle: a target goal at 93%. Right: the effect of the weight on a maximize goal, at "
+":math:`w` = 0.3, 1 and 3."
+msgstr ""
+"순도의 개별 만족도. 왼쪽: 최대화 목표로, 90% 이하에서 0점, 96% 이상에서 1점입니다. 가운데: 목표값이 93%인 경우. 오른쪽: 최대화 목표에 대한 가중치의 효과로,"
+" :math:`w` = 0.3, 1, 3인 경우."
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"For this example the ramps run from each specification limit to a round value near the best the "
+"region can deliver: profit from $725 to $740 per day, purity from 90% to 96%. Setting :math:`L` at"
+" the specification limit means a setting that misses the specification scores zero, which ties the"
+" desirability to the sweet-spot boundary already drawn."
+msgstr ""
+"이 예제에서 경사는 각 규격 한계에서 시작하여 이 영역에서 얻을 수 있는 가장 좋은 값에 가까운 어림수에서 끝납니다. 이익은 하루 725달러에서 740달러까지, 순도는 "
+"90%에서 96%까지입니다. :math:`L`\\ 을 규격 한계로 정하면 규격을 충족하지 못하는 설정의 점수는 0이 되며, 이로써 만족도는 앞에서 그린 적합 영역의 경계와 "
+"연결됩니다."
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"The individual desirabilities are combined into an *overall desirability* :math:`D`, the geometric"
+" mean of the individual values:"
+msgstr "개별 만족도들을 결합하여 **종합 만족도** :math:`D`\\ 를 구합니다. 이는 개별 값들의 기하평균입니다."
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"The exponents :math:`r_i` are the :index:`importances <pair: importance; desirability>`, and they "
+"set how much each response counts relative to the others. With all of them equal, :math:`D` is the"
+" unweighted geometric mean that Derringer and Suich use. The weight :math:`w` and the importance "
+":math:`r` are easy to confuse, so it is worth separating them: the weight shapes one response's "
+"own ramp, and the importance sets how heavily that response's grade counts when the grades are "
+"combined."
+msgstr ""
+"지수 :math:`r_i`\\ 는 :index:`중요도 <pair: importance; desirability>`\\ 이며, 각 반응을 다른 반응에 비해 얼마나 크게 "
+"반영할지를 정합니다. 중요도가 모두 같으면 :math:`D`\\ 는 Derringer와 Suich가 사용한, 가중치를 주지 않은 기하평균입니다. 가중치 :math:`w`\\ 와"
+" 중요도 :math:`r`\\ 은 혼동하기 쉬우므로 구분해 둘 가치가 있습니다. 가중치는 한 반응 자체의 경사 모양을 정하고, 중요도는 점수들을 결합할 때 그 반응의 점수를 "
+"얼마나 크게 반영할지를 정합니다."
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"The geometric mean has a consequence that is the whole reason for using it rather than an average."
+" If any single :math:`d_i` is zero, :math:`D` is zero, whatever the others are. A setting that "
+"misses one specification outright cannot be compensated for by doing well elsewhere. An arithmetic"
+" mean would allow exactly that compensation."
+msgstr ""
+"평균 대신 기하평균을 사용하는 이유는 오직 다음 결과 때문입니다. 어느 하나의 :math:`d_i`\\ 라도 0이면, 다른 값이 무엇이든 :math:`D`\\ 는 0입니다. 한"
+" 규격을 전혀 충족하지 못하는 설정은 다른 곳에서 좋은 결과를 얻어도 보완할 수 없습니다. 산술평균에서는 바로 그런 보완이 가능합니다."
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"The overall desirability is highest at :math:`T` = 339.8 K and :math:`S` = 1.64 g/L, where the "
+"fitted profit is $732 per day and the fitted purity is 93.5%. Neither response is at its own best "
+"there. Profit could reach $740 and purity could reach 95.2%, but not at the same setting, and this"
+" is the compromise the chosen ramps and importances imply."
+msgstr ""
+"종합 만족도는 :math:`T` = 339.8 K, :math:`S` = 1.64 g/L에서 가장 높으며, 이때 적합된 이익은 하루 732달러이고 적합된 순도는 "
+"93.5%입니다. 여기서 어느 반응도 자신의 가장 좋은 값은 아닙니다. 이익은 740달러까지, 순도는 95.2%까지 도달할 수 있지만 같은 설정에서는 그럴 수 없습니다. 이것이"
+" 선택한 경사와 중요도에서 나오는 타협점입니다."
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"One detail about the region being searched. The search runs over the coded cube, from :math:`-1` "
+"to :math:`+1` on each factor, which is the region the four corner runs span. The axial runs of "
+"this central composite design sit further out, at 1.41 coded units, so the experiment covers a "
+"little more ground than the cube. Passing ``search_bounds=(-alpha, alpha)`` searches that wider "
+"region instead. For this optimum it makes no difference, because it is already inside the cube, "
+"but it matters for an optimum that sits on the cube face."
+msgstr ""
+"탐색하는 영역에 대해 한 가지 세부 사항이 있습니다. 탐색은 각 요인의 :math:`-1`\\ 에서 :math:`+1`\\ 까지인 코드화된 정육면체에서 이루어지며, 이는 네 "
+"꼭짓점 실험이 차지하는 영역입니다. 이 중심 합성 설계의 축점 실험은 그보다 바깥쪽인 1.41 코드화 단위에 있으므로, 실험은 정육면체보다 조금 더 넓은 곳을 포함합니다. "
+"``search_bounds=(-alpha, alpha)``\\ 를 전달하면 그 더 넓은 영역을 탐색합니다. 이 최적점은 이미 정육면체 안에 있으므로 차이가 없지만, 정육면체의"
+" 면 위에 있는 최적점에서는 차이가 생깁니다."
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"A filled contour plot titled Overall desirability, and the setting that maximizes it, over "
+"temperature from 339 to 347 K and substrate concentration from 1.40 to 1.80 g/L. The overall "
+"desirability, D, is above zero only in a region at the left of the plot, below about 344 K and "
+"between about 1.43 and 1.80 g/L. It rises towards a star near 339.8 K and 1.64 g/L, where it is "
+"about 0.5. Over the rest of the plot it is zero."
+msgstr ""
+"제목이 Overall desirability, and the setting that maximizes it(종합 만족도와 이를 최대화하는 설정)인 채워진 등고선 그림. 온도는 "
+"339 K에서 347 K까지, 기질 농도는 1.40 g/L에서 1.80 g/L까지입니다. 종합 만족도 D는 그림 왼쪽의 한 영역, 즉 약 344 K 아래이면서 약 1.43 "
+"g/L와 1.80 g/L 사이인 영역에서만 0보다 큽니다. 339.8 K, 1.64 g/L 근처의 별표 쪽으로 갈수록 높아지며, 별표에서는 약 0.5입니다. 그림의 나머지 "
+"부분에서는 0입니다."
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"Overall desirability across the region. The flat pale area is where at least one response misses "
+"its specification, so :math:`D` = 0. The star marks the maximum. Compare the boundary of the "
+"coloured area with the sweet spot drawn earlier: they are the same boundary, because each ramp was"
+" started at its specification limit."
+msgstr ""
+"영역 전체의 종합 만족도. 평평하고 옅은 부분은 적어도 하나의 반응이 규격을 충족하지 못하는 곳이므로 :math:`D` = 0입니다. 별표는 최댓값을 나타냅니다. 색칠된 부분의"
+" 경계를 앞에서 그린 적합 영역과 비교해 보십시오. 각 경사가 규격 한계에서 시작하므로 두 경계는 같습니다."
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"Because the ramps and importances are choices, it is worth seeing how much the answer depends on "
+"them. Counting profit three times as heavily as purity, and then the reverse:"
+msgstr "경사와 중요도는 선택한 것이므로, 답이 이 선택에 얼마나 좌우되는지 살펴볼 가치가 있습니다. 이익을 순도보다 세 배 더 크게 반영한 경우와, 그 반대의 경우입니다."
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"Both answers stay inside the sweet spot, and both move in the direction the importance would "
+"suggest: favouring profit raises the temperature and gives up purity, and favouring purity does "
+"the reverse. The spread between the two, about 2 K in temperature, is a measure of how much the "
+"choice of importances matters here. The purity-weighted answer lies on the face of the cube that "
+"was searched, so the search bound limits it: searched out to the axial runs, it moves to 338.5 K "
+"and the spread becomes 2.6 K. Note that the value of :math:`D` cannot be compared across different"
+" importance settings, since the exponents that define it have changed."
+msgstr ""
+"두 답 모두 적합 영역 안에 있으며, 둘 다 중요도에서 예상되는 방향으로 움직입니다. 이익을 중시하면 온도가 높아지고 순도를 포기하며, 순도를 중시하면 그 반대입니다. 두 답 "
+"사이의 차이는 온도로 약 2 K이며, 여기서 중요도의 선택이 얼마나 영향을 주는지를 나타냅니다. 순도를 중시한 답은 탐색한 정육면체의 면 위에 있으므로 탐색 경계에 제한된 "
+"것입니다. 축점 실험까지 탐색하면 이 답은 338.5 K로 옮겨 가고 차이는 2.6 K가 됩니다. 중요도 설정이 다르면 종합 만족도를 정의하는 지수가 달라지므로, 서로 다른 "
+"중요도 설정 사이에서는 :math:`D`\\ 의 값을 비교할 수 없다는 점에 유의하십시오."
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid "One principal response, the others as constraints"
+msgstr "하나의 주 반응과 제약으로 다루는 나머지 반응"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"A third route optimizes one response, the principal one, and treats each of the others as a "
+"constraint that must stay within its limit. On the overlaid contour plot of the :ref:`sweet spot "
+"<DOE-sweet-spot>` this is the setting inside the purity boundary with the highest profit contour. "
+"Unlike the sweet spot it returns one setting, and unlike desirability it needs no ramps or "
+"importances, only a choice of which response leads."
+msgstr ""
+"세 번째 방법은 하나의 반응, 즉 주 반응을 최적화하고, 나머지 각 반응은 한계 안에 머물러야 하는 제약으로 다룹니다. :ref:`적합 영역 <DOE-sweet-spot>`\\"
+" 의 중첩 등고선 그림에서 이것은 순도 경계 안에 있으면서 이익의 등고선이 가장 높은 설정입니다. 적합 영역과 달리 하나의 설정을 주고, 만족도와 달리 경사나 중요도가 필요하지"
+" 않습니다. 어느 반응을 주 반응으로 할지만 선택하면 됩니다."
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"With profit as the principal response and purity held at 90% or more, the answer is :math:`T` = "
+"342.9 K and :math:`S` = 1.61 g/L, with a fitted profit of $738 per day. The fitted purity sits "
+"exactly on its limit, because the best profit setting breaks that limit (its fitted purity is "
+"85.5%), so the optimizer raises profit until the purity constraint stops it. The chosen setting "
+"therefore has no margin: about half of single runs there would be expected to fall below 90%. "
+"Stating the limit with a margin, for example by requiring the lower prediction bound for purity to"
+" be at least 90%, keeps the setting inside it. The desirability optimum, by comparison, gave up "
+"$5.5 per day of profit for a fitted purity of 93.5%, 3.5 points above the 90% limit."
+msgstr ""
+"이익을 주 반응으로 하고 순도를 90% 이상으로 유지하면, 답은 :math:`T` = 342.9 K, :math:`S` = 1.61 g/L이며 적합된 이익은 하루 "
+"738달러입니다. 적합된 순도는 정확히 한계에 있습니다. 이익이 가장 좋은 설정은 그 한계를 어기므로(적합된 순도가 85.5%), 최적화 프로그램은 순도 제약에 막힐 때까지 "
+"이익을 높이기 때문입니다. 따라서 선택한 설정에는 여유가 없습니다. 이 설정에서 한 번씩 실험하면 그 가운데 약 절반은 90% 아래로 떨어질 것으로 예상됩니다. 예를 들어 "
+"순도의 예측 하한이 90% 이상이어야 한다고 요구하는 것처럼 한계에 여유를 두면, 설정을 한계 안쪽에 둘 수 있습니다. 이에 비해 만족도의 최적점은 하루 5.5달러의 이익을 "
+"포기하고 적합된 순도 93.5%, 즉 90% 한계보다 3.5퍼센트포인트 높은 값을 얻었습니다."
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid "How well is the optimum known?"
+msgstr "최적점을 얼마나 잘 알고 있을까요?"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"The settings above come from fitted models, and the fitted values at those settings carry the same"
+" uncertainty as any other prediction from a least squares model. The :ref:`prediction interval "
+"<LS-prediction-interval>` at the optimum is the relevant quantity, since it covers a future single"
+" run rather than the long-run mean."
+msgstr ""
+"위의 설정은 적합된 모형에서 나온 것이며, 이 설정에서의 적합값에는 최소제곱 모형의 다른 모든 예측과 같은 불확실성이 있습니다. 최적점에서의 :ref:`예측구간 <LS-"
+"prediction-interval>`\\ 이 여기에 맞는 수량입니다. 예측구간은 장기적인 평균이 아니라 앞으로 수행할 한 번의 실험에 대한 구간이기 때문입니다."
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"Both prediction intervals stay on the acceptable side of their specifications, so the optimum is "
+"not merely predicted to pass but is expected to pass on a single future run. Each is a separate "
+"interval, from a fit with 3 residual degrees of freedom, so the confidence that both responses "
+"fall inside their intervals on the same run is below that of either interval alone. The profit "
+"interval is the tighter case: its lower bound of $727 per day sits only about $2 above the $725 "
+"specification. A setting whose interval straddled a specification limit would be predicted to meet"
+" it while being quite capable of missing it in practice, which is a different situation from the "
+"point estimate alone."
+msgstr ""
+"두 예측구간은 모두 규격을 충족하는 쪽에 있습니다. 따라서 최적점은 규격을 충족할 것으로 예측될 뿐 아니라, 앞으로 수행할 한 번의 실험에서도 충족할 것으로 기대됩니다. 각 "
+"구간은 잔차 자유도가 3인 적합에서 얻은 별개의 구간이므로, 같은 실험에서 두 반응이 모두 각자의 구간에 들어갈 신뢰도는 각 구간 하나의 신뢰도보다 낮습니다. 이익의 구간이 "
+"여유가 더 적습니다. 하루 727달러인 그 하한은 규격 725달러보다 약 2달러 높을 뿐입니다. 구간이 규격 한계에 걸쳐 있는 설정이라면, 규격을 충족할 것으로 예측되더라도 "
+"실제로는 충족하지 못할 가능성이 충분히 있습니다. 이는 점 추정치만으로는 알 수 없는 상황입니다."
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"As with any response surface result, the optimum is a prediction and the :ref:`next step is to run"
+" it <DOE-general-approach>`. A confirmation run at the chosen settings, compared against these "
+"intervals, is what turns the prediction into a result."
+msgstr ""
+"다른 모든 반응 표면 결과와 마찬가지로 최적점은 예측이며, :ref:`다음 단계는 그 조건에서 실험하는 것 <DOE-general-approach>`\\ 입니다. 선택한 "
+"설정에서 확인 실험을 수행하여 이 구간과 비교해야 예측이 결과가 됩니다."
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid "Comparing the four approaches"
+msgstr "네 가지 방법의 비교"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid "Four ways of handling several responses have now appeared in this chapter."
+msgstr "이 장에서는 여러 반응을 다루는 네 가지 방법이 나왔습니다."
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid "Approach"
+msgstr "방법"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid "What it needs"
+msgstr "필요한 것"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid "What it gives back"
+msgstr "얻는 것"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid "Combine into one response, such as profit"
+msgstr "이익과 같은 하나의 반응으로 결합"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid "The relative value of each outcome, in common units, known before the analysis"
+msgstr "분석 전에 알고 있는, 공통 단위로 나타낸 각 반응의 상대적 가치"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"A single response, so the ordinary tools apply unchanged: contours, steepest ascent, a single "
+"optimum"
+msgstr "하나의 반응이므로 일반적인 도구를 그대로 적용: 등고선, 최대 경사 상승, 하나의 최적점"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid "Sweet spot"
+msgstr "적합 영역"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid "A specification limit for each response"
+msgstr "각 반응의 규격 한계"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid "A region of acceptable settings, with no ranking inside it; can be empty"
+msgstr "받아들일 수 있는 설정의 영역. 그 안에 순위가 없으며, 비어 있을 수 있음"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid "A ramp for each response, and an importance for each"
+msgstr "각 반응의 경사와 중요도"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid "A single setting, and a surface that ranks every point in the region"
+msgstr "하나의 설정과, 영역 안의 모든 점에 순위를 매기는 표면"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid "Principal response with constraints"
+msgstr "제약이 있는 주 반응"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid "A choice of which response leads, and a limit for each of the others"
+msgstr "어느 반응을 주 반응으로 할지의 선택과, 나머지 각 반응의 한계"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid "A single setting, which can sit exactly on a limit, with no margin"
+msgstr "하나의 설정. 여유 없이 정확히 한계에 있을 수 있음"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"The four differ in where the judgement is placed rather than in how much of it is required. "
+"Combining into one response puts the judgement in the cost model, before any data are seen. The "
+"sweet spot puts it in the specification limits, and then stops, leaving the final choice within "
+"the region to the operator. Desirability puts it in the ramps and importances, and carries it "
+"through to a single recommended setting. A principal response with constraints puts it in the "
+"choice of which response leads."
+msgstr ""
+"네 방법의 차이는 판단이 얼마나 필요한지가 아니라 판단을 어디에 두는지에 있습니다. 하나의 반응으로 결합하는 방법은 데이터를 보기 전에 비용 모형에 판단을 둡니다. 적합 영역은"
+" 규격 한계에 판단을 두고 거기서 멈추며, 영역 안에서의 최종 선택은 작업자에게 맡깁니다. 만족도는 경사와 중요도에 판단을 두고, 하나의 권장 설정에 이를 때까지 이를 "
+"적용합니다. 제약이 있는 주 반응은 어느 반응을 주 반응으로 할지의 선택에 판단을 둡니다."
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"Which fits depends on what is available and on what is wanted. When the costs are genuinely known,"
+" combining into one response uses that knowledge and keeps the analysis simple. When the "
+"requirements are contractual limits rather than values to be traded, the sweet spot matches the "
+"question being asked. When a single recommendation is needed and the relative priorities can be "
+"stated, desirability provides one, at the cost of making those priorities explicit and, as shown "
+"above, of an answer that moves when they change. When one response clearly matters most and the "
+"others only need to stay within limits, optimizing the principal response under those limits "
+"matches that ranking, though the setting can sit exactly on one of the limits."
+msgstr ""
+"어느 방법이 맞는지는 무엇을 사용할 수 있고 무엇을 원하는지에 달려 있습니다. 비용을 실제로 알고 있다면, 하나의 반응으로 결합하는 방법은 그 지식을 활용하고 분석을 단순하게 "
+"유지합니다. 요구 사항이 절충할 값이 아니라 계약상의 한계라면, 적합 영역이 그 질문에 맞습니다. 하나의 권장 설정이 필요하고 상대적인 우선순위를 말할 수 있다면, 만족도가 "
+"이를 제공합니다. 그 대가로 우선순위를 명시해야 하며, 위에서 보았듯이 우선순위가 바뀌면 답도 바뀝니다. 한 반응이 분명히 가장 중요하고 나머지는 한계 안에 있기만 하면 "
+"된다면, 그 한계 아래에서 주 반응을 최적화하는 것이 그 순위에 맞습니다. 다만 설정이 한계 가운데 하나에 정확히 놓일 수 있습니다."
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"Nothing prevents using more than one. Drawing the sweet spot before running the optimizer costs "
+"one plot and shows whether a compromise exists at all, which is worth knowing before interpreting "
+"any single recommended setting."
+msgstr ""
+"둘 이상의 방법을 함께 사용해도 됩니다. 최적화 프로그램을 실행하기 전에 적합 영역을 그리는 데는 그림 하나면 되고, 타협점이 존재하는지를 보여 줍니다. 이는 하나의 권장 "
+"설정을 해석하기 전에 알아 둘 가치가 있습니다."
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid "References and readings"
+msgstr "참고 문헌과 읽을거리"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"George Derringer and Ronald Suich, \"`Simultaneous Optimization of Several Response Variables "
+"<https://doi.org/10.1080/00224065.1980.11980968>`_\", *Journal of Quality Technology*, **12**, "
+"214-219, 1980. The paper that introduced the desirability functions used here."
+msgstr ""
+"George Derringer, Ronald Suich, \"`Simultaneous Optimization of Several Response Variables "
+"<https://doi.org/10.1080/00224065.1980.11980968>`__\", *Journal of Quality Technology*, **12**, "
+"214-219, 1980. 여기서 사용한 만족도 함수를 소개한 논문입니다."
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"E. C. Harrington, Jr., \"The Desirability Function\", *Industrial Quality Control*, **21** (10), "
+"494-498, 1965. The paper that introduced the desirability approach, with exponential functions in "
+"place of the ramps."
+msgstr ""
+"E. C. Harrington, Jr., \"The Desirability Function\", *Industrial Quality Control*, **21** (10), "
+"494-498, 1965. 만족도 방법을 소개한 논문으로, 경사 대신 지수 함수를 사용합니다."
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"George Derringer, \"A Balancing Act: Optimizing a Product's Properties\", *Quality Progress*, "
+"**27**, 51-58, 1994. A later, less formal account by the same author, with guidance on choosing "
+"the weights and importances."
+msgstr ""
+"George Derringer, \"A Balancing Act: Optimizing a Product's Properties\", *Quality Progress*, "
+"**27**, 51-58, 1994. 같은 저자가 나중에 쓴 덜 형식적인 설명으로, 가중치와 중요도를 선택하는 지침이 있습니다."
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"Raymond Myers, Douglas Montgomery and Christine Anderson-Cook, *Response Surface Methodology*, the"
+" chapter on multiple response optimization, which covers both the overlaid contour and "
+"desirability approaches, and the constrained-optimization alternative."
+msgstr ""
+"Raymond Myers, Douglas Montgomery, Christine Anderson-Cook, *Response Surface Methodology*, 여러 반응의"
+" 최적화에 대한 장. 중첩 등고선 방법과 만족도 방법, 그리고 그 대안인 제약이 있는 최적화를 다룹니다."
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid "Summary"
+msgstr "요약"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"Several responses can be handled by folding them into one number, by finding the region where all "
+"of them meet specification, by grading each one and optimizing the combined grade, or by "
+"optimizing one principal response with the others as constraints. Each moves the judgement to a "
+"different place; none removes it."
+msgstr ""
+"여러 반응을 다루는 방법에는 하나의 숫자로 합치기, 모든 반응이 규격을 충족하는 영역 찾기, 각 반응에 점수를 매기고 결합한 점수를 최적화하기, 나머지 반응을 제약으로 두고 "
+"하나의 주 반응을 최적화하기가 있습니다. 각 방법은 판단을 서로 다른 곳으로 옮기며, 어느 방법도 판단을 없애지는 않습니다."
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"The sweet spot is the set of settings meeting every specification at once. It ranks nothing inside"
+" it, and it can be empty, which is a useful finding rather than a failure."
+msgstr ""
+"적합 영역은 모든 규격을 동시에 충족하는 설정의 집합입니다. 그 안에서는 순위를 매기지 않으며, 비어 있을 수도 있습니다. 비어 있다는 것은 실패가 아니라 유용한 발견입니다."
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"Individual desirability grades one response from 0 to 1 between a pair of limits, with a weight "
+"controlling the shape of the ramp. Overall desirability is the geometric mean of the individual "
+"grades, weighted by importances, so that a single failed specification drives the overall value to"
+" zero."
+msgstr ""
+"개별 만족도는 한 쌍의 한계 사이에서 한 반응에 0에서 1까지의 점수를 매기며, 가중치가 경사의 모양을 조절합니다. 종합 만족도는 개별 점수를 중요도로 가중한 기하평균이므로, "
+"규격 하나만 충족하지 못해도 종합값은 0이 됩니다."
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"The weight shapes one response's own ramp; the importance sets how heavily that response counts "
+"against the others. They are different parameters."
+msgstr "가중치는 한 반응 자체의 경사 모양을 정하고, 중요도는 그 반응을 다른 반응에 비해 얼마나 크게 반영할지를 정합니다. 둘은 서로 다른 매개변수입니다."
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"The recommended setting is a prediction. Report the prediction interval for each response at that "
+"setting, and confirm it with a run before treating it as established."
+msgstr "권장 설정은 예측입니다. 그 설정에서 각 반응의 예측구간을 보고하고, 확정된 것으로 다루기 전에 실험으로 확인하십시오."

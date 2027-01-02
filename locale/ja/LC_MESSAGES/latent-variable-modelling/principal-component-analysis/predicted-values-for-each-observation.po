@@ -1,0 +1,111 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: latent-variable-modelling/principal-component-analysis/predicted-values-for-each-observation.rst
+msgid "Predicted values for each observation"
+msgstr "各観測の予測値"
+
+#: latent-variable-modelling/principal-component-analysis/predicted-values-for-each-observation.rst
+msgid ""
+"An interesting aspect of a PCA model is that it provides an estimate of each observation in the "
+"data set. Recall the latent variable model was oriented to create the best-fit plane to the data. "
+"This plane was oriented to minimize the errors, which implies the best estimate of each "
+"observation is its *perpendicular projection* onto the model plane."
+msgstr ""
+"PCA "
+"モデルの興味深い点の一つは、データセットの各観測の推定値が得られることです。潜在変数モデルは、データに最もよく当てはまる平面になるように向きを決めたことを思い出してください。この平面は誤差を最小にする向きになっているので、各観測の最も良い推定値は、モデル平面への\\"
+" **垂直な射影**\\ ということになります。"
+
+#: latent-variable-modelling/principal-component-analysis/predicted-values-for-each-observation.rst
+msgid ""
+"Referring to the illustration and assume we have a PCA model with a single component, the best "
+"estimate of observation :math:`\\mathbf{x}_i` is the point along the direction vector, |p1|, where"
+" the original observation is projected. Recall that the distance along that direction vector was "
+":math:`t_{i,1}`, but the actual point along |p1| is a vector, and it is our best estimate of the "
+"original observation. We will call that estimate :math:`\\widehat{\\mathbf{x}}_{i,1}`, indicating "
+"that it is an estimate of :math:`\\mathbf{x}_i` using one component; the second subscript counts "
+"the components used."
+msgstr ""
+"図を参照し、成分が一つの PCA モデルがあるとします。観測 :math:`\\mathbf{x}_i` の最も良い推定値は、方向ベクトル |p1| "
+"に沿って、元の観測が射影される点です。その方向ベクトルに沿った距離が :math:`t_{i,1}` だったことを思い出してください。ただし、\\ |p1| "
+"に沿った実際の点はベクトルであり、それが元の観測の最も良い推定値です。この推定値を :math:`\\widehat{\\mathbf{x}}_{i,1}` と呼び、一つの成分を使った "
+":math:`\\mathbf{x}_i` の推定値であることを示します。二番目の添字は、使った成分の数を表します。"
+
+#: latent-variable-modelling/principal-component-analysis/predicted-values-for-each-observation.rst
+msgid ""
+"A right-angled triangle formed by three vectors: the observation x_i; its prediction x-hat_i,1, "
+"which lies along the direction vector p1; and the residual e_i,1, which joins the prediction to "
+"x_i at a right angle to p1. The score t_i,1 is the distance along p1 from the origin to the "
+"prediction."
+msgstr ""
+"三つのベクトルで作られる直角三角形。観測 x_i、方向ベクトル p1 の上にあるその予測値 x-hat_i,1、そして p1 と直角をなして予測値と x_i を結ぶ残差 e_i,1 です。スコア "
+"t_i,1 は、p1 に沿った、原点から予測値までの距離です。"
+
+#: latent-variable-modelling/principal-component-analysis/predicted-values-for-each-observation.rst
+msgid ""
+"Since :math:`\\widehat{\\mathbf{x}}_{i,1}` is a vector, we can write it as the product of a "
+"magnitude value and a direction vector. The magnitude of :math:`\\widehat{\\mathbf{x}}_{i,1}` is "
+":math:`|t_{i,1}|`, and the sign of :math:`t_{i,1}` says whether it points along |p1|, which is a "
+"unit vector, or against it, so mathematically we can write:"
+msgstr ""
+":math:`\\widehat{\\mathbf{x}}_{i,1}` はベクトルなので、大きさの値と方向ベクトルの積として書くことができます。\\ "
+":math:`\\widehat{\\mathbf{x}}_{i,1}` の大きさは :math:`|t_{i,1}|` です。また、\\ :math:`t_{i,1}` "
+"の符号は、単位ベクトルである |p1| と同じ向きか、反対の向きかを示します。したがって、数学的には次のように書けます。"
+
+#: latent-variable-modelling/principal-component-analysis/predicted-values-for-each-observation.rst
+msgid ""
+"This is the best prediction of the original observation using one component. If we added a second "
+"component to our model, then our estimate improves:"
+msgstr "これは、一つの成分を使った、元の観測の最も良い予測です。モデルに第二の成分を加えると、推定値はさらに良くなります。"
+
+#: latent-variable-modelling/principal-component-analysis/predicted-values-for-each-observation.rst
+msgid "With multiple components, we write:"
+msgstr "成分が複数ある場合は、次のように書きます。"
+
+#: latent-variable-modelling/principal-component-analysis/predicted-values-for-each-observation.rst
+msgid ""
+"This is interesting: :math:`\\widehat{\\mathbf{x}}_{i,A}` is a prediction of every variable in the"
+" :math:`i^\\text{th}` observation. We only require the score values for that :math:`i^\\text{th}` "
+"observation in order to get this prediction. We multiply the scores :math:`\\mathbf{t}_i` by the "
+"direction vectors in matrix |P| to get the prediction."
+msgstr ""
+"これは興味深い結果です。\\ :math:`\\widehat{\\mathbf{x}}_{i,A}` は、\\ :math:`i^\\text{th}` "
+"番目の観測のすべての変数の予測値です。この予測値を得るのに必要なのは、\\ :math:`i^\\text{th}` 番目の観測のスコアの値だけです。スコア "
+":math:`\\mathbf{t}_i` に行列 |P| の方向ベクトルを掛けると、予測値が得られます。"
+
+#: latent-variable-modelling/principal-component-analysis/predicted-values-for-each-observation.rst
+msgid "The preceding equation can be written in a way that handles the entire matrix |X|:"
+msgstr "上の式は、行列 |X| 全体を扱う形で書くことができます。"
+
+#: latent-variable-modelling/principal-component-analysis/predicted-values-for-each-observation.rst
+msgid ""
+"Once we have the predicted value for an observation, we are also interested in the residual vector"
+" between the actual and predicted observation:"
+msgstr "観測の予測値が得られたら、実際の観測と予測された観測との間の残差ベクトルにも関心があります。"
+
+#: latent-variable-modelling/principal-component-analysis/predicted-values-for-each-observation.rst
+msgid ""
+"The residual *length* or *distance* is the sum of squares of this residual, then we take the "
+"square root to form a distance. Technically the :index:`squared prediction error <single: squared "
+"prediction error (SPE)>` (SPE) is just the sum of squares for each observation, but often we refer"
+" to the square root of this quantity as the SPE as well. This book uses the square root, as does "
+"``spe_`` in ``process_improve``. Some software packages divide this distance by a scaling value; "
+"you will see this referred to as the :index:`DModX <single: DModX>`, distance to the model plane "
+"for |X|."
+msgstr ""
+"残差の\\ **長さ**\\ または\\ **距離**\\ は、この残差の平方和を求め、その平方根を取って距離にしたものです。厳密には、\\ :index:`二乗予測誤差 <single: "
+"squared prediction error (SPE)>`\\ （SPE）は各観測の平方和そのものですが、この量の平方根も SPE と呼ぶことがよくあります。本書では平方根を使います。\\ "
+"``process_improve`` の ``spe_`` も同じです。この距離をスケーリングの値で割るソフトウェアもあり、その場合は :index:`DModX <single: "
+"DModX>`\\ 、つまり |X| についてのモデル平面までの距離と呼ばれます。"
+
+#: latent-variable-modelling/principal-component-analysis/predicted-values-for-each-observation.rst
+msgid ""
+"where :math:`\\mathbf{e}_{i,A}` is the residual vector of the :math:`i^\\text{th}` observation "
+"using :math:`A` components."
+msgstr "ここで :math:`\\mathbf{e}_{i,A}` は、\\ :math:`A` 個の成分を使ったときの :math:`i^\\text{th}` 番目の観測の残差ベクトルです。"

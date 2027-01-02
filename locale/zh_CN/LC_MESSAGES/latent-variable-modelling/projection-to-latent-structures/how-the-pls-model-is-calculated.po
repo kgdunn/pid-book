@@ -1,0 +1,321 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: latent-variable-modelling/projection-to-latent-structures/how-the-pls-model-is-calculated.rst
+msgid "How the PLS model is calculated"
+msgstr "如何计算 PLS 模型"
+
+#: latent-variable-modelling/projection-to-latent-structures/how-the-pls-model-is-calculated.rst
+msgid ""
+"This section assumes that you are comfortable with the :ref:`NIPALS algorithm for calculating a "
+"PCA model <LVM_PCA_NIPALS_algorithm>` from |X|. The NIPALS algorithm proceeds in exactly the same "
+"way for PLS, except we iterate through both blocks of |X| and |Y|."
+msgstr ""
+"本节假定您已经熟悉由 |X| :ref:`计算 PCA 模型的 NIPALS 算法 <LVM_PCA_NIPALS_algorithm>`\\ 。对于 PLS，NIPALS "
+"算法的过程完全相同，只是要在 |X| 和 |Y| 两个数据块之间进行迭代。"
+
+#: latent-variable-modelling/projection-to-latent-structures/how-the-pls-model-is-calculated.rst
+msgid ""
+"The matrices X and Y, with the score vectors t_a and u_a between them, the weight vector w_a below"
+" X and the vector c_a below Y. Numbered arrows show one iteration: 1, from u_a through each column"
+" of X to w_a; 2, at w_a; 3, from w_a through each row of X to t_a; 4, from t_a through each column"
+" of Y to c_a; 5, from c_a through each row of Y to u_a."
+msgstr ""
+"矩阵 X 和 Y，两者之间是得分向量 t_a 和 u_a，X 下方是权重向量 w_a，Y 下方是向量 c_a。带编号的箭头表示一次迭代：1，从 u_a 出发，经过 X 的每一列，到达 "
+"w_a；2，位于 w_a 处；3，从 w_a 出发，经过 X 的每一行，到达 t_a；4，从 t_a 出发，经过 Y 的每一列，到达 c_a；5，从 c_a 出发，经过 Y 的每一行，到达 "
+"u_a。"
+
+#: latent-variable-modelling/projection-to-latent-structures/how-the-pls-model-is-calculated.rst
+msgid ""
+"The algorithm starts by selecting a column from :math:`\\mathbf{Y}_a` as our initial estimate for "
+":math:`\\mathbf{u}_a`. The :math:`\\mathbf{X}_a` and  :math:`\\mathbf{Y}_a` matrices are just the "
+"preprocessed version of the raw data when :math:`a=1`."
+msgstr ""
+"算法首先从 :math:`\\mathbf{Y}_a` 中选取一列，作为 :math:`\\mathbf{u}_a` 的初始估计值。当 :math:`a=1` 时，矩阵 "
+":math:`\\mathbf{X}_a` 和 :math:`\\mathbf{Y}_a` 就是经过预处理的原始数据。"
+
+#: latent-variable-modelling/projection-to-latent-structures/how-the-pls-model-is-calculated.rst
+msgid "**Arrow 1**"
+msgstr "**箭头 1**"
+
+#: latent-variable-modelling/projection-to-latent-structures/how-the-pls-model-is-calculated.rst
+msgid ""
+"Perform |K| regressions, regressing each column from :math:`\\mathbf{X}_a` onto the vector "
+":math:`\\mathbf{u}_a`. The slope coefficients from the regressions are stored as the entries in "
+":math:`\\mathbf{w}_a`. Columns in :math:`\\mathbf{X}_a` which are strongly correlated with "
+":math:`\\mathbf{u}_a` will have large weights in :math:`\\mathbf{w}_a`, while unrelated columns "
+"will have small, close to zero, weights. We can perform these regression in one go:"
+msgstr ""
+"进行 |K| 次回归，把 :math:`\\mathbf{X}_a` 的每一列对向量 :math:`\\mathbf{u}_a` 作回归。把回归得到的斜率系数存为 "
+":math:`\\mathbf{w}_a` 的各个元素。\\ :math:`\\mathbf{X}_a` 中与 :math:`\\mathbf{u}_a` 强相关的列，在 "
+":math:`\\mathbf{w}_a` 中具有较大的权重，而不相关的列的权重很小，接近零。这些回归可以一次完成："
+
+#: latent-variable-modelling/projection-to-latent-structures/how-the-pls-model-is-calculated.rst
+msgid "**Step 2**"
+msgstr "**第 2 步**"
+
+#: latent-variable-modelling/projection-to-latent-structures/how-the-pls-model-is-calculated.rst
+msgid ""
+"Normalize the weight vector to unit length: :math:`\\mathbf{w}_a = "
+"\\dfrac{\\mathbf{w}_a}{\\sqrt{\\mathbf{w}'_a \\mathbf{w}_a}}`."
+msgstr "把权重向量归一化为单位长度：\\ :math:`\\mathbf{w}_a = \\dfrac{\\mathbf{w}_a}{\\sqrt{\\mathbf{w}'_a \\mathbf{w}_a}}`\\ 。"
+
+#: latent-variable-modelling/projection-to-latent-structures/how-the-pls-model-is-calculated.rst
+msgid "**Arrow 3**"
+msgstr "**箭头 3**"
+
+#: latent-variable-modelling/projection-to-latent-structures/how-the-pls-model-is-calculated.rst
+msgid ""
+"Regress every row in :math:`\\mathbf{X}_a` onto the weight vector. The slope coefficients are "
+"stored as entries in :math:`\\mathbf{t}_a`. This means that rows in :math:`\\mathbf{X}_a` that "
+"have a similar pattern to that described by the weight vector will have large values in "
+":math:`\\mathbf{t}_a`. Observations that are totally different to :math:`\\mathbf{w}_a` will have "
+"near-zero score values. These :math:`N` regressions can be performed in one go:"
+msgstr ""
+"把 :math:`\\mathbf{X}_a` 的每一行对权重向量作回归。把斜率系数存为 :math:`\\mathbf{t}_a` 的各个元素。这意味着，\\ "
+":math:`\\mathbf{X}_a` 中与权重向量所描述的模式相似的行，在 :math:`\\mathbf{t}_a` 中具有较大的值。与 :math:`\\mathbf{w}_a` "
+"完全不同的观测，得分值接近零。这 :math:`N` 次回归可以一次完成："
+
+#: latent-variable-modelling/projection-to-latent-structures/how-the-pls-model-is-calculated.rst
+msgid "**Arrow 4**"
+msgstr "**箭头 4**"
+
+#: latent-variable-modelling/projection-to-latent-structures/how-the-pls-model-is-calculated.rst
+msgid ""
+"Next, regress every column in :math:`\\mathbf{Y}_a` onto this score vector, :math:`\\mathbf{t}_a`."
+" The slope coefficients are stored in :math:`\\mathbf{c}_a`. We can calculate all |M| slope "
+"coefficients:"
+msgstr ""
+"接下来，把 :math:`\\mathbf{Y}_a` 的每一列对这个得分向量 :math:`\\mathbf{t}_a` 作回归。斜率系数存入 :math:`\\mathbf{c}_a`\\ "
+"。可以一次计算全部 |M| 个斜率系数："
+
+#: latent-variable-modelling/projection-to-latent-structures/how-the-pls-model-is-calculated.rst
+msgid "**Arrow 5**"
+msgstr "**箭头 5**"
+
+#: latent-variable-modelling/projection-to-latent-structures/how-the-pls-model-is-calculated.rst
+msgid ""
+"Finally, regress each of the :math:`N` rows in :math:`\\mathbf{Y}_a` onto this loading vector, "
+":math:`\\mathbf{c}_a`. Observations in :math:`\\mathbf{Y}_a` that are strongly related to "
+":math:`\\mathbf{c}_a` will have large positive or negative slope coefficients in vector "
+":math:`\\mathbf{u}_a`:"
+msgstr ""
+"最后，把 :math:`\\mathbf{Y}_a` 的 :math:`N` 行中的每一行对这个载荷向量 :math:`\\mathbf{c}_a` 作回归。\\ "
+":math:`\\mathbf{Y}_a` 中与 :math:`\\mathbf{c}_a` 密切相关的观测，在向量 :math:`\\mathbf{u}_a` "
+"中具有较大的正斜率系数或负斜率系数："
+
+#: latent-variable-modelling/projection-to-latent-structures/how-the-pls-model-is-calculated.rst
+msgid ""
+"This is one round of the NIPALS algorithm. We iterate through these 4 arrow steps until the "
+":math:`\\mathbf{u}_a` vector does not change much. On convergence, we store these 4 vectors: "
+":math:`\\mathbf{w}_a, \\mathbf{t}_a, \\mathbf{c}_a`, and :math:`\\mathbf{u}_a`, which jointly "
+"define the :math:`a^{\\text{th}}` component."
+msgstr ""
+"这是 NIPALS 算法的一轮计算。我们反复进行这 4 个箭头所示的步骤，直到 :math:`\\mathbf{u}_a` 向量变化很小。收敛之后，存储这 4 个向量：\\ "
+":math:`\\mathbf{w}_a, \\mathbf{t}_a, \\mathbf{c}_a` 和 :math:`\\mathbf{u}_a`\\ ，它们共同定义第 "
+":math:`a^{\\text{th}}` 个成分。"
+
+#: latent-variable-modelling/projection-to-latent-structures/how-the-pls-model-is-calculated.rst
+msgid ""
+"Then we deflate. Deflation removes variability already explained from :math:`\\mathbf{X}_a` and "
+":math:`\\mathbf{Y}_a`. Deflation proceeds as follows:"
+msgstr "然后进行压缩（\\ *deflation*\\ ）。压缩从 :math:`\\mathbf{X}_a` 和 :math:`\\mathbf{Y}_a` 中去除已经解释的变异。压缩的过程如下："
+
+#: latent-variable-modelling/projection-to-latent-structures/how-the-pls-model-is-calculated.rst
+msgid "**Step 1: Calculate a loadings vector for the X space**"
+msgstr "**第 1 步：计算 X 空间的载荷向量**"
+
+#: latent-variable-modelling/projection-to-latent-structures/how-the-pls-model-is-calculated.rst
+msgid ""
+"We calculate the loadings for the |X| space, called :math:`\\mathbf{p}_a`, using the |X|-space "
+"scores: :math:`\\mathbf{p}_a = \\dfrac{1}{\\mathbf{t}'_a\\mathbf{t}_a} \\cdot "
+"\\mathbf{X}'_a\\mathbf{t}_a`. This loading vector contains the regression slope of every column in"
+" :math:`\\mathbf{X}_a` onto the scores, :math:`\\mathbf{t}_a`. In this regression the |x|-variable"
+" is the score vector, and the |y| variable is the column from :math:`\\mathbf{X}_a`. If we want to"
+" use this regression model in the usual least squares way, we would need a score vector (our "
+"|x|-variable) and predict the column from :math:`\\mathbf{X}_a` as our |y|-variable."
+msgstr ""
+"我们用 |X| 空间得分计算 |X| 空间的载荷，称为 :math:`\\mathbf{p}_a`\\ ：\\ :math:`\\mathbf{p}_a = "
+"\\dfrac{1}{\\mathbf{t}'_a\\mathbf{t}_a} \\cdot \\mathbf{X}'_a\\mathbf{t}_a`\\ 。这个载荷向量包含 "
+":math:`\\mathbf{X}_a` 的每一列对得分 :math:`\\mathbf{t}_a` 作回归的斜率。在这个回归中，\\ |x| 变量是得分向量，\\ |y| 变量是 "
+":math:`\\mathbf{X}_a` 中的那一列。如果想按照最小二乘的通常方式使用这个回归模型，就需要有一个得分向量（即 |x| 变量），并预测 :math:`\\mathbf{X}_a` "
+"中的那一列，作为 |y| 变量。"
+
+#: latent-variable-modelling/projection-to-latent-structures/how-the-pls-model-is-calculated.rst
+msgid ""
+"If this is your first time reading through this section, you should probably skip ahead to the "
+"next step in deflation."
+msgstr "如果您是第一次阅读本节，也许可以直接跳到压缩的下一步。"
+
+#: latent-variable-modelling/projection-to-latent-structures/how-the-pls-model-is-calculated.rst
+msgid ""
+"Because it is a regression, it means that if we have a vector of scores, :math:`\\mathbf{t}_a`, in"
+" the future, we can predict each column in :math:`\\mathbf{X}_a` using the corresponding slope "
+"coefficient in :math:`\\mathbf{p}_a`. So for the :math:`k^\\text{th}` column, our prediction of "
+"column :math:`\\mathbf{X}_k` is the product of the slope coefficient, :math:`p_{k,a}`, and the "
+"score vector, :math:`\\mathbf{t}_a`. Or, we can simply predict the entire matrix in one operation:"
+" :math:`\\widehat{\\mathbf{X}} = \\mathbf{t}_a\\mathbf{p}'_a`."
+msgstr ""
+"由于这是一个回归，所以如果将来有一个得分向量 :math:`\\mathbf{t}_a`\\ ，就可以用 :math:`\\mathbf{p}_a` 中相应的斜率系数预测 "
+":math:`\\mathbf{X}_a` 的每一列。因此，对于第 :math:`k^\\text{th}` 列，\\ :math:`\\mathbf{X}_k` 列的预测值是斜率系数 "
+":math:`p_{k,a}` 与得分向量 :math:`\\mathbf{t}_a` 的乘积。或者，可以用一次运算预测整个矩阵：\\ :math:`\\widehat{\\mathbf{X}} "
+"= \\mathbf{t}_a\\mathbf{p}'_a`\\ 。"
+
+#: latent-variable-modelling/projection-to-latent-structures/how-the-pls-model-is-calculated.rst
+msgid ""
+"Notice that the loading vector :math:`\\mathbf{p}_a` was calculated *after* convergence of the "
+"4-arrow steps. In other words, these regression coefficients in :math:`\\mathbf{p}_a` do not take "
+"part in finding the direction :math:`\\mathbf{w}_a`; the model needs them to deflate "
+":math:`\\mathbf{X}_a` and to predict the values in the |X|-space from the scores. But why can't we"
+" use the :math:`\\mathbf{w}_a` vectors to predict the :math:`\\mathbf{X}_a` matrix?  Because after"
+" all, in arrow step 1 we were regressing columns of :math:`\\mathbf{X}_a` onto "
+":math:`\\mathbf{u}_a` in order to calculate regression coefficients :math:`\\mathbf{w}_a`. That "
+"would imply that a good prediction of :math:`\\mathbf{X}_a` would be "
+":math:`\\widehat{\\mathbf{X}}_a = \\mathbf{u}_a \\mathbf{w}'_a`."
+msgstr ""
+"请注意，载荷向量 :math:`\\mathbf{p}_a` 是在 4 个箭头的步骤收敛\\ **之后**\\ 计算的。换句话说，\\ :math:`\\mathbf{p}_a` "
+"中的这些回归系数并不参与求方向 :math:`\\mathbf{w}_a`\\ ；模型需要用它们来压缩 :math:`\\mathbf{X}_a`\\ ，并由得分预测 |X| "
+"空间中的值。但是，为什么不能用 :math:`\\mathbf{w}_a` 向量来预测矩阵 :math:`\\mathbf{X}_a` 呢？毕竟在箭头 1 的步骤中，我们把 "
+":math:`\\mathbf{X}_a` 的各列对 :math:`\\mathbf{u}_a` 作回归，以计算回归系数 :math:`\\mathbf{w}_a`\\ 。这似乎意味着，\\ "
+":math:`\\mathbf{X}_a` 的一个良好预测是 :math:`\\widehat{\\mathbf{X}}_a = \\mathbf{u}_a \\mathbf{w}'_a`\\ 。"
+
+#: latent-variable-modelling/projection-to-latent-structures/how-the-pls-model-is-calculated.rst
+msgid ""
+"That would require us to know the scores :math:`\\mathbf{u}_a`. How can we calculate these?  We "
+"get them from :math:`\\mathbf{u}_a = \\dfrac{1}{\\mathbf{c}'_a\\mathbf{c}_a} \\cdot "
+"\\mathbf{Y}_a\\mathbf{c}_a`. And there's the problem: the values in :math:`\\mathbf{Y}_a` are not "
+"available when the PLS model is being used in the future, on new data. In the future we will only "
+"have the new values of :math:`\\mathbf{X}`. This is why we would rather predict "
+":math:`\\mathbf{X}_a` using the :math:`\\mathbf{t}_a` scores, since those "
+":math:`\\mathbf{t}`-scores are available in the future when we apply the model to new data."
+msgstr ""
+"这就要求我们知道得分 :math:`\\mathbf{u}_a`\\ 。如何计算它们呢？由 :math:`\\mathbf{u}_a = "
+"\\dfrac{1}{\\mathbf{c}'_a\\mathbf{c}_a} \\cdot \\mathbf{Y}_a\\mathbf{c}_a` 得到。问题就在这里：将来把 PLS "
+"模型用于新数据时，\\ :math:`\\mathbf{Y}_a` 中的值是得不到的。将来我们只有 :math:`\\mathbf{X}` 的新值。因此，我们更愿意用 "
+":math:`\\mathbf{t}_a` 得分来预测 :math:`\\mathbf{X}_a`\\ ，因为将来把模型用于新数据时，这些 :math:`\\mathbf{t}` "
+"得分是可以得到的。"
+
+#: latent-variable-modelling/projection-to-latent-structures/how-the-pls-model-is-calculated.rst
+msgid ""
+"This whole discussion might also leave you asking why we even bother to have predictions of the "
+":math:`\\mathbf{X}`. We do this primarily to ensure orthogonality among the |t|-scores, by "
+"removing everything from :math:`\\mathbf{X}_a` that those scores explain (see the next deflation "
+"step)."
+msgstr ""
+"看完以上讨论，您可能还会问，为什么要对 :math:`\\mathbf{X}` 进行预测。这样做主要是为了保证各个 |t| 得分之间的正交性，做法是从 :math:`\\mathbf{X}_a` "
+"中去除这些得分所解释的全部内容（见压缩的下一步）。"
+
+#: latent-variable-modelling/projection-to-latent-structures/how-the-pls-model-is-calculated.rst
+msgid ""
+"These predictions of :math:`\\widehat{\\mathbf{X}}` are also used to calculate the squared "
+"prediction error, a very important consistency check when using the PLS model on new data."
+msgstr ":math:`\\widehat{\\mathbf{X}}` 的这些预测值还用于计算平方预测误差，把 PLS 模型用于新数据时，这是一项非常重要的一致性检查。"
+
+#: latent-variable-modelling/projection-to-latent-structures/how-the-pls-model-is-calculated.rst
+msgid "**Step 2: Remove the predicted variability from X and Y**"
+msgstr "**第 2 步：从 X 和 Y 中去除已预测的变异**"
+
+#: latent-variable-modelling/projection-to-latent-structures/how-the-pls-model-is-calculated.rst
+msgid ""
+"Using the loadings, :math:`\\mathbf{p}_a` just calculated above, we remove from "
+":math:`\\mathbf{X}_a` the best prediction of :math:`\\mathbf{X}_a`, in other words, remove "
+"everything we can explain about it."
+msgstr ""
+"利用刚刚计算出的载荷 :math:`\\mathbf{p}_a`\\ ，从 :math:`\\mathbf{X}_a` 中去除对 :math:`\\mathbf{X}_a` "
+"的最佳预测，也就是去除其中我们能够解释的全部内容。"
+
+#: latent-variable-modelling/projection-to-latent-structures/how-the-pls-model-is-calculated.rst
+msgid ""
+"For the first component, the :math:`\\mathbf{X}_{a=1}` matrix contains the preprocessed raw "
+"|X|-data. By convention, :math:`\\mathbf{E}_{a=0}` is the residual matrix *before*  fitting the "
+"first component and is just the same matrix as :math:`\\mathbf{X}_{a=1}`, i.e. the data used to "
+"fit the first component."
+msgstr ""
+"对于第一成分，矩阵 :math:`\\mathbf{X}_{a=1}` 包含经过预处理的原始 |X| 数据。按照惯例，\\ :math:`\\mathbf{E}_{a=0}` 是拟合第一成分\\ "
+"**之前**\\ 的残差矩阵，它与 :math:`\\mathbf{X}_{a=1}` 是同一个矩阵，即用于拟合第一成分的数据。"
+
+#: latent-variable-modelling/projection-to-latent-structures/how-the-pls-model-is-calculated.rst
+msgid "We also remove any variance explained from :math:`\\mathbf{Y}_a`:"
+msgstr "我们还要从 :math:`\\mathbf{Y}_a` 中去除已解释的方差："
+
+#: latent-variable-modelling/projection-to-latent-structures/how-the-pls-model-is-calculated.rst
+msgid ""
+"For the first component, the :math:`\\mathbf{Y}_{a=1}` matrix contains the preprocessed raw data. "
+"By convention, :math:`\\mathbf{F}_{a=0}` is the residual matrix *before*  fitting the first "
+"component and is just the same matrix as :math:`\\mathbf{Y}_{a=1}`."
+msgstr ""
+"对于第一成分，矩阵 :math:`\\mathbf{Y}_{a=1}` 包含经过预处理的原始数据。按照惯例，\\ :math:`\\mathbf{F}_{a=0}` 是拟合第一成分\\ "
+"**之前**\\ 的残差矩阵，它与 :math:`\\mathbf{Y}_{a=1}` 是同一个矩阵。"
+
+#: latent-variable-modelling/projection-to-latent-structures/how-the-pls-model-is-calculated.rst
+msgid ""
+"Notice how in both deflation steps we only use the scores, :math:`\\mathbf{t}_a`, to deflate. The "
+"scores, :math:`\\mathbf{u}_a`, are not used for the reason described above: when applying the PLS "
+"model to new data in the future, we won't have the actual |y|-values, which means we also don't "
+"know the :math:`\\mathbf{u}_a` values."
+msgstr ""
+"请注意，在两个压缩步骤中，我们都只用得分 :math:`\\mathbf{t}_a` 进行压缩。不使用得分 :math:`\\mathbf{u}_a`\\ ，原因如上所述：将来把 PLS "
+"模型用于新数据时，我们没有实际的 |y| 值，也就不知道 :math:`\\mathbf{u}_a` 的值。"
+
+#: latent-variable-modelling/projection-to-latent-structures/how-the-pls-model-is-calculated.rst
+msgid ""
+"The algorithm repeats all over again using the deflated matrices for the subsequent components."
+msgstr "对于后续的成分，算法使用压缩后的矩阵，从头重复整个过程。"
+
+#: latent-variable-modelling/projection-to-latent-structures/how-the-pls-model-is-calculated.rst
+msgid "What is the difference between |W| and |R|?"
+msgstr "|W| 与 |R| 有什么区别？"
+
+#: latent-variable-modelling/projection-to-latent-structures/how-the-pls-model-is-calculated.rst
+msgid ""
+"After reading about the :ref:`NIPALS algorithm for PLS <LVM_PLS_calculation>` you should be aware "
+"that we deflate the |X| matrix after every component is extracted. This means that "
+":math:`\\mathbf{w}_1` are the weights that best predict the :math:`\\mathbf{t}_1` score values, "
+"our summary of the data in :math:`\\mathbf{X}_{a=1}` (the preprocessed raw data). Mathematically "
+"we can write the following:"
+msgstr ""
+"读过 :ref:`PLS 的 NIPALS 算法 <LVM_PLS_calculation>`\\ 之后，您应当知道，每提取一个成分，就要对矩阵 |X| 进行压缩。这意味着，\\ "
+":math:`\\mathbf{w}_1` 是最能预测得分值 :math:`\\mathbf{t}_1` 的权重，而这些得分值是我们对 :math:`\\mathbf{X}_{a=1}`\\ "
+"（经过预处理的原始数据）中数据的概括。在数学上可以写成："
+
+#: latent-variable-modelling/projection-to-latent-structures/how-the-pls-model-is-calculated.rst
+msgid ""
+"The problem comes once we deflate. The :math:`\\mathbf{w}_2` vector is calculated from the "
+"deflated matrix :math:`\\mathbf{X}_{a=2}`, so  interpreting these scores is quite a bit harder."
+msgstr "压缩之后，问题就出现了。\\ :math:`\\mathbf{w}_2` 向量是由压缩后的矩阵 :math:`\\mathbf{X}_{a=2}` 计算的，因此解释这些得分要困难得多。"
+
+#: latent-variable-modelling/projection-to-latent-structures/how-the-pls-model-is-calculated.rst
+msgid ""
+"The :math:`\\mathbf{w}_2` is not really giving us insight into the relationships between the "
+"score, :math:`\\mathbf{t}_2`, and the data, :math:`\\mathbf{X}`, but rather between the score and "
+"the *deflated* data, :math:`\\mathbf{X}_2`."
+msgstr ""
+":math:`\\mathbf{w}_2` 实际上并不能帮助我们了解得分 :math:`\\mathbf{t}_2` 与数据 :math:`\\mathbf{X}` "
+"之间的关系，它反映的是得分与\\ **压缩后的**\\ 数据 :math:`\\mathbf{X}_2` 之间的关系。"
+
+#: latent-variable-modelling/projection-to-latent-structures/how-the-pls-model-is-calculated.rst
+msgid "Ideally we would like a set of vectors we can interpret directly; something like:"
+msgstr "理想情况下，我们希望有一组可以直接解释的向量，形式如下："
+
+#: latent-variable-modelling/projection-to-latent-structures/how-the-pls-model-is-calculated.rst
+msgid ""
+"One can show, using repeated substitution, that a matrix |R|, whose columns contain "
+":math:`\\mathbf{r}_a`, can be found from: :math:`\\mathbf{R} = "
+"\\mathbf{W}\\left(\\mathbf{P}'\\mathbf{W}\\right)^{-1}`. The first column, :math:`\\mathbf{r}_1 = "
+"\\mathbf{w}_1`."
+msgstr ""
+"通过反复代入可以证明，以 :math:`\\mathbf{r}_a` 为各列的矩阵 |R| 可由下式求得：\\ :math:`\\mathbf{R} = "
+"\\mathbf{W}\\left(\\mathbf{P}'\\mathbf{W}\\right)^{-1}`\\ 。其第一列为 :math:`\\mathbf{r}_1 = "
+"\\mathbf{w}_1`\\ 。"
+
+#: latent-variable-modelling/projection-to-latent-structures/how-the-pls-model-is-calculated.rst
+msgid ""
+"So our preference is to interpret the |R| weights (often called :math:`\\mathbf{W}^*` in some "
+"literature), rather than the |W| weights when investigating the relationships in a PLS model."
+msgstr "因此，在研究 PLS 模型中的关系时，我们更倾向于解释权重 |R|\\ （一些文献中常称为 :math:`\\mathbf{W}^*`\\ ），而不是权重 |W|\\ 。"

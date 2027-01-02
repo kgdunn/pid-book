@@ -1,0 +1,108 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: latent-variable-modelling/principal-component-analysis/predicted-values-for-each-observation.rst
+msgid "Predicted values for each observation"
+msgstr "每个观测的预测值"
+
+#: latent-variable-modelling/principal-component-analysis/predicted-values-for-each-observation.rst
+msgid ""
+"An interesting aspect of a PCA model is that it provides an estimate of each observation in the "
+"data set. Recall the latent variable model was oriented to create the best-fit plane to the data. "
+"This plane was oriented to minimize the errors, which implies the best estimate of each "
+"observation is its *perpendicular projection* onto the model plane."
+msgstr ""
+"PCA "
+"模型的一个有意思的方面是，它为数据集中的每个观测提供一个估计值。请回想一下，潜变量模型的取向使它成为数据的最佳拟合平面。这个平面的取向使误差最小，这意味着每个观测的最佳估计值就是它在模型平面上的\\"
+" **垂直投影**\\ 。"
+
+#: latent-variable-modelling/principal-component-analysis/predicted-values-for-each-observation.rst
+msgid ""
+"Referring to the illustration and assume we have a PCA model with a single component, the best "
+"estimate of observation :math:`\\mathbf{x}_i` is the point along the direction vector, |p1|, where"
+" the original observation is projected. Recall that the distance along that direction vector was "
+":math:`t_{i,1}`, but the actual point along |p1| is a vector, and it is our best estimate of the "
+"original observation. We will call that estimate :math:`\\widehat{\\mathbf{x}}_{i,1}`, indicating "
+"that it is an estimate of :math:`\\mathbf{x}_i` using one component; the second subscript counts "
+"the components used."
+msgstr ""
+"请参看示意图，并假设我们有一个单成分的 PCA 模型：观测 :math:`\\mathbf{x}_i` 的最佳估计值，是原始观测投影到方向向量 |p1| "
+"上所得到的点。请回想一下，沿该方向向量的距离是 :math:`t_{i,1}`\\ ；但沿 |p1| 的那个实际的点是一个向量，它就是我们对原始观测的最佳估计值。我们把这个估计值称为 "
+":math:`\\widehat{\\mathbf{x}}_{i,1}`\\ ，表示它是用一个成分得到的 :math:`\\mathbf{x}_i` 的估计值；第二个下标表示所用成分的个数。"
+
+#: latent-variable-modelling/principal-component-analysis/predicted-values-for-each-observation.rst
+msgid ""
+"A right-angled triangle formed by three vectors: the observation x_i; its prediction x-hat_i,1, "
+"which lies along the direction vector p1; and the residual e_i,1, which joins the prediction to "
+"x_i at a right angle to p1. The score t_i,1 is the distance along p1 from the origin to the "
+"prediction."
+msgstr ""
+"由三个向量构成的直角三角形：观测 x_i；它的预测值 x-hat_i,1，位于方向向量 p1 上；以及残差 e_i,1，它连接预测值和 x_i，并与 p1 成直角。得分 t_i,1 是沿 p1 "
+"从原点到预测值的距离。"
+
+#: latent-variable-modelling/principal-component-analysis/predicted-values-for-each-observation.rst
+msgid ""
+"Since :math:`\\widehat{\\mathbf{x}}_{i,1}` is a vector, we can write it as the product of a "
+"magnitude value and a direction vector. The magnitude of :math:`\\widehat{\\mathbf{x}}_{i,1}` is "
+":math:`|t_{i,1}|`, and the sign of :math:`t_{i,1}` says whether it points along |p1|, which is a "
+"unit vector, or against it, so mathematically we can write:"
+msgstr ""
+"由于 :math:`\\widehat{\\mathbf{x}}_{i,1}` 是一个向量，可以把它写成一个大小值与一个方向向量的乘积。\\ "
+":math:`\\widehat{\\mathbf{x}}_{i,1}` 的大小是 :math:`|t_{i,1}|`\\ ，而 :math:`t_{i,1}` 的符号说明它是沿单位向量 |p1|"
+" 的方向，还是与之相反，因此在数学上可以写成："
+
+#: latent-variable-modelling/principal-component-analysis/predicted-values-for-each-observation.rst
+msgid ""
+"This is the best prediction of the original observation using one component. If we added a second "
+"component to our model, then our estimate improves:"
+msgstr "这是用一个成分对原始观测所能作出的最佳预测。如果在模型中加入第二个成分，估计值就会改进："
+
+#: latent-variable-modelling/principal-component-analysis/predicted-values-for-each-observation.rst
+msgid "With multiple components, we write:"
+msgstr "有多个成分时，可以写成："
+
+#: latent-variable-modelling/principal-component-analysis/predicted-values-for-each-observation.rst
+msgid ""
+"This is interesting: :math:`\\widehat{\\mathbf{x}}_{i,A}` is a prediction of every variable in the"
+" :math:`i^\\text{th}` observation. We only require the score values for that :math:`i^\\text{th}` "
+"observation in order to get this prediction. We multiply the scores :math:`\\mathbf{t}_i` by the "
+"direction vectors in matrix |P| to get the prediction."
+msgstr ""
+"这很有意思：\\ :math:`\\widehat{\\mathbf{x}}_{i,A}` 是第 :math:`i^\\text{th}` 个观测中每个变量的预测值。要得到这个预测值，只需要第 "
+":math:`i^\\text{th}` 个观测的得分值。我们把得分 :math:`\\mathbf{t}_i` 乘以矩阵 |P| 中的方向向量，就得到预测值。"
+
+#: latent-variable-modelling/principal-component-analysis/predicted-values-for-each-observation.rst
+msgid "The preceding equation can be written in a way that handles the entire matrix |X|:"
+msgstr "上面的公式可以写成处理整个矩阵 |X| 的形式："
+
+#: latent-variable-modelling/principal-component-analysis/predicted-values-for-each-observation.rst
+msgid ""
+"Once we have the predicted value for an observation, we are also interested in the residual vector"
+" between the actual and predicted observation:"
+msgstr "得到一个观测的预测值之后，我们还关心实际观测与预测观测之间的残差向量："
+
+#: latent-variable-modelling/principal-component-analysis/predicted-values-for-each-observation.rst
+msgid ""
+"The residual *length* or *distance* is the sum of squares of this residual, then we take the "
+"square root to form a distance. Technically the :index:`squared prediction error <single: squared "
+"prediction error (SPE)>` (SPE) is just the sum of squares for each observation, but often we refer"
+" to the square root of this quantity as the SPE as well. This book uses the square root, as does "
+"``spe_`` in ``process_improve``. Some software packages divide this distance by a scaling value; "
+"you will see this referred to as the :index:`DModX <single: DModX>`, distance to the model plane "
+"for |X|."
+msgstr ""
+"残差的\\ **长度**\\ 或\\ **距离**\\ 是这样得到的：先求这个残差的平方和，再取平方根，成为一个距离。严格来说，\\ :index:`平方预测误差 <single: squared"
+" prediction error (SPE)>`\\ （SPE）只是每个观测的平方和，但我们也常常把这个量的平方根称为 SPE。本书使用平方根，\\ ``process_improve`` 中的"
+" ``spe_`` 也是如此。有些软件包把这个距离除以一个缩放值；您会看到它被称为 :index:`DModX <single: DModX>`\\ ，即对 |X| 而言到模型平面的距离。"
+
+#: latent-variable-modelling/principal-component-analysis/predicted-values-for-each-observation.rst
+msgid ""
+"where :math:`\\mathbf{e}_{i,A}` is the residual vector of the :math:`i^\\text{th}` observation "
+"using :math:`A` components."
+msgstr "其中 :math:`\\mathbf{e}_{i,A}` 是使用 :math:`A` 个成分时第 :math:`i^\\text{th}` 个观测的残差向量。"

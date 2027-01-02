@@ -1,0 +1,406 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: latent-variable-modelling/principal-components-regression.rst
+msgid "Principal Component Regression (PCR)"
+msgstr "主成分回归（PCR）"
+
+#: latent-variable-modelling/principal-components-regression.rst
+msgid ""
+"Principal component regression (PCR) is an alternative to multiple linear regression (MLR) and has"
+" many advantages over MLR."
+msgstr "主成分回归（PCR）是多元线性回归（MLR）的一种替代方法，与 MLR 相比有许多优点。"
+
+#: latent-variable-modelling/principal-components-regression.rst
+msgid ""
+"In :ref:`multiple linear regression <LS_multiple_X_MLR>` we have two matrices (blocks): "
+":math:`\\mathbf{X}`, an :math:`N \\times K` matrix whose columns we relate to the single vector, "
+":math:`\\mathbf{y}`, an :math:`N \\times 1` vector, using a model of the form: :math:`\\mathbf{y} "
+"= \\mathbf{Xb} + \\mathbf{e}`. The solution vector :math:`\\mathbf{b}` is found by solving "
+":math:`\\mathbf{b} = \\left(\\mathbf{X'X}\\right)^{-1}\\mathbf{X'y}`. The variance of the "
+"estimated solution is given by :math:`\\mathcal{V}(\\mathbf{b}) = "
+"\\left(\\mathbf{X'X}\\right)^{-1}S_E^2`."
+msgstr ""
+"在\\ :ref:`多元线性回归 <LS_multiple_X_MLR>`\\ 中，我们有两个矩阵（数据块）：\\ :math:`\\mathbf{X}` 是 :math:`N \\times "
+"K` 矩阵，我们要把它的各列与单个向量 :math:`\\mathbf{y}`\\ （\\ :math:`N \\times 1` 向量）联系起来，所用的模型形式为 "
+":math:`\\mathbf{y} = \\mathbf{Xb} + \\mathbf{e}`\\ 。解向量 :math:`\\mathbf{b}` 由 :math:`\\mathbf{b} ="
+" \\left(\\mathbf{X'X}\\right)^{-1}\\mathbf{X'y}` 求得。估计解的方差为 :math:`\\mathcal{V}(\\mathbf{b}) = "
+"\\left(\\mathbf{X'X}\\right)^{-1}S_E^2`\\ 。"
+
+#: latent-variable-modelling/principal-components-regression.rst
+msgid ""
+"In the section on :ref:`factorial experiments <DOE-two-level-factorials>` we intentionally set our"
+" process to generate a matrix :math:`\\mathbf{X}` that has independent columns. This means that "
+"each column is orthogonal to the others, you cannot express one column in terms of the other, and "
+"it results in a diagonal :math:`\\mathbf{X'X}` matrix."
+msgstr ""
+"在\\ :ref:`析因实验 <DOE-two-level-factorials>`\\ 一节中，我们有意对过程进行设置，以得到各列相互独立的矩阵 :math:`\\mathbf{X}`\\ "
+"。这意味着每一列都与其他列正交，不能用一列来表示另一列，由此得到对角矩阵 :math:`\\mathbf{X'X}`\\ 。"
+
+#: latent-variable-modelling/principal-components-regression.rst
+msgid ""
+"On most data sets though the columns in |X| are correlated. Correlated columns are not too serious"
+" if they are mildly correlated. But the illustration here shows the problem with strongly "
+"correlated variables, in this example :math:`x_1` and :math:`x_2` are strongly, positively "
+"correlated. Both variables are used to create a predictive model for :math:`y`. The model plane, "
+":math:`\\hat{y}=b_0 + b_1x_1 + b_2x_2` is found so that it minimizes the residual error. There is "
+"a unique minimum for the sum of squares of the residual error (i.e. the objective function). But "
+"very small changes in the raw :math:`x`-data lead to almost no change in the objective function, "
+"but will show large fluctuations in the solution for :math:`\\mathbf{b}` as the plane rotates "
+"around the axis of correlation. This can be visualized in this illustration."
+msgstr ""
+"但在大多数数据集中，\\ |X| 的各列是相关的。如果相关程度不高，问题并不严重。但下图说明了变量强相关时的问题，在这个例子中 :math:`x_1` 和 :math:`x_2` "
+"之间存在很强的正相关。两个变量都用来建立 :math:`y` 的预测模型。求模型平面 :math:`\\hat{y}=b_0 + b_1x_1 + b_2x_2` "
+"时，要使残差最小。残差的平方和（即目标函数）有唯一的最小值。但是，原始 :math:`x` 数据的微小变化几乎不会改变目标函数，却会使解 :math:`\\mathbf{b}` "
+"出现很大的波动，因为平面会绕着相关轴旋转。下图直观地显示了这一点。"
+
+#: latent-variable-modelling/principal-components-regression.rst
+msgid ""
+"Three axes: x1, x2 and y. In the plane of x1 and x2 the points lie close to one straight line. A "
+"shaded plane, labelled y-hat, is fitted through the data, and a curved arrow shows that the plane "
+"can rotate about the dashed line the points follow."
+msgstr "三条坐标轴：x1、x2 和 y。在 x1 和 x2 的平面内，各点靠近一条直线。一个标注为 y-hat 的阴影平面拟合这些数据，一条弯曲的箭头表明该平面可以绕着这些点所沿的虚线旋转。"
+
+#: latent-variable-modelling/principal-components-regression.rst
+msgid ""
+"The plane will rotate around the axial, dashed line if we make small changes in the raw data. At "
+"each new rotation we will get very different values of :math:`b_1` and :math:`b_2`, even changing "
+"in sign(!), but the objective function's minimum value does not change very much. This phenomenon "
+"shows up in the least squares solution as wide confidence intervals for the coefficients, since "
+"strongly correlated columns make :math:`\\mathbf{X'X}` nearly singular, so the entries of "
+":math:`\\left(\\mathbf{X'X}\\right)^{-1}`, which set the width of the confidence intervals, are "
+"large. This has important consequences when you are trying to learn about your process from this "
+"model: you have to use caution. A model with low or uncorrelated variables is well-supported by "
+"the data, and cannot be arbitrarily rotated."
+msgstr ""
+"如果原始数据有微小的变化，平面就会绕着作为轴的虚线旋转。每次旋转之后，\\ :math:`b_1` 和 :math:`b_2` "
+"的值会有很大的不同，甚至符号都会改变（！），但目标函数的最小值变化不大。在最小二乘解中，这种现象表现为系数的置信区间很宽，因为强相关的列使 :math:`\\mathbf{X'X}` "
+"接近奇异，从而使决定置信区间宽度的 :math:`\\left(\\mathbf{X'X}\\right)^{-1}` "
+"的元素很大。当您试图通过这个模型了解过程时，这会带来重要的后果：必须谨慎。如果模型中的变量相关性低或不相关，模型就得到数据的充分支持，不能任意旋转。"
+
+#: latent-variable-modelling/principal-components-regression.rst
+msgid ""
+"The common \"solution\" to this problem of collinearity is to resort to variable selection. In the"
+" above example the modeller would select either :math:`x_1` or :math:`x_2`. In general, the "
+"modeller must select a subset of uncorrelated columns from the :math:`K` columns in |X| rather "
+"than using the full matrix. When :math:`K` is large, then this becomes a large computational "
+"burden. Further, it is not clear what the trade-offs are, and how many columns should be in the "
+"subset. When is a correlation too large to be problematic?"
+msgstr ""
+"对于这一共线性问题，常见的“解决办法”是借助变量选择。在上面的例子中，建模者会选择 :math:`x_1` 或 :math:`x_2`\\ 。一般来说，建模者必须从 |X| 的 :math:`K`"
+" 列中选出一个互不相关的列的子集，而不是使用完整的矩阵。当 :math:`K` 很大时，计算负担会很重。此外，其中有哪些权衡、子集中应当有多少列，都不清楚。相关性大到什么程度才会成为问题？"
+
+#: latent-variable-modelling/principal-components-regression.rst
+msgid ""
+"We face another problem with MLR: the assumption that the variables in |X| are measured without "
+"error, which we know to be untrue in many practical engineering situations. Error in |X| biases "
+"the coefficients; and with strongly correlated columns even small errors, in |X| or in |y|, move "
+"the plane a great deal. Furthermore, MLR cannot handle missing data. To summarize, the "
+"shortcomings of multiple linear regression are that:"
+msgstr ""
+"MLR 还有另一个问题：它假定 |X| 中的变量在测量时没有误差，而我们知道，在许多实际的工程情形中并非如此。\\ |X| 中的误差会使系数产生偏差；而当各列强相关时，即使 |X| 或 |y| "
+"中的误差很小，也会使平面有很大的移动。此外，MLR 不能处理缺失数据。总结起来，多元线性回归的缺点是："
+
+#: latent-variable-modelling/principal-components-regression.rst
+msgid "it cannot handle strongly correlated columns in |X|"
+msgstr "它不能处理 |X| 中强相关的列"
+
+#: latent-variable-modelling/principal-components-regression.rst
+msgid "it assumes |X| is noise-free, which it almost never is in practice"
+msgstr "它假定 |X| 没有噪声，而实际上几乎从来不是这样"
+
+#: latent-variable-modelling/principal-components-regression.rst
+msgid "cannot handle missing values in |X|"
+msgstr "它不能处理 |X| 中的缺失值"
+
+#: latent-variable-modelling/principal-components-regression.rst
+msgid ""
+"MLR requires that :math:`N > K`, which can be impractical in many circumstances, which leads to"
+msgstr "MLR 要求 :math:`N > K`\\ ，这在许多情况下可能不切实际，因而导致"
+
+#: latent-variable-modelling/principal-components-regression.rst
+msgid ""
+"variable selection to meet the :math:`N > K` requirement, and to gain independence between columns"
+" of |X|, but that selection process is non-obvious, and may lead to suboptimal predictions."
+msgstr "需要进行变量选择，以满足 :math:`N > K` 的要求，并使 |X| 的各列相互独立；但这种选择过程并非显而易见，并且可能导致次优的预测。"
+
+#: latent-variable-modelling/principal-components-regression.rst
+msgid ""
+"The main idea with principal component regression is to replace the :math:`K` columns in |X| with "
+"their uncorrelated :math:`A` score vectors from PCA."
+msgstr "主成分回归的主要思想，是用 PCA 得到的 :math:`A` 个互不相关的得分向量代替 |X| 中的 :math:`K` 列。"
+
+#: latent-variable-modelling/principal-components-regression.rst
+msgid ""
+"Two block diagrams. Multiple linear regression: the N by K matrix X leads, by MLR, to the N by 1 "
+"vector y. Principal component regression: X leads, by PCA, to the N by A score matrix T, which "
+"leads, by MLR, to y."
+msgstr ""
+"两幅框图。多元线性回归：N 行 K 列的矩阵 X 通过 MLR 得到 N 行 1 列的向量 y。主成分回归：X 通过 PCA 得到 N 行 A 列的得分矩阵 T，T 再通过 MLR 得到 y。"
+
+#: latent-variable-modelling/principal-components-regression.rst
+msgid ""
+"In other words, we replace the :math:`N \\times K` matrix of raw data with a smaller :math:`N "
+"\\times A` matrix of data that summarizes the original |X| matrix. Then we relate these :math:`A` "
+"scores to the |y| variable. Mathematically it is a two-step process:"
+msgstr ""
+"换句话说，我们用一个较小的 :math:`N \\times A` 数据矩阵代替 :math:`N \\times K` 的原始数据矩阵，前者是对原来的 |X| 矩阵的概括。然后把这 "
+":math:`A` 个得分与 |y| 变量联系起来。在数学上，这是一个两步过程："
+
+#: latent-variable-modelling/principal-components-regression.rst
+msgid ""
+"Here |y| is mean-centered, as the columns of |X| are, so the model has no intercept, and the mean "
+"of |y| is added back to a prediction. Because :math:`\\mathbf{T'T}` is diagonal, each coefficient "
+"is its own one-variable regression, :math:`b_a = \\mathbf{t}'_a\\mathbf{y} / "
+"\\left(\\mathbf{t}'_a\\mathbf{t}_a\\right)`, and in terms of the preprocessed :math:`x`-variables "
+"the model is :math:`\\widehat{\\mathbf{y}} = \\mathbf{XPb}`, with the :math:`K` coefficients "
+":math:`\\mathbf{Pb}`."
+msgstr ""
+"这里的 |y| 与 |X| 的各列一样经过了均值中心化，因此模型没有截距，预测时要把 |y| 的均值加回去。由于 :math:`\\mathbf{T'T}` "
+"是对角矩阵，每个系数都来自各自的单变量回归，即 :math:`b_a = \\mathbf{t}'_a\\mathbf{y} / "
+"\\left(\\mathbf{t}'_a\\mathbf{t}_a\\right)`\\ ；用经过预处理的 :math:`x` 变量表示时，模型为 "
+":math:`\\widehat{\\mathbf{y}} = \\mathbf{XPb}`\\ ，其 :math:`K` 个系数为 :math:`\\mathbf{Pb}`\\ 。"
+
+#: latent-variable-modelling/principal-components-regression.rst
+msgid "This has a number of advantages:"
+msgstr "这样做有许多优点："
+
+#: latent-variable-modelling/principal-components-regression.rst
+msgid ""
+"The columns in |T|, the scores from PCA, are orthogonal to each other, obtaining independence for "
+"the least-squares step."
+msgstr "|T| 的各列，即 PCA 的得分，是相互正交的，因此最小二乘这一步中的各列相互独立。"
+
+#: latent-variable-modelling/principal-components-regression.rst
+msgid "These |T| scores can be calculated even if there are missing data in |X|."
+msgstr "即使 |X| 中有缺失数据，也可以计算这些 |T| 得分。"
+
+#: latent-variable-modelling/principal-components-regression.rst
+msgid ""
+"We have relaxed the assumption that |X| is free of error, since :math:`\\mathbf{X} = \\mathbf{TP' "
+"+ E}`: the regression uses only |T|, and the noise is left in :math:`\\mathbf{E}`. We have "
+"replaced it with the assumption that there is no error in |T|, a more realistic assumption, since "
+"PCA separates the noise from the systematic variation in |X|. The :math:`\\mathbf{T}\\text{'s}` "
+"are expected to have much less noise than the  :math:`\\mathbf{X}\\text{'s}`."
+msgstr ""
+"由于 :math:`\\mathbf{X} = \\mathbf{TP' + E}`\\ ，我们放宽了 |X| 没有误差的假定：回归只使用 |T|\\ ，噪声留在 "
+":math:`\\mathbf{E}` 中。取而代之的假定是 |T| 中没有误差，这是一个更符合实际的假定，因为 PCA 把噪声与 |X| 中的系统性变异分离开来。预计 "
+":math:`\\mathbf{T}\\text{'s}` 的噪声比 :math:`\\mathbf{X}\\text{'s}` 小得多。"
+
+#: latent-variable-modelling/principal-components-regression.rst
+msgid ""
+"The relationship of each score column in |T| to vector |y| can be interpreted independently of "
+"each other."
+msgstr "|T| 中每个得分列与向量 |y| 的关系，可以彼此独立地解释。"
+
+#: latent-variable-modelling/principal-components-regression.rst
+msgid ""
+"Using MLR requires that :math:`N > K`, but with PCR this changes to :math:`N > A`; an assumption "
+"that is more easily met for short and wide |X| matrices with many correlated columns."
+msgstr ""
+"使用 MLR 时要求 :math:`N > K`\\ ，而使用 PCR 时，这一要求变为 :math:`N > A`\\ ；对于列数多于行数并且有许多相关列的 |X| 矩阵，后一个假定更容易满足。"
+
+#: latent-variable-modelling/principal-components-regression.rst
+msgid ""
+"There is much less need to resort to selecting variables from |X|; the general approach is to use "
+"the entire |X| matrix to fit the PCA model. We actually use the correlated columns in |X| to "
+"stabilize the PCA solution, much in the same way that extra data improves the estimate of a mean "
+"(recall the central limit theorem)."
+msgstr ""
+"需要从 |X| 中选择变量的情形少得多；一般的做法是用整个 |X| 矩阵拟合 PCA 模型。实际上，我们利用 |X| 中的相关列来使 PCA "
+"的解更加稳定，这与增加数据能改进均值的估计是同样的道理（回想一下中心极限定理）。"
+
+#: latent-variable-modelling/principal-components-regression.rst
+msgid ""
+"But by far one of the greatest advantages of PCR though is the free consistency check that one "
+"gets on the raw data, split into a distance within the model plane (|T2|) and a distance off it "
+"(SPE). Always check the SPE and Hotelling's |T2| value for a new observation during the first "
+"step. If the new observation is close to the model plane (its SPE is small), and |T2| is within "
+"the range of the previous |T2| values, then the prediction from the second step should be "
+"reasonable."
+msgstr ""
+"不过，PCR 最大的优点之一，是可以免费得到对原始数据的一致性检查，它分为模型平面内的距离（\\ |T2|\\ ）和到模型平面的距离（SPE）。在第一步中，务必检查新观测的 SPE 和 "
+"Hotelling |T2| 值。如果新观测靠近模型平面（它的 SPE 很小），并且 |T2| 在以前的 |T2| 值的范围之内，那么第二步得到的预测应当是合理的。"
+
+#: latent-variable-modelling/principal-components-regression.rst
+msgid ""
+"Illustrated as follows we see the misleading strategy that is regularly seen with MLR. The "
+"modeller has built a least squares model relating :math:`x_1` and :math:`x_2` to :math:`y`, over "
+"the given ranges of :math:`x`. The closed circles represent the actual data, while the open "
+"circles are the projections of the :math:`x_1` and :math:`x_2` values on the :math:`x_1 - x_2` "
+"plane. The predictive model works adequately."
+msgstr ""
+"下图显示了使用 MLR 时经常见到的一种容易产生误导的做法。建模者在给定的 :math:`x` 范围内建立了一个最小二乘模型，把 :math:`x_1` 和 :math:`x_2` 与 "
+":math:`y` 联系起来。实心圆代表实际数据，空心圆是 :math:`x_1` 和 :math:`x_2` 的值在 :math:`x_1 - x_2` "
+"平面上的投影。这个预测模型的效果可以满足需要。"
+
+#: latent-variable-modelling/principal-components-regression.rst
+msgid ""
+"Three axes: x1 from -5 to +6, x2 from -2 to +3, and y. The filled circles, the data, lie along a "
+"dashed line on a shaded model plane; the open circles, their projections on the plane of x1 and "
+"x2, also lie close to one line. A star labelled New point is inside both ranges but away from that"
+" line."
+msgstr ""
+"三条坐标轴：x1 从 -5 到 +6，x2 从 -2 到 +3，以及 y。实心圆是数据，沿阴影模型平面上的一条虚线分布；空心圆是它们在 x1 和 x2 "
+"平面上的投影，也靠近一条直线。一个标注为“New point”（新点）的星号位于两个范围之内，但远离那条直线。"
+
+#: latent-variable-modelling/principal-components-regression.rst
+msgid ""
+"But the misleading strategy often used by engineers is to say that the model is valid as long as "
+":math:`-5 \\leq x_1 \\leq +6` and :math:`-2 \\leq x_2 \\leq +3`. If the engineer wants to use the "
+"model at the point marked with a star, the results will be uncertain, even though that point obeys"
+" the given constraints. The problem is that the engineer has not taken the correlation between the"
+" variables into account. With PCR we would immediately detect this: the starred point would have a"
+" large SPE value from the PCA step, here a one-component model, indicating it is not consistent "
+"with the model."
+msgstr ""
+"但是，工程师常用的一种容易产生误导的做法，是认为只要 :math:`-5 \\leq x_1 \\leq +6` 且 :math:`-2 \\leq x_2 \\leq +3`\\ "
+"，模型就有效。如果工程师想在星号标出的点上使用该模型，结果将是不确定的，尽管该点满足给定的约束。问题在于，工程师没有考虑变量之间的相关性。使用 PCR 时，我们会立即发现这一点：在 PCA "
+"这一步（这里是一个成分的模型）中，星号标出的点会有很大的 SPE 值，表明它与模型不一致。"
+
+#: latent-variable-modelling/principal-components-regression.rst
+msgid "Here then is the procedure for **building** a principal component regression model."
+msgstr "下面是\\ **建立**\\ 主成分回归模型的步骤。"
+
+#: latent-variable-modelling/principal-components-regression.rst
+msgid "Collect the |X| and |y| data required for the model."
+msgstr "收集模型所需的 |X| 和 |y| 数据。"
+
+#: latent-variable-modelling/principal-components-regression.rst
+msgid ""
+"Build a PCA model on the data in |X|, fitting :math:`A` components. We usually set :math:`A` by "
+"cross-validation of the PCA model, but often components beyond this will be useful: a later "
+"component with little variance in |X| can still be the one that is correlated with |y|, so compare"
+" the cross-validated prediction error of |y| for a few values of :math:`A`. Iterate back to this "
+"point after the initial model to assess if :math:`A` should be changed."
+msgstr ""
+"对 |X| 中的数据建立 PCA 模型，拟合 :math:`A` 个成分。我们通常通过 PCA 模型的交叉验证来确定 :math:`A`\\ ，但在此之外的成分往往也有用：一个靠后的成分，虽然在 "
+"|X| 中的方差很小，仍然可能正是与 |y| 相关的那个成分，因此要对几个不同的 :math:`A` 值，比较 |y| 的交叉验证预测误差。建立初始模型之后，再回到这一步，评估是否应当改变 "
+":math:`A`\\ 。"
+
+#: latent-variable-modelling/principal-components-regression.rst
+msgid ""
+"Examine the SPE and |T2| plots from the PCA model to ensure the model is not biased by unusual "
+"outliers."
+msgstr "检查 PCA 模型的 SPE 图和 |T2| 图，确保模型没有因不寻常的异常值而产生偏差。"
+
+#: latent-variable-modelling/principal-components-regression.rst
+msgid ""
+"Use the columns in |T| from PCA as your data source for the usual multiple linear regression model"
+" (i.e. they are now the |X|-variables in an MLR model)."
+msgstr "以 PCA 得到的 |T| 的各列作为数据源，建立通常的多元线性回归模型（即它们现在是 MLR 模型中的 |X| 变量）。"
+
+#: latent-variable-modelling/principal-components-regression.rst
+msgid ""
+"Solve for the MLR model parameters, :math:`\\mathbf{b} = "
+"\\left(\\mathbf{T'T}\\right)^{-1}\\mathbf{T'y}`, an :math:`A \\times 1` vector, with each "
+"coefficient entry in :math:`\\mathbf{b}` corresponding to each score."
+msgstr ""
+"求解 MLR 模型的参数 :math:`\\mathbf{b} = \\left(\\mathbf{T'T}\\right)^{-1}\\mathbf{T'y}`\\ ，它是一个 :math:`A"
+" \\times 1` 向量，\\ :math:`\\mathbf{b}` 中的每个系数对应一个得分。"
+
+#: latent-variable-modelling/principal-components-regression.rst
+msgid "**Using** the principal component regression model for a new observation:"
+msgstr "对新观测\\ **使用**\\ 主成分回归模型："
+
+#: latent-variable-modelling/principal-components-regression.rst
+msgid ""
+"Obtain your vector of new data, :math:`\\mathbf{x}'_\\text{new, raw}`, a :math:`1 \\times K` "
+"vector."
+msgstr "取得新数据的向量 :math:`\\mathbf{x}'_\\text{new, raw}`\\ ，它是一个 :math:`1 \\times K` 向量。"
+
+#: latent-variable-modelling/principal-components-regression.rst
+msgid ""
+"Preprocess this vector in the same way that was done when building the PCA model (usually just "
+"mean centering and scaling) to obtain :math:`\\mathbf{x}'_\\text{new}`"
+msgstr "按照建立 PCA 模型时的同样方式对该向量进行预处理（通常只是均值中心化和缩放），得到 :math:`\\mathbf{x}'_\\text{new}`"
+
+#: latent-variable-modelling/principal-components-regression.rst
+msgid ""
+"Calculate the scores for this new observation: :math:`\\mathbf{t}'_\\text{new} = "
+"\\mathbf{x}'_{\\text{new}} \\mathbf{P}`."
+msgstr "计算这个新观测的得分：\\ :math:`\\mathbf{t}'_\\text{new} = \\mathbf{x}'_{\\text{new}} \\mathbf{P}`\\ 。"
+
+#: latent-variable-modelling/principal-components-regression.rst
+msgid ""
+"Find the predicted value of this observation: :math:`\\widehat{\\mathbf{x}}'_\\text{new} = "
+"\\mathbf{t}'_\\text{new} \\mathbf{P}'`."
+msgstr "求出该观测的预测值：\\ :math:`\\widehat{\\mathbf{x}}'_\\text{new} = \\mathbf{t}'_\\text{new} \\mathbf{P}'`\\ 。"
+
+#: latent-variable-modelling/principal-components-regression.rst
+msgid ""
+"Calculate the residual vector: :math:`\\mathbf{e}'_\\text{new} = \\mathbf{x}'_{\\text{new}} - "
+"\\widehat{\\mathbf{x}}'_\\text{new}`."
+msgstr ""
+"计算残差向量：\\ :math:`\\mathbf{e}'_\\text{new} = \\mathbf{x}'_{\\text{new}} - "
+"\\widehat{\\mathbf{x}}'_\\text{new}`\\ 。"
+
+#: latent-variable-modelling/principal-components-regression.rst
+msgid ""
+"Then compute the residual distance from the model plane: :math:`\\text{SPE}_\\text{new} = "
+"\\sqrt{\\mathbf{e}'_\\text{new} \\mathbf{e}_\\text{new}}`"
+msgstr ""
+"然后计算到模型平面的残差距离：\\ :math:`\\text{SPE}_\\text{new} = \\sqrt{\\mathbf{e}'_\\text{new} "
+"\\mathbf{e}_\\text{new}}`"
+
+#: latent-variable-modelling/principal-components-regression.rst
+msgid ""
+"And the Hotelling's |T2| value for the new observation: :math:`T^2_\\text{new} = \\displaystyle "
+"\\sum_{a=1}^{a=A}{\\left(\\dfrac{t_{\\text{new},a}}{s_a}\\right)^2}`."
+msgstr ""
+"以及新观测的 Hotelling |T2| 值：\\ :math:`T^2_\\text{new} = \\displaystyle "
+"\\sum_{a=1}^{a=A}{\\left(\\dfrac{t_{\\text{new},a}}{s_a}\\right)^2}`\\ 。"
+
+#: latent-variable-modelling/principal-components-regression.rst
+msgid ""
+"Before calculating the prediction from the PCR model, first check if the "
+":math:`\\text{SPE}_\\text{new}` and :math:`T^2_\\text{new}` values are below their 95% or 99% "
+"limits. If the new observation is below these limits, then go on to calculate the prediction: "
+":math:`\\widehat{y}_\\text{new} = \\mathbf{t}'_\\text{new}\\mathbf{b}`, where :math:`\\mathbf{b}` "
+"was calculated in step 5 of the model-building procedure; then add the mean of :math:`\\mathbf{y}`"
+" (and undo any scaling of :math:`\\mathbf{y}`)."
+msgstr ""
+"在用 PCR 模型计算预测值之前，首先检查 :math:`\\text{SPE}_\\text{new}` 和 :math:`T^2_\\text{new}` 的值是否低于各自的 95% 或 "
+"99% 限值。如果新观测低于这些限值，再计算预测值：\\ :math:`\\widehat{y}_\\text{new} = "
+"\\mathbf{t}'_\\text{new}\\mathbf{b}`\\ ，其中 :math:`\\mathbf{b}` 是在建模步骤的第 5 步中计算的；然后加上 "
+":math:`\\mathbf{y}` 的均值（并还原对 :math:`\\mathbf{y}` 所作的任何缩放）。"
+
+#: latent-variable-modelling/principal-components-regression.rst
+msgid ""
+"If either of the :math:`\\text{SPE}` or :math:`T^2` limits were exceeded, then one should "
+"investigate the contributions to SPE, |T2| or the individual scores to see why the new observation"
+" is unusual."
+msgstr "如果超出了 :math:`\\text{SPE}` 或 :math:`T^2` 的限值，就应当研究各变量对 SPE、\\ |T2| 或各个得分的贡献，以了解这个新观测为什么不寻常。"
+
+#: latent-variable-modelling/principal-components-regression.rst
+msgid ""
+"Predictions of :math:`\\widehat{y}_\\text{new}` when a point is above either limit, especially the"
+" SPE limit, are not to be trusted."
+msgstr "如果一个点高于其中任何一个限值，特别是 SPE 限值，那么 :math:`\\widehat{y}_\\text{new}` 的预测是不可信的。"
+
+#: latent-variable-modelling/principal-components-regression.rst
+msgid ""
+"Multiple linear regression, though relatively simpler to implement, offers the leverage of the new"
+" observation (its distance from the center of the model, taking the correlation among the "
+":math:`x`-variables into account), and the width of its prediction interval, as a check on the new"
+" :math:`x`-values. The leverage cannot be calculated when :math:`\\mathbf{X'X}` is singular or "
+"when :math:`x`-values are missing, and it does not separate the distance within the model plane "
+"(|T2|) from the distance off it (SPE)."
+msgstr ""
+"多元线性回归虽然实施起来相对简单，但可以用新观测的杠杆值（它到模型中心的距离，并且考虑了各 :math:`x` 变量之间的相关性）及其预测区间的宽度，来检查新的 :math:`x` 值。当 "
+":math:`\\mathbf{X'X}` 奇异或 :math:`x` 值有缺失时，无法计算杠杆值；而且杠杆值不能把模型平面内的距离（\\ |T2|\\ ）与到模型平面的距离（SPE）区分开。"
+
+#: latent-variable-modelling/principal-components-regression.rst
+msgid ""
+"One of the main applications in engineering for PCR is in the use of software sensors, also called"
+" :ref:`inferential sensors <LVM_inferential_sensors>`. The method of PLS has some distinct "
+"advantages over PCR, so we prefer to use that method instead, as described next."
+msgstr ""
+"PCR 在工程中的主要应用之一是软测量（\\ *software sensor*\\ ），也称为\\ :ref:`推断传感器 <LVM_inferential_sensors>`\\ 。PLS "
+"方法与 PCR 相比有一些明显的优点，因此我们更愿意使用 PLS，下面就介绍这种方法。"

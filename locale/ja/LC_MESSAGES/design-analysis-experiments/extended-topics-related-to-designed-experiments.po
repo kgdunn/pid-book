@@ -1,0 +1,190 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: design-analysis-experiments/extended-topics-related-to-designed-experiments.rst
+msgid "Extended topics related to designed experiments"
+msgstr "計画された実験に関する発展的な話題"
+
+#: design-analysis-experiments/extended-topics-related-to-designed-experiments.rst
+msgid ""
+"This section is just an overview  of some interesting topics, together with references to guide "
+"you to more information."
+msgstr "この節では、興味深い話題をいくつか簡単に紹介し、さらに詳しく知るための参考文献を示します。"
+
+#: design-analysis-experiments/extended-topics-related-to-designed-experiments.rst
+msgid "Experiments with mistakes, missing values, or belatedly discovered constraints"
+msgstr "誤りや欠測値がある実験、後から制約が見つかった実験"
+
+#: design-analysis-experiments/extended-topics-related-to-designed-experiments.rst
+msgid ""
+"Many real experiments do not go smoothly. Once the experimenter has established their :math:`-1` "
+"and :math:`+1` levels for each variable, they back that out to real units. For example, if "
+"temperature was scaled as :math:`T = \\dfrac{T_\\text{actual} - 450\\text{K}}{\\text{25K}}`, then "
+":math:`T = -1` corresponds to 425K and :math:`T= +1` corresponds to 475K."
+msgstr ""
+"実際の実験は、順調に進まないことも多いものです。実験者は、各変数の :math:`-1` と :math:`+1` の水準を決めると、それを実単位に換算します。たとえば、温度を :math:`T "
+"= \\dfrac{T_\\text{actual} - 450\\text{K}}{\\text{25K}}` のようにスケーリングした場合、\\ :math:`T = -1` は 425 K "
+"に、\\ :math:`T= +1` は 475 K に対応します。"
+
+#: design-analysis-experiments/extended-topics-related-to-designed-experiments.rst
+msgid ""
+"But if the operator mistakenly sets the temperature to :math:`T_\\text{actual} = 465K`, then it "
+"doesn't quite reach the +1 level required. This is not a wasted experiment. Simply code this as "
+":math:`T = \\dfrac{465 - 450}{25} = 0.6`, and enter that value in the least squares model for "
+"matrix :math:`\\mathbf{X}`. Then proceed to calculate the model parameters using the standard "
+"least squares equations. Note that the columns in the X-matrix will not be orthogonal anymore, so "
+":math:`\\mathbf{X}^T\\mathbf{X}` will not be a diagonal matrix, but it will be almost diagonal."
+msgstr ""
+"しかし、操作者が誤って温度を :math:`T_\\text{actual} = 465K` に設定すると、必要な +1 の水準には少し届きません。それでも、この実験は無駄にはなりません。これを "
+":math:`T = \\dfrac{465 - 450}{25} = 0.6` とコード化し、最小二乗モデルの行列 :math:`\\mathbf{X}` "
+"にその値を入れればよいのです。その後は、通常の最小二乗の式でモデルのパラメータを計算します。この場合、X 行列の列はもはや直交しないため、\\ "
+":math:`\\mathbf{X}^T\\mathbf{X}` は対角行列になりませんが、ほぼ対角行列になります。"
+
+#: design-analysis-experiments/extended-topics-related-to-designed-experiments.rst
+msgid ""
+"Similarly, it might be discovered that temperature cannot be set to 475K when the other factor, "
+"for example concentration, is also at its high level. This might be due to physical or safety "
+"constraints. On the other hand, :math:`T=475K` can be used when concentration is at its low level."
+" This case is the same as described above: set the temperature to the closest possible value for "
+"that experiment, and then analyze the data using a least squares model. The case when the "
+"constraint is known ahead of time is :ref:`dealt with later on <DOE-handling-constraints>`, but in"
+" this case, the constraint was discovered just as the run was to be performed."
+msgstr ""
+"同様に、もう一方の因子（たとえば濃度）も高水準にあるときは、温度を 475 K "
+"に設定できないと分かることがあります。これは物理的な制約や安全上の制約によるものかもしれません。一方、濃度が低水準のときは :math:`T=475K` "
+"を使えます。この場合も、上で述べた場合と同じです。その実験では、温度をできるだけ近い値に設定し、最小二乗モデルでデータを解析します。制約が前もって分かっている場合については\\ "
+":ref:`後で扱います <DOE-handling-constraints>`\\ が、ここで考えているのは、実験を行おうとしたまさにそのときに制約が見つかった場合です。"
+
+#: design-analysis-experiments/extended-topics-related-to-designed-experiments.rst
+msgid ""
+"Also see the section on :ref:`optimal designs <DOE-optimal-designs>` for how one can add one or "
+"more additional experiments to fix an existing bad set of experiments."
+msgstr ""
+"既存の一連の実験に問題があるとき、それを補うために一つ以上の実験を追加する方法については、\\ :ref:`最適計画 <DOE-optimal-designs>`\\ の節も参照してください。"
+
+#: design-analysis-experiments/extended-topics-related-to-designed-experiments.rst
+msgid ""
+"The other case that happens occasionally is that samples are lost, or the final response value is "
+"missing for some reason. Not everything is lost: recall the main effects for a full :math:`2^k` "
+"factorial are estimated :math:`2^{k-1}` times, once at :ref:`each combination of the other factors"
+" <DOE-COST-vs-factorial-efficiency>`."
+msgstr ""
+"ときどき起こるもう一つの場合は、試料が失われたり、何らかの理由で最終的な応答の値が欠けたりすることです。それでも、すべてが失われるわけではありません。完全な :math:`2^k` "
+"要因計画の主効果は、\\ :ref:`ほかの因子の組み合わせ <DOE-COST-vs-factorial-efficiency>`\\ ごとに一回ずつ、合計 :math:`2^{k-1}` "
+"回推定されることを思い出してください。"
+
+#: design-analysis-experiments/extended-topics-related-to-designed-experiments.rst
+msgid ""
+"If one or more experiments have missing :math:`y` values, you can still estimate these main "
+"effects, and sometimes the interaction parameters by hand. A main effect calculated by hand from "
+"the remaining pairs of runs is a main effect only if the interactions that involve that factor can"
+" be assumed negligible; otherwise each remaining difference is the effect of the factor at one "
+"particular setting of the other factors. Furthermore, if the least squares model was saturated, it"
+" becomes an underdetermined system: more unknowns than equations. You could choose to drop out "
+"higher-order interaction terms to reduce the equations to a square system: as many unknowns as "
+"equations. Then proceed to analyze the results from the least squares model as usual. There are "
+"actually slightly more sophisticated ways of dealing with this problem, as described by "
+":index:`Norman Draper <single: Draper, Norman>` in \"`Missing Values in Response Surface Designs "
+"<https://www.jstor.org/stable/1266729>`_\", *Technometrics*, **3**, 389-398, 1961."
+msgstr ""
+"一つ以上の実験で :math:`y` "
+"の値が欠けていても、これらの主効果は手計算で推定でき、交互作用のパラメータも推定できることがあります。残った実験の対から手計算した主効果が本当に主効果であるのは、その因子を含む交互作用を無視できると仮定できる場合だけです。そうでない場合、残ったそれぞれの差は、ほかの因子がある特定の設定にあるときの、その因子の効果です。また、最小二乗モデルが飽和していた場合は、未知数の数が式の数より多い劣決定系になります。高次の交互作用項を取り除いて、未知数と式の数が等しい正方の連立方程式にすることもできます。その後は、いつもどおり最小二乗モデルの結果を解析します。実際には、この問題を扱うもう少し高度な方法もあります。\\"
+" :index:`Norman Draper <single: Draper, Norman>` の論文 \"`Missing Values in Response Surface Designs"
+" <https://www.jstor.org/stable/1266729>`__\", *Technometrics*, **3**, 389-398, 1961 を参照してください。"
+
+#: design-analysis-experiments/extended-topics-related-to-designed-experiments.rst
+msgid ""
+"The above discussion illustrates clearly our preference for using the least squares model: whether"
+" the experimental design was executed accurately or not: the least squares model still works, as "
+"long as the runs available can support the terms in the model, whereas the :ref:`short cut tools "
+"<DOE-two-level-factorials>` developed for perfectly executed experiments will fail."
+msgstr ""
+"以上の議論から、最小二乗モデルの使用をお勧めする理由がはっきり分かります。実験計画が正確に実施されたかどうかにかかわらず、実施できた実験がモデルの各項を推定するのに十分である限り、最小二乗モデルは使えます。これに対して、完璧に実施された実験のために作られた\\"
+" :ref:`簡便な手法 <DOE-two-level-factorials>`\\ は使えなくなります。"
+
+#: design-analysis-experiments/extended-topics-related-to-designed-experiments.rst
+msgid "Handling of constraints"
+msgstr "制約の扱い"
+
+#: design-analysis-experiments/extended-topics-related-to-designed-experiments.rst
+msgid ""
+"Most engineering systems have limits of performance, either by design or from a safety standpoint."
+" It is also common that optimum production levels are found close to these constraints. The "
+"factorials we use in our experiments must, by necessity, span a wide range of operation so that we"
+" see systematic change in our response variables, and not merely measure noise. These large ranges"
+" that we choose for the factors often run up against constraints."
+msgstr ""
+"ほとんどの工学システムには、設計上または安全上の理由で、性能に限界があります。また、最適な生産水準がこうした制約の近くにあることもよくあります。実験で使う要因計画は、単にノイズを測定するのではなく、応答変数の系統的な変化を捉えられるように、必然的に広い操作範囲にわたらなければなりません。このように因子の範囲を大きくとると、制約に突き当たることがよくあります。"
+
+#: design-analysis-experiments/extended-topics-related-to-designed-experiments.rst
+msgid ""
+"A simple reactor example for 2 factors is shown: at high temperatures and high substrate "
+"concentrations we risk activating a different, undesirable side-reaction. The shaded region "
+"represents the constraint where we may not operate. We could for example replace the "
+":math:`(T_{+}, C_{+})` experiment with two others, and then analyze these 5 runs using least "
+"squares."
+msgstr ""
+"図は、2 因子の簡単な反応器の例です。温度と基質濃度がともに高いと、別の望ましくない副反応が起こるおそれがあります。網掛けの領域は、操作してはならない制約を表します。たとえば、\\ "
+":math:`(T_{+}, C_{+})` の実験を別の二つの実験に置き換え、これら 5 回の実験を最小二乗法で解析することができます。"
+
+#: design-analysis-experiments/extended-topics-related-to-designed-experiments.rst
+msgid ""
+"A square with temperature on the horizontal axis, from 425 K to 475 K, and concentration on the "
+"vertical axis, from low to high. A shaded triangle labelled Constraint covers the corner at high "
+"temperature and high concentration, and the run at that corner is crossed out. Five runs are "
+"marked: the other three corners, a point about half way along the top edge and a point about two "
+"thirds of the way up the right edge."
+msgstr ""
+"横軸に温度（425 K から 475 "
+"K）、縦軸に濃度（低から高）をとった正方形。Constraint（制約）と書かれた網掛けの三角形が、高温で高濃度の角を覆い、その角の実験には取り消しの印がついている。五つの実験が示されている。残りの三つの角、上辺のほぼ中央の点、右辺を下から約三分の二上がった点である。"
+
+#: design-analysis-experiments/extended-topics-related-to-designed-experiments.rst
+msgid ""
+"Unfortunately, the columns of :math:`\\mathbf{X}` for these 5 runs are no longer orthogonal, so "
+"the coefficient estimates are correlated. We have lost orthogonality. We have also reduced the "
+"space (or volume when we have 3 or more factors) spanned by the factorial design."
+msgstr ""
+"残念ながら、これら 5 回の実験では :math:`\\mathbf{X}` の列がもはや直交しないため、係数の推定値には相関があります。直交性が失われたのです。また、要因計画が覆う空間（因子が "
+"3 個以上のときは体積）も小さくなっています。"
+
+#: design-analysis-experiments/extended-topics-related-to-designed-experiments.rst
+msgid ""
+"It is easy to find experiments that obey the constraints for 2-factor cases: run them on the "
+"corner points. But for 3 or more factors the constraints form planes that cut through a cube. We "
+"then use :ref:`optimal designs <DOE-optimal-designs>` to determine where to place our experiments."
+" A D-optimal design works well for constraint-handling because it places the experiments, within "
+"the constraints, so that the model's coefficients are estimated as precisely as possible, jointly."
+" It does this by maximizing the determinant of :math:`\\mathbf{X}^T\\mathbf{X}`, which is why it "
+"is called D-optimal."
+msgstr ""
+"2 因子の場合は、制約を満たす実験を見つけるのは簡単です。頂点で実験を行えばよいのです。しかし、因子が 3 個以上になると、制約は立方体を切る平面になります。そこで、\\ :ref:`最適計画 "
+"<DOE-optimal-designs>`\\ を使って、どこで実験を行うかを決めます。D "
+"最適計画は制約の扱いに適しています。制約の範囲内で、モデルの係数全体を同時にできるだけ精度よく推定できるように、実験を配置するからです。そのために "
+":math:`\\mathbf{X}^T\\mathbf{X}` の行列式（determinant）を最大にするので、D 最適と呼ばれます。"
+
+#: design-analysis-experiments/extended-topics-related-to-designed-experiments.rst
+msgid ""
+"These designs are generated by a computer, using iterative algorithms. See the D-optimal reference"
+" in the :ref:`section on optimal designs <DOE-optimal-designs>` for more information."
+msgstr ""
+"これらの計画は、コンピュータが反復アルゴリズムを使って生成します。詳しくは、\\ :ref:`最適計画の節 <DOE-optimal-designs>`\\ にある D "
+"最適の参考文献を参照してください。"
+
+#: design-analysis-experiments/extended-topics-related-to-designed-experiments.rst
+msgid "Mixture designs"
+msgstr "配合計画"
+
+#: design-analysis-experiments/extended-topics-related-to-designed-experiments.rst
+msgid ""
+"Recipe experiments, where the factors are ingredient proportions that must sum to a constant, need"
+" their own designs and models. This topic has its own section: see :ref:`mixture experiments <DOE-"
+"mixture-experiments>`."
+msgstr ""
+"因子が原料の割合で、その合計が一定でなければならないレシピの実験には、専用の計画とモデルが必要です。この話題には独立した節があります。\\ :ref:`配合実験 <DOE-mixture-"
+"experiments>`\\ を参照してください。"

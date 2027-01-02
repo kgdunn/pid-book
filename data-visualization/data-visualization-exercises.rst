@@ -277,7 +277,7 @@ Exercises
 		each step find?
 	#.	What type of plot is shown here?
 	#.	Describe the two phenomena displayed.
-	#.	Which plot type asks you to draw a cause and effect relationship between two variables?
+	#.	Which plot type shows the relationship between the two variables directly?
 	#.	Use rough values from the given plot to construct an approximate example of the plot you proposed in part 4.
 	#.	What advantage is there to the plot given here, over the type in your answer to part 4?
 

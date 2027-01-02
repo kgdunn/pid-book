@@ -1,0 +1,90 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: latent-variable-modelling/principal-component-analysis/visualizing-multivariate-data.rst
+msgid "Visualizing multivariate data"
+msgstr "다변량 데이터의 시각화"
+
+#: latent-variable-modelling/principal-component-analysis/visualizing-multivariate-data.rst
+msgid ""
+"The data, collected in a matrix |X|, contains rows that represent an *object* of some sort. We "
+"usually call each row an *observation*. The observations in |X| could be a collection of "
+"measurements from a chemical process at a particular point in time, various properties of a final "
+"product, or properties from a sample of raw material. The columns in |X| are the values recorded "
+"for each observation. We call these the *variables*."
+msgstr ""
+"행렬 |X|\\ 에 모은 데이터에는 어떤 **개체**\\ (*object*)를 나타내는 행들이 있습니다. 보통 각 행을 **관측값**\\ (*observation*)이라고 "
+"부릅니다. |X|\\ 의 관측값은 특정 시점에 화학 공정에서 얻은 측정값들일 수도 있고, 최종 제품의 여러 특성이나 원료 표본의 특성일 수도 있습니다. |X|\\ 의 열은 각 "
+"관측값에 대해 기록한 값입니다. 이를 **변수**\\ (*variable*)라고 부릅니다."
+
+#: latent-variable-modelling/principal-component-analysis/visualizing-multivariate-data.rst
+msgid ""
+"Which variables should you use, and how many observations do you require? We address this issue "
+"later. For now though we consider that you have your data organized in this manner:"
+msgstr "어떤 변수를 사용해야 하고, 관측값은 몇 개나 필요합니까? 이 문제는 나중에 다룹니다. 지금은 데이터가 다음과 같이 정리되어 있다고 생각합시다."
+
+#: latent-variable-modelling/principal-component-analysis/visualizing-multivariate-data.rst
+msgid "A rectangle labelled X, with N marked on its rows and K on its columns."
+msgstr "X라고 표시된 직사각형. 행 쪽에는 N, 열 쪽에는 K가 표시되어 있습니다."
+
+#: latent-variable-modelling/principal-component-analysis/visualizing-multivariate-data.rst
+msgid ""
+"Consider the case of 2 variables, :math:`K=2` (left) and :math:`K=3` variables (right) for the "
+"room thermometers example :ref:`from earlier <LVM_room_temperature_example>`:"
+msgstr ""
+":ref:`앞에서 나온 <LVM_room_temperature_example>` 실내 온도계의 예에서 변수가 2개인 경우 :math:`K=2`\\ (왼쪽)와 변수가 "
+":math:`K=3`\\ 개인 경우(오른쪽)를 생각해 봅시다."
+
+#: latent-variable-modelling/principal-component-analysis/visualizing-multivariate-data.rst
+msgid "Two thermometers plotted against each other, and three of them as a data swarm"
+msgstr "서로에 대해 그린 두 온도계의 값과, 데이터의 점 무리로 나타낸 세 온도계의 값"
+
+#: latent-variable-modelling/principal-component-analysis/visualizing-multivariate-data.rst
+msgid ""
+"Each point in the plot represents one *object*, also called an *observation*. There are about 150 "
+"observations in each plot here. We sometimes call these plots *data swarms*, but they are really "
+"just ordinary scatterplots that we saw in the :ref:`visualization section <SECTION-data-"
+"visualization>`. Notice how the variables are correlated with each other, there is a definite "
+"trend. If we want to explain this trend, we could draw a line through the cloud swarm that *best "
+"explains* the data. This is not the least squares line of the :ref:`regression section <SECTION-"
+"least-squares-modelling>`: there the distance from a point to the line is measured along :math:`y`"
+" only, while here it is measured perpendicular to the line, so no variable is singled out as the "
+"one to be predicted.  This line now represents our best summary and estimate of what the data "
+"points are describing. If we wanted to describe that relationship to our colleagues we could just "
+"give them the equation of the best-fit line."
+msgstr ""
+"그림의 각 점은 하나의 **개체**, 즉 **관측값**\\ 을 나타냅니다. 각 그림에는 약 150개의 관측값이 있습니다. 이런 그림을 데이터의 **점 무리**\\ (*data "
+"swarm*)라고 부르기도 하지만, 실제로는 :ref:`시각화 절 <SECTION-data-visualization>`\\ 에서 본 평범한 산점도일 뿐입니다. 변수들이 서로 "
+"상관되어 있고 뚜렷한 추세가 있다는 점에 주목하십시오. 이 추세를 설명하려면, 점 무리를 지나면서 데이터를 **가장 잘 설명하는** 직선을 그릴 수 있습니다. 이것은 "
+":ref:`회귀 절 <SECTION-least-squares-modelling>`\\ 의 최소제곱 직선이 아닙니다. 거기서는 점에서 직선까지의 거리를 :math:`y` "
+"방향으로만 재지만, 여기서는 직선에 수직으로 잽니다. 따라서 어느 한 변수를 예측할 변수로 특별히 정하지 않습니다. 이제 이 직선은 데이터 점들이 나타내는 것에 대한 가장 좋은"
+" 요약이자 추정치입니다. 이 관계를 동료에게 설명하려면 가장 잘 맞는 직선의 식만 알려 주면 됩니다."
+
+#: latent-variable-modelling/principal-component-analysis/visualizing-multivariate-data.rst
+msgid ""
+"Another effective way to visualize small multivariate data sets is to use a scatterplot matrix. "
+"Below is an example for :math:`K = 5` measurements on :math:`N=50` observations. Scatterplot "
+"matrices require :math:`K(K-1)/2` plots and can be enhanced with a univariate summary on the "
+"diagonal plots, and linear regressions and loess smoothers on the off-diagonals to indicate the "
+"level of correlation between any two variables. The diagonal here carries a smoothed density curve"
+" over a rug: a short tick for every value recorded. The rug is worth having alongside the curve, "
+"since it shows where the readings actually fall. Look at the ticks under ``Crispy`` and "
+"``Fracture``: they are evenly spaced, because those two variables take only a few distinct whole-"
+"number values, which a smooth curve on its own would hide."
+msgstr ""
+"작은 다변량 데이터 집합을 시각화하는 또 다른 효과적인 방법은 산점도 행렬을 사용하는 것입니다. 아래는 관측값 :math:`N=50`\\ 개에 대한 측정값 :math:`K = "
+"5`\\ 개의 예입니다. 산점도 행렬에는 :math:`K(K-1)/2`\\ 개의 그림이 필요합니다. 대각선의 그림에는 일변량 요약을, 대각선 밖의 그림에는 선형 회귀선과 "
+"loess 평활 곡선을 추가하여 두 변수 사이의 상관 정도를 나타낼 수 있습니다. 여기서는 대각선에 평활한 밀도 곡선이 있고, 그 아래에 러그(*rug*)가 있습니다. 러그는 "
+"기록된 값마다 그린 짧은 눈금입니다. 러그는 측정값이 실제로 어디에 있는지 보여 주므로 곡선과 함께 그릴 만한 가치가 있습니다. ``Crispy``\\ 와 "
+"``Fracture`` 아래의 눈금을 보십시오. 이 두 변수는 몇 개의 서로 다른 정수 값만 가지므로 눈금의 간격이 일정합니다. 평활 곡선만 있으면 이 사실이 드러나지 "
+"않습니다."
+
+#: latent-variable-modelling/principal-component-analysis/visualizing-multivariate-data.rst
+msgid "Scatterplot matrix of the five pastry quality attributes"
+msgstr "페이스트리 품질 특성 다섯 가지의 산점도 행렬"

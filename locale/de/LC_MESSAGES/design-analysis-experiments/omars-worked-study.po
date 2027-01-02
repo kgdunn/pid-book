@@ -1,0 +1,1434 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "A worked OMARS study: four factors on a fed-batch bioreactor"
+msgstr "Eine durchgerechnete OMARS-Studie: vier Faktoren an einem Fed-Batch-Bioreaktor"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"The :ref:`OMARS trade-off table <DOE-omars-trade-off-table>` says what each run count makes "
+"estimable, and the :ref:`staged analysis <DOE-analysing-economical-designs>` says how to fit the "
+"result. Neither says what the runs are worth. This section runs a study end to end on a process "
+"whose true behaviour is known, so the answer can be given in the units a team budgets in: grams "
+"per litre of product, and weeks of bioreactor time."
+msgstr ""
+"Die :ref:`OMARS-Kompromisstabelle <DOE-omars-trade-off-table>` gibt an, was sich mit welcher "
+"Anzahl von Versuchsläufen schätzen lässt, und die :ref:`mehrstufige Analyse <DOE-analysing-"
+"economical-designs>`, wie das Ergebnis angepasst wird. Keine von beiden sagt, was die Läufe wert "
+"sind. In diesem Abschnitt wird eine Studie von Anfang bis Ende an einem Prozess durchgeführt, "
+"dessen wahres Verhalten bekannt ist. Die Antwort lässt sich daher in den Einheiten angeben, in "
+"denen ein Team sein Budget plant: Gramm Produkt pro Liter und Wochen an Bioreaktorzeit."
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"The process is a cell-culture bioreactor like the one met in :ref:`Fractional factorial designs "
+"<DOE-fractional-factorials>`, where a run takes ten days and a full factorial in five factors "
+"\"would take almost a year ... if parallel reactors are not available\". Parallel reactors are now"
+" the normal way such studies are run. A multi-parallel mini-bioreactor system such as the "
+"Sartorius Ambr 250 high throughput holds 12 or 24 single-use vessels of 100 to 250 mL under "
+"individual control. The batches inoculated and run together on such a system form one *parallel "
+"run*. On a 24-vessel system, thirty batches need two parallel runs: about three and a half weeks "
+"of bioreactor time, or six to seven weeks from thawing the cell bank to the last titer result once"
+" the seed train and the assays are counted. That is the calendar the run counts below are measured"
+" against."
+msgstr ""
+"Der Prozess ist ein Zellkultur-Bioreaktor wie der in :ref:`Teilfaktorielle Versuchspläne <DOE-"
+"fractional-factorials>`, bei dem ein Lauf zehn Tage dauert und es bei einem vollfaktoriellen "
+"Versuchsplan in fünf Faktoren \"fast ein Jahr dauern\" würde, wenn \"keine parallelen Reaktoren "
+"zur Verfügung stehen\". Parallele Reaktoren sind heute der übliche Weg, solche Studien "
+"durchzuführen. Ein paralleles Mini-Bioreaktorsystem wie das Sartorius Ambr 250 high throughput "
+"fasst 12 oder 24 Einweggefäße von 100 bis 250 mL, die einzeln geregelt werden. Die Chargen, die "
+"auf einem solchen System zusammen beimpft und kultiviert werden, bilden einen *parallelen Ansatz*."
+" Auf einem System mit 24 Gefäßen brauchen dreißig Chargen zwei parallele Ansätze: etwa dreieinhalb"
+" Wochen Bioreaktorzeit oder sechs bis sieben Wochen vom Auftauen der Zellbank bis zum letzten "
+"Titer-Ergebnis, wenn man die Vorkulturen und die Laboranalysen mitzählt. An diesem Zeitplan werden"
+" die Anzahlen der Versuchsläufe im Folgenden gemessen."
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"The simulator is ``process_improve.simulation.batch``, a ten-day fed-batch bioreactor with growth "
+"following the cardinal temperature and pH model of Rosso et al. (1995), production following "
+"Luedeking and Piret (1959), an oxygen-transfer ceiling, hypothermic growth arrest, and substrate-"
+"coupled production. Its kinetics are fixed and documented, so the true optimum is computable and "
+"every recovered result can be scored against it. The noise the study faces is the simulator's own,"
+" with its within-batch disturbance set to 0.7 of the default."
+msgstr ""
+"Der Simulator ist ``process_improve.simulation.batch``, ein zehntägiger Fed-Batch-Bioreaktor. Das "
+"Wachstum folgt dem Kardinalmodell für Temperatur und pH-Wert von Rosso et al. (1995), die "
+"Produktion folgt Luedeking und Piret (1959); hinzu kommen eine Obergrenze für den "
+"Sauerstoffeintrag, ein Wachstumsstillstand bei zu niedriger Temperatur und eine substratgekoppelte"
+" Produktion. Die Kinetik ist festgelegt und dokumentiert, sodass sich das wahre Optimum berechnen "
+"und jedes gefundene Ergebnis daran messen lässt. Das Rauschen in der Studie ist das des Simulators"
+" selbst, wobei dessen Störgröße innerhalb der Charge auf das 0,7-Fache des Standardwerts gesetzt "
+"ist."
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "The process and the question"
+msgstr "Der Prozess und die Fragestellung"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"The current recipe grows the culture at 36.8 °C, starts a temperature downshift on day 2.75 that "
+"takes 1.5 days to reach a production hold at 30 °C, holds pH at 7.1 throughout, and feeds at a "
+"constant 0.055 L/day per litre of starting volume. The downshift is a programmed ramp; many "
+"processes step the setpoint instead. The feed runs from inoculation, so over ten days it adds 40% "
+"to 70% of the starting volume across the range studied; vessels started at 140 mL finish at no "
+"more than 238 mL, within the 250 mL working limit. Titer, the product concentration at harvest, "
+"runs 7 to 8 g/L, which is typical of an intensified fed-batch process seeded at a high cell "
+"density. The team wants to know whether the hold temperature, the timing of the downshift, the pH "
+"and the feed rate should move, and by how much."
+msgstr ""
+"Mit der aktuellen Rezeptur wächst die Kultur bei 36,8 °C. An Tag 2,75 beginnt eine "
+"Temperaturabsenkung, die 1,5 Tage braucht, bis die Haltetemperatur für die Produktion von 30 °C "
+"erreicht ist. Der pH-Wert wird durchgehend auf 7,1 gehalten, und die Zulaufrate ist konstant 0,055"
+" L/Tag pro Liter Startvolumen. Die Absenkung ist eine programmierte Rampe; in vielen Prozessen "
+"wird der Sollwert stattdessen sprunghaft geändert. Der Zulauf beginnt mit dem Beimpfen und fügt so"
+" in zehn Tagen je nach Einstellung innerhalb der untersuchten Spannweite 40 % bis 70 % des "
+"Startvolumens hinzu; Gefäße, die mit 140 mL beginnen, enden bei höchstens 238 mL und damit "
+"innerhalb der Arbeitsgrenze von 250 mL. Der Titer, die Produktkonzentration bei der Ernte, liegt "
+"bei 7 bis 8 g/L, was für einen intensivierten Fed-Batch-Prozess mit hoher Anfangszelldichte "
+"typisch ist. Das Team möchte wissen, ob die Haltetemperatur, der Zeitpunkt der Absenkung, der pH-"
+"Wert und die Zulaufrate geändert werden sollten, und um wie viel."
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"Four factors, one response. Their ranges are what a process engineer would choose around a running"
+" recipe, and the centre of each is the current setting:"
+msgstr ""
+"Vier Faktoren, eine Zielgröße. Die Spannweiten der Faktoren sind so gewählt, wie es in der "
+"Prozessentwicklung rund um eine laufende Rezeptur üblich wäre, und die Mitte jeder Spannweite ist "
+"die aktuelle Einstellung:"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "Factor"
+msgstr "Faktor"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "Low"
+msgstr "Niedrig"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "Centre"
+msgstr "Mitte"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "High"
+msgstr "Hoch"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "Production hold temperature, °C"
+msgstr "Haltetemperatur in der Produktion, °C"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "28.5"
+msgstr "28,5"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "30.0"
+msgstr "30,0"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "31.5"
+msgstr "31,5"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "Temperature downshift, day"
+msgstr "Temperaturabsenkung, Tag"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "2.0"
+msgstr "2,0"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "2.75"
+msgstr "2,75"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "3.5"
+msgstr "3,5"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "pH setpoint"
+msgstr "pH-Sollwert"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "6.9"
+msgstr "6,9"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "7.1"
+msgstr "7,1"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "7.3"
+msgstr "7,3"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "Feed rate, L/day per litre"
+msgstr "Zulaufrate, L/Tag pro Liter"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "0.040"
+msgstr "0,040"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "0.055"
+msgstr "0,055"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "0.070"
+msgstr "0,070"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"Every figure in this section is reproducible with ``process_improve``. Each block imports what it "
+"needs and reuses variables from the blocks before it, so paste them in order."
+msgstr ""
+"Alle Abbildungen in diesem Abschnitt lassen sich mit ``process_improve`` reproduzieren. Jeder "
+"Codeblock importiert, was er braucht, und verwendet Variablen aus den Blöcken davor weiter; fügen "
+"Sie die Blöcke also der Reihe nach ein."
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"Twenty replicate batches at the current recipe give 7.477 g/L with a standard deviation of 0.2308 "
+"g/L, a coefficient of variation of 3.1%. That is the noise every effect below is measured against."
+" It is measured at the current recipe only: the least squares fits below, and the power "
+"calculation that closes this section, take it to be the same at every setting in the region. The "
+"response is analysed as log titer, because the kinetics are multiplicative: a change that scales "
+"titer by a fixed fraction becomes a fixed difference on the log scale."
+msgstr ""
+"Zwanzig Replikate (Chargen) mit der aktuellen Rezeptur ergeben 7,477 g/L mit einer "
+"Standardabweichung von 0,2308 g/L, also einem Variationskoeffizienten von 3,1 %. An diesem "
+"Rauschen wird im Folgenden jeder Effekt gemessen. Es wurde nur bei der aktuellen Rezeptur "
+"gemessen: Die folgenden Anpassungen mit kleinsten Quadraten und die Berechnung der Teststärke am "
+"Ende dieses Abschnitts setzen voraus, dass es bei jeder Einstellung im Bereich gleich ist. Die "
+"Zielgröße wird als Logarithmus des Titers ausgewertet, weil die Kinetik multiplikativ ist: Eine "
+"Änderung, die den Titer um einen festen Anteil verändert, wird auf der logarithmischen Skala zu "
+"einer festen Differenz."
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"Two plots side by side. Left, the temperature setpoint through a ten-day batch for the current "
+"recipe and all four combinations of the low and high hold temperature and downshift day. Right, "
+"for twenty replicate batches at the current recipe, the titer minus that of the same batch with no"
+" disturbance, against day."
+msgstr ""
+"Zwei Diagramme nebeneinander. Links der Temperatursollwert während einer zehntägigen Charge für "
+"die aktuelle Rezeptur und alle vier Kombinationen aus niedriger und hoher Haltetemperatur und "
+"niedrigem und hohem Tag der Temperaturabsenkung. Rechts für zwanzig Replikate mit der aktuellen "
+"Rezeptur der Titer minus den Titer derselben Charge ohne Störgröße, aufgetragen über dem Tag."
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"The current recipe, and what one run of it gives. Left: the temperature setpoint through the ten-"
+"day batch, with all four combinations of the low and high hold temperature and downshift day in "
+"grey; pH is held at 7.1 throughout. Right: for each of the twenty replicate batches, each with its"
+" own disturbance draw, the titer minus that of the same batch with no disturbance. The departures "
+"build through the growth phase and the ramp, and their spread at harvest is the 0.2308 g/L "
+"standard deviation the study measures its effects against."
+msgstr ""
+"Die aktuelle Rezeptur und was ein Lauf damit ergibt. Links: der Temperatursollwert während der "
+"zehntägigen Charge, in Grau alle vier Kombinationen aus niedriger und hoher Haltetemperatur und "
+"niedrigem und hohem Tag der Temperaturabsenkung; der pH-Wert wird durchgehend auf 7,1 gehalten. "
+"Rechts: für jedes der zwanzig Replikate, jedes mit einer eigenen zufälligen Störgröße, der Titer "
+"minus den Titer derselben Charge ohne Störgröße. Die Abweichungen bauen sich während der "
+"Wachstumsphase und der Rampe auf, und ihre Streuung bei der Ernte ist die Standardabweichung von "
+"0,2308 g/L, an der die Studie ihre Effekte misst."
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "Choosing the run count"
+msgstr "Die Anzahl der Versuchsläufe wählen"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"The four-factor column of the :ref:`trade-off table <DOE-omars-trade-off-table>` offers ``Quad`` "
+"from 10 runs and ``Full`` from 21, with the Box-Behnken design at 27. The team has no reason to "
+"expect the interactions to be absent, and the downshift timing and hold temperature are the sort "
+"of pair that plausibly interact, so the study needs ``Full``: every two-factor interaction in the "
+"model. That leaves any size from 21 runs, the frontier, upwards. The upcoming section :ref:`What "
+"the run count buys <DOE-omars-study-fewer-runs>` compares sizes from 13 to 31 runs. For now we "
+"study 27 runs, the size of the Box-Behnken design, and add three centre runs, for thirty batches "
+"in two parallel runs."
+msgstr ""
+"Die Spalte für vier Faktoren in der :ref:`Kompromisstabelle <DOE-omars-trade-off-table>` bietet "
+"``Quad`` ab 10 Läufen und ``Full`` ab 21 Läufen, mit dem Box-Behnken-Versuchsplan bei 27. Das Team"
+" hat keinen Grund anzunehmen, dass es keine Wechselwirkungen gibt, und Zeitpunkt der Absenkung und"
+" Haltetemperatur sind ein Paar, bei dem eine Wechselwirkung plausibel ist. Die Studie braucht also"
+" ``Full``: jede Zwei-Faktor-Wechselwirkung im Modell. Damit kommt jede Größe ab 21 Läufen, der "
+"Schätzbarkeitsgrenze, infrage. Der spätere Abschnitt :ref:`Was die Anzahl der Versuchsläufe bringt"
+" <DOE-omars-study-fewer-runs>` vergleicht Größen von 13 bis 31 Läufen. Vorerst untersuchen wir 27 "
+"Läufe, die Größe des Box-Behnken-Versuchsplans, und fügen drei Zentralpunktläufe hinzu; das ergibt"
+" dreißig Chargen in zwei parallelen Ansätzen."
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"The four-factor column of the OMARS trade-off table drawn as a row of cells from 9 to 31 runs: "
+"Satd at 9, Quad from 11 to 19, Full from 21, the Box-Behnken design at 27, and blank cells beyond "
+"it."
+msgstr ""
+"Die Spalte für vier Faktoren der OMARS-Kompromisstabelle als Reihe von Zellen von 9 bis 31 Läufen:"
+" Satd bei 9, Quad von 11 bis 19, Full ab 21, der Box-Behnken-Versuchsplan bei 27 und danach leere "
+"Zellen."
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"The four-factor column of the OMARS trade-off table, at every odd run count from the nine-run "
+"definitive screening design to 31 runs. Each cell names the largest model that run count makes "
+"estimable and the error degrees of freedom left to test it. The outlined cell at 21 runs is the "
+"estimability frontier, the first at which every two-factor interaction can be estimated. The Box-"
+"Behnken design at 27 runs closes the column, since every larger run count repeats ``Full`` with "
+"more degrees of freedom."
+msgstr ""
+"Die Spalte für vier Faktoren der OMARS-Kompromisstabelle, für jede ungerade Anzahl von "
+"Versuchsläufen vom definitiven Screening-Versuchsplan mit neun Läufen bis zu 31 Läufen. Jede Zelle"
+" nennt das größte Modell, das mit dieser Anzahl schätzbar ist, und die Freiheitsgrade des Fehlers,"
+" die zum Prüfen übrig bleiben. Die umrandete Zelle bei 21 Läufen ist die Schätzbarkeitsgrenze, die"
+" erste Größe, bei der jede Zwei-Faktor-Wechselwirkung geschätzt werden kann. Der Box-Behnken-"
+"Versuchsplan mit 27 Läufen schließt die Spalte ab, da jede größere Anzahl von Läufen nur ``Full`` "
+"mit mehr Freiheitsgraden wiederholt."
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "Building the campaign"
+msgstr "Die Kampagne aufstellen"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"The 27 runs are thirteen half-rows, their thirteen sign-flipped copies, and one centre run. The "
+"two parallel runs are weeks apart, so anything that differs between them, a new lot of feed medium"
+" in this study, moves the titer of every batch in the second parallel run. Each parallel run is "
+"therefore a *block*, a group of runs that share conditions the study does not control, and the "
+"design is run in two blocks. The shift between them must not be confused with a factor effect, and"
+" a foldover makes that easy to arrange: keep each half-row with its sign-flipped copy in the same "
+"block, and every main effect sums to zero within each block, whichever way the pairs are divided."
+msgstr ""
+"Die 27 Läufe bestehen aus dreizehn Zeilen, die eine Hälfte des Versuchsplans bilden, ihren "
+"dreizehn Kopien mit umgekehrten Vorzeichen und einem Zentralpunktlauf. Die beiden parallelen "
+"Ansätze liegen Wochen auseinander. Alles, was sich zwischen ihnen unterscheidet, in dieser Studie "
+"eine neue Materialcharge des Zulaufmediums, verschiebt daher den Titer jeder Charge im zweiten "
+"parallelen Ansatz. Jeder parallele Ansatz ist deshalb ein *Block*, eine Gruppe von Läufen mit "
+"gemeinsamen Bedingungen, die die Studie nicht steuert, und der Versuchsplan wird in zwei Blöcken "
+"durchgeführt. Die Verschiebung zwischen ihnen darf nicht mit dem Effekt eines Faktors verwechselt "
+"werden, und durch eine Faltung lässt sich das leicht erreichen: Bleibt jede Zeile mit ihrer Kopie "
+"mit umgekehrten Vorzeichen im selben Block, dann summiert sich jeder Haupteffekt innerhalb jedes "
+"Blocks zu null, wie auch immer die Paare aufgeteilt werden."
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"The second-order columns do not sum to zero within a block, so the split of the thirteen pairs "
+"into seven and six is chosen to keep the block indicator as nearly uncorrelated with the "
+"quadratics and interactions as it can be. There are 1716 ways to choose seven pairs from thirteen;"
+" all are tried."
+msgstr ""
+"Die Spalten zweiter Ordnung summieren sich innerhalb eines Blocks nicht zu null. Die Aufteilung "
+"der dreizehn Paare in sieben und sechs wird deshalb so gewählt, dass die Indikatorvariable für den"
+" Block möglichst wenig mit den quadratischen Termen und den Wechselwirkungen korreliert. Es gibt "
+"1716 Möglichkeiten, sieben Paare aus dreizehn auszuwählen; alle werden durchprobiert."
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"Three centre runs are added so that each parallel run carries two, placed about a third and two "
+"thirds of the way through its run order rather than together. The run order within a parallel run "
+"is otherwise random."
+msgstr ""
+"Drei Zentralpunktläufe werden hinzugefügt, damit jeder parallele Ansatz zwei enthält. Sie liegen "
+"nicht zusammen, sondern etwa nach einem Drittel und nach zwei Dritteln der Laufreihenfolge. "
+"Ansonsten ist die Laufreihenfolge innerhalb eines parallelen Ansatzes zufällig."
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"The first parallel run holds sixteen batches and the second fourteen. Both fit a 24-vessel system "
+"with room to spare."
+msgstr ""
+"Der erste parallele Ansatz umfasst sechzehn Chargen, der zweite vierzehn. Beide passen problemlos "
+"auf ein System mit 24 Gefäßen."
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"A grid of thirty columns and four rows, one column per batch in run order and one row per factor, "
+"each cell coloured by the factor's level. A heavy line separates the sixteen batches of the first "
+"parallel run from the fourteen of the second, and runs 6, 12, 22 and 26 are outlined as the centre"
+" runs."
+msgstr ""
+"Ein Raster mit dreißig Spalten und vier Zeilen, eine Spalte pro Charge in der Laufreihenfolge und "
+"eine Zeile pro Faktor; jede Zelle ist nach der Stufe des Faktors gefärbt. Eine dicke Linie trennt "
+"die sechzehn Chargen des ersten parallelen Ansatzes von den vierzehn des zweiten, und die Läufe 6,"
+" 12, 22 und 26 sind als Zentralpunktläufe umrandet."
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"The thirty batches in run order, one column each, with the level of every factor as its fill. The "
+"heavy line is the change from the first parallel run to the second, and with it the change of "
+"feed-medium lot. The outlined columns, runs 6, 12, 22 and 26, are the centre runs, two in each "
+"parallel run and spread through its order. The pair split keeps each foldover pair in one parallel"
+" run, which the grid does not show."
+msgstr ""
+"Die dreißig Chargen in der Laufreihenfolge, je eine Spalte, mit der Stufe jedes Faktors als "
+"Füllfarbe. Die dicke Linie ist der Wechsel vom ersten zum zweiten parallelen Ansatz und damit auch"
+" der Wechsel der Materialcharge des Zulaufmediums. Die umrandeten Spalten, die Läufe 6, 12, 22 und"
+" 26, sind die Zentralpunktläufe, zwei in jedem parallelen Ansatz und über dessen Reihenfolge "
+"verteilt. Die Aufteilung hält jedes gefaltete Paar in einem parallelen Ansatz zusammen, was das "
+"Raster nicht zeigt."
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "Running it"
+msgstr "Die Durchführung"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"The second parallel run draws on a new lot of feed medium. It passed release testing, but it "
+"supports lower productivity, as trace-element differences between lots can. The simulator "
+"represents this as 12% less substrate in the feed, which is larger than typical lot-to-lot "
+"variation, so that the shift is clear. Nothing else changes between the parallel runs. Each batch "
+"gets its own disturbance draw."
+msgstr ""
+"Der zweite parallele Ansatz verwendet eine neue Materialcharge des Zulaufmediums. Sie hat die "
+"Freigabeprüfung bestanden, führt aber zu einer geringeren Produktivität, wie es bei Unterschieden "
+"in den Spurenelementen zwischen Materialchargen vorkommen kann. Der Simulator bildet das durch "
+"12 % weniger Substrat im Zulauf ab. Das ist mehr als die typische Schwankung zwischen "
+"Materialchargen, damit die Verschiebung deutlich wird. Sonst ändert sich zwischen den parallelen "
+"Ansätzen nichts. Jede Charge erhält ihre eigene zufällige Störgröße."
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"The titer ranges from 4.056 to 9.085 g/L across the thirty batches, against 7.477 g/L at the "
+"current recipe: the region is wide enough that some settings are clearly worse and some clearly "
+"better than what the team runs today. The four centre points, at runs 6, 12, 22 and 26, average "
+"7.536 g/L in the first parallel run and 6.716 g/L in the second."
+msgstr ""
+"Der Titer reicht bei den dreißig Chargen von 4,056 bis 9,085 g/L, gegenüber 7,477 g/L bei der "
+"aktuellen Rezeptur: Der Bereich ist breit genug, dass manche Einstellungen deutlich schlechter und"
+" manche deutlich besser sind als das, was das Team heute verwendet. Die vier Zentralpunkte, in den"
+" Läufen 6, 12, 22 und 26, ergeben im ersten parallelen Ansatz im Mittel 7,536 g/L und im zweiten "
+"6,716 g/L."
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"Titer at harvest against feed rate, one plot per parallel run, the first in blue and the second in"
+" orange, with the mean at each feed level as a short bar and the centre runs drawn as stars."
+msgstr ""
+"Titer bei der Ernte gegen die Zulaufrate, ein Diagramm pro parallelem Ansatz, der erste in Blau "
+"und der zweite in Orange, mit dem Mittelwert auf jeder Stufe der Zulaufrate als kurzem Balken und "
+"den Zentralpunktläufen als Sternen."
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"Titer at harvest against the feed rate, one plot per parallel run. The short bars are the mean of "
+"the design runs at each feed level; the other three factors vary within each group, which is most "
+"of the scatter around the bars. The centre runs, drawn as stars, are the only batches at identical"
+" settings in both parallel runs, and their means differ by 0.820 g/L. The grey line is the mean of"
+" the twenty replicate batches at the current recipe, 7.477 g/L."
+msgstr ""
+"Titer bei der Ernte gegen die Zulaufrate, ein Diagramm pro parallelem Ansatz. Die kurzen Balken "
+"sind die Mittelwerte der Planläufe auf jeder Stufe der Zulaufrate; die anderen drei Faktoren "
+"variieren innerhalb jeder Gruppe, und daher kommt der größte Teil der Streuung um die Balken. Die "
+"Zentralpunktläufe, als Sterne dargestellt, sind die einzigen Chargen mit identischen Einstellungen"
+" in beiden parallelen Ansätzen; ihre Mittelwerte unterscheiden sich um 0,820 g/L. Die graue Linie "
+"ist der Mittelwert der zwanzig Replikate mit der aktuellen Rezeptur, 7,477 g/L."
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "The shift between the parallel runs"
+msgstr "Die Verschiebung zwischen den parallelen Ansätzen"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"The centre points suggest the second parallel run gave lower titers, but four points on two "
+"degrees of freedom cannot say so with any confidence. The design as a whole can. A least-squares "
+"fit of log titer on a parallel-run indicator and the four main effects estimates the shift from "
+"all thirty runs, and because whole foldover pairs were kept together, the main effects and the "
+"parallel-run indicator are exactly orthogonal, so neither steals from the other."
+msgstr ""
+"Die Zentralpunkte deuten darauf hin, dass der zweite parallele Ansatz niedrigere Titer ergab, aber"
+" vier Punkte mit zwei Freiheitsgraden können das nicht zuverlässig belegen. Der Versuchsplan als "
+"Ganzes kann es. Eine Anpassung des logarithmierten Titers mit kleinsten Quadraten an eine "
+"Indikatorvariable für den parallelen Ansatz und die vier Haupteffekte schätzt die Verschiebung aus"
+" allen dreißig Läufen. Da die gefalteten Paare jeweils zusammengeblieben sind, sind die "
+"Haupteffekte und die Indikatorvariable exakt orthogonal, sodass sie sich bei der Schätzung nicht "
+"gegenseitig beeinflussen."
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"The second parallel run gave titers 0.1470 log units lower, a titer 13.7% below the first, with a "
+"standard error of 0.06611: a *t* of 2.223 on 24 degrees of freedom. The four centre points on "
+"their own give a similar *t*, 2.587, and a *p*-value of 0.12, because they have two degrees of "
+"freedom to judge it on. The *t* ratio is of similar size in both; only the thirty-run fit has the "
+"degrees of freedom to call it. The shift is subtracted from the second parallel run's responses, "
+"and the rest of the analysis works on the adjusted values."
+msgstr ""
+"Der zweite parallele Ansatz ergab Titer, die um 0,1470 logarithmische Einheiten niedriger lagen, "
+"also um 13,7 % unter dem ersten, mit einem Standardfehler von 0,06611: ein *t*-Wert von 2,223 bei "
+"24 Freiheitsgraden. Die vier Zentralpunkte allein ergeben einen ähnlichen *t*-Wert, 2,587, und "
+"einen *p*-Wert von 0,12, weil ihnen für die Beurteilung nur zwei Freiheitsgrade zur Verfügung "
+"stehen. Der *t*-Quotient ist in beiden Fällen ähnlich groß; nur die Anpassung mit dreißig Läufen "
+"hat genug Freiheitsgrade für eine klare Aussage. Die Verschiebung wird von den Zielgrößen des "
+"zweiten parallelen Ansatzes abgezogen, und die weitere Auswertung arbeitet mit den korrigierten "
+"Werten."
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"This two-step adjustment is an approximation, in two ways. The shift is estimated from a model "
+"with no second-order terms, and the parallel-run indicator, although orthogonal to the main "
+"effects, is correlated with those terms (0.22 at most), so the estimate takes up part of them. The"
+" adjustment also uses one degree of freedom that the fits of the adjusted values do not count. "
+"Fitting the indicator as a sixteenth term of the full second-order model gives a shift of 0.1340 "
+"and 14 degrees of freedom for error, one fewer than the :ref:`staged analysis <DOE-omars-study-"
+"staged-analysis>` below counts at each step. In the one-step fit below, the same five coefficients"
+" have intervals that exclude zero with the indicator in the model."
+msgstr ""
+"Diese Korrektur in zwei Schritten ist in zweierlei Hinsicht eine Näherung. Die Verschiebung wird "
+"mit einem Modell ohne Terme zweiter Ordnung geschätzt, und die Indikatorvariable für den "
+"parallelen Ansatz ist zwar orthogonal zu den Haupteffekten, aber mit diesen Termen korreliert "
+"(höchstens 0,22), sodass die Schätzung einen Teil davon aufnimmt. Außerdem verbraucht die "
+"Korrektur einen Freiheitsgrad, den die Anpassungen der korrigierten Werte nicht mitzählen. Nimmt "
+"man die Indikatorvariable als sechzehnten Term in das vollständige Modell zweiter Ordnung auf, "
+"ergeben sich eine Verschiebung von 0,1340 und 14 Freiheitsgrade für den Fehler, einer weniger, als"
+" die :ref:`mehrstufige Analyse <DOE-omars-study-staged-analysis>` weiter unten in jedem Schritt "
+"zählt. Bei der unten gezeigten Anpassung in einem Schritt schließen auch mit der Indikatorvariable"
+" im Modell die Intervalle derselben fünf Koeffizienten die Null aus."
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"Subtracting one number treats the lot change as the same at every setting. The simulator, with "
+"every disturbance switched off, shows what it really was at each of the thirty settings:"
+msgstr ""
+"Zieht man eine einzige Zahl ab, behandelt man den Wechsel der Materialcharge so, als wirke er bei "
+"jeder Einstellung gleich. Der Simulator zeigt, wenn alle Störgrößen abgeschaltet sind, wie groß "
+"die Wirkung bei jeder der dreißig Einstellungen tatsächlich war:"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"The weaker lot lowered log titer by between 0.007656 and 0.1302, depending on the settings. The "
+"estimate of 0.1470 is within one standard error of the average of 0.09574, and the part of the lot"
+" effect that varies with the settings stays in the residuals of the analysis."
+msgstr ""
+"Die schwächere Materialcharge senkte den logarithmierten Titer je nach Einstellung um 0,007656 bis"
+" 0,1302. Die Schätzung von 0,1470 liegt innerhalb eines Standardfehlers vom Mittelwert 0,09574, "
+"und der Teil der Wirkung, der mit den Einstellungen variiert, bleibt in den Residuen der "
+"Auswertung."
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"This is the practical reason to build a block into a design rather than to hope a few replicates "
+"will reveal one afterwards. Keeping each foldover pair within one block is the scheme Jones and "
+"Nachtsheim (2016) proposed for definitive screening designs, and it makes the blocks orthogonal to"
+" the main effects. Núñez Ares and Goos (2023), cited in :ref:`the introduction to OMARS designs "
+"<DOE-omars-designs>`, do not keep every pair together: they arrange the blocks to be orthogonal to"
+" the main effects and as close as possible to orthogonal to the quadratics and interactions, so "
+"those effects are estimated more precisely."
+msgstr ""
+"Das ist der praktische Grund, einen Block in den Versuchsplan einzubauen, statt darauf zu hoffen, "
+"dass einige Replikate ihn nachträglich sichtbar machen. Jedes gefaltete Paar in einem Block zu "
+"halten ist das Schema, das Jones und Nachtsheim (2016) für definitive Screening-Versuchspläne "
+"vorgeschlagen haben; dadurch sind die Blöcke orthogonal zu den Haupteffekten. Núñez Ares und Goos "
+"(2023), zitiert in der :ref:`Einführung in die OMARS-Versuchspläne <DOE-omars-designs>`, halten "
+"nicht jedes Paar zusammen: Sie ordnen die Blöcke so an, dass sie orthogonal zu den Haupteffekten "
+"und möglichst annähernd orthogonal zu den quadratischen Termen und den Wechselwirkungen sind, "
+"sodass diese Effekte genauer geschätzt werden."
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "The staged analysis"
+msgstr "Die mehrstufige Analyse"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"At thirty runs the full second-order model, fifteen terms, can be fitted in one step, with fifteen"
+" degrees of freedom for error (fourteen once the estimated shift is counted). The :ref:`staged "
+"analysis <DOE-analysing-economical-designs>` takes a route that also works at the sizes where the "
+"full model cannot be fitted at all, and it pools the inactive terms into the error estimate as it "
+"goes, which gives it more degrees of freedom to test the second-order terms with."
+msgstr ""
+"Mit dreißig Läufen lässt sich das vollständige Modell zweiter Ordnung mit fünfzehn Termen in einem"
+" Schritt anpassen, mit fünfzehn Freiheitsgraden für den Fehler (vierzehn, wenn die geschätzte "
+"Verschiebung mitgezählt wird). Die :ref:`mehrstufige Analyse <DOE-analysing-economical-designs>` "
+"geht einen Weg, der auch bei den Größen funktioniert, bei denen sich das vollständige Modell gar "
+"nicht anpassen lässt. Sie nimmt dabei nach und nach die inaktiven Terme in die Fehlerschätzung auf"
+" und hat dadurch mehr Freiheitsgrade, um die Terme zweiter Ordnung zu prüfen."
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"One main effect is declared active, the feed rate. The hold temperature's linear effect has a "
+"*p*-value of 0.3976, not because the hold temperature does not matter, but because the region "
+"straddles its optimum, so the response goes up and then down across the range and the linear term "
+"is small. pH, which has no linear effect in this process, has a *p*-value of 0.7741. The three "
+"inactive main effects are pooled into the error, which rises from fifteen to eighteen degrees of "
+"freedom."
+msgstr ""
+"Ein Haupteffekt wird als aktiv erklärt, die Zulaufrate. Der lineare Effekt der Haltetemperatur hat"
+" einen *p*-Wert von 0,3976. Das liegt nicht daran, dass die Haltetemperatur unwichtig wäre, "
+"sondern daran, dass sich der Bereich zu beiden Seiten ihres Optimums erstreckt: Die Zielgröße "
+"steigt über die Spannweite erst an und fällt dann ab, und der lineare Term ist klein. Der pH-Wert,"
+" der in diesem Prozess keinen linearen Effekt hat, hat einen *p*-Wert von 0,7741. Die drei "
+"inaktiven Haupteffekte werden in den Fehler aufgenommen, dessen Freiheitsgrade von fünfzehn auf "
+"achtzehn steigen."
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"The gate on the second-order terms then opens, *p* = 0.00039, and the search selects three of the "
+"ten: the hold-temperature quadratic and the interactions of hold temperature with the downshift "
+"day and the feed rate."
+msgstr ""
+"Die Vorprüfung aller Terme zweiter Ordnung gemeinsam ist dann signifikant, *p* = 0,00039, und die "
+"Suche wählt drei der zehn aus: den quadratischen Term der Haltetemperatur und die Wechselwirkungen"
+" der Haltetemperatur mit dem Tag der Temperaturabsenkung und mit der Zulaufrate."
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"Fourteen coefficients of the full second-order model on log titer, drawn as points with 95% "
+"intervals, grouped as main effects, quadratics and two-factor interactions. Four are filled, the "
+"terms the staged analysis selects: feed rate, the hold-temperature quadratic and the interactions "
+"of hold temperature with downshift day and feed rate."
+msgstr ""
+"Vierzehn Koeffizienten des vollständigen Modells zweiter Ordnung für den logarithmierten Titer, "
+"als Punkte mit 95-%-Intervallen, gruppiert nach Haupteffekten, quadratischen Termen und Zwei-"
+"Faktor-Wechselwirkungen. Vier sind ausgefüllt, die Terme, die die mehrstufige Analyse auswählt: "
+"die Zulaufrate, der quadratische Term der Haltetemperatur und die Wechselwirkungen der "
+"Haltetemperatur mit dem Tag der Temperaturabsenkung und mit der Zulaufrate."
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"The full second-order model fitted in one step to the thirty adjusted log titers: the fourteen "
+"coefficients besides the intercept, with their 95% intervals on fifteen residual degrees of "
+"freedom. The filled terms are the four the staged analysis selects, and all four have intervals "
+"that exclude zero. A fifth interval also excludes zero, the downshift-day by feed-rate "
+"interaction, which the staged analysis does not select; the process does have that interaction, as"
+" :ref:`the model that generated the data <DOE-omars-study-true-model>` lists."
+msgstr ""
+"Das vollständige Modell zweiter Ordnung, in einem Schritt an die dreißig korrigierten "
+"logarithmierten Titer angepasst: die vierzehn Koeffizienten außer dem Achsenabschnitt mit ihren "
+"95-%-Intervallen bei fünfzehn Freiheitsgraden der Residuen. Die ausgefüllten Terme sind die vier, "
+"die die mehrstufige Analyse auswählt, und bei allen vier schließt das Intervall die Null aus. Auch"
+" ein fünftes Intervall schließt die Null aus, das der Wechselwirkung zwischen Tag der "
+"Temperaturabsenkung und Zulaufrate, die die mehrstufige Analyse nicht auswählt. Der Prozess hat "
+"diese Wechselwirkung tatsächlich, wie :ref:`das Modell, das die Daten erzeugt hat <DOE-omars-"
+"study-true-model>`, zeigt."
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "The heredity option changes the result here."
+msgstr "Die Einstellung für die Vererbung ändert hier das Ergebnis."
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"Strong heredity admits a second-order term only if its parent main effects are active. Only the "
+"feed rate qualifies, so it offers the feed-rate quadratic alone, and discards the hold-temperature"
+" quadratic and both hold-temperature interactions. The search then declares the feed-rate "
+"quadratic active, although the one-step fit gives it no support (*p* = 0.79): its column is "
+"correlated at 0.66 with the hold-temperature quadratic's, so it takes up part of that curvature."
+msgstr ""
+"Starke Vererbung lässt einen Term zweiter Ordnung nur zu, wenn seine übergeordneten Haupteffekte "
+"aktiv sind. Nur die Zulaufrate erfüllt das. Zur Auswahl steht also allein der quadratische Term "
+"der Zulaufrate, während der quadratische Term der Haltetemperatur und ihre beiden Wechselwirkungen"
+" ausgeschlossen werden. Die Suche erklärt dann den quadratischen Term der Zulaufrate als aktiv, "
+"obwohl die Anpassung in einem Schritt ihn nicht stützt (*p* = 0,79): Seine Spalte ist mit der des "
+"quadratischen Terms der Haltetemperatur mit 0,66 korreliert, sodass er einen Teil dieser Krümmung "
+"aufnimmt."
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"The hold temperature's optimum lies near the centre of its range, so its linear effect is small "
+"and the rule discards the terms that locate the optimum. Goos et al. (2026) report the opposite "
+"case, in which the search without heredity admitted an interaction the process engineers judged "
+"spurious, so the :ref:`staged workflow <DOE-analysing-economical-designs>` can be run under both "
+"settings and the models compared."
+msgstr ""
+"Das Optimum der Haltetemperatur liegt nahe der Mitte ihrer Spannweite. Ihr linearer Effekt ist "
+"daher klein, und die Regel schließt gerade die Terme aus, die das Optimum lokalisieren. Goos et "
+"al. (2026) berichten vom umgekehrten Fall, in dem die Suche ohne Vererbung eine Wechselwirkung "
+"zuließ, die nach Einschätzung der Prozessingenieure nicht echt war. Der :ref:`mehrstufige Ablauf "
+"<DOE-analysing-economical-designs>` kann daher mit beiden Einstellungen durchgeführt und die "
+"Modelle können verglichen werden."
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "The recommended recipe, against the truth"
+msgstr "Die empfohlene Rezeptur im Vergleich mit der Wahrheit"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"The selected model has five terms: the intercept, one main effect, one quadratic and two "
+"interactions. It is refitted, and its maximum found over the region by refining the best point of "
+"a grid, moving only the factors the model mentions: the hold temperature, the downshift day and "
+"the feed rate. pH, which the model does not mention, stays at 7.1."
+msgstr ""
+"Das ausgewählte Modell hat fünf Terme: den Achsenabschnitt, einen Haupteffekt, einen quadratischen"
+" Term und zwei Wechselwirkungen. Es wird neu angepasst, und sein Maximum über den Bereich wird "
+"gesucht, indem der beste Punkt eines Rasters verfeinert wird. Verändert werden dabei nur die "
+"Faktoren, die im Modell vorkommen: die Haltetemperatur, der Tag der Temperaturabsenkung und die "
+"Zulaufrate. Der pH-Wert, der im Modell nicht vorkommt, bleibt bei 7,1."
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"The model recommends a hold at 30.64 °C, the downshift starting on day 2.0, pH left at 7.1 and the"
+" feed at 0.070 L/day per litre, and predicts 8.872 g/L there. Two of the three settings it moves "
+"are at the edge of the region. The feed rate at its top is what the data say, a strong positive "
+"main effect with no feed-rate curvature in the selected model. The downshift day reaches its lower"
+" edge through its interaction with hold temperature, with no downshift-day curvature in the model "
+"to stop it. A recommendation on a boundary means the fitted model has no turning point in that "
+"direction inside the region; it does not show that the process has none."
+msgstr ""
+"Das Modell empfiehlt eine Haltetemperatur von 30,64 °C, den Beginn der Absenkung an Tag 2,0, den "
+"unveränderten pH-Wert von 7,1 und eine Zulaufrate von 0,070 L/Tag pro Liter; es sagt dafür 8,872 "
+"g/L voraus. Zwei der drei Einstellungen, die es ändert, liegen am Rand des Bereichs. Dass die "
+"Zulaufrate am oberen Ende liegt, geben die Daten vor: ein starker positiver Haupteffekt ohne "
+"Krümmung in der Zulaufrate im ausgewählten Modell. Der Tag der Temperaturabsenkung erreicht seinen"
+" unteren Rand durch die Wechselwirkung mit der Haltetemperatur, denn das Modell enthält keine "
+"Krümmung in diesem Tag, die das aufhalten würde. Eine Empfehlung auf dem Rand bedeutet, dass das "
+"angepasste Modell in dieser Richtung innerhalb des Bereichs keinen Umkehrpunkt hat; sie zeigt "
+"nicht, dass auch der Prozess keinen hat."
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"That the selected model has no feed-rate curvature is partly a property of the simulator. From "
+"about day 4 its culture runs short of substrate:"
+msgstr ""
+"Dass das ausgewählte Modell keine Krümmung in der Zulaufrate hat, ist zum Teil eine Eigenschaft "
+"des Simulators. Etwa ab Tag 4 wird in seiner Kultur das Substrat knapp:"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"That is against 5.000 g/L at inoculation, so within this range more feed raises the titer. A "
+"process whose glucose is controlled at a setpoint would usually show curvature in the feed rate."
+msgstr ""
+"Zum Vergleich: Beim Beimpfen sind es 5,000 g/L. Innerhalb dieser Spannweite erhöht also mehr "
+"Zulauf den Titer. Ein Prozess, dessen Glukosegehalt auf einen Sollwert geregelt wird, würde meist "
+"eine Krümmung in der Zulaufrate zeigen."
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"The simulator settles what the data could not. With every disturbance switched off, the true titer"
+" at any recipe is a single number."
+msgstr ""
+"Der Simulator klärt, was die Daten nicht klären konnten. Sind alle Störgrößen abgeschaltet, ist "
+"der wahre Titer bei jeder Rezeptur eine einzige Zahl."
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "Recipe"
+msgstr "Rezeptur"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "True titer, g/L"
+msgstr "Wahrer Titer, g/L"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "Gain over current"
+msgstr "Gewinn gegenüber der aktuellen Rezeptur"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "Current"
+msgstr "Aktuell"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "7.436"
+msgstr "7,436"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "Recommended by the study"
+msgstr "Von der Studie empfohlen"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "8.605"
+msgstr "8,605"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "1.169"
+msgstr "1,169"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "True best in the region"
+msgstr "Wahres Optimum im Bereich"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "9.442"
+msgstr "9,442"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "2.006"
+msgstr "2,006"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"The study captured 1.169 g/L of the 2.006 g/L that was available, 58%. The feed rate and pH are "
+"right. The downshift day moved in the right direction, earlier than today's 2.75, but past the "
+"true optimum at 2.62 to the edge of the region, and the hold is about 1.1 °C warmer than the best."
+" Raising the feed rate alone, from today's recipe, gives 8.635 g/L, so the moves in hold "
+"temperature and downshift day add nothing to the gain."
+msgstr ""
+"Die Studie erreichte 1,169 g/L der verfügbaren 2,006 g/L, also 58 %. Zulaufrate und pH-Wert "
+"stimmen. Der Tag der Temperaturabsenkung bewegte sich in die richtige Richtung, früher als die "
+"heutigen 2,75, aber über das wahre Optimum bei 2,62 hinaus bis an den Rand des Bereichs, und die "
+"Haltetemperatur liegt etwa 1,1 °C über dem besten Wert. Erhöht man, ausgehend von der heutigen "
+"Rezeptur, allein die Zulaufrate, ergeben sich 8,635 g/L; die Änderungen bei Haltetemperatur und "
+"Tag der Temperaturabsenkung tragen also nichts zum Gewinn bei."
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"The shortfall comes from the hold temperature and the downshift day together, not from either one."
+" Moving only the downshift day to its best value lowers the titer to 8.007 g/L, and moving only "
+"the hold temperature lowers it to 7.149 g/L: an early downshift suits a warm hold, so the "
+"recommendation sits at the early end of the ridge the interaction draws. The model places it there"
+" because it has no downshift-day curvature to say where along the ridge the peak lies."
+msgstr ""
+"Der Fehlbetrag entsteht durch Haltetemperatur und Tag der Temperaturabsenkung gemeinsam, nicht "
+"durch einen der beiden allein. Ändert man nur den Tag der Temperaturabsenkung auf seinen besten "
+"Wert, sinkt der Titer auf 8,007 g/L; ändert man nur die Haltetemperatur, sinkt er auf 7,149 g/L. "
+"Eine frühe Absenkung passt zu einer warmen Haltetemperatur, deshalb liegt die Empfehlung am frühen"
+" Ende des Grats, den die Wechselwirkung erzeugt. Das Modell legt sie dorthin, weil es keine "
+"Krümmung im Tag der Temperaturabsenkung enthält, die angeben würde, wo entlang des Grats der "
+"Gipfel liegt."
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"The recommended hold is also warmer than the crest of that ridge. With the downshift on day 2.0, "
+"the true titer peaks at a hold of 30.22 °C, at 9.157 g/L, and falls away more steeply below that "
+"hold than above it, as the contour maps below show. A quadratic is symmetric about its peak, so "
+"fitted to that lopsided shape it places the peak on the side where the response falls slowly."
+msgstr ""
+"Die empfohlene Haltetemperatur ist außerdem wärmer als der Kamm dieses Grats. Beginnt die "
+"Absenkung an Tag 2,0, erreicht der wahre Titer sein Maximum von 9,157 g/L bei einer "
+"Haltetemperatur von 30,22 °C und fällt darunter steiler ab als darüber, wie die folgenden "
+"Konturdiagramme zeigen. Ein quadratischer Term ist symmetrisch um sein Maximum. An diese schiefe "
+"Form angepasst, legt er das Maximum deshalb auf die Seite, auf der die Zielgröße langsam abfällt."
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"Goos et al. (2026) refit a selected model with the main effect of every factor that appears in one"
+" of its second-order terms, a convention called model marginality. Here that adds the hold-"
+"temperature and downshift-day main effects to the five terms:"
+msgstr ""
+"Goos et al. (2026) passen ein ausgewähltes Modell neu an und nehmen dabei den Haupteffekt jedes "
+"Faktors auf, der in einem seiner Terme zweiter Ordnung vorkommt; diese Konvention heißt "
+"Modellmarginalität (englisch *model marginality*). Hier kommen dadurch zu den fünf Termen die "
+"Haupteffekte der Haltetemperatur und des Tags der Temperaturabsenkung hinzu:"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"The two models agree on the feed rate and pH. They disagree on the downshift day, and with it the "
+"hold: the marginal model sends the downshift to the late edge, day 3.5, with the cooler hold a "
+"late downshift suits, 29.80 °C, and the true titer there is 8.097 g/L. Neither model has the "
+"downshift-day curvature, so the small downshift-day main effect, which the staged analysis did not"
+" find significant, decides which edge the recommendation takes. The models agree on the settings "
+"the data determine and disagree on the one setting the study did not resolve."
+msgstr ""
+"Die beiden Modelle stimmen bei Zulaufrate und pH-Wert überein. Sie unterscheiden sich beim Tag der"
+" Temperaturabsenkung und damit auch bei der Haltetemperatur: Das marginale Modell schickt die "
+"Absenkung an den späten Rand, Tag 3,5, mit der kühleren Haltetemperatur, die zu einer späten "
+"Absenkung passt, 29,80 °C; der wahre Titer beträgt dort 8,097 g/L. Keines der beiden Modelle "
+"enthält die Krümmung im Tag der Temperaturabsenkung. Deshalb entscheidet der kleine Haupteffekt "
+"dieses Tages, den die mehrstufige Analyse nicht als signifikant eingestuft hat, welcher Rand "
+"empfohlen wird. Die Modelle stimmen bei den Einstellungen überein, die durch die Daten bestimmt "
+"sind, und widersprechen sich bei der einen Einstellung, die die Studie nicht klären konnte."
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"Two contour maps of titer over hold temperature and downshift day at pH 7.1 and a feed rate of "
+"0.070 litres per day per litre of starting volume. Left, the five-term fitted model. Right, the "
+"true response with no disturbance. Both mark the current recipe, the recommended recipe and the "
+"true best."
+msgstr ""
+"Zwei Konturdiagramme des Titers über Haltetemperatur und Tag der Temperaturabsenkung bei pH 7,1 "
+"und einer Zulaufrate von 0,070 Litern pro Tag pro Liter Startvolumen. Links das angepasste Modell "
+"mit fünf Termen. Rechts die wahre Zielgröße ohne Störgröße. In beiden sind die aktuelle Rezeptur, "
+"die empfohlene Rezeptur und das wahre Optimum markiert."
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"Titer over hold temperature and downshift day, with pH at 7.1 and the feed rate at 0.070 L/day per"
+" litre, which is where the recommendation puts both. Left: the five-term model the staged analysis"
+" selected, back-transformed from log titer. Right: the simulator with every disturbance switched "
+"off. The circle is the current recipe, the square the recipe the study recommends, and the star "
+"the true best in the region. The fitted model has no downshift-day curvature, so its best "
+"downshift day sits on the edge of the region; the true response has an interior optimum at day "
+"2.62. Along the bottom edge, day 2.0, the true titer rises steeply to its crest near 30.2 °C and "
+"falls slowly beyond it, and the square sits on the slow side."
+msgstr ""
+"Titer über Haltetemperatur und Tag der Temperaturabsenkung, mit einem pH-Wert von 7,1 und einer "
+"Zulaufrate von 0,070 L/Tag pro Liter, den empfohlenen Werten für beide. Links: das Modell mit fünf"
+" Termen, das die mehrstufige Analyse ausgewählt hat, vom logarithmierten Titer "
+"zurücktransformiert. Rechts: der Simulator mit allen Störgrößen abgeschaltet. Der Kreis ist die "
+"aktuelle Rezeptur, das Quadrat die von der Studie empfohlene Rezeptur und der Stern das wahre "
+"Optimum im Bereich. Das angepasste Modell enthält keine Krümmung im Tag der Temperaturabsenkung, "
+"deshalb liegt sein bester Tag am Rand des Bereichs; die wahre Zielgröße hat ein Optimum im "
+"Inneren, an Tag 2,62. Entlang der unteren Kante, Tag 2,0, steigt der wahre Titer steil bis zu "
+"seinem Kamm nahe 30,2 °C an und fällt danach langsam ab, und das Quadrat liegt auf der langsam "
+"abfallenden Seite."
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"The four centre points supply a pure-error estimate and a test of whether the five-term model is "
+"adequate."
+msgstr ""
+"Die vier Zentralpunkte liefern eine Schätzung des reinen Fehlers und eine Prüfung, ob das Modell "
+"mit fünf Termen angemessen ist."
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"The lack-of-fit *F* is 5.568, with a *p*-value of 0.1632: not significant at 5%, on two degrees of"
+" freedom of pure error, one within each parallel run, although the model does leave out real "
+"effects, as :ref:`the model that generated the data <DOE-omars-study-true-model>` lists. A team "
+"that wanted this test to be more sensitive would run more centre points, or accept, as here, that "
+"it is a check rather than a verdict."
+msgstr ""
+"Der *F*-Wert für die mangelnde Anpassung beträgt 5,568 bei einem *p*-Wert von 0,1632. Das ist auf "
+"dem Niveau von 5 % nicht signifikant, bei zwei Freiheitsgraden des reinen Fehlers, einem in jedem "
+"parallelen Ansatz, obwohl das Modell tatsächlich vorhandene Effekte weglässt, wie :ref:`das "
+"Modell, das die Daten erzeugt hat <DOE-omars-study-true-model>`, zeigt. Ein Team, das diesen Test "
+"empfindlicher machen möchte, würde mehr Zentralpunkte durchführen oder, wie hier, hinnehmen, dass "
+"er eine Kontrolle und kein endgültiges Urteil ist."
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "How close the study came to the true process"
+msgstr "Wie nahe die Studie dem wahren Prozess kam"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"Each setting's distance from the true optimum in its own units, and the titer's, then the fit set "
+"against the best second-order approximation of the undisturbed process:"
+msgstr ""
+"Der Abstand jeder Einstellung vom wahren Optimum in ihren eigenen Einheiten und der des Titers; "
+"danach die Anpassung im Vergleich mit der besten Näherung zweiter Ordnung des ungestörten "
+"Prozesses:"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"Feed rate and pH are exact, the hold is 1.11 °C too warm and the downshift 0.62 day too early; the"
+" titer ends 0.84 g/L short of the best, 8.9%. All ten real terms get the right sign, and the five "
+"whose intervals exclude zero in the effects figure are all real, so the study declared nothing the"
+" process does not have. The miss that moves the recipe is the downshift-day curvature, estimated "
+"at an eighth of its size, which sends the downshift to the edge of the region."
+msgstr ""
+"Zulaufrate und pH-Wert stimmen genau, die Haltetemperatur ist 1,11 °C zu hoch, und die Absenkung "
+"beginnt 0,62 Tage zu früh; der Titer liegt am Ende 0,84 g/L unter dem besten Wert, das sind 8,9 %."
+" Alle zehn tatsächlich vorhandenen Terme haben das richtige Vorzeichen, und die fünf, deren "
+"Intervalle in der Abbildung der Effekte die Null ausschließen, sind alle echt. Die Studie hat also"
+" nichts als aktiv erklärt, was der Prozess nicht hat. Was die Rezeptur verschiebt, ist die nicht "
+"erkannte Krümmung im Tag der Temperaturabsenkung: Sie wird auf ein Achtel ihrer Größe geschätzt, "
+"und dadurch gerät die Absenkung an den Rand des Bereichs."
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"Estimating that curvature correctly would not have closed the gap. The best second-order "
+"approximation has every term at its true size, yet the recipe at its maximum captures 52% of the "
+"gain available, less than the study's 58%. Within this region the true peak is too narrow and "
+"lopsided for a quadratic to place, so the form of the model, more than the data, limits the "
+"recommendation."
+msgstr ""
+"Auch eine richtige Schätzung dieser Krümmung hätte die Lücke nicht geschlossen. In der besten "
+"Näherung zweiter Ordnung hat jeder Term seine wahre Größe; trotzdem erreicht die Rezeptur an ihrem"
+" Maximum nur 52 % des verfügbaren Gewinns, weniger als die 58 % der Studie. In diesem Bereich ist "
+"der wahre Gipfel zu schmal und zu schief, als dass ein quadratisches Modell ihn lokalisieren "
+"könnte. Die Form des Modells begrenzt die Empfehlung also stärker als die Daten."
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "What the run count buys"
+msgstr "Was die Anzahl der Versuchsläufe bringt"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"Thirty batches in six to seven weeks is a real cost, and the question a team will ask is whether "
+"seventeen, or thirteen, would have done, and whether a few more runs would have paid for "
+"themselves. The simulator can answer it, because a study can be rerun at every size with fresh "
+"disturbance draws, and each rerun scored the same way: follow the recipe the fitted model "
+"recommends, and read the true titer there. A campaign that declares no effect active keeps the "
+"current recipe and gains nothing."
+msgstr ""
+"Dreißig Chargen in sechs bis sieben Wochen sind ein erheblicher Aufwand. Ein Team wird fragen, ob "
+"siebzehn oder dreizehn genügt hätten und ob sich einige Läufe mehr gelohnt hätten. Der Simulator "
+"kann das beantworten, denn eine Studie lässt sich bei jeder Größe mit neuen zufälligen Störgrößen "
+"wiederholen, und jede Wiederholung wird auf dieselbe Weise bewertet: Man folgt der Rezeptur, die "
+"das angepasste Modell empfiehlt, und liest dort den wahren Titer ab. Eine Kampagne, die keinen "
+"Effekt als aktiv erklärt, behält die aktuelle Rezeptur bei und gewinnt nichts."
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"These campaigns are simpler than the study above. Each design is run as generated, without blocks "
+"and without added centre runs: the OMARS designs hold one centre run, and the two classical "
+"designs hold three. The designs of 13 and 17 runs are generated for a model with main effects and "
+"quadratics, because an OMARS design in four factors needs 21 runs to estimate the full second-"
+"order model; the larger ones are generated for that model."
+msgstr ""
+"Diese Kampagnen sind einfacher als die obige Studie. Jeder Versuchsplan wird so durchgeführt, wie "
+"er erzeugt wird, ohne Blöcke und ohne zusätzliche Zentralpunktläufe: Die OMARS-Versuchspläne "
+"enthalten einen Zentralpunktlauf, die beiden klassischen Versuchspläne drei. Die Versuchspläne mit"
+" 13 und 17 Läufen werden für ein Modell mit Haupteffekten und quadratischen Termen erzeugt, weil "
+"ein OMARS-Versuchsplan in vier Faktoren 21 Läufe braucht, um das vollständige Modell zweiter "
+"Ordnung zu schätzen; die größeren werden für dieses Modell erzeugt."
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"Two plots, one above the other, sharing a run-count axis. Upper: titer gained over the current "
+"recipe for OMARS designs of 13 to 31 runs and for the 27-run Box-Behnken and central composite "
+"designs, showing the median, the 10th to 90th percentile band and the worst case over two hundred "
+"campaigns each. Lower: the percentage of those campaigns in which the feed-rate main effect, the "
+"hold-temperature by downshift-day interaction and the hold-temperature quadratic were declared "
+"active."
+msgstr ""
+"Zwei Diagramme übereinander mit einer gemeinsamen Achse für die Anzahl der Versuchsläufe. Oben: "
+"der Titergewinn gegenüber der aktuellen Rezeptur für OMARS-Versuchspläne mit 13 bis 31 Läufen und "
+"für den Box-Behnken-Versuchsplan und den zentral zusammengesetzten Versuchsplan mit je 27 Läufen, "
+"mit dem Median, dem Band vom 10-%- bis zum 90-%-Perzentil und dem ungünstigsten Fall aus jeweils "
+"zweihundert Kampagnen. Unten: der Prozentsatz dieser Kampagnen, in denen der Haupteffekt der "
+"Zulaufrate, die Wechselwirkung zwischen Haltetemperatur und Tag der Temperaturabsenkung und der "
+"quadratische Term der Haltetemperatur als aktiv erklärt wurden."
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"What each design size buys, over two hundred simulated campaigns per design. Upper plot: the line "
+"is the median gain in titer at the recipe each campaign recommends, the band runs from the 10th to"
+" the 90th percentile, and the marks below are the worst campaign of the two hundred. The dashed "
+"line is the 2.006 g/L that was available. Lower plot: the percentage of the same campaigns in "
+"which the staged analysis declared each of three of the real effects active. The Box-Behnken and "
+"face-centred central composite designs, both 27 runs, are placed beside the 27-run OMARS in both "
+"plots."
+msgstr ""
+"Was jede Größe des Versuchsplans bringt, mit zweihundert simulierten Kampagnen pro Versuchsplan. "
+"Oberes Diagramm: Die Linie ist der Median des Titergewinns bei der Rezeptur, die jede Kampagne "
+"empfiehlt, das Band reicht vom 10-%- bis zum 90-%-Perzentil, und die Markierungen darunter sind "
+"die schlechteste der zweihundert Kampagnen. Die gestrichelte Linie sind die verfügbaren 2,006 g/L."
+" Unteres Diagramm: der Prozentsatz derselben Kampagnen, in denen die mehrstufige Analyse jeden von"
+" drei tatsächlich vorhandenen Effekten als aktiv erklärt hat. Der Box-Behnken-Versuchsplan und der"
+" flächenzentrierte zentral zusammengesetzte Versuchsplan, beide mit 27 Läufen, stehen in beiden "
+"Diagrammen neben dem OMARS-Versuchsplan mit 27 Läufen."
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"Gain in titer over the current recipe at each campaign's recommended recipe, and how often three "
+"real effects were declared, over two hundred campaigns per design."
+msgstr ""
+"Titergewinn gegenüber der aktuellen Rezeptur bei der von jeder Kampagne empfohlenen Rezeptur, und "
+"wie oft drei tatsächlich vorhandene Effekte als aktiv erklärt wurden, bei zweihundert Kampagnen "
+"pro Versuchsplan."
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "Design"
+msgstr "Versuchsplan"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "Median gain, g/L"
+msgstr "Median des Gewinns, g/L"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "10th percentile, g/L"
+msgstr "10-%-Perzentil, g/L"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "Worst, g/L"
+msgstr "Schlechtester Wert, g/L"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "Feed rate, %"
+msgstr "Zulaufrate, %"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "Hold x downshift, %"
+msgstr "Haltetemperatur x Absenkung, %"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "Hold curvature, %"
+msgstr "Krümmung der Haltetemperatur, %"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "OMARS, 13 runs"
+msgstr "OMARS, 13 Läufe"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "-0.02071"
+msgstr "-0,02071"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "-3.246"
+msgstr "-3,246"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "OMARS, 17 runs"
+msgstr "OMARS, 17 Läufe"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "0.8321"
+msgstr "0,8321"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "-0.8849"
+msgstr "-0,8849"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "OMARS, 21 runs"
+msgstr "OMARS, 21 Läufe"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "0.8573"
+msgstr "0,8573"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "-1.093"
+msgstr "-1,093"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "OMARS, 27 runs"
+msgstr "OMARS, 27 Läufe"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "0.9244"
+msgstr "0,9244"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "-1.118"
+msgstr "-1,118"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "OMARS, 31 runs"
+msgstr "OMARS, 31 Läufe"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "0.9236"
+msgstr "0,9236"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "0.5546"
+msgstr "0,5546"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "-0.3901"
+msgstr "-0,3901"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "Box-Behnken, 27 runs"
+msgstr "Box-Behnken, 27 Läufe"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "1.199"
+msgstr "1,199"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "-0.2215"
+msgstr "-0,2215"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "Face-centred central composite, 27 runs"
+msgstr "Flächenzentriert, zentral zusammengesetzt, 27 Läufe"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "0.9403"
+msgstr "0,9403"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "-0.03423"
+msgstr "-0,03423"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "-1.149"
+msgstr "-1,149"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"**13 and 17 runs**, and the 27-run Box-Behnken design, lose the most in their worst campaign. At "
+"13 runs the feed rate is seldom found, so the median campaign gains nothing, and a campaign that "
+"finds only interactions follows them to an edge of the region. At 17 runs the feed rate is found, "
+"but a design that finds it without the hold-temperature curvature sends the hold to an edge of the"
+" region."
+msgstr ""
+"Die OMARS-Versuchspläne mit **13 und 17 Läufen** und der Box-Behnken-Versuchsplan mit 27 Läufen "
+"verlieren in ihrer schlechtesten Kampagne am meisten. Bei 13 Läufen wird die Zulaufrate selten "
+"gefunden, daher gewinnt eine Kampagne im Median nichts, und eine Kampagne, die nur "
+"Wechselwirkungen findet, folgt ihnen bis an einen Rand des Bereichs. Bei 17 Läufen wird die "
+"Zulaufrate gefunden, aber wenn die Krümmung der Haltetemperatur dabei nicht gefunden wird, gerät "
+"die Haltetemperatur an einen Rand des Bereichs."
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"**The feed rate** is declared more often at 17 runs than at 21 or 27. The main effects are tested "
+"against an error estimate that is about half as large at 17 runs, so the same effect stands out "
+"more."
+msgstr ""
+"**Die Zulaufrate** wird bei 17 Läufen häufiger als aktiv erklärt als bei 21 oder 27. Die "
+"Haupteffekte werden gegen eine Fehlerschätzung geprüft, die bei 17 Läufen etwa halb so groß ist, "
+"sodass derselbe Effekt deutlicher hervortritt."
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"**21 runs**, the frontier, fits the full model but finds the hold-temperature curvature in only "
+"half of the campaigns; its variance factor for that term is the largest of the three ``Full`` "
+"sizes. Without the curvature, the interaction pairs a cold hold with a late downshift, which gains"
+" nearly as much as the median campaign at 27 runs."
+msgstr ""
+"**21 Läufe**, die Schätzbarkeitsgrenze, erlauben es, das vollständige Modell anzupassen, aber die "
+"Krümmung der Haltetemperatur wird nur in der Hälfte der Kampagnen gefunden; der Varianzfaktor für "
+"diesen Term ist hier der größte der drei ``Full``-Größen. Ohne die Krümmung verbindet die "
+"Wechselwirkung eine kalte Haltetemperatur mit einer späten Absenkung, und das gewinnt fast so viel"
+" wie eine Kampagne mit 27 Läufen im Median."
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"**27 and 31 runs** find all three effects in 85% of campaigns or more; the four extra runs raise "
+"the lower tail but not the median, which the form of the model limits."
+msgstr ""
+"Mit **27 und 31 Läufen** werden alle drei Effekte in 85 % der Kampagnen oder mehr gefunden; die "
+"vier zusätzlichen Läufe heben das untere Ende der Verteilung an, aber nicht den Median, den die "
+"Form des Modells begrenzt."
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"**The campaign of the worked study** gained 1.169 g/L, more than nine out of ten of the 27-run "
+"campaigns here. The median 27-run campaign gains 46% of what was available, not 58%."
+msgstr ""
+"**Die Kampagne der durchgerechneten Studie** gewann 1,169 g/L, mehr als neun von zehn der "
+"Kampagnen mit 27 Läufen hier. Im Median gewinnt eine Kampagne mit 27 Läufen 46 % des Verfügbaren, "
+"nicht 58 %."
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"**Box-Behnken** has the highest median but finds the interaction in 41% of campaigns; missing it "
+"leaves the hold and the downshift at today's settings, so the median campaign raises only the feed"
+" rate, which here does better than moving them. Its 10th percentile is the lowest of the three "
+"27-run designs."
+msgstr ""
+"**Box-Behnken** hat den höchsten Median, findet die Wechselwirkung aber nur in 41 % der Kampagnen."
+" Wird sie nicht gefunden, bleiben Haltetemperatur und Absenkung bei den heutigen Einstellungen; im"
+" Median erhöht eine Kampagne also nur die Zulaufrate, was hier besser abschneidet, als die beiden "
+"zu verändern. Das 10-%-Perzentil ist das niedrigste der drei Versuchspläne mit 27 Läufen."
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "**Face-centred central composite** is close to the 27-run OMARS design throughout."
+msgstr ""
+"Der **flächenzentrierte zentral zusammengesetzte** Versuchsplan liegt durchweg nahe am OMARS-"
+"Versuchsplan mit 27 Läufen."
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"The variance factor of the hold-temperature quadratic, the diagonal entry of "
+":math:`(\\mathbf{X}^T\\mathbf{X})^{-1}` for that term, at the three ``Full`` sizes:"
+msgstr ""
+"Der Varianzfaktor des quadratischen Terms der Haltetemperatur, also der Diagonaleintrag von "
+":math:`(\\mathbf{X}^T\\mathbf{X})^{-1}` für diesen Term, bei den drei ``Full``-Größen:"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "The model that generated the data"
+msgstr "Das Modell, das die Daten erzeugt hat"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"The simulator's kinetics are documented in ``process_improve.simulation.batch``. Three features "
+"shaped this study:"
+msgstr ""
+"Die Kinetik des Simulators ist in ``process_improve.simulation.batch`` dokumentiert. Drei Merkmale"
+" haben diese Studie geprägt:"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"**Hold temperature:** an optimum near 29.5 °C. A warmer hold spends feed on residual growth; a "
+"colder one arrests growth before enough biomass is built. Industrial processes more often settle "
+"between 31 and 33 °C."
+msgstr ""
+"**Haltetemperatur:** ein Optimum nahe 29,5 °C. Eine wärmere Haltetemperatur verbraucht Zulauf für "
+"weiteres Wachstum; eine kältere stoppt das Wachstum, bevor genug Biomasse aufgebaut ist. "
+"Industrielle Prozesse liegen häufiger zwischen 31 und 33 °C."
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"**Downshift day:** interacts with the hold. A cold hold favours a late downshift, a warm hold an "
+"early one."
+msgstr ""
+"**Tag der Temperaturabsenkung:** steht in Wechselwirkung mit der Haltetemperatur. Eine kalte "
+"Haltetemperatur spricht für eine späte Absenkung, eine warme für eine frühe."
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"**pH:** symmetric about 7.1, so no linear effect and no linear-by-linear interaction; its "
+"curvature depends on the other factors."
+msgstr ""
+"**pH-Wert:** symmetrisch um 7,1, also kein linearer Effekt und keine Wechselwirkung zwischen "
+"linearen Termen; seine Krümmung hängt von den anderen Faktoren ab."
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"Each batch's disturbance is an autocorrelated multiplier on growth and production, at 0.7 of the "
+"simulator's default, and the lot change is a 12% cut in feed substrate. From thirty batches the "
+"analysis:"
+msgstr ""
+"Die Störgröße jeder Charge ist ein autokorrelierter Multiplikator auf Wachstum und Produktion, mit"
+" dem 0,7-Fachen des Standardwerts des Simulators, und der Wechsel der Materialcharge ist eine "
+"Verringerung des Substrats im Zulauf um 12 %. Aus dreißig Chargen hat die Auswertung:"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"**found** the feed rate, the hold-temperature curvature, and the hold temperature's interactions "
+"with the downshift day and the feed rate;"
+msgstr ""
+"die Zulaufrate, die Krümmung der Haltetemperatur und die Wechselwirkungen der Haltetemperatur mit "
+"dem Tag der Temperaturabsenkung und mit der Zulaufrate **gefunden**;"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "**correctly declared** no pH main effect;"
+msgstr "**richtig festgestellt**, dass der pH-Wert keinen Haupteffekt hat;"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"**missed** the downshift-day curvature, which sent the downshift to the edge of the region, the "
+"downshift-day by feed-rate interaction, and four smaller terms: the hold-temperature and "
+"downshift-day main effects and the curvature in pH and in the feed rate."
+msgstr ""
+"**nicht gefunden**: die Krümmung im Tag der Temperaturabsenkung, wodurch die Absenkung an den Rand"
+" des Bereichs geriet, die Wechselwirkung zwischen Tag der Temperaturabsenkung und Zulaufrate und "
+"vier kleinere Terme: die Haupteffekte der Haltetemperatur und des Tags der Temperaturabsenkung "
+"sowie die Krümmung im pH-Wert und in der Zulaufrate."
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "How each result traces back to the OMARS properties"
+msgstr "Wie jedes Ergebnis auf die OMARS-Eigenschaften zurückgeht"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"Each result of this study follows from a property set out in :ref:`OMARS designs <DOE-omars-"
+"designs>`, and the miss that moved the recipe follows from the model rather than the design. Two "
+"checks make that concrete: the feed-rate estimate in the one-step, staged and marginal fits, and "
+"the power of a 5% *F*-test in the one-step fit to detect the true downshift-day curvature, against"
+" the error the analysis measures and against the replicate noise alone. The staged analysis tests "
+"the second-order terms differently, at 20% on a pooled error, so this power describes the one-step"
+" fit and not the procedure that missed the term."
+msgstr ""
+"Jedes Ergebnis dieser Studie folgt aus einer Eigenschaft, die in :ref:`OMARS-Versuchspläne <DOE-"
+"omars-designs>` beschrieben ist; der nicht gefundene Term, der die Rezeptur verschob, geht dagegen"
+" auf das Modell und nicht auf den Versuchsplan zurück. Zwei Prüfungen machen das konkret: die "
+"Schätzung für die Zulaufrate in der Anpassung in einem Schritt, in der mehrstufigen und in der "
+"marginalen Anpassung, und die Teststärke, mit der ein *F*-Test auf dem Niveau von 5 % in der "
+"Anpassung in einem Schritt die wahre Krümmung im Tag der Temperaturabsenkung erkennt, einmal gegen"
+" den in der Auswertung gemessenen Fehler und einmal nur gegen das Rauschen der Replikate. Die "
+"mehrstufige Analyse prüft die Terme zweiter Ordnung anders, auf dem Niveau von 20 % mit einem "
+"zusammengefassten Fehler. Diese Teststärke beschreibt also die Anpassung in einem Schritt und "
+"nicht das Verfahren, das den Term nicht gefunden hat."
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "In this study"
+msgstr "In dieser Studie"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "The property, from :ref:`OMARS designs <DOE-omars-designs>`"
+msgstr "Die Eigenschaft, aus :ref:`OMARS-Versuchspläne <DOE-omars-designs>`"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "27 runs fit all fifteen terms with 12 error degrees of freedom"
+msgstr "27 Läufe erlauben die Anpassung aller fünfzehn Terme mit 12 Freiheitsgraden für den Fehler"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"A foldover with one centre run fits the full model from :math:`k^2 + k + 1 = 21` runs; 27 runs is "
+"the ``Full df=12`` cell (:ref:`estimability frontier <DOE-omars-estimability-frontier>`)"
+msgstr ""
+"Mit einer Faltung mit einem Zentralpunktlauf lässt sich das vollständige Modell ab :math:`k^2 + k "
+"+ 1 = 21` Läufen anpassen; 27 Läufe sind die Zelle ``Full df=12`` (:ref:`Schätzbarkeitsgrenze "
+"<DOE-omars-estimability-frontier>`)"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "Foldover pairs kept in one block leave the block orthogonal to every main effect"
+msgstr ""
+"Gefaltete Paare, die in einem Block bleiben, lassen den Block orthogonal zu jedem Haupteffekt"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"The two runs of a foldover pair differ only in sign (:ref:`foldover pairs <DOE-omars-estimability-"
+"frontier>`)"
+msgstr ""
+"Die beiden Läufe eines gefalteten Paars unterscheiden sich nur im Vorzeichen (:ref:`gefaltete "
+"Paare <DOE-omars-estimability-frontier>`)"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "The feed-rate estimate is the same, 0.1018, in all three fits"
+msgstr "Die Schätzung für die Zulaufrate ist in allen drei Anpassungen gleich, 0,1018"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"Main effects are orthogonal to every second-order term (:ref:`OMARS designs <DOE-omars-designs>`)"
+msgstr ""
+"Die Haupteffekte sind orthogonal zu jedem Term zweiter Ordnung (:ref:`OMARS-Versuchspläne <DOE-"
+"omars-designs>`)"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "Strong heredity drops the hold-temperature terms"
+msgstr "Starke Vererbung schließt die Terme der Haltetemperatur aus"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"Heredity can drop the terms that locate an optimum (:ref:`analysis <DOE-analysing-economical-"
+"designs>`)"
+msgstr ""
+"Vererbung kann die Terme ausschließen, die ein Optimum lokalisieren (:ref:`Analyse <DOE-analysing-"
+"economical-designs>`)"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "The 13- and 17-run designs find the hold x downshift interaction less often"
+msgstr ""
+"Die Versuchspläne mit 13 und 17 Läufen finden die Wechselwirkung zwischen Haltetemperatur und "
+"Absenkung seltener"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"In a ``Quad`` cell only :math:`h - k` interactions, two and four here, can join the model "
+"(:ref:`reading the table <DOE-omars-reading-the-table>`)"
+msgstr ""
+"In einer ``Quad``-Zelle können nur :math:`h - k` Wechselwirkungen, hier zwei und vier, in das "
+"Modell aufgenommen werden (:ref:`die Tabelle lesen <DOE-omars-reading-the-table>`)"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "The downshift-day curvature is missed"
+msgstr "Die Krümmung im Tag der Temperaturabsenkung wird nicht gefunden"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "Power for a stated effect size (:ref:`nine measures <DOE-omars-metric-choice>`)"
+msgstr ""
+"Teststärke für eine angegebene Effektgröße (:ref:`neun Kennzahlen <DOE-omars-metric-choice>`)"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"The miss that moved the recipe comes from the model, not the design. A second-order model cannot "
+"follow the simulator exactly, so the error the analysis measures, 0.1030 on the log scale, is more"
+" than three times the replicate noise, 0.03070. That lowers the power of the one-step test to find"
+" the downshift-day curvature from 0.997 to 0.290."
+msgstr ""
+"Der nicht gefundene Term, der die Rezeptur verschob, geht auf das Modell zurück, nicht auf den "
+"Versuchsplan. Ein Modell zweiter Ordnung kann dem Simulator nicht genau folgen; deshalb ist der in"
+" der Auswertung gemessene Fehler, 0,1030 auf der logarithmischen Skala, mehr als dreimal so groß "
+"wie das Rauschen der Replikate, 0,03070. Dadurch sinkt die Teststärke, mit der die Anpassung in "
+"einem Schritt die Krümmung im Tag der Temperaturabsenkung findet, von 0,997 auf 0,290."
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid "**Readings**"
+msgstr "**Weiterführende Literatur**"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"Rosso, L., Lobry, J. R., Bajard, S. and Flandrois, J. P.: \"Convenient model to describe the "
+"combined effects of temperature and pH on microbial growth\", *Applied and Environmental "
+"Microbiology*, **61**, 610--616, 1995."
+msgstr ""
+"Rosso, L., Lobry, J. R., Bajard, S. and Flandrois, J. P.: \"Convenient model to describe the "
+"combined effects of temperature and pH on microbial growth\", *Applied and Environmental "
+"Microbiology*, **61**, 610--616, 1995."
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"Luedeking, R. and Piret, E. L.: \"A kinetic study of the lactic acid fermentation\", *Journal of "
+"Biochemical and Microbiological Technology and Engineering*, **1**, 393--412, 1959."
+msgstr ""
+"Luedeking, R. and Piret, E. L.: \"A kinetic study of the lactic acid fermentation\", *Journal of "
+"Biochemical and Microbiological Technology and Engineering*, **1**, 393--412, 1959."
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"Goos, P., Núñez Ares, J., Hameed, M.S.I. and Lanzerath, M.: \"An application of a mixed-level "
+"OMARS design to a polymerization experiment\", *Quality Engineering*, 2026. "
+"`doi:10.1080/08982112.2026.2698477 <https://doi.org/10.1080/08982112.2026.2698477>`__"
+msgstr ""
+"Goos, P., Núñez Ares, J., Hameed, M.S.I. and Lanzerath, M.: \"An application of a mixed-level "
+"OMARS design to a polymerization experiment\", *Quality Engineering*, 2026. "
+"`doi:10.1080/08982112.2026.2698477 <https://doi.org/10.1080/08982112.2026.2698477>`__"
+
+#: design-analysis-experiments/omars-worked-study.rst
+msgid ""
+"Jones, B. and Nachtsheim, C.J.: \"Blocking schemes for definitive screening designs\", "
+"*Technometrics*, **58**, 74--83, 2016."
+msgstr ""
+"Jones, B. and Nachtsheim, C.J.: \"Blocking schemes for definitive screening designs\", "
+"*Technometrics*, **58**, 74--83, 2016."

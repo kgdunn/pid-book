@@ -78,7 +78,7 @@ In addition to the risk of decreasing your market share (see the above 3 points)
 	.. index::
 		single: off-specification product
 
-#.	Off-specification products: must be reworked, disposed of, or sold at a loss or much lower profit. These costs are ultimately passed onto your customers, costing you money.
+#.	Off-specification products: must be reworked, disposed of, or sold at a loss or much lower profit. These costs either reduce your profit, or you pass them on to your customers in a higher price, which makes your product less competitive.
 
 Note: the above discussion assumes that you are able to quantify product quality with one or more univariate quality metrics and that these metrics are independent of each other. Quality is almost always a multivariate attribute of the product. We will :ref:`discuss the use of multivariate methods <SECTION_latent_variable_modelling>` to judge product quality later.
 

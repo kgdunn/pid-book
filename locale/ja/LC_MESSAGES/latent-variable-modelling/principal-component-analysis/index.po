@@ -1,0 +1,45 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: latent-variable-modelling/principal-component-analysis/index.rst
+msgid "Principal Component Analysis (PCA)"
+msgstr "主成分分析（PCA）"
+
+#: latent-variable-modelling/principal-component-analysis/index.rst
+msgid "Principal component analysis, PCA, builds a model for a matrix of data."
+msgstr "主成分分析（PCA）は、データの行列に対してモデルを構築します。"
+
+#: latent-variable-modelling/principal-component-analysis/index.rst
+msgid ""
+"A model is always an approximation of the system from where the data came. The objectives for "
+"which we use that model :ref:`can be varied <LVM_extracting_value_from_data>`."
+msgstr "モデルは常に、データの元になった系の近似です。そのモデルを使う目的は\\ :ref:`さまざまです <LVM_extracting_value_from_data>`\\ 。"
+
+#: latent-variable-modelling/principal-component-analysis/index.rst
+msgid ""
+"In this section we will start by visualizing the data as well as consider a simplified, geometric "
+"view of what a PCA model looks like. A mathematical analysis of PCA is also required to get a "
+"deeper understanding of PCA, so we go into some detail on that point, however it can be skipped on"
+" first reading."
+msgstr ""
+"この節では、まずデータを可視化し、PCA モデルがどのようなものかを、簡略化した幾何学的な見方で考えます。PCA "
+"をより深く理解するには数学的な分析も必要なので、その点についてもある程度詳しく説明します。ただし、最初に読むときは飛ばしてもかまいません。"
+
+#: latent-variable-modelling/principal-component-analysis/index.rst
+msgid ""
+"The first part of this section emphasizes the general interpretation of a PCA model, since this is"
+" a required step that any modeller will have to perform. We leave to the :ref:`second half of this"
+" section <LVM_preprocessing>` the important details of how to preprocess the raw data, how to "
+"actually calculate the PCA model, and how to validate and test it. This \"reverse\" order may be "
+"unsatisfying for some, but it is helpful to see how to use the model first, before going into "
+"details on its calculation."
+msgstr ""
+"この節の前半では、PCA モデルの一般的な解釈に重点を置きます。これは、モデルを作る人なら誰でも行わなければならない段階だからです。生データをどのように前処理するか、PCA "
+"モデルを実際にどのように計算するか、モデルをどのように検証しテストするかという重要な詳細は、\\ :ref:`この節の後半 <LVM_preprocessing>`\\ "
+"に回します。この「逆」の順序に満足できない人もいるかもしれませんが、計算の詳細に入る前に、まずモデルの使い方を見ておくと役に立ちます。"

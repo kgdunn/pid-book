@@ -1,0 +1,271 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: latent-variable-modelling/what-is-a-latent-variable.rst
+msgid "What is a latent variable?"
+msgstr "¿Qué es una variable latente?"
+
+#: latent-variable-modelling/what-is-a-latent-variable.rst
+msgid ""
+"We will take a look at what a latent variable is conceptually, geometrically, and mathematically."
+msgstr ""
+"Veremos qué es una variable latente desde el punto de vista conceptual, geométrico y matemático."
+
+#: latent-variable-modelling/what-is-a-latent-variable.rst
+msgid "Your health"
+msgstr "Su salud"
+
+#: latent-variable-modelling/what-is-a-latent-variable.rst
+msgid ""
+"Your overall health is a latent variable. But there isn't a single measurement of \"*health*\" "
+"that can be measured - it is a rather abstract concept. Instead we measure physical properties "
+"from our bodies, such as blood pressure, cholesterol level, weight, various distances (waist, "
+"hips, chest), blood sugar, temperature, and a variety of other measurements. These separate "
+"measurements can be used by a trained person to judge your health, based on their experience of "
+"seeing these values from a variety of healthy and unhealthy patients."
+msgstr ""
+"Su salud general es una variable latente. Pero no existe una medición única de la \"*salud*\" que "
+"se pueda tomar: es un concepto bastante abstracto. En su lugar medimos propiedades físicas del "
+"cuerpo, como la presión arterial, el nivel de colesterol, el peso, varias distancias (cintura, "
+"caderas, pecho), el azúcar en sangre, la temperatura y otras mediciones diversas. Una persona "
+"capacitada puede usar estas mediciones separadas para juzgar su salud, a partir de su experiencia "
+"de haber visto estos valores en pacientes sanos y enfermos."
+
+#: latent-variable-modelling/what-is-a-latent-variable.rst
+msgid ""
+"In this example, your *health* is a latent, or hidden variable. If we had a sensor for health, we "
+"could measure and use that variable, but since we don't, we use other measurements which all "
+"contribute in some way to assessing health."
+msgstr ""
+"En este ejemplo, su *salud* es una variable latente, es decir, oculta. Si tuviéramos un sensor de "
+"salud, podríamos medir y usar esa variable; como no lo tenemos, usamos otras mediciones, que "
+"contribuyen todas de alguna manera a evaluar la salud."
+
+#: latent-variable-modelling/what-is-a-latent-variable.rst
+msgid "Room temperature"
+msgstr "Temperatura de la habitación"
+
+#: latent-variable-modelling/what-is-a-latent-variable.rst
+msgid "**Conceptually**"
+msgstr "**Conceptualmente**"
+
+#: latent-variable-modelling/what-is-a-latent-variable.rst
+msgid ""
+"Imagine the room you are in has 4 temperature probes that sample and record the local temperature "
+"every 30 minutes. Here is an example of what the four measurements might look like over 3 days."
+msgstr ""
+"Imagine que la habitación en la que está tiene 4 sondas de temperatura que miden y registran la "
+"temperatura local cada 30 minutos. Este es un ejemplo de cómo podrían verse las cuatro mediciones "
+"a lo largo de 3 días."
+
+#: latent-variable-modelling/what-is-a-latent-variable.rst
+msgid "Four thermometer readings over three days, one panel per corner of the room"
+msgstr ""
+"Lecturas de cuatro termómetros durante tres días, un panel por cada esquina de la habitación"
+
+#: latent-variable-modelling/what-is-a-latent-variable.rst
+msgid "In table form, the first few measurements are:"
+msgstr "En forma de tabla, las primeras mediciones son:"
+
+#: latent-variable-modelling/what-is-a-latent-variable.rst
+msgid "Date"
+msgstr "Fecha"
+
+#: latent-variable-modelling/what-is-a-latent-variable.rst
+msgid "11 April 11:30"
+msgstr "11 de abril, 11:30"
+
+#: latent-variable-modelling/what-is-a-latent-variable.rst
+msgid "11 April 12:00"
+msgstr "11 de abril, 12:00"
+
+#: latent-variable-modelling/what-is-a-latent-variable.rst
+msgid "11 April 12:30"
+msgstr "11 de abril, 12:30"
+
+#: latent-variable-modelling/what-is-a-latent-variable.rst
+msgid "11 April 13:00"
+msgstr "11 de abril, 13:00"
+
+#: latent-variable-modelling/what-is-a-latent-variable.rst
+msgid "11 April 13:30"
+msgstr "11 de abril, 13:30"
+
+#: latent-variable-modelling/what-is-a-latent-variable.rst
+msgid "11 April 14:00"
+msgstr "11 de abril, 14:00"
+
+#: latent-variable-modelling/what-is-a-latent-variable.rst
+msgid ""
+"The general up and down fluctuations are due to the daily change in the room's temperature. The "
+"single, physical phenomenon being recorded in these four measurements is just the variation in "
+"room temperature."
+msgstr ""
+"Las fluctuaciones generales hacia arriba y hacia abajo se deben al cambio diario de la temperatura"
+" de la habitación. El único fenómeno físico que registran estas cuatro mediciones es simplemente "
+"la variación de la temperatura de la habitación."
+
+#: latent-variable-modelling/what-is-a-latent-variable.rst
+msgid ""
+"If we added two more thermometers in the middle of the room, we would expect these new "
+"measurements to show the same pattern as the other four. In that regard we can add as many "
+"thermometers as we like to the room, but we won't be recording some new, independent piece of "
+"information with each thermometer. There is only one true variable that drives all the temperature"
+" readings up and down: it is a latent variable."
+msgstr ""
+"Si añadiéramos dos termómetros más en el centro de la habitación, esperaríamos que estas nuevas "
+"mediciones mostraran el mismo patrón que las otras cuatro. En ese sentido, podemos añadir tantos "
+"termómetros como queramos, pero no registraremos con cada uno información nueva e independiente. "
+"Hay una sola variable verdadera que hace subir y bajar todas las lecturas de temperatura: es una "
+"variable latente."
+
+#: latent-variable-modelling/what-is-a-latent-variable.rst
+msgid ""
+"Notice that we don't necessarily have to know what *causes* the latent variable to move up and "
+"down (it could be the amount of sunlight on the building; it could be the air-conditioner's "
+"settings). All we know is that these temperature measurements just reflect the underlying "
+"phenomenon that drives the up-and-down movements in temperature; they are *correlated* with the "
+"latent variable."
+msgstr ""
+"Observe que no necesitamos saber qué *causa* que la variable latente suba y baje (podría ser la "
+"cantidad de luz solar sobre el edificio; podría ser el ajuste del aire acondicionado). Lo único "
+"que sabemos es que estas mediciones de temperatura reflejan el fenómeno subyacente que hace subir "
+"y bajar la temperatura; están *correlacionadas* con la variable latente."
+
+#: latent-variable-modelling/what-is-a-latent-variable.rst
+msgid ""
+"Notice also the sharp spike recorded at the back-left corner of the room could be due to an error "
+"in the temperature sensor. And the front part of the room showed a dip, maybe because the door was"
+" left open for an extended period; but not long enough to affect the other temperature readings.  "
+"These two events go against the general trend of the data, so we expect these periods of time to "
+"*stand out* in some way, so that we can detect them."
+msgstr ""
+"Observe también que el pico brusco registrado en la esquina trasera izquierda de la habitación "
+"podría deberse a un error del sensor de temperatura. Y la parte delantera de la habitación mostró "
+"una caída, quizá porque la puerta quedó abierta durante un período prolongado, pero no lo "
+"suficiente para afectar a las demás lecturas de temperatura. Estos dos sucesos van en contra de la"
+" tendencia general de los datos, así que esperamos que estos períodos *destaquen* de alguna "
+"manera, para poder detectarlos."
+
+#: latent-variable-modelling/what-is-a-latent-variable.rst
+msgid "**Mathematically**"
+msgstr "**Matemáticamente**"
+
+#: latent-variable-modelling/what-is-a-latent-variable.rst
+msgid ""
+"If we wanted to summarize the events taking place in the room we might just use the average of the"
+" recorded temperatures. Let's call this new, average variable :math:`t_1`, which summarizes the "
+"other four original temperature measurements :math:`x_1, x_2, x_3` and :math:`x_4`."
+msgstr ""
+"Si quisiéramos resumir lo que ocurre en la habitación, podríamos usar simplemente el promedio de "
+"las temperaturas registradas. Llamemos :math:`t_1` a esta nueva variable promedio, que resume las "
+"otras cuatro mediciones originales de temperatura :math:`x_1, x_2, x_3` y :math:`x_4`."
+
+#: latent-variable-modelling/what-is-a-latent-variable.rst
+msgid ""
+"and suitable values for each of the weights are :math:`p_{1,1} = p_{2,1} = p_{3,1} = p_{4,1} = "
+"1/4`."
+msgstr ""
+"y unos valores adecuados para cada uno de los pesos son :math:`p_{1,1} = p_{2,1} = p_{3,1} = "
+"p_{4,1} = 1/4`."
+
+#: latent-variable-modelling/what-is-a-latent-variable.rst
+msgid ""
+"Mathematically the correct way to say this is that :math:`t_1` is a :index:`linear combination "
+"<single: linear combination>` of the raw measurements (:math:`x_1, x_2, x_3` and :math:`x_4`) "
+"given by the weights (:math:`p_{1,1}, p_{2,1}, p_{3,1}, p_{4,1}`)."
+msgstr ""
+"Matemáticamente, la forma correcta de decirlo es que :math:`t_1` es una :index:`combinación lineal"
+" <single: linear combination>` de las mediciones sin procesar (:math:`x_1, x_2, x_3` y "
+":math:`x_4`) dada por los pesos (:math:`p_{1,1}, p_{2,1}, p_{3,1}, p_{4,1}`)."
+
+#: latent-variable-modelling/what-is-a-latent-variable.rst
+msgid "**Geometrically**"
+msgstr "**Geométricamente**"
+
+#: latent-variable-modelling/what-is-a-latent-variable.rst
+msgid ""
+"We can visualize the data from this system in several ways, but we will simply show a 3-D "
+"representation of the first 3 temperatures: :math:`x_1, x_2, x_3`."
+msgstr ""
+"Podemos visualizar los datos de este sistema de varias maneras, pero mostraremos simplemente una "
+"representación en 3-D de las 3 primeras temperaturas: :math:`x_1, x_2, x_3`."
+
+#: latent-variable-modelling/what-is-a-latent-variable.rst
+msgid ""
+"Three views, from three angles, of the same three-dimensional scatter plot of the temperatures x1,"
+" x2 and x3. The points lie close to a diagonal line through the cube, and a few points lie away "
+"from that line."
+msgstr ""
+"Tres vistas, desde tres ángulos, del mismo gráfico de dispersión tridimensional de las "
+"temperaturas x1, x2 y x3. Los puntos están cerca de una recta diagonal que atraviesa el cubo, y "
+"unos pocos puntos están alejados de esa recta."
+
+#: latent-variable-modelling/what-is-a-latent-variable.rst
+msgid ""
+"The 3 plots show the same set of data, just from different points of view. Each observation is a "
+"single dot, the location of which is determined by the recorded values of temperature, :math:`x_1,"
+" x_2` and :math:`x_3`. We will use this representation in the next section again."
+msgstr ""
+"Los 3 gráficos muestran el mismo conjunto de datos, solo que desde distintos puntos de vista. Cada"
+" observación es un solo punto, cuya posición está determinada por los valores registrados de "
+"temperatura, :math:`x_1, x_2` y :math:`x_3`. Volveremos a usar esta representación en la próxima "
+"sección."
+
+#: latent-variable-modelling/what-is-a-latent-variable.rst
+msgid ""
+"Note how correlated the data appear: forming a diagonal line across the cube's interior, with a "
+"few outliers (described above) that don't obey this trend."
+msgstr ""
+"Observe lo correlacionados que aparecen los datos: forman una línea diagonal que atraviesa el "
+"interior del cubo, con unos pocos valores atípicos (descritos anteriormente) que no siguen esta "
+"tendencia."
+
+#: latent-variable-modelling/what-is-a-latent-variable.rst
+msgid "The main points from this section are:"
+msgstr "Los puntos principales de esta sección son:"
+
+#: latent-variable-modelling/what-is-a-latent-variable.rst
+msgid ""
+"Latent variables capture, in some way, an underlying phenomenon in the system being investigated."
+msgstr ""
+"Las variables latentes captan, de alguna manera, un fenómeno subyacente del sistema que se "
+"investiga."
+
+#: latent-variable-modelling/what-is-a-latent-variable.rst
+msgid ""
+"After calculating the latent variables in a system, we can use these fewer number of variables, "
+"instead of the :math:`K` columns of raw data. This is because the actual measurements are "
+"*correlated* with the latent variable."
+msgstr ""
+"Después de calcular las variables latentes de un sistema, podemos usar este número menor de "
+"variables en lugar de las :math:`K` columnas de datos sin procesar. Esto es posible porque las "
+"mediciones reales están *correlacionadas* con la variable latente."
+
+#: latent-variable-modelling/what-is-a-latent-variable.rst
+msgid ""
+"The examples given so far showed what a single latent variable is. In practice we usually obtain "
+"several latent variables for a data array. At this stage you likely have more questions, such as "
+"\"*how many latent variables are there in a matrix*\" and \"*how are the values in* |P| "
+"*chosen*\", and \"*how do we know these latent variables are a good summary of the original "
+"data*\"?"
+msgstr ""
+"Los ejemplos vistos hasta ahora mostraron qué es una sola variable latente. En la práctica solemos"
+" obtener varias variables latentes para una matriz de datos. En este punto probablemente tenga más"
+" preguntas, como \"*¿cuántas variables latentes hay en una matriz?*\", \"*¿cómo se eligen los "
+"valores de* |P|\\ *?*\" y \"*¿cómo sabemos que estas variables latentes son un buen resumen de los"
+" datos originales?*\""
+
+#: latent-variable-modelling/what-is-a-latent-variable.rst
+msgid ""
+"We address these issues more formally in the next section on :ref:`principal component analysis "
+"<SECTION_PCA>`."
+msgstr ""
+"Tratamos estas cuestiones de manera más formal en la próxima sección, sobre el :ref:`análisis de "
+"componentes principales <SECTION_PCA>`."

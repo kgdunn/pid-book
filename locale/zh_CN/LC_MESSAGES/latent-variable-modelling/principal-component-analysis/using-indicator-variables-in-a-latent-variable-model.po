@@ -1,0 +1,62 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: latent-variable-modelling/principal-component-analysis/using-indicator-variables-in-a-latent-variable-model.rst
+msgid "Using indicator variables in a latent variable model"
+msgstr "在潜变量模型中使用指示变量"
+
+#: latent-variable-modelling/principal-component-analysis/using-indicator-variables-in-a-latent-variable-model.rst
+msgid ""
+"Indicator variables, also called dummy variables, are most often binary variables that indicate "
+"the presence or absence of a certain effect. For example, a variable that shows if reactor A or "
+"reactor B was used. Its value is either a 0 or a 1 in the data matrix |X|. A variable with more "
+"than two categories, such as three reactors, is entered as one 0/1 column per category: a single "
+"column that numbers the categories 1, 2, 3 would impose an order and an equal spacing on them. "
+"It's valid to include these sort of variables in a principal component analysis model where they "
+"are used and interpreted as any other continuous variable."
+msgstr ""
+"指示变量也称为虚拟变量，通常是二元变量，用来表示某种影响存在或不存在。例如，用一个变量表示使用的是反应器 A 还是反应器 B。它在数据矩阵 |X| 中的值为 0 或 "
+"1。如果变量的类别多于两个，例如三台反应器，应为每个类别输入一个 0/1 列：若用单独一列把各类别编号为 "
+"1、2、3，就会给它们强加一个次序和相等的间隔。在主成分分析模型中包含这类变量是合理的，它们的使用和解释方式与任何其他连续变量相同。"
+
+#: latent-variable-modelling/principal-component-analysis/using-indicator-variables-in-a-latent-variable-model.rst
+msgid ""
+"Sometimes these variables are imported into the computer software, but *not used in the model*. "
+"They are only used in the display of results, where the indicator variable is shown in a different"
+" colour or with a different marker shape. We will see :ref:`an example of this for process "
+"troubleshooting <LVM_troubleshooting>`, to help isolate causes for poor yield from a process:"
+msgstr ""
+"有时，这些变量被导入软件，但\\ **不在模型中使用**\\ 。它们只用于显示结果，即用不同的颜色或不同的标记形状来表示指示变量。我们将看到\\ :ref:`一个这样用于过程故障排查的例子 "
+"<LVM_troubleshooting>`\\ ，它有助于找出过程收率低的原因："
+
+#: latent-variable-modelling/principal-component-analysis/using-indicator-variables-in-a-latent-variable-model.rst
+msgid "Score plot with the poor-yield lots marked, beside the loadings plot of the six measurements"
+msgstr "标出了低收率批次的得分图，旁边是六个测量的载荷图"
+
+#: latent-variable-modelling/principal-component-analysis/using-indicator-variables-in-a-latent-variable-model.rst
+msgid ""
+"If the variable is included in the model then it is centered and scaled (preprocessed) like any "
+"other variable. Care must be taken to make sure this variable is reasonably balanced. There is no "
+"guide as to how balanced it needs to be, but there should be a good number of observations of both"
+" zeros and ones. The extreme case is where there are :math:`N` observations, and only 1 of them is"
+" a zero or a one, and the other :math:`N-1` observations are the rest. You are not likely to learn"
+" much from this variable in any case; furthermore, the scaling for this variable will be poor: "
+"after unit-variance scaling the single different observation has a value of about "
+":math:`\\sqrt{N}` standard deviations, so one component can end up describing that one row."
+msgstr ""
+"如果模型中包含该变量，就要像其他变量一样对它进行中心化和缩放（预处理）。必须注意确保这个变量是大致平衡的。需要平衡到什么程度并没有准则，但零和一的观测都应有相当的数量。极端的情形是：有 "
+":math:`N` 个观测，其中只有 1 个为零（或为一），其余 :math:`N-1` "
+"个观测都是另一个值。无论如何，您都不太可能从这个变量中了解到多少东西；此外，这个变量的缩放效果也会很差：缩放到单位方差之后，那个唯一不同的观测的值约为 :math:`\\sqrt{N}` "
+"个标准差，因此可能会有一个成分最终只描述这一行。"
+
+#: latent-variable-modelling/principal-component-analysis/using-indicator-variables-in-a-latent-variable-model.rst
+msgid ""
+"Interpreting these sort of variables in a loading plot is also no different; strong correlations "
+"with this variable are interpreted in the usual way."
+msgstr "在载荷图中解释这类变量也没有什么不同；与这个变量的强相关，按通常的方式解释。"

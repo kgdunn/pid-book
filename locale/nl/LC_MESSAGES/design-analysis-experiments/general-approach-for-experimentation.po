@@ -1,0 +1,220 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: nl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: design-analysis-experiments/general-approach-for-experimentation.rst
+msgid "General approach for experimentation"
+msgstr "Algemene aanpak van experimenten"
+
+#: design-analysis-experiments/general-approach-for-experimentation.rst
+msgid ""
+"We complete this section with some guidance for experimentation in general. The main point is that"
+" experiments are never run in one go. You will always have more questions after the first round. "
+"Box, Hunter and Hunter (*Statistics for Experimenters*, 2nd edition, Wiley, 2005) provide two "
+"pieces of guidance on this:"
+msgstr ""
+"We sluiten dit deel af met enkele algemene richtlijnen voor het experimenteren. Het belangrijkste "
+"punt is dat experimenten nooit in één keer worden uitgevoerd. Na de eerste ronde hebt u altijd "
+"meer vragen. Box, Hunter en Hunter (*Statistics for Experimenters*, 2e editie, Wiley, 2005) geven "
+"hierover twee richtlijnen:"
+
+#: design-analysis-experiments/general-approach-for-experimentation.rst
+msgid ""
+"\"The best time to plan an experiment is after you've done it\", a remark that they credit to R. "
+"A. Fisher. You will discover things from the previous experiment that you wish you had considered "
+"the first time around."
+msgstr ""
+"\"Het beste moment om een experiment te plannen is nadat u het hebt uitgevoerd\", een opmerking "
+"die zij toeschrijven aan R. A. Fisher. U ontdekt door het vorige experiment dingen waarmee u de "
+"eerste keer al graag rekening had gehouden."
+
+#: design-analysis-experiments/general-approach-for-experimentation.rst
+msgid ""
+"For the above reason, and as a rough rule, spend only about 25% of your time and budget on your "
+"first group of experiments. Keep some time aside to add more experiments and learn more about the "
+"system."
+msgstr ""
+"Om deze reden geldt als grove vuistregel: besteed slechts ongeveer 25% van uw tijd en budget aan "
+"uw eerste groep experimenten. Houd tijd over om meer experimenten toe te voegen en meer over het "
+"systeem te leren."
+
+#: design-analysis-experiments/general-approach-for-experimentation.rst
+msgid ""
+"Three principles underpin the design of any experiment: randomization, replication, and blocking. "
+":ref:`Randomization <DOE-randomization>` runs the experiments in random order, so that unmeasured "
+"disturbances show up as noise rather than biasing a particular factor. Replication repeats one or "
+"more factor-level combinations, which gives a *model-independent* estimate of the noise (the "
+":ref:`pure error <DOE-lack-of-fit>`), separate from the residuals of any fitted model. "
+":ref:`Blocking <DOE_blocking_section>` groups the runs so that a known nuisance source of "
+"variation, such as a change of raw-material batch or a passage of time, is absorbed by a block "
+"effect instead of contaminating the factor effects. Replicates that fall in different blocks also "
+"differ by the block effect, so pure error comes only from replicates within the same block."
+msgstr ""
+"Aan de opzet van elk experiment liggen drie principes ten grondslag: randomisatie, replicatie en "
+"blokindeling. Bij :ref:`randomisatie <DOE-randomization>` worden de experimenten in willekeurige "
+"volgorde uitgevoerd, zodat niet-gemeten verstoringen zichtbaar worden als ruis, in plaats van een "
+"bepaalde factor te vertekenen. Bij replicatie worden een of meer combinaties van factorniveaus "
+"opnieuw uitgevoerd; dat geeft een *modelonafhankelijke* schatting van de ruis (de :ref:`zuivere "
+"fout <DOE-lack-of-fit>`), los van de residuen van een gefit model. Bij :ref:`blokindeling "
+"<DOE_blocking_section>` worden de proeven gegroepeerd, zodat een bekende storende bron van "
+"variatie, zoals een andere batch grondstof of het verstrijken van de tijd, wordt opgevangen door "
+"een blokeffect in plaats van de factoreffecten te verstoren. Replicaten die in verschillende "
+"blokken vallen, verschillen ook door het blokeffect; de zuivere fout komt dus alleen uit "
+"replicaten binnen hetzelfde blok."
+
+#: design-analysis-experiments/general-approach-for-experimentation.rst
+msgid ""
+"The **first phase** is usually *screening*. Screening designs are used when developing new "
+"products and tremendous uncertainty exists; or sometimes when a system is operating so poorly that"
+" one receives the go-ahead to manipulate the operating conditions wide enough to potentially upset"
+" the process, but learn from it."
+msgstr ""
+"De **eerste fase** is meestal *screening*. Screeningsontwerpen worden gebruikt bij de ontwikkeling"
+" van nieuwe producten, wanneer de onzekerheid zeer groot is; of soms wanneer een systeem zo slecht"
+" werkt dat men toestemming krijgt om de bedrijfsomstandigheden zo ver te veranderen dat het proces"
+" mogelijk verstoord raakt, maar men ervan leert."
+
+#: design-analysis-experiments/general-approach-for-experimentation.rst
+msgid ""
+"The ranges for each factor may also be uncertain; this is a perfect opportunity to identify "
+"suitable ranges for each factor."
+msgstr ""
+"Ook het bereik van elke factor kan onzeker zijn; dit is een uitstekende gelegenheid om voor elke "
+"factor een geschikt bereik te bepalen."
+
+#: design-analysis-experiments/general-approach-for-experimentation.rst
+msgid ""
+"You also learn how to run the experiment on this system, as the operating protocol isn't always "
+"certain ahead of time. It is advisable to choose your first experiment to be the center point, "
+"since the first experiment will often \"fail\" for a variety of reasons (you discover that you "
+"need more equipment midway, you realize the protocol isn't sufficient, *etc*). Since the center "
+"point is not required to analyze the data, it is worth using that first run to learn about your "
+"system. If successful though, that center point run can be included in the least squares model."
+msgstr ""
+"U leert ook hoe u het experiment op dit systeem moet uitvoeren, want het protocol staat vooraf "
+"niet altijd vast. Het is aan te raden om als eerste experiment het centrumpunt te kiezen, omdat "
+"het eerste experiment vaak om allerlei redenen \"mislukt\" (u ontdekt halverwege dat u meer "
+"apparatuur nodig hebt, u merkt dat het protocol niet volstaat, *enz.*). Omdat het centrumpunt niet"
+" nodig is om de gegevens te analyseren, is het de moeite waard om die eerste proef te gebruiken om"
+" over uw systeem te leren. Lukt de proef wel, dan kan die centrumproef in het kleinste-"
+"kwadratenmodel worden opgenomen."
+
+#: design-analysis-experiments/general-approach-for-experimentation.rst
+msgid ""
+"Include as many factors into as few runs as possible. Use a saturated, resolution III design, or a"
+" Plackett and Burman design."
+msgstr ""
+"Neem zo veel mogelijk factoren op in zo weinig mogelijk proeven. Gebruik een verzadigd ontwerp met"
+" resolutie III of een Plackett-Burman-ontwerp."
+
+#: design-analysis-experiments/general-approach-for-experimentation.rst
+msgid ""
+"Main effects will be aliased with two-factor interactions, but this is a preliminary investigation"
+" to isolate the important effects."
+msgstr ""
+"De hoofdeffecten zijn dan aliassen van tweefactorinteracties, maar dit is een voorlopig onderzoek "
+"om de belangrijke effecten te vinden."
+
+#: design-analysis-experiments/general-approach-for-experimentation.rst
+msgid ""
+"When curvature or interactions are expected among a few active factors, a :ref:`definitive "
+"screening design <DOE-definitive-screening-designs>` or an :ref:`OMARS design <DOE-omars-designs>`"
+" is an alternative: it screens at three levels and keeps the main effects unaliased with the two-"
+"factor interactions, for more runs."
+msgstr ""
+"Als er kromming of interacties te verwachten zijn tussen enkele actieve factoren, is een "
+":ref:`definitief screeningsontwerp <DOE-definitive-screening-designs>` of een :ref:`OMARS-ontwerp "
+"<DOE-omars-designs>` een alternatief: dat screent op drie niveaus en de hoofdeffecten zijn daarin "
+"geen aliassen van de tweefactorinteracties, maar er zijn meer proeven voor nodig."
+
+#: design-analysis-experiments/general-approach-for-experimentation.rst
+msgid "The **second phase** is to add *sequential experiments* to the previous experiments."
+msgstr ""
+"In de **tweede fase** worden *sequentiële experimenten* aan de eerdere experimenten toegevoegd."
+
+#: design-analysis-experiments/general-approach-for-experimentation.rst
+msgid ""
+"Use the concept of foldover: switching the sign of the factor of interest to learn more about a "
+"single factor, or switch all signs to increase the design's resolution."
+msgstr ""
+"Gebruik het concept van spiegeling: keer het teken om van de factor waarin u geïnteresseerd bent, "
+"om meer over die ene factor te leren, of keer alle tekens om, om de resolutie van het ontwerp te "
+"verhogen."
+
+#: design-analysis-experiments/general-approach-for-experimentation.rst
+msgid ""
+"If you had a prior screening experiment, use the concept of projectivity in the important factors "
+"to limit the number of additional experiments required."
+msgstr ""
+"Als u al een screeningsexperiment hebt gedaan, gebruik dan het concept van projectiviteit in de "
+"belangrijke factoren om het aantal extra experimenten te beperken."
+
+#: design-analysis-experiments/general-approach-for-experimentation.rst
+msgid ""
+"Move to quarter and half-fractions of higher resolution, to better understand the main effects and"
+" 2-factor interactions."
+msgstr ""
+"Ga over op kwartfracties en halve fracties met een hogere resolutie, om de hoofdeffecten en de "
+"2-factorinteracties beter te begrijpen."
+
+#: design-analysis-experiments/general-approach-for-experimentation.rst
+msgid ""
+"Or let an :ref:`optimal design <DOE-optimal-designs>` algorithm choose the runs to add to the ones"
+" already made."
+msgstr ""
+"Of laat een algoritme voor een :ref:`optimaal ontwerp <DOE-optimal-designs>` de proeven kiezen die"
+" u toevoegt aan de proeven die al zijn gedaan."
+
+#: design-analysis-experiments/general-approach-for-experimentation.rst
+msgid ""
+"The **third phase** is to start *optimizing* by exploring the response surface using the important"
+" variables discovered in the prior phases."
+msgstr ""
+"In de **derde fase** begint het *optimaliseren*: het responsoppervlak wordt verkend met de "
+"belangrijke variabelen die in de vorige fasen zijn gevonden."
+
+#: design-analysis-experiments/general-approach-for-experimentation.rst
+msgid ""
+"Use full or half-fraction factorials to estimate the direction of steepest ascent or descent."
+msgstr ""
+"Gebruik volledig factoriële ontwerpen of halve fracties om de richting van de steilste stijging of"
+" daling te schatten."
+
+#: design-analysis-experiments/general-approach-for-experimentation.rst
+msgid ""
+"Once you approach the optimum, then second order effects and curvature must be added to locate the"
+" optimum."
+msgstr ""
+"Zodra u het optimum nadert, moeten tweedeorde-effecten en kromming worden toegevoegd om het "
+"optimum te vinden."
+
+#: design-analysis-experiments/general-approach-for-experimentation.rst
+msgid ""
+"If the first phase used a definitive screening or OMARS design, its runs may already support a "
+"second-order model in the active factors."
+msgstr ""
+"Als in de eerste fase een definitief screeningsontwerp of een OMARS-ontwerp is gebruikt, zijn de "
+"proeven daarvan mogelijk al voldoende voor een tweedeordemodel in de actieve factoren."
+
+#: design-analysis-experiments/general-approach-for-experimentation.rst
+msgid ""
+"The **fourth phase** is to *maintain the process optimum* using the concepts of evolutionary "
+"operation (EVOP)."
+msgstr ""
+"In de **vierde fase** wordt *het procesoptimum behouden* met de concepten van evolutionaire "
+"bedrijfsvoering (EVOP)."
+
+#: design-analysis-experiments/general-approach-for-experimentation.rst
+msgid ""
+"Where the process allows small deliberate changes, an EVOP program helps to track the optimum as "
+"raw materials change, as fouling and catalyst deactivation take place, and as other slow moving "
+"disturbances have an effect."
+msgstr ""
+"Waar het proces kleine, bewuste veranderingen toelaat, helpt een EVOP-programma om het optimum te "
+"volgen terwijl de grondstoffen veranderen, vervuiling en deactivering van de katalysator optreden "
+"en andere langzaam veranderende verstoringen effect hebben."

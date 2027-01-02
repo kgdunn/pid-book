@@ -1,0 +1,46 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: contents.rst
+msgid "Table of Contents"
+msgstr "目次"
+
+#: contents.rst
+msgid "Process Improvement Using Data"
+msgstr "Process Improvement Using Data"
+
+#: contents.rst
+msgid ""
+"This book is free to read here, or to download as a `PDF <https://learnche.org/pid/PID.pdf>`_. It "
+"covers the methods engineers and scientists use with process data: visualization, univariate "
+"statistics, process monitoring, least squares models, designed experiments, and latent variable "
+"models such as PCA and PLS."
+msgstr ""
+"本書は、このサイトで無料で読むことも、\\ `PDF <https://learnche.org/pid/PID.pdf>`__ "
+"としてダウンロードすることもできます。技術者や科学者がプロセスデータに対して使う手法、すなわち可視化、単変量統計、プロセス監視、最小二乗モデル、計画された実験、そして PCA や PLS "
+"などの潜在変数モデルを扱います。"
+
+#: contents.rst
+msgid ""
+"The Python examples in chapters 1 to 6 each have a **Run in browser** button, as under the "
+"raincloud plot in :doc:`box plots <data-visualization/box-plots>`. A click starts Python in your "
+"browser tab, runs the example on its data set and draws the result under the code, with nothing to"
+" install. The examples use `process-improve <https://github.com/kgdunn/process-improve>`_, the "
+"book's open-source Python package."
+msgstr ""
+"第 1 章から第 6 章までの Python の例には、それぞれ **Run in browser** ボタン（ブラウザーで実行）があります。たとえば、\\ :doc:`箱ひげ図 <data-"
+"visualization/box-plots>`\\ の節にあるレインクラウドプロット（\\ *raincloud plot*\\ ）の下のボタンです。クリックすると、ブラウザーのタブの中で "
+"Python が起動し、その例をデータセットに対して実行して、結果をコードの下に描きます。何もインストールする必要はありません。例では、本書のオープンソースの Python パッケージである "
+"`process-improve <https://github.com/kgdunn/process-improve>`__ を使っています。"
+
+#: contents.rst
+msgid ""
+"One figure from each of chapters 1 to 6, each drawn by one of the book's examples, above its Run "
+"in browser button."
+msgstr "第 1 章から第 6 章までの各章から一つずつ選んだ図。それぞれ本書の例の一つが描いたもので、その例の Run in browser ボタンの上に表示される。"

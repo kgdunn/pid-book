@@ -1,0 +1,53 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: latent-variable-modelling/principal-component-analysis/index.rst
+msgid "Principal Component Analysis (PCA)"
+msgstr "Analyse en composantes principales (PCA)"
+
+#: latent-variable-modelling/principal-component-analysis/index.rst
+msgid "Principal component analysis, PCA, builds a model for a matrix of data."
+msgstr "L'analyse en composantes principales, PCA, construit un modèle pour une matrice de données."
+
+#: latent-variable-modelling/principal-component-analysis/index.rst
+msgid ""
+"A model is always an approximation of the system from where the data came. The objectives for "
+"which we use that model :ref:`can be varied <LVM_extracting_value_from_data>`."
+msgstr ""
+"Un modèle est toujours une approximation du système d'où proviennent les données. Les objectifs "
+"pour lesquels nous utilisons ce modèle :ref:`peuvent être variés "
+"<LVM_extracting_value_from_data>`."
+
+#: latent-variable-modelling/principal-component-analysis/index.rst
+msgid ""
+"In this section we will start by visualizing the data as well as consider a simplified, geometric "
+"view of what a PCA model looks like. A mathematical analysis of PCA is also required to get a "
+"deeper understanding of PCA, so we go into some detail on that point, however it can be skipped on"
+" first reading."
+msgstr ""
+"Dans cette section, nous commençons par visualiser les données et par considérer une vue "
+"géométrique simplifiée de ce à quoi ressemble un modèle PCA. Une analyse mathématique de la PCA "
+"est également nécessaire pour mieux la comprendre ; nous entrons donc dans certains détails sur ce"
+" point, mais on peut les passer en première lecture."
+
+#: latent-variable-modelling/principal-component-analysis/index.rst
+msgid ""
+"The first part of this section emphasizes the general interpretation of a PCA model, since this is"
+" a required step that any modeller will have to perform. We leave to the :ref:`second half of this"
+" section <LVM_preprocessing>` the important details of how to preprocess the raw data, how to "
+"actually calculate the PCA model, and how to validate and test it. This \"reverse\" order may be "
+"unsatisfying for some, but it is helpful to see how to use the model first, before going into "
+"details on its calculation."
+msgstr ""
+"La première partie de cette section met l'accent sur l'interprétation générale d'un modèle PCA, "
+"puisque c'est une étape nécessaire que toute personne qui construit un modèle devra réaliser. Nous"
+" laissons pour la :ref:`seconde moitié de cette section <LVM_preprocessing>` les détails "
+"importants : comment prétraiter les données brutes, comment calculer le modèle PCA, et comment le "
+"valider et le tester. Cet ordre \"inversé\" peut paraître peu satisfaisant à certains, mais il est"
+" utile de voir d'abord comment utiliser le modèle, avant d'entrer dans les détails de son calcul."

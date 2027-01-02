@@ -1,0 +1,275 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
+msgid "Hotelling's T²"
+msgstr "호텔링의 T²"
+
+#: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
+msgid ""
+"The final quantity from a PCA model that we need to consider is called Hotelling's |T2| value. "
+"Some PCA models will have many components, :math:`A`, so an initial screening of these components "
+"using score scatterplots will require reviewing :math:`A(A-1)/2` scatterplots. The |T2| value for "
+"the :math:`i^\\text{th}` observation is defined as:"
+msgstr ""
+"PCA 모형에서 마지막으로 살펴볼 양은 호텔링의 |T2| 값입니다. 어떤 PCA 모형에는 성분이 많이(:math:`A`\\ 개) 있으므로, 스코어 산점도를 사용하여 이 성분들을"
+" 처음 살펴보려면 :math:`A(A-1)/2`\\ 개의 산점도를 검토해야 합니다. :math:`i^\\text{th}`\\ 번째 관측값의 |T2| 값은 다음과 같이 "
+"정의합니다."
+
+#: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
+msgid ""
+"where the :math:`s_a^2` values are constants: :math:`s_a^2` is the variance of the "
+":math:`a^\\text{th}` score, calculated from the :math:`N` observations used to build the model, "
+"with :math:`N-1` in the denominator. The easiest interpretation is that |T2| is a scalar number "
+"that summarizes all the score values. Some other properties regarding |T2|:"
+msgstr ""
+"여기서 :math:`s_a^2` 값은 상수입니다. :math:`s_a^2`\\ 은 :math:`a^\\text{th}`\\ 번째 스코어의 분산으로, 모형을 만드는 데 사용한 "
+":math:`N`\\ 개의 관측값에서 :math:`N-1`\\ 을 분모로 하여 계산합니다. 가장 쉬운 해석은 |T2|\\ 이 모든 스코어 값을 요약하는 하나의 숫자(스칼라)라는"
+" 것입니다. |T2|\\ 의 다른 성질은 다음과 같습니다."
+
+#: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
+msgid "It is a positive number, greater than or equal to zero."
+msgstr "0보다 크거나 같은 수입니다."
+
+#: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
+msgid ""
+"It is a squared distance, measured within the (hyper)plane from its center to the projection of "
+"the observation, with each score first divided by its standard deviation, so that every component "
+"counts equally."
+msgstr "(초)평면 안에서 그 중심으로부터 관측값의 투영까지 잰 거리의 제곱입니다. 이때 각 스코어를 먼저 그 표준편차로 나누므로 모든 성분이 똑같이 반영됩니다."
+
+#: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
+msgid ""
+"An observation that projects onto the model's center (usually the observation where every value is"
+" at the mean), has :math:`T^2 = 0`."
+msgstr "모형의 중심으로 투영되는 관측값(보통 모든 값이 평균인 관측값)에서는 :math:`T^2 = 0`\\ 입니다."
+
+#: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
+msgid ""
+"The limit for |T2| depends on which observations it judges. Below the 95% limit we expect, under "
+"normal conditions, to find 95% of the observations. For a model built from :math:`N` observations "
+"with :math:`A` components, the 95% limit for a new observation, one not used to build the model, "
+"comes from the :math:`F`-distribution:"
+msgstr ""
+"|T2|\\ 의 한계는 어떤 관측값을 판정하는지에 따라 달라집니다. 정상 조건에서는 관측값의 95%가 95% 한계 아래에 있을 것으로 예상합니다. 관측값 :math:`N`\\ "
+"개로 만들고 성분이 :math:`A`\\ 개인 모형에서, 새로운 관측값, 즉 모형을 만드는 데 사용하지 않은 관측값에 대한 95% 한계는 :math:`F`-분포에서 나옵니다."
+
+#: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
+msgid ""
+"where :math:`F_{0.95}(A, N-A)` is the 95th percentile of the :math:`F`-distribution with :math:`A`"
+" and :math:`N-A` degrees of freedom. The 95% limit for one of the :math:`N` observations used to "
+"build the model comes from the beta distribution, and is smaller:"
+msgstr ""
+"여기서 :math:`F_{0.95}(A, N-A)`\\ 는 자유도가 :math:`A`\\ 와 :math:`N-A`\\ 인 :math:`F`-분포의 95번째 백분위수입니다. "
+"모형을 만드는 데 사용한 :math:`N`\\ 개의 관측값 가운데 하나에 대한 95% 한계는 베타분포에서 나오며, 더 작습니다."
+
+#: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
+msgid ""
+"where :math:`B_{0.95}(a, b)` is the 95th percentile of the beta distribution with shape parameters"
+" :math:`a` and :math:`b`. Tracy, Young and Mason give both in \"Multivariate control charts for "
+"individual observations\", *Journal of Quality Technology*, **24** (2), 88-95, 1992. The section "
+"on :ref:`why a new observation needs a wider limit <LVM-Hotellings-T2-judged-rows>` explains the "
+"difference. The 460 tablets in the figure below were used to build the model, so they are drawn "
+"against the beta limit, at 95% and at 99%. The model has three components, so |T2| and both limits"
+" in the figure are for :math:`A=3`."
+msgstr ""
+"여기서 :math:`B_{0.95}(a, b)`\\ 는 형상 모수가 :math:`a`\\ 와 :math:`b`\\ 인 베타분포의 95번째 백분위수입니다. 두 식은 모두 "
+"Tracy, Young, Mason의 \"Multivariate control charts for individual observations\", *Journal of "
+"Quality Technology*, **24** (2), 88-95, 1992에 나와 있습니다. :ref:`새로운 관측값에 더 넓은 한계가 필요한 이유 <LVM-"
+"Hotellings-T2-judged-rows>`\\ 에 대한 절에서 그 차이를 설명합니다. 아래 그림의 정제 460개는 모형을 만드는 데 사용했으므로, 95%와 99%의 "
+"베타분포 한계에 대해 그렸습니다. 이 모형의 성분은 세 개이므로, 그림의 |T2|\\ 과 두 한계는 모두 :math:`A=3`\\ 에 대한 것입니다."
+
+#: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
+msgid "Hotelling's T-squared per tablet against the 95% and 99% limits"
+msgstr "정제별 호텔링의 T 제곱 값과 95% 및 99% 한계"
+
+#: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
+msgid ""
+"It is useful to consider the case when :math:`A=2`, and fix the |T2| value at its 95% limit, for "
+"example, call that :math:`T^2_{A=2, 0.95}`. Using the definition for |T2|:"
+msgstr ""
+":math:`A=2`\\ 인 경우를 생각해 보는 것이 도움이 됩니다. |T2| 값을, 예를 들어 95% 한계로 고정하고 이를 :math:`T^2_{A=2, 0.95}`\\ 라고"
+" 합시다. |T2|\\ 의 정의를 사용하면 다음과 같습니다."
+
+#: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
+msgid ""
+"On a scatterplot of :math:`t_1` vs :math:`t_2` for all observations, this would be the equation of"
+" an ellipse, centered at the origin. You will often see this ellipse shown on :math:`t_a` vs "
+":math:`t_b` scatterplots of the scores. For a model with two components, points inside this "
+"elliptical region are below the 95% limit for |T2|. For a model with more components, the ellipse "
+"judges only the two scores that are plotted."
+msgstr ""
+"모든 관측값에 대한 :math:`t_1` 대 :math:`t_2`\\ 의 산점도에서 이것은 중심이 원점에 있는 타원의 식이 됩니다. :math:`t_a` 대 "
+":math:`t_b`\\ 의 스코어 산점도에서 이 타원을 자주 보게 될 것입니다. 성분이 두 개인 모형에서는 이 타원 영역 안에 있는 점이 |T2|\\ 의 95% 한계 아래에 "
+"있습니다. 성분이 더 많은 모형에서는 타원이 그림에 그린 두 스코어만 판정합니다."
+
+#: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
+msgid ""
+"The same principle holds for :math:`A>2`, except the ellipse becomes an ellipsoid (think of a "
+"rugby-ball shaped object for :math:`A=3`). The general interpretation is that if a point is within"
+" this ellipsoid, then it is also below the |T2| limit, if |T2| were to be plotted on a line."
+msgstr ""
+":math:`A>2`\\ 일 때도 같은 원리가 성립하며, 타원이 타원체가 된다는 점만 다릅니다(:math:`A=3`\\ 이면 럭비공 모양의 물체를 생각하십시오). 일반적으로 "
+"해석하면, 점이 이 타원체 안에 있으면 |T2|\\ 을 선 그림으로 그렸을 때에도 |T2| 한계 아래에 있습니다."
+
+#: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
+msgid "Score plot of the tablet spectra with the 95% and 99% T-squared ellipses for two components"
+msgstr "성분이 두 개일 때의 95%와 99% T 제곱 타원을 함께 그린 정제 스펙트럼의 스코어 그림"
+
+#: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
+msgid "Why a new observation needs a wider T² limit"
+msgstr "새로운 관측값에 더 넓은 T² 한계가 필요한 이유"
+
+#: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
+msgid ""
+"A new observation needs a wider |T2| limit than an observation used to build the model, because "
+"the :math:`N` observations that build the model also set the centre and the spread that |T2| is "
+"measured against. Each of them takes part in both estimates, and a new observation takes part in "
+"neither."
+msgstr ""
+"새로운 관측값에는 모형을 만드는 데 사용한 관측값보다 더 넓은 |T2| 한계가 필요합니다. 모형을 만드는 :math:`N`\\ 개의 관측값이 |T2|\\ 을 재는 기준이 되는 "
+"중심과 퍼짐도 정하기 때문입니다. 이 관측값들은 각각 두 추정에 모두 참여하지만, 새로운 관측값은 어느 쪽에도 참여하지 않습니다."
+
+#: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
+msgid ""
+"**The centre.** The model's centre is the average of the :math:`N` observations, so the variance "
+"of an observation's deviation from it is :math:`\\sigma^2(N-1)/N` for one of them, and "
+":math:`\\sigma^2(N+1)/N` for a new one."
+msgstr ""
+"**중심.** 모형의 중심은 관측값 :math:`N`\\ 개의 평균입니다. 따라서 중심에서 벗어난 편차의 분산은, 그 가운데 하나의 경우에는 "
+":math:`\\sigma^2(N-1)/N`\\ 이고, 새로운 관측값의 경우에는 :math:`\\sigma^2(N+1)/N`\\ 입니다."
+
+#: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
+msgid ""
+"**The spread.** The score variances :math:`s_a^2` are estimated from the same :math:`N` "
+"observations, so an observation far out along a component raises that component's variance, which "
+"pulls its own |T2| back."
+msgstr ""
+"**퍼짐.** 스코어의 분산 :math:`s_a^2`\\ 은 같은 :math:`N`\\ 개의 관측값에서 추정합니다. 따라서 한 성분을 따라 멀리 떨어진 관측값은 그 성분의 "
+"분산을 키우고, 이 때문에 자신의 |T2|\\ 이 작아집니다."
+
+#: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
+msgid ""
+"As a result, the |T2| of an observation used to build the model can never exceed "
+":math:`(N-1)^2/N`, and it follows the scaled beta distribution. Nothing bounds the |T2| of a new "
+"observation, which follows the heavier tail of the :math:`F`-distribution. For the two limits to "
+"flag the same 5% of observations, the limit for a new observation has to be the larger one."
+msgstr ""
+"그 결과 모형을 만드는 데 사용한 관측값의 |T2|\\ 은 결코 :math:`(N-1)^2/N`\\ 을 넘을 수 없으며, 척도화된 베타분포를 따릅니다. 새로운 관측값의 "
+"|T2|\\ 에는 상한이 없으며, 꼬리가 더 두꺼운 :math:`F`-분포를 따릅니다. 두 한계가 똑같이 관측값의 5%를 이상으로 표시하려면, 새로운 관측값의 한계가 더 커야 "
+"합니다."
+
+#: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
+msgid ""
+"For a model of :math:`N = 10` observations with :math:`A = 2` components, no observation used to "
+"build it can have a |T2| above :math:`9^2/10 = 8.1`. The 95% limit for those observations is 4.66,"
+" and for a new observation it is 11.04."
+msgstr ""
+"성분이 :math:`A = 2`\\ 개이고 관측값이 :math:`N = 10`\\ 개인 모형에서, 모형을 만드는 데 사용한 어떤 관측값도 |T2|\\ 이 "
+":math:`9^2/10 = 8.1`\\ 보다 클 수 없습니다. 이 관측값들의 95% 한계는 4.66이고, 새로운 관측값의 한계는 11.04입니다."
+
+#: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
+msgid ""
+"A third limit, :math:`A(N-1)/(N-A) \\, F_{0.95}(A, N-A)`, is often drawn for the observations used"
+" to build the model. It is the limit for an observation measured against a known centre and a "
+"spread estimated from other observations, so it lies close to the limit for a new observation: "
+"10.03 for the model of 10 observations. That is more than 8.1, the largest |T2| any of those 10 "
+"observations can have, so this limit can never flag one of them."
+msgstr ""
+"세 번째 한계 :math:`A(N-1)/(N-A) \\, F_{0.95}(A, N-A)`\\ 를 모형을 만드는 데 사용한 관측값에 대해 그리는 경우가 많습니다. 이것은 알려진 "
+"중심과 다른 관측값에서 추정한 퍼짐을 기준으로 잰 관측값에 대한 한계이므로, 새로운 관측값의 한계에 가깝습니다. 관측값이 10개인 모형에서는 10.03입니다. 이는 그 관측값 "
+"10개가 가질 수 있는 가장 큰 |T2|\\ 인 8.1보다 크므로, 이 한계로는 그 가운데 어떤 관측값도 결코 이상으로 표시할 수 없습니다."
+
+#: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
+msgid ""
+"The code below computes the three 95% limits, and the largest |T2| of an observation used to build"
+" the model, for three model sizes:"
+msgstr "아래 코드는 세 가지 모형 크기에 대해 세 가지 95% 한계와, 모형을 만드는 데 사용한 관측값의 가장 큰 |T2|\\ 을 계산합니다."
+
+#: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
+msgid ""
+"The 95% limits for |T2|, and the largest |T2| that an observation used to build the model can "
+"have."
+msgstr "|T2|\\ 의 95% 한계와, 모형을 만드는 데 사용한 관측값이 가질 수 있는 가장 큰 |T2|."
+
+#: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
+msgid "Model"
+msgstr "모형"
+
+#: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
+msgid "Observation used to build the model (beta)"
+msgstr "모형을 만드는 데 사용한 관측값(베타)"
+
+#: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
+msgid "New observation (:math:`F`)"
+msgstr "새로운 관측값(:math:`F`)"
+
+#: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
+msgid "Largest |T2| of an observation used to build the model"
+msgstr "모형을 만드는 데 사용한 관측값의 가장 큰 |T2|"
+
+#: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
+msgid ""
+"Drawn against :math:`N` for :math:`A = 2`, the three limits show where the third one falls below "
+"the largest |T2| an observation used to build the model can have:"
+msgstr ""
+":math:`A = 2`\\ 일 때 세 한계를 :math:`N`\\ 에 대해 그리면, 세 번째 한계가 어디에서 모형을 만드는 데 사용한 관측값이 가질 수 있는 가장 큰 "
+"|T2|\\ 보다 작아지는지 알 수 있습니다."
+
+#: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
+msgid ""
+"The three 95% limits for T-squared with two components, against the number of observations from 4 "
+"to 30, with the largest T-squared an observation used to build the model can have; the middle "
+"limit lies above that bound up to 11 observations."
+msgstr ""
+"성분이 두 개일 때 T 제곱의 세 가지 95% 한계를 관측값의 수 4개에서 30개까지에 대해 그리고, 모형을 만드는 데 사용한 관측값이 가질 수 있는 가장 큰 T 제곱을 함께 "
+"나타낸 그림. 가운데 한계는 관측값이 11개일 때까지 그 상한보다 위에 있습니다."
+
+#: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
+msgid ""
+"The three 95% limits for |T2| of a two-component model, against the number of observations "
+":math:`N` used to build it, with the largest |T2| one of those observations can have (dotted). Up "
+"to :math:`N = 11` the :math:`A(N-1)/(N-A) \\, F` limit lies above that bound, so it cannot flag "
+"any of them. As :math:`N` grows, the three limits approach each other."
+msgstr ""
+"성분이 두 개인 모형의 |T2|\\ 에 대한 세 가지 95% 한계를, 모형을 만드는 데 사용한 관측값의 수 :math:`N`\\ 에 대해 그린 그림. 그 관측값 가운데 하나가 "
+"가질 수 있는 가장 큰 |T2|\\ 도 함께 나타냈습니다(점선). :math:`N = 11`\\ 까지는 :math:`A(N-1)/(N-A) \\, F` 한계가 그 상한보다 위에"
+" 있으므로 어떤 관측값도 이상으로 표시할 수 없습니다. :math:`N`\\ 이 커질수록 세 한계는 서로 가까워집니다."
+
+#: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
+msgid ""
+"The beta and :math:`F` limits are exact when the :math:`A` scores are a fixed set of normally "
+"distributed variables. The scores of a PCA or PLS model are not fixed: the loadings that define "
+"them are calculated from the same :math:`N` observations. For these scores both limits are "
+"approximations, which improve as :math:`N` grows, and the beta limit still respects the bound "
+":math:`(N-1)^2/N`. The components are chosen to have the largest variance among the :math:`N` "
+"observations, so :math:`s_a^2` overstates the variance a new observation has along them, and the "
+":math:`F` limit for a new observation is somewhat too wide when :math:`N` is small."
+msgstr ""
+"스코어 :math:`A`\\ 개가 정규분포를 따르는 고정된 변수들이면 베타분포 한계와 :math:`F`-분포 한계는 정확합니다. 그러나 PCA 모형이나 PLS 모형의 스코어는 "
+"고정되어 있지 않습니다. 스코어를 정의하는 로딩을 같은 :math:`N`\\ 개의 관측값에서 계산하기 때문입니다. 이러한 스코어에서는 두 한계가 모두 근사이며, "
+":math:`N`\\ 이 커질수록 근사가 좋아집니다. 베타분포 한계는 이때도 상한 :math:`(N-1)^2/N`\\ 을 넘지 않습니다. 성분은 :math:`N`\\ 개의 "
+"관측값에서 분산이 가장 크도록 선택합니다. 따라서 :math:`s_a^2`\\ 은 새로운 관측값이 그 성분을 따라 가지는 분산을 과대평가하며, :math:`N`\\ 이 작을 때"
+" 새로운 관측값에 대한 :math:`F`-분포 한계는 필요한 것보다 다소 넓습니다."
+
+#: latent-variable-modelling/principal-component-analysis/hotellings-t2-statistic.rst
+msgid ""
+"In ``process_improve``, every function that returns or draws a |T2| limit "
+"(``hotellings_t2_limit``, ``ellipse_coordinates``, ``score_plot``, ``t2_plot`` and "
+"``detect_outliers``) takes the argument ``judged_rows``, which says which observations the limit "
+"judges. ``judged_rows=\"fitted\"`` gives the beta limit, for the observations the model was fitted"
+" to, such as the points of a score plot or the values in ``hotellings_t2_``. "
+"``judged_rows=\"new\"`` gives the :math:`F` limit, for observations the model was not fitted to, "
+"such as those projected with ``diagnose``. Every example in this book passes one of the two."
+msgstr ""
+"``process_improve``\\ 에서 |T2| 한계를 반환하거나 그리는 모든 함수(``hotellings_t2_limit``, "
+"``ellipse_coordinates``, ``score_plot``, ``t2_plot``, ``detect_outliers``)는 ``judged_rows`` 인수를 "
+"받습니다. 이 인수는 한계가 어떤 관측값을 판정하는지 나타냅니다. ``judged_rows=\"fitted\"``\\ 는 모형을 적합하는 데 사용한 관측값, 예를 들어 스코어 "
+"그림의 점이나 ``hotellings_t2_``\\ 에 있는 값에 대한 베타분포 한계를 줍니다. ``judged_rows=\"new\"``\\ 는 모형을 적합하는 데 사용하지 "
+"않은 관측값, 예를 들어 ``diagnose``\\ 로 투영한 관측값에 대한 :math:`F`-분포 한계를 줍니다. 이 책의 모든 예제는 둘 가운데 하나를 지정합니다."

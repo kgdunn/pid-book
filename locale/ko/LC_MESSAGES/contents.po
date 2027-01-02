@@ -1,0 +1,45 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: contents.rst
+msgid "Table of Contents"
+msgstr "차례"
+
+#: contents.rst
+msgid "Process Improvement Using Data"
+msgstr "Process Improvement Using Data"
+
+#: contents.rst
+msgid ""
+"This book is free to read here, or to download as a `PDF <https://learnche.org/pid/PID.pdf>`_. It "
+"covers the methods engineers and scientists use with process data: visualization, univariate "
+"statistics, process monitoring, least squares models, designed experiments, and latent variable "
+"models such as PCA and PLS."
+msgstr ""
+"이 책은 이 웹사이트에서 무료로 읽거나 `PDF <https://learnche.org/pid/PID.pdf>`__\\ 로 내려받을 수 있습니다. 엔지니어와 과학자가 공정 "
+"데이터에 사용하는 방법인 시각화, 일변량 통계, 공정 모니터링, 최소제곱 모형, 계획된 실험, 그리고 PCA와 PLS 같은 잠재변수 모형을 다룹니다."
+
+#: contents.rst
+msgid ""
+"The Python examples in chapters 1 to 6 each have a **Run in browser** button, as under the "
+"raincloud plot in :doc:`box plots <data-visualization/box-plots>`. A click starts Python in your "
+"browser tab, runs the example on its data set and draws the result under the code, with nothing to"
+" install. The examples use `process-improve <https://github.com/kgdunn/process-improve>`_, the "
+"book's open-source Python package."
+msgstr ""
+"1장부터 6장까지의 Python 예제에는 각각 **Run in browser**\\ (브라우저에서 실행) 버튼이 있습니다. 예를 들어 :doc:`상자 그림 <data-"
+"visualization/box-plots>` 절의 레인클라우드 그림(*raincloud plot*) 아래에 있는 버튼입니다. 버튼을 누르면 브라우저 탭에서 Python이 "
+"시작되어 예제를 해당 데이터 집합으로 실행하고 결과를 코드 아래에 그립니다. 아무것도 설치할 필요가 없습니다. 예제에서는 이 책의 오픈 소스 Python 패키지인 "
+"`process-improve <https://github.com/kgdunn/process-improve>`__\\ 를 사용합니다."
+
+#: contents.rst
+msgid ""
+"One figure from each of chapters 1 to 6, each drawn by one of the book's examples, above its Run "
+"in browser button."
+msgstr "1장부터 6장까지 각 장에서 하나씩 고른 그림. 각각 이 책의 예제 가운데 하나로 그린 것이며, 그 예제의 Run in browser 버튼 위에 있습니다."

@@ -1,0 +1,411 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid "Generators and defining relationships"
+msgstr "生成子と定義関係"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid ""
+"Calculating which main effects and two-factor interactions will be confounded with each other, "
+"called the :index:`confounding pattern <pair: confounding pattern; experiments>`, can be tedious "
+"for larger values of :math:`k`. Here we introduce an easy way to calculate the confounding "
+"pattern."
+msgstr ""
+"どの主効果と二因子交互作用が互いに交絡するか（\\ :index:`交絡パターン <pair: confounding pattern; experiments>`\\ "
+"と呼ばれます）を計算するのは、\\ :math:`k` の値が大きくなると手間がかかります。ここでは、交絡パターンを簡単に計算する方法を紹介します。"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid ""
+"Recall for the half-fraction of a :math:`2^k` factorial that the first  :math:`k-1` main factors "
+"are written down, then the final :math:`k^\\text{th}` factor is *generated* from the product of "
+"the previous :math:`k-1` factors. Consider the case of a :math:`2^4` half fraction with factors "
+"**A**, **B**, **C** and **D**. The half-fraction has :math:`\\frac{1}{2} 2^4 = 2^3 = 8` "
+"experiments, so we write this :math:`2^3` factorial in factors **A**, **B**, and **C**, then set:"
+msgstr ""
+":math:`2^k` 要因計画の半分の一部実施では、まず最初の :math:`k-1` 個の主な因子を書き出し、次に、その :math:`k-1` 個の因子の積から、最後の "
+":math:`k^\\text{th}` 番目の因子を\\ **生成**\\ することを思い出してください。因子 **A**\\ 、\\ **B**\\ 、\\ **C**\\ 、\\ **D**"
+" をもつ :math:`2^4` の半分の一部実施を考えます。この半分の一部実施の実験は :math:`\\frac{1}{2} 2^4 = 2^3 = 8` 回なので、因子 **A**\\ "
+"、\\ **B**\\ 、\\ **C** の :math:`2^3` 要因計画を書き、次のように置きます。"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid ""
+"This is called the *generating relation* for the design. Here are some rules when working with "
+"this notation:"
+msgstr "これを、この計画の\\ **生成関係**\\ （\\ *generating relation*\\ ）と呼びます。この表記を使うときの規則は次のとおりです。"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid ""
+"A factor multiplied by itself is the identity, or intercept column: **A** :math:`\\times` **A = "
+"I**, **B** :math:`\\times` **B = I**, etc. Think about that: if you look at the previous designs "
+"we have written out, this makes sense. Any column multiplied by itself is equal to a column of "
+"ones."
+msgstr ""
+"因子にそれ自身を掛けると、単位元、すなわち切片の列になります。\\ **A** :math:`\\times` **A = I**\\ 、\\ **B** :math:`\\times` **B "
+"= I** などです。これまでに書き出した計画を見ながら考えてみると、納得できるでしょう。どの列も、それ自身を掛けると、一を並べた列に等しくなります。"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid ""
+"A factor multiplied by a column of ones is equal to itself. For example: **D** :math:`\\times` **I"
+" = D**"
+msgstr "因子に一を並べた列を掛けると、その因子自身になります。例：\\ **D** :math:`\\times` **I = D**"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid ""
+"The intercept **I** is simply a column of ones, which is what the intercept column is. And for "
+"emphasis: **I** :math:`\\times` **I = I**."
+msgstr "切片 **I** は、単に一を並べた列です。切片の列とは、まさにそのようなものです。念のために書くと、\\ **I** :math:`\\times` **I = I** です。"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid ""
+"You can substitute in the *generating relation* of **D = ABC**, and like with an algebraic "
+"equation, we can multiply both sides by **D** to get **D** :math:`\\times` **D** = **ABC** "
+":math:`\\times` **D**, which simplifies to **I** = **ABCD**. Another way to get this same result "
+"is to substitute the generating relationship for **D**: **ABC** :math:`\\times` **D** =  **ABC** "
+":math:`\\times` **ABC = AABBCC = I I I = I = ABCD**."
+msgstr ""
+"**生成関係** **D = ABC** を代入し、代数の方程式と同じように両辺に **D** を掛けると、\\ **D** :math:`\\times` **D** = **ABC** "
+":math:`\\times` **D** となり、これを簡単にすると **I** = **ABCD** が得られます。同じ結果は、\\ **D** に生成関係を代入しても得られます。\\ "
+"**ABC** :math:`\\times` **D** = **ABC** :math:`\\times` **ABC = AABBCC = I I I = I = ABCD** です。"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid ""
+"This last part, **I = ABCD**, is called the *defining relation* for this design. Notice that we "
+"started with the *generating relation* and simplified it by multiplying the terms in that "
+"relationship with each other. Since there were two terms, **ABC** and **D**, we multiplied them, "
+"and ended up with **I = ABCD**."
+msgstr ""
+"この最後の部分 **I = ABCD** を、この計画の\\ **定義関係**\\ （\\ *defining relation*\\ ）と呼びます。\\ **生成関係**\\ "
+"から始めて、その関係の中の項を互いに掛け合わせて簡単にしたことに注目してください。\\ **ABC** と **D** の二つの項があったので、それらを掛け合わせて **I = ABCD** "
+"を得ました。"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid "This is our defining relationship for this design:"
+msgstr "この計画の定義関係は次のとおりです。"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid ""
+"We will discuss this topic again later with more examples. The main point though is that the "
+"effects which are aliased (confounded) with each other can be found quickly by multiplying the "
+"effect we are interested in by the defining relationship. For example, if we wanted to know what "
+"the main effect **A** would be confounded with in this :math:`2^{4-1}` half fraction we should "
+"multiply **A** by the defining relationship as in"
+msgstr ""
+"この話題は、後でさらに例を挙げてもう一度取り上げます。要点は、関心のある効果に定義関係を掛ければ、互いに別名関係にある（交絡している）効果をすばやく見つけられるということです。たとえば、この "
+":math:`2^{4-1}` の半分の一部実施で、主効果 **A** が何と交絡するかを知りたいときは、次のように **A** に定義関係を掛けます。"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid ""
+"indicating that **A** is aliased with the 3-factor interaction **BCD**.  What is the aliasing for "
+"these effects:"
+msgstr "これは、\\ **A** が 3 因子交互作用 **BCD** と別名関係にあることを示しています。では、次の効果の別名は何でしょうか。"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid "What is main effect **B** aliased with? (*Answer*: **ACD**)"
+msgstr "主効果 **B** は何と別名関係にありますか。（答え：\\ **ACD**\\ ）"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid "What is the 2fi **AC** aliased with? (*Answer*: **BD**)"
+msgstr "2fi（二因子交互作用）\\ **AC** は何と別名関係にありますか。（答え：\\ **BD**\\ ）"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid "**Another example**:"
+msgstr "**別の例**\\ ："
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid ""
+"Returning back to the :math:`2^{3-1}` half fraction in the :ref:`previous section <DOE-half-"
+"fractions>`, use the generating relation to verify the aliasing of main-effects and two-factor "
+"interactions derived earlier by hand."
+msgstr ""
+":ref:`前の節 <DOE-half-fractions>`\\ の :math:`2^{3-1}` "
+"の半分の一部実施に戻り、先ほど手計算で求めた主効果と二因子交互作用の別名関係を、生成関係を使って確かめてください。"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid "First calculate the defining relationship. It is **I** = ....."
+msgstr "まず、定義関係を計算します。\\ **I** = ....."
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid "Aliasing for **A**? (*Answer*: **BC**)"
+msgstr "**A** の別名は？（答え：\\ **BC**\\ ）"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid "Aliasing for **B**? (*Answer*: **AC**)"
+msgstr "**B** の別名は？（答え：\\ **AC**\\ ）"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid "Aliasing for **C**? (*Answer*: **AB**: recall this is how we generated that half fraction)"
+msgstr "**C** の別名は？（答え：\\ **AB**\\ 。この半分の一部実施をこのように生成したことを思い出してください）"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid "Aliasing for the intercept term, **I**? (*Answer*: **ABC**)"
+msgstr "切片の項 **I** の別名は？（答え：\\ **ABC**\\ ）"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid "**Yet another example**:"
+msgstr "**さらに別の例**\\ ："
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid ""
+"Which aliasing (confounding) would occur if you decided for a :math:`2^{4-1}` design to generate "
+"the half-fraction by using the 2-factor interaction term **AC** rather than the 3-factor "
+"interaction term **ABC**."
+msgstr ""
+":math:`2^{4-1}` 計画で、3 因子交互作用の項 **ABC** ではなく、2 因子交互作用の項 **AC** "
+"を使って半分の一部実施を生成することにした場合、どのような別名関係（交絡）が生じるでしょうか。"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid "First write out your generating relationship: **D** = **AC**"
+msgstr "まず、生成関係を書き出します。\\ **D** = **AC**"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid "Now calculate the defining relationship: **I** = ...."
+msgstr "次に、定義関係を計算します。\\ **I** = ...."
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid "Aliasing for **A**? (*Answer*: **CD**)"
+msgstr "**A** の別名は？（答え：\\ **CD**\\ ）"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid "Aliasing for **B**? (*Answer*: **ABCD**)"
+msgstr "**B** の別名は？（答え：\\ **ABCD**\\ ）"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid "Aliasing for **C**? (*Answer*: **AD**)"
+msgstr "**C** の別名は？（答え：\\ **AD**\\ ）"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid ""
+"Why is this a poorer choice than using **D = ABC** to generate the half-fraction? *Answer*: the "
+"main effects of **A**, **C** and **D**, which could be important, are each aliased with a 2fi (**A"
+" = CD**, **C = AD**, **D = AC**). Had we generated the design with the usual 3fi term, **ABC**, "
+"the main effects would only be aliased with three-factor interactions (3fi)."
+msgstr ""
+"半分の一部実施を生成するのに、これが **D = ABC** を使うより劣る選択なのはなぜでしょうか。答え：重要かもしれない **A**\\ 、\\ **C**\\ 、\\ **D** "
+"の主効果が、それぞれ 2fi と別名関係にあるからです（\\ **A = CD**\\ 、\\ **C = AD**\\ 、\\ **D = AC**\\ ）。通常の 3fi（三因子交互作用）の項"
+" **ABC** で計画を生成していれば、主効果が別名関係になるのは三因子交互作用（3fi）だけです。"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid "Generating the complementary half-fraction"
+msgstr "補完的な半分の一部実施の生成"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid ""
+"Returning to our example in the :ref:`previous section <DOE-half-fractions>` of a half-fraction "
+"from a full :math:`2^3` factorial, and imagine the half-fraction of 4 runs was completed. Imagine "
+"that all 3 factors showed significant effect on the outcome. Further, imagine that one of the "
+"factors actually gave a direction opposite to what was expected. This is really interesting, and "
+"unexpected new knowledge."
+msgstr ""
+":ref:`前の節 <DOE-half-fractions>`\\ の、\\ :math:`2^3` 完全要因計画から半分の一部実施を作る例に戻り、4 "
+"回の実験からなる半分の一部実施が終わったとします。3 "
+"因子すべてが、応答に有意な効果を示したとします。さらに、因子のうちの一つが、予想とは反対の方向の効果を示したとしましょう。これは非常に興味深い、予想外の新しい知見です。"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid ""
+"The original generator was **C = AB** and the defining relation was **I = ABC**; so factor **C** "
+"was aliased with the 2fi of **AB**. If it was factor **C** that had an opposite sign, it could be "
+"due to **C**, or due to **AB**. So you wish to complete the full-factorial and run the other half "
+"fraction to find out. This will help clarify that interesting factor, because it will remove the "
+"aliasing when you then analyze all 8 data points together."
+msgstr ""
+"元の生成子は **C = AB**\\ 、定義関係は **I = ABC** でした。したがって、因子 **C** は 2fi の **AB** と別名関係にありました。符号が反対だったのが因子 "
+"**C** であれば、それは **C** によるものかもしれませんし、\\ **AB** "
+"によるものかもしれません。そこで、残り半分の一部実施を行って完全要因計画を完成させ、どちらなのかを調べたいと考えます。8 "
+"個のデータ点をすべてまとめて解析すれば別名関係がなくなるので、この興味深い因子について、はっきりしたことが分かります。"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid ""
+"The defining relation for the complementary half-fraction is **I = -ABC**, or multiply both sides "
+"by **C** to equivalently obtain **IC = C = -AB**. This shows the complementary half fraction is in"
+" fact generated by **C = -AB**, while the original half-fraction was generated by **C = AB**. This"
+" is a general rule that applies to half-fractions."
+msgstr ""
+"補完的な半分の一部実施の定義関係は **I = -ABC** です。両辺に **C** を掛けると、等価な関係 **IC = C = -AB** が得られます。このことから、元の半分の一部実施は "
+"**C = AB** で生成したのに対し、補完的な半分の一部実施は **C = -AB** で生成されることが分かります。これは、半分の一部実施に当てはまる一般的な規則です。"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid ""
+"Let's return to the table in the :ref:`previous section <DOE-half-fractions>` and generate the "
+"other 4 runs from that **C = -AB** generating relation:"
+msgstr ":ref:`前の節 <DOE-half-fractions>`\\ の表に戻り、\\ **C = -AB** という生成関係から、残りの 4 回の実験を生成しましょう。"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid "Experiment"
+msgstr "実験"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid ""
+"A cube with factor A from left to right, factor B from bottom to top and factor C from front to "
+"back. Four corners are closed points with a response: y5 at low A, low B and low C; y6 at high A, "
+"low B and high C; y7 at low A, high B and high C; and y8 at high A, high B and low C. The other "
+"four corners are open points."
+msgstr ""
+"左から右へ因子 A、下から上へ因子 B、手前から奥へ因子 C をとった立方体。四つの頂点は応答を記した黒丸である。y5 は A が低、B が低、C が低、y6 は A が高、B が低、C "
+"が高、y7 は A が低、B が高、C が高、y8 は A が高、B が高、C が低の点にある。ほかの四つの頂点は白丸である。"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid ""
+"After running these additional 4 experiments shown (in random order of course) we have a complete "
+"set of 8 runs. Analyzing the data together we can calculate the main effects and two-factor "
+"interactions without aliasing because we are back to the usual full factorial of :math:`2^3` runs."
+" Confirm it for yourself visually in the plot alongside."
+msgstr ""
+"ここに示した 4 回の追加実験を（もちろんランダムな順序で）行うと、8 回の実験がすべてそろいます。データをまとめて解析すれば、別名関係なしに主効果と二因子交互作用を計算できます。\\ "
+":math:`2^3` 回の実験からなる通常の完全要因計画に戻ったからです。横の図で、目で見て確かめてください。"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid ""
+"So we see that we can always complete our half-fraction by creating a complementary fraction. This"
+" complementary fraction is found by flipping the sign on the generating factor. For example, "
+"changing the sign from **C = AB** to **C = -AB**. In the illustration this is equivalent to "
+"running the 4 experiments at the closed circles."
+msgstr ""
+"このように、半分の一部実施は、補完的な一部実施を作ることで、いつでも完全なものにできます。補完的な一部実施は、生成に使う因子の符号を反転すれば得られます。たとえば、\\ **C = AB** を "
+"**C = -AB** に変えます。図では、黒丸の位置で 4 回の実験を行うことに相当します。"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid "Generators: to determine confounding due to blocking"
+msgstr "生成子：ブロック化による交絡を調べる"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid ""
+"Generators are also great for determining the blocking pattern. Consider the case, worked in the "
+":ref:`section on blocking <DOE-Blocking-and-confounding>`, where there is only enough material to "
+"run two sets of 4 experiments to complete a :math:`2^3` full factorial. Each set of 4 runs is "
+"called a block. An unintended disturbance could be introduced by running the first half-fraction "
+"on different materials to the second half-fraction. That section shows why the two blocks of "
+"experiments are intentionally confounded with the 3-factor interaction, **ABC**. So if there is an"
+" effect due to the blocks (i.e. the raw materials) or if there truly was a 3-factor interaction, "
+"it will show up as a significant coefficient for :math:`b_{ABC}`."
+msgstr ""
+"生成子は、ブロックの分け方を決めるときにも非常に役立ちます。\\ :ref:`ブロック化の節 <DOE-Blocking-and-confounding>`\\ で扱った場合を考えましょう。\\ "
+":math:`2^3` 完全要因計画を完成させるのに、原料が 4 回ずつ二組の実験の分しかない場合です。4 "
+"回の実験の各組をブロックと呼びます。最初の半分の一部実施と二番目の半分の一部実施で異なる原料を使うと、意図しない外乱が入り込むおそれがあります。その節では、二つの実験ブロックを 3 因子交互作用 "
+"**ABC** と意図的に交絡させる理由を説明しています。したがって、ブロック（つまり原料）による効果がある場合も、本当に 3 因子交互作用がある場合も、\\ :math:`b_{ABC}` "
+"の係数が有意になって現れます。"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid ""
+"So *in general* if you run a full :math:`2^k` factorial in two blocks you should create a "
+":math:`2^{k-1}` half fraction to run as the first block, and then run the other block on the "
+"complementary half-fraction. With two blocks, confound the block effect with the highest-order "
+"interaction. Then block 1 runs will have that highest interaction factor with all negative signs, "
+"and block 2 will have all positive signs for that interaction factor, as in the :ref:`blocking "
+"example <DOE-Blocking-and-confounding>`. With more than two blocks the products of the block "
+"generators are confounded with blocks too, so the choice needs more care, as the next subsection "
+"shows."
+msgstr ""
+"したがって、\\ **一般に**\\ 、完全な :math:`2^k` 要因計画を二つのブロックに分けて実施する場合は、まず :math:`2^{k-1}` "
+"の半分の一部実施を作って最初のブロックとし、次に、補完的な半分の一部実施をもう一方のブロックとして実施します。ブロックが二つの場合は、ブロック効果を最も高次の交互作用と交絡させます。すると、\\ "
+":ref:`ブロック化の例 <DOE-Blocking-and-confounding>`\\ のように、ブロック 1 の実験ではその最高次の交互作用の符号がすべてマイナスになり、ブロック 2 "
+"ではすべてプラスになります。ブロックが三つ以上の場合は、ブロックの生成子の積もブロックと交絡するので、次の小節で示すように、より注意して選ぶ必要があります。"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid ""
+"Here are the block generators you can use when splitting a :math:`2^k` factorial in 2 blocks:"
+msgstr ":math:`2^k` 要因計画を 2 つのブロックに分けるときに使えるブロックの生成子は、次のとおりです。"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid "Design"
+msgstr "計画"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid "Block 1 defining relation"
+msgstr "ブロック 1 の定義関係"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid "Block 2 defining relation"
+msgstr "ブロック 2 の定義関係"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid "Blocking into more than two groups"
+msgstr "三つ以上のグループへのブロック化"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid ""
+"What if the disturbance has more than two levels? Suppose we must run a :math:`2^3` factorial, but"
+" there is only enough material for two experiments from each lot, so the eight runs are split "
+"across four lots. We have :math:`g = 4` groups, and we want to arrange them so that the "
+"differences between lots do the least damage."
+msgstr ""
+"外乱の水準が三つ以上ある場合はどうすればよいでしょうか。\\ :math:`2^3` "
+"要因計画を実施しなければならないのに、各ロットの原料は二回の実験の分しかなく、八回の実験を四つのロットに分けるとします。グループは :math:`g = 4` "
+"個あり、ロット間の違いによる悪影響が最も小さくなるように、グループを割り付けたいと考えます。"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid ""
+"Find the smallest full factorial that can index the :math:`g` groups: here a :math:`2^2` "
+"factorial, with two new indicator variables **D** and **E** labelling the four lots."
+msgstr ""
+":math:`g` 個のグループに番号を付けられる、最も小さい完全要因計画を見つけます。ここでは :math:`2^2` 要因計画で、二つの新しい指示変数 **D** と **E** "
+"によって四つのロットを区別します。"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid "Lot of material"
+msgstr "原料のロット"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid ""
+"It is as if we have added two new variables to the :math:`2^3` factorial: alongside the real "
+"factors **A**, **B** and **C**, the block indicators **D** and **E** record which lot was used "
+"(for lot 3, :math:`D = -1` and :math:`E = +1`). Three contrasts (weighted sums of the responses "
+"whose weights add to zero) carry the differences among the four lots: **D**, **E**, and their "
+"product **DE**. The goal is to keep those three block contrasts away from the effects we care "
+"about, and especially away from the main effects."
+msgstr ""
+"これは、\\ :math:`2^3` 要因計画に新しい変数を二つ加えたようなものです。実際の因子 **A**\\ 、\\ **B**\\ 、\\ **C** に加えて、ブロックの指示変数 "
+"**D** と **E** が、どのロットを使ったかを記録します（ロット 3 では :math:`D = -1`\\ 、\\ :math:`E = +1`\\ "
+"）。四つのロットの間の違いは、三つの対比（重みの合計がゼロになる、応答の重み付き和）、すなわち **D**\\ 、\\ **E**\\ 、そしてその積 **DE** "
+"に現れます。目標は、この三つのブロックの対比を、関心のある効果、とりわけ主効果と重ならないようにすることです。"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid ""
+"A tempting but poor choice is **D = ABC** and **E = BC**. The generators are then **I = ABCD** and"
+" **I = BCE**, and the defining relationship lists the generators and all their products, **I = "
+"ABCD = BCE = ADE** (the product **ABCD** :math:`\\times` **BCE** repeats **B** and **C**, and any "
+"letter times itself is the identity, which leaves **ADE**). The three block contrasts are "
+"therefore **D = ABC**, **E = BC**, and **DE = A**. That last one is the trouble: **DE = A** means "
+"the difference between the lots is confounded with the main effect of **A**. If the lots happen to"
+" differ, that difference is indistinguishable from a real **A** effect, and a main effect is what "
+"we least want to lose."
+msgstr ""
+"よさそうに見えて実はよくない選び方は、\\ **D = ABC** と **E = BC** です。このとき、生成子は **I = ABCD** と **I = BCE** "
+"です。定義関係は、生成子とそのすべての積を並べたもので、\\ **I = ABCD = BCE = ADE** となります（積 **ABCD** :math:`\\times` **BCE** "
+"では **B** と **C** が繰り返され、どの文字もそれ自身を掛けると単位元になるので、\\ **ADE** が残ります）。したがって、三つのブロックの対比は **D = ABC**\\ "
+"、\\ **E = BC**\\ 、\\ **DE = A** です。問題は最後の対比です。\\ **DE = A** は、ロット間の違いが **A** "
+"の主効果と交絡していることを意味します。ロット間にたまたま違いがあると、その違いは本当の **A** の効果と区別できません。そして、主効果は最も失いたくないものです。"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid ""
+"A better choice is **D = AB** and **E = AC** (any two distinct two-factor interactions will do). "
+"The generators are **I = ABD** and **I = ACE**, giving the defining relationship **I = ABD = ACE ="
+" BCDE** (the product **ABD** :math:`\\times` **ACE** repeats **A**, which cancels to the identity,"
+" leaving **BCDE**). Now the three block contrasts are **D = AB**, **E = AC**, and **DE = BC**, all"
+" two-factor interactions. No main effect is confounded with a block; the price of blocking falls "
+"entirely on the three two-factor interactions **AB**, **AC** and **BC**, which is usually "
+"acceptable."
+msgstr ""
+"よりよい選び方は、\\ **D = AB** と **E = AC** です（異なる二つの二因子交互作用であれば、どれでもかまいません）。生成子は **I = ABD** と **I = "
+"ACE** で、定義関係は **I = ABD = ACE = BCDE** となります（積 **ABD** :math:`\\times` **ACE** では **A** "
+"が繰り返され、打ち消し合って単位元になるので、\\ **BCDE** が残ります）。このとき、三つのブロックの対比は **D = AB**\\ 、\\ **E = AC**\\ 、\\ **DE "
+"= BC** で、すべて二因子交互作用です。ブロックと交絡する主効果はありません。ブロック化の代償は、三つの二因子交互作用 **AB**\\ 、\\ **AC**\\ 、\\ **BC** "
+"だけが負うことになり、普通はこれで問題ありません。"
+
+#: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
+msgid ""
+"Rather than search for the best assignment by trial and error, you can read it from a table, such "
+"as Table 5A.1 (page 221) in the second edition of Box, Hunter and Hunter, which lists the "
+"generators to use for each combination of factor count and block size. For this example you would "
+"use the row with :math:`k = 3` and a block size of 2. The same reference (page 219) works a larger"
+" case: a 64-run experiment split into 8 blocks of 8 runs."
+msgstr ""
+"最もよい割り付けを試行錯誤で探さなくても、表から読み取ることができます。たとえば、Box、Hunter、Hunter の第二版の表 5A.1（221 "
+"ページ）には、因子の数とブロックの大きさの組み合わせごとに、使うべき生成子が載っています。この例では、\\ :math:`k = 3`\\ 、ブロックの大きさ 2 の行を使います。同じ文献（219"
+" ページ）では、もっと大きな例として、64 回の実験を 8 回ずつの 8 ブロックに分ける場合を扱っています。"

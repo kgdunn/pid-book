@@ -1,0 +1,215 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: design-analysis-experiments/design-analysis-experiments.rst
+msgid "Coursera students"
+msgstr "Coursera 수강생에게"
+
+#: design-analysis-experiments/design-analysis-experiments.rst
+msgid ""
+"If you are using this chapter with the `Coursera MOOC <https://yint.org/experiments>`_ (massive "
+"open online course), then we wish to welcome you and want to let you know that this chapter is one"
+" part of a larger book. The cross-references in this chapter will point you to the other chapters,"
+" where background knowledge is provided."
+msgstr ""
+"이 장을 `Coursera MOOC <https://yint.org/experiments>`__\\ (온라인 공개 강좌)와 함께 사용하고 있다면, 여러분을 환영합니다. 이 장이"
+" 더 큰 책의 일부라는 점을 알려 드립니다. 이 장의 상호 참조는 배경 지식을 설명하는 다른 장으로 여러분을 안내합니다."
+
+#: design-analysis-experiments/design-analysis-experiments.rst
+msgid ""
+"This chapter was written for engineers originally, but you will see the examples are very general "
+"and can be applied to any other systems."
+msgstr "이 장은 원래 엔지니어를 위해 썼지만, 예제는 매우 일반적이어서 다른 어떤 시스템에도 적용할 수 있습니다."
+
+#: design-analysis-experiments/design-analysis-experiments.rst
+msgid ""
+"You can safely skip over the section on :ref:`DOE_expts_with_single_variable`; that section is not"
+" covered in the MOOC. You can also initially skip the section on "
+":ref:`DOE_learning_about_systems`, but make sure you come back and read it."
+msgstr ""
+":ref:`DOE_expts_with_single_variable` 절은 건너뛰어도 괜찮습니다. 이 절은 MOOC에서 다루지 않습니다. "
+":ref:`DOE_learning_about_systems` 절도 처음에는 건너뛸 수 있지만, 나중에 꼭 돌아와서 읽으십시오."
+
+#: design-analysis-experiments/design-analysis-experiments.rst
+msgid "Design and analysis of experiments in context"
+msgstr "실험의 설계와 분석의 배경"
+
+#: design-analysis-experiments/design-analysis-experiments.rst
+msgid ""
+"This chapter will take a totally different approach to learning about and understanding systems in"
+" general, not only (chemical) engineering systems. The systems we could apply this to could be as "
+"straightforward as growing plants or perfecting your favourite recipe at home. Or they may be as "
+"complex as the entire production line in a large factory producing multiple products and shipping "
+"them to customers."
+msgstr ""
+"이 장에서는 (화학)공학 시스템뿐 아니라 일반적인 시스템을 배우고 이해하기 위해 완전히 다른 방법을 사용합니다. 이 방법은 식물을 기르거나 집에서 좋아하는 요리의 레시피를 "
+"완성하는 것처럼 단순한 시스템에 적용할 수 있습니다. 여러 제품을 생산하여 고객에게 배송하는 대규모 공장의 전체 생산 라인처럼 복잡한 시스템에도 적용할 수 있습니다."
+
+#: design-analysis-experiments/design-analysis-experiments.rst
+msgid ""
+"In order to learn about a system, we have to disturb it and change it. This is to ensure cause and"
+" effect. If we do not intentionally change the system, we are only guessing, or using our "
+"intuition. To disturb the system, we change several factors. When we make these changes, we say "
+"that we have \"run an experiment\"."
+msgstr ""
+"시스템에 대해 배우려면 시스템에 자극을 주고 시스템을 변화시켜야 합니다. 이는 원인과 결과를 확실히 하기 위한 것입니다. 시스템을 의도적으로 바꾸지 않는다면 추측하거나 직관에 "
+"의존하는 것일 뿐입니다. 시스템에 자극을 주기 위해 여러 요인을 바꿉니다. 이렇게 요인을 바꾸는 것을 \"실험을 했다\"고 말합니다."
+
+#: design-analysis-experiments/design-analysis-experiments.rst
+msgid ""
+"In this chapter we learn the best way to intentionally disturb the system to learn more about it. "
+"We will use some of the tools of :ref:`least squares modelling <SECTION-least-squares-modelling>`,"
+" :ref:`visualization <SECTION-data-visualization>` and :ref:`univariate statistics <SECTION-"
+"univariate-review>` that were described in earlier chapters. Where necessary, we will refer back "
+"to those earlier sections."
+msgstr ""
+"이 장에서는 시스템에 대해 더 배우기 위해 시스템에 의도적으로 자극을 주는 가장 좋은 방법을 배웁니다. 앞의 여러 장에서 설명한 :ref:`최소제곱 모형화 <SECTION-"
+"least-squares-modelling>`, :ref:`시각화 <SECTION-data-visualization>`, :ref:`일변량 통계 <SECTION-"
+"univariate-review>`\\ 의 도구 가운데 일부를 사용합니다. 필요한 곳에서는 앞의 해당 부분을 다시 참조합니다."
+
+#: design-analysis-experiments/design-analysis-experiments.rst
+msgid "Terminology"
+msgstr "용어"
+
+#: design-analysis-experiments/design-analysis-experiments.rst
+msgid "The area of designed experiments uses specific terminology."
+msgstr "계획된 실험 분야에서는 고유한 용어를 사용합니다."
+
+#: design-analysis-experiments/design-analysis-experiments.rst
+msgid "Every experiment has these two components:"
+msgstr "모든 실험에는 다음 두 가지 구성 요소가 있습니다."
+
+#: design-analysis-experiments/design-analysis-experiments.rst
+msgid "An *outcome*: the result or the *response* from an experiment."
+msgstr "**반응**: 실험에서 얻은 **결과**\\ 입니다."
+
+#: design-analysis-experiments/design-analysis-experiments.rst
+msgid ""
+"One or more factors: a *factor* is the thing you can change to influence the outcome. Factors are "
+"also called *variables*."
+msgstr "하나 이상의 요인: **요인**\\ 은 반응에 영향을 주기 위해 바꿀 수 있는 것입니다. 요인을 **변수**\\ 라고도 합니다."
+
+#: design-analysis-experiments/design-analysis-experiments.rst
+msgid ""
+"An important aspect about the outcome is that it is always measurable--in some way. In other "
+"words, after you finish the experiment, you must have some measurement."
+msgstr "반응의 중요한 특징은 어떤 방법으로든 항상 측정할 수 있다는 것입니다. 다시 말해, 실험을 마친 뒤에는 반드시 어떤 측정값이 있어야 합니다."
+
+#: design-analysis-experiments/design-analysis-experiments.rst
+msgid ""
+"Let's use an example of growing plants. The outcome of growing a plant might be the height of the "
+"plant, or the average width of the leaves, or the number of flowers on the plant. These are "
+"numeric measurements, also called quantitative measurements. Qualitative measurements are also "
+"possible. For example, perhaps the outcome is the colour of the flower: light red, red, or dark "
+"red. A qualitative outcome might also be a description of what happened, for example, *pass* or "
+"*fail*."
+msgstr ""
+"식물을 기르는 예를 들어 봅시다. 식물을 기를 때의 반응은 식물의 키, 잎의 평균 너비, 또는 식물에 핀 꽃의 수일 수 있습니다. 이것은 수치 측정값이며, 정량적 측정값이라고도"
+" 합니다. 정성적 측정도 가능합니다. 예를 들어 반응이 꽃의 색, 곧 연한 빨강, 빨강, 진한 빨강일 수 있습니다. 정성적 반응은 일어난 일을 설명하는 말일 수도 있습니다. "
+"예를 들면 **합격** 또는 **불합격**\\ 입니다."
+
+#: design-analysis-experiments/design-analysis-experiments.rst
+msgid ""
+"An experiment can have an *objective*, which combines an outcome and the need to adjust that "
+"outcome. For example, you may want to maximize the height of the plant. Most often you want to "
+"maximize or minimize the outcome as your objective. Sometimes, though, you want the outcome to be "
+"*the same* even though you are changing factors. For example, you might want to change a recipe "
+"for your favourite pastry to be gluten-free but keep the taste the same as the original recipe. "
+"Your outcome is taste, and your objective is \"the same\"."
+msgstr ""
+"실험에는 **목적**\\ 이 있을 수 있습니다. 목적은 반응과 그 반응을 조정할 필요를 결합한 것입니다. 예를 들어 식물의 키를 최대화하고 싶을 수 있습니다. 대부분의 경우 "
+"목적은 반응을 최대화하거나 최소화하는 것입니다. 그러나 때로는 요인을 바꾸더라도 반응이 **그대로** 유지되기를 원합니다. 예를 들어 좋아하는 페이스트리의 레시피를 글루텐이 "
+"없도록 바꾸면서 맛은 원래 레시피와 똑같이 유지하고 싶을 수 있습니다. 이때 반응은 맛이고, 목적은 \"그대로 유지\"입니다."
+
+#: design-analysis-experiments/design-analysis-experiments.rst
+msgid ""
+"Every experiment always has an outcome. Not every experiment has to have an objective, but usually"
+" we have an objective in our mind."
+msgstr "모든 실험에는 항상 반응이 있습니다. 모든 실험에 목적이 있어야 하는 것은 아니지만, 보통은 목적을 염두에 두고 실험합니다."
+
+#: design-analysis-experiments/design-analysis-experiments.rst
+msgid ""
+"Another term we will use is factors. In the plant example, you could have changed three factors:"
+msgstr "앞으로 사용할 또 다른 용어는 요인입니다. 식물의 예에서는 다음 세 요인을 바꿀 수 있었을 것입니다."
+
+#: design-analysis-experiments/design-analysis-experiments.rst
+msgid "The amount of water that you give the plant each day"
+msgstr "매일 식물에 주는 물의 양"
+
+#: design-analysis-experiments/design-analysis-experiments.rst
+msgid "The amount of fertilizer that you give the plant each week"
+msgstr "매주 식물에 주는 비료의 양"
+
+#: design-analysis-experiments/design-analysis-experiments.rst
+msgid "The type of soil you use, A or B"
+msgstr "사용하는 토양의 종류, A 또는 B"
+
+#: design-analysis-experiments/design-analysis-experiments.rst
+msgid ""
+"All experiments must have at least one factor that is changed. We distinguish between two types of"
+" factors: *numeric factors* and *categorical factors*."
+msgstr "모든 실험에서는 적어도 하나의 요인을 바꾸어야 합니다. 요인은 **수치형 요인**\\ 과 **범주형 요인**\\ 의 두 종류로 구분합니다."
+
+#: design-analysis-experiments/design-analysis-experiments.rst
+msgid ""
+"Numeric factors are quantified by measuring, such as giving 15 mL of water or 30 mL of water to "
+"the plant each day. An important point about numerical variables is that there is some order to "
+"them. 15 mL of water is less than 30 mL of water. Another name for this type of factor is a "
+"quantitative factor."
+msgstr ""
+"수치형 요인은 측정하여 수량으로 나타냅니다. 예를 들면 매일 식물에 물을 15 mL 주거나 30 mL 주는 것입니다. 수치형 변수의 중요한 특징은 값에 순서가 있다는 것입니다."
+" 물 15 mL는 물 30 mL보다 적습니다. 이런 종류의 요인을 정량적 요인이라고도 합니다."
+
+#: design-analysis-experiments/design-analysis-experiments.rst
+msgid ""
+"Categorical factors usually take on a limited number of values. For example, soil type A or soil "
+"type B could be used to grow the plants. Categorical variables have no implicit ordering. You "
+"could have switched the names of soil A and soil B around. Categorical variables and qualitative "
+"variables can be used as synonyms."
+msgstr ""
+"범주형 요인은 보통 제한된 수의 값을 가집니다. 예를 들어 토양 종류 A 또는 토양 종류 B를 사용하여 식물을 기를 수 있습니다. 범주형 변수에는 본래 정해진 순서가 없습니다."
+" 토양 A와 토양 B의 이름을 서로 바꾸어도 상관없습니다. 범주형 변수와 정성적 변수는 같은 뜻으로 사용할 수 있습니다."
+
+#: design-analysis-experiments/design-analysis-experiments.rst
+msgid ""
+"Some categorical factors can be replaced by a numeric factor, when one underlying quantity "
+"explains the difference between the categories. For example: no water vs some water (categorical) "
+"can be converted to 0 mL and 40 mL (now it is numeric). In the case of soil A vs soil B it might "
+"be that soil A contains a higher level of nutrients in total than soil B, so a numeric version of "
+"this factor could be measured as nutrient load."
+msgstr ""
+"범주 사이의 차이를 하나의 수량으로 설명할 수 있다면, 범주형 요인을 수치형 요인으로 바꿀 수 있는 경우도 있습니다. 예를 들어 물을 주지 않는 것과 물을 조금 주는 "
+"것(범주형)은 0 mL와 40 mL로 바꿀 수 있습니다(이제 수치형입니다). 토양 A와 토양 B의 경우, 토양 A가 토양 B보다 전체 영양분 함량이 더 높을 수 있으므로, 이 "
+"요인을 영양분의 양으로 측정하면 수치형 요인이 됩니다."
+
+#: design-analysis-experiments/design-analysis-experiments.rst
+msgid ""
+"If you were working in the area of marketing, you might try three different colours of background "
+"in your advertising poster. Background colour is then a single categorical factor that takes three"
+" values: the three colours."
+msgstr "마케팅 분야에서 일한다면, 광고 포스터의 배경에 세 가지 색을 시험해 볼 수 있습니다. 이때 배경색은 세 가지 색이라는 세 값을 갖는 하나의 범주형 요인입니다."
+
+#: design-analysis-experiments/design-analysis-experiments.rst
+msgid "Experiments often have both numeric and categorical factors."
+msgstr "실험에는 수치형 요인과 범주형 요인이 모두 있는 경우가 많습니다."
+
+#: design-analysis-experiments/design-analysis-experiments.rst
+msgid ""
+"When we perform an experiment, we call it a run. If we perform eight experiments, we can say "
+"\"there are eight runs\" in the set of experiments."
+msgstr "실험을 한 번 수행하는 것을 영어로 *run*\\ 이라고 합니다. 이 책에서는 실험을 여덟 번 수행하면 그 실험 묶음에 \"여덟 번의 실험이 있다\"고 말합니다."
+
+#: design-analysis-experiments/design-analysis-experiments.rst
+msgid ""
+"A *level* is one of the values, or categories, at which a factor is set in the experiment: a two-"
+"level factor is run at two values or two categories. An *effect* is the change in the outcome when"
+" a factor is moved from one of its levels to the other."
+msgstr ""
+"**수준**\\ 은 실험에서 요인을 설정하는 값 또는 범주 가운데 하나입니다. 두 수준 요인은 두 개의 값 또는 두 개의 범주에서 실험합니다. **효과**\\ 는 요인을 한 "
+"수준에서 다른 수준으로 옮겼을 때 반응에 생기는 변화입니다."

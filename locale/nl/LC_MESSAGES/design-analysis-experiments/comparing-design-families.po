@@ -1,0 +1,1067 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: nl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "An omnibus comparison across design families"
+msgstr "Een brede vergelijking van de ontwerpfamilies"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"The :ref:`two-design comparison <DOE-dsd-omars-comparison>` made its point on a narrow contest. "
+"Widen it now to the six families a practitioner would actually shortlist for **five** factors on "
+"the same main-effects-and-quadratic model (eleven terms: an intercept, five linear, and five pure "
+"quadratic, with no two-factor interactions): a full :math:`2^5` factorial, a resolution-V "
+":math:`2^{5-1}` fractional factorial, a :ref:`central composite design "
+"<DOE_central_composite_designs>`, a :ref:`Box-Behnken design <DOE-box-behnken-designs>`, a "
+":ref:`definitive screening design <DOE-definitive-screening-designs>`, and an :ref:`OMARS design "
+"<DOE-omars-designs>`. The run counts differ, and we do not pad them to match: comparing designs at"
+" their natural sizes is the whole point. Every design here is confined to the coded range "
+":math:`[-1, 1]` on each factor, so the contest is like-for-like on one fixed experimental region. "
+"The fuller second-order story, with all the two-factor interactions, is where *strong* OMARS "
+"designs and composite designs really compete: Goos (2025) calls an OMARS design strong when its "
+"two-factor interactions are also orthogonal to one another and to the quadratic effects. The "
+"comparison below holds to main-effects-and-quadratics so it lines up with the rest of the chapter."
+" Holding the two-factor interactions out is an assumption: if they are in fact present, they bias "
+"the eleven estimated coefficients by the :ref:`alias matrix <DOE-alias-bias>`, and the table below"
+" records how large that bias can be for each design."
+msgstr ""
+"De :ref:`vergelijking van twee ontwerpen <DOE-dsd-omars-comparison>` was beperkt van opzet. We "
+"breiden die nu uit tot de zes families die in de praktijk echt in aanmerking komen voor **vijf** "
+"factoren, met hetzelfde model van hoofdeffecten en kwadratische termen (elf termen: een intercept,"
+" vijf lineaire en vijf zuiver kwadratische, zonder tweefactorinteracties): een volledig factorieel"
+" :math:`2^5`-ontwerp, een fractioneel factorieel :math:`2^{5-1}`-ontwerp met resolutie V, een "
+":ref:`centraal samengesteld ontwerp (CCD) <DOE_central_composite_designs>`, een :ref:`Box-Behnken-"
+"ontwerp <DOE-box-behnken-designs>`, een :ref:`definitief screeningsontwerp (DSD) <DOE-definitive-"
+"screening-designs>` en een :ref:`OMARS-ontwerp <DOE-omars-designs>`. Het aantal proeven verschilt,"
+" en we vullen de ontwerpen niet aan om ze gelijk te maken: het gaat er juist om de ontwerpen op "
+"hun natuurlijke grootte te vergelijken. Elk ontwerp is hier voor elke factor beperkt tot het "
+"gecodeerde bereik :math:`[-1, 1]`, zodat de vergelijking onder gelijke voorwaarden plaatsvindt, in"
+" één vast experimenteel gebied. Het uitgebreidere model van de tweede orde, met alle "
+"tweefactorinteracties, is het geval waarin *sterke* OMARS-ontwerpen en samengestelde ontwerpen "
+"echt met elkaar concurreren: Goos (2025) noemt een OMARS-ontwerp sterk als de "
+"tweefactorinteracties ook onderling en met de kwadratische effecten orthogonaal zijn. De "
+"vergelijking hieronder blijft bij hoofdeffecten en kwadratische termen, zodat ze aansluit bij de "
+"rest van het hoofdstuk. Het weglaten van de tweefactorinteracties is een aanname: als ze toch "
+"aanwezig zijn, veroorzaken ze via de :ref:`aliasmatrix <DOE-alias-bias>` een systematische fout in"
+" de elf geschatte coëfficiënten, en de tabel hieronder geeft aan hoe groot die fout bij elk "
+"ontwerp kan zijn."
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "Can the design fit the model?"
+msgstr "Kan het ontwerp het model fitten?"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"Start with the question that decides whether a design belongs in the contest at all: can it even "
+"fit the model?"
+msgstr ""
+"Begin met de vraag die bepaalt of een ontwerp überhaupt in de vergelijking thuishoort: is het "
+"model er wel mee te fitten?"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "Which designs can fit the five-factor main-effects-and-quadratic model."
+msgstr ""
+"Met welke ontwerpen het model van hoofdeffecten en kwadratische termen in vijf factoren te fitten "
+"is."
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "Design (5 factors)"
+msgstr "Ontwerp (5 factoren)"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "Runs"
+msgstr "Proeven"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "Fits the 11-term model?"
+msgstr "Is het model met 11 termen te fitten?"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "Residual degrees of freedom"
+msgstr "Residuele vrijheidsgraden"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "Full factorial, :math:`2^5` + 2 centre"
+msgstr "Volledig factorieel, :math:`2^5` + 2 centrumpunten"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "no (rank 7)"
+msgstr "nee (rang 7)"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "27, reduced model only"
+msgstr "27, alleen gereduceerd model"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "Fractional, :math:`2^{5-1}` + 2 centre"
+msgstr "Fractioneel, :math:`2^{5-1}` + 2 centrumpunten"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "11, reduced model only"
+msgstr "11, alleen gereduceerd model"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "CCD, face-centred"
+msgstr "CCD, vlakgecentreerd"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "yes"
+msgstr "ja"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "Box-Behnken"
+msgstr "Box-Behnken"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"Both two-level factorials fail outright, and adding centre points does not rescue them. At two "
+"levels every :math:`x_i^2` column equals 1, and at the centre it equals 0, so all five quadratic "
+"columns are *identical*: the eleven-term model collapses to rank 7 (the intercept, five linear "
+"terms, and a single lumped curvature direction). The centre runs still earn their place, they "
+"supply an estimate of :math:`\\sigma^2`, a few residual degrees of freedom, a check on between-run"
+" drift, and a one-degree-of-freedom test for *overall* curvature, but they cannot tell the five "
+"quadratics apart. That single curvature signal is precisely the cue to augment the factorial with "
+"axial runs, which is how the face-centred composite design in the same table is born. The four "
+"remaining designs are full rank and carry the comparison from here."
+msgstr ""
+"De twee factoriële ontwerpen op twee niveaus vallen meteen af, en centrumpunten toevoegen "
+"verandert daar niets aan. Op twee niveaus is elke kolom :math:`x_i^2` gelijk aan 1 en in het "
+"centrum gelijk aan 0, dus zijn alle vijf de kwadratische kolommen *identiek*: het model met elf "
+"termen valt terug tot rang 7 (het intercept, vijf lineaire termen en één samengevoegde "
+"krommingsrichting). De centrumproeven zijn nog steeds nuttig: ze leveren een schatting van "
+":math:`\\sigma^2`, enkele residuele vrijheidsgraden, een controle op drift tussen de proeven en "
+"een toets met één vrijheidsgraad op *totale* kromming. Maar ze kunnen de vijf kwadratische termen "
+"niet uit elkaar houden. Dat ene krommingssignaal is precies de aanleiding om het factoriële "
+"ontwerp uit te breiden met axiale proeven, en zo ontstaat het vlakgecentreerde samengestelde "
+"ontwerp uit dezelfde tabel. De vier overgebleven ontwerpen hebben volledige rang en worden vanaf "
+"hier vergeleken."
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "Power to detect an effect"
+msgstr "Onderscheidingsvermogen om een effect aan te tonen"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"**Lead with power, because it is what the experiment is for.** The figure below reads off the four"
+" designs' ability to flag a true effect of one noise standard deviation (:math:`\\delta = "
+"\\sigma`) at :math:`\\alpha = 0.05`."
+msgstr ""
+"**Begin met het onderscheidingsvermogen, want daarvoor wordt het experiment gedaan.** De figuur "
+"hieronder laat zien hoe goed de vier ontwerpen een werkelijk effect van één standaardafwijking van"
+" de ruis (:math:`\\delta = \\sigma`) kunnen aantonen bij :math:`\\alpha = 0.05`."
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"The four response-surface designs are built once here and reused for the table and the FDS panels "
+"that follow. ``process_improve`` builds the Box-Behnken design and the DSD directly, builds the "
+"face-centred CCD on a resolution-V half-fraction cube with ``cube=\"fractional\"`` (the standard "
+"five-factor CCD; the library's default cube is the full factorial), and builds the OMARS design "
+"with ``generate_omars``. We ask it for a twenty-five-run, five-factor member on the main-effects-"
+"and-quadratic model, selected for precision (A-optimality); the definitive screening design is the"
+" minimal member of the same foldover family, and the twenty-four design runs are folded around one"
+" centre run. It has the defining OMARS property, main effects orthogonal to every second-order "
+"term, which the library's ``is_omars`` verifier confirms. This is one member of a large family: "
+"the :ref:`OMARS catalogue <DOE-omars-designs>` holds many twenty-five-run members that place their"
+" runs differently and so score differently on the metrics below, and the generator returns the one"
+" its A-optimality search settles on."
+msgstr ""
+"De vier ontwerpen voor responsoppervlakken worden hier één keer gemaakt en daarna opnieuw gebruikt"
+" voor de tabel en voor de volgende grafieken van de fractie van de ontwerpruimte (FDS, Engels "
+"*fraction of design space*). ``process_improve`` maakt het Box-Behnken-ontwerp en het DSD "
+"rechtstreeks, maakt met ``cube=\"fractional\"`` het vlakgecentreerde CCD op een kubus die een "
+"halve fractie met resolutie V is (het gebruikelijke CCD voor vijf factoren; de standaardkubus van "
+"de bibliotheek is de volledig factoriële) en maakt het OMARS-ontwerp met ``generate_omars``. We "
+"vragen om een OMARS-ontwerp van vijfentwintig proeven voor vijf factoren en voor het model van "
+"hoofdeffecten en kwadratische termen, gekozen op precisie (A-optimaliteit). Het definitieve "
+"screeningsontwerp is het kleinste lid van dezelfde familie van spiegelingen; de vierentwintig "
+"gespiegelde proeven liggen hier rond één centrumproef. Het ontwerp heeft de kenmerkende OMARS-"
+"eigenschap, hoofdeffecten die orthogonaal zijn met elke tweedeordeterm, wat de controlefunctie "
+"``is_omars`` van de bibliotheek bevestigt. Het is één lid van een grote familie: de :ref:`OMARS-"
+"catalogus <DOE-omars-designs>` bevat veel ontwerpen van vijfentwintig proeven die hun proeven "
+"anders plaatsen en dus anders scoren op de maatstaven hieronder. De generator geeft het ontwerp "
+"waar de zoektocht naar A-optimaliteit op uitkomt."
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"The designs are not padded with centre runs to equalise the comparison. The Box-Behnken design has"
+" six (the canonical 46-run design is forty design runs plus six centre runs) and the face-centred "
+"CCD has six, against one each for the definitive screening and OMARS designs. Six is more than the"
+" face-centred CCD needs for prediction: :ref:`Montgomery <DOE_references>` (section 11.4.2 of the "
+"eighth edition) gives two or three centre runs as sufficient for that design, and notes that more "
+"are sometimes run to estimate the experimental error. The centre runs set the pure-error degrees "
+"of freedom and steady the prediction variance near the centre of the region. In practice one might"
+" add two or three further centre runs for a firmer estimate of the noise; here each design is held"
+" to the count just given."
+msgstr ""
+"De ontwerpen worden niet met centrumproeven aangevuld om de vergelijking gelijk te trekken. Het "
+"Box-Behnken-ontwerp heeft er zes (het gebruikelijke ontwerp van 46 proeven bestaat uit veertig "
+"ontwerpproeven plus zes centrumproeven) en het vlakgecentreerde CCD ook zes, tegen één voor het "
+"definitieve screeningsontwerp en één voor het OMARS-ontwerp. Zes is meer dan het vlakgecentreerde "
+"CCD nodig heeft om te voorspellen: :ref:`Montgomery <DOE_references>` (paragraaf 11.4.2 van de "
+"achtste druk) noemt twee of drie centrumproeven voldoende voor dat ontwerp, en merkt op dat er "
+"soms meer worden uitgevoerd om de experimentele fout te schatten. De centrumproeven bepalen de "
+"vrijheidsgraden van de zuivere fout en stabiliseren de voorspellingsvariantie bij het midden van "
+"het gebied. In de praktijk zou men misschien nog twee of drie centrumproeven toevoegen voor een "
+"betrouwbaarder schatting van de ruis; hier blijft elk ontwerp bij het zojuist genoemde aantal."
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"One consequence is worth keeping in view when reading the table: the six-versus-one difference in "
+"centre runs is itself part of the contrast, not a controlled-for constant. The extra centre "
+"replication lowers the larger designs' prediction variance near the centre and adds residual "
+"degrees of freedom, so some of that advantage comes from the replication rather than from where "
+"the non-centre points are placed."
+msgstr ""
+"Eén gevolg is het onthouden waard bij het lezen van de tabel: het verschil van zes tegen één in "
+"centrumproeven is zelf deel van de vergelijking en geen constant gehouden grootheid. De extra "
+"replicaten in het centrum verlagen de voorspellingsvariantie van de grotere ontwerpen bij het "
+"midden en voegen residuele vrijheidsgraden toe. Een deel van dat voordeel komt dus van de "
+"replicaten en niet van de plaats van de overige punten."
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"The power comes from ``evaluate_design``, given the eleven-term model as an explicit formula so "
+"the library scores exactly this model and not the full second-order one:"
+msgstr ""
+"Het onderscheidingsvermogen komt uit ``evaluate_design``. Het model met elf termen wordt als "
+"expliciete formule opgegeven, zodat de bibliotheek precies dit model beoordeelt en niet het "
+"volledige tweedeordemodel:"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"Grouped bars of the power to detect a one-sigma main effect and a one-sigma quadratic effect, for "
+"each of the four response-surface designs"
+msgstr ""
+"Gegroepeerde staven van het onderscheidingsvermogen voor een hoofdeffect van één sigma en een "
+"kwadratisch effect van één sigma, voor elk van de vier ontwerpen voor responsoppervlakken"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"Power to detect a one-sigma main effect and a one-sigma quadratic effect, for the four response-"
+"surface designs on the five-factor model. Power broadly rises with the number of runs, and "
+"curvature is the harder target."
+msgstr ""
+"Onderscheidingsvermogen om een hoofdeffect van één sigma en een kwadratisch effect van één sigma "
+"aan te tonen, voor de vier ontwerpen voor responsoppervlakken met het model in vijf factoren. Het "
+"onderscheidingsvermogen neemt over het algemeen toe met het aantal proeven, en kromming is "
+"moeilijker aan te tonen."
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"The thirteen-run DSD is visibly underpowered: a :math:`0.42` chance on a one-sigma main effect and"
+" only :math:`0.15` on a quadratic of the same size. The run-richer designs all reach :math:`0.96` "
+"or more on main effects, and the Box-Behnken design, the largest at forty-six runs, has the "
+"strongest chance on curvature at :math:`0.82`, with the twenty-five-run OMARS design next at "
+":math:`0.53`. Power broadly rewards the larger designs, though not strictly in run order: on "
+"curvature the twenty-five-run OMARS design is ahead of the thirty-two-run CCD. That is the "
+"practical reading, and exactly what an efficiency score that normalises out the number of runs "
+"would have hidden."
+msgstr ""
+"Het DSD van dertien proeven heeft zichtbaar te weinig onderscheidingsvermogen: een kans van "
+":math:`0.42` bij een hoofdeffect van één sigma en slechts :math:`0.15` bij een kwadratisch effect "
+"van dezelfde grootte. De ontwerpen met meer proeven halen bij de hoofdeffecten allemaal "
+":math:`0.96` of meer. Het Box-Behnken-ontwerp, met zesenveertig proeven het grootste, heeft met "
+":math:`0.82` de beste kans bij kromming, gevolgd door het OMARS-ontwerp van vijfentwintig proeven "
+"met :math:`0.53`. Het onderscheidingsvermogen is over het algemeen gunstiger voor de grotere "
+"ontwerpen, al is dat niet strikt in volgorde van het aantal proeven: bij kromming ligt het OMARS-"
+"ontwerp van vijfentwintig proeven vóór het CCD van tweeëndertig proeven. Dat is de praktische "
+"conclusie, en precies die zou verborgen zijn gebleven in een efficiëntiescore die voor het aantal "
+"proeven is genormaliseerd."
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"One caveat in the definitive screening design's favour, since its numbers look stark. A DSD is "
+"built on an assumption of effect sparsity, not for this nearly saturated eleven-term fit, which "
+"leaves two residual degrees of freedom: its design intent (Jones and Nachtsheim, 2011) is to "
+"project onto the few factors that turn out to be active and estimate their quadratics cleanly, "
+"rather than to test all five quadratics at once on thirteen runs. Held to the full model here it "
+"is being asked for more than it was built to give; the comparison keeps it on the same model as "
+"the others to make that trade-off visible, not to mark it a poor design."
+msgstr ""
+"Eén kanttekening ten gunste van het definitieve screeningsontwerp, omdat de cijfers ervan "
+"ongunstig lijken. Een DSD berust op de aanname van schaarste van effecten en is niet bedoeld voor "
+"deze bijna verzadigde fit met elf termen, waarbij twee residuele vrijheidsgraden overblijven. Het "
+"doel van het ontwerp (Jones en Nachtsheim, 2011) is te projecteren op de paar factoren die actief "
+"blijken en daarvan de kwadratische effecten zuiver te schatten, en niet om alle vijf de "
+"kwadratische effecten tegelijk te toetsen met dertien proeven. Door het hier aan het volledige "
+"model te houden, wordt er meer van gevraagd dan waarvoor het is gemaakt. De vergelijking gebruikt "
+"voor dit ontwerp hetzelfde model als voor de andere om die afweging zichtbaar te maken, niet om "
+"het als een slecht ontwerp aan te merken."
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "Quality metrics for the four designs"
+msgstr "Kwaliteitsmaatstaven voor de vier ontwerpen"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "Quality metrics for the four response-surface designs (five factors)."
+msgstr "Kwaliteitsmaatstaven voor de vier ontwerpen voor responsoppervlakken (vijf factoren)."
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "Metric (arrow shows the preferred direction)"
+msgstr "Maatstaf (de pijl geeft de gewenste richting aan)"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ":math:`\\uparrow` Power, main effect at :math:`\\delta = \\sigma`"
+msgstr ":math:`\\uparrow` Onderscheidingsvermogen, hoofdeffect bij :math:`\\delta = \\sigma`"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "0.97"
+msgstr "0,97"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "0.98"
+msgstr "0,98"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "0.96"
+msgstr "0,96"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "0.42"
+msgstr "0,42"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ":math:`\\uparrow` Power, quadratic at :math:`\\delta = \\sigma`"
+msgstr ":math:`\\uparrow` Onderscheidingsvermogen, kwadratisch effect bij :math:`\\delta = \\sigma`"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "0.82"
+msgstr "0,82"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "0.32"
+msgstr "0,32"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "0.53"
+msgstr "0,53"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "0.15"
+msgstr "0,15"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ":math:`\\downarrow` Average prediction variance, :math:`\\sigma^2` units"
+msgstr ":math:`\\downarrow` Gemiddelde voorspellingsvariantie, in eenheden van :math:`\\sigma^2`"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "0.18"
+msgstr "0,18"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "0.31"
+msgstr "0,31"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "0.29"
+msgstr "0,29"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "0.71"
+msgstr "0,71"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ":math:`\\downarrow` Maximum prediction variance, :math:`\\sigma^2` units"
+msgstr ":math:`\\downarrow` Maximale voorspellingsvariantie, in eenheden van :math:`\\sigma^2`"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "0.84"
+msgstr "0,84"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "0.80"
+msgstr "0,80"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "1.07"
+msgstr "1,07"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ":math:`\\downarrow` Maximum scaled prediction variance :math:`G`"
+msgstr ":math:`\\downarrow` Maximale geschaalde voorspellingsvariantie :math:`G`"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "38.8"
+msgstr "38,8"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "25.5"
+msgstr "25,5"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "13.2"
+msgstr "13,2"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "13.9"
+msgstr "13,9"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ":math:`\\downarrow` Summed coefficient variance :math:`A`"
+msgstr ":math:`\\downarrow` Som van de coëfficiëntvarianties :math:`A`"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "1.05"
+msgstr "1,05"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "2.39"
+msgstr "2,39"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "1.61"
+msgstr "1,61"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "3.70"
+msgstr "3,70"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ":math:`\\uparrow\\ E`, smallest eigenvalue of :math:`\\mathbf{X}^T\\mathbf{X}`"
+msgstr ":math:`\\uparrow\\ E`, kleinste eigenwaarde van :math:`\\mathbf{X}^T\\mathbf{X}`"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "2.54"
+msgstr "2,54"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "2.00"
+msgstr "2,00"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "2.64"
+msgstr "2,64"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "0.85"
+msgstr "0,85"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ":math:`\\downarrow` Maximum :math:`|r|` among model terms"
+msgstr ":math:`\\downarrow` Maximale :math:`|r|` tussen modeltermen"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "0.75"
+msgstr "0,75"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "0.13"
+msgstr "0,13"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ":math:`\\downarrow` Maximum VIF"
+msgstr ":math:`\\downarrow` Maximale VIF"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "1.20"
+msgstr "1,20"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "3.20"
+msgstr "3,20"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "1.21"
+msgstr "1,21"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ":math:`\\downarrow` Maximum alias :math:`|\\mathbf{A}|`, omitted interactions"
+msgstr ":math:`\\downarrow` Maximale alias :math:`|\\mathbf{A}|`, weggelaten interacties"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "0.00"
+msgstr "0,00"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "0.77"
+msgstr "0,77"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "1.09"
+msgstr "1,09"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ":math:`\\uparrow` D-optimal information :math:`|\\mathbf{X}^T\\mathbf{X}|^{1/p}`"
+msgstr ":math:`\\uparrow` D-optimale informatie :math:`|\\mathbf{X}^T\\mathbf{X}|^{1/p}`"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "14.0"
+msgstr "14,0"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "8.97"
+msgstr "8,97"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "10.0"
+msgstr "10,0"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "5.19"
+msgstr "5,19"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ":math:`\\uparrow` D-efficiency, per run (explained below the table)"
+msgstr ":math:`\\uparrow` D-efficiëntie, per proef (uitgelegd onder de tabel)"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "30.5%"
+msgstr "30,5%"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "28.0%"
+msgstr "28,0%"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "40.1%"
+msgstr "40,1%"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "39.9%"
+msgstr "39,9%"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"Let's focus on the last row first. Recall what D-efficiency measures: it takes the determinant of "
+"the information matrix :math:`\\mathbf{X}^T\\mathbf{X}`, raises it to the power :math:`1/p` to put"
+" it on a per-coefficient scale, and then divides by the run count :math:`N`, reported as a "
+"percentage. Dividing by :math:`N` measures information *per experiment*, not total information, "
+"and that single normalisation flips the ranking. One more point on the scale: for this absolute "
+"percentage, 100% would be a hypothetical orthogonal design (:math:`|\\mathbf{X}^T\\mathbf{X}| = "
+"N^p`), not the D-optimal design. That ceiling is out of reach for a model with pure-quadratic "
+"terms on the coded cube, since the squared columns cannot be made orthogonal to the intercept, "
+"which is why even the strongest designs here sit near 30 to 40%. (A separate *relative* "
+"D-efficiency convention instead takes the D-optimal design as 100%, so it is worth checking which "
+"one a given package reports.)"
+msgstr ""
+"Laten we eerst naar de laatste rij kijken. Ter herinnering, wat de D-efficiëntie meet: neem de "
+"determinant van de informatiematrix :math:`\\mathbf{X}^T\\mathbf{X}`, verhef die tot de macht "
+":math:`1/p` om op een schaal per coëfficiënt uit te komen, en deel dan door het aantal proeven "
+":math:`N`; de uitkomst wordt als percentage weergegeven. Delen door :math:`N` meet de informatie "
+"*per experiment*, niet de totale informatie, en die ene normalisatie keert de rangorde om. Nog een"
+" punt over de schaal: bij dit absolute percentage zou 100% een hypothetisch orthogonaal ontwerp "
+"zijn (:math:`|\\mathbf{X}^T\\mathbf{X}| = N^p`), niet het D-optimale ontwerp. Dat plafond is "
+"onbereikbaar voor een model met zuiver kwadratische termen op de gecodeerde kubus, omdat de "
+"gekwadrateerde kolommen niet orthogonaal met het intercept te maken zijn. Daarom liggen zelfs de "
+"beste ontwerpen hier rond 30 tot 40%. (Een andere conventie, de *relatieve* D-efficiëntie, stelt "
+"juist het D-optimale ontwerp op 100%, dus het is verstandig na te gaan welke van de twee een "
+"bepaald softwarepakket geeft.)"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"A small example shows the two conventions side by side, on three factors of its own: a face-"
+"centred central composite design with one centre run, and a D-optimal design with the same fifteen"
+" runs, both for the full quadratic model. With equal run counts, the relative D-efficiency of one "
+"design against the other is the ratio of their absolute D-efficiencies."
+msgstr ""
+"Een klein voorbeeld zet de twee conventies naast elkaar, met drie eigen factoren: een "
+"vlakgecentreerd centraal samengesteld ontwerp met één centrumproef en een D-optimaal ontwerp met "
+"dezelfde vijftien proeven, allebei voor het volledige kwadratische model. Bij gelijke aantallen "
+"proeven is de relatieve D-efficiëntie van het ene ontwerp ten opzichte van het andere de "
+"verhouding van hun absolute D-efficiënties."
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"On the absolute scale both designs sit near 45%, because no quadratic design on the cube reaches "
+"the orthogonal ceiling. On the relative scale the composite design reaches 97.3% of the best "
+"design that fifteen runs allow for this model. The absolute number compares designs on a fixed "
+"scale that no quadratic design attains; the relative number says how much a different choice of "
+"the same number of runs could gain."
+msgstr ""
+"Op de absolute schaal liggen beide ontwerpen rond 45%, omdat geen enkel kwadratisch ontwerp op de "
+"kubus het orthogonale plafond bereikt. Op de relatieve schaal haalt het samengestelde ontwerp "
+"97,3% van het beste ontwerp dat vijftien proeven voor dit model toelaten. Het absolute getal "
+"vergelijkt ontwerpen op een vaste schaal waarvan geen enkel kwadratisch ontwerp het maximum haalt;"
+" het relatieve getal zegt hoeveel er met een andere keuze van hetzelfde aantal proeven te winnen "
+"valt."
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"The two D rows make this concrete. The **unscaled** D-optimal information "
+":math:`|\\mathbf{X}^T\\mathbf{X}|^{1/p}` puts the Box-Behnken design highest at :math:`14.0` and "
+"the thirteen-run DSD lowest at :math:`5.19`, the ranking the real-unit rows broadly agree on. "
+"Divide that same determinant through by the run count and the row directly beneath it tells a "
+"different story: per-run D-efficiency puts the twenty-five-run OMARS and the thirteen-run DSD "
+"highest, at :math:`40.1\\,\\%` and :math:`39.9\\,\\%`, ahead of the forty-six-run Box-Behnken at "
+":math:`30.5\\,\\%`. The number is not wrong; it is answering a different question. Dividing by the"
+" run count measures information per experiment, so a design that spends few experiments scores "
+"well on this row even when, like the DSD, it carries the least total information and the weakest "
+"power. Scaled prediction variance carries the same concern, and for the same reason it has been "
+"questioned in the design literature (Anderson-Cook, Borror and Montgomery, 2009, and its published"
+" discussion; Goos and Núñez Ares, 2025)."
+msgstr ""
+"De twee D-rijen maken dit concreet. Volgens de **ongeschaalde** D-optimale informatie "
+":math:`|\\mathbf{X}^T\\mathbf{X}|^{1/p}` staat het Box-Behnken-ontwerp het hoogst met :math:`14.0`"
+" en het DSD van dertien proeven het laagst met :math:`5.19`; de rijen in werkelijke eenheden komen"
+" grotendeels met die rangorde overeen. Deel diezelfde determinant door het aantal proeven en de "
+"rij direct eronder zegt iets anders: volgens de D-efficiëntie per proef staan het OMARS-ontwerp "
+"van vijfentwintig proeven en het DSD van dertien proeven het hoogst, met :math:`40.1\\,\\%` en "
+":math:`39.9\\,\\%`, vóór het Box-Behnken-ontwerp van zesenveertig proeven met :math:`30.5\\,\\%`. "
+"Het getal is niet fout; het beantwoordt een andere vraag. Delen door het aantal proeven meet de "
+"informatie per experiment. Een ontwerp dat weinig experimenten gebruikt, scoort in deze rij dus "
+"goed, ook als het, zoals het DSD, de minste totale informatie en het zwakste "
+"onderscheidingsvermogen heeft. Voor de geschaalde voorspellingsvariantie geldt hetzelfde bezwaar, "
+"en om dezelfde reden is die in de literatuur over proefopzet ter discussie gesteld (Anderson-Cook,"
+" Borror en Montgomery, 2009, met de gepubliceerde discussie; Goos en Núñez Ares, 2025)."
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"The quantities in real units, the average **unscaled prediction variance** in :math:`\\sigma^2`, "
+"the summed coefficient variance :math:`A`, and the power on curvature, all favour the larger Box-"
+"Behnken design, which is the reading that matches what the experiments can actually deliver."
+msgstr ""
+"De grootheden in werkelijke eenheden, namelijk de gemiddelde **ongeschaalde "
+"voorspellingsvariantie** in :math:`\\sigma^2`, de som van de coëfficiëntvarianties :math:`A` en "
+"het onderscheidingsvermogen bij kromming, zijn allemaal gunstiger voor het grotere Box-Behnken-"
+"ontwerp. Die conclusie komt overeen met wat de experimenten werkelijk kunnen leveren."
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"The two maximum-variance rows are maxima over the whole cube, searched for as in the :ref:`running"
+" comparison <DOE-worst-case-search>`: for three of these designs the maximum sits inside a face of"
+" the cube, where neither the sample nor the vertices land."
+msgstr ""
+"De twee rijen met de maximale variantie zijn maxima over de hele kubus, gezocht zoals in de "
+":ref:`doorlopende vergelijking <DOE-worst-case-search>`: bij drie van deze ontwerpen ligt het "
+"maximum binnen een zijvlak van de kubus, waar noch de steekproef noch de hoekpunten terechtkomen."
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"The two rows report the worst case under each scaling, and they disagree most for the designs at "
+"the extremes of run count. In real :math:`\\sigma^2` units the thirteen-run DSD has the highest "
+"maximum (:math:`1.07`), the worst single-point prediction at the bench, while the OMARS design has"
+" the lowest (:math:`0.53`). The scaled maximum :math:`G`, which multiplies the worst-case variance"
+" by the run count, moves the DSD from worst to nearly best: it sits at :math:`13.9`, just above "
+"the OMARS design's :math:`13.2`, while the forty-six-run Box-Behnken, with a moderate unscaled "
+"maximum of :math:`0.84`, has the highest :math:`G` at :math:`38.8`. The reversal for the DSD and "
+"the Box-Behnken is the same per-run normalisation seen in the two D rows: information is divided "
+"by the run count and variance is multiplied by it, and either way the scaling rewards the design "
+"that spends fewer experiments. Read the unscaled maximum for the variance obtained at the bench, "
+"and the scaled :math:`G` to compare worst cases per experiment."
+msgstr ""
+"De twee rijen geven het ongunstigste geval bij elke schaling, en ze verschillen het meest voor de "
+"ontwerpen met de minste en de meeste proeven. In werkelijke :math:`\\sigma^2`-eenheden heeft het "
+"DSD van dertien proeven het hoogste maximum (:math:`1.07`), de slechtste voorspelling in één punt "
+"in het laboratorium, terwijl het OMARS-ontwerp het laagste heeft (:math:`0.53`). Het geschaalde "
+"maximum :math:`G`, waarbij de variantie in het ongunstigste geval met het aantal proeven wordt "
+"vermenigvuldigd, verplaatst het DSD van de slechtste naar bijna de beste plaats: het ligt op "
+":math:`13.9`, net boven de :math:`13.2` van het OMARS-ontwerp, terwijl het Box-Behnken-ontwerp van"
+" zesenveertig proeven, met een matig ongeschaald maximum van :math:`0.84`, met :math:`38.8` de "
+"hoogste :math:`G` heeft. De omkering bij het DSD en het Box-Behnken-ontwerp komt van dezelfde "
+"normalisatie per proef als in de twee D-rijen: de informatie wordt gedeeld door het aantal proeven"
+" en de variantie wordt ermee vermenigvuldigd, en in beide gevallen is de schaling gunstig voor het"
+" ontwerp dat minder experimenten gebruikt. Lees het ongeschaalde maximum af voor de variantie die "
+"in het laboratorium wordt verkregen, en de geschaalde :math:`G` om de ongunstigste gevallen per "
+"experiment te vergelijken."
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "Aliasing from the omitted interactions"
+msgstr "Aliassen door de weggelaten interacties"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"The alias row makes the cost of the reduced model explicit. The model fits no two-factor "
+"interactions, so any that are present bias the coefficients we keep, by the :ref:`alias matrix "
+"<DOE-alias-bias>`. The Box-Behnken and composite designs hold that bias at zero on this model "
+"(:math:`|\\mathbf{A}| = 0`): their quadratics are balanced against the omitted interactions, so a "
+"present interaction leaves the fitted coefficients untouched. The definitive screening and OMARS "
+"designs instead protect the main effects, whose alias is zero, but let a present interaction shift"
+" a quadratic by up to :math:`0.77` times the interaction's coefficient here for the OMARS design "
+"and :math:`1.09` times for the definitive screening design, and the intercept by up to "
+":math:`0.70` and :math:`0.43` times. Whether that matters is a question about the system rather "
+"than the design: it is the price of setting the interactions aside, and it is why a follow-up "
+"design is run once a screening study has flagged the active factors."
+msgstr ""
+"De aliasrij maakt de prijs van het gereduceerde model zichtbaar. Het model bevat geen "
+"tweefactorinteracties; als er toch interacties aanwezig zijn, veroorzaken ze via de "
+":ref:`aliasmatrix <DOE-alias-bias>` een systematische fout in de coëfficiënten die we behouden. "
+"Bij het Box-Behnken-ontwerp en het samengestelde ontwerp is die systematische fout voor dit model "
+"nul (:math:`|\\mathbf{A}| = 0`): hun kwadratische termen zijn in balans met de weggelaten "
+"interacties, zodat een aanwezige interactie de gefitte coëfficiënten ongemoeid laat. Het "
+"definitieve screeningsontwerp en het OMARS-ontwerp beschermen daarentegen de hoofdeffecten, "
+"waarvan de alias nul is, maar bij deze ontwerpen kan een aanwezige interactie een kwadratische "
+"coëfficiënt verschuiven: hier tot :math:`0.77` keer de coëfficiënt van de interactie bij het "
+"OMARS-ontwerp en tot :math:`1.09` keer bij het definitieve screeningsontwerp, en het intercept tot"
+" respectievelijk :math:`0.70` en :math:`0.43` keer. Of dat ertoe doet, is een vraag over het "
+"systeem en niet over het ontwerp: het is de prijs van het buiten beschouwing laten van de "
+"interacties, en het is de reden waarom er een vervolgontwerp wordt uitgevoerd zodra een "
+"screeningsonderzoek de actieve factoren heeft aangewezen."
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"The pattern is easier to see than to tabulate. The figure below shows the absolute alias matrix "
+"for each design as a heatmap, the eleven fitted terms down the rows and the ten omitted two-factor"
+" interactions across the columns:"
+msgstr ""
+"Het patroon is gemakkelijker te zien dan in een tabel te zetten. De figuur hieronder toont de "
+"absolute aliasmatrix van elk ontwerp als heatmap, met de elf gefitte termen in de rijen en de tien"
+" weggelaten tweefactorinteracties in de kolommen:"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "Absolute alias-matrix heatmaps for the four candidate designs"
+msgstr "Heatmaps van de absolute aliasmatrix voor de vier onderzochte ontwerpen"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"Absolute alias matrix :math:`|\\mathbf{A}|` for the four designs (rows: the eleven fitted terms; "
+"columns: the ten omitted two-factor interactions). The Box-Behnken and composite designs hold "
+"every entry at zero on this model; the OMARS and definitive screening designs keep the main-effect"
+" rows at zero and carry the bias on the intercept and quadratic rows, up to :math:`0.77` and "
+":math:`1.09` respectively, both on a quadratic."
+msgstr ""
+"Absolute aliasmatrix :math:`|\\mathbf{A}|` voor de vier ontwerpen (rijen: de elf gefitte termen; "
+"kolommen: de tien weggelaten tweefactorinteracties). Bij het Box-Behnken-ontwerp en het "
+"samengestelde ontwerp is elk element voor dit model nul; bij het OMARS-ontwerp en het definitieve "
+"screeningsontwerp zijn de rijen van de hoofdeffecten nul en zit de systematische fout in de rijen "
+"van het intercept en de kwadratische termen, tot respectievelijk :math:`0.77` en :math:`1.09`, "
+"beide bij een kwadratische term."
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"The same entanglement can also be shown as a correlation, which has no direction. The figure below"
+" shows the absolute correlation among the twenty model-effect columns, in three blocks separated "
+"by lines: the five main effects, the five quadratics, and the ten two-factor interactions the "
+"model leaves out. Pearson correlation centres each column, so the quadratics' positive mean does "
+"not inflate the values:"
+msgstr ""
+"Dezelfde verwevenheid is ook weer te geven als correlatie, die geen richting heeft. De figuur "
+"hieronder toont de absolute correlatie tussen de twintig kolommen van de modeleffecten, in drie "
+"blokken die door lijnen zijn gescheiden: de vijf hoofdeffecten, de vijf kwadratische effecten en "
+"de tien tweefactorinteracties die het model weglaat. De Pearson-correlatie centreert elke kolom, "
+"zodat het positieve gemiddelde van de kwadratische termen de waarden niet verhoogt:"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "Absolute correlation colour maps among model-effect columns for the four designs"
+msgstr ""
+"Kleurenkaarten van de absolute correlatie tussen de kolommen van de modeleffecten voor de vier "
+"ontwerpen"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"Absolute correlation among the twenty model-effect columns, in three blocks (the main effects, the"
+" quadratics, and the two-factor interactions the model omits), separated by lines. The main-effect"
+" block is orthogonal to everything for every design. The main-effect and quadratic blocks are the "
+"fitted terms, so their worst off-diagonal is the table's maximum :math:`|r|` row (:math:`0.15`, "
+":math:`0.75`, :math:`0.31`, :math:`0.13`); the stronger correlations, :math:`0.83` for the OMARS "
+"design and :math:`0.50` for the definitive screening design, sit in the blocks that involve the "
+"omitted interactions, the same aliasing the matrix above measures."
+msgstr ""
+"Absolute correlatie tussen de twintig kolommen van de modeleffecten, in drie blokken (de "
+"hoofdeffecten, de kwadratische effecten en de tweefactorinteracties die het model weglaat), "
+"gescheiden door lijnen. Het blok van de hoofdeffecten is bij elk ontwerp orthogonaal met al het "
+"andere. De blokken van de hoofdeffecten en de kwadratische effecten zijn de gefitte termen, dus "
+"hun grootste waarde buiten de diagonaal is de rij met de maximale :math:`|r|` in de tabel "
+"(:math:`0.15`, :math:`0.75`, :math:`0.31`, :math:`0.13`). De sterkere correlaties, :math:`0.83` "
+"voor het OMARS-ontwerp en :math:`0.50` voor het definitieve screeningsontwerp, zitten in de "
+"blokken met de weggelaten interacties; het zijn dezelfde aliassen die de matrix hierboven meet."
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "What the table compares"
+msgstr "Wat de tabel vergelijkt"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"It is worth being clear about what the table compares. The model is already settled: we have "
+"committed to the eleven-term main-effects-plus-quadratics model and are comparing point-placement "
+"strategies, the designs, for estimating its coefficients and predicting from it. The criteria "
+"split along exactly that line. For *estimation*, the determinant criterion :math:`D` (unscaled and"
+" per run) and the summed coefficient variance :math:`A` summarise the whole parameter set, and "
+":math:`E`-optimality adds the worst single coefficient direction, the smallest eigenvalue of "
+":math:`\\mathbf{X}^T\\mathbf{X}`. It is the coefficient-space counterpart to the maximum "
+"prediction variance; like :math:`A` and the prediction rows it places the DSD clearly last "
+"(:math:`E = 0.85`), though at the top it ranks the OMARS design marginally above the Box-Behnken "
+"(:math:`2.64` versus :math:`2.54`). For *prediction*, the average and maximum prediction variance "
+"are the working analogues of :math:`I`- and :math:`G`-optimality. A model-discrimination criterion"
+" such as :math:`T`-optimality has no place here: it is defined only against a second, rival model,"
+" measuring the lack of fit of one against the other, so once a single model is settled there is no"
+" rival curve to be far from."
+msgstr ""
+"Het is goed om duidelijk te zijn over wat de tabel vergelijkt. Het model staat al vast: we hebben "
+"gekozen voor het model met elf termen, hoofdeffecten plus kwadratische termen, en vergelijken "
+"strategieën voor de plaats van de punten, de ontwerpen, om de coëfficiënten te schatten en ermee "
+"te voorspellen. Precies langs die lijn zijn de criteria verdeeld. Voor het *schatten* vatten het "
+"determinantcriterium :math:`D` (ongeschaald en per proef) en de som van de coëfficiëntvarianties "
+":math:`A` de hele verzameling parameters samen, en :math:`E`-optimaliteit voegt daar de slechtste "
+"afzonderlijke richting van de coëfficiënten aan toe, de kleinste eigenwaarde van "
+":math:`\\mathbf{X}^T\\mathbf{X}`. Die is in de ruimte van de coëfficiënten de tegenhanger van de "
+"maximale voorspellingsvariantie. Net als :math:`A` en de rijen over de voorspelling zet ze het DSD"
+" duidelijk op de laatste plaats (:math:`E = 0.85`), al staat bovenaan het OMARS-ontwerp net boven "
+"het Box-Behnken-ontwerp (:math:`2.64` tegen :math:`2.54`). Voor het *voorspellen* zijn de "
+"gemiddelde en de maximale voorspellingsvariantie de praktische tegenhangers van :math:`I`- en "
+":math:`G`-optimaliteit. Een criterium om modellen te onderscheiden, zoals :math:`T`-optimaliteit, "
+"hoort hier niet thuis: het is alleen gedefinieerd ten opzichte van een tweede, concurrerend model "
+"en meet het gebrek aan fit van het ene aan het andere. Zodra er één model vaststaat, is er geen "
+"concurrerende kromme om ver vandaan te liggen."
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"Two design-specific cautions sit alongside this. The composite design here is **face-centred** "
+"(axial runs at :math:`\\pm 1`) so that it stays on the same :math:`[-1, 1]` region as the others; "
+"a rotatable CCD would place those runs at :math:`\\pm 2`, scoring much better only by quietly "
+"spending experiments on a region twice as wide, which is not a fair comparison and explains the "
+"face-centred design's weaker curvature precision (its :math:`|r| = 0.75` and VIF of :math:`3.20`)."
+" And the families overlap: a face-centred composite design built on a resolution-V fraction is "
+"itself a strong OMARS design (its two-factor interactions are orthogonal to one another and to the"
+" quadratic effects), while a definitive screening design is a special case within the OMARS "
+"family, so think of these as a spectrum."
+msgstr ""
+"Daarnaast zijn er twee opmerkingen over afzonderlijke ontwerpen. Het samengestelde ontwerp is hier"
+" **vlakgecentreerd** (axiale proeven op :math:`\\pm 1`), zodat het in hetzelfde gebied :math:`[-1,"
+" 1]` blijft als de andere. Een draaibaar CCD zou die proeven op :math:`\\pm 2` plaatsen en veel "
+"beter scoren, maar alleen doordat het experimenten uitvoert in een gebied dat twee keer zo breed "
+"is. Dat is geen eerlijke vergelijking, en het verklaart de lagere precisie van het "
+"vlakgecentreerde ontwerp bij kromming (een :math:`|r| = 0.75` en een VIF van :math:`3.20`). "
+"Bovendien overlappen de families elkaar: een vlakgecentreerd samengesteld ontwerp op een fractie "
+"met resolutie V is zelf een sterk OMARS-ontwerp (de tweefactorinteracties zijn onderling en met de"
+" kwadratische effecten orthogonaal), terwijl een definitief screeningsontwerp een bijzonder geval "
+"binnen de OMARS-familie is. Beschouw ze dus als een spectrum."
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "Two views of prediction variance"
+msgstr "Twee manieren om naar de voorspellingsvariantie te kijken"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"The two views of prediction variance are worth seeing side by side, because the scaling by run "
+"count is exactly what leaves out the cost of running too few experiments."
+msgstr ""
+"Het is de moeite waard om de twee weergaven van de voorspellingsvariantie naast elkaar te "
+"bekijken, want juist de schaling met het aantal proeven laat buiten beschouwing wat het kost om te"
+" weinig experimenten uit te voeren."
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"Reusing the four designs and the ``fds`` helper, the two panels are the same curves on the two "
+"scales:"
+msgstr ""
+"Met dezelfde vier ontwerpen en de hulpfunctie ``fds`` tonen de twee deelgrafieken dezelfde krommen"
+" op de twee schalen:"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"Two panels of fraction-of-design-space curves for the four response-surface designs: prediction "
+"variance scaled by the run count on the left, unscaled on the right"
+msgstr ""
+"Twee deelgrafieken met krommen van de fractie van de ontwerpruimte voor de vier ontwerpen voor "
+"responsoppervlakken: links de voorspellingsvariantie geschaald met het aantal proeven, rechts "
+"ongeschaald"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"FDS curves for the four response-surface designs, scaled (left) and unscaled (right). Scaling by "
+"the run count lowers the small DSD's curve; in real :math:`\\sigma^2` units the DSD curve is the "
+"highest and the larger Box-Behnken design's is the lowest over most of the region."
+msgstr ""
+"FDS-krommen voor de vier ontwerpen voor responsoppervlakken, geschaald (links) en ongeschaald "
+"(rechts). Schalen met het aantal proeven verlaagt de kromme van het kleine DSD; in werkelijke "
+":math:`\\sigma^2`-eenheden ligt de kromme van het DSD het hoogst en die van het grotere Box-"
+"Behnken-ontwerp in het grootste deel van het gebied het laagst."
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"Within either panel the rule from before still holds: a low and flat curve is what you want, and "
+"the right tail shows the worst case the sample found. The two panels differ only in how they put "
+"the designs on a common footing. The left panel is scaled, normalised by the number of runs, so it"
+" compares the designs per experiment; on that footing the thirteen-run DSD curve sits among the "
+"rest rather than far above them, and the lowest right tail belongs to the OMARS design. The "
+"table's :math:`G`, the maximum over the whole cube, puts it at :math:`13.2`, with the DSD just "
+"behind at :math:`13.9`. The right panel is unscaled, in real :math:`\\sigma^2` units, so it "
+"compares the variance actually obtained at the bench; there the DSD curve is the highest and the "
+"forty-six-run Box-Behnken the lowest over most of the region. The two views answer different "
+"questions, and they diverge because adding runs lowers the variance you obtain while leaving the "
+"per-run figure roughly fixed."
+msgstr ""
+"Binnen elke deelgrafiek geldt nog steeds de eerdere regel: gewenst is een lage en vlakke kromme, "
+"en het rechteruiteinde toont het ongunstigste geval dat de steekproef heeft gevonden. De twee "
+"deelgrafieken verschillen alleen in de manier waarop ze de ontwerpen op een gemeenschappelijke "
+"basis zetten. De linkergrafiek is geschaald, genormaliseerd met het aantal proeven, en vergelijkt "
+"de ontwerpen dus per experiment. Op die basis ligt de kromme van het DSD van dertien proeven "
+"tussen de andere en niet ver erboven, en het laagste rechteruiteinde hoort bij het OMARS-ontwerp. "
+"De :math:`G` uit de tabel, het maximum over de hele kubus, is voor dat ontwerp :math:`13.2`, met "
+"het DSD er vlak achter met :math:`13.9`. De rechtergrafiek is ongeschaald, in werkelijke "
+":math:`\\sigma^2`-eenheden, en vergelijkt dus de variantie die in het laboratorium werkelijk wordt"
+" verkregen; daar ligt de kromme van het DSD het hoogst en die van het Box-Behnken-ontwerp van "
+"zesenveertig proeven in het grootste deel van het gebied het laagst. De twee weergaven "
+"beantwoorden verschillende vragen. Ze lopen uiteen doordat extra proeven de verkregen variantie "
+"verlagen, terwijl het getal per proef ongeveer gelijk blijft."
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "A checklist for choosing among designs"
+msgstr "Een checklist om tussen ontwerpen te kiezen"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "Let the purpose of the experiment set the priorities."
+msgstr "Laat het doel van het experiment de prioriteiten bepalen."
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"**Screening** (which factors and effects matter): prioritise the power to detect a main effect, "
+"keep the correlations among any terms you might promote into the model low, and insist on a few "
+"residual degrees of freedom so that you can actually test significance. A saturated design with "
+"zero residual degrees of freedom fits its own data exactly and leaves *nothing* to estimate "
+":math:`\\sigma^2` with: no standard errors, no :math:`t`- or :math:`F`-tests, no power. Favour "
+"D-optimality here."
+msgstr ""
+"**Screening** (welke factoren en effecten doen ertoe): geef voorrang aan het "
+"onderscheidingsvermogen om een hoofdeffect aan te tonen, houd de correlaties laag tussen alle "
+"termen die u misschien in het model wilt opnemen, en sta op enkele residuele vrijheidsgraden, "
+"zodat u de significantie echt kunt toetsen. Een verzadigd ontwerp zonder residuele vrijheidsgraden"
+" past precies op de eigen gegevens en laat *niets* over om :math:`\\sigma^2` mee te schatten: geen"
+" standaardfouten, geen :math:`t`- of :math:`F`-toetsen, geen onderscheidingsvermogen. Kies hier "
+"bij voorkeur voor D-optimaliteit."
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"**Optimization / response surfaces** (map the surface and find the optimum): lead with the FDS "
+"plot and I-optimality (the average prediction variance over the region), then quadratic "
+"estimability, then how the design behaves when projected onto the subset of factors that turn out "
+"to be active. Favour a design whose FDS curve is low and flat."
+msgstr ""
+"**Optimalisatie / responsoppervlakken** (het oppervlak in kaart brengen en het optimum vinden): "
+"begin met de FDS-grafiek en I-optimaliteit (de gemiddelde voorspellingsvariantie over het gebied),"
+" kijk daarna naar de schatbaarheid van de kwadratische termen en vervolgens naar hoe het ontwerp "
+"zich gedraagt als het wordt geprojecteerd op de deelverzameling van factoren die actief blijken te"
+" zijn. Kies bij voorkeur een ontwerp met een lage en vlakke FDS-kromme."
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"Two rules of thumb close the loop. First, use **D for estimation and I for prediction**; they "
+"frequently disagree, so choose by what you will actually do with the model. Second, **compare "
+"D-efficiency only between designs of the same number of runs**: across different run counts it "
+"gives the larger design no credit for its extra runs, so a small design can score as high as a "
+"large one that estimates and predicts more precisely. Judge larger-versus-smaller on the "
+"quantities that carry real units: average coefficient variance, prediction variance, power, and "
+"the number of residual degrees of freedom."
+msgstr ""
+"Tot slot twee vuistregels. Ten eerste: gebruik **D voor schatten en I voor voorspellen**; ze "
+"leiden vaak tot verschillende keuzes, dus kies op basis van wat u werkelijk met het model gaat "
+"doen. Ten tweede: **vergelijk de D-efficiëntie alleen tussen ontwerpen met hetzelfde aantal "
+"proeven**. Bij verschillende aantallen proeven krijgt het grotere ontwerp geen waardering voor de "
+"extra proeven, zodat een klein ontwerp even hoog kan scoren als een groot ontwerp dat nauwkeuriger"
+" schat en voorspelt. Beoordeel groter tegenover kleiner op de grootheden met werkelijke eenheden: "
+"gemiddelde coëfficiëntvariantie, voorspellingsvariantie, onderscheidingsvermogen en het aantal "
+"residuele vrijheidsgraden."
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"Read the whole comparison as an illustration of the process, not as a ranking of the design "
+"families. The table orders these particular designs on one model and one region; it is not a claim"
+" that a family is best. That is clearest for the OMARS row: the catalogue holds many OMARS designs"
+" for five factors, of different run sizes and aliasing trade-offs, and the twenty-five-run design "
+"here is just the one the generator's A-optimality search returns, so its numbers describe that "
+"member rather than OMARS designs as a class. Change the member, the model, or the region and the "
+"rows shift. What carries from one study to the next is the method, building the information matrix"
+" and reading precision, separability, bias, and power from it."
+msgstr ""
+"Lees de hele vergelijking als een illustratie van de werkwijze, niet als een rangschikking van de "
+"ontwerpfamilies. De tabel ordent deze specifieke ontwerpen voor één model en één gebied; ze "
+"beweert niet dat een familie de beste is. Het duidelijkst is dat bij het OMARS-ontwerp: de "
+"catalogus bevat veel OMARS-ontwerpen voor vijf factoren, met verschillende aantallen proeven en "
+"verschillende afwegingen bij de aliassen. Het ontwerp van vijfentwintig proeven is hier gewoon het"
+" ontwerp dat de generator vindt bij het zoeken naar A-optimaliteit; de cijfers beschrijven dus dat"
+" ene lid en niet de OMARS-ontwerpen als klasse. Met een ander lid, een ander model of een ander "
+"gebied verschuiven de waarden. Wat van het ene onderzoek naar het volgende overdraagbaar is, is de"
+" methode: de informatiematrix opstellen en daaruit precisie, scheidbaarheid, systematische fout en"
+" onderscheidingsvermogen aflezen."
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"`Factorial <https://factori.al/>`__, the designed-experiments app, builds this kind of comparison "
+"in the browser for other factors and models: it generates each design the factor count allows and "
+"reports the :ref:`nine measures <DOE-omars-metric-choice>`, with FDS curves and correlation colour"
+" maps."
+msgstr ""
+"`Factorial <https://factori.al/>`__, de app voor proefopzet, maakt dit soort vergelijkingen in de "
+"browser ook voor andere factoren en modellen: de app genereert elk ontwerp dat het aantal factoren"
+" toelaat en geeft de :ref:`negen maatstaven <DOE-omars-metric-choice>`, met FDS-krommen en "
+"kleurenkaarten van de correlatie."
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "**Readings**"
+msgstr "**Aanbevolen literatuur**"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"Box, Hunter and Hunter, *Statistics for Experimenters*, 2nd edition, for the factorial and "
+"response-surface groundwork."
+msgstr ""
+"Box, Hunter and Hunter, *Statistics for Experimenters*, 2e druk, voor de grondslagen van "
+"factoriële ontwerpen en responsoppervlakken."
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"Myers, Montgomery and Anderson-Cook, *Response Surface Methodology*, for prediction variance, the "
+"scaled prediction variance, and FDS plots."
+msgstr ""
+"Myers, Montgomery and Anderson-Cook, *Response Surface Methodology*, voor de "
+"voorspellingsvariantie, de geschaalde voorspellingsvariantie en FDS-grafieken."
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"Anderson-Cook, Borror and Montgomery, \"Response surface design evaluation and comparison\", "
+"*Journal of Statistical Planning and Inference*, **139**, 629--641, 2009 "
+"(`doi:10.1016/j.jspi.2008.04.004 <https://doi.org/10.1016/j.jspi.2008.04.004>`__), and its "
+"published discussion, for the fraction-of-design-space comparison and the case for judging designs"
+" on prediction variance."
+msgstr ""
+"Anderson-Cook, Borror and Montgomery, \"Response surface design evaluation and comparison\", "
+"*Journal of Statistical Planning and Inference*, **139**, 629--641, 2009 "
+"(`doi:10.1016/j.jspi.2008.04.004 <https://doi.org/10.1016/j.jspi.2008.04.004>`__), met de "
+"gepubliceerde discussie, voor de vergelijking op basis van de fractie van de ontwerpruimte en voor"
+" de argumenten om ontwerpen op de voorspellingsvariantie te beoordelen."
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"Goos and Núñez Ares, \"Response to Letter to the Editor\", *Technometrics*, **67**, 189--191, 2025"
+" (`doi:10.1080/00401706.2024.2379849 <https://doi.org/10.1080/00401706.2024.2379849>`__), on why "
+"absolute efficiencies and scaled prediction variance mislead when designs differ in run size, and "
+"why power and unscaled prediction variance are the comparisons that hold up."
+msgstr ""
+"Goos and Núñez Ares, \"Response to Letter to the Editor\", *Technometrics*, **67**, 189--191, 2025"
+" (`doi:10.1080/00401706.2024.2379849 <https://doi.org/10.1080/00401706.2024.2379849>`__), over "
+"waarom absolute efficiënties en de geschaalde voorspellingsvariantie misleiden als ontwerpen in "
+"aantal proeven verschillen, en waarom onderscheidingsvermogen en ongeschaalde "
+"voorspellingsvariantie de vergelijkingen zijn die standhouden."
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"Goos and Jones, *Optimal Design of Experiments: A Case Study Approach*, for the information-matrix"
+" view of the optimality criteria."
+msgstr ""
+"Goos and Jones, *Optimal Design of Experiments: A Case Study Approach*, voor de "
+"optimaliteitscriteria bekeken vanuit de informatiematrix."
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"Jones and Nachtsheim, \"A Class of Three-Level Designs for Definitive Screening in the Presence of"
+" Second-Order Effects\", *Journal of Quality Technology*, **43**, 1--15, 2011 "
+"(`doi:10.1080/00224065.2011.11917841 <https://doi.org/10.1080/00224065.2011.11917841>`__), for the"
+" effect-sparsity and projection rationale behind definitive screening designs."
+msgstr ""
+"Jones and Nachtsheim, \"A Class of Three-Level Designs for Definitive Screening in the Presence of"
+" Second-Order Effects\", *Journal of Quality Technology*, **43**, 1--15, 2011 "
+"(`doi:10.1080/00224065.2011.11917841 <https://doi.org/10.1080/00224065.2011.11917841>`__), voor de"
+" onderbouwing van definitieve screeningsontwerpen door schaarste van effecten en projectie."
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"Núñez Ares and Goos, \"Enumeration and Multicriteria Selection of Orthogonal Minimally Aliased "
+"Response Surface Designs\", *Technometrics*, **62**, 21--36, 2020 "
+"(`doi:10.1080/00401706.2018.1549103 <https://doi.org/10.1080/00401706.2018.1549103>`__), and the "
+"review by Goos, \"OMARS designs for factor screening and response surface experimentation in one "
+"step: A review\", *WIREs Computational Statistics*, **17**, e70018, 2025 (`doi:10.1002/wics.70018 "
+"<https://doi.org/10.1002/wics.70018>`__), for the OMARS family used in the comparison above."
+msgstr ""
+"Núñez Ares and Goos, \"Enumeration and Multicriteria Selection of Orthogonal Minimally Aliased "
+"Response Surface Designs\", *Technometrics*, **62**, 21--36, 2020 "
+"(`doi:10.1080/00401706.2018.1549103 <https://doi.org/10.1080/00401706.2018.1549103>`__), en het "
+"overzichtsartikel van Goos, \"OMARS designs for factor screening and response surface "
+"experimentation in one step: A review\", *WIREs Computational Statistics*, **17**, e70018, 2025 "
+"(`doi:10.1002/wics.70018 <https://doi.org/10.1002/wics.70018>`__), voor de OMARS-familie in de "
+"vergelijking hierboven."

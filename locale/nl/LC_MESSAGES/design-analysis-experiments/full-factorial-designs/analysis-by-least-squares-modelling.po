@@ -1,0 +1,258 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: nl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst
+msgid "Analysis by least squares modelling"
+msgstr "Analyse met de kleinste-kwadratenmethode"
+
+#: design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst
+msgid ""
+"Let's review the :ref:`original system (the one with little interaction) <DOE-two-level-"
+"factorials>` and analyze the experimental data using a least squares model. We represent the "
+"original data here, with the baseline conditions:"
+msgstr ""
+"Laten we terugkeren naar het :ref:`oorspronkelijke systeem (met weinig interactie) <DOE-two-level-"
+"factorials>` en de experimentele gegevens analyseren met een kleinste-kwadratenmodel. Hier staan "
+"de oorspronkelijke gegevens, samen met de omstandigheden in het referentiepunt:"
+
+#: design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst
+msgid "Experiment"
+msgstr "Experiment"
+
+#: design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst
+msgid "Baseline"
+msgstr "Referentiepunt"
+
+#: design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst
+msgid "**1.50**"
+msgstr "**1,50**"
+
+#: design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst
+msgid "|-| (1.25 g/L)"
+msgstr "|-| (1,25 g/L)"
+
+#: design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst
+msgid "|+| (1.75 g/L)"
+msgstr "|+| (1,75 g/L)"
+
+#: design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst
+msgid ""
+":factorial:`conversion`, the designed-experiments app, opens these four runs with their results, "
+"and fits this least squares model to them."
+msgstr ""
+":factorial:`conversion`, de app voor proefopzet, opent deze vier proeven met hun resultaten en fit"
+" dit kleinste-kwadratenmodel aan die resultaten."
+
+#: design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst
+msgid ""
+"It is standard practice to represent the data from designed experiments in a centered and scaled "
+"form: :math:`\\dfrac{\\text{variable} - \\text{center point}}{\\text{range}/2}`. This gives the "
+"following values:"
+msgstr ""
+"Het is gebruikelijk om de gegevens van ontworpen experimenten in gecentreerde en geschaalde vorm "
+"weer te geven: :math:`\\dfrac{\\text{variable} - \\text{center point}}{\\text{range}/2}`. Dit "
+"geeft de volgende waarden:"
+
+#: design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst
+msgid ""
+"Similarly, :math:`T_{+} = +1` and :math:`S_{+} = +1`, while the center points (baseline "
+"experiment) would be :math:`T_{0} = 0` and :math:`S_{0} = 0`."
+msgstr ""
+"Op dezelfde manier is :math:`T_{+} = +1` en :math:`S_{+} = +1`, terwijl de centrumpunten (het "
+"experiment in het referentiepunt) :math:`T_{0} = 0` en :math:`S_{0} = 0` zijn."
+
+#: design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst
+msgid "We will propose a least squares model that describes this system:"
+msgstr "We stellen een kleinste-kwadratenmodel voor dat dit systeem beschrijft:"
+
+#: design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst
+msgid ""
+"We have four parameters to estimate and four data points. This means when we fit the model to the "
+"data, we will have no residual error, because there are no degrees of freedom left. If we had "
+"replicate experiments, we would have degrees of freedom to estimate the error, but more on that "
+"later. Writing the above equation for each observation,"
+msgstr ""
+"We moeten vier parameters schatten en hebben vier datapunten. Als we het model aan de gegevens "
+"fitten, is er dus geen residuele fout, omdat er geen vrijheidsgraden over zijn. Als we replicaten "
+"van de experimenten hadden, zouden we vrijheidsgraden hebben om de fout te schatten; daarover "
+"later meer. Als we de bovenstaande vergelijking voor elke waarneming opschrijven, krijgen we"
+
+#: design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst
+msgid ""
+"Where the last line is a more compact representation. Notice then that the :ref:`matrices from "
+"linear regression <LS_multiple_X_MLR>` are:"
+msgstr ""
+"waarbij de laatste regel een compactere weergave is. De :ref:`matrices uit de lineaire regressie "
+"<LS_multiple_X_MLR>` zijn dan:"
+
+#: design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst
+msgid ""
+"Some things to note are (1) the :index:`orthogonality` of the columns of :math:`\\mathbf{X}` and "
+"(2) the interpretation of these coefficients."
+msgstr ""
+"Let hierbij op (1) de :index:`orthogonaliteit <orthogonality>` van de kolommen van "
+":math:`\\mathbf{X}` en (2) de interpretatie van deze coëfficiënten."
+
+#: design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst
+msgid ""
+"Note how the :math:`\\mathbf{X}^T\\mathbf{X}` matrix has only zeros on the off-diagonals: it "
+"indicates that the columns of :math:`\\mathbf{X}` are orthogonal to each other and confirms, "
+"algebraically, what we knew intuitively. The change we made in temperature, :math:`T`, was "
+"independent of the changes we made in substrate concentration, :math:`S`. This means that we can "
+"separately calculate *and interpret* the slope coefficients in the model."
+msgstr ""
+"Merk op dat de matrix :math:`\\mathbf{X}^T\\mathbf{X}` buiten de diagonaal alleen nullen heeft: "
+"dat geeft aan dat de kolommen van :math:`\\mathbf{X}` orthogonaal ten opzichte van elkaar zijn, en"
+" bevestigt algebraïsch wat we intuïtief al wisten. De verandering die we in de temperatuur, "
+":math:`T`, hebben aangebracht, was onafhankelijk van de veranderingen in de substraatconcentratie,"
+" :math:`S`. Dit betekent dat we de richtingscoëfficiënten in het model los van elkaar kunnen "
+"berekenen *en interpreteren*."
+
+#: design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst
+msgid ""
+"What is the interpretation of, for example, :math:`b_T = -5`?  Recall, from the section on "
+":ref:`linear regression interpretation <MLR_coefficient_interpretation>`, that it is the effect of"
+" increasing the temperature by **1 unit**. In this case, the :math:`x_T` variable has been "
+"normalized, but this slope coefficient represents the effect of changing :math:`x_T` from 0 to 1, "
+"which in the original units of the variables is a change from 346 to 354 K, that is, an 8 K "
+"increase in temperature. It equally well represents the effect of changing :math:`x_T` from "
+":math:`-1` to 0: a change from 338 K to 346 K decreases conversion by 5%. Because the model has an"
+" interaction term, this holds at the baseline substrate level, :math:`x_S = 0`; at another "
+"substrate level the slope is :math:`b_T + b_{TS}x_S`."
+msgstr ""
+"Wat is de interpretatie van bijvoorbeeld :math:`b_T = -5`? Uit de paragraaf over de "
+":ref:`interpretatie van lineaire regressie <MLR_coefficient_interpretation>` weet u dat dit het "
+"effect is van een verhoging van de temperatuur met **1 eenheid**. In dit geval is de variabele "
+":math:`x_T` genormaliseerd; deze richtingscoëfficiënt geeft het effect weer van een verandering "
+"van :math:`x_T` van 0 naar 1, wat in de oorspronkelijke eenheden van de variabelen een verandering"
+" is van 346 naar 354 K, dus een temperatuurstijging van 8 K. Evengoed geeft hij het effect weer "
+"van een verandering van :math:`x_T` van :math:`-1` naar 0: een verandering van 338 K naar 346 K "
+"verlaagt de conversie met 5%. Omdat het model een interactieterm heeft, geldt dit in het "
+"referentiepunt van de substraatconcentratie, :math:`x_S = 0`; bij een andere substraatconcentratie"
+" is de helling :math:`b_T + b_{TS}x_S`."
+
+#: design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst
+msgid ""
+"Similarly, the slope coefficient for :math:`b_S = -3` represents the expected decrease in "
+"conversion when :math:`S` is increased from 1.50 g/L to 1.75 g/L."
+msgstr ""
+"Op dezelfde manier geeft de richtingscoëfficiënt :math:`b_S = -3` de verwachte daling van de "
+"conversie weer als :math:`S` wordt verhoogd van 1,50 g/L naar 1,75 g/L."
+
+#: design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst
+msgid ""
+"Now contrast these numbers with those in the :ref:`graphical analysis done previously <DOE-two-"
+"level-factorials-main-effects>` and repeated below. They are the same, as long as we are careful "
+"to interpret them as the change over **half the range**."
+msgstr ""
+"Vergelijk deze getallen nu met die in de :ref:`eerdere grafische analyse <DOE-two-level-"
+"factorials-main-effects>`, die hieronder is herhaald. Ze zijn hetzelfde, zolang we ze zorgvuldig "
+"interpreteren als de verandering over het **halve bereik**."
+
+#: design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst
+msgid ""
+"A square with the conversion at each corner, for temperature T at 338 K and 354 K on the "
+"horizontal axis and substrate concentration S at 1.25 and 1.75 g/L on the vertical axis: 69 at low"
+" T and low S, 60 at high T and low S, 64 at low T and high S, and 53 at high T and high S. Two "
+"ovals join the values at each temperature, and a note gives the effect of substrate concentration:"
+" 53 - 60 = -7 and 64 - 69 = -5, an average of -6% per 0.5 g/L, or -3% per 0.25 g/L. Two ovals join"
+" the values at each concentration, and a note gives the effect of temperature: 53 - 64 = -11 and "
+"60 - 69 = -9, an average of -10% per 16 K, or -5% per 8 K."
+msgstr ""
+"Een vierkant met de conversie op elke hoek, voor temperatuur T bij 338 K en 354 K op de "
+"horizontale as en substraatconcentratie S bij 1,25 en 1,75 g/L op de verticale as: 69 bij lage T "
+"en lage S, 60 bij hoge T en lage S, 64 bij lage T en hoge S, en 53 bij hoge T en hoge S. Twee "
+"ovalen verbinden de waarden bij elke temperatuur, en een aantekening geeft het effect van de "
+"substraatconcentratie: 53 - 60 = -7 en 64 - 69 = -5, gemiddeld -6% per 0,5 g/L, oftewel -3% per "
+"0,25 g/L. Twee ovalen verbinden de waarden bij elke concentratie, en een aantekening geeft het "
+"effect van de temperatuur: 53 - 64 = -11 en 60 - 69 = -9, gemiddeld -10% per 16 K, oftewel -5% per"
+" 8 K."
+
+#: design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst
+msgid ""
+"The 61.5 term in the least squares model is the expected conversion at the baseline conditions. "
+"Notice from the least squares equations how it is just the average of the four experimental "
+"values: no run at the center is among the values the model was fitted to. The baseline itself was "
+"run in the :ref:`one-at-a-time example <DOE-COST-approach>`, and gave approximately 63%. With a "
+"single baseline run, that gap of 1.5 is consistent with the slight curvature of the surface "
+"plotted in the previous section, but does not establish it."
+msgstr ""
+"De term 61,5 in het kleinste-kwadratenmodel is de verwachte conversie bij de omstandigheden van "
+"het referentiepunt. Uit de kleinste-kwadratenvergelijkingen blijkt dat dit gewoon het gemiddelde "
+"is van de vier experimentele waarden: onder de waarden waaraan het model is gefit, zit geen proef "
+"in het centrum. Het referentiepunt zelf is uitgevoerd in het :ref:`voorbeeld met één factor "
+"tegelijk <DOE-COST-approach>` en gaf ongeveer 63%. Met maar één proef in het referentiepunt past "
+"dat verschil van 1,5 bij de lichte kromming van het oppervlak dat in de vorige paragraaf is "
+"getekend, maar het toont die kromming niet aan."
+
+#: design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst
+msgid ""
+"Let's return to the :ref:`system with high interaction <DOE-two-level-factorials-interaction-"
+"effects>` where the four outcome values in standard order were 77, 79, 81 and 89. Looking back, "
+"the baseline operation was :math:`T` = 395 K and :math:`S = \\frac{1.25 + 0.5}{2}` = 0.875 g/L; "
+"you should prove to yourself that the least squares model is"
+msgstr ""
+"Laten we terugkeren naar het :ref:`systeem met sterke interactie <DOE-two-level-factorials-"
+"interaction-effects>`, waar de vier waarden van de respons in standaardvolgorde 77, 79, 81 en 89 "
+"waren. Het referentiepunt lag daar bij :math:`T` = 395 K en :math:`S = \\frac{1.25 + 0.5}{2}` = "
+"0,875 g/L. Ga zelf na dat het kleinste-kwadratenmodel als volgt luidt:"
+
+#: design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst
+msgid ""
+"The interaction term can now be readily interpreted: it adds 1.5 units of conversion when "
+"temperature and substrate concentration are at the same level (both high or both low), and "
+"subtracts 1.5 units when they are at opposite levels. It is half the interaction of 3 calculated "
+"by hand in the previous section, because a coefficient is the change over half the range. If "
+":math:`T` is at the high level and :math:`S` is at the low level, then the least squares model "
+"shows that conversion is expected at :math:`81.5 + 2.5 - 3.5 - 1.5 = 79`. The interaction term has"
+" *decreased* conversion by 1.5 units."
+msgstr ""
+"De interactieterm is nu gemakkelijk te interpreteren: hij voegt 1,5 eenheden conversie toe als "
+"temperatuur en substraatconcentratie op hetzelfde niveau liggen (beide hoog of beide laag), en "
+"trekt 1,5 eenheden af als ze op tegengestelde niveaus liggen. Hij is de helft van de interactie "
+"van 3 die in de vorige paragraaf met de hand is berekend, omdat een coëfficiënt de verandering "
+"over het halve bereik is. Als :math:`T` op het hoge niveau ligt en :math:`S` op het lage niveau, "
+"dan laat het kleinste-kwadratenmodel zien dat een conversie van :math:`81.5 + 2.5 - 3.5 - 1.5 = "
+"79` wordt verwacht. De interactieterm heeft de conversie met 1,5 eenheden *verlaagd*."
+
+#: design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst
+msgid "Nonlinear response surface with the fitted least-squares surface below it"
+msgstr "Niet-lineair responsoppervlak met het gefitte kleinste-kwadratenoppervlak eronder"
+
+#: design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst
+msgid ""
+"Finally, out of interest, the nonlinear surface that was used to generate the experimental data "
+"for the interacting system is shaded in the illustration. In practice we never know what this "
+"surface looks like, but we estimate it with the least squares surface, which appears as the grid "
+"below the nonlinear surface (the figure's legend calls it a plane). Because of the interaction "
+"term this fitted surface is not a plane: it is twisted. The corners of the box are outer levels at"
+" which we ran the factorial experiments."
+msgstr ""
+"Tot slot, ter informatie: het niet-lineaire oppervlak waarmee de experimentele gegevens voor het "
+"systeem met interactie zijn gegenereerd, is in de afbeelding gearceerd. In de praktijk weten we "
+"nooit hoe dit oppervlak eruitziet, maar we schatten het met het kleinste-kwadratenoppervlak, dat "
+"als raster onder het niet-lineaire oppervlak te zien is (de legenda van de figuur noemt het "
+"*plane*, dus een vlak). Door de interactieterm is dit gefitte oppervlak geen vlak: het is "
+"getordeerd. De hoeken van het kader zijn de buitenste niveaus waarop we de factoriële experimenten"
+" hebben uitgevoerd."
+
+#: design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst
+msgid ""
+"The fitted surface passes exactly through the four corner values, because we have used the four "
+"values to estimate four model parameters. There are no degrees of freedom left, and the model's "
+"residuals are therefore zero. Obviously, the linear model will be less accurate away from the "
+"corner points when the true system is nonlinear, but it is a useful model over the region in which"
+" we will use it later in the :ref:`section on response surface methods <DOE-RSM>`."
+msgstr ""
+"Het gefitte oppervlak gaat precies door de vier hoekwaarden, omdat we de vier waarden hebben "
+"gebruikt om vier modelparameters te schatten. Er zijn geen vrijheidsgraden over, en de residuen "
+"van het model zijn daarom nul. Het lineaire model is uiteraard minder nauwkeurig buiten de "
+"hoekpunten als het werkelijke systeem niet-lineair is, maar het is een bruikbaar model in het "
+"gebied waarin we het verderop gebruiken, in de :ref:`paragraaf over responsoppervlakmethoden <DOE-"
+"RSM>`."

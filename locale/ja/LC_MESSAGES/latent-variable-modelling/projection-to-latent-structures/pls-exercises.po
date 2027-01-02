@@ -1,0 +1,258 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid "PLS Exercises"
+msgstr "PLS の演習"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid "The taste of cheddar cheese"
+msgstr "チェダーチーズの味"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid "`Link to cheese data <https://openmv.net/info/cheddar-cheese>`_"
+msgstr "`チーズのデータへのリンク <https://openmv.net/info/cheddar-cheese>`__"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid ""
+"Description: This very simple case study considers the taste of mature cheddar cheese. There are 3"
+" measurements taken on each cheese: lactic acid, acetic acid and :math:`\\text{H}_2\\text{S}`."
+msgstr ""
+"説明：このごく簡単な事例研究では、熟成したチェダーチーズの味を調べます。それぞれのチーズについて、乳酸、酢酸、\\ :math:`\\text{H}_2\\text{S}` の 3 "
+"つが測定されています。"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid "Import the data."
+msgstr "データを読み込みます。"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid "Plot a scatter plot matrix of the raw data:"
+msgstr "生データの散布図行列を描きます。"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid "Scatterplot matrix of acetic acid, H2S, lactic acid and taste for the 30 cheeses"
+msgstr "30 個のチーズの酢酸、H2S、乳酸、味の散布図行列"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid ""
+"Using this figure, how many components do you expect to have in a PCA model on the 3 |X| "
+"variables: ``Acetic``, ``H2S`` and ``Lactic``?"
+msgstr "この図から考えて、3 つの |X| 変数 ``Acetic``\\ 、\\ ``H2S``\\ 、\\ ``Lactic`` の PCA モデルには、成分がいくつあると予想しますか。"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid "What would the loadings look like?"
+msgstr "ローディングはどのようになるでしょうか。"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid "Build a PCA model now to verify your answers."
+msgstr "ここで PCA モデルを構築して、答えを確かめてください。"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid ""
+"Before building the PLS model, how many components would you expect?  And what would the weights "
+"look like (:math:`\\mathbf{r}_1`, and :math:`\\mathbf{c}_1`)?"
+msgstr ""
+"PLS モデルを構築する前に、成分はいくつあると予想しますか。また、重み（\\ :math:`\\mathbf{r}_1` と :math:`\\mathbf{c}_1`\\ "
+"）はどのようになるでしょうか。"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid "Build a PLS model and plot the :math:`\\mathbf{r:c}_1` bar plot. Interpret it."
+msgstr "PLS モデルを構築し、\\ :math:`\\mathbf{r:c}_1` の棒グラフを描いてください。それを解釈してください。"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid ""
+"Now plot the SPE plot; these are the SPE values for the projections onto the |X|-space. Any "
+"outliers apparent?"
+msgstr "次に SPE プロットを描いてください。これらは |X| 空間への射影についての SPE の値です。明らかな外れ値はありますか。"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid ""
+"Build a least squares model that regresses the ``Taste`` variable on to the other 3 |X| variables."
+msgstr "``Taste`` 変数をほかの 3 つの |X| 変数に対して回帰する最小二乗モデルを構築してください。"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid ""
+"Report each coefficient :math:`\\pm 2 S_E(b_i)`. Which coefficients are significant in MLR? (The "
+"fitted model's ``conf_int()`` method gives the confidence intervals too.)"
+msgstr ""
+"それぞれの係数 :math:`\\pm 2 S_E(b_i)` を示してください。MLR ではどの係数が有意ですか。（当てはめたモデルの ``conf_int()`` "
+"メソッドからも信頼区間が得られます。）"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid "Report the standard error and the :math:`R^2_y` value for this model."
+msgstr "このモデルの標準誤差と :math:`R^2_y` の値を示してください。"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid "Compare this to the PLS model's :math:`R^2_y` value."
+msgstr "これを PLS モデルの :math:`R^2_y` の値と比べてください。"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid ""
+"Now build a PCR model using only 1 component, then using 2 components. Again calculate the "
+"standard error and :math:`R^2_y` values."
+msgstr "次に PCR モデルを、最初は 1 つの成分だけを使って、その次に 2 つの成分を使って構築してください。ここでも標準誤差と :math:`R^2_y` の値を計算してください。"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid "Plot the observed |y| values against the predicted |y| values for the PLS model."
+msgstr "PLS モデルについて、\\ |y| の予測値に対して |y| の観測値をプロットしてください。"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid ""
+"PLS models do not have a standard error, since the degrees of freedom are not as easily defined. "
+"But you can calculate the RMSEE (root mean square error of estimation) = "
+":math:`\\sqrt{\\dfrac{\\mathbf{e}'\\mathbf{e}}{N}}`. Compare the RMSEE values for all the models "
+"just built."
+msgstr ""
+"PLS モデルには標準誤差がありません。自由度を定義するのが、それほど簡単ではないからです。しかし、RMSEE（推定の二乗平均平方根誤差、\\ *root mean square error of"
+" estimation*\\ ）= :math:`\\sqrt{\\dfrac{\\mathbf{e}'\\mathbf{e}}{N}}` "
+"は計算できます。ここまでに構築したすべてのモデルについて、RMSEE の値を比べてください。"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid ""
+"Testing data that the model has not seen (e.g. 10 observations kept aside) give the root mean "
+"square error of prediction (RMSEP). With only 30 cheeses a single split is noisy, so compare it "
+"with the cross-validated error from ``PLS.select_n_components``."
+msgstr ""
+"モデルが見ていないテストデータ（例：取り置いた 10 個の観測）からは、予測の二乗平均平方根誤差（RMSEP、\\ *root mean square error of prediction*\\"
+" ）が得られます。チーズが 30 個しかないので、一度だけの分割ではノイズが大きくなります。\\ ``PLS.select_n_components`` "
+"から得られる交差検証の誤差と比べてください。"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid "Comparing the loadings from a PCA model to a PLS model"
+msgstr "PCA モデルと PLS モデルのローディングの比較"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid ""
+"PLS explains both the |X| and |Y| spaces, as well as building a predictive model between the two "
+"spaces. In this question we explore two models: a PCA model and a PLS model on the same data set."
+msgstr ""
+"PLS は、\\ |X| 空間と |Y| 空間の両方を説明し、さらに二つの空間の間の予測モデルを構築します。この問題では、同じデータセットに対する二つのモデル、つまり PCA モデルと PLS "
+"モデルを調べます。"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid ""
+"The data are from the :ref:`plastic pellets troubleshooting example <LVM-process-troubleshooting-"
+"plastic-pellets>`."
+msgstr "データは、\\ :ref:`プラスチックペレットのトラブルシューティングの例 <LVM-process-troubleshooting-plastic-pellets>`\\ のものです。"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid ":math:`K = 6 + 1` designation of process outcome"
+msgstr ":math:`K = 6 + 1` 列。うち一列はプロセスの結果の区分"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid "`Link to raw materials data <https://openmv.net/info/raw-material-characterization>`_"
+msgstr "`原材料データへのリンク <https://openmv.net/info/raw-material-characterization>`__"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid ""
+"Description: 3 of the 6 measurements are size values for the plastic pellets, while the other 3 "
+"are the outputs from thermogravimetric analysis (TGA), differential scanning calorimetry (DSC) and"
+" thermomechanical analysis (TMA), measured in a laboratory. These 6 measurements are thought to "
+"adequately characterize the raw material. Also provided is a designation ``Adequate`` or ``Poor`` "
+"that reflects the process engineer's opinion of the yield from that lot of materials."
+msgstr ""
+"説明：6 つの測定値のうち 3 つはプラスチックペレットの大きさの値で、ほかの 3 "
+"つは熱重量分析（TGA）、示差走査熱量測定（DSC）、熱機械分析（TMA）の出力です。これらは実験室で測定されました。この 6 "
+"つの測定値で、原材料の特性を十分に表せると考えられています。また、そのロットの原材料による収率についてのプロセス技術者の意見を反映した、\\ ``Adequate``\\ （適切）または "
+"``Poor``\\ （不良）という区分も示されています。"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid ""
+"First code the ``Outcome`` column as 1 for ``Adequate`` and 0 for ``Poor``. Build a PCA model on "
+"all seven variables, including this 0-1 process outcome variable in the |X| space. Previously we "
+"omitted that variable from the model, this time include it."
+msgstr ""
+"まず、\\ ``Outcome`` の列を、\\ ``Adequate`` は 1、\\ ``Poor`` は 0 とコード化します。この 0-1 のプロセスの結果の変数を |X| "
+"空間に含めて、七つの変数すべてで PCA モデルを構築してください。前回はこの変数をモデルから除きましたが、今回は含めます。"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid "How do the loadings look for the first, second and third components?"
+msgstr "第一成分、第二成分、第三成分のローディングはどのようになっていますか。"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid ""
+"Now build a PLS model, where the |Y|-variable is the 0-1 process outcome variable. In the previous"
+" PCA model the loadings were oriented in the directions of greatest variance. For the PLS model "
+"the loadings must be oriented so that they *also* explain the |Y| variable and the relationship "
+"between |X| and |Y|. Interpret the PLS loadings in light of this fact."
+msgstr ""
+"次に、\\ |Y| 変数をこの 0-1 のプロセスの結果の変数とした PLS モデルを構築してください。前の PCA モデルでは、ローディングは分散が最大の方向を向いていました。PLS "
+"モデルでは、ローディングは、\\ |Y| 変数と、\\ |X| と |Y| の間の関係\\ **も**\\ 説明するような向きになる必要があります。このことを踏まえて、PLS "
+"のローディングを解釈してください。"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid "How many components were required by cross-validation for the PLS model?"
+msgstr "交差検証によると、PLS モデルにはいくつの成分が必要でしたか。"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid "Explain why the PLS loadings are different to the PCA loadings."
+msgstr "PLS のローディングが PCA のローディングと異なる理由を説明してください。"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid "Predicting final quality from on-line process data: LDPE system"
+msgstr "オンラインのプロセスデータから最終的な品質を予測する：LDPE システム"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid "`Link to dataset website <https://openmv.net/info/LDPE>`_ and description of the data."
+msgstr "`データセットのウェブサイトへのリンク <https://openmv.net/info/LDPE>`__\\ とデータの説明。"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid "Build a PCA model on the 14 |X|-variables and the first 50 observations."
+msgstr "14 個の |X| 変数と最初の 50 個の観測を使って、PCA モデルを構築してください。"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid ""
+"Build a PCA model on the 5 |Y|-variables: ``Conv``, ``Mn``, ``Mw``, ``LCB``, and ``SCB``. Use only"
+" the first 50 observations"
+msgstr ""
+"5 つの |Y| 変数 ``Conv``\\ 、\\ ``Mn``\\ 、\\ ``Mw``\\ 、\\ ``LCB``\\ 、\\ ``SCB`` の PCA モデルを構築してください。最初の "
+"50 個の観測だけを使います"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid ""
+"Build a PLS model relating the |X| variables to the |Y| variables (using :math:`N=50`). How many "
+"components are required for each of these 3 models?"
+msgstr "|X| 変数を |Y| 変数に関係付ける PLS モデルを構築してください（\\ :math:`N=50` を使います）。これら 3 つのモデルには、それぞれいくつの成分が必要ですか。"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid ""
+"Compare the loadings plot from PCA on the |Y| space to the weights plot (:math:`\\mathbf{c}_1` vs "
+":math:`\\mathbf{c}_2`) from the PLS model."
+msgstr ""
+"|Y| 空間の PCA によるローディングプロットを、PLS モデルの重みプロット（\\ :math:`\\mathbf{c}_1` と :math:`\\mathbf{c}_2`\\ "
+"）と比べてください。"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid "What is the :math:`R^2_X` (not for |Y|) for the first few components?"
+msgstr "最初のいくつかの成分の :math:`R^2_X`\\ （\\ |Y| についてではありません）はいくつですか。"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid ""
+"Now let's look at the interpretation between the |X| and |Y| space. Which plot would you use?"
+msgstr "次に、\\ |X| 空間と |Y| 空間の間の解釈を見ていきます。どのプロットを使いますか。"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid ""
+"Which variable(s) in |X| are strongly related to the conversion of the product (``Conv``)?  In "
+"other words, as an engineer, which of the 14 |X| variables would you consider adjusting to improve"
+" conversion."
+msgstr ""
+"|X| のどの変数が、製品の転化率（\\ ``Conv``\\ ）と強く関係していますか。言い換えると、技術者として、転化率を高めるために、14 個の |X| "
+"変数のうちどれを調整することを考えますか。"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid ""
+"Would these adjustments affect any other quality variables? How would they affect the other "
+"quality variables?"
+msgstr "それらの調整は、ほかの品質変数に影響しますか。どのように影響するでしょうか。"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid ""
+"How would you adjust the quality variable called ``Mw`` (the weight average molecular weight)?"
+msgstr "``Mw`` という品質変数（重量平均分子量）は、どのように調整しますか。"

@@ -1,0 +1,51 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: it\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: contents.rst
+msgid "Table of Contents"
+msgstr "Indice"
+
+#: contents.rst
+msgid "Process Improvement Using Data"
+msgstr "Process Improvement Using Data"
+
+#: contents.rst
+msgid ""
+"This book is free to read here, or to download as a `PDF <https://learnche.org/pid/PID.pdf>`_. It "
+"covers the methods engineers and scientists use with process data: visualization, univariate "
+"statistics, process monitoring, least squares models, designed experiments, and latent variable "
+"models such as PCA and PLS."
+msgstr ""
+"Questo libro si può leggere qui gratuitamente, oppure scaricare in `PDF "
+"<https://learnche.org/pid/PID.pdf>`__. Tratta i metodi che ingegneri e scienziati usano con i dati"
+" di processo: visualizzazione, statistica univariata, monitoraggio dei processi, modelli ai minimi"
+" quadrati, esperimenti pianificati e modelli a variabili latenti, come PCA e PLS."
+
+#: contents.rst
+msgid ""
+"The Python examples in chapters 1 to 6 each have a **Run in browser** button, as under the "
+"raincloud plot in :doc:`box plots <data-visualization/box-plots>`. A click starts Python in your "
+"browser tab, runs the example on its data set and draws the result under the code, with nothing to"
+" install. The examples use `process-improve <https://github.com/kgdunn/process-improve>`_, the "
+"book's open-source Python package."
+msgstr ""
+"Ogni esempio in Python dei capitoli da 1 a 6 ha un pulsante **Run in browser** (esegui nel "
+"browser), come quello sotto il grafico a nuvola di pioggia (*raincloud plot*) nella sezione sui "
+":doc:`diagrammi a scatola <data-visualization/box-plots>`. Un clic avvia Python nella scheda del "
+"browser, esegue l'esempio sul suo insieme di dati e disegna il risultato sotto il codice, senza "
+"dover installare nulla. Gli esempi usano `process-improve <https://github.com/kgdunn/process-"
+"improve>`__, il pacchetto Python open source del libro."
+
+#: contents.rst
+msgid ""
+"One figure from each of chapters 1 to 6, each drawn by one of the book's examples, above its Run "
+"in browser button."
+msgstr ""
+"Una figura per ciascuno dei capitoli da 1 a 6, ognuna disegnata da uno degli esempi del libro, "
+"sopra il relativo pulsante Run in browser."

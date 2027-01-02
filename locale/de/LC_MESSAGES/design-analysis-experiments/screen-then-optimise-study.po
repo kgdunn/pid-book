@@ -1,0 +1,576 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid "A worked screen-then-optimise study: six factors on a reactor with a heat limit"
+msgstr ""
+"Eine durchgerechnete Studie, erst Screening, dann Optimierung: sechs Faktoren an einem Reaktor mit"
+" einer Wärmegrenze"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"Screening and optimising ask different questions of a process, so a study that does both can "
+"design each stage for its own question. The screen has to separate the few factors that matter "
+"from those that do not, in as few runs as possible. The optimisation has to predict well wherever "
+"the best settings might lie, and that region is not always the cube a classical design fills: a "
+"limit the process must respect can cut a corner off it."
+msgstr ""
+"Screening und Optimierung stellen verschiedene Fragen an einen Prozess. Eine Studie, die beides "
+"umfasst, kann daher jede Phase für ihre eigene Frage planen. Das Screening muss mit möglichst "
+"wenigen Läufen die wenigen wichtigen Faktoren von den unwichtigen trennen. Die Optimierung muss "
+"überall dort gut vorhersagen, wo die besten Einstellungen liegen könnten, und dieser Bereich ist "
+"nicht immer der Würfel, den ein klassischer Versuchsplan ausfüllt: Eine Grenze, die der Prozess "
+"einhalten muss, kann eine Ecke davon abschneiden."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"This section runs both stages on a simulated reactor whose true behaviour is known, so the "
+"recommended settings can be scored against the best ones available. It uses 36 runs in three "
+"steps:"
+msgstr ""
+"In diesem Abschnitt werden beide Phasen an einem simulierten Reaktor durchgeführt, dessen wahres "
+"Verhalten bekannt ist. So lassen sich die empfohlenen Einstellungen mit den besten verfügbaren "
+"vergleichen. Die Studie braucht 36 Läufe in drei Schritten:"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"a 17-run :ref:`definitive screening design <DOE-definitive-screening-designs>` in six factors, "
+"analysed with the :ref:`staged analysis <DOE-analysing-economical-designs>`;"
+msgstr ""
+"ein :ref:`definitiver Screening-Versuchsplan <DOE-definitive-screening-designs>` mit 17 Läufen in "
+"sechs Faktoren, ausgewertet mit der :ref:`mehrstufigen Analyse <DOE-analysing-economical-"
+"designs>`;"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"a 16-run :ref:`optimal design <DOE-optimal-designs>` in the three factors that matter, built "
+"inside a heat-release limit;"
+msgstr ""
+"ein :ref:`optimaler Versuchsplan <DOE-optimal-designs>` mit 16 Läufen in den drei wichtigen "
+"Faktoren, erstellt innerhalb einer Grenze für die Wärmefreisetzung;"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"three confirmation runs at the settings with the highest overall :ref:`desirability <DOE-"
+"desirability>`."
+msgstr ""
+"drei Bestätigungsläufe bei den Einstellungen mit der höchsten :ref:`Gesamterwünschtheit <DOE-"
+"desirability>`."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid "The process and the question"
+msgstr "Der Prozess und die Fragestellung"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"A catalytic reaction is run in batches in a stirred, jacketed reactor. The yield of product is to "
+"be as high as possible, and the impurity must stay below 2.0%, the level at which a batch is "
+"rejected. Six factors might matter:"
+msgstr ""
+"Eine katalytische Reaktion wird chargenweise in einem Rührkesselreaktor mit Kühlmantel "
+"durchgeführt. Die Ausbeute an Produkt soll so hoch wie möglich sein, und die Verunreinigung muss "
+"unter 2,0 % bleiben, dem Wert, ab dem eine Charge verworfen wird. Sechs Faktoren könnten wichtig "
+"sein:"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid "Factor"
+msgstr "Faktor"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid "Low"
+msgstr "Niedrig"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid "High"
+msgstr "Hoch"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid "Temperature :math:`T`, °C"
+msgstr "Temperatur :math:`T`, °C"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid "Reaction time :math:`t`, min"
+msgstr "Reaktionszeit :math:`t`, min"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid "Catalyst loading :math:`C`, mol%"
+msgstr "Katalysatorbeladung :math:`C`, Mol-%"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid "0.5"
+msgstr "0,5"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid "2.0"
+msgstr "2,0"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid "Pressure :math:`P`, bar"
+msgstr "Druck :math:`P`, bar"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid "Stirrer speed :math:`S`, rpm"
+msgstr "Rührerdrehzahl :math:`S`, U/min"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid "Feed molar ratio :math:`R`"
+msgstr "Molverhältnis der Einsatzstoffe :math:`R`"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid "1.0"
+msgstr "1,0"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid "1.5"
+msgstr "1,5"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"The screening runs are made in a laboratory reactor and the optimisation runs in the pilot "
+"reactor, where one more limit applies. The heat a batch releases grows with the volume of the "
+"reacting mass, while the heat the cooling jacket removes grows with the jacket's area, and for "
+"vessels of the same shape the area per unit of volume falls as the vessel gets larger. A recipe "
+"that the laboratory reactor cools easily can therefore release heat faster than the pilot "
+"reactor's jacket can remove it."
+msgstr ""
+"Die Screening-Läufe werden in einem Laborreaktor durchgeführt und die Optimierungsläufe im "
+"Pilotreaktor, in dem eine weitere Grenze gilt. Die Wärme, die eine Charge freisetzt, wächst mit "
+"dem Volumen der Reaktionsmasse, während die Wärme, die der Kühlmantel abführt, mit der Fläche des "
+"Mantels wächst; und bei Behältern gleicher Form nimmt die Fläche je Volumeneinheit ab, wenn der "
+"Behälter größer wird. Eine Rezeptur, die der Laborreaktor leicht kühlt, kann deshalb Wärme "
+"schneller freisetzen, als der Mantel des Pilotreaktors sie abführen kann."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"The heat released rises with both temperature and catalyst loading. Over the corner of the factor "
+"ranges where it exceeds the jacket's capacity, the plant engineers approximate the limit by a "
+"straight line,"
+msgstr ""
+"Die freigesetzte Wärme steigt sowohl mit der Temperatur als auch mit der Katalysatorbeladung. In "
+"der Ecke der Faktorbereiche, in der sie die Leistung des Kühlmantels übersteigt, nähern die "
+"Anlageningenieure die Grenze durch eine Gerade an,"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"with :math:`T` in °C and :math:`C` in mol%. At 200 °C the catalyst loading cannot exceed 1.5 mol%,"
+" while at 187.5 °C and below every loading in the range is allowed."
+msgstr ""
+"mit :math:`T` in °C und :math:`C` in Mol-%. Bei 200 °C darf die Katalysatorbeladung 1,5 Mol-% "
+"nicht überschreiten, während bei 187,5 °C und darunter jede Beladung innerhalb der Spannweite "
+"zulässig ist."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid "A simulator in place of the reactor"
+msgstr "Ein Simulator anstelle des Reaktors"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"The simulator's true models are written out in the code below, in coded units, where each factor "
+"runs from :math:`-1` at its low setting to :math:`+1` at its high setting. Only temperature, "
+"reaction time and catalyst loading affect the responses; pressure, stirrer speed and feed ratio do"
+" not. Each batch adds noise with a standard deviation of 0.5 percentage points on the yield and "
+"0.05 percentage points on the impurity. The simulator gives both reactors the same chemistry, so "
+"the heat limit is the only difference between them."
+msgstr ""
+"Die wahren Modelle des Simulators stehen im folgenden Code in kodierten Einheiten, in denen jeder "
+"Faktor von :math:`-1` bei seiner niedrigen bis :math:`+1` bei seiner hohen Einstellung läuft. Nur "
+"Temperatur, Reaktionszeit und Katalysatorbeladung beeinflussen die Zielgrößen; Druck, "
+"Rührerdrehzahl und Molverhältnis der Einsatzstoffe nicht. Bei jeder Charge kommt Rauschen mit "
+"einer Standardabweichung von 0,5 Prozentpunkten bei der Ausbeute und 0,05 Prozentpunkten bei der "
+"Verunreinigung hinzu. Der Simulator legt für beide Reaktoren dieselbe Chemie zugrunde, sodass die "
+"Wärmegrenze der einzige Unterschied zwischen ihnen ist."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"The analysis sees only the simulated measurements; the true models are used once, at the end, to "
+"score the answer. Every figure in this section is reproducible with ``process_improve``. Each "
+"block imports what it needs and reuses variables from the blocks before it, so paste them in "
+"order."
+msgstr ""
+"Die Auswertung sieht nur die simulierten Messwerte; die wahren Modelle werden ein einziges Mal "
+"verwendet, am Ende, um das Ergebnis zu bewerten. Alle Abbildungen in diesem Abschnitt lassen sich "
+"mit ``process_improve`` reproduzieren. Jeder Codeblock importiert, was er braucht, und verwendet "
+"Variablen aus den Blöcken davor weiter; fügen Sie die Blöcke also der Reihe nach ein."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid "Finding the factors that matter, in seventeen runs"
+msgstr "Die wichtigen Faktoren finden, mit siebzehn Läufen"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"A definitive screening design with fake factors tests each main effect against an error estimate "
+"that no quadratic or interaction effect can bias. The smallest definitive screening design for six"
+" factors has 13 runs, a conference matrix of order 6, its sign-flipped copy and a centre run, and "
+"leaves no column for a fake factor. Asking for 17 runs builds the design from a conference matrix "
+"of order 8 instead, and the two columns that no factor is assigned to are the *fake factors*. The "
+"foldover makes every main-effect column, the fake ones included, orthogonal to every quadratic and"
+" interaction column, so with no third-order effects present the fake factors pick up only noise. "
+"They give the analysis 2 degrees of freedom for error before anything is assumed about which "
+"effects are active."
+msgstr ""
+"Ein definitiver Screening-Versuchsplan mit Scheinfaktoren prüft jeden Haupteffekt gegen eine "
+"Fehlerschätzung, die kein quadratischer Effekt und kein Wechselwirkungseffekt verzerren kann. Der "
+"kleinste definitive Screening-Versuchsplan für sechs Faktoren hat 13 Läufe: eine Konferenzmatrix "
+"der Ordnung 6, ihre Kopie mit umgekehrten Vorzeichen und einen Zentralpunktlauf. Er lässt keine "
+"Spalte für einen Scheinfaktor übrig. Verlangt man 17 Läufe, wird der Versuchsplan stattdessen aus "
+"einer Konferenzmatrix der Ordnung 8 aufgebaut, und die zwei Spalten, denen kein Faktor zugeordnet "
+"ist, sind die *Scheinfaktoren*. Durch die Faltung ist jede Spalte eines Haupteffekts, auch die der"
+" Scheinfaktoren, orthogonal zu jeder Spalte eines quadratischen Terms und jeder Spalte einer "
+"Wechselwirkung. Wenn keine Effekte dritter Ordnung vorliegen, erfassen die Scheinfaktoren also nur"
+" Rauschen. Sie geben der Auswertung 2 Freiheitsgrade für den Fehler, bevor irgendetwas darüber "
+"angenommen wird, welche Effekte aktiv sind."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"The staged analysis tests the main effects first, against the fake-factor error estimate. It then "
+"pools the inactive main effects into that estimate and searches for second-order terms. With "
+"strong heredity, the setting used here, that search is restricted to the factors whose main "
+"effects are active: a quadratic or interaction may enter only if the main effects of its factors "
+"are active. Both responses are analysed, since the second experiment has to model both."
+msgstr ""
+"Die mehrstufige Analyse prüft zuerst die Haupteffekte gegen die Fehlerschätzung aus den "
+"Scheinfaktoren. Dann nimmt sie die inaktiven Haupteffekte in diese Schätzung auf und sucht nach "
+"Termen zweiter Ordnung. Bei starker Vererbung, der hier verwendeten Einstellung, ist diese Suche "
+"auf die Faktoren beschränkt, deren Haupteffekte aktiv sind: Ein quadratischer Term oder eine "
+"Wechselwirkung darf nur aufgenommen werden, wenn die Haupteffekte der beteiligten Faktoren aktiv "
+"sind. Beide Zielgrößen werden ausgewertet, da der zweite Versuch beide modellieren muss."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"Both responses separate the factors the same way. Temperature, reaction time and catalyst loading "
+"have p-values below 0.003, and pressure, stirrer speed and feed ratio have p-values of 0.11 or "
+"more. The second-order terms selected are exactly those in the simulator's models, a check that "
+"only a simulation allows."
+msgstr ""
+"Beide Zielgrößen trennen die Faktoren auf dieselbe Weise. Temperatur, Reaktionszeit und "
+"Katalysatorbeladung haben p-Werte unter 0,003; Druck, Rührerdrehzahl und Molverhältnis der "
+"Einsatzstoffe haben p-Werte von 0,11 oder mehr. Die ausgewählten Terme zweiter Ordnung sind genau "
+"diejenigen in den Modellen des Simulators; diese Prüfung ist nur bei einer Simulation möglich."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"That result depends on the heredity setting. Strong heredity suits this screen: it has six "
+"candidate factors, only 17 runs, and three main effects that are large. The same data without "
+"heredity:"
+msgstr ""
+"Dieses Ergebnis hängt von der Einstellung für die Vererbung ab. Starke Vererbung passt zu diesem "
+"Screening: Es hat sechs mögliche Faktoren, nur 17 Läufe und drei große Haupteffekte. Dieselben "
+"Daten ohne Vererbung:"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"For the yield, the search now picks two terms in the stirrer speed, which the simulator does not "
+"have, and misses the curvature in reaction time and in catalyst loading. The impurity model is the"
+" same."
+msgstr ""
+"Bei der Ausbeute wählt die Suche nun zwei Terme mit der Rührerdrehzahl aus, die der Simulator "
+"nicht enthält, und übersieht die Krümmung in der Reaktionszeit und in der Katalysatorbeladung. Das"
+" Modell für die Verunreinigung bleibt gleich."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"For the team, the second experiment needs three factors instead of six, and pressure, stirrer "
+"speed and feed ratio can be held wherever is most convenient."
+msgstr ""
+"Für das Team bedeutet das: Der zweite Versuch braucht drei Faktoren statt sechs, und Druck, "
+"Rührerdrehzahl und Molverhältnis der Einsatzstoffe können auf den Werten konstant gehalten werden,"
+" die am praktischsten sind."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"That experiment fits the full quadratic model in the three active factors, 10 coefficients, rather"
+" than only the terms the screen selected. The screen had few runs to spare for second-order terms,"
+" and modelling the curvature is what the second experiment is for."
+msgstr ""
+"In diesem Versuch wird das vollständige quadratische Modell in den drei aktiven Faktoren mit 10 "
+"Koeffizienten angepasst und nicht nur die Terme, die das Screening ausgewählt hat. Das Screening "
+"hatte wenige Läufe für Terme zweiter Ordnung übrig, und der zweite Versuch ist dafür da, die "
+"Krümmung zu modellieren."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid "Building the second design inside the heat limit"
+msgstr "Den zweiten Versuchsplan innerhalb der Wärmegrenze erstellen"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"When a limit cuts a corner off the region, a classical response surface design laid out on the "
+"full cube either puts runs where the process cannot go, or, shrunk until it fits, leaves part of "
+"the allowed region unexplored. An optimal design is built for the stated model inside the region "
+"that remains, as the :ref:`constrained two-factor example <DOE-constrained-optimal-example>` "
+"showed. A face-centred central composite design (CCD) keeps every run inside the factor ranges, "
+"but two of its cube corners lie beyond the heat limit."
+msgstr ""
+"Wenn eine Grenze eine Ecke des Bereichs abschneidet, dann setzt ein klassischer Wirkungsflächen-"
+"Versuchsplan, der auf dem vollen Würfel angelegt ist, entweder Läufe dorthin, wo der Prozess nicht"
+" betrieben werden kann, oder er lässt, wenn man ihn passend verkleinert, einen Teil des zulässigen"
+" Bereichs unerforscht. Ein optimaler Versuchsplan wird für das angegebene Modell innerhalb des "
+"verbleibenden Bereichs erstellt, wie das :ref:`Beispiel mit zwei Faktoren und einer Nebenbedingung"
+" <DOE-constrained-optimal-example>` gezeigt hat. Ein flächenzentrierter zentral zusammengesetzter "
+"Versuchsplan (CCD, englisch *central composite design*) hält jeden Lauf innerhalb der Spannweiten "
+"der Faktoren, aber zwei seiner Würfelecken liegen jenseits der Wärmegrenze."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"Three of the seventeen screening runs lie beyond the limit too, which was acceptable in the "
+"laboratory reactor."
+msgstr ""
+"Auch drei der siebzehn Screening-Läufe liegen jenseits der Grenze, was im Laborreaktor vertretbar "
+"war."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"Three 16-run designs are built for the quadratic model in :math:`T`, :math:`t` and :math:`C`, each"
+" by optimising a different criterion, and 16 runs leave 6 degrees of freedom for error. Two of the"
+" criteria use the *prediction variance*: the variance of the fitted model's prediction at a point,"
+" in units of the noise variance (:ref:`prediction variance <DOE-judging-and-comparing-designs>`)."
+msgstr ""
+"Drei Versuchspläne mit je 16 Läufen werden für das quadratische Modell in :math:`T`, :math:`t` und"
+" :math:`C` erstellt, jeder durch Optimierung eines anderen Kriteriums; bei 16 Läufen bleiben 6 "
+"Freiheitsgrade für den Fehler. Zwei der Kriterien verwenden die *Vorhersagevarianz*: die Varianz "
+"der Vorhersage des angepassten Modells an einem Punkt, in Einheiten der Rauschvarianz "
+"(:ref:`Vorhersagevarianz <DOE-judging-and-comparing-designs>`)."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"**D-optimal** makes the joint confidence region of the 10 coefficients as small as possible. Its "
+"measure, the D-efficiency, is :math:`100\\,|\\mathbf{X}^T\\mathbf{X}|^{1/p}/N` for :math:`p` "
+"coefficients and :math:`N` runs; higher is better."
+msgstr ""
+"**D-optimal** macht den gemeinsamen Konfidenzbereich der 10 Koeffizienten so klein wie möglich. "
+"Das zugehörige Maß, die D-Effizienz, ist :math:`100\\,|\\mathbf{X}^T\\mathbf{X}|^{1/p}/N` für "
+":math:`p` Koeffizienten und :math:`N` Läufe; höher ist besser."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid "**I-optimal** makes the prediction variance averaged over the region as small as possible."
+msgstr "**I-optimal** macht die über den Bereich gemittelte Vorhersagevarianz so klein wie möglich."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid "**G-optimal** makes the largest prediction variance in the region as small as possible."
+msgstr "**G-optimal** macht die größte Vorhersagevarianz im Bereich so klein wie möglich."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"Each design is judged over the region it was built in, which ``evaluate_design`` reads from the "
+"design. All three have 16 runs, so their prediction variances compare directly, without scaling by"
+" the run count."
+msgstr ""
+"Jeder Versuchsplan wird über den Bereich beurteilt, in dem er erstellt wurde; ``evaluate_design`` "
+"liest diesen Bereich aus dem Versuchsplan. Alle drei haben 16 Läufe, daher lassen sich ihre "
+"Vorhersagevarianzen direkt vergleichen, ohne Skalierung mit der Anzahl der Versuchsläufe."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"Each design is best on the measure its own criterion optimises, and none is best on all three, so "
+"the choice depends on what the design is for. Here the fitted models will be searched across the "
+"whole region for the best settings, so what matters is how well they predict on average over the "
+"region. That is the measure the I-optimal design minimises, and it is the design the team runs. A "
+"team that had to bound the worst prediction anywhere in the region would run the G-optimal design "
+"instead, and one that wanted the coefficients themselves, the D-optimal design."
+msgstr ""
+"Jeder Versuchsplan ist bei dem Maß am besten, das sein eigenes Kriterium optimiert, und keiner ist"
+" bei allen dreien am besten. Die Wahl hängt also davon ab, wozu der Versuchsplan dient. Hier "
+"werden die angepassten Modelle über den gesamten Bereich nach den besten Einstellungen durchsucht;"
+" es kommt also darauf an, wie gut sie im Durchschnitt über den Bereich vorhersagen. Genau dieses "
+"Maß minimiert der I-optimale Versuchsplan, und diesen führt das Team durch. Ein Team, das die "
+"schlechteste Vorhersage im gesamten Bereich begrenzen müsste, würde stattdessen den G-optimalen "
+"Versuchsplan durchführen, und eines, dem es um die Koeffizienten selbst geht, den D-optimalen."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"The :ref:`fraction-of-design-space plot <DOE-fds-plot>` shows how each design's prediction "
+"variance is distributed over the region, not only its average and its maximum."
+msgstr ""
+"Das :ref:`Diagramm des Anteils am Versuchsraum (FDS-Diagramm) <DOE-fds-plot>` zeigt, wie die "
+"Vorhersagevarianz jedes Versuchsplans über den Bereich verteilt ist, und nicht nur ihren "
+"Durchschnitt und ihr Maximum."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"Fraction-of-design-space curves for the D-, I- and G-optimal designs. The I-optimal curve is the "
+"lowest from the left end until the far right, where it rises above the other two. The D- and "
+"G-optimal curves nearly coincide until the last few percent of the region."
+msgstr ""
+"Kurven des Anteils am Versuchsraum für den D-, den I- und den G-optimalen Versuchsplan. Die Kurve "
+"des I-optimalen Plans ist vom linken Ende bis ganz nach rechts die niedrigste; dort steigt sie "
+"über die beiden anderen. Die Kurven des D- und des G-optimalen Plans fallen bis auf die letzten "
+"Prozent des Bereichs fast zusammen."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"Fraction-of-design-space curves of the three 16-run designs, each judged over the region inside "
+"the heat limit. The I-optimal curve is the lowest everywhere except at the far right, where it "
+"rises above the other two to the largest maximum: the design accepts a larger worst case, in a "
+"small part of the region, for a lower prediction variance everywhere else. The D- and G-optimal "
+"curves nearly coincide until the last few percent of the region, where the G-optimal design keeps "
+"its maximum lowest."
+msgstr ""
+"Kurven des Anteils am Versuchsraum für die drei Versuchspläne mit 16 Läufen, jeweils beurteilt "
+"über den Bereich innerhalb der Wärmegrenze. Die Kurve des I-optimalen Plans ist überall die "
+"niedrigste, außer ganz rechts, wo sie über die beiden anderen auf das größte Maximum steigt: "
+"Dieser Versuchsplan nimmt in einem kleinen Teil des Bereichs einen größeren ungünstigsten Wert in "
+"Kauf und hat dafür überall sonst eine niedrigere Vorhersagevarianz. Die Kurven des D- und des "
+"G-optimalen Plans fallen bis auf die letzten Prozent des Bereichs fast zusammen; dort bleibt das "
+"Maximum des G-optimalen Plans am niedrigsten."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"The plot below sets the face-centred CCD beside the I-optimal design, in the plane of temperature "
+"and catalyst loading."
+msgstr ""
+"Das folgende Diagramm stellt den flächenzentrierten CCD neben den I-optimalen Versuchsplan, in der"
+" Ebene aus Temperatur und Katalysatorbeladung."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"Two plots of catalyst loading against temperature. Left, the 17 runs of a face-centred central "
+"composite design, two of them in the shaded corner beyond the heat limit. Right, the 16 runs of "
+"the I-optimal design, none beyond the limit and three on it."
+msgstr ""
+"Zwei Diagramme der Katalysatorbeladung über der Temperatur. Links die 17 Läufe eines "
+"flächenzentrierten zentral zusammengesetzten Versuchsplans, zwei davon in der schattierten Ecke "
+"jenseits der Wärmegrenze. Rechts die 16 Läufe des I-optimalen Versuchsplans, keiner jenseits der "
+"Grenze und drei genau auf ihr."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"The face-centred CCD (left) and the I-optimal design (right) in the plane of temperature and "
+"catalyst loading, with the reaction time shown by the marker shape. Two of the CCD's cube corners "
+"lie beyond the heat limit (vermilion). The I-optimal design keeps every run inside the limit and "
+"places three on it, where the next part of the study finds the best settings. Runs at the same "
+"temperature and loading are drawn side by side, the shortest reaction time on the left, and "
+"repeated runs are counted above their marker."
+msgstr ""
+"Der flächenzentrierte CCD (links) und der I-optimale Versuchsplan (rechts) in der Ebene aus "
+"Temperatur und Katalysatorbeladung; die Form der Markierung zeigt die Reaktionszeit. Zwei "
+"Würfelecken des CCD liegen jenseits der Wärmegrenze (zinnoberrot). Der I-optimale Versuchsplan "
+"hält jeden Lauf innerhalb der Grenze und legt drei genau auf sie, dorthin, wo der nächste Teil der"
+" Studie die besten Einstellungen findet. Läufe mit gleicher Temperatur und Beladung sind "
+"nebeneinander gezeichnet, die kürzeste Reaktionszeit links, und bei mehrfach durchgeführten Läufen"
+" steht die Anzahl über der Markierung."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid "Choosing the settings inside the limit, and confirming them"
+msgstr "Die Einstellungen innerhalb der Grenze wählen und bestätigen"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"When a response improves towards the corner a limit removes, the best allowed settings lie on the "
+"limit itself, and an optimiser confined to the allowed region finds them there. The reactor is run"
+" at the 16 settings of the I-optimal design and a quadratic model is fitted to each response."
+msgstr ""
+"Wenn sich eine Zielgröße zu der Ecke hin verbessert, die eine Grenze abschneidet, liegen die "
+"besten zulässigen Einstellungen auf der Grenze selbst, und ein Optimierer, der auf den zulässigen "
+"Bereich beschränkt ist, findet sie dort. Der Reaktor wird bei den 16 Einstellungen des I-optimalen"
+" Versuchsplans betrieben, und an jede Zielgröße wird ein quadratisches Modell angepasst."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"The residual standard deviations are close to the simulator's noise, 0.5 and 0.05 percentage "
+"points, so both quadratic models fit as closely as the noise allows. A real study would make the "
+"same comparison with the spread of replicate runs."
+msgstr ""
+"Die Standardabweichungen der Residuen liegen nahe am Rauschen des Simulators, 0,5 und 0,05 "
+"Prozentpunkte; beide quadratischen Modelle passen also so gut, wie es das Rauschen zulässt. In "
+"einer realen Studie würde man denselben Vergleich mit der Streuung replizierter Läufe anstellen."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"The two goals are graded with desirability ramps from 0 to 1: the yield from 0 at 70% to 1 at 80%,"
+" and the impurity from 1 at 1.6% to 0 at the 2.0% rejection level. The overall desirability is the"
+" geometric mean of the two grades, so settings predicted to reach the rejection level score zero, "
+"whatever their yield. Passing the I-optimal design's region to the optimiser keeps its search "
+"inside the heat limit."
+msgstr ""
+"Die beiden Ziele werden mit Erwünschtheitsrampen von 0 bis 1 bewertet: die Ausbeute von 0 bei 70 %"
+" bis 1 bei 80 %, die Verunreinigung von 1 bei 1,6 % bis 0 bei der Ablehnungsgrenze von 2,0 %. Die "
+"Gesamterwünschtheit ist das geometrische Mittel der beiden Bewertungen. Einstellungen, für die das"
+" Erreichen der Ablehnungsgrenze vorhergesagt wird, erhalten daher die Bewertung null, gleich wie "
+"hoch ihre Ausbeute ist. Wird dem Optimierer der Bereich des I-optimalen Versuchsplans übergeben, "
+"so bleibt seine Suche innerhalb der Wärmegrenze."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid "The recommended settings lie on the heat limit, and the figure below shows why."
+msgstr ""
+"Die empfohlenen Einstellungen liegen auf der Wärmegrenze; die folgende Abbildung zeigt, warum."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"Left, a contour plot of the fitted yield over temperature and catalyst loading, rising towards the"
+" grey corner beyond the heat limit, with a star on the limit line. Right, the yield, impurity and "
+"overall desirabilities against reaction time; the overall desirability peaks at 20.4 min."
+msgstr ""
+"Links ein Konturdiagramm der Ausbeute nach dem angepassten Modell über Temperatur und "
+"Katalysatorbeladung, die zur grauen Ecke jenseits der Wärmegrenze hin ansteigt, mit einem Stern "
+"auf der Grenzlinie. Rechts die Erwünschtheiten von Ausbeute und Verunreinigung sowie die "
+"Gesamterwünschtheit über der Reaktionszeit; die Gesamterwünschtheit hat ihr Maximum bei 20,4 min."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"Why the study recommends these settings. Left: the fitted yield at the recommended reaction time, "
+"drawn where the heat limit allows. It rises towards the grey corner beyond the limit, so the best "
+"allowed settings, the star, lie on the limit. Right: along the reaction time, at the recommended "
+"temperature and loading, a longer reaction raises the yield desirability and lowers the impurity "
+"desirability. Their geometric mean, the overall desirability, peaks where the two balance."
+msgstr ""
+"Warum die Studie diese Einstellungen empfiehlt. Links: die Ausbeute nach dem angepassten Modell "
+"bei der empfohlenen Reaktionszeit, gezeichnet, wo die Wärmegrenze es zulässt. Sie steigt zur "
+"grauen Ecke jenseits der Grenze hin an, daher liegen die besten zulässigen Einstellungen, der "
+"Stern, auf der Grenze. Rechts: entlang der Reaktionszeit, bei der empfohlenen Temperatur und "
+"Beladung, erhöht eine längere Reaktion die Erwünschtheit der Ausbeute und senkt die der "
+"Verunreinigung. Ihr geometrisches Mittel, die Gesamterwünschtheit, erreicht das Maximum dort, wo "
+"sich beide die Waage halten."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"A recommended setting is a prediction, and confirmation runs test it where it will be used. Three "
+"batches are run at the recommended settings, and each observation is compared with the 95% "
+"prediction interval for a single new run: the interval that covers one future batch rather than "
+"the long-run mean (:ref:`How well is the optimum known? <DOE-uncertainty-at-the-optimum>`)."
+msgstr ""
+"Eine empfohlene Einstellung ist eine Vorhersage, und Bestätigungsläufe prüfen sie dort, wo sie "
+"verwendet werden soll. Drei Chargen werden bei den empfohlenen Einstellungen gefahren, und jede "
+"Beobachtung wird mit dem 95-%-Vorhersageintervall für einen einzelnen neuen Lauf verglichen: "
+"Dieses Intervall bezieht sich auf eine einzelne künftige Charge und nicht auf den langfristigen "
+"Mittelwert (:ref:`Wie genau ist das Optimum bekannt? <DOE-uncertainty-at-the-optimum>`)."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"All six observations fall inside their intervals, so the models predict batches at the recommended"
+" settings as well as their fit to the 16 runs implied."
+msgstr ""
+"Alle sechs Beobachtungen liegen innerhalb ihrer Intervalle. Die Modelle sagen Chargen bei den "
+"empfohlenen Einstellungen also so gut vorher, wie es ihre Anpassung an die 16 Läufe erwarten ließ."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid "How close the study comes to the best settings"
+msgstr "Wie nahe die Studie den besten Einstellungen kommt"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"The 36 runs found settings with 99.2% of the best overall desirability the reactor allows inside "
+"the heat limit. The best settings come from giving the simulator's true models, rather than the "
+"fitted ones, to the same optimiser with the same goals and region; both sets of settings are then "
+"scored on the true responses."
+msgstr ""
+"Mit den 36 Läufen wurden Einstellungen gefunden, die 99,2 % der besten Gesamterwünschtheit "
+"erreichen, die der Reaktor innerhalb der Wärmegrenze zulässt. Die besten Einstellungen erhält man,"
+" wenn man demselben Optimierer mit denselben Zielen und demselben Bereich die wahren Modelle des "
+"Simulators statt der angepassten übergibt; beide Sätze von Einstellungen werden dann anhand der "
+"wahren Zielgrößen bewertet."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"Both sets of settings lie on the heat limit, a few degrees apart along it, and the true yields and"
+" impurities they give differ by far less than the batch-to-batch noise. For someone running the "
+"reactor, the two recipes could not be told apart from a handful of batches."
+msgstr ""
+"Beide Sätze von Einstellungen liegen auf der Wärmegrenze, entlang der Grenze wenige Grad "
+"voneinander entfernt, und die wahren Ausbeuten und Verunreinigungen, die sie ergeben, "
+"unterscheiden sich um weit weniger als das Rauschen von Charge zu Charge. Wer den Reaktor "
+"betreibt, könnte die beiden Rezepturen anhand einer Handvoll Chargen nicht unterscheiden."

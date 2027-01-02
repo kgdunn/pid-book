@@ -1,0 +1,631 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst
+msgid "Assessing significance of main effects and interactions"
+msgstr "주효과와 교호작용의 유의성 평가"
+
+#: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst
+msgid ""
+"When there are no :index:`replicate points <pair: replicates; experiments>`, then the number of "
+"parameters to estimate from a full factorial is :math:`2^k` from the :math:`2^k` observations. "
+"There are no degrees of freedom left to estimate the noise standard deviation, the run-to-run "
+"scatter of the response when every factor is held fixed. Its estimate is written :math:`S_E`, "
+"which the :ref:`least squares section <standard-error-section>` calls the model's standard error. "
+"Without :math:`S_E` the main effects and interactions have no standard errors (the estimated "
+"standard deviation of each one), and so no confidence intervals."
+msgstr ""
+":index:`반복실험 점 <pair: replicates; experiments>`\\ 이 없으면, 완전 요인 설계에서 추정할 모수의 수는 :math:`2^k`\\ 개이고 "
+"관측값도 :math:`2^k`\\ 개입니다. 따라서 잡음의 표준편차를 추정할 자유도가 남지 않습니다. 잡음의 표준편차는 모든 요인을 고정했을 때 실험마다 나타나는 반응의 "
+"산포입니다. 그 추정치를 :math:`S_E`\\ 로 쓰며, :ref:`최소제곱 절 <standard-error-section>`\\ 에서는 이를 모형의 표준오차라고 부릅니다."
+" :math:`S_E`\\ 가 없으면 주효과와 교호작용의 표준오차(각 효과의 추정된 표준편차)를 구할 수 없고, 따라서 신뢰구간도 구할 수 없습니다."
+
+#: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst
+msgid ""
+"The noise standard deviation can be estimated if replicates are available. A replicate is one run "
+"repeated in full: system setup, running the experiment and measuring the result, which is why "
+"replicates are onerous. Taking two samples from one actual experiment and measuring :math:`y` "
+"twice is not a true replicate. That is only an estimate of the measurement error and analytical "
+"error. Other texts also call one complete pass through all the runs of a design a replicate; in "
+"this book a replicate is a single run, and a design that is run twice has every run replicated."
+msgstr ""
+"반복실험이 있으면 잡음의 표준편차를 추정할 수 있습니다. 반복실험은 한 실험을 처음부터 끝까지, 즉 시스템 준비, 실험 수행, 결과 측정을 모두 다시 하는 것입니다. 그래서 "
+"반복실험에는 많은 노력이 듭니다. 실제로 수행한 한 번의 실험에서 시료를 두 개 채취하여 :math:`y`\\ 를 두 번 측정하는 것은 진정한 반복실험이 아닙니다. 그것은 측정"
+" 오차와 분석 오차의 추정치일 뿐입니다. 다른 책에서는 설계의 모든 실험을 한 차례 모두 수행하는 것도 반복이라고 부릅니다. 이 책에서 반복실험은 한 번의 실험을 가리키며, "
+"설계를 두 번 수행하면 모든 실험이 반복된 것입니다."
+
+#: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst
+msgid ""
+"Furthermore, there are better ways to spend our experimental budget than replicating every run -- "
+"see the section on :ref:`screening designs <DOE-saturated-screening-designs>` later on. Only later"
+" in the overall experimental procedure should we run replicate experiments as a verification step "
+"and to assess the statistical significance of effects."
+msgstr ""
+"또한 모든 실험을 반복하는 것보다 실험 예산을 더 잘 쓰는 방법이 있습니다. 뒤에 나오는 :ref:`선별 설계 <DOE-saturated-screening-designs>` "
+"절을 참고하십시오. 반복실험은 전체 실험 절차의 나중 단계에서, 검증 단계로서 그리고 효과의 통계적 유의성을 평가하기 위해 수행해야 합니다."
+
+#: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst
+msgid ""
+"There are three ways to judge whether a main effect or interaction is significant. The first two "
+"need no replicate runs: a Pareto plot ranks the effects, and :ref:`Lenth's method <DOE-lenth-"
+"method>`, together with the half-normal plot, adds an objective cutoff to that ranking. The third "
+"uses each effect's standard error, and becomes available once replicate runs, center points, or an"
+" external estimate of the noise supply some degrees of freedom."
+msgstr ""
+"주효과나 교호작용이 유의한지 판단하는 방법은 세 가지입니다. 처음 두 방법에는 반복실험이 필요하지 않습니다. 파레토 그림은 효과의 순위를 매기고, :ref:`Lenth의 방법 "
+"<DOE-lenth-method>`\\ 은 반정규 그림과 함께 그 순위에 객관적인 기준선을 더합니다. 세 번째 방법은 각 효과의 표준오차를 사용하며, 반복실험, 중심점 또는 "
+"잡음의 외부 추정치에서 자유도를 얻을 수 있을 때 사용할 수 있습니다."
+
+#: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst
+msgid "Pareto plot"
+msgstr "파레토 그림"
+
+#: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst
+msgid ""
+"The Pareto plot ranks the effects but leaves the cutoff to the eye; the :ref:`next section <DOE-"
+"lenth-method>` adds an objective one. It is only meaningful when the factors are centered and "
+"scaled, so that the coefficients are directly comparable."
+msgstr ""
+"파레토 그림은 효과의 순위를 매기지만, 기준선은 눈으로 판단해야 합니다. :ref:`다음 절 <DOE-lenth-method>`\\ 에서는 객관적인 기준선을 더합니다. 파레토 "
+"그림은 요인을 중심화하고 척도화하여 계수를 직접 비교할 수 있을 때만 의미가 있습니다."
+
+#: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst
+msgid ""
+"A full factorial with :math:`2^k` experiments has :math:`2^k` parameters to estimate. Once these "
+"parameters have been calculated, for example, by using a :ref:`least squares model <DOE-analysis-"
+"by-least-squares>`, then plot as shown the absolute value of the model coefficients in sorted "
+"order, from largest magnitude to smallest, ignoring the intercept term. Significant coefficients "
+"are established by visual judgement -- establishing a visual cutoff by contrasting the small "
+"coefficients to the larger ones."
+msgstr ""
+"실험이 :math:`2^k`\\ 회인 완전 요인 설계에서는 추정할 모수가 :math:`2^k`\\ 개입니다. 예를 들어 :ref:`최소제곱 모형 <DOE-analysis-by-"
+"least-squares>`\\ 으로 이 모수를 계산한 다음, 절편 항을 제외한 모형 계수의 절댓값을 가장 큰 것부터 가장 작은 것까지 정렬하여 그림처럼 그립니다. 유의한 "
+"계수는 눈으로 판단합니다. 작은 계수와 큰 계수를 비교하여 시각적인 기준선을 정하는 것입니다."
+
+#: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst
+msgid ""
+"The example below is from a :math:`2^4` full factorial (four factors, sixteen runs): the pilot "
+"plant experiment on a filtration rate in :ref:`Montgomery <DOE_references>` (Example 6.2 of the "
+"eighth edition), where the results for :math:`y` in standard order were :math:`y = "
+"\\left[45,71,48,65,68,60,80,65,43,100,45,104,75,86,70,96 \\right]`. The code fits the sixteen-"
+"parameter model by least squares and plots the sorted magnitudes of the fifteen coefficients, the "
+"intercept excluded."
+msgstr ""
+"아래 예는 :math:`2^4` 완전 요인 설계(네 요인, 열여섯 번의 실험)로, :ref:`Montgomery의 책 <DOE_references>`\\ 에 나오는 여과 속도에"
+" 대한 파일럿 플랜트 실험(여덟 번째 판의 예제 6.2)입니다. 표준 순서로 쓴 :math:`y`\\ 의 결과는 :math:`y = "
+"\\left[45,71,48,65,68,60,80,65,43,100,45,104,75,86,70,96 \\right]`\\ 입니다. 코드는 모수가 열여섯 개인 모형을 "
+"최소제곱으로 적합하고, 절편을 제외한 열다섯 개 계수의 크기를 정렬하여 그립니다."
+
+#: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst
+msgid ""
+"A Pareto plot of the 15 terms of a two-level factorial in four factors, as horizontal bars of the "
+"size of each coefficient. From large to small: A, AC, AD, D and C, between 10.8 and 4.9, and then "
+"ten terms below 2.1. AC and four of the small terms are negative. A dashed line at 3.37 marks the "
+"margin of error, ME, and a dotted line at 6.85 the simultaneous margin of error, SME. A, AC, AD "
+"and D lie beyond both lines, and C lies between them."
+msgstr ""
+"네 요인의 두 수준 요인 설계에서 얻은 15개 항의 파레토 그림. 가로 막대의 길이는 각 계수의 크기입니다. 큰 것부터 A, AC, AD, D, C가 10.8에서 4.9 사이에"
+" 있고, 그다음 열 개의 항은 2.1보다 작습니다. AC와 작은 항 가운데 네 개는 음수입니다. 3.37의 파선은 오차 한계(ME)를, 6.85의 점선은 동시 오차 "
+"한계(SME)를 나타냅니다. A, AC, AD, D는 두 선을 모두 넘고, C는 두 선 사이에 있습니다."
+
+#: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst
+msgid ""
+"Each bar is coloured by the *sign* of its effect: orange for a positive coefficient and blue for a"
+" negative one (the colourblind-safe Okabe-Ito pair), so the bar length shows the magnitude while "
+"its colour shows the direction. The two dashed and dotted vertical lines in the figure are the "
+"Lenth margins of error introduced in the :ref:`next section <DOE-lenth-method>`; they, not the "
+"colour, mark where significance begins."
+msgstr ""
+"각 막대의 색은 효과의 **부호**\\ 를 나타냅니다. 양의 계수는 주황색, 음의 계수는 파란색입니다(색각 이상이 있어도 구별할 수 있는 Okabe-Ito 색 조합). 따라서 "
+"막대의 길이는 크기를, 색은 방향을 보여 줍니다. 그림의 파선과 점선인 두 수직선은 :ref:`다음 절 <DOE-lenth-method>`\\ 에서 소개하는 Lenth의 오차 "
+"한계입니다. 유의성이 시작되는 곳을 나타내는 것은 색이 아니라 이 두 선입니다."
+
+#: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst
+msgid ""
+"We would interpret that factors **A**, **C** and **D**, as well as the interactions of **AC** and "
+"**AD**, have a significant and causal effect on the response variable, :math:`y`. The main effect "
+"of **B** on the response :math:`y` is small, at least over the range that **B** was used in the "
+"experiment. Factor **B** can be omitted from future experimentation in this region, though it "
+"might be necessary to include it again if the system is operated at a very different point."
+msgstr ""
+"요인 **A**, **C**, **D**\\ 와 교호작용 **AC**, **AD**\\ 가 반응 변수 :math:`y`\\ 에 유의하고 인과적인 효과가 있다고 해석할 수 "
+"있습니다. 반응 :math:`y`\\ 에 대한 **B**\\ 의 주효과는 적어도 실험에서 사용한 **B**\\ 의 범위에서는 작습니다. 이 영역에서 앞으로 하는 실험에서는 요인"
+" **B**\\ 를 제외할 수 있습니다. 다만 시스템을 매우 다른 조건에서 운전한다면 다시 포함해야 할 수도 있습니다."
+
+#: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst
+msgid ""
+"The reason why we can compare the coefficients this way, which is not normally the case with least"
+" squares models, is that we have both centered and scaled the factor variables. If the centering "
+"is at typical baseline operation, and the range spanned by each factor is that expected over the "
+"typical operating range, then we can fairly compare each coefficient in the bar plot. Each bar "
+"represents the influence of that term on :math:`y` for a one-unit change in the factor, that is, a"
+" change over half its operating range."
+msgstr ""
+"최소제곱 모형에서는 보통 계수를 이런 방식으로 비교할 수 없습니다. 여기서 비교할 수 있는 이유는 요인 변수를 중심화하고 척도화했기 때문입니다. 중심이 일반적인 기준 운전 "
+"조건이고 각 요인의 범위가 일반적인 운전 범위에서 예상되는 범위라면, 막대그래프의 각 계수를 공정하게 비교할 수 있습니다. 각 막대는 요인이 한 단위 변할 때, 즉 운전 범위의"
+" 절반만큼 변할 때 그 항이 :math:`y`\\ 에 미치는 영향을 나타냅니다."
+
+#: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst
+msgid ""
+"If the factors are not scaled appropriately, then this method will be error prone. The effects "
+"themselves are always estimated by least squares; what the Pareto plot adds is a ranking. For "
+":ref:`highly fractionated and saturated designs <DOE-saturated-screening-designs>`, where there "
+"are no degrees of freedom for a standard error, the Pareto plot and the Lenth's-method cutoff of "
+"the next section are the tools available."
+msgstr ""
+"요인을 적절하게 척도화하지 않으면 이 방법은 오류를 일으키기 쉽습니다. 효과 자체는 항상 최소제곱으로 추정합니다. 파레토 그림이 더하는 것은 순위입니다. 표준오차를 구할 "
+"자유도가 없는 :ref:`고도로 부분화된 설계와 포화 설계 <DOE-saturated-screening-designs>`\\ 에서는 파레토 그림과 다음 절에 나오는 Lenth의"
+" 방법의 기준선이 사용할 수 있는 도구입니다."
+
+#: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst
+msgid "Lenth's method and the half-normal plot: an objective cutoff"
+msgstr "Lenth의 방법과 반정규 그림: 객관적인 기준선"
+
+#: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst
+msgid ""
+"The Pareto plot ranks the effects but leaves the cutoff to the eye. When the design is "
+"unreplicated, so there are no degrees of freedom for a standard error, we can still place an "
+"objective cutoff by using the idea of :index:`effect sparsity`: in most systems only a few of the "
+"many effects are real, and the rest scatter around zero at the size of the experimental noise. "
+"Those many near-zero effects can therefore be used to estimate the noise, and any effect standing "
+"well clear of that noise is judged significant."
+msgstr ""
+"파레토 그림은 효과의 순위를 매기지만, 기준선은 눈으로 판단해야 합니다. 설계에 반복실험이 없어 표준오차를 구할 자유도가 없을 때에도 :index:`효과 희소성 <effect "
+"sparsity>`\\ 의 개념을 사용하면 객관적인 기준선을 정할 수 있습니다. 효과 희소성이란 대부분의 시스템에서 많은 효과 가운데 소수만 실제 효과이고, 나머지는 실험 "
+"잡음의 크기로 0 주위에 흩어져 있다는 것입니다. 따라서 0에 가까운 이 많은 효과를 사용하여 잡음을 추정할 수 있고, 그 잡음보다 뚜렷하게 큰 효과를 유의하다고 판단합니다."
+
+#: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst
+msgid ""
+":index:`Lenth's method <single: Lenth's method>` turns this into a number. Work with the estimated"
+" effects, here the model coefficients :math:`c_1, c_2, \\ldots, c_m`, excluding the intercept (for"
+" a :math:`2^4` factorial :math:`m = 15`). The steps are:"
+msgstr ""
+":index:`Lenth의 방법 <single: Lenth's method>`\\ 은 이 개념을 숫자로 나타냅니다. 추정된 효과, 여기서는 절편을 제외한 모형 계수 "
+":math:`c_1, c_2, \\ldots, c_m`\\ 을 사용합니다(:math:`2^4` 요인 설계에서는 :math:`m = 15`). 단계는 다음과 같습니다."
+
+#: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst
+msgid ""
+"The :index:`pseudo standard error` (PSE) is a robust estimate of the standard error of an effect. "
+"The first median sets a rough scale, :math:`s_0`; the second median is then taken only over the "
+"effects small enough (within :math:`2.5\\, s_0`) to be plausibly noise, so that a few large, real "
+"effects cannot inflate it. The *margin of error* (ME) is the individual 95% cutoff: an effect "
+"whose magnitude exceeds the ME is significant on its own. The *simultaneous margin of error* (SME)"
+" allows for testing all :math:`m` effects at once. Its :math:`t`-value is taken at "
+":math:`\\gamma`, so that each noise effect stays below the SME with probability "
+":math:`0.95^{1/m}`, and all :math:`m` of them together, were they independent, with probability "
+"0.95. It is the stricter cutoff to use when scanning many effects at once. Lenth's rule sets the "
+"degrees of freedom for the :math:`t`-value to :math:`d = m/3`."
+msgstr ""
+":index:`유사 표준오차 <pseudo standard error>`\\ (PSE, *pseudo standard error*)는 효과의 표준오차에 대한 강건한 "
+"추정치입니다. 첫 번째 중앙값은 대략적인 척도 :math:`s_0`\\ 을 정합니다. 두 번째 중앙값은 잡음으로 볼 수 있을 만큼 작은(:math:`2.5\\, s_0` "
+"이내인) 효과에 대해서만 구하므로, 소수의 큰 실제 효과 때문에 값이 커지지 않습니다. **오차 한계**\\ (ME, *margin of error*)는 개별 효과에 대한 "
+"95% 기준선입니다. 크기가 ME를 넘는 효과는 그 효과 하나만 볼 때 유의합니다. **동시 오차 한계**\\ (SME, *simultaneous margin of "
+"error*)는 :math:`m`\\ 개의 효과를 모두 한꺼번에 검정하는 것을 고려합니다. 그 :math:`t`-값은 :math:`\\gamma`\\ 에서 구합니다. 그러면 각"
+" 잡음 효과가 SME보다 작을 확률은 :math:`0.95^{1/m}`\\ 이고, 효과들이 서로 독립이라면 :math:`m`\\ 개가 모두 SME보다 작을 확률은 "
+"0.95입니다. SME는 더 엄격한 기준선이며, 많은 효과를 한꺼번에 살펴볼 때 사용합니다. Lenth의 규칙에서는 :math:`t`-값의 자유도를 :math:`d = "
+"m/3`\\ 으로 정합니다."
+
+#: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst
+msgid ""
+"Applying this to the :math:`2^4` example above, reusing the ``coefficients`` computed for the "
+"Pareto plot:"
+msgstr "이 방법을 위의 :math:`2^4` 예에 적용합니다. 파레토 그림을 그릴 때 계산한 ``coefficients``\\ 를 다시 사용합니다."
+
+#: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst
+msgid ""
+"The pseudo standard error is :math:`\\text{PSE} = 1.31`, so the margin of error is "
+":math:`\\text{ME} = 3.37`. Five effects exceed it, **A**, **C**, **D**, **AC** and **AD**, exactly"
+" the five the eye picked from the Pareto plot. The simultaneous margin of error is "
+":math:`\\text{SME} = 6.85`: **A**, **D**, **AC** and **AD** clear even that stricter bar, while "
+"**C** (:math:`|c_C| = 4.9`) sits between the two margins, significant individually but not once we"
+" allow for having scanned all fifteen effects."
+msgstr ""
+"유사 표준오차는 :math:`\\text{PSE} = 1.31`\\ 이므로 오차 한계는 :math:`\\text{ME} = 3.37`\\ 입니다. 이를 넘는 효과는 **A**,"
+" **C**, **D**, **AC**, **AD**\\ 의 다섯 개이며, 파레토 그림에서 눈으로 고른 다섯 개와 정확히 같습니다. 동시 오차 한계는 "
+":math:`\\text{SME} = 6.85`\\ 입니다. **A**, **D**, **AC**, **AD**\\ 는 이 더 엄격한 기준도 넘지만, **C**\\ "
+"(:math:`|c_C| = 4.9`)는 두 한계 사이에 있습니다. 즉, C는 개별적으로는 유의하지만 열다섯 개의 효과를 모두 살펴본 것을 고려하면 유의하지 않습니다."
+
+#: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst
+msgid ""
+"The :index:`half-normal plot <pair: half-normal plot; experiments>` shows the same judgement "
+"graphically, and is one of the effects plots that JMP, Minitab and Stat-Ease offer for two-level "
+"designs. Order the effects by absolute value and plot them against the quantiles of the half-"
+"normal distribution at the plotting positions :math:`(i - 0.5)/m`. Noise effects fall along a "
+"straight line through the origin; the real effects break away to the upper right. A :index:`normal"
+" probability plot of effects <pair: normal probability plot of effects; experiments>`, which some "
+"software draws instead, plots the signed effects against normal quantiles. The real effects then "
+"leave the line of noise effects at both ends, positive ones at the upper right and negative ones "
+"at the lower left. The half-normal plot folds those two ends into one corner."
+msgstr ""
+":index:`반정규 그림 <pair: half-normal plot; experiments>`\\ 은 같은 판단을 그림으로 보여 주며, JMP, Minitab, Stat-"
+"Ease가 두 수준 설계에 제공하는 효과 그림 가운데 하나입니다. 효과를 절댓값 순으로 정렬하고, 그림 위치 :math:`(i - 0.5)/m`\\ 에서 구한 반정규 분포의 "
+"분위수에 대해 그립니다. 잡음 효과는 원점을 지나는 직선을 따라 놓이고, 실제 효과는 오른쪽 위로 벗어납니다. 일부 소프트웨어가 대신 그리는 :index:`효과의 정규확률 그림"
+" <pair: normal probability plot of effects; experiments>`\\ 은 부호가 있는 효과를 정규 분위수에 대해 그립니다. 이때 실제 "
+"효과는 잡음 효과의 직선에서 양쪽 끝으로 벗어납니다. 양의 효과는 오른쪽 위로, 음의 효과는 왼쪽 아래로 벗어납니다. 반정규 그림은 이 두 끝을 한쪽 모서리로 모읍니다."
+
+#: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst
+msgid ""
+"Running the block draws the half-normal plot: the ten noise effects sit on a line through the "
+"origin, and **A**, **C**, **D**, **AC** and **AD** stand clear of it."
+msgstr ""
+"이 코드 블록을 실행하면 반정규 그림이 그려집니다. 열 개의 잡음 효과는 원점을 지나는 직선 위에 있고, **A**, **C**, **D**, **AC**, **AD**\\ 는"
+" 그 직선에서 뚜렷하게 떨어져 있습니다."
+
+#: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst
+msgid ""
+"The same result is available directly from ``process_improve``. Note that ``analyze_experiment`` "
+"reports effects as high minus low (twice the model coefficient, the Box, Hunter and Hunter "
+"convention), so its ``PSE``, ``ME`` and ``SME`` come out at twice the values above; the "
+"significance decision is identical, because both the effects and the cutoff double."
+msgstr ""
+"같은 결과를 ``process_improve``\\ 에서 직접 얻을 수 있습니다. ``analyze_experiment``\\ 는 효과를 높은 수준에서 낮은 수준을 뺀 값(모형"
+" 계수의 두 배, Box, Hunter, Hunter의 관례)으로 보고하므로, 여기서 나오는 ``PSE``, ``ME``, ``SME``\\ 는 위의 값의 두 배라는 점에 "
+"유의하십시오. 효과와 기준선이 모두 두 배가 되므로 유의성에 대한 판단은 똑같습니다."
+
+#: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst
+msgid ""
+"The pseudo-standard-error cutoff is from :index:`Lenth <single: Lenth, Russell>` (1989), \"`Quick "
+"and Easy Analysis of Unreplicated Factorials <https://doi.org/10.1080/00401706.1989.10488595>`_\","
+" *Technometrics*, **31**, 469-473. The half-normal plot of effects is due to :index:`Daniel "
+"<single: Daniel, Cuthbert>` (1959), \"`Use of Half-Normal Plots in Interpreting Factorial Two-"
+"Level Experiments <https://doi.org/10.1080/00401706.1959.10489866>`_\", *Technometrics*, **1**, "
+"311-341."
+msgstr ""
+"유사 표준오차를 사용한 기준선은 :index:`Lenth <single: Lenth, Russell>` (1989), \"`Quick and Easy Analysis of "
+"Unreplicated Factorials <https://doi.org/10.1080/00401706.1989.10488595>`__\", *Technometrics*, "
+"**31**, 469-473에서 나온 것입니다. 효과의 반정규 그림은 :index:`Daniel <single: Daniel, Cuthbert>` (1959), \"`Use "
+"of Half-Normal Plots in Interpreting Factorial Two-Level Experiments "
+"<https://doi.org/10.1080/00401706.1959.10489866>`__\", *Technometrics*, **1**, 311-341에서 제안한 것입니다."
+
+#: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst
+msgid "Standard errors of the effects, from replicate runs or an external dataset"
+msgstr "반복실험이나 외부 데이터 세트에서 구한 효과의 표준오차"
+
+#: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst
+msgid ""
+"It is often better to spend your experimental budget screening for additional factors rather than "
+"replicating experiments."
+msgstr "실험을 반복하는 것보다 추가 요인을 선별하는 데 실험 예산을 쓰는 것이 더 나은 경우가 많습니다."
+
+#: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst
+msgid ""
+"If every run of the factorial has been replicated once, then the noise standard deviation can be "
+"estimated directly:"
+msgstr "요인 설계의 모든 실험을 한 번씩 반복했다면 잡음의 표준편차를 직접 추정할 수 있습니다."
+
+#: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst
+msgid ""
+"Let :math:`y_{i,1}` and :math:`y_{i,2}` be the two response values for each of the "
+":math:`i^\\text{th}` runs, where :math:`i=1, 2, \\ldots, 2^k`."
+msgstr ""
+":math:`i^\\text{th}`\\ 번째 실험의 두 반응값을 :math:`y_{i,1}`\\ 과 :math:`y_{i,2}`\\ 라고 합시다. 여기서 :math:`i=1,"
+" 2, \\ldots, 2^k`\\ 입니다."
+
+#: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst
+msgid ""
+"The mean response for the :math:`i^\\text{th}` run is :math:`\\overline{y}_i = 0.5\\,y_{i,1} + "
+"0.5\\,y_{i,2}`."
+msgstr ":math:`i^\\text{th}`\\ 번째 실험의 평균 반응은 :math:`\\overline{y}_i = 0.5\\,y_{i,1} + 0.5\\,y_{i,2}`\\ 입니다."
+
+#: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst
+msgid ""
+"Denote the difference between them as :math:`d_i = y_{i,2} - y_{i,1}` (the sign does not matter)."
+msgstr "두 값의 차이를 :math:`d_i = y_{i,2} - y_{i,1}`\\ 로 나타냅니다(부호는 중요하지 않습니다)."
+
+#: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst
+msgid ""
+"Each pair gives a variance estimate on a single degree of freedom, :math:`s_i^2 = \\dfrac{(y_{i,1}"
+" - \\overline{y}_i)^2 + (y_{i,2} - \\overline{y}_i)^2}{1} = \\dfrac{d_i^2}{2}`."
+msgstr ""
+"각 쌍은 자유도가 하나인 분산 추정치 :math:`s_i^2 = \\dfrac{(y_{i,1} - \\overline{y}_i)^2 + (y_{i,2} - "
+"\\overline{y}_i)^2}{1} = \\dfrac{d_i^2}{2}`\\ 을 줍니다."
+
+#: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst
+msgid ""
+"Pooling these :math:`2^k` single-degree-of-freedom estimates means *averaging* them, giving "
+":math:`\\widehat{\\sigma}^2 = S_E^2 = \\dfrac{1}{2^k}\\displaystyle\\sum_{i=1}^{2^k}{s_i^2} = "
+"\\dfrac{1}{2^{k+1}}\\displaystyle\\sum_{i=1}^{2^k}{d_i^2}`, on :math:`2^k` degrees of freedom."
+msgstr ""
+"자유도가 하나인 이 :math:`2^k`\\ 개의 추정치를 합동한다는 것은 **평균**\\ 을 내는 것입니다. 그러면 자유도가 :math:`2^k`\\ 인 "
+":math:`\\widehat{\\sigma}^2 = S_E^2 = \\dfrac{1}{2^k}\\displaystyle\\sum_{i=1}^{2^k}{s_i^2} = "
+"\\dfrac{1}{2^{k+1}}\\displaystyle\\sum_{i=1}^{2^k}{d_i^2}`\\ 을 얻습니다."
+
+#: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst
+msgid ""
+"Each coefficient's ratio :math:`(b_i - \\beta_i) / S_E(b_i)`, with :math:`S_E(b_i) = S_E / "
+"\\sqrt{2^{k+1}}` for these :math:`2^{k+1}` runs, is then :math:`t`-distributed on those "
+":math:`2^k` degrees of freedom, which is what makes the confidence interval and significance test "
+"possible."
+msgstr ""
+"그러면 각 계수의 비 :math:`(b_i - \\beta_i) / S_E(b_i)`\\ 는 자유도가 :math:`2^k`\\ 인 :math:`t`-분포를 따르며, 여기서 이 "
+":math:`2^{k+1}`\\ 회의 실험에 대해 :math:`S_E(b_i) = S_E / \\sqrt{2^{k+1}}`\\ 입니다. 이것이 신뢰구간과 유의성 검정을 가능하게"
+" 합니다."
+
+#: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst
+msgid ""
+"The noise standard deviation can be estimated in a similar way if each run has more than one "
+"replicate. Note that replicating every run is expensive: as discussed in the :ref:`screening "
+"designs <DOE-saturated-screening-designs>` section, it is often more productive to spend those "
+"extra runs on additional factors than on replicating existing runs."
+msgstr ""
+"각 실험을 두 번 이상 반복했을 때도 비슷한 방법으로 잡음의 표준편차를 추정할 수 있습니다. 모든 실험을 반복하는 데는 비용이 많이 든다는 점에 유의하십시오. :ref:`선별 "
+"설계 <DOE-saturated-screening-designs>` 절에서 설명하듯이, 추가 실험을 기존 실험의 반복보다 추가 요인에 쓰는 것이 더 생산적인 경우가 많습니다."
+
+#: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst
+msgid ""
+"A factor can change the spread of the response and not only its average. This is called a "
+":index:`dispersion effect <pair: dispersion effect; experiments>`, and with replicated runs it "
+"shows as the replicates scattering more at one level of the factor than at the other."
+msgstr ""
+"요인은 반응의 평균뿐 아니라 산포도 바꿀 수 있습니다. 이를 :index:`산포 효과 <pair: dispersion effect; experiments>`\\ 라고 합니다. "
+"반복실험이 있으면 요인의 한 수준에서 반복실험의 값이 다른 수준에서보다 더 넓게 흩어지는 것으로 나타납니다."
+
+#: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst
+msgid ""
+"If there are more experiments than parameters to be estimated, then we have extra degrees of "
+"freedom. Having degrees of freedom implies we can estimate the noise standard deviation, "
+":math:`S_E`. Once :math:`S_E` has been found, we can also calculate the standard error for each "
+"model coefficient, and then confidence intervals can be constructed for each main effect and "
+"interaction. And because the columns of the model matrix are orthogonal, the estimate of each "
+"effect is uncorrelated with the others. This is because the variance-covariance matrix of the "
+"estimates is :math:`\\mathcal{V}\\left(\\mathbf{b}\\right) = "
+"\\left(\\mathbf{X}^T\\mathbf{X}\\right)^{-1}S_E^2`, and the off-diagonal elements in "
+":math:`\\mathbf{X}^T\\mathbf{X}` are zero, so the estimates are uncorrelated. The confidence "
+"interval for each coefficient is then :math:`b_i \\pm c_t \\sqrt{\\mathcal{V}(b_i)}`."
+msgstr ""
+"추정할 모수보다 실험이 더 많으면 여분의 자유도가 생깁니다. 자유도가 있으면 잡음의 표준편차 :math:`S_E`\\ 를 추정할 수 있습니다. :math:`S_E`\\ 를 "
+"구하면 각 모형 계수의 표준오차도 계산할 수 있고, 각 주효과와 교호작용의 신뢰구간을 만들 수 있습니다. 또한 모형 행렬의 열이 직교하므로 각 효과의 추정치는 다른 효과의 "
+"추정치와 상관이 없습니다. 추정치의 분산-공분산 행렬이 :math:`\\mathcal{V}\\left(\\mathbf{b}\\right) = "
+"\\left(\\mathbf{X}^T\\mathbf{X}\\right)^{-1}S_E^2`\\ 이고 :math:`\\mathbf{X}^T\\mathbf{X}`\\ 의 비대각 "
+"원소가 0이기 때문입니다. 따라서 각 계수의 신뢰구간은 :math:`b_i \\pm c_t \\sqrt{\\mathcal{V}(b_i)}`\\ 입니다."
+
+#: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst
+msgid ""
+"For an experiment with :math:`n` runs, and where we have coded our :math:`\\mathbf{X}` matrix to "
+"contain :math:`-1` and :math:`+1` elements, and when the columns of :math:`\\mathbf{X}` are "
+"orthogonal, the standard error for coefficient :math:`b_i` is :math:`S_E(b_i) = "
+"\\sqrt{\\mathcal{V}\\left(b_i\\right)} = \\sqrt{\\dfrac{S_E^2}{\\sum{x_i^2}}}`. Some examples:"
+msgstr ""
+"실험 횟수가 :math:`n`\\ 이고, 행렬 :math:`\\mathbf{X}`\\ 를 :math:`-1`\\ 과 :math:`+1` 원소로 코드화했으며, "
+":math:`\\mathbf{X}`\\ 의 열이 직교하면, 계수 :math:`b_i`\\ 의 표준오차는 :math:`S_E(b_i) = "
+"\\sqrt{\\mathcal{V}\\left(b_i\\right)} = \\sqrt{\\dfrac{S_E^2}{\\sum{x_i^2}}}`\\ 입니다. 몇 가지 예를 들면 "
+"다음과 같습니다."
+
+#: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst
+msgid ""
+"A :math:`2^3` factorial in which every run has been replicated (each condition run twice) will "
+"have :math:`n=16` runs, so the standard error for each coefficient will be the same, at "
+":math:`S_E(b_i) = \\sqrt{\\dfrac{S_E^2}{16}} = \\dfrac{S_E}{4}`."
+msgstr ""
+"모든 실험을 반복한(각 조건을 두 번씩 실험한) :math:`2^3` 요인 설계의 실험 횟수는 :math:`n=16`\\ 이므로, 모든 계수의 표준오차는 "
+":math:`S_E(b_i) = \\sqrt{\\dfrac{S_E^2}{16}} = \\dfrac{S_E}{4}`\\ 로 같습니다."
+
+#: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst
+msgid ""
+"A :math:`2^3` factorial with three additional runs at the center point would have the following "
+"least squares representation:"
+msgstr "중심점에서 세 번의 실험을 추가한 :math:`2^3` 요인 설계는 다음과 같은 최소제곱 식으로 나타냅니다."
+
+#: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst
+msgid ""
+"And substituting in the values, using vector shortcut notation for :math:`\\mathbf{y}` and "
+":math:`\\mathbf{e}`:"
+msgstr "여기에 값을 대입하고, :math:`\\mathbf{y}`\\ 와 :math:`\\mathbf{e}`\\ 에 간략한 벡터 표기를 사용하면 다음과 같습니다."
+
+#: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst
+msgid ""
+"Note that the center point runs do not change the orthogonality of the columns of "
+":math:`\\mathbf{X}` (verify this by writing out and computing the :math:`\\mathbf{X}^T\\mathbf{X}`"
+" matrix and observing that all off-diagonal entries are zeros). However, as we expect after having"
+" studied the section on :ref:`least squares modelling <SECTION-least-squares-modelling>`, "
+"additional runs decrease the variance of the model parameters, :math:`\\mathcal{V}(\\mathbf{b})`. "
+"In this case, there are :math:`n=2^3+3 = 11` runs and 8 parameters, which leaves 3 residual "
+"degrees of freedom. Two of them come from the spread of the three center runs and estimate the "
+"noise variance. The third is the difference between the average of the center runs and the average"
+" of the eight factorial runs, which is a check for curvature. The model's residual variance, "
+":math:`S_E^2 = \\dfrac{\\mathbf{e}^T\\mathbf{e}}{11 - 8}`, pools all three, so it estimates the "
+"noise variance only when there is no curvature; with curvature it is larger than the noise "
+"variance. However, the center points do not further reduce the variance of the parameters in "
+":math:`\\sqrt{\\dfrac{S_E^2}{\\sum{x_i^2}}}`, because the denominator is still :math:`2^k` "
+"(**except for the intercept term**, whose variance is reduced by the center points)."
+msgstr ""
+"중심점 실험은 :math:`\\mathbf{X}`\\ 의 열의 직교성을 바꾸지 않는다는 점에 유의하십시오(:math:`\\mathbf{X}^T\\mathbf{X}` 행렬을 쓰고"
+" 계산하여 비대각 원소가 모두 영임을 확인해 보십시오). 그러나 :ref:`최소제곱 모형화 <SECTION-least-squares-modelling>` 절을 공부한 뒤라면 "
+"예상할 수 있듯이, 실험을 추가하면 모형 모수의 분산 :math:`\\mathcal{V}(\\mathbf{b})`\\ 가 작아집니다. 이 예에서는 실험이 "
+":math:`n=2^3+3 = 11`\\ 회이고 모수가 8개이므로 잔차 자유도 3이 남습니다. 그 가운데 둘은 세 중심점 실험의 산포에서 나오며 잡음의 분산을 추정합니다. 세 "
+"번째는 중심점 실험의 평균과 여덟 번의 요인 설계 실험의 평균 사이의 차이이며, 곡률을 확인하는 역할을 합니다. 모형의 잔차 분산 :math:`S_E^2 = "
+"\\dfrac{\\mathbf{e}^T\\mathbf{e}}{11 - 8}`\\ 은 이 세 가지를 모두 합친 것이므로, 곡률이 없을 때만 잡음의 분산을 추정합니다. 곡률이 "
+"있으면 잡음의 분산보다 큽니다. 그러나 중심점은 :math:`\\sqrt{\\dfrac{S_E^2}{\\sum{x_i^2}}}`\\ 에서 모수의 분산을 더 줄이지는 않습니다. "
+"분모가 여전히 :math:`2^k`\\ 이기 때문입니다(**절편 항은 예외로**, 절편의 분산은 중심점으로 줄어듭니다)."
+
+#: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst
+msgid ""
+"An external estimate of the noise, such as the standard deviation of earlier runs of the same "
+"system at fixed conditions, is used in the same way: its :math:`S_E` goes into the formula for "
+":math:`S_E(b_i)`, and the critical :math:`t`-value takes the degrees of freedom of that external "
+"estimate. This assumes the noise during the experiment is the same as when the external data were "
+"collected."
+msgstr ""
+"같은 시스템을 고정된 조건에서 이전에 실험했을 때의 표준편차와 같은 잡음의 외부 추정치도 같은 방식으로 사용합니다. 그 :math:`S_E`\\ 를 "
+":math:`S_E(b_i)`\\ 의 식에 넣고, :math:`t` 임곗값에는 그 외부 추정치의 자유도를 사용합니다. 이때 실험 중의 잡음이 외부 데이터를 수집할 때의 잡음과 "
+"같다고 가정합니다."
+
+#: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst
+msgid ""
+"Once we obtain :math:`S_E` for our system and calculate the standard error of each coefficient, we"
+" can multiply it by the critical :math:`t`-value at the desired confidence level in order to "
+"calculate the confidence limit. However, it is customary to just report the standard error next to"
+" the coefficients, so that users can apply their own level of confidence. They also need the "
+"degrees of freedom of that standard error, because the critical :math:`t`-value depends on them. "
+"For example,"
+msgstr ""
+"시스템의 :math:`S_E`\\ 를 구하고 각 계수의 표준오차를 계산하면, 원하는 신뢰수준의 :math:`t` 임곗값을 곱하여 신뢰한계를 계산할 수 있습니다. 그러나 사용자가"
+" 자신의 신뢰수준을 적용할 수 있도록 계수 옆에 표준오차만 보고하는 것이 관례입니다. :math:`t` 임곗값은 자유도에 따라 달라지므로 그 표준오차의 자유도도 필요합니다. "
+"예를 들면 다음과 같습니다."
+
+#: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst
+msgid ""
+"Even though the confidence interval of the temperature effect would be :math:`11.5 - c_t \\times "
+"0.707 \\leq \\beta_T \\leq 11.5 + c_t \\times 0.707`, it is clear that at the 95% confidence "
+"level, the above representation shows the temperature effect is significant, while the catalyst "
+"effect is not. This holds for any number of degrees of freedom: :math:`c_t` is 3.18 with the 3 "
+"degrees of freedom of the design above, and it falls towards 1.96 only when there are many (2.31 "
+"with 8, 2.00 with 60)."
+msgstr ""
+"온도 효과의 신뢰구간은 :math:`11.5 - c_t \\times 0.707 \\leq \\beta_T \\leq 11.5 + c_t \\times 0.707`\\ 이지만,"
+" 위의 표현만으로도 95% 신뢰수준에서 온도 효과는 유의하고 촉매 효과는 유의하지 않다는 것이 분명합니다. 이는 자유도와 관계없이 성립합니다. :math:`c_t`\\ 는 위 "
+"설계의 자유도 3에서 3.18이며, 자유도가 클 때에만 1.96에 가까워집니다(자유도 8에서 2.31, 60에서 2.00)."
+
+#: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst
+msgid "Refitting the model after removing nonsignificant effects"
+msgstr "유의하지 않은 효과를 제거한 뒤 모형을 다시 적합하기"
+
+#: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst
+msgid ""
+"After having established which effects are significant, we can exclude the nonsignificant effects "
+"and increase the degrees of freedom. (We do not have to recalculate the model parameters -- why?) "
+"The residuals will be nonzero now, so we can then estimate the noise standard deviation, "
+":math:`S_E`, and apply all the tools from least squares modelling to assess the residuals. Plots "
+"of the residuals in experimental order, against fitted values, q-q plots and all the other "
+"assessment tools from earlier are used, as usual."
+msgstr ""
+"어떤 효과가 유의한지 확인한 다음에는 유의하지 않은 효과를 제외하여 자유도를 늘릴 수 있습니다. (모형 모수를 다시 계산할 필요는 없습니다. 왜 그럴까요?) 이제 잔차가 0이 "
+"아니므로 잡음의 표준편차 :math:`S_E`\\ 를 추정할 수 있고, 최소제곱 모형화의 모든 도구를 사용하여 잔차를 평가할 수 있습니다. 평소처럼 실험 순서에 따른 잔차 "
+"그림, 적합값에 대한 잔차 그림, q-q 그림과 앞에서 설명한 다른 모든 평가 도구를 사용합니다."
+
+#: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst
+msgid ""
+"A :ref:`fan shape <LS-non-constant-error-variance>` in the residuals against the fitted values, "
+"with the noise growing as the response grows, points to a :index:`response transformation <pair: "
+"response transformation; experiments>`: fitting the model to a function of the response, such as "
+":math:`\\log y`, instead of :math:`y`. When the noise standard deviation grows in proportion to "
+"the response, the log scale makes the noise variance nearly constant. If the factors also act by "
+"scaling the response, their effects multiply on the original scale and add on the log scale, so "
+"the model needs fewer interaction terms."
+msgstr ""
+"적합값에 대한 잔차 그림이 :ref:`부채꼴 <LS-non-constant-error-variance>`\\ 이고 반응이 커질수록 잡음도 커진다면, :index:`반응 변환 "
+"<pair: response transformation; experiments>`\\ 을 고려할 수 있다는 신호입니다. 반응 변환이란 모형을 :math:`y` 대신 "
+":math:`\\log y`\\ 와 같은 반응의 함수에 적합하는 것입니다. 잡음의 표준편차가 반응에 비례하여 커지면, 로그 척도에서는 잡음의 분산이 거의 일정해집니다. 요인이 "
+"반응을 일정한 비율로 바꾸는 방식으로 작용한다면, 그 효과는 원래 척도에서는 곱해지고 로그 척도에서는 더해지므로 모형에 필요한 교호작용 항이 줄어듭니다."
+
+#: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst
+msgid ""
+"As an example, consider a :math:`2^4` factorial (16 runs), the process development study of Box, "
+"Hunter and Hunter (*Statistics for Experimenters*, 1st edition, Wiley, 1978, Table 10.7), where "
+"the response values in standard order were :math:`y = [71, 61, 90, 82, 68, 61, 87, 80, 61, 50, 89,"
+" 83, 59, 51, 85, 78]`. Assessing the 15 effects with a Pareto plot, or with :ref:`Lenth's method "
+"<DOE-lenth-method>`, identifies **A**, **B**, **D** and **BD** as the significant ones. Now, "
+"omitting the nonsignificant effects, there are only five parameters to estimate, including the "
+"intercept, so the noise variance is estimated as :math:`S_E^2 = \\dfrac{39}{16-5} = 3.55`, with 11"
+" degrees of freedom. The :math:`S_E(b_i)` value for every coefficient, the intercept included, is "
+":math:`\\sqrt{\\dfrac{S_E^2}{16}} = 0.471`, and the critical :math:`t`-value at the 95% level is "
+"``scipy.stats.t.ppf(0.975, df=11)`` = 2.2. So the confidence intervals can be calculated to "
+"confirm that these are indeed significant effects. The same yardstick, :math:`2.2 \\times 0.471 = "
+"1.04`, is also exceeded by one of the omitted effects, :math:`b_C = -1.125`."
+msgstr ""
+"예를 들어 Box, Hunter, Hunter(*Statistics for Experimenters*, 1판, Wiley, 1978, 표 10.7)의 공정 개발 연구인 "
+":math:`2^4` 요인 설계(16회의 실험)를 생각해 봅시다. 표준 순서로 쓴 반응값은 :math:`y = [71, 61, 90, 82, 68, 61, 87, 80, 61,"
+" 50, 89, 83, 59, 51, 85, 78]`\\ 입니다. 파레토 그림이나 :ref:`Lenth의 방법 <DOE-lenth-method>`\\ 으로 15개의 효과를 "
+"평가하면 **A**, **B**, **D**, **BD**\\ 가 유의한 효과로 나타납니다. 유의하지 않은 효과를 제외하면 추정할 모수는 절편을 포함하여 다섯 개뿐이므로, "
+"잡음의 분산 추정치는 :math:`S_E^2 = \\dfrac{39}{16-5} = 3.55`\\ 이고 자유도는 11입니다. 절편을 포함한 모든 계수의 "
+":math:`S_E(b_i)` 값은 :math:`\\sqrt{\\dfrac{S_E^2}{16}} = 0.471`\\ 이고, 95% 수준의 :math:`t` 임곗값은 "
+"``scipy.stats.t.ppf(0.975, df=11)`` = 2.2입니다. 따라서 신뢰구간을 계산하여 이 효과들이 실제로 유의함을 확인할 수 있습니다. 제외한 효과 "
+"가운데 하나인 :math:`b_C = -1.125`\\ 도 같은 기준인 :math:`2.2 \\times 0.471 = 1.04`\\ 를 넘습니다."
+
+#: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst
+msgid ""
+":factorial:`significance`, the designed-experiments app, opens these 16 runs with their results, "
+"fitted with only **A**, **B**, **D** and **BD**."
+msgstr ""
+"실험계획 앱인 :factorial:`significance`\\ 는 이 16회의 실험을 결과와 함께 열며, **A**, **B**, **D**, **BD**\\ 만으로 "
+"적합합니다."
+
+#: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst
+msgid ""
+"There is some circular reasoning here: postulate that one or more effects are zero and increase "
+"the degrees of freedom by removing those parameters in order to confirm the remaining effects are "
+"significant. Some general advice is to first exclude effects that are definitely small, and then "
+"retain medium-size effects in the model until you can confirm they are not significant."
+msgstr ""
+"여기에는 어느 정도 순환 논리가 있습니다. 하나 이상의 효과가 0이라고 가정하고 그 모수를 제거하여 자유도를 늘리는데, 그 목적은 남은 효과가 유의함을 확인하는 것이기 "
+"때문입니다. 일반적으로는 먼저 확실히 작은 효과를 제외하고, 중간 크기의 효과는 유의하지 않다는 것을 확인할 수 있을 때까지 모형에 남겨 두는 것이 좋습니다."
+
+#: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst
+msgid "Variance of estimates from the COST approach versus the factorial approach"
+msgstr "COST 방법과 요인 설계 방법의 추정치 분산 비교"
+
+#: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst
+msgid "Comparison of effect-estimate variance for the COST and factorial approaches"
+msgstr "COST 방법과 요인 설계 방법의 효과 추정치 분산 비교"
+
+#: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst
+msgid ""
+"Finally, we end this section on factorials by illustrating their efficiency. Contrast the two "
+"cases: COST and the full factorial approach. For this analysis we define the main effect simply as"
+" the difference between the high and low values (normally we divide through by 2, but the results "
+"still hold). Define the variance of the measured :math:`y` value as :math:`\\sigma_y^2`."
+msgstr ""
+"끝으로 요인 설계의 효율을 보여 주면서 이 절을 마칩니다. COST(*change one single variable at a time*, 한 번에 한 변수만 바꾸기)와 완전 "
+"요인 설계의 두 경우를 비교해 보십시오. 이 분석에서는 주효과를 단순히 높은 값과 낮은 값의 차이로 정의합니다(보통은 2로 나누지만, 결과는 여전히 성립합니다). 측정한 "
+":math:`y` 값의 분산을 :math:`\\sigma_y^2`\\ 으로 정의합니다."
+
+#: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst
+msgid "COST approach"
+msgstr "COST 방법"
+
+#: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst
+msgid "Factorial approach"
+msgstr "요인 설계 방법"
+
+#: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst
+msgid "The main effect of :math:`T` is :math:`b_T = y_2 - y_1`."
+msgstr ":math:`T`\\ 의 주효과는 :math:`b_T = y_2 - y_1`\\ 입니다."
+
+#: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst
+msgid "The main effect is :math:`b_T = 0.5(y_2 - y_1) + 0.5(y_4 - y_3)`."
+msgstr "주효과는 :math:`b_T = 0.5(y_2 - y_1) + 0.5(y_4 - y_3)`\\ 입니다."
+
+#: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst
+msgid "The variance is :math:`\\mathcal{V}(b_T) = \\sigma_y^2 + \\sigma_y^2`."
+msgstr "분산은 :math:`\\mathcal{V}(b_T) = \\sigma_y^2 + \\sigma_y^2`\\ 입니다."
+
+#: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst
+msgid ""
+"The variance is :math:`\\mathcal{V}(b_T) = 0.25(\\sigma_y^2 + \\sigma_y^2) + 0.25(\\sigma_y^2 + "
+"\\sigma_y^2)`."
+msgstr ""
+"분산은 :math:`\\mathcal{V}(b_T) = 0.25(\\sigma_y^2 + \\sigma_y^2) + 0.25(\\sigma_y^2 + "
+"\\sigma_y^2)`\\ 입니다."
+
+#: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst
+msgid "So :math:`\\mathcal{V}(b_T) = 2\\sigma_y^2`."
+msgstr "따라서 :math:`\\mathcal{V}(b_T) = 2\\sigma_y^2`\\ 입니다."
+
+#: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst
+msgid "And :math:`\\mathcal{V}(b_T) = \\sigma_y^2`."
+msgstr "그리고 :math:`\\mathcal{V}(b_T) = \\sigma_y^2`\\ 입니다."
+
+#: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst
+msgid ""
+"The factorial uses all four runs to estimate :math:`b_T`, whereas the COST comparison uses only "
+"two, which accounts for the whole of this variance reduction. The point is that those same four "
+"runs *also* estimate :math:`b_S` to the same precision, and the interaction :math:`b_{TS}`, at no "
+"additional cost, whereas the COST approach cannot estimate the effect of interactions at all. To "
+"match that precision on both main effects, the COST approach needs six runs: each of its three "
+"conditions run twice. Interactions are important, especially as systems approach optima that lie "
+"on ridges (see the contour plots earlier in this section for an example)."
+msgstr ""
+"요인 설계에서는 :math:`b_T`\\ 를 추정하는 데 네 번의 실험을 모두 사용하지만 COST 비교에서는 두 번만 사용하며, 분산이 줄어든 것은 전부 이 때문입니다. 핵심은"
+" 바로 그 네 번의 실험으로 추가 비용 없이 :math:`b_S` **역시** 같은 정밀도로 추정하고 교호작용 :math:`b_{TS}`\\ 까지 추정한다는 것입니다. COST"
+" 방법으로는 교호작용 효과를 전혀 추정할 수 없습니다. 두 주효과 모두에서 같은 정밀도를 얻으려면 COST 방법에서는 세 가지 조건을 각각 두 번씩, 모두 여섯 번 실험해야 "
+"합니다. 교호작용은 중요하며, 시스템이 능선 위에 있는 최적점에 가까워질 때 특히 그렇습니다(이 절의 앞부분에 있는 등고선 그림이 그 예입니다)."
+
+#: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst
+msgid "Factorial designs make each experimental observation work twice."
+msgstr "요인 설계에서는 각 실험 관측값이 두 번씩 쓰입니다."

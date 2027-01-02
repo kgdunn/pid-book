@@ -1,0 +1,463 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid "A worked screen-then-optimise study: six factors on a reactor with a heat limit"
+msgstr "선별 후 최적화하는 연구의 예제: 발열 한계가 있는 반응기의 여섯 요인"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"Screening and optimising ask different questions of a process, so a study that does both can "
+"design each stage for its own question. The screen has to separate the few factors that matter "
+"from those that do not, in as few runs as possible. The optimisation has to predict well wherever "
+"the best settings might lie, and that region is not always the cube a classical design fills: a "
+"limit the process must respect can cut a corner off it."
+msgstr ""
+"선별과 최적화는 공정에 대해 서로 다른 질문을 합니다. 따라서 둘 다 수행하는 연구에서는 각 단계를 그 단계의 질문에 맞게 설계할 수 있습니다. 선별 단계는 중요한 소수의 "
+"요인을 그렇지 않은 요인과 가능한 한 적은 실험 횟수로 구분해야 합니다. 최적화 단계는 가장 좋은 설정이 어디에 있든 그곳에서 잘 예측해야 하는데, 그 영역이 항상 고전적 "
+"설계가 채우는 정육면체인 것은 아닙니다. 공정이 지켜야 하는 한계 때문에 영역의 한 귀퉁이가 잘려 나갈 수 있습니다."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"This section runs both stages on a simulated reactor whose true behaviour is known, so the "
+"recommended settings can be scored against the best ones available. It uses 36 runs in three "
+"steps:"
+msgstr ""
+"이 절에서는 실제 거동을 알고 있는 모의 반응기에서 두 단계를 모두 수행하므로, 권장 설정을 얻을 수 있는 가장 좋은 설정과 비교하여 평가할 수 있습니다. 세 단계에 걸쳐 "
+"36회의 실험을 사용합니다."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"a 17-run :ref:`definitive screening design <DOE-definitive-screening-designs>` in six factors, "
+"analysed with the :ref:`staged analysis <DOE-analysing-economical-designs>`;"
+msgstr ""
+"여섯 요인에 대한 실험 17회의 :ref:`확정 선별 설계 <DOE-definitive-screening-designs>`\\ 를 수행하고 :ref:`단계별 분석 <DOE-"
+"analysing-economical-designs>`\\ 으로 분석합니다."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"a 16-run :ref:`optimal design <DOE-optimal-designs>` in the three factors that matter, built "
+"inside a heat-release limit;"
+msgstr "중요한 세 요인에 대해 발열 한계 안에서 만든 실험 16회의 :ref:`최적 설계 <DOE-optimal-designs>`\\ 를 수행합니다."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"three confirmation runs at the settings with the highest overall :ref:`desirability <DOE-"
+"desirability>`."
+msgstr "종합 :ref:`만족도 <DOE-desirability>`\\ 가 가장 높은 설정에서 세 번의 확인 실험을 합니다."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid "The process and the question"
+msgstr "공정과 질문"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"A catalytic reaction is run in batches in a stirred, jacketed reactor. The yield of product is to "
+"be as high as possible, and the impurity must stay below 2.0%, the level at which a batch is "
+"rejected. Six factors might matter:"
+msgstr ""
+"교반기와 재킷이 있는 반응기에서 촉매 반응을 배치 방식으로 수행합니다. 제품의 수율은 가능한 한 높아야 하고, 불순물은 배치가 불합격 처리되는 수준인 2.0%보다 낮게 "
+"유지되어야 합니다. 다음 여섯 요인이 중요할 수 있습니다."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid "Factor"
+msgstr "요인"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid "Low"
+msgstr "낮은 수준"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid "High"
+msgstr "높은 수준"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid "Temperature :math:`T`, °C"
+msgstr "온도 :math:`T`, °C"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid "Reaction time :math:`t`, min"
+msgstr "반응 시간 :math:`t`, min"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid "Catalyst loading :math:`C`, mol%"
+msgstr "촉매 투입량 :math:`C`, mol%"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid "Pressure :math:`P`, bar"
+msgstr "압력 :math:`P`, bar"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid "Stirrer speed :math:`S`, rpm"
+msgstr "교반 속도 :math:`S`, rpm"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid "Feed molar ratio :math:`R`"
+msgstr "공급 몰비 :math:`R`"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"The screening runs are made in a laboratory reactor and the optimisation runs in the pilot "
+"reactor, where one more limit applies. The heat a batch releases grows with the volume of the "
+"reacting mass, while the heat the cooling jacket removes grows with the jacket's area, and for "
+"vessels of the same shape the area per unit of volume falls as the vessel gets larger. A recipe "
+"that the laboratory reactor cools easily can therefore release heat faster than the pilot "
+"reactor's jacket can remove it."
+msgstr ""
+"선별 실험은 실험실 반응기에서, 최적화 실험은 파일럿 반응기에서 하며, 파일럿 반응기에는 한계가 하나 더 적용됩니다. 한 배치가 방출하는 열은 반응하는 물질의 부피에 따라 "
+"늘어나지만, 냉각 재킷이 제거하는 열은 재킷의 면적에 따라 늘어납니다. 그리고 모양이 같은 용기에서는 용기가 커질수록 단위 부피당 면적이 작아집니다. 따라서 실험실 반응기가 "
+"쉽게 냉각하는 레시피라도, 파일럿 반응기에서는 재킷이 제거할 수 있는 것보다 빠르게 열을 방출할 수 있습니다."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"The heat released rises with both temperature and catalyst loading. Over the corner of the factor "
+"ranges where it exceeds the jacket's capacity, the plant engineers approximate the limit by a "
+"straight line,"
+msgstr ""
+"방출되는 열은 온도와 촉매 투입량이 높아질수록 늘어납니다. 요인 범위 가운데 방출열이 재킷의 용량을 넘는 귀퉁이에서, 설비 엔지니어들은 그 한계를 다음 직선으로 근사합니다."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"with :math:`T` in °C and :math:`C` in mol%. At 200 °C the catalyst loading cannot exceed 1.5 mol%,"
+" while at 187.5 °C and below every loading in the range is allowed."
+msgstr ""
+"여기서 :math:`T`\\ 의 단위는 °C, :math:`C`\\ 의 단위는 mol%입니다. 200 °C에서는 촉매 투입량이 1.5 mol%를 넘을 수 없지만, 187.5 "
+"°C 이하에서는 범위 안의 모든 투입량이 허용됩니다."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid "A simulator in place of the reactor"
+msgstr "반응기를 대신하는 시뮬레이터"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"The simulator's true models are written out in the code below, in coded units, where each factor "
+"runs from :math:`-1` at its low setting to :math:`+1` at its high setting. Only temperature, "
+"reaction time and catalyst loading affect the responses; pressure, stirrer speed and feed ratio do"
+" not. Each batch adds noise with a standard deviation of 0.5 percentage points on the yield and "
+"0.05 percentage points on the impurity. The simulator gives both reactors the same chemistry, so "
+"the heat limit is the only difference between them."
+msgstr ""
+"시뮬레이터의 참 모형은 아래 코드에 코드화 단위로 적혀 있습니다. 코드화 단위에서 각 요인은 낮은 설정의 :math:`-1`\\ 에서 높은 설정의 :math:`+1`\\ "
+"까지입니다. 온도, 반응 시간, 촉매 투입량만 반응 변수에 영향을 주고, 압력, 교반 속도, 공급 몰비는 영향을 주지 않습니다. 배치마다 수율에는 표준편차가 0.5퍼센트포인트,"
+" 불순물에는 표준편차가 0.05퍼센트포인트인 잡음이 더해집니다. 시뮬레이터는 두 반응기에 같은 화학 반응을 적용하므로, 두 반응기의 유일한 차이는 발열 한계입니다."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"The analysis sees only the simulated measurements; the true models are used once, at the end, to "
+"score the answer. Every figure in this section is reproducible with ``process_improve``. Each "
+"block imports what it needs and reuses variables from the blocks before it, so paste them in "
+"order."
+msgstr ""
+"분석에서는 모의 측정값만 사용합니다. 참 모형은 마지막에 답을 평가할 때 한 번만 사용합니다. 이 절의 모든 그림은 ``process_improve``\\ 로 재현할 수 "
+"있습니다. 각 코드 블록은 필요한 것을 가져오고 앞의 블록에서 정의한 변수를 다시 사용하므로, 순서대로 붙여 넣으십시오."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid "Finding the factors that matter, in seventeen runs"
+msgstr "열일곱 번의 실험으로 중요한 요인 찾기"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"A definitive screening design with fake factors tests each main effect against an error estimate "
+"that no quadratic or interaction effect can bias. The smallest definitive screening design for six"
+" factors has 13 runs, a conference matrix of order 6, its sign-flipped copy and a centre run, and "
+"leaves no column for a fake factor. Asking for 17 runs builds the design from a conference matrix "
+"of order 8 instead, and the two columns that no factor is assigned to are the *fake factors*. The "
+"foldover makes every main-effect column, the fake ones included, orthogonal to every quadratic and"
+" interaction column, so with no third-order effects present the fake factors pick up only noise. "
+"They give the analysis 2 degrees of freedom for error before anything is assumed about which "
+"effects are active."
+msgstr ""
+"가상 요인이 있는 확정 선별 설계는 제곱 효과나 교호작용 효과 때문에 편향될 수 없는 오차 추정치를 기준으로 각 주효과를 검정합니다. 여섯 요인에 대한 가장 작은 확정 선별 "
+"설계는 실험이 13회입니다. 차수가 6인 콘퍼런스 행렬, 그 부호를 뒤집은 사본, 중심점 실험 한 번으로 이루어지며, 가상 요인에 쓸 열은 남지 않습니다. 실험을 17회로 "
+"지정하면 차수가 8인 콘퍼런스 행렬로 설계를 만들며, 어떤 요인도 배정되지 않은 두 열이 **가상 요인**\\ (*fake factors*)입니다. 접기 덕분에 가상 요인을 "
+"포함한 모든 주효과 열은 모든 제곱항 열 및 교호작용 열과 직교합니다. 따라서 삼차 효과가 없다면 가상 요인에는 잡음만 나타납니다. 이로써 어떤 효과가 활성인지 가정하기 전에 "
+"오차에 대한 자유도 2를 얻습니다."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"The staged analysis tests the main effects first, against the fake-factor error estimate. It then "
+"pools the inactive main effects into that estimate and searches for second-order terms. With "
+"strong heredity, the setting used here, that search is restricted to the factors whose main "
+"effects are active: a quadratic or interaction may enter only if the main effects of its factors "
+"are active. Both responses are analysed, since the second experiment has to model both."
+msgstr ""
+"단계별 분석은 먼저 가상 요인으로 얻은 오차 추정치를 기준으로 주효과를 검정합니다. 그다음 비활성인 주효과를 그 추정치에 합치고 이차 항을 탐색합니다. 여기서 사용한 설정인 "
+"강한 유전성을 적용하면, 이 탐색은 주효과가 활성인 요인으로 제한됩니다. 즉 제곱항이나 교호작용은 그 요인들의 주효과가 활성일 때만 모형에 들어갈 수 있습니다. 두 번째 "
+"실험에서 두 반응 변수를 모두 모형화해야 하므로, 두 반응 변수를 모두 분석합니다."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"Both responses separate the factors the same way. Temperature, reaction time and catalyst loading "
+"have p-values below 0.003, and pressure, stirrer speed and feed ratio have p-values of 0.11 or "
+"more. The second-order terms selected are exactly those in the simulator's models, a check that "
+"only a simulation allows."
+msgstr ""
+"두 반응 변수는 요인을 같은 방식으로 구분합니다. 온도, 반응 시간, 촉매 투입량의 p-값은 0.003보다 작고, 압력, 교반 속도, 공급 몰비의 p-값은 0.11 이상입니다."
+" 선택된 이차 항은 시뮬레이터의 모형에 있는 항과 정확히 같습니다. 이는 시뮬레이션에서만 할 수 있는 확인입니다."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"That result depends on the heredity setting. Strong heredity suits this screen: it has six "
+"candidate factors, only 17 runs, and three main effects that are large. The same data without "
+"heredity:"
+msgstr ""
+"이 결과는 유전성 설정에 따라 달라집니다. 이 선별 실험에는 강한 유전성이 알맞습니다. 후보 요인이 여섯 개이고, 실험은 17회뿐이며, 세 주효과가 크기 때문입니다. 같은 "
+"데이터를 유전성 없이 분석하면 다음과 같습니다."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"For the yield, the search now picks two terms in the stirrer speed, which the simulator does not "
+"have, and misses the curvature in reaction time and in catalyst loading. The impurity model is the"
+" same."
+msgstr "수율의 경우, 이제 탐색은 시뮬레이터에 없는 교반 속도 항 두 개를 선택하고, 반응 시간과 촉매 투입량의 곡률을 놓칩니다. 불순물 모형은 전과 같습니다."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"For the team, the second experiment needs three factors instead of six, and pressure, stirrer "
+"speed and feed ratio can be held wherever is most convenient."
+msgstr "팀의 입장에서 보면, 두 번째 실험에는 여섯 개가 아니라 세 개의 요인만 필요하며, 압력, 교반 속도, 공급 몰비는 가장 편리한 곳에 고정할 수 있습니다."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"That experiment fits the full quadratic model in the three active factors, 10 coefficients, rather"
+" than only the terms the screen selected. The screen had few runs to spare for second-order terms,"
+" and modelling the curvature is what the second experiment is for."
+msgstr ""
+"두 번째 실험에서는 선별에서 선택된 항만이 아니라, 활성인 세 요인의 완전한 이차 모형, 즉 계수가 10개인 모형을 적합합니다. 선별 실험에는 이차 항에 쓸 수 있는 실험이 "
+"적었으며, 곡률을 모형화하는 것이 두 번째 실험의 목적입니다."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid "Building the second design inside the heat limit"
+msgstr "발열 한계 안에서 두 번째 설계 만들기"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"When a limit cuts a corner off the region, a classical response surface design laid out on the "
+"full cube either puts runs where the process cannot go, or, shrunk until it fits, leaves part of "
+"the allowed region unexplored. An optimal design is built for the stated model inside the region "
+"that remains, as the :ref:`constrained two-factor example <DOE-constrained-optimal-example>` "
+"showed. A face-centred central composite design (CCD) keeps every run inside the factor ranges, "
+"but two of its cube corners lie beyond the heat limit."
+msgstr ""
+"한계 때문에 영역의 한 귀퉁이가 잘려 나가면, 정육면체 전체에 배치한 고전적 반응 표면 설계는 공정이 갈 수 없는 곳에 실험을 두거나, 맞을 때까지 줄이면 허용된 영역의 일부를"
+" 조사하지 않은 채 남깁니다. 최적 설계는 :ref:`제약이 있는 두 요인 예제 <DOE-constrained-optimal-example>`\\ 에서 보았듯이, 지정한 모형에"
+" 대해 남아 있는 영역 안에서 만듭니다. 면 중심 중심 합성 설계(CCD)는 모든 실험을 요인 범위 안에 두지만, 정육면체의 꼭짓점 두 개가 발열 한계를 넘습니다."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"Three of the seventeen screening runs lie beyond the limit too, which was acceptable in the "
+"laboratory reactor."
+msgstr "열일곱 번의 선별 실험 가운데 세 번도 한계를 넘지만, 실험실 반응기에서는 문제가 되지 않았습니다."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"Three 16-run designs are built for the quadratic model in :math:`T`, :math:`t` and :math:`C`, each"
+" by optimising a different criterion, and 16 runs leave 6 degrees of freedom for error. Two of the"
+" criteria use the *prediction variance*: the variance of the fitted model's prediction at a point,"
+" in units of the noise variance (:ref:`prediction variance <DOE-judging-and-comparing-designs>`)."
+msgstr ""
+":math:`T`, :math:`t`, :math:`C`\\ 의 이차 모형에 대해 실험 16회의 설계 세 개를 만듭니다. 설계마다 서로 다른 기준을 최적화하며, 실험이 "
+"16회이므로 오차에 대한 자유도 6이 남습니다. 기준 가운데 두 개는 **예측 분산**\\ 을 사용합니다. 예측 분산은 한 점에서 적합된 모형이 내는 예측의 분산을 잡음 분산의"
+" 단위로 나타낸 것입니다(:ref:`예측 분산 <DOE-judging-and-comparing-designs>`)."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"**D-optimal** makes the joint confidence region of the 10 coefficients as small as possible. Its "
+"measure, the D-efficiency, is :math:`100\\,|\\mathbf{X}^T\\mathbf{X}|^{1/p}/N` for :math:`p` "
+"coefficients and :math:`N` runs; higher is better."
+msgstr ""
+"**D-최적** 설계는 계수 10개의 결합 신뢰영역을 가능한 한 작게 합니다. 그 척도인 D-효율은 계수가 :math:`p`\\ 개이고 실험이 :math:`N`\\ 회일 때 "
+":math:`100\\,|\\mathbf{X}^T\\mathbf{X}|^{1/p}/N`\\ 이며, 높을수록 좋습니다."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid "**I-optimal** makes the prediction variance averaged over the region as small as possible."
+msgstr "**I-최적** 설계는 영역 전체에서 평균한 예측 분산을 가능한 한 작게 합니다."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid "**G-optimal** makes the largest prediction variance in the region as small as possible."
+msgstr "**G-최적** 설계는 영역 안에서 가장 큰 예측 분산을 가능한 한 작게 합니다."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"Each design is judged over the region it was built in, which ``evaluate_design`` reads from the "
+"design. All three have 16 runs, so their prediction variances compare directly, without scaling by"
+" the run count."
+msgstr ""
+"각 설계는 그 설계를 만든 영역에서 평가하며, ``evaluate_design``\\ 은 이 영역을 설계에서 읽어 옵니다. 세 설계는 모두 실험이 16회이므로, 실험 횟수로 "
+"척도화하지 않아도 예측 분산을 직접 비교할 수 있습니다."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"Each design is best on the measure its own criterion optimises, and none is best on all three, so "
+"the choice depends on what the design is for. Here the fitted models will be searched across the "
+"whole region for the best settings, so what matters is how well they predict on average over the "
+"region. That is the measure the I-optimal design minimises, and it is the design the team runs. A "
+"team that had to bound the worst prediction anywhere in the region would run the G-optimal design "
+"instead, and one that wanted the coefficients themselves, the D-optimal design."
+msgstr ""
+"각 설계는 자신의 기준이 최적화하는 척도에서 가장 좋고, 세 척도 모두에서 가장 좋은 설계는 없습니다. 따라서 선택은 설계의 용도에 달려 있습니다. 여기서는 적합된 모형으로 "
+"영역 전체에서 가장 좋은 설정을 탐색할 것이므로, 영역 전체에서 평균적으로 얼마나 잘 예측하는지가 중요합니다. 이것이 I-최적 설계가 최소화하는 척도이며, 팀은 이 설계를 "
+"수행합니다. 영역 어디에서든 가장 나쁜 예측을 일정 한도 안에 두어야 하는 팀이라면 G-최적 설계를, 계수 자체를 원하는 팀이라면 D-최적 설계를 수행할 것입니다."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"The :ref:`fraction-of-design-space plot <DOE-fds-plot>` shows how each design's prediction "
+"variance is distributed over the region, not only its average and its maximum."
+msgstr ""
+":ref:`설계 공간 비율 그림(FDS 그림) <DOE-fds-plot>`\\ 은 각 설계의 예측 분산에 대해 평균과 최댓값뿐 아니라 영역 전체에 어떻게 분포하는지도 보여 "
+"줍니다."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"Fraction-of-design-space curves for the D-, I- and G-optimal designs. The I-optimal curve is the "
+"lowest from the left end until the far right, where it rises above the other two. The D- and "
+"G-optimal curves nearly coincide until the last few percent of the region."
+msgstr ""
+"D-, I-, G-최적 설계의 설계 공간 비율 곡선. I-최적 곡선은 왼쪽 끝에서 오른쪽 끝 가까이까지 가장 낮고, 오른쪽 끝에서는 다른 두 곡선보다 높아집니다. D-최적 "
+"곡선과 G-최적 곡선은 영역의 마지막 몇 퍼센트 전까지 거의 일치합니다."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"Fraction-of-design-space curves of the three 16-run designs, each judged over the region inside "
+"the heat limit. The I-optimal curve is the lowest everywhere except at the far right, where it "
+"rises above the other two to the largest maximum: the design accepts a larger worst case, in a "
+"small part of the region, for a lower prediction variance everywhere else. The D- and G-optimal "
+"curves nearly coincide until the last few percent of the region, where the G-optimal design keeps "
+"its maximum lowest."
+msgstr ""
+"실험이 16회인 세 설계의 설계 공간 비율 곡선으로, 각 설계를 발열 한계 안의 영역에서 평가한 것입니다. I-최적 곡선은 오른쪽 끝을 제외한 모든 곳에서 가장 낮으며, 오른쪽"
+" 끝에서는 다른 두 곡선보다 높아져 최댓값이 가장 큽니다. 이 설계는 영역의 작은 부분에서 최악의 경우가 더 나빠지는 것을 받아들이는 대신, 나머지 모든 곳에서 더 낮은 예측 "
+"분산을 얻습니다. D-최적 곡선과 G-최적 곡선은 영역의 마지막 몇 퍼센트 전까지 거의 일치하며, 그 마지막 부분에서는 G-최적 설계의 최댓값이 가장 낮습니다."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"The plot below sets the face-centred CCD beside the I-optimal design, in the plane of temperature "
+"and catalyst loading."
+msgstr "아래 그림은 온도와 촉매 투입량의 평면에서 면 중심 CCD와 I-최적 설계를 나란히 보여 줍니다."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"Two plots of catalyst loading against temperature. Left, the 17 runs of a face-centred central "
+"composite design, two of them in the shaded corner beyond the heat limit. Right, the 16 runs of "
+"the I-optimal design, none beyond the limit and three on it."
+msgstr ""
+"온도에 대한 촉매 투입량을 나타낸 두 개의 그림. 왼쪽은 면 중심 중심 합성 설계의 실험 17회로, 그 가운데 두 번이 발열 한계를 넘는 음영 귀퉁이에 있습니다. 오른쪽은 "
+"I-최적 설계의 실험 16회로, 한계를 넘는 실험은 없고 세 번이 한계 위에 있습니다."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"The face-centred CCD (left) and the I-optimal design (right) in the plane of temperature and "
+"catalyst loading, with the reaction time shown by the marker shape. Two of the CCD's cube corners "
+"lie beyond the heat limit (vermilion). The I-optimal design keeps every run inside the limit and "
+"places three on it, where the next part of the study finds the best settings. Runs at the same "
+"temperature and loading are drawn side by side, the shortest reaction time on the left, and "
+"repeated runs are counted above their marker."
+msgstr ""
+"온도와 촉매 투입량의 평면에 나타낸 면 중심 CCD(왼쪽)와 I-최적 설계(오른쪽). 반응 시간은 표식의 모양으로 나타냅니다. CCD의 정육면체 꼭짓점 두 개는 발열 "
+"한계(주홍색)를 넘습니다. I-최적 설계는 모든 실험을 한계 안에 두며, 그 가운데 세 번을 한계 위에 둡니다. 연구의 다음 부분에서 가장 좋은 설정을 찾는 곳이 바로 "
+"여기입니다. 온도와 투입량이 같은 실험들은 나란히 그렸고 반응 시간이 가장 짧은 것이 왼쪽에 있으며, 반복실험의 횟수는 표식 위에 적었습니다."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid "Choosing the settings inside the limit, and confirming them"
+msgstr "한계 안에서 설정을 선택하고 확인하기"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"When a response improves towards the corner a limit removes, the best allowed settings lie on the "
+"limit itself, and an optimiser confined to the allowed region finds them there. The reactor is run"
+" at the 16 settings of the I-optimal design and a quadratic model is fitted to each response."
+msgstr ""
+"한계 때문에 잘려 나간 귀퉁이 쪽으로 갈수록 반응이 좋아지면, 허용되는 가장 좋은 설정은 한계 자체 위에 있으며, 허용된 영역으로 탐색을 제한한 최적화 프로그램은 그곳에서 이를"
+" 찾습니다. I-최적 설계의 설정 16개에서 반응기를 운전하고, 각 반응 변수에 이차 모형을 적합합니다."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"The residual standard deviations are close to the simulator's noise, 0.5 and 0.05 percentage "
+"points, so both quadratic models fit as closely as the noise allows. A real study would make the "
+"same comparison with the spread of replicate runs."
+msgstr ""
+"잔차 표준편차는 시뮬레이터의 잡음인 0.5와 0.05퍼센트포인트에 가까우므로, 두 이차 모형은 모두 잡음이 허용하는 만큼 데이터에 가깝게 적합됩니다. 실제 연구에서는 반복실험의"
+" 산포와 같은 비교를 할 것입니다."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"The two goals are graded with desirability ramps from 0 to 1: the yield from 0 at 70% to 1 at 80%,"
+" and the impurity from 1 at 1.6% to 0 at the 2.0% rejection level. The overall desirability is the"
+" geometric mean of the two grades, so settings predicted to reach the rejection level score zero, "
+"whatever their yield. Passing the I-optimal design's region to the optimiser keeps its search "
+"inside the heat limit."
+msgstr ""
+"두 목표는 0에서 1까지의 만족도 경사로 점수를 매깁니다. 수율은 70%에서 0, 80%에서 1이고, 불순물은 1.6%에서 1, 불합격 수준인 2.0%에서 0입니다. 종합 "
+"만족도는 두 점수의 기하평균이므로, 불합격 수준에 이를 것으로 예측되는 설정은 수율이 얼마이든 0점을 받습니다. I-최적 설계의 영역을 최적화 프로그램에 전달하면 탐색이 발열 "
+"한계 안에서만 이루어집니다."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid "The recommended settings lie on the heat limit, and the figure below shows why."
+msgstr "권장 설정은 발열 한계 위에 있으며, 아래 그림이 그 이유를 보여 줍니다."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"Left, a contour plot of the fitted yield over temperature and catalyst loading, rising towards the"
+" grey corner beyond the heat limit, with a star on the limit line. Right, the yield, impurity and "
+"overall desirabilities against reaction time; the overall desirability peaks at 20.4 min."
+msgstr ""
+"왼쪽은 온도와 촉매 투입량에 대한 적합된 수율의 등고선 그림으로, 수율은 발열 한계를 넘는 회색 귀퉁이 쪽으로 갈수록 높아지며, 한계선 위에 별표가 있습니다. 오른쪽은 반응 "
+"시간에 대한 수율 만족도, 불순물 만족도, 종합 만족도이며, 종합 만족도는 20.4 min에서 가장 높습니다."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"Why the study recommends these settings. Left: the fitted yield at the recommended reaction time, "
+"drawn where the heat limit allows. It rises towards the grey corner beyond the limit, so the best "
+"allowed settings, the star, lie on the limit. Right: along the reaction time, at the recommended "
+"temperature and loading, a longer reaction raises the yield desirability and lowers the impurity "
+"desirability. Their geometric mean, the overall desirability, peaks where the two balance."
+msgstr ""
+"이 연구가 이 설정을 권장하는 이유. 왼쪽: 권장 반응 시간에서의 적합된 수율을 발열 한계가 허용하는 곳에만 그린 것입니다. 수율은 한계를 넘는 회색 귀퉁이 쪽으로 갈수록 "
+"높아지므로, 허용되는 가장 좋은 설정인 별표는 한계 위에 있습니다. 오른쪽: 권장 온도와 권장 투입량에서 반응 시간을 길게 하면 수율 만족도는 높아지고 불순물 만족도는 "
+"낮아집니다. 둘의 기하평균인 종합 만족도는 두 만족도가 균형을 이루는 곳에서 가장 높습니다."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"A recommended setting is a prediction, and confirmation runs test it where it will be used. Three "
+"batches are run at the recommended settings, and each observation is compared with the 95% "
+"prediction interval for a single new run: the interval that covers one future batch rather than "
+"the long-run mean (:ref:`How well is the optimum known? <DOE-uncertainty-at-the-optimum>`)."
+msgstr ""
+"권장 설정은 예측이며, 확인 실험은 그 설정이 사용될 곳에서 예측을 시험합니다. 권장 설정에서 세 배치를 수행하고, 각 관측값을 새로운 실험 한 번에 대한 95% 예측구간과 "
+"비교합니다. 이 구간은 장기적인 평균이 아니라 앞으로 수행할 배치 하나를 포함하는 구간입니다(:ref:`최적점을 얼마나 잘 알고 있을까요? <DOE-uncertainty-at-"
+"the-optimum>`)."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"All six observations fall inside their intervals, so the models predict batches at the recommended"
+" settings as well as their fit to the 16 runs implied."
+msgstr "여섯 개의 관측값은 모두 각자의 구간 안에 있습니다. 따라서 모형은 16회의 실험에 대한 적합에서 기대한 만큼 권장 설정의 배치를 잘 예측합니다."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid "How close the study comes to the best settings"
+msgstr "이 연구가 가장 좋은 설정에 얼마나 가까이 갔는가"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"The 36 runs found settings with 99.2% of the best overall desirability the reactor allows inside "
+"the heat limit. The best settings come from giving the simulator's true models, rather than the "
+"fitted ones, to the same optimiser with the same goals and region; both sets of settings are then "
+"scored on the true responses."
+msgstr ""
+"36회의 실험으로 찾은 설정은 발열 한계 안에서 이 반응기가 낼 수 있는 가장 높은 종합 만족도의 99.2%에 이릅니다. 가장 좋은 설정은 적합된 모형 대신 시뮬레이터의 참 "
+"모형을 같은 목표와 같은 영역으로 같은 최적화 프로그램에 넣어 구합니다. 그런 다음 두 설정을 모두 참 반응값으로 평가합니다."
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"Both sets of settings lie on the heat limit, a few degrees apart along it, and the true yields and"
+" impurities they give differ by far less than the batch-to-batch noise. For someone running the "
+"reactor, the two recipes could not be told apart from a handful of batches."
+msgstr ""
+"두 설정은 모두 발열 한계 위에 있고 한계를 따라 몇 도 떨어져 있으며, 두 설정이 주는 참 수율과 참 불순물의 차이는 배치 간 잡음보다 훨씬 작습니다. 반응기를 운전하는 "
+"사람이 소수의 배치만으로 두 레시피를 구별할 수는 없을 것입니다."

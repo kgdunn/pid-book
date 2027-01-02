@@ -1,0 +1,51 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: contents.rst
+msgid "Table of Contents"
+msgstr "Índice"
+
+#: contents.rst
+msgid "Process Improvement Using Data"
+msgstr "Process Improvement Using Data"
+
+#: contents.rst
+msgid ""
+"This book is free to read here, or to download as a `PDF <https://learnche.org/pid/PID.pdf>`_. It "
+"covers the methods engineers and scientists use with process data: visualization, univariate "
+"statistics, process monitoring, least squares models, designed experiments, and latent variable "
+"models such as PCA and PLS."
+msgstr ""
+"Este libro se puede leer aquí gratis, o descargar como `PDF <https://learnche.org/pid/PID.pdf>`__."
+" Abarca los métodos que ingenieros y científicos usan con datos de procesos: visualización, "
+"estadística univariante, monitoreo de procesos, modelos de mínimos cuadrados, experimentos "
+"diseñados y modelos de variables latentes, como PCA y PLS."
+
+#: contents.rst
+msgid ""
+"The Python examples in chapters 1 to 6 each have a **Run in browser** button, as under the "
+"raincloud plot in :doc:`box plots <data-visualization/box-plots>`. A click starts Python in your "
+"browser tab, runs the example on its data set and draws the result under the code, with nothing to"
+" install. The examples use `process-improve <https://github.com/kgdunn/process-improve>`_, the "
+"book's open-source Python package."
+msgstr ""
+"Cada uno de los ejemplos de Python de los capítulos 1 a 6 tiene un botón **Run in browser** "
+"(ejecutar en el navegador), como el que está debajo del gráfico de nube de lluvia (*raincloud "
+"plot*) en la sección sobre :doc:`diagramas de caja <data-visualization/box-plots>`. Un clic inicia"
+" Python en la pestaña de su navegador, ejecuta el ejemplo con su conjunto de datos y dibuja el "
+"resultado debajo del código, sin necesidad de instalar nada. Los ejemplos usan `process-improve "
+"<https://github.com/kgdunn/process-improve>`__, el paquete de Python de código abierto del libro."
+
+#: contents.rst
+msgid ""
+"One figure from each of chapters 1 to 6, each drawn by one of the book's examples, above its Run "
+"in browser button."
+msgstr ""
+"Una figura de cada uno de los capítulos 1 a 6, cada una dibujada por uno de los ejemplos del "
+"libro, encima de su botón Run in browser."

@@ -1,0 +1,197 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst
+msgid "Analysis by least squares modelling"
+msgstr "用最小二乘建模进行分析"
+
+#: design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst
+msgid ""
+"Let's review the :ref:`original system (the one with little interaction) <DOE-two-level-"
+"factorials>` and analyze the experimental data using a least squares model. We represent the "
+"original data here, with the baseline conditions:"
+msgstr "让我们回顾\\ :ref:`原来的系统（交互作用很小的那个） <DOE-two-level-factorials>`\\ ，并用最小二乘模型分析实验数据。这里再次列出原始数据以及基准条件："
+
+#: design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst
+msgid "Experiment"
+msgstr "实验"
+
+#: design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst
+msgid "Baseline"
+msgstr "基准"
+
+#: design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst
+msgid ""
+":factorial:`conversion`, the designed-experiments app, opens these four runs with their results, "
+"and fits this least squares model to them."
+msgstr "实验设计应用 :factorial:`conversion` 会打开这四次实验及其结果，并对它们拟合这个最小二乘模型。"
+
+#: design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst
+msgid ""
+"It is standard practice to represent the data from designed experiments in a centered and scaled "
+"form: :math:`\\dfrac{\\text{variable} - \\text{center point}}{\\text{range}/2}`. This gives the "
+"following values:"
+msgstr ""
+"通常的做法是，把设计实验的数据表示为中心化并标度化的形式：\\ :math:`\\dfrac{\\text{variable} - \\text{center "
+"point}}{\\text{range}/2}`\\ （变量减去中心点，再除以范围的一半）。由此得到以下数值："
+
+#: design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst
+msgid ""
+"Similarly, :math:`T_{+} = +1` and :math:`S_{+} = +1`, while the center points (baseline "
+"experiment) would be :math:`T_{0} = 0` and :math:`S_{0} = 0`."
+msgstr ""
+"同样，\\ :math:`T_{+} = +1`\\ ，\\ :math:`S_{+} = +1`\\ ，而中心点（基准实验）为 :math:`T_{0} = 0` 和 :math:`S_{0} "
+"= 0`\\ 。"
+
+#: design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst
+msgid "We will propose a least squares model that describes this system:"
+msgstr "我们提出一个描述该系统的最小二乘模型："
+
+#: design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst
+msgid ""
+"We have four parameters to estimate and four data points. This means when we fit the model to the "
+"data, we will have no residual error, because there are no degrees of freedom left. If we had "
+"replicate experiments, we would have degrees of freedom to estimate the error, but more on that "
+"later. Writing the above equation for each observation,"
+msgstr ""
+"我们要估计四个参数，并有四个数据点。这意味着，用模型拟合数据时不会有残差误差，因为没有剩余的自由度。如果有重复实验，就会有自由度来估计误差，这一点将在后面详述。对每个观测值写出上面的方程，"
+
+#: design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst
+msgid ""
+"Where the last line is a more compact representation. Notice then that the :ref:`matrices from "
+"linear regression <LS_multiple_X_MLR>` are:"
+msgstr "其中最后一行是更紧凑的表示形式。由此可以看到，\\ :ref:`线性回归中的矩阵 <LS_multiple_X_MLR>`\\ 为："
+
+#: design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst
+msgid ""
+"Some things to note are (1) the :index:`orthogonality` of the columns of :math:`\\mathbf{X}` and "
+"(2) the interpretation of these coefficients."
+msgstr "需要注意的有：（1）\\ :math:`\\mathbf{X}` 各列的\\ :index:`正交性 <orthogonality>`\\ ，以及（2）这些系数的解释。"
+
+#: design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst
+msgid ""
+"Note how the :math:`\\mathbf{X}^T\\mathbf{X}` matrix has only zeros on the off-diagonals: it "
+"indicates that the columns of :math:`\\mathbf{X}` are orthogonal to each other and confirms, "
+"algebraically, what we knew intuitively. The change we made in temperature, :math:`T`, was "
+"independent of the changes we made in substrate concentration, :math:`S`. This means that we can "
+"separately calculate *and interpret* the slope coefficients in the model."
+msgstr ""
+"请注意，\\ :math:`\\mathbf{X}^T\\mathbf{X}` 矩阵的非对角元素全为零：这表明 :math:`\\mathbf{X}` "
+"的各列相互正交，并从代数上证实了我们凭直觉已经知道的事情。我们对温度 :math:`T` 所做的改变，与对底物浓度 :math:`S` 所做的改变是相互独立的。这意味着我们可以分别计算\\ "
+"**并解释**\\ 模型中的各个斜率系数。"
+
+#: design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst
+msgid ""
+"What is the interpretation of, for example, :math:`b_T = -5`?  Recall, from the section on "
+":ref:`linear regression interpretation <MLR_coefficient_interpretation>`, that it is the effect of"
+" increasing the temperature by **1 unit**. In this case, the :math:`x_T` variable has been "
+"normalized, but this slope coefficient represents the effect of changing :math:`x_T` from 0 to 1, "
+"which in the original units of the variables is a change from 346 to 354 K, that is, an 8 K "
+"increase in temperature. It equally well represents the effect of changing :math:`x_T` from "
+":math:`-1` to 0: a change from 338 K to 346 K decreases conversion by 5%. Because the model has an"
+" interaction term, this holds at the baseline substrate level, :math:`x_S = 0`; at another "
+"substrate level the slope is :math:`b_T + b_{TS}x_S`."
+msgstr ""
+"例如，\\ :math:`b_T = -5` 应该如何解释？回想\\ :ref:`线性回归的解释 <MLR_coefficient_interpretation>`\\ 一节，它是温度升高 **1"
+" 个单位**\\ 所产生的效应。在本例中，变量 :math:`x_T` 已经过归一化，因此这个斜率系数表示 :math:`x_T` 从 0 变到 1 的效应；按变量的原始单位，就是从 346 K "
+"变到 354 K，即温度升高 8 K。它同样可以表示 :math:`x_T` 从 :math:`-1` 变到 0 的效应：温度从 338 K 变到 346 K，转化率降低 "
+"5%。由于模型含有交互作用项，这一结论在底物的基准水平 :math:`x_S = 0` 下成立；在其他底物水平下，斜率为 :math:`b_T + b_{TS}x_S`\\ 。"
+
+#: design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst
+msgid ""
+"Similarly, the slope coefficient for :math:`b_S = -3` represents the expected decrease in "
+"conversion when :math:`S` is increased from 1.50 g/L to 1.75 g/L."
+msgstr "同样，斜率系数 :math:`b_S = -3` 表示 :math:`S` 从 1.50 g/L 增加到 1.75 g/L 时，转化率的预期降低量。"
+
+#: design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst
+msgid ""
+"Now contrast these numbers with those in the :ref:`graphical analysis done previously <DOE-two-"
+"level-factorials-main-effects>` and repeated below. They are the same, as long as we are careful "
+"to interpret them as the change over **half the range**."
+msgstr ""
+"现在，把这些数值与\\ :ref:`前面的图形分析 <DOE-two-level-factorials-main-effects>`\\ "
+"（下面再次给出）中的数值进行对比。只要注意把它们解释为在\\ **一半范围**\\ 内的变化，两者就是相同的。"
+
+#: design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst
+msgid ""
+"A square with the conversion at each corner, for temperature T at 338 K and 354 K on the "
+"horizontal axis and substrate concentration S at 1.25 and 1.75 g/L on the vertical axis: 69 at low"
+" T and low S, 60 at high T and low S, 64 at low T and high S, and 53 at high T and high S. Two "
+"ovals join the values at each temperature, and a note gives the effect of substrate concentration:"
+" 53 - 60 = -7 and 64 - 69 = -5, an average of -6% per 0.5 g/L, or -3% per 0.25 g/L. Two ovals join"
+" the values at each concentration, and a note gives the effect of temperature: 53 - 64 = -11 and "
+"60 - 69 = -9, an average of -10% per 16 K, or -5% per 8 K."
+msgstr ""
+"一个正方形，每个角上标有转化率；横轴为温度 T，取 338 K 和 354 K，纵轴为底物浓度 S，取 1.25 g/L 和 1.75 g/L：T 低、S 低时为 69，T 高、S 低时为 "
+"60，T 低、S 高时为 64，T 高、S 高时为 53。两个椭圆分别圈出每个温度下的数值，旁边的注释给出底物浓度的效应：53 - 60 = -7 和 64 - 69 = -5，平均为每 0.5 "
+"g/L 变化 -6%，即每 0.25 g/L 变化 -3%。另外两个椭圆分别圈出每个浓度下的数值，旁边的注释给出温度的效应：53 - 64 = -11 和 60 - 69 = -9，平均为每 16"
+" K 变化 -10%，即每 8 K 变化 -5%。"
+
+#: design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst
+msgid ""
+"The 61.5 term in the least squares model is the expected conversion at the baseline conditions. "
+"Notice from the least squares equations how it is just the average of the four experimental "
+"values: no run at the center is among the values the model was fitted to. The baseline itself was "
+"run in the :ref:`one-at-a-time example <DOE-COST-approach>`, and gave approximately 63%. With a "
+"single baseline run, that gap of 1.5 is consistent with the slight curvature of the surface "
+"plotted in the previous section, but does not establish it."
+msgstr ""
+"最小二乘模型中的 61.5 这一项，是基准条件下的预期转化率。从最小二乘公式可以看到，它就是四个实验值的平均值：用来拟合模型的数值中，没有在中心点进行的实验。基准条件本身在\\ "
+":ref:`一次改变一个变量的例子 <DOE-COST-approach>`\\ 中做过实验，转化率约为 63%。由于只有一次基准实验，这 1.5 "
+"的差距与上一节所绘曲面的轻微弯曲相符，但不足以证实它。"
+
+#: design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst
+msgid ""
+"Let's return to the :ref:`system with high interaction <DOE-two-level-factorials-interaction-"
+"effects>` where the four outcome values in standard order were 77, 79, 81 and 89. Looking back, "
+"the baseline operation was :math:`T` = 395 K and :math:`S = \\frac{1.25 + 0.5}{2}` = 0.875 g/L; "
+"you should prove to yourself that the least squares model is"
+msgstr ""
+"让我们回到\\ :ref:`交互作用较强的系统 <DOE-two-level-factorials-interaction-effects>`\\ ，其中四个响应值按标准顺序为 77、79、81 "
+"和 89。回顾前文，基准操作条件为 :math:`T` = 395 K 和 :math:`S = \\frac{1.25 + 0.5}{2}` = 0.875 g/L；请您自行验证，最小二乘模型为"
+
+#: design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst
+msgid ""
+"The interaction term can now be readily interpreted: it adds 1.5 units of conversion when "
+"temperature and substrate concentration are at the same level (both high or both low), and "
+"subtracts 1.5 units when they are at opposite levels. It is half the interaction of 3 calculated "
+"by hand in the previous section, because a coefficient is the change over half the range. If "
+":math:`T` is at the high level and :math:`S` is at the low level, then the least squares model "
+"shows that conversion is expected at :math:`81.5 + 2.5 - 3.5 - 1.5 = 79`. The interaction term has"
+" *decreased* conversion by 1.5 units."
+msgstr ""
+"现在很容易解释交互作用项：当温度和底物浓度处于相同水平（同为高水平或同为低水平）时，它使转化率增加 1.5 个单位；当两者处于相反水平时，它使转化率减少 1.5 "
+"个单位。它是上一节手工计算的交互作用 3 的一半，因为系数是在一半范围内的变化。如果 :math:`T` 处于高水平而 :math:`S` 处于低水平，最小二乘模型给出的预期转化率为 "
+":math:`81.5 + 2.5 - 3.5 - 1.5 = 79`\\ 。交互作用项使转化率\\ **降低**\\ 了 1.5 个单位。"
+
+#: design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst
+msgid "Nonlinear response surface with the fitted least-squares surface below it"
+msgstr "非线性响应曲面，其下方是拟合的最小二乘曲面"
+
+#: design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst
+msgid ""
+"Finally, out of interest, the nonlinear surface that was used to generate the experimental data "
+"for the interacting system is shaded in the illustration. In practice we never know what this "
+"surface looks like, but we estimate it with the least squares surface, which appears as the grid "
+"below the nonlinear surface (the figure's legend calls it a plane). Because of the interaction "
+"term this fitted surface is not a plane: it is twisted. The corners of the box are outer levels at"
+" which we ran the factorial experiments."
+msgstr ""
+"最后，供感兴趣的读者参考：图中的阴影曲面，就是用来生成这个有交互作用的系统的实验数据的非线性曲面。在实践中，我们永远不知道这个曲面是什么样子，但可以用最小二乘曲面来估计它，即图中位于非线性曲面下方的网格（图例中称之为平面，plane）。由于有交互作用项，这个拟合曲面并不是平面，而是扭曲的。方框的各个角是我们进行析因实验时所用的外侧水平。"
+
+#: design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst
+msgid ""
+"The fitted surface passes exactly through the four corner values, because we have used the four "
+"values to estimate four model parameters. There are no degrees of freedom left, and the model's "
+"residuals are therefore zero. Obviously, the linear model will be less accurate away from the "
+"corner points when the true system is nonlinear, but it is a useful model over the region in which"
+" we will use it later in the :ref:`section on response surface methods <DOE-RSM>`."
+msgstr ""
+"拟合曲面恰好通过四个角上的数值，因为我们用这四个数值估计了四个模型参数。没有剩余的自由度，因此模型的残差为零。显然，当真实系统是非线性的时，线性模型在远离顶点的地方会不太准确，但在我们以后使用它的区域内，它是一个有用的模型，见\\"
+" :ref:`响应曲面方法一节 <DOE-RSM>`\\ 。"

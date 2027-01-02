@@ -1,0 +1,128 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: latent-variable-modelling/projection-to-latent-structures/interpreting-pls-scores-and-loadings.rst
+msgid "Interpreting the scores in PLS"
+msgstr "解释 PLS 中的得分"
+
+#: latent-variable-modelling/projection-to-latent-structures/interpreting-pls-scores-and-loadings.rst
+msgid ""
+"Like in PCA, our scores in PLS are a summary of the data from *both* blocks. The reason for saying"
+" that, even though there are two sets of scores, |T| and |U|, for each of |X| and |Y| "
+"respectively, is that they have maximal covariance. We can interpret one set of them. In this "
+"regard, the |T| scores are more readily interpretable, since they are always available. The |U| "
+"scores are not available until |Y| is known. We have the |U| scores during model-building, but "
+"when we use the model on new data (e.g. when making predictions using PLS), then we only have the "
+"|T| scores."
+msgstr ""
+"与 PCA 一样，PLS 中的得分也是对数据的概括，而且概括的是\\ **两个**\\ 数据块。虽然有 |T| 和 |U| 两组得分，分别对应 |X| 和 |Y|\\ "
+"，但仍然可以这样说，因为它们的协方差最大。我们只需解释其中一组。在这方面，\\ |T| 得分更便于解释，因为它们总是可以得到的，而 |U| 得分要等到 |Y| 已知之后才能得到。建立模型时我们有 "
+"|U| 得分，但把模型用于新数据时（例如用 PLS 进行预测），就只有 |T| 得分。"
+
+#: latent-variable-modelling/projection-to-latent-structures/interpreting-pls-scores-and-loadings.rst
+msgid ""
+"The scores for PLS are interpreted in exactly the :ref:`same way as for PCA "
+"<LVM_interpreting_scores>`. Particularly, we look for clusters, outliers and interesting patterns "
+"in the line plots of the scores."
+msgstr ""
+"解释 PLS 得分的方式与\\ :ref:`解释 PCA 得分的方式 <LVM_interpreting_scores>`\\ "
+"完全相同。具体来说，我们寻找聚类、异常值，以及得分折线图中值得注意的模式。"
+
+#: latent-variable-modelling/projection-to-latent-structures/interpreting-pls-scores-and-loadings.rst
+msgid ""
+"The only difference that must be remembered is that these scores have a different orientation to "
+"the PCA scores. As illustrated below, the PCA scores are found so that they only explain the "
+"variance in |X|; the PLS scores are calculated so that they also explain |Y| and have a strong "
+"relationship between |X| and |Y|. These directions are close together when the main variation in "
+"|X| is also what relates to |Y|, and can differ a great deal when it is not."
+msgstr ""
+"唯一需要记住的区别是，这些得分的取向与 PCA 得分不同。如下图所示，求 PCA 得分时，只要求它们解释 |X| 中的方差；计算 PLS 得分时，还要求它们解释 |Y|\\ ，并且使 |X| 与 "
+"|Y| 之间具有很强的关系。如果 |X| 中的主要变异也正是与 |Y| 有关的变异，这两个方向就很接近；如果不是，两者可能相差很大。"
+
+#: latent-variable-modelling/projection-to-latent-structures/interpreting-pls-scores-and-loadings.rst
+msgid ""
+"A centred swarm of points in the axes x1, x2 and x3, with two lines through the origin: one "
+"labelled PCA component (p1) and one labelled PLS component (w1). The two lines point in similar "
+"directions, with a small angle between them."
+msgstr ""
+"坐标轴 x1、x2 和 x3 中一个经过中心化的点云，以及两条穿过原点的直线：一条标注为“PCA component (p1)”（PCA 成分），另一条标注为“PLS component "
+"(w1)”（PLS 成分）。两条直线的方向相近，夹角很小。"
+
+#: latent-variable-modelling/projection-to-latent-structures/interpreting-pls-scores-and-loadings.rst
+msgid "Interpreting the loadings in PLS"
+msgstr "解释 PLS 中的载荷"
+
+#: latent-variable-modelling/projection-to-latent-structures/interpreting-pls-scores-and-loadings.rst
+msgid ""
+":ref:`Like with the loadings from PCA <LVM_interpreting_loadings>`, :math:`\\mathbf{p}_a`, we "
+"interpret the weights :math:`\\mathbf{w}_a` from PLS in the same way. Highly correlated variables "
+"have similar weights and appear close together in the weight plots of all dimensions."
+msgstr ""
+"解释 PLS 的权重 :math:`\\mathbf{w}_a`\\ ，与\\ :ref:`解释 PCA 的载荷 <LVM_interpreting_loadings>` "
+":math:`\\mathbf{p}_a` 的方式相同。高度相关的变量具有相近的权重，在所有维度的权重图中都彼此靠近。"
+
+#: latent-variable-modelling/projection-to-latent-structures/interpreting-pls-scores-and-loadings.rst
+msgid ""
+"We call the :math:`\\mathbf{w}_a` vectors weights, not loadings, because :math:`\\mathbf{w}_a` "
+"weights the columns of :math:`\\mathbf{X}_a` to form the score :math:`\\mathbf{t}_a`. The PLS "
+"loadings for |X| are the :math:`\\mathbf{p}_a` vectors, calculated afterwards :ref:`to deflate "
+"<LVM_PLS_calculation>` |X|: they are what the score reproduces of |X|. The loadings for |Y| are "
+"the :math:`\\mathbf{c}_a` vectors; some literature, and the section on :ref:`model inversion <LVM-"
+"PLS-model-inversion>`, write them as :math:`\\mathbf{q}_a`."
+msgstr ""
+"我们把 :math:`\\mathbf{w}_a` 向量称为权重而不是载荷，因为 :math:`\\mathbf{w}_a` 对 :math:`\\mathbf{X}_a` "
+"的各列进行加权，从而形成得分 :math:`\\mathbf{t}_a`\\ 。\\ |X| 的 PLS 载荷是 :math:`\\mathbf{p}_a` 向量，它们在之后计算，用于对 |X| "
+":ref:`进行压缩 <LVM_PLS_calculation>`\\ ：它们表示得分所重现的那部分 |X|\\ 。\\ |Y| 的载荷是 :math:`\\mathbf{c}_a` "
+"向量；有些文献以及\\ :ref:`模型反演 <LVM-PLS-model-inversion>`\\ 一节把它们写作 :math:`\\mathbf{q}_a`\\ 。"
+
+#: latent-variable-modelling/projection-to-latent-structures/interpreting-pls-scores-and-loadings.rst
+msgid ""
+"There are two important differences though when plotting the weights. The first is that we "
+"superimpose the weights for the |X| space and the loadings for the |Y| space in one plot. This is "
+"very powerful, because we not only see the relationship between the |X| variables (from the "
+":math:`\\mathbf{w}` vectors), we also see the relationship between the |Y| variables (from the "
+":math:`\\mathbf{c}` vectors), and even more usefully, the relationship between all these "
+"variables."
+msgstr ""
+"不过，绘制权重时有两个重要的区别。第一个区别是，我们把 |X| 空间的权重和 |Y| 空间的载荷叠加在同一幅图中。这样做非常有用，因为我们不仅能看到 |X| 各变量之间的关系（来自 "
+":math:`\\mathbf{w}` 向量），也能看到 |Y| 各变量之间的关系（来自 :math:`\\mathbf{c}` 向量），更有用的是，还能看到所有这些变量之间的关系。"
+
+#: latent-variable-modelling/projection-to-latent-structures/interpreting-pls-scores-and-loadings.rst
+msgid ""
+"This agrees again with our (engineering) intuition that the |X| and |Y| variables are from the "
+"same system; they have been, somewhat arbitrarily, put into different blocks. The variables in |Y|"
+" could just have easily been in |X|, but they are usually not available due to time delays, "
+"expense of measuring them frequently, *etc*. So it makes sense to consider the "
+":math:`\\mathbf{w}_a` weights and the :math:`\\mathbf{c}_a` loadings simultaneously."
+msgstr ""
+"这也符合我们（工程上）的直觉：\\ |X| 和 |Y| 中的变量来自同一个系统，只是多少有些人为地被放进了不同的数据块。\\ |Y| 中的变量本来也完全可以放在 |X| "
+"中，但由于时间延迟、频繁测量费用高等原因，它们通常无法得到。因此，同时考虑权重 :math:`\\mathbf{w}_a` 和载荷 :math:`\\mathbf{c}_a` 是合理的。"
+
+#: latent-variable-modelling/projection-to-latent-structures/interpreting-pls-scores-and-loadings.rst
+msgid ""
+"The second important difference is that we don't actually look at the :math:`\\mathbf{w}` vectors "
+"directly, we consider rather what is called the :math:`\\mathbf{r}` vector, though much of the "
+"literature refers to it as the :math:`\\mathbf{w*}` vector (w-star). The reason for the change of "
+"notation from existing literature is that :math:`\\mathbf{w*}` is confusingly similar to the "
+"multiplication operator (e.g. :math:`\\mathbf{w*c}`: is frequently confused by newcomers, whereas "
+":math:`\\mathbf{r:c}` would be cleaner). The :math:`\\mathbf{w*}` notation gets especially messy "
+"when adding other superscript and subscript elements to it. Further, some of the newer literature "
+"on PLS, particularly SIMPLS, uses the :math:`\\mathbf{r}` notation."
+msgstr ""
+"第二个重要区别是，我们实际上并不直接查看 :math:`\\mathbf{w}` 向量，而是考虑所谓的 :math:`\\mathbf{r}` 向量，不过许多文献把它称为 "
+":math:`\\mathbf{w*}` 向量（w-star）。之所以改用与现有文献不同的记号，是因为 :math:`\\mathbf{w*}` 与乘法运算符很相似，容易混淆（例如，初学者经常误解"
+" :math:`\\mathbf{w*c}`\\ ，而 :math:`\\mathbf{r:c}` 会更清楚）。如果再加上其他上标和下标，\\ :math:`\\mathbf{w*}` "
+"这种记号就更加杂乱。此外，一些较新的 PLS 文献，特别是关于 SIMPLS 的文献，也使用 :math:`\\mathbf{r}` 这个记号。"
+
+#: latent-variable-modelling/projection-to-latent-structures/interpreting-pls-scores-and-loadings.rst
+msgid ""
+"The :math:`\\mathbf{r}` vectors show the effect of each of the original variables, in undeflated "
+"form, rather than using the :math:`\\mathbf{w}` vectors, which apply to the deflated matrices. "
+"This is explained next."
+msgstr ":math:`\\mathbf{r}` 向量显示每个原始变量在未经压缩的形式下的影响，而 :math:`\\mathbf{w}` 向量适用于压缩后的矩阵。下面对此进行说明。"

@@ -55,32 +55,20 @@
    "Batch multiblock PLS 6.5 16.9 20.0 10.5 12.4 13.4 36.9 10.2"
   ]
  },
- "product-development-product-improvement/mixed-level-profile-case-study.rst aa71d81ac581": {
-  "starts": "from process_improve.experiments import analyze_experiment",
+ "product-development-product-improvement/mixed-level-profile-case-study.rst 1c366ab47e4f": {
+  "starts": "from patsy import dmatrix",
   "output": [
-   "0 C(compound, Sum) 5 ... 1.954489e-16 11.511622",
-   "1 co_solvent 1 ... 1.355268e-16 8.039508",
-   "2 C(compound, Sum):co_solvent 5 ... 6.707422e-08 2.782024",
-   "3 pH 1 ... 3.832876e-20 13.569130",
-   "4 C(compound, Sum):pH 5 ... 2.135700e-11 5.245895",
-   "5 temperature 1 ... 5.326627e-07 1.384116",
-   "6 C(compound, Sum):temperature 5 ... 6.904359e-08 2.775036",
-   "7 concentration 1 ... 7.706634e-30 51.842617",
-   "8 Residual 35 ... NaN 1.292352",
-   "[9 rows x 7 columns]"
-  ]
- },
- "product-development-product-improvement/mixed-level-profile-case-study.rst 87562f344b0f": {
-  "starts": "# cumulative R2Y per time point, three components",
-  "output": [
-   "R2Y Q2Y",
-   "t2 0.97 0.89",
-   "t3 0.98 0.91",
-   "t4 0.98 0.91",
-   "t5 0.99 0.92",
-   "t6 0.98 0.91",
-   "t7 0.97 0.90",
-   "t8 0.95 0.88"
+   "0 C(compound, Sum) 5 ... 1.179655e-29 11.511622",
+   "1 concentration 1 ... 6.137848e-42 51.842617",
+   "2 C(compound, Sum):concentration 5 ... 2.144123e-15 1.186647",
+   "3 co_solvent 1 ... 5.263052e-30 8.215175",
+   "4 C(compound, Sum):co_solvent 5 ... 1.859374e-20 2.717565",
+   "5 pH 1 ... 2.481201e-33 13.757746",
+   "6 C(compound, Sum):pH 5 ... 1.694033e-24 5.152541",
+   "7 temperature 1 ... 3.848545e-19 1.467074",
+   "8 C(compound, Sum):temperature 5 ... 1.865379e-20 2.716956",
+   "9 Residual 30 ... NaN 0.105705",
+   "[10 rows x 7 columns]"
   ]
  },
  "product-development-product-improvement/mixed-level-profile-case-study.rst 66986f5daa04": {

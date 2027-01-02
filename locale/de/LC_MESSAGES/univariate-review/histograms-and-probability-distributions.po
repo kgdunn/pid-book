@@ -1,0 +1,319 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: univariate-review/histograms-and-probability-distributions.rst
+msgid "Histograms and probability distributions"
+msgstr "Histogramme und Wahrscheinlichkeitsverteilungen"
+
+#: univariate-review/histograms-and-probability-distributions.rst
+msgid ""
+"The :ref:`previous section <univariate-about-variability>` has hopefully convinced you that "
+"variation in a process is inevitable. This section aims to show how we can visualize and quantify "
+"any variability in a recorded vector of data."
+msgstr ""
+"Der :ref:`vorige Abschnitt <univariate-about-variability>` hat Sie hoffentlich davon überzeugt, "
+"dass Schwankungen in einem Prozess unvermeidlich sind. Dieser Abschnitt soll zeigen, wie wir die "
+"Variabilität in einem aufgezeichneten Datenvektor visualisieren und quantifizieren können."
+
+#: univariate-review/histograms-and-probability-distributions.rst
+msgid ""
+"A **frequency distribution** is a summary of the variation in a measured variable. It shows the "
+"*number* of samples that occur in a *category*. For example: number of children born, categorized "
+"against the sex recorded at birth: male or female."
+msgstr ""
+"Eine **Häufigkeitsverteilung** ist eine Zusammenfassung der Variation einer gemessenen Variable. "
+"Sie zeigt die *Anzahl* der Werte, die in eine *Kategorie* fallen. Ein Beispiel ist die Anzahl der "
+"geborenen Kinder, eingeteilt nach dem bei der Geburt eingetragenen Geschlecht: männlich oder "
+"weiblich."
+
+#: univariate-review/histograms-and-probability-distributions.rst
+msgid ""
+"A bar plot of the number of children born in Hamilton in April 2009, 2739 in total: 1420 male and "
+"1319 female."
+msgstr ""
+"Ein Balkendiagramm der Anzahl der Kinder, die im April 2009 in Hamilton geboren wurden, insgesamt "
+"2739: 1420 männlich und 1319 weiblich."
+
+#: univariate-review/histograms-and-probability-distributions.rst
+msgid ""
+"The raw data in the above example was a vector that consisted of 2739 text entries, with 1420 of "
+"them as ``Male`` and 1319 of them as ``Female``. In this case ``Female`` and ``Male`` represent "
+"the two categories."
+msgstr ""
+"Die Rohdaten im obigen Beispiel waren ein Vektor aus 2739 Texteinträgen, davon 1420 mit dem Wert "
+"``Male`` und 1319 mit dem Wert ``Female``. In diesem Fall stehen ``Female`` (weiblich) und "
+"``Male`` (männlich) für die beiden Kategorien."
+
+#: univariate-review/histograms-and-probability-distributions.rst
+msgid ""
+"A bar plot shows the frequency distribution of a :index:`categorical variable <single: categorical"
+" variable>`; for a :index:`continuous variable` the same idea gives a histogram, after dividing "
+"the range into bins. Here is an example showing the mass of cartons of 1 kg of flour. The "
+"continuous variable, mass, is divided into equal-size :index:`bins <single: bin, in a histogram>` "
+"that cover the range of the available data.  Notice how the packaging system has to overfill each "
+"carton so that the vast majority of packages weigh over 1 kg (what is the average package mass?). "
+"If the variability in the packaging system could be reduced - the spread of the data made narrower"
+" - then the histogram can be shifted to the left, thereby reducing overfill."
+msgstr ""
+"Ein Balkendiagramm zeigt die Häufigkeitsverteilung einer :index:`kategorialen Variable <single: "
+"categorical variable>`; bei einer :index:`stetigen Variable <continuous variable>` ergibt derselbe"
+" Gedanke ein Histogramm, nachdem der Wertebereich in Klassen eingeteilt wurde. Das folgende "
+"Beispiel zeigt die Masse von Kartons mit 1 kg Mehl. Die stetige Variable, die Masse, wird in "
+"gleich breite :index:`Klassen <single: bin, in a histogram>` (englisch *bins*) eingeteilt, die den"
+" Bereich der vorhandenen Daten abdecken. Beachten Sie, dass die Verpackungsanlage jeden Karton "
+"überfüllen muss, damit die allermeisten Packungen mehr als 1 kg wiegen (wie groß ist die mittlere "
+"Masse einer Packung?). Könnte man die Variabilität der Verpackungsanlage verringern, die Streuung "
+"der Daten also schmaler machen, dann ließe sich das Histogramm nach links verschieben, und die "
+"Überfüllung würde geringer."
+
+#: univariate-review/histograms-and-probability-distributions.rst
+msgid ""
+"A histogram of the mass, in grams, of each of 500 packages. The masses run from 950 g to 1250 g, "
+"and the tallest bar, more than 90 packages, is near 1120 g. A dashed vertical line marks the "
+"nominal fill of 1 kg: almost all the packages lie above it."
+msgstr ""
+"Ein Histogramm der Masse, in Gramm, von 500 Packungen. Die Massen reichen von 950 g bis 1250 g, "
+"und der höchste Balken mit mehr als 90 Packungen liegt bei etwa 1120 g. Eine gestrichelte "
+"senkrechte Linie markiert die Nennfüllmenge von 1 kg: Fast alle Packungen liegen darüber."
+
+#: univariate-review/histograms-and-probability-distributions.rst
+msgid "Try creating a fictitious histogram for each of the following situations:"
+msgstr "Skizzieren Sie ein fiktives Histogramm für jede der folgenden Situationen:"
+
+#: univariate-review/histograms-and-probability-distributions.rst
+msgid "The grades for a class for a really easy test."
+msgstr "Die Noten einer Klasse in einer sehr leichten Prüfung."
+
+#: univariate-review/histograms-and-probability-distributions.rst
+msgid "The numbers thrown from a 6-sided die."
+msgstr "Die Augenzahlen beim Werfen eines 6-seitigen Würfels."
+
+#: univariate-review/histograms-and-probability-distributions.rst
+msgid "The annual income for people in your country."
+msgstr "Das Jahreseinkommen der Menschen in Ihrem Land."
+
+#: univariate-review/histograms-and-probability-distributions.rst
+msgid "Analytical measurements taken in a laboratory, by the same person or computerized process."
+msgstr ""
+"Analytische Messwerte aus einem Labor, aufgenommen von derselben Person oder demselben "
+"computergesteuerten Verfahren."
+
+#: univariate-review/histograms-and-probability-distributions.rst
+msgid ""
+"In preparing the above histograms, what have you implicitly inferred about time-scales? These "
+"histograms show the long-term distribution (probabilities) of the system being considered. This is"
+" why *concepts of chance and random phenomena* can be used to describe systems and processes. "
+"Probabilities can be used to describe our long-term expectations. Let us contrast some long-term "
+"and short-term expectations next:"
+msgstr ""
+"Welche Annahmen über Zeiträume haben Sie beim Zeichnen dieser Histogramme stillschweigend "
+"getroffen? Diese Histogramme zeigen die langfristige Verteilung (die Wahrscheinlichkeiten) des "
+"betrachteten Systems. Deshalb lassen sich Systeme und Prozesse mit den *Begriffen Zufall und "
+"Zufallserscheinung* beschreiben. Mit Wahrscheinlichkeiten können wir ausdrücken, was wir "
+"langfristig erwarten. Stellen wir nun einige langfristige und kurzfristige Erwartungen einander "
+"gegenüber:"
+
+#: univariate-review/histograms-and-probability-distributions.rst
+msgid ""
+"The long-term sex ratio at birth 1.06:1 (boy:girl) is expected in Canada; but a newly pregnant "
+"mother would not know the sex."
+msgstr ""
+"Langfristig wird in Kanada ein Geschlechterverhältnis bei der Geburt von 1,06:1 (Jungen:Mädchen) "
+"erwartet; eine werdende Mutter am Anfang der Schwangerschaft kennt das Geschlecht ihres Kindes "
+"aber nicht."
+
+#: univariate-review/histograms-and-probability-distributions.rst
+msgid ""
+"The long-term data from a process shows an 85% output yield from our batch reactor; but tomorrow "
+"it could be 59% and the day after that 86%."
+msgstr ""
+"Die langfristigen Daten eines Prozesses zeigen für unseren Batch-Reaktor eine Ausbeute von 85 %; "
+"morgen könnten es aber 59 % sein und am Tag darauf 86 %."
+
+#: univariate-review/histograms-and-probability-distributions.rst
+msgid ""
+"We know that a fair die has a 16.67% chance of showing a 4 when thrown, but we cannot predict the "
+"value of the next throw."
+msgstr ""
+"Wir wissen, dass ein fairer Würfel mit einer Wahrscheinlichkeit von 16,67 % eine 4 zeigt, aber den"
+" Wert des nächsten Wurfs können wir nicht vorhersagen."
+
+#: univariate-review/histograms-and-probability-distributions.rst
+msgid ""
+"Even if we have complete mechanistic knowledge of our process, the concepts from probability and "
+"statistics are useful to summarize and communicate information about past behaviour, and the "
+"expected future behaviour."
+msgstr ""
+"Selbst wenn wir den Mechanismus unseres Prozesses vollständig kennen, sind die Begriffe der "
+"Wahrscheinlichkeitsrechnung und Statistik nützlich, um Informationen über das bisherige und das "
+"künftig erwartete Verhalten zusammenzufassen und mitzuteilen."
+
+#: univariate-review/histograms-and-probability-distributions.rst
+msgid ""
+"Steps to creating a frequency distribution, illustrated with 4 examples, labelled A, B, C, and D."
+msgstr ""
+"Schritte zum Erstellen einer Häufigkeitsverteilung, veranschaulicht an 4 Beispielen mit den "
+"Bezeichnungen A, B, C und D."
+
+#: univariate-review/histograms-and-probability-distributions.rst
+msgid "Decide what you are measuring:"
+msgstr "Legen Sie fest, was Sie messen:"
+
+#: univariate-review/histograms-and-probability-distributions.rst
+msgid "acceptable or unacceptable metal appearance: yes/no"
+msgstr "akzeptables oder nicht akzeptables Aussehen des Metalls: ja/nein"
+
+#: univariate-review/histograms-and-probability-distributions.rst
+msgid "number of defects on a metal sheet: none, low, medium, high"
+msgstr "Anzahl der Fehler auf einem Blech: keine, niedrig, mittel, hoch"
+
+#: univariate-review/histograms-and-probability-distributions.rst
+msgid ""
+"yield from the batch reactor: somewhat continuous - quantized due to rounding to the closest "
+"integer"
+msgstr ""
+"Ausbeute des Batch-Reaktors: annähernd stetig, durch das Runden auf die nächste ganze Zahl "
+"quantisiert"
+
+#: univariate-review/histograms-and-probability-distributions.rst
+msgid "daily ambient temperature, in kelvin: continuous values"
+msgstr "tägliche Umgebungstemperatur, in Kelvin: stetige Werte"
+
+#: univariate-review/histograms-and-probability-distributions.rst
+msgid "Decide on a resolution for the measurement axis:"
+msgstr "Legen Sie eine Auflösung für die Messachse fest:"
+
+#: univariate-review/histograms-and-probability-distributions.rst
+msgid "acceptable/unacceptable (1/0) code for the metal's appearance"
+msgstr "Code für das Aussehen des Metalls: akzeptabel/nicht akzeptabel (1/0)"
+
+#: univariate-review/histograms-and-probability-distributions.rst
+msgid "use a scale from 1 to 4 that grades the number of defects: none, low, medium, high"
+msgstr "eine Skala von 1 bis 4, die die Anzahl der Fehler einstuft: keine, niedrig, mittel, hoch"
+
+#: univariate-review/histograms-and-probability-distributions.rst
+msgid "batch yield is measured in 1% increments, reported either as 78, 79, 80, 81%, *etc*."
+msgstr ""
+"die Chargenausbeute wird in Schritten von 1 % gemessen und als 78, 79, 80, 81 % *usw.* angegeben"
+
+#: univariate-review/histograms-and-probability-distributions.rst
+msgid "temperature is measured to a 0.05 K precision, but we can report the values in bins of 5 K"
+msgstr ""
+"die Temperatur wird auf 0,05 K genau gemessen, wir können die Werte aber in Klassen von 5 K "
+"angeben"
+
+#: univariate-review/histograms-and-probability-distributions.rst
+msgid ""
+"Report the number of observations in the sample or population that fall within each bin "
+"(resolution step):"
+msgstr ""
+"Geben Sie an, wie viele Beobachtungen der Stichprobe oder der Grundgesamtheit in jede Klasse "
+"(jeden Auflösungsschritt) fallen:"
+
+#: univariate-review/histograms-and-probability-distributions.rst
+msgid "number of metal pieces with appearance level \"acceptable\" and \"unacceptable\" are added up"
+msgstr ""
+"die Anzahl der Metallstücke mit dem Aussehen \"akzeptabel\" und \"nicht akzeptabel\" wird "
+"zusammengezählt"
+
+#: univariate-review/histograms-and-probability-distributions.rst
+msgid "number of pieces with defect level 1, 2, 3, 4 are counted"
+msgstr "die Anzahl der Stücke mit der Fehlerstufe 1, 2, 3, 4 wird gezählt"
+
+#: univariate-review/histograms-and-probability-distributions.rst
+msgid "number of batches with yield inside each bin level are calculated"
+msgstr "die Anzahl der Chargen, deren Ausbeute in der jeweiligen Klasse liegt, wird berechnet"
+
+#: univariate-review/histograms-and-probability-distributions.rst
+msgid "number of temperature values inside each bin level are computed"
+msgstr "die Anzahl der Temperaturwerte in jeder Klasse wird berechnet"
+
+#: univariate-review/histograms-and-probability-distributions.rst
+msgid ""
+"Plot the number of observations in category as a bar plot. If you plot the number of observations "
+"divided by the total number of observations, :math:`N`, then you are plotting the **relative "
+"frequency**."
+msgstr ""
+"Stellen Sie die Anzahl der Beobachtungen in jeder Kategorie als Balkendiagramm dar. Wenn Sie die "
+"Anzahl der Beobachtungen geteilt durch die Gesamtzahl der Beobachtungen, :math:`N`, darstellen, "
+"zeigt das Diagramm die **relative Häufigkeit**."
+
+#: univariate-review/histograms-and-probability-distributions.rst
+msgid ""
+"The four cases are shown below. Notice how the resolution chosen in step 2 sets what the plot can "
+"show: A has two bars and can only report a proportion, B has four ordered grades, C is quantized "
+"to whole percentages so each bar is one distinct yield value, and D is a continuous measurement "
+"that only becomes a distribution once it is collected into bins."
+msgstr ""
+"Die vier Fälle sind unten dargestellt. Beachten Sie, dass die in Schritt 2 gewählte Auflösung "
+"bestimmt, was das Diagramm zeigen kann: A hat zwei Balken und kann nur einen Anteil angeben, B hat"
+" vier geordnete Stufen, C ist auf ganze Prozentwerte quantisiert, sodass jeder Balken ein eigener "
+"Ausbeutewert ist, und D ist eine stetige Messgröße, die erst zu einer Verteilung wird, wenn man "
+"sie in Klassen zusammenfasst."
+
+#: univariate-review/histograms-and-probability-distributions.rst
+msgid ""
+"Four frequency distributions. A, metal appearance, yes or no: two bars, 51 unacceptable and 349 "
+"acceptable pieces out of 400. B, defects on a metal sheet, four grades: 188 sheets with none, 108 "
+"low, 72 medium and 32 high. C, batch yield, rounded to 1%: one bar for each whole percentage, from"
+" about 66% to 98%, for 300 batches, with the tallest bar near 81%. D, daily temperature, binned "
+"every 5 K: a histogram of 365 days from 260 K to 310 K, with the tallest bar between 280 K and 285"
+" K."
+msgstr ""
+"Vier Häufigkeitsverteilungen. A, Aussehen des Metalls, ja oder nein: zwei Balken, 51 nicht "
+"akzeptable und 349 akzeptable Stücke von 400. B, Fehler auf einem Blech, vier Stufen: 188 Bleche "
+"mit der Stufe keine, 108 niedrig, 72 mittel und 32 hoch. C, Chargenausbeute, gerundet auf 1 %: ein"
+" Balken für jeden ganzen Prozentwert, von etwa 66 % bis 98 %, für 300 Chargen, mit dem höchsten "
+"Balken bei etwa 81 %. D, Tagestemperatur, in Klassen von 5 K: ein Histogramm von 365 Tagen von 260"
+" K bis 310 K, mit dem höchsten Balken zwischen 280 K und 285 K."
+
+#: univariate-review/histograms-and-probability-distributions.rst
+msgid "A :index:`relative frequency` (the count divided by :math:`N`) is sometimes preferred:"
+msgstr ""
+"Eine :index:`relative Häufigkeit <relative frequency>` (die Anzahl geteilt durch :math:`N`) wird "
+"manchmal bevorzugt:"
+
+#: univariate-review/histograms-and-probability-distributions.rst
+msgid "we do not need to report the total number of observations, :math:`N`"
+msgstr "die Gesamtzahl der Beobachtungen, :math:`N`, muss nicht angegeben werden"
+
+#: univariate-review/histograms-and-probability-distributions.rst
+msgid "it can be compared to other distributions"
+msgstr "sie lässt sich mit anderen Verteilungen vergleichen"
+
+#: univariate-review/histograms-and-probability-distributions.rst
+msgid ""
+"if :math:`N` is large enough, then the relative frequency histogram starts to resemble the "
+"population's distribution"
+msgstr ""
+"wenn :math:`N` groß genug ist, ähnelt das Histogramm der relativen Häufigkeiten zunehmend der "
+"Verteilung der Grundgesamtheit"
+
+#: univariate-review/histograms-and-probability-distributions.rst
+msgid ""
+"dividing the relative frequency by the bin width gives the :index:`density`: the area under a "
+"density histogram is equal to 1, which is what relates it to probability"
+msgstr ""
+"teilt man die relative Häufigkeit durch die Klassenbreite, erhält man die :index:`Dichte "
+"<density>`: Die Fläche unter einem Dichtehistogramm ist gleich 1, und das stellt den Bezug zur "
+"Wahrscheinlichkeit her"
+
+#: univariate-review/histograms-and-probability-distributions.rst
+msgid ""
+"Two histograms of the same 1000 random values, which lie between about -3.5 and 3.5 and pile up "
+"around 0. The left one, titled Frequency histogram (counts), has the count in each bin on its "
+"vertical axis: the tallest bar is about 190. The right one, titled Density histogram (area = 1), "
+"has the same shape with the density on its vertical axis: the tallest bar is about 0.38."
+msgstr ""
+"Zwei Histogramme derselben 1000 Zufallswerte, die zwischen etwa -3,5 und 3,5 liegen und sich um 0 "
+"häufen. Das linke mit dem Titel Frequency histogram (counts) (Häufigkeitshistogramm, Anzahlen) "
+"zeigt auf der senkrechten Achse die Anzahl in jeder Klasse: Der höchste Balken liegt bei etwa 190."
+" Das rechte mit dem Titel Density histogram (area = 1) (Dichtehistogramm mit der Gesamtfläche "
+"eins) hat dieselbe Form mit der Dichte auf der senkrechten Achse: Der höchste Balken liegt bei "
+"etwa 0,38."

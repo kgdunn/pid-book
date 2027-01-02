@@ -1,0 +1,213 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: design-analysis-experiments/why-learning-about-systems-is-important.rst
+msgid "Why learning about systems is important"
+msgstr "システムについて学ぶことが重要な理由"
+
+#: design-analysis-experiments/why-learning-about-systems-is-important.rst
+msgid ""
+"One of the important reasons why we must experiment is that it brings us increased knowledge and a"
+" better understanding of our system. That could lead to profit, or it could help us manufacture "
+"products more efficiently. Once we learn what really happens in our system, we can fix problems "
+"and optimize the system, because we have an improved understanding of cause and effect."
+msgstr ""
+"実験が必要である重要な理由の一つは、知識が増え、システムをよりよく理解できるようになることです。それは利益につながることもあれば、製品をより効率よく製造するのに役立つこともあります。システムで実際に何が起こっているのかが分かれば、原因と結果についての理解が深まるので、問題を解決し、システムを最適化できます。"
+
+#: design-analysis-experiments/why-learning-about-systems-is-important.rst
+msgid ""
+"As described :ref:`in the book by Box, Hunter and Hunter <DOE_references>`, learning from and "
+"improving a system is an iterative process. It usually follows this cycle:"
+msgstr ""
+":ref:`Box、Hunter、Hunter の著書 <DOE_references>`\\ "
+"で述べられているように、システムについて学び、それを改善することは、反復的な過程です。普通は次のサイクルをたどります。"
+
+#: design-analysis-experiments/why-learning-about-systems-is-important.rst
+msgid "Make a conjecture (hypothesis), which we believe is true."
+msgstr "正しいと考えられる推測（仮説）を立てます。"
+
+#: design-analysis-experiments/why-learning-about-systems-is-important.rst
+msgid "If it is true, we expect certain consequences."
+msgstr "それが正しければ、特定の結果が起こると予想されます。"
+
+#: design-analysis-experiments/why-learning-about-systems-is-important.rst
+msgid "Experiment and collect data. Are the consequences that we expected visible in the data?"
+msgstr "実験を行い、データを集めます。予想した結果がデータに見られるでしょうか。"
+
+#: design-analysis-experiments/why-learning-about-systems-is-important.rst
+msgid ""
+"If so, it may lead to the next hypothesis. If not, we formulate an alternative hypothesis. Or "
+"perhaps it is not so clear cut: we see the consequence, but not to the extent expected. Perhaps "
+"modifications are required in the experimental conditions."
+msgstr ""
+"見られれば、次の仮説につながるかもしれません。見られなければ、別の仮説を立てます。あるいは、それほどはっきりしないこともあります。結果は見られるものの、予想したほどではない場合です。実験条件の修正が必要なのかもしれません。"
+
+#: design-analysis-experiments/why-learning-about-systems-is-important.rst
+msgid ""
+"And so we go about learning. One of the most frequent reasons we experiment is to fix a problem "
+"with our process. This is called :index:`troubleshooting`. We can list several causes for the "
+"problem, change the factors, isolate the problem, and thereby learn more about our system while "
+"fixing the problem."
+msgstr ""
+"このようにして、私たちは学んでいきます。実験を行う理由として特に多いのは、プロセスの問題を解決することです。これを\\ :index:`トラブルシューティング "
+"<troubleshooting>`\\ と呼びます。問題の原因をいくつか挙げ、因子を変えて問題を突き止めることで、問題を解決しながらシステムについてさらに学ぶことができます。"
+
+#: design-analysis-experiments/why-learning-about-systems-is-important.rst
+msgid "An engineering example"
+msgstr "工学の例"
+
+#: design-analysis-experiments/why-learning-about-systems-is-important.rst
+msgid ""
+"Let's look at an example. We expect that compounds A and B should combine in the presence of a "
+"third chemical, C, to form a product D. An initial experiment shows very little of product D is "
+"produced. Our goal is to maximize the amount of D. Several factors are considered: temperature, "
+"reaction duration and pressure. Using a set of structured experiments, we can get an initial idea "
+"of which factors actually impact the amount of D produced. Perhaps these experiments show that "
+"only temperature and reaction duration are important and that pressure has little effect. Then we "
+"go ahead and adjust only those two factors, and we keep pressure low (to save money because we can"
+" now use a less costly, low-pressure reactor). We repeat several more systematic :ref:`response "
+"surface <DOE-RSM>` experiments to maximize our production goal."
+msgstr ""
+"例を見てみましょう。化合物 A と B が、第三の化学物質 C の存在下で結合し、製品 D を生成すると予想しています。最初の実験では、製品 D はごくわずかしか生成しませんでした。目標は D "
+"の量を最大にすることです。いくつかの因子、すなわち温度、反応時間、圧力を検討します。体系的に組んだ一連の実験を行えば、どの因子が D "
+"の生成量に実際に影響するのか、最初の見当をつけることができます。これらの実験から、重要なのは温度と反応時間だけで、圧力の効果は小さいと分かるかもしれません。そこで、この二つの因子だけを調整し、圧力は低く保ちます（より安価な低圧の反応器を使えるようになり、費用を節約できるからです）。さらに系統的な\\"
+" :ref:`応答曲面 <DOE-RSM>`\\ の実験を何回か行い、生産の目標を最大にします。"
+
+#: design-analysis-experiments/why-learning-about-systems-is-important.rst
+msgid ""
+"The iterations continue until we find the most economically profitable operating point. At each "
+"iteration we learn more about our system and how to improve it. The key point is this: you must "
+"disturb your system, and then observe it. This is the principle of causality, or *cause and "
+"effect*."
+msgstr ""
+"最も利益の大きい操作条件が見つかるまで、この繰り返しは続きます。繰り返すたびに、システムとその改善方法についてさらに学びます。大切なのは、システムを乱し、それから観察しなければならないということです。これが因果性の原理、すなわち\\"
+" **原因と結果**\\ の原理です。"
+
+#: design-analysis-experiments/why-learning-about-systems-is-important.rst
+msgid ""
+"It is only by *intentional manipulation* of our systems that we learn from them. Collecting "
+":index:`happenstance data`, (everyday) operating data, does not always help, because it is "
+"confounded by other events that occur at the same time. Everyday, happenstance data is limited by "
+"feedback control systems."
+msgstr ""
+"システムから学ぶことができるのは、システムを\\ **意図的に操作する**\\ ことによってのみです。\\ :index:`偶然得られたデータ <happenstance data>`\\ "
+"、すなわち（日々の）操業データを集めても、必ずしも役に立つとは限りません。同時に起こるほかの出来事と交絡しているからです。日々の操業で偶然得られたデータは、フィードバック制御システムによって制限されています。"
+
+#: design-analysis-experiments/why-learning-about-systems-is-important.rst
+msgid "Feedback control"
+msgstr "フィードバック制御"
+
+#: design-analysis-experiments/why-learning-about-systems-is-important.rst
+msgid ""
+"Feedback control systems keep the region of operation to a small zone. Better yields or improved "
+"operation might exist beyond the bounds created by our automatic control systems. Due to safety "
+"concerns, and efficient manufacturing practices, we introduce automated feedback control systems "
+"to prevent deviating too far from a desired region of operation. As a result, data collected from "
+"such systems has low information quality."
+msgstr ""
+"フィードバック制御システムは、操作の領域を狭い範囲に保ちます。自動制御システムが設けた境界の外側に、より高い収率やよりよい操作条件があるかもしれません。安全への配慮と効率的な製造のために、望ましい操作領域から大きく外れないように自動フィードバック制御システムを導入しています。その結果、このようなシステムから集めたデータは、情報の質が低くなります。"
+
+#: design-analysis-experiments/why-learning-about-systems-is-important.rst
+msgid ""
+"An example would be making eggs for breakfast. If you make eggs the same way each morning (a bit "
+"of butter, medium heat for 5 minutes, flip and cook it for 1 minute, then eat), you will never "
+"experience anything different. The egg you make this morning is going to taste very similar to one"
+" last year, because you never change the recipe. That's happenstance data."
+msgstr ""
+"朝食の卵焼きを例に考えましょう。毎朝同じ方法で卵を焼いていれば（バターを少し入れ、中火で 5 分焼き、裏返して 1 "
+"分焼き、食べる）、違うものを味わうことは決してありません。今朝焼いた卵は、去年焼いた卵ととてもよく似た味になります。レシピを決して変えないからです。これが、偶然得られたデータです。"
+
+#: design-analysis-experiments/why-learning-about-systems-is-important.rst
+msgid "You must intentionally change the system to perturb it, and then observe it."
+msgstr "システムを意図的に変えて乱し、それから観察しなければなりません。"
+
+#: design-analysis-experiments/why-learning-about-systems-is-important.rst
+msgid "Another engineering example"
+msgstr "工学のもう一つの例"
+
+#: design-analysis-experiments/why-learning-about-systems-is-important.rst
+msgid ""
+"Here's a great example from the book by Box, Hunter and Hunter. Consider the negative-slope "
+":ref:`relationship between pressure and yield <DOE-yield-pressure-impurity-correlation>`: as "
+"pressure increases, the yield drops. A line could be drawn through the points from the "
+"happenstance measurements, taken from the process at different times in the past. That line could "
+"be from a :ref:`least squares model <SECTION-least-squares-modelling>`. It is true that the "
+"observed pressure and yield are correlated, and a least squares line describes that association."
+msgstr ""
+"Box、Hunter、Hunter の著書に優れた例があります。傾きが負である\\ :ref:`圧力と収率の関係 <DOE-yield-pressure-impurity-"
+"correlation>`\\ を考えます。圧力が上がると、収率は下がります。過去のさまざまな時点でプロセスから偶然得られた測定値の点に、直線を引くことができます。その直線は\\ "
+":ref:`最小二乗モデル <SECTION-least-squares-modelling>`\\ "
+"から得られるものでもかまいません。観測された圧力と収率に相関があるのは確かであり、最小二乗の直線はその関連を表しています。"
+
+#: design-analysis-experiments/why-learning-about-systems-is-important.rst
+msgid ""
+"The true mechanism in this system is that pressure is increased to remove the frothing that occurs"
+" in the reactor. Higher frothing occurs when there is an impurity in the raw material, so "
+"operators increase reactor pressure when they see frothing (i.e. high impurity). However, it is "
+"the high impurity that actually causes the lower yield, not the pressure itself. These "
+"relationships between yield, pressure and impurity levels are illustrated below, based on an "
+"adaptation from the book by Box, Hunter and Hunter, Chapter 14 (1st edition) or Chapter 10 (2nd "
+"edition)."
+msgstr ""
+"このシステムの真の仕組みは、反応器内に生じる泡を取り除くために圧力を上げている、というものです。原料に不純物が含まれていると泡立ちが多くなるため、操作者は泡立ち（すなわち不純物が多いこと）を見ると反応器の圧力を上げます。しかし、収率の低下を実際に引き起こしているのは不純物の多さであり、圧力そのものではありません。収率、圧力、不純物の量の間のこうした関係を、下の図に示します。この図は、Box、Hunter、Hunter"
+" の著書の第 14 章（第 1 版）または第 10 章（第 2 版）をもとに作成したものです。"
+
+#: design-analysis-experiments/why-learning-about-systems-is-important.rst
+msgid "Projections showing how yield, pressure and impurity are related"
+msgstr "収率、圧力、不純物の関係を示す射影図"
+
+#: design-analysis-experiments/why-learning-about-systems-is-important.rst
+msgid ""
+"Pressure is correlated with the yield, but there is no cause-and-effect relationship between them."
+" The happenstance relationship only appears in the data because of the operating policy, causing "
+"them to be correlated, but it is not cause and effect. That is why happenstance data cannot be "
+"relied on to imply cause and effect. An experiment in which the pressure is changed from low to "
+"high, performed on the same batch of raw materials (i.e. at constant impurity level), will quickly"
+" reveal that there is no causal relationship between pressure and yield."
+msgstr ""
+"圧力は収率と相関がありますが、両者の間に因果関係はありません。この偶然の関係がデータに現れるのは、操業の方針によって両者に相関が生じているからにすぎず、原因と結果の関係ではありません。そのため、偶然得られたデータを因果関係の根拠にすることはできません。同じバッチの原料を使って（すなわち不純物の量を一定にして）、圧力を低い値から高い値へ変える実験を行えば、圧力と収率の間に因果関係がないことはすぐに分かります。"
+
+#: design-analysis-experiments/why-learning-about-systems-is-important.rst
+msgid ""
+"Another problem with using happenstance data is that they are not taken in random order. Time-"
+"based effects, such as changes in the seasonal or daily temperatures, will affect a process. We "
+"are all well aware of slow changes: fridges and stoves degrade over time, cars need periodic "
+"maintenance. Even our human bodies follow this rule. If we do not randomize the order of "
+"experiments, we risk inferring a causal relationship when none actually exists."
+msgstr ""
+"偶然得られたデータを使うことのもう一つの問題は、ランダムな順序で得られたものではないことです。季節や一日の中での気温の変化のように、時間に関係する影響はプロセスに作用します。ゆっくりした変化は、誰もがよく知っています。冷蔵庫やコンロは時間とともに劣化し、車には定期的な整備が必要です。私たちの体でさえ、この法則に従います。実験の順序をランダム化しないと、実際には存在しない因果関係を推論してしまうおそれがあります。"
+
+#: design-analysis-experiments/why-learning-about-systems-is-important.rst
+msgid ""
+"A designed, randomized experiment is the most direct and reliable way to establish that such a "
+"correlation is causal. You often hear people repeat the phrase that \"correlation does not imply "
+"causality\". That is true, but it is worth adding the other half: some observable association is "
+"usually present when there is a causal link, but the association on its own is not sufficient "
+"evidence of it. (The association need not be a linear correlation; a genuine causal effect can "
+"show near-zero linear correlation when the relationship is curved or when competing mechanisms "
+"offset each other.)"
+msgstr ""
+"このような相関が因果関係によるものだと立証する、最も直接的で信頼できる方法は、計画され、ランダム化された実験です。「相関は因果を意味しない」という言葉をよく耳にします。それは正しいのですが、残りの半分も付け加えておく価値があります。因果のつながりがあるときは、普通は何らかの関連が観測されますが、関連だけでは因果の証拠として十分ではありません。（その関連が線形の相関であるとは限りません。関係が曲線的な場合や、競合する仕組みが互いに打ち消し合う場合には、真の因果効果があっても線形の相関がゼロに近くなることがあります。）"
+
+#: design-analysis-experiments/why-learning-about-systems-is-important.rst
+msgid ""
+"In summary, do not rely on anecdotal \"evidence\" from colleagues. Always question the system, and"
+" always try to perturb the system intentionally. In practice you won't always be allowed to move "
+"the system too drastically, so later in this chapter we discuss :ref:`response surface methods "
+"<DOE-RSM>` and :ref:`evolutionary operation <DOE-EVOP>`, which can be implemented on-line in "
+"production processes."
+msgstr ""
+"まとめると、同僚から聞いた逸話的な「証拠」に頼らないでください。常にシステムに疑問を投げかけ、常に意図的にシステムを乱すことを試みてください。実際には、システムを大きく動かすことがいつも許されるとは限りません。そこで、この章の後半では、生産プロセスの中でオンラインで実施できる\\"
+" :ref:`応答曲面法 <DOE-RSM>`\\ と\\ :ref:`進化的操業 <DOE-EVOP>`\\ を取り上げます。"
+
+#: design-analysis-experiments/why-learning-about-systems-is-important.rst
+msgid ""
+"Designed experiments are an efficient way to extract information about a system: much information "
+"from few changes. That is why an experiment is usually worth its cost."
+msgstr "計画された実験は、システムから情報を引き出すための効率のよい方法です。わずかな変更から多くの情報が得られます。そのため、実験には普通、費用に見合う価値があります。"

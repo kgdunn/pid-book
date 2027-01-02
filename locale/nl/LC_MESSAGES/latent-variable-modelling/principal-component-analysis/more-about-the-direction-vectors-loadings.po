@@ -1,0 +1,129 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: nl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: latent-variable-modelling/principal-component-analysis/more-about-the-direction-vectors-loadings.rst
+msgid "More about the direction vectors (loadings)"
+msgstr "Meer over de richtingsvectoren (ladingen)"
+
+#: latent-variable-modelling/principal-component-analysis/more-about-the-direction-vectors-loadings.rst
+msgid ""
+"The direction vectors |p1|, :math:`\\mathbf{p}_2` and so on, are each :math:`K \\times 1` unit "
+"vectors. These are vectors in the original coordinate space (the :math:`K`-dimensional real-world)"
+" where the observations are recorded."
+msgstr ""
+"De richtingsvectoren |p1|, :math:`\\mathbf{p}_2` enzovoort zijn elk :math:`K \\times "
+"1`-eenheidsvectoren. Het zijn vectoren in de oorspronkelijke coördinatenruimte (de "
+":math:`K`-dimensionale werkelijke wereld) waarin de waarnemingen worden vastgelegd."
+
+#: latent-variable-modelling/principal-component-analysis/more-about-the-direction-vectors-loadings.rst
+msgid ""
+"But these direction vectors are also our link to the latent-variable coordinate system. These "
+"direction vectors create a (hyper)plane that is embedded inside the :math:`K`-dimensional space of"
+" the :math:`K` original variables. You will see the terminology of *loadings* - this is just "
+"another name for these direction vectors:"
+msgstr ""
+"Maar deze richtingsvectoren zijn ook onze verbinding met het assenstelsel van de latente "
+"variabelen. Ze vormen een (hyper)vlak dat is ingebed in de :math:`K`-dimensionale ruimte van de "
+":math:`K` oorspronkelijke variabelen. U zult de term *ladingen* (Engels *loadings*) tegenkomen; "
+"dat is gewoon een andere naam voor deze richtingsvectoren:"
+
+#: latent-variable-modelling/principal-component-analysis/more-about-the-direction-vectors-loadings.rst
+msgid ""
+"Once this hyperplane is mapped out, then we start to consider how each of the observations lie on "
+"this hyperplane. We start to be more and more interested in this reduced dimensional plane, "
+"because it is an :math:`A`-dimensional plane, where :math:`A` is often much smaller than "
+":math:`K`. Returning back to the case of the thermometers in a room: we had 4 thermometers "
+"(:math:`K=4`), but only one latent variable, :math:`A=1`. Rather than concern ourselves with the "
+"original 4 measurements, we only focus on the single column of score values, since this single "
+"variable is the best summary possible of the 4 original variables."
+msgstr ""
+"Zodra dit hypervlak is bepaald, gaan we kijken hoe elk van de waarnemingen op dit hypervlak ligt. "
+"We krijgen steeds meer belangstelling voor dit vlak met minder dimensies, want het is een "
+":math:`A`-dimensionaal vlak, waarbij :math:`A` vaak veel kleiner is dan :math:`K`. We gaan terug "
+"naar het geval van de thermometers in een kamer: we hadden 4 thermometers (:math:`K=4`), maar "
+"slechts één latente variabele, :math:`A=1`. In plaats van naar de oorspronkelijke 4 metingen te "
+"kijken, richten we ons alleen op de ene kolom met scorewaarden, omdat deze ene variabele de best "
+"mogelijke samenvatting van de 4 oorspronkelijke variabelen is."
+
+#: latent-variable-modelling/principal-component-analysis/more-about-the-direction-vectors-loadings.rst
+msgid ""
+"How do we get the score value(s)? We use the :ref:`equation from the prior section <LVM_eqn_LVM-"
+"score-values>` (repeated here). It is the multiplication of the pre-processed data by the loadings"
+" vectors:"
+msgstr ""
+"Hoe krijgen we de scorewaarde(n)? We gebruiken de :ref:`vergelijking uit de vorige paragraaf "
+"<LVM_eqn_LVM-score-values>` (hier herhaald). Daarin worden de voorbewerkte gegevens met de "
+"ladingsvectoren vermenigvuldigd:"
+
+#: latent-variable-modelling/principal-component-analysis/more-about-the-direction-vectors-loadings.rst
+msgid ""
+"and it shows how the loadings are our link from the :math:`K`-dimensional, real-world, coordinate "
+"system to the :math:`A`-dimensional, latent variable-world, coordinates."
+msgstr ""
+"en ze laat zien dat de ladingen onze verbinding zijn tussen het :math:`K`-dimensionale "
+"assenstelsel van de werkelijke wereld en de :math:`A`-dimensionale coördinaten in de wereld van de"
+" latente variabelen."
+
+#: latent-variable-modelling/principal-component-analysis/more-about-the-direction-vectors-loadings.rst
+msgid ""
+"Let's return to the :ref:`example of the 4 temperatures <LVM_room_temperature_example>`. We "
+"derived there that a plausible summary of the 4 temperatures could be found from:"
+msgstr ""
+"We gaan terug naar het :ref:`voorbeeld van de 4 temperaturen <LVM_room_temperature_example>`. Daar"
+" hebben we afgeleid dat een aannemelijke samenvatting van de 4 temperaturen te vinden is met:"
+
+#: latent-variable-modelling/principal-component-analysis/more-about-the-direction-vectors-loadings.rst
+msgid ""
+"So the loading vector for this example points in the direction :math:`\\mathbf{p}'_1 = [0.25, "
+"0.25, 0.25, 0.25]`. This isn't a unit vector though; but we can make it one:"
+msgstr ""
+"De ladingsvector voor dit voorbeeld wijst dus in de richting :math:`\\mathbf{p}'_1 = [0.25, 0.25, "
+"0.25, 0.25]`. Dit is nog geen eenheidsvector, maar we kunnen er een van maken:"
+
+#: latent-variable-modelling/principal-component-analysis/more-about-the-direction-vectors-loadings.rst
+msgid "Current magnitude of vector = :math:`\\sqrt{0.25^2 + 0.25^2 + 0.25^2 + 0.25^2} = 0.50`"
+msgstr "Huidige lengte van de vector = :math:`\\sqrt{0.25^2 + 0.25^2 + 0.25^2 + 0.25^2} = 0.50`"
+
+#: latent-variable-modelling/principal-component-analysis/more-about-the-direction-vectors-loadings.rst
+msgid ""
+"Divide the vector by current magnitude: :math:`\\mathbf{p}_1 = \\dfrac{1}{0.5} \\cdot [0.25, 0.25,"
+" 0.25, 0.25]`"
+msgstr ""
+"Deel de vector door de huidige lengte: :math:`\\mathbf{p}_1 = \\dfrac{1}{0.5} \\cdot [0.25, 0.25, "
+"0.25, 0.25]`"
+
+#: latent-variable-modelling/principal-component-analysis/more-about-the-direction-vectors-loadings.rst
+msgid "New, unit vector = :math:`\\mathbf{p}_1 = [0.5, 0.5, 0.5, 0.5]`"
+msgstr "Nieuwe eenheidsvector = :math:`\\mathbf{p}_1 = [0.5, 0.5, 0.5, 0.5]`"
+
+#: latent-variable-modelling/principal-component-analysis/more-about-the-direction-vectors-loadings.rst
+msgid "Check new magnitude = :math:`\\sqrt{0.5^2 + 0.5^2 + 0.5^2 + 0.5^2} = 1.0`"
+msgstr "Controleer de nieuwe lengte = :math:`\\sqrt{0.5^2 + 0.5^2 + 0.5^2 + 0.5^2} = 1.0`"
+
+#: latent-variable-modelling/principal-component-analysis/more-about-the-direction-vectors-loadings.rst
+msgid ""
+"What would be the entries in the |p1| loading vector if we had 6 thermometers? (*Ans* = 0.41; in "
+"general, for :math:`K` thermometers, :math:`1/\\sqrt{K}`)."
+msgstr ""
+"Welke waarden zouden er in de ladingsvector |p1| staan als we 6 thermometers hadden? (*Antwoord* ="
+" 0,41; in het algemeen, voor :math:`K` thermometers, :math:`1/\\sqrt{K}`)."
+
+#: latent-variable-modelling/principal-component-analysis/more-about-the-direction-vectors-loadings.rst
+msgid ""
+"This is very useful, because now instead of dealing with :math:`K` thermometers we can reduce the "
+"columns of data down to just a single score, which is proportional to the average temperature. "
+"This isn't a particularly interesting case though; you would have likely done this anyway as an "
+"engineer facing this problem. But the next :ref:`food texture example <LVM_food_texture_example>` "
+"will illustrate a more realistic case."
+msgstr ""
+"Dit is heel nuttig, want in plaats van met :math:`K` thermometers te werken, kunnen we de kolommen"
+" met gegevens nu terugbrengen tot één enkele score, die evenredig is met de gemiddelde "
+"temperatuur. Dit is echter niet zo'n interessant geval; als ingenieur zou u dit bij zo'n probleem "
+"waarschijnlijk toch al hebben gedaan. Het volgende :ref:`voorbeeld over voedseltextuur "
+"<LVM_food_texture_example>` laat een realistischer geval zien."

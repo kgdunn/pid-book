@@ -1,0 +1,667 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: it\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst
+msgid "Experiments with a single variable at two levels"
+msgstr "Esperimenti con una sola variabile a due livelli"
+
+#: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst
+msgid ""
+"This is the simplest type of experiment. It involves an outcome variable, :math:`y`, and one input"
+" variable, :math:`x`. The :math:`x`-variable could be a continuous numeric one, such as "
+"temperature, or discrete, such as yes/no, on/off, A/B. This type of experiment could be used to "
+"answer questions such as the following:"
+msgstr ""
+"Questo è il tipo più semplice di esperimento. Comprende una variabile di risposta, :math:`y`, e "
+"una variabile di ingresso, :math:`x`. La variabile :math:`x` può essere numerica continua, come la"
+" temperatura, oppure discreta, come sì/no, acceso/spento, A/B. Questo tipo di esperimento può "
+"servire a rispondere a domande come le seguenti:"
+
+#: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst
+msgid "Has the reaction yield increased when using catalyst A or B?"
+msgstr "La resa della reazione è aumentata usando il catalizzatore A o B?"
+
+#: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst
+msgid "Does the concrete's strength improve when adding a particular binder or not?"
+msgstr "La resistenza del calcestruzzo migliora o no aggiungendo un particolare legante?"
+
+#: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst
+msgid ""
+"Does the plastic's stretchability improve when extruded at various temperatures (a low or high "
+"temperature)?"
+msgstr ""
+"L'estensibilità della plastica migliora quando viene estrusa a varie temperature (una temperatura "
+"bassa o alta)?"
+
+#: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst
+msgid ""
+"We can perform several runs (experiments) at level A, and some runs at level B. These runs are "
+"randomized (i.e. do not perform all the A runs, and then the B runs). We strive to hold all other "
+"disturbance variables constant so we pick up only the A-to-B effect. Disturbances are any "
+"variables that might affect :math:`y` but, for whatever reason, we don't wish to quantify. If we "
+"cannot control the disturbance, then at least we can use :ref:`pairing <univariate_paired_tests>` "
+"and :ref:`blocking <DOE_blocking_section>`. Pairing is blocking with blocks of size two: the two "
+"runs of a pair are made under the same level of the disturbance, so its effect cancels in their "
+"difference. Blocking generalizes this to larger groups, and it is used even when there is only a "
+"single factor of interest."
+msgstr ""
+"Si possono eseguire diverse prove (esperimenti) al livello A e alcune prove al livello B. Queste "
+"prove sono randomizzate (cioè non si eseguono tutte le prove di A e poi quelle di B). Si cerca di "
+"tenere costanti tutte le altre variabili di disturbo, in modo da cogliere solo l'effetto del "
+"passaggio da A a B. I disturbi sono tutte le variabili che potrebbero influire su :math:`y` ma "
+"che, per qualsiasi motivo, non si desidera quantificare. Se non è possibile controllare il "
+"disturbo, si possono almeno usare l':ref:`appaiamento <univariate_paired_tests>` e la "
+":ref:`suddivisione in blocchi <DOE_blocking_section>`. L'appaiamento è una suddivisione in blocchi"
+" di dimensione due: le due prove di una coppia si eseguono allo stesso livello del disturbo, "
+"quindi il suo effetto si annulla nella loro differenza. La suddivisione in blocchi generalizza "
+"questo principio a gruppi più grandi, e si usa anche quando c'è un solo fattore di interesse."
+
+#: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst
+msgid "Recap of group-to-group differences"
+msgstr "Riepilogo delle differenze tra gruppi"
+
+#: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst
+msgid ""
+"We have already seen in the :ref:`univariate statistics section <univariate-group-to-group-"
+"differences-no-reference-set>` how to analyze this sort of data. We first calculate a pooled "
+"variance, then a :math:`z`-value, and finally a confidence interval based on this :math:`z`. "
+"Please refer back to that section to review the important assumptions we have to make to arrive at"
+" this equation:"
+msgstr ""
+"Nella :ref:`sezione sulla statistica univariata <univariate-group-to-group-differences-no-"
+"reference-set>` si è già visto come analizzare questo tipo di dati. Si calcola prima una varianza "
+"combinata, poi un valore :math:`z` e infine un intervallo di confidenza basato su questo "
+":math:`z`. Si rimanda a quella sezione per rivedere le ipotesi importanti necessarie per arrivare "
+"a questa equazione:"
+
+#: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst
+msgid ""
+"We keep the symbol :math:`z` here to match the univariate section, but because the pooled variance"
+" :math:`s_P^2` is *estimated* from the data (rather than known), this statistic is strictly "
+":math:`t`-distributed, not standard normal. That is why the critical value :math:`c_t` and the "
+"degrees of freedom :math:`n_A + n_B - 2` come from the :math:`t`-distribution."
+msgstr ""
+"Manteniamo qui il simbolo :math:`z` per uniformità con la sezione univariata, ma poiché la "
+"varianza combinata :math:`s_P^2` è *stimata* dai dati (anziché nota), questa statistica segue a "
+"rigore una distribuzione :math:`t`, non una normale standard. Per questo il valore critico "
+":math:`c_t` e i gradi di libertà :math:`n_A + n_B - 2` provengono dalla distribuzione :math:`t`."
+
+#: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst
+msgid ""
+"We consider the effect of changing from condition A to condition B to be a *statistically* "
+"significant effect when this confidence interval does not span zero. However, the width of this "
+"interval and how symmetrically it spans zero can cause us to come to a different, *practical* "
+"conclusion. In other words, we override the narrow statistical conclusion based on the richer "
+"information we can infer from the width of the confidence interval and the variance of the "
+"process."
+msgstr ""
+"L'effetto del passaggio dalla condizione A alla condizione B si considera un effetto "
+"*statisticamente* significativo quando questo intervallo di confidenza non comprende lo zero. "
+"Tuttavia, l'ampiezza di questo intervallo e il grado di simmetria con cui comprende lo zero "
+"possono portare a una diversa conclusione *pratica*. In altre parole, sulla conclusione statistica"
+" in senso stretto prevalgono le informazioni più ricche che si possono dedurre dall'ampiezza "
+"dell'intervallo di confidenza e dalla varianza del processo."
+
+#: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst
+msgid "How many runs at each level?"
+msgstr "Quante prove a ogni livello?"
+
+#: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst
+msgid ""
+"The recap above pooled the two groups into a single variance, :math:`s_P^2`, which already assumes"
+" the spread at level A equals the spread at level B. Before running the experiment, there is a "
+"planning question hiding inside that assumption: if the budget allows a fixed total of :math:`N` "
+"runs, how many should be measured at level A and how many at level B?"
+msgstr ""
+"Il riepilogo precedente ha combinato i due gruppi in un'unica varianza, :math:`s_P^2`, il che "
+"presuppone già che la dispersione al livello A sia uguale alla dispersione al livello B. Prima di "
+"eseguire l'esperimento, c'è una domanda di pianificazione contenuta in quell'ipotesi: se il budget"
+" consente un totale fisso di :math:`N` prove, quante vanno misurate al livello A e quante al "
+"livello B?"
+
+#: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst
+msgid ""
+"Write :math:`n_A` for the number of runs at level A and :math:`n_B = N - n_A` for the number at "
+"level B. Keeping the two variances separate, the estimated difference :math:`\\overline{x}_B - "
+"\\overline{x}_A` has variance"
+msgstr ""
+"Sia :math:`n_A` il numero di prove al livello A e :math:`n_B = N - n_A` il numero al livello B. "
+"Tenendo separate le due varianze, la differenza stimata :math:`\\overline{x}_B - \\overline{x}_A` "
+"ha varianza"
+
+#: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst
+msgid ""
+"where :math:`\\sigma_A^2` and :math:`\\sigma_B^2` are the variances of a single run at each level."
+" A precise experiment makes this variance small, so the way we split the budget is itself a design"
+" choice. The function below computes the variance for every whole-run split of a budget, together "
+"with the *efficiency*: the smallest variance in the table divided by the variance of a given "
+"split, written as a percentage. The efficiency says how precise a split is relative to the best "
+"split of the same budget."
+msgstr ""
+"dove :math:`\\sigma_A^2` e :math:`\\sigma_B^2` sono le varianze di una singola prova a ciascun "
+"livello. Un esperimento preciso rende piccola questa varianza, quindi il modo in cui si divide il "
+"budget è già di per sé una scelta di pianificazione. La funzione seguente calcola la varianza per "
+"ogni suddivisione di un budget in numeri interi di prove, insieme all'*efficienza*: la varianza "
+"più piccola della tabella divisa per la varianza di una data suddivisione, scritta come "
+"percentuale. L'efficienza dice quanto è precisa una suddivisione rispetto alla migliore "
+"suddivisione dello stesso budget."
+
+#: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst
+msgid ""
+"When the two levels have the same variance, :math:`\\sigma_A^2 = \\sigma_B^2 = \\sigma^2`, and a "
+"run at either level costs the same, the variance is smallest when the runs are divided evenly. The"
+" first call above, with :math:`\\sigma^2 = 1` and :math:`N = 12`, gives:"
+msgstr ""
+"Quando i due livelli hanno la stessa varianza, :math:`\\sigma_A^2 = \\sigma_B^2 = \\sigma^2`, e "
+"una prova costa lo stesso a entrambi i livelli, la varianza è minima quando le prove sono divise "
+"in parti uguali. La prima chiamata sopra, con :math:`\\sigma^2 = 1` e :math:`N = 12`, dà:"
+
+#: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst
+msgid "Runs at A"
+msgstr "Prove in A"
+
+#: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst
+msgid "Runs at B"
+msgstr "Prove in B"
+
+#: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst
+msgid "Variance"
+msgstr "Varianza"
+
+#: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst
+msgid "Efficiency"
+msgstr "Efficienza"
+
+#: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst
+msgid "1.091"
+msgstr "1,091"
+
+#: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst
+msgid "30.6%"
+msgstr "30,6%"
+
+#: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst
+msgid "0.600"
+msgstr "0,600"
+
+#: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst
+msgid "55.6%"
+msgstr "55,6%"
+
+#: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst
+msgid "0.444"
+msgstr "0,444"
+
+#: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst
+msgid "75.0%"
+msgstr "75,0%"
+
+#: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst
+msgid "0.375"
+msgstr "0,375"
+
+#: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst
+msgid "88.9%"
+msgstr "88,9%"
+
+#: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst
+msgid "0.343"
+msgstr "0,343"
+
+#: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst
+msgid "97.2%"
+msgstr "97,2%"
+
+#: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst
+msgid "0.333"
+msgstr "0,333"
+
+#: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst
+msgid "100.0%"
+msgstr "100,0%"
+
+#: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst
+msgid ""
+"The balanced 6-and-6 split is best, matching the even division that most people would reach for. "
+"The penalty for a modest imbalance is small: a 5-and-7 split is still 97.2% efficient. The value "
+"of :math:`\\sigma^2` does not change any of this. Doubling it doubles every variance in the table "
+"and leaves the efficiencies, and so the best split, unchanged."
+msgstr ""
+"La suddivisione bilanciata, 6 e 6, è la migliore, e coincide con la divisione in parti uguali che "
+"la maggior parte delle persone sceglierebbe. La penalità per un modesto squilibrio è piccola: una "
+"suddivisione 5 e 7 ha ancora un'efficienza del 97,2%. Il valore di :math:`\\sigma^2` non cambia "
+"nulla di tutto ciò. Raddoppiandolo, raddoppiano tutte le varianze della tabella, mentre le "
+"efficienze, e quindi la suddivisione migliore, restano invariate."
+
+#: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst
+msgid ""
+"If the two levels do not have the same variance, the even split is no longer best. Suppose level B"
+" is nine times as variable as level A, so :math:`\\sigma_A^2 = 1` and :math:`\\sigma_B^2 = 9`. The"
+" second call above, over the same :math:`N = 12` runs, gives:"
+msgstr ""
+"Se i due livelli non hanno la stessa varianza, la suddivisione in parti uguali non è più la "
+"migliore. Supponiamo che la varianza al livello B sia nove volte quella al livello A, cioè "
+":math:`\\sigma_A^2 = 1` e :math:`\\sigma_B^2 = 9`. La seconda chiamata sopra, con le stesse "
+":math:`N = 12` prove, dà:"
+
+#: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst
+msgid "1.818"
+msgstr "1,818"
+
+#: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst
+msgid "73.3%"
+msgstr "73,3%"
+
+#: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst
+msgid "1.400"
+msgstr "1,400"
+
+#: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst
+msgid "95.2%"
+msgstr "95,2%"
+
+#: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst
+msgid "1.333"
+msgstr "1,333"
+
+#: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst
+msgid "1.375"
+msgstr "1,375"
+
+#: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst
+msgid "97.0%"
+msgstr "97,0%"
+
+#: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst
+msgid "1.486"
+msgstr "1,486"
+
+#: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst
+msgid "89.7%"
+msgstr "89,7%"
+
+#: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst
+msgid "1.667"
+msgstr "1,667"
+
+#: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst
+msgid "80.0%"
+msgstr "80,0%"
+
+#: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst
+msgid "1.943"
+msgstr "1,943"
+
+#: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst
+msgid "68.6%"
+msgstr "68,6%"
+
+#: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst
+msgid "2.375"
+msgstr "2,375"
+
+#: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst
+msgid "56.1%"
+msgstr "56,1%"
+
+#: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst
+msgid "3.111"
+msgstr "3,111"
+
+#: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst
+msgid "42.9%"
+msgstr "42,9%"
+
+#: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst
+msgid "4.600"
+msgstr "4,600"
+
+#: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst
+msgid "29.0%"
+msgstr "29,0%"
+
+#: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst
+msgid "9.091"
+msgstr "9,091"
+
+#: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst
+msgid "14.7%"
+msgstr "14,7%"
+
+#: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst
+msgid ""
+"Now the best split is 3 runs at level A and 9 at level B, and the balanced split has fallen to "
+"80.0% efficiency. The extra runs at level B offset its larger variance, keeping the term "
+":math:`\\sigma_B^2 / n_B` from dominating the sum. With equal costs the variance is smallest when "
+"the runs are shared in proportion to the standard deviations, :math:`n_A : n_B = \\sigma_A : "
+"\\sigma_B`, which places 3 and 9 runs here."
+msgstr ""
+"Ora la suddivisione migliore è di 3 prove al livello A e 9 al livello B, e l'efficienza della "
+"suddivisione bilanciata è scesa all'80,0%. Le prove in più al livello B compensano la sua varianza"
+" maggiore ed evitano che il termine :math:`\\sigma_B^2 / n_B` domini la somma. A parità di costi, "
+"la varianza è minima quando le prove sono ripartite in proporzione alle deviazioni standard, "
+":math:`n_A : n_B = \\sigma_A : \\sigma_B`, il che qui assegna 3 e 9 prove."
+
+#: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst
+msgid ""
+"Cost can move the split away from even in the same way. Suppose the two levels have the same "
+"variance, but a run at level A costs twice as much as a run at level B, and the budget is fixed at"
+" a total cost of 24, so that :math:`2 n_A + n_B = 24`. The third call above finds that the "
+"variance is smallest with 7 runs at level A and 10 at level B: an unbalanced design whose total "
+"run count is not even. Combining both effects, the variance is smallest when"
+msgstr ""
+"Il costo può allontanare la suddivisione dalle parti uguali nello stesso modo. Supponiamo che i "
+"due livelli abbiano la stessa varianza, ma che una prova al livello A costi il doppio di una prova"
+" al livello B, e che il budget sia fissato a un costo totale di 24, cioè :math:`2 n_A + n_B = 24`."
+" La terza chiamata sopra trova che la varianza è minima con 7 prove al livello A e 10 al livello "
+"B: un piano non bilanciato il cui numero totale di prove non è pari. Combinando i due effetti, la "
+"varianza è minima quando"
+
+#: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst
+msgid ""
+"where :math:`c_A` and :math:`c_B` are the cost of a single run at each level. The general "
+"principle is to place more runs where the variance is larger and where the runs are cheaper. For "
+"an even number of runs, the even split is best when :math:`\\sigma_A^2 / c_A = \\sigma_B^2 / c_B`,"
+" of which equal variances and equal costs is the common case. This allocation question, and the "
+"case study that motivates it, is treated in the opening chapter of :ref:`Goos and Jones "
+"<DOE_references>`."
+msgstr ""
+"dove :math:`c_A` e :math:`c_B` sono il costo di una singola prova a ciascun livello. Il principio "
+"generale è collocare più prove dove la varianza è maggiore e dove le prove costano meno. Per un "
+"numero pari di prove, la suddivisione in parti uguali è la migliore quando :math:`\\sigma_A^2 / "
+"c_A = \\sigma_B^2 / c_B`, di cui il caso comune è quello di varianze uguali e costi uguali. Questo"
+" problema di ripartizione, e il caso di studio che lo motiva, è trattato nel capitolo iniziale di "
+":ref:`Goos e Jones <DOE_references>`."
+
+#: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst
+msgid ""
+"In practice the two variances are seldom known before the experiment, whereas the two costs "
+"usually are. The balanced split stayed at least 80% efficient across every case above, so it is a "
+"reasonable default when nothing is known about the variances. When a cost difference is known, the"
+" split that accounts for it can be chosen deliberately."
+msgstr ""
+"In pratica le due varianze sono raramente note prima dell'esperimento, mentre i due costi di "
+"solito lo sono. La suddivisione bilanciata ha mantenuto un'efficienza di almeno l'80% in tutti i "
+"casi precedenti, quindi è una scelta predefinita ragionevole quando non si sa nulla delle "
+"varianze. Quando è nota una differenza di costo, si può scegliere deliberatamente la suddivisione "
+"che ne tiene conto."
+
+#: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst
+msgid "Using linear least squares models"
+msgstr "Uso di modelli lineari ai minimi quadrati"
+
+#: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst
+msgid ""
+"There's another interesting way that you can analyze data from an A versus B set of tests and get "
+"the identical result to the methods we showed in the section where :ref:`we made group-to-group "
+"comparisons <univariate-group-to-group-differences-no-reference-set>`. In this method, instead of "
+"using a :math:`t`-test, we use a least squares model of the form:"
+msgstr ""
+"C'è un altro modo interessante di analizzare i dati di una serie di test di A contro B e ottenere "
+"un risultato identico a quello dei metodi mostrati nella sezione in cui :ref:`si sono confrontati "
+"i gruppi tra loro <univariate-group-to-group-differences-no-reference-set>`. In questo metodo, "
+"invece di un test :math:`t`, si usa un modello ai minimi quadrati della forma:"
+
+#: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst
+msgid ""
+"where :math:`y_i` is the response variable and :math:`d_i` is an indicator variable. For example, "
+":math:`d_i = 0` when using condition A and :math:`d_i=1` for condition B. Build this linear model,"
+" and then examine the *confidence interval* for the coefficient :math:`g`. The code below compares"
+" reactors TK104 and TK107 from :ref:`the carbon dioxide exercise in the univariate section "
+"<univariate-CO2-question>` both ways: first with the pooled variance, then with the least squares "
+"model:"
+msgstr ""
+"dove :math:`y_i` è la variabile di risposta e :math:`d_i` è una variabile indicatrice. Per "
+"esempio, :math:`d_i = 0` quando si usa la condizione A e :math:`d_i=1` per la condizione B. "
+"Costruire questo modello lineare e poi esaminare l'*intervallo di confidenza* del coefficiente "
+":math:`g`. Il codice seguente confronta i reattori TK104 e TK107 dell':ref:`esercizio "
+"sull'anidride carbonica nella sezione univariata <univariate-CO2-question>` in entrambi i modi: "
+"prima con la varianza combinata, poi con il modello ai minimi quadrati:"
+
+#: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst
+msgid ""
+"Comparing TK104 and TK107, the first method gives :math:`z = 1.4056` and the 95% confidence "
+"interval is :math:`-21.4 \\leq \\mu_{107} - \\mu_{104}\\leq 119.6`. Similarly, when coding "
+":math:`d_i = 0` for reactor TK104 and :math:`d_i = 1` for reactor TK107, we get the least squares "
+"confidence interval for parameter :math:`g`: :math:`-21.4 \\leq g \\leq 119.6`. This is a little "
+"surprising, because the first method creates a pooled variance and calculates a :math:`z`-value "
+"and then a confidence interval. The least squares method builds a linear model, and then "
+"calculates the confidence interval from the standard error of :math:`g`, which it estimates from "
+"the model's residuals."
+msgstr ""
+"Confrontando TK104 e TK107, il primo metodo dà :math:`z = 1.4056` e l'intervallo di confidenza al "
+"95% è :math:`-21.4 \\leq \\mu_{107} - \\mu_{104}\\leq 119.6`. Analogamente, codificando :math:`d_i"
+" = 0` per il reattore TK104 e :math:`d_i = 1` per il reattore TK107, si ottiene l'intervallo di "
+"confidenza dei minimi quadrati per il parametro :math:`g`: :math:`-21.4 \\leq g \\leq 119.6`. "
+"Questo è un po' sorprendente, perché il primo metodo crea una varianza combinata e calcola un "
+"valore :math:`z` e poi un intervallo di confidenza. Il metodo dei minimi quadrati costruisce un "
+"modello lineare e poi calcola l'intervallo di confidenza dall'errore standard di :math:`g`, che "
+"stima a partire dai residui del modello."
+
+#: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst
+msgid ""
+"Both methods give identical results, but by very different routes. Both also treat the two "
+"reactors' values as independent groups. Each row of this data set is in fact one lot of raw "
+"material split between the reactors, a pairing that the :ref:`section on randomization <DOE-"
+"randomization>` returns to."
+msgstr ""
+"I due metodi danno risultati identici, ma per vie molto diverse. Entrambi, inoltre, trattano i "
+"valori dei due reattori come gruppi indipendenti. Ogni riga di questo insieme di dati è in realtà "
+"un lotto di materia prima diviso tra i reattori, un appaiamento che viene ripreso nella "
+":ref:`sezione sulla randomizzazione <DOE-randomization>`."
+
+#: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst
+msgid "The importance of randomization"
+msgstr "L'importanza della randomizzazione"
+
+#: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst
+msgid ""
+"We :ref:`emphasized in a previous section <univariate-group-to-group-differences-no-reference-"
+"set>` that experiments must be performed in random order, so that unmeasured and uncontrolled "
+"disturbances are not systematically aligned with the change we are testing. The disturbances still"
+" act, but their influence then appears as noise and not as a false effect."
+msgstr ""
+":ref:`In una sezione precedente si è sottolineato <univariate-group-to-group-differences-no-"
+"reference-set>` che gli esperimenti devono essere eseguiti in ordine casuale, in modo che i "
+"disturbi non misurati e non controllati non siano sistematicamente allineati con il cambiamento "
+"che si sta provando. I disturbi agiscono comunque, ma la loro influenza si manifesta allora come "
+"rumore e non come un falso effetto."
+
+#: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst
+msgid ""
+"The concept of randomization was elegantly described in an example by Fisher in Chapter 2 of his "
+"book, :ref:`The Design of Experiments <DOE_references>`. A lady claims that she can taste the "
+"difference in a cup of tea when the milk is added after the tea or when the tea is added after the"
+" milk. By setting up :math:`N` cups of tea that contain either the milk first (M) or the tea first"
+" (T), the lady is asked to taste these :math:`N` cups and make her assessment. Fisher shows that "
+"if the experiments are performed in random order, the actual set of decisions made by the lady are"
+" just one of many possible outcomes. He calculates all possibilities (we show how below), and then"
+" he calculates the probability of the lady's actual set of decisions being due to chance alone. If"
+" the lady has test score values better than by random chance, then there is a reasonable claim the"
+" lady is reliable."
+msgstr ""
+"Il concetto di randomizzazione è stato descritto con eleganza in un esempio di Fisher nel Capitolo"
+" 2 del suo libro, :ref:`The Design of Experiments <DOE_references>`. Una signora afferma di poter "
+"distinguere dal sapore se in una tazza di tè il latte è stato aggiunto dopo il tè o il tè è stato "
+"aggiunto dopo il latte. Si preparano :math:`N` tazze di tè in cui è stato versato prima il latte "
+"(M, dall'inglese *milk*) oppure prima il tè (T), e si chiede alla signora di assaggiare queste "
+":math:`N` tazze e dare la sua valutazione. Fisher mostra che, se gli esperimenti sono eseguiti in "
+"ordine casuale, l'insieme di decisioni effettivamente prese dalla signora è solo uno dei molti "
+"risultati possibili. Egli calcola tutte le possibilità (più avanti mostriamo come) e poi calcola "
+"la probabilità che l'insieme di decisioni della signora sia dovuto soltanto al caso. Se i punteggi"
+" della signora nel test sono migliori di quelli che darebbe il caso, è ragionevole affermare che "
+"la signora è affidabile."
+
+#: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst
+msgid ""
+"Let's take a look at a more engineering-oriented example. We :ref:`previously considered "
+"<univariate-CO2-question>` the brittleness of a material made in either TK104 or TK107. Each lot "
+"of raw material was split between the reactors, so each row of that data set is a matched pair. To"
+" show the mechanics of a reference set for two independent groups, we first ignore the pairing and"
+" treat the values from each reactor as a separate sample; the pairing is taken up after the "
+"figure. Let's call them case A (TK104) and case B (TK107) so the notation is more general. We "
+"collected 20 brittleness values from TK104 and 23 values from TK107. We will only use the first 8 "
+"values from TK104 and the first 9 values from TK107 (you will see why soon):"
+msgstr ""
+"Vediamo un esempio più orientato all'ingegneria. :ref:`In precedenza abbiamo considerato "
+"<univariate-CO2-question>` la fragilità di un materiale prodotto in TK104 o in TK107. Ogni lotto "
+"di materia prima è stato diviso tra i reattori, quindi ogni riga di quell'insieme di dati è una "
+"coppia appaiata. Per mostrare come funziona un insieme di riferimento per due gruppi indipendenti,"
+" dapprima ignoriamo l'appaiamento e trattiamo i valori di ciascun reattore come un campione "
+"separato; l'appaiamento è ripreso dopo la figura. Chiamiamoli caso A (TK104) e caso B (TK107), in "
+"modo che la notazione sia più generale. Abbiamo raccolto 20 valori di fragilità da TK104 e 23 "
+"valori da TK107. Useremo solo i primi 8 valori di TK104 e i primi 9 valori di TK107 (presto si "
+"vedrà perché):"
+
+#: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst
+msgid "**Case A**"
+msgstr "**Caso A**"
+
+#: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst
+msgid "**Case B**"
+msgstr "**Caso B**"
+
+#: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst
+msgid ""
+"Fisher's insight was to create one long vector of these outcomes (length of vector = :math:`n_A + "
+"n_B`) and randomly assign \"A\" to :math:`n_A` of the values and \"B\" to :math:`n_B` of the "
+"values. One can show that there are :math:`\\dfrac{(n_A + n_B)!}{n_A! n_B!}` possible "
+"combinations. For example, if :math:`n_A=8` and :math:`n_B = 9`, then the number of unique ways to"
+" split these 17 experiments into two groups of 8 (A) and 9 (B) is 24,310 ways. For example, one "
+"way is BABB ABBA ABAB BAAB A, and you would therefore assign the experimental values accordingly "
+"(B = 254, A = 440, B = 501, B = 368, A = 697, etc.)."
+msgstr ""
+"L'intuizione di Fisher fu di creare un unico lungo vettore di queste risposte (lunghezza del "
+"vettore = :math:`n_A + n_B`) e di assegnare a caso \"A\" a :math:`n_A` dei valori e \"B\" a "
+":math:`n_B` dei valori. Si può dimostrare che ci sono :math:`\\dfrac{(n_A + n_B)!}{n_A! n_B!}` "
+"combinazioni possibili. Per esempio, se :math:`n_A=8` e :math:`n_B = 9`, il numero di modi unici "
+"per dividere questi 17 esperimenti in due gruppi di 8 (A) e 9 (B) è 24.310. Per esempio, un modo è"
+" BABB ABBA ABAB BAAB A, e si assegnerebbero quindi i valori sperimentali di conseguenza (B = 254, "
+"A = 440, B = 501, B = 368, A = 697, ecc.)."
+
+#: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst
+msgid ""
+"Only one of the 24,310 sequences will correspond to the actual data printed in the above table. "
+"Although all the other realizations are possible, they are fictitious. We do this because the null"
+" hypothesis, the statement a test takes as true until the data give evidence against it, is that "
+"there is no difference between A and B. Values in the table could have come from either system."
+msgstr ""
+"Solo una delle 24.310 sequenze corrisponde ai dati effettivi riportati nella tabella precedente. "
+"Tutte le altre realizzazioni sono possibili, ma sono fittizie. Si procede così perché l'ipotesi "
+"nulla, l'affermazione che un test considera vera finché i dati non forniscono evidenza contraria, "
+"è che non ci sia differenza tra A e B. I valori nella tabella potrebbero provenire da uno "
+"qualsiasi dei due sistemi."
+
+#: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst
+msgid ""
+"So for each of the 24,310 realizations, we calculate the difference of the averages, "
+":math:`\\overline{y}_B - \\overline{y}_A`, and plot a histogram of these differences. This is "
+"shown below, together with a vertical line indicating the actual realization in the table. There "
+"are 4956 splits that had a greater difference than the one actually realized; that is, 79.6% of "
+"the splits had a difference no greater than it."
+msgstr ""
+"Per ognuna delle 24.310 realizzazioni si calcola quindi la differenza delle medie, "
+":math:`\\overline{y}_B - \\overline{y}_A`, e si traccia un istogramma di queste differenze. È "
+"mostrato di seguito, insieme a una linea verticale che indica la realizzazione effettiva nella "
+"tabella. Ci sono 4956 suddivisioni con una differenza maggiore di quella effettivamente "
+"realizzata; cioè, il 79,6% delle suddivisioni aveva una differenza non superiore a essa."
+
+#: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst
+msgid ""
+"Had we used a formal test of differences where we pooled the variances, we would have found a "
+":math:`z`-value of 0.8435, and the probability of a value no greater than that, using the "
+":math:`t`-distribution with :math:`n_A + n_B - 2 = 15` degrees of freedom, would be 79.4%. See how"
+" close they agree?"
+msgstr ""
+"Se si fosse usato un test formale delle differenze con le varianze combinate, si sarebbe trovato "
+"un valore :math:`z` di 0,8435, e la probabilità di un valore non superiore a questo, usando la "
+"distribuzione :math:`t` con :math:`n_A + n_B - 2 = 15` gradi di libertà, sarebbe del 79,4%. Si "
+"noti quanto sono vicini i due risultati."
+
+#: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst
+msgid ""
+"You can build the reference distribution yourself; enumerating all 24,310 splits takes under a "
+"second:"
+msgstr ""
+"La distribuzione di riferimento si può costruire da sé; enumerare tutte le 24.310 suddivisioni "
+"richiede meno di un secondo:"
+
+#: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst
+msgid "Histogram of the average B-minus-A difference over all randomization permutations"
+msgstr "Istogramma della differenza media, B meno A, su tutte le permutazioni della randomizzazione"
+
+#: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst
+msgid ""
+"The figure shows the differences in the averages, :math:`\\overline{y}_B - \\overline{y}_A`, for "
+"the 24,310 realizations. The vertical line represents the difference in the average for the one "
+"particular set of numbers we measured in the experiment. The smooth curve is the "
+":math:`t`-distribution with 15 degrees of freedom, scaled to the 24,310 splits, so that the two "
+"ways of judging the result can be compared directly."
+msgstr ""
+"La figura mostra le differenze delle medie, :math:`\\overline{y}_B - \\overline{y}_A`, per le "
+"24.310 realizzazioni. La linea verticale rappresenta la differenza delle medie per il particolare "
+"insieme di numeri misurato nell'esperimento. La curva continua è la distribuzione :math:`t` con 15"
+" gradi di libertà, scalata alle 24.310 suddivisioni, in modo che i due modi di giudicare il "
+"risultato si possano confrontare direttamente."
+
+#: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst
+msgid ""
+"Recall that independence is required to calculate the :math:`z`-value for the average difference "
+"and compare it against the :math:`t`-distribution. Randomizing the runs is what justifies using "
+"the :math:`t`-distribution as an approximation to this reference distribution. Without "
+"randomization, these :math:`z`-values and confidence intervals may be misleading."
+msgstr ""
+"Si ricordi che l'indipendenza è necessaria per calcolare il valore :math:`z` della differenza "
+"media e confrontarlo con la distribuzione :math:`t`. Randomizzare le prove è ciò che giustifica "
+"l'uso della distribuzione :math:`t` come approssimazione di questa distribuzione di riferimento. "
+"Senza randomizzazione, questi valori :math:`z` e questi intervalli di confidenza possono essere "
+"fuorvianti."
+
+#: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst
+msgid ""
+"The two cases here are not independent groups, though. The first 8 values of each case come from "
+"the same 8 lots of raw material, and case B is the higher of the two in every one of those pairs. "
+"For matched pairs the reference set is built from the 8 differences, B minus A: if there is no "
+"difference between the reactors, each difference is as likely to be negative as positive, which "
+"gives :math:`2^8 = 256` assignments of signs. The observed average difference, 60.4, is the "
+"largest of the 256, a probability of 0.4%, where the unpaired reference set has 20.4% of its "
+"splits beyond the observed one. The variation from lot to lot is large compared with the "
+"difference between the reactors, and the :ref:`paired analysis <univariate_paired_tests>` removes "
+"it."
+msgstr ""
+"I due casi qui considerati, però, non sono gruppi indipendenti. I primi 8 valori di ogni caso "
+"provengono dagli stessi 8 lotti di materia prima, e il caso B è il più alto dei due in ognuna di "
+"queste coppie. Per le coppie appaiate l'insieme di riferimento si costruisce dalle 8 differenze, B"
+" meno A: se non c'è differenza tra i reattori, ogni differenza ha la stessa probabilità di essere "
+"negativa o positiva, il che dà :math:`2^8 = 256` assegnazioni di segni. La differenza media "
+"osservata, 60,4, è la più grande delle 256, una probabilità dello 0,4%, mentre l'insieme di "
+"riferimento non appaiato ha il 20,4% delle sue suddivisioni oltre quella osservata. La variazione "
+"da lotto a lotto è grande rispetto alla differenza tra i reattori, e l':ref:`analisi appaiata "
+"<univariate_paired_tests>` la elimina."
+
+#: design-analysis-experiments/experiments-with-a-single-variable-at-two-levels.rst
+msgid ""
+"The reason we prefer using the :math:`t`-distribution approach over randomization is that "
+"formulating all random combinations and then calculating all the average differences as shown here"
+" quickly becomes impractical. The complete dataset has 20 values from group A and 23 values from "
+"group B, which can be split in 960,566,918,220 ways. Enumerating them in Python takes about 3.5 "
+"seconds per million combinations on a current machine, so the full set would take around 40 days "
+"of computing, against a fraction of a second for the :math:`t`-distribution result. In practice "
+"the splits are sampled and not enumerated: the 100,000 random splits of the 17 values in the code "
+"give 79.4%, against 79.6% from all 24,310."
+msgstr ""
+"Il motivo per cui si preferisce l'approccio con la distribuzione :math:`t` alla randomizzazione è "
+"che formulare tutte le combinazioni casuali e poi calcolare tutte le differenze medie, come "
+"mostrato qui, diventa presto impraticabile. L'insieme di dati completo ha 20 valori del gruppo A e"
+" 23 valori del gruppo B, che si possono dividere in 960.566.918.220 modi. Enumerarli in Python "
+"richiede circa 3,5 secondi per milione di combinazioni su una macchina attuale, quindi l'insieme "
+"completo richiederebbe circa 40 giorni di calcolo, contro una frazione di secondo per il risultato"
+" della distribuzione :math:`t`. In pratica le suddivisioni si campionano e non si enumerano: le "
+"100.000 suddivisioni casuali dei 17 valori nel codice danno il 79,4%, contro il 79,6% di tutte le "
+"24.310."

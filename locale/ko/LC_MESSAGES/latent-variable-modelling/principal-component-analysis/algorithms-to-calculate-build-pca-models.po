@@ -1,0 +1,492 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: latent-variable-modelling/principal-component-analysis/algorithms-to-calculate-build-pca-models.rst
+msgid "Algorithms to calculate (build) PCA models"
+msgstr "PCA 모형을 계산하는(만드는) 알고리즘"
+
+#: latent-variable-modelling/principal-component-analysis/algorithms-to-calculate-build-pca-models.rst
+msgid ""
+"The different algorithms used to build a PCA model provide a different insight into the model's "
+"structure and how to interpret it. These algorithms are a reflection of how PCA has been used in "
+"different disciplines: PCA is called by different names in each area."
+msgstr ""
+"PCA 모형을 만드는 데 사용하는 여러 알고리즘은 각각 모형의 구조와 그 해석 방법을 서로 다른 관점에서 이해하게 해 줍니다. 이 알고리즘들은 PCA가 여러 학문 분야에서 "
+"어떻게 사용되어 왔는지를 반영하며, PCA는 분야마다 다른 이름으로 불립니다."
+
+#: latent-variable-modelling/principal-component-analysis/algorithms-to-calculate-build-pca-models.rst
+msgid "Eigenvalue decomposition"
+msgstr "고윳값 분해"
+
+#: latent-variable-modelling/principal-component-analysis/algorithms-to-calculate-build-pca-models.rst
+msgid ""
+"The purpose of this section is not the theoretical details, but rather the interesting "
+"interpretation of the PCA model that we obtain from an eigenvalue decomposition."
+msgstr "이 절의 목적은 이론적인 세부 사항이 아니라, 고윳값 분해에서 얻을 수 있는 PCA 모형의 흥미로운 해석입니다."
+
+#: latent-variable-modelling/principal-component-analysis/algorithms-to-calculate-build-pca-models.rst
+msgid ""
+"Recall that the latent variable directions (the loading vectors) were oriented so that the "
+"variance of the scores in that direction were maximal. We can cast this as an optimization "
+"problem. For the first component:"
+msgstr ""
+"잠재변수의 방향(로딩 벡터)은 그 방향에서 스코어의 분산이 최대가 되도록 정했다는 점을 떠올리십시오. 이를 최적화 문제로 나타낼 수 있습니다. 첫 번째 성분에 대해서는 다음과 "
+"같습니다."
+
+#: latent-variable-modelling/principal-component-analysis/algorithms-to-calculate-build-pca-models.rst
+msgid ""
+"This is equivalent to :math:`\\max \\,\\, \\phi = \\mathbf{p}'_1 \\mathbf{X}' \\mathbf{X} "
+"\\mathbf{p}_1 - \\lambda_1 \\left(\\mathbf{p}'_1 \\mathbf{p}_1 - 1\\right)`, because we can move "
+"the constraint into the objective function with a Lagrange multiplier, :math:`\\lambda_1`."
+msgstr ""
+"이것은 :math:`\\max \\,\\, \\phi = \\mathbf{p}'_1 \\mathbf{X}' \\mathbf{X} \\mathbf{p}_1 - \\lambda_1"
+" \\left(\\mathbf{p}'_1 \\mathbf{p}_1 - 1\\right)`\\ 과 동등합니다. 라그랑주 승수 :math:`\\lambda_1`\\ 을 사용하여 "
+"제약을 목적함수 안으로 옮길 수 있기 때문입니다."
+
+#: latent-variable-modelling/principal-component-analysis/algorithms-to-calculate-build-pca-models.rst
+msgid ""
+"The maximum value must occur when the partial derivatives with respect to :math:`\\mathbf{p}_1`, "
+"our search variable, are zero:"
+msgstr "최댓값은 찾으려는 변수 :math:`\\mathbf{p}_1`\\ 에 대한 편미분이 0일 때 나타나야 합니다."
+
+#: latent-variable-modelling/principal-component-analysis/algorithms-to-calculate-build-pca-models.rst
+msgid ""
+"which is just the eigenvalue equation, indicating that :math:`\\mathbf{p}_1` is the eigenvector of"
+" :math:`\\mathbf{X}' \\mathbf{X}` and :math:`\\lambda_1` is the eigenvalue. One can show that "
+":math:`\\lambda_1 = \\mathbf{t}'_1 \\mathbf{t}_1`, which is proportional to the variance of the "
+"first component. Every eigenvector of :math:`\\mathbf{X}' \\mathbf{X}` satisfies this equation, "
+"and at each of them :math:`\\phi` equals its eigenvalue, so the maximum is at the eigenvector with"
+" the largest eigenvalue."
+msgstr ""
+"이것은 바로 고윳값 방정식이며, :math:`\\mathbf{p}_1`\\ 이 :math:`\\mathbf{X}' \\mathbf{X}`\\ 의 고유벡터이고 "
+":math:`\\lambda_1`\\ 이 그 고윳값임을 나타냅니다. :math:`\\lambda_1 = \\mathbf{t}'_1 \\mathbf{t}_1`\\ 이며, 이 값이"
+" 첫 번째 성분의 분산에 비례한다는 것을 보일 수 있습니다. :math:`\\mathbf{X}' \\mathbf{X}`\\ 의 모든 고유벡터가 이 방정식을 만족하고, 각 "
+"고유벡터에서 :math:`\\phi`\\ 는 그 고윳값과 같으므로, 최댓값은 고윳값이 가장 큰 고유벡터에서 나타납니다."
+
+#: latent-variable-modelling/principal-component-analysis/algorithms-to-calculate-build-pca-models.rst
+msgid ""
+"In a similar manner we can calculate the second eigenvalue, but this time we add the additional "
+"constraint that :math:`\\mathbf{p}_1 \\perp \\mathbf{p}_2`, which brings a second Lagrange "
+"multiplier. Writing out this objective function and taking partial derivatives leads to showing "
+"that :math:`\\mathbf{X}' \\mathbf{X}\\mathbf{p}_2 = \\lambda_2 \\mathbf{p}_2`."
+msgstr ""
+"두 번째 고윳값도 비슷한 방법으로 계산할 수 있습니다. 다만 이번에는 :math:`\\mathbf{p}_1 \\perp \\mathbf{p}_2`\\ 라는 제약을 추가하며, 이"
+" 때문에 두 번째 라그랑주 승수가 생깁니다. 이 목적함수를 쓰고 편미분을 취하면 :math:`\\mathbf{X}' \\mathbf{X}\\mathbf{p}_2 = "
+"\\lambda_2 \\mathbf{p}_2`\\ 임을 보일 수 있습니다."
+
+#: latent-variable-modelling/principal-component-analysis/algorithms-to-calculate-build-pca-models.rst
+msgid "From this we learn that:"
+msgstr "여기에서 다음을 알 수 있습니다."
+
+#: latent-variable-modelling/principal-component-analysis/algorithms-to-calculate-build-pca-models.rst
+msgid "The loadings are the eigenvectors of :math:`\\mathbf{X}'\\mathbf{X}`."
+msgstr "로딩은 :math:`\\mathbf{X}'\\mathbf{X}`\\ 의 고유벡터입니다."
+
+#: latent-variable-modelling/principal-component-analysis/algorithms-to-calculate-build-pca-models.rst
+msgid ""
+"Sorting the eigenvalues in order from largest to smallest gives the order of the corresponding "
+"eigenvectors, the loadings."
+msgstr "고윳값을 가장 큰 것부터 가장 작은 것까지 차례로 정렬하면, 그에 대응하는 고유벡터인 로딩의 순서가 정해집니다."
+
+#: latent-variable-modelling/principal-component-analysis/algorithms-to-calculate-build-pca-models.rst
+msgid ""
+"We know from the theory of eigenvalues that, because :math:`\\mathbf{X}'\\mathbf{X}` is symmetric,"
+" eigenvectors that belong to distinct eigenvalues are orthogonal, which is a stronger property "
+"than linear independence."
+msgstr ""
+":math:`\\mathbf{X}'\\mathbf{X}`\\ 는 대칭행렬이므로, 고윳값 이론에 따라 서로 다른 고윳값에 속하는 고유벡터들은 직교합니다. 이것은 선형독립보다 더 "
+"강한 성질입니다."
+
+#: latent-variable-modelling/principal-component-analysis/algorithms-to-calculate-build-pca-models.rst
+msgid ""
+"We also know the eigenvalues of :math:`\\mathbf{X}'\\mathbf{X}` must be real values and non-"
+"negative (zero when columns are exactly collinear, or when :math:`K > N-1` for mean-centered "
+"data); this matches with the interpretation that the eigenvalues are proportional to the variance "
+"of each score vector."
+msgstr ""
+"또한 :math:`\\mathbf{X}'\\mathbf{X}`\\ 의 고윳값은 실수이고 음수가 아니어야 합니다(열들 사이에 정확한 공선성이 있거나, 평균 중심화한 데이터에서 "
+":math:`K > N-1`\\ 이면 0이 되는 고윳값이 있습니다). 이는 고윳값이 각 스코어 벡터의 분산에 비례한다는 해석과 일치합니다."
+
+#: latent-variable-modelling/principal-component-analysis/algorithms-to-calculate-build-pca-models.rst
+msgid ""
+"Also, the sum of the eigenvalues must add up to the sum of the diagonal entries of "
+":math:`\\mathbf{X}'\\mathbf{X}`, which represents the total variance of the :math:`\\mathbf{X}` "
+"matrix, if all eigenvectors are extracted. So plotting the eigenvalues is equivalent to showing "
+"the proportion of variance explained in :math:`\\mathbf{X}` by each component. This is not "
+"necessarily a good way to judge the number of components to use, but it is a rough guide: use a "
+"Pareto plot of the eigenvalues (though in the context of eigenvalue problems, this plot is called "
+"a :index:`scree plot`)."
+msgstr ""
+"그리고 고유벡터를 모두 추출하면, 고윳값의 합은 :math:`\\mathbf{X}'\\mathbf{X}`\\ 의 대각 원소의 합과 같아야 하며, 이 합은 행렬 "
+":math:`\\mathbf{X}`\\ 의 전체 분산을 나타냅니다. 따라서 고윳값을 그림으로 나타내는 것은 각 성분이 :math:`\\mathbf{X}`\\ 에서 설명하는 "
+"분산의 비율을 보여 주는 것과 동등합니다. 이것이 사용할 성분의 수를 판단하는 좋은 방법이라고 할 수는 없지만, 대략적인 지침은 됩니다. 고윳값의 파레토 그림을 "
+"사용하십시오(고윳값 문제에서는 이 그림을 :index:`스크리 그림 <scree plot>`\\ 이라고 부릅니다)."
+
+#: latent-variable-modelling/principal-component-analysis/algorithms-to-calculate-build-pca-models.rst
+msgid "Scree plot: variance explained by each of the first ten components"
+msgstr "스크리 그림: 처음 열 개의 성분 각각이 설명하는 분산"
+
+#: latent-variable-modelling/principal-component-analysis/algorithms-to-calculate-build-pca-models.rst
+msgid "The general approach to using the eigenvalue decomposition would be:"
+msgstr "고윳값 분해를 사용하는 일반적인 절차는 다음과 같습니다."
+
+#: latent-variable-modelling/principal-component-analysis/algorithms-to-calculate-build-pca-models.rst
+msgid ""
+"Preprocess the raw data, particularly centering and scaling, to create a matrix "
+":math:`\\mathbf{X}`."
+msgstr "원자료를 전처리하여, 특히 중심화하고 척도화하여 행렬 :math:`\\mathbf{X}`\\ 를 만듭니다."
+
+#: latent-variable-modelling/principal-component-analysis/algorithms-to-calculate-build-pca-models.rst
+msgid ""
+"Calculate :math:`\\mathbf{X}'\\mathbf{X}/(N-1)`: the correlation matrix when the columns of "
+":math:`\\mathbf{X}` are centered and scaled to unit variance, the covariance matrix when they are "
+"only centered. Its eigenvectors are those of :math:`\\mathbf{X}'\\mathbf{X}`, and each eigenvalue "
+"is the variance of a score vector."
+msgstr ""
+":math:`\\mathbf{X}'\\mathbf{X}/(N-1)`\\ 을 계산합니다. 이것은 :math:`\\mathbf{X}`\\ 의 열을 중심화하고 단위 분산으로 "
+"척도화했을 때는 상관행렬이고, 중심화만 했을 때는 공분산행렬입니다. 이 행렬의 고유벡터는 :math:`\\mathbf{X}'\\mathbf{X}`\\ 의 고유벡터와 같고, 각 "
+"고윳값은 스코어 벡터의 분산입니다."
+
+#: latent-variable-modelling/principal-component-analysis/algorithms-to-calculate-build-pca-models.rst
+msgid ""
+"Calculate the eigenvectors and eigenvalues of this square matrix and sort the results from largest"
+" to smallest eigenvalue."
+msgstr "이 정사각행렬의 고유벡터와 고윳값을 계산하고, 고윳값이 가장 큰 것부터 가장 작은 것까지 결과를 정렬합니다."
+
+#: latent-variable-modelling/principal-component-analysis/algorithms-to-calculate-build-pca-models.rst
+msgid ""
+"A rough guide is to retain only the first :math:`A` eigenvectors (loadings), using a Scree plot of"
+" the eigenvalues as a guide. Alternative methods to determine the number of components are "
+"described in the :ref:`section on cross-validation <LVM_number_of_components>`."
+msgstr ""
+"대략적인 지침은 고윳값의 스크리 그림을 참고하여 처음 :math:`A`\\ 개의 고유벡터(로딩)만 남기는 것입니다. 성분의 수를 정하는 다른 방법은 :ref:`교차검증에 대한 "
+"절 <LVM_number_of_components>`\\ 에서 설명합니다."
+
+#: latent-variable-modelling/principal-component-analysis/algorithms-to-calculate-build-pca-models.rst
+msgid ""
+"However, we should note that a full eigenvalue decomposition calculates all eigenvectors "
+"(loadings), even though only the first few will be used; truncated variants of the algorithm "
+"return only the first few. The maximum number of components possible is :math:`A_\\text{max} = "
+"\\min(N-1, K)` for mean-centered data. Also, the default eigenvalue algorithms in software "
+"packages cannot handle missing data."
+msgstr ""
+"그러나 완전한 고윳값 분해는 처음 몇 개의 고유벡터(로딩)만 사용하더라도 모든 고유벡터를 계산한다는 점에 유의해야 합니다. 이 알고리즘의 절단(*truncated*) 버전은 "
+"처음 몇 개만 반환합니다. 가능한 성분의 최대 개수는 평균 중심화한 데이터에서 :math:`A_\\text{max} = \\min(N-1, K)`\\ 입니다. 또한 소프트웨어 "
+"패키지의 기본 고윳값 알고리즘은 결측 데이터를 다룰 수 없습니다."
+
+#: latent-variable-modelling/principal-component-analysis/algorithms-to-calculate-build-pca-models.rst
+msgid "Singular value decomposition"
+msgstr "특잇값 분해"
+
+#: latent-variable-modelling/principal-component-analysis/algorithms-to-calculate-build-pca-models.rst
+msgid ""
+"The singular value decomposition (SVD), in general, decomposes a given matrix |X| into three other"
+" matrices:"
+msgstr "일반적으로 특잇값 분해(SVD, *singular value decomposition*)는 주어진 행렬 |X|\\ 를 다른 세 행렬로 분해합니다."
+
+#: latent-variable-modelling/principal-component-analysis/algorithms-to-calculate-build-pca-models.rst
+msgid ""
+"Matrices :math:`\\mathbf{U}` and :math:`\\mathbf{V}` are orthonormal (each column has unit length "
+"and each column is orthogonal to the others), while :math:`\\mathbf{\\Sigma}` is a diagonal "
+"matrix. The relationship to principal component analysis is that:"
+msgstr ""
+"행렬 :math:`\\mathbf{U}`\\ 와 :math:`\\mathbf{V}`\\ 는 정규직교 행렬이고(각 열은 단위 길이이며 다른 열들과 직교합니다), "
+":math:`\\mathbf{\\Sigma}`\\ 는 대각행렬입니다. 주성분분석과의 관계는 다음과 같습니다."
+
+#: latent-variable-modelling/principal-component-analysis/algorithms-to-calculate-build-pca-models.rst
+msgid ""
+"where matrix :math:`\\mathbf{P}` is also orthonormal. So taking the SVD on our preprocessed matrix"
+" |X| allows us to get the PCA model by setting :math:`\\mathbf{P} = \\mathbf{V}`, and "
+":math:`\\mathbf{T} = \\mathbf{U} \\mathbf{\\Sigma}`. The squares of the diagonal terms in "
+":math:`\\mathbf{\\Sigma}` are the eigenvalues, and so give the variance of each principal "
+"component: :math:`\\sigma_a^2 = \\lambda_a = \\mathbf{t}'_a\\mathbf{t}_a = (N-1)\\,s_a^2`, where "
+":math:`s_a^2` is the variance of the :math:`a^\\text{th}` score. They can be plotted as a scree "
+"plot, as was done for the :ref:`eigenvalue decomposition <LVM-eigenvalue-decomposition>`."
+msgstr ""
+"여기서 행렬 :math:`\\mathbf{P}`\\ 도 정규직교 행렬입니다. 따라서 전처리한 행렬 |X|\\ 의 SVD를 구한 다음 :math:`\\mathbf{P} = "
+"\\mathbf{V}`, :math:`\\mathbf{T} = \\mathbf{U} \\mathbf{\\Sigma}`\\ 로 놓으면 PCA 모형을 얻을 수 있습니다. "
+":math:`\\mathbf{\\Sigma}`\\ 의 대각항의 제곱이 고윳값이므로, 이 값들이 각 주성분의 분산을 알려 줍니다: :math:`\\sigma_a^2 = "
+"\\lambda_a = \\mathbf{t}'_a\\mathbf{t}_a = (N-1)\\,s_a^2`. 여기서 :math:`s_a^2`\\ 은 "
+":math:`a^\\text{th}`\\ 번째 스코어의 분산입니다. 이 값들은 :ref:`고윳값 분해 <LVM-eigenvalue-decomposition>`\\ 에서와 "
+"마찬가지로 스크리 그림으로 나타낼 수 있습니다."
+
+#: latent-variable-modelling/principal-component-analysis/algorithms-to-calculate-build-pca-models.rst
+msgid ""
+"Like the eigenvalue method, a full SVD calculates all principal components possible, "
+":math:`A=\\min(N-1, K)` for mean-centered data (truncated variants return only the first few), and"
+" also cannot handle missing data by default."
+msgstr ""
+"고윳값 방법과 마찬가지로, 완전한 SVD는 가능한 모든 주성분을 계산하며, 그 수는 평균 중심화한 데이터에서 :math:`A=\\min(N-1, K)`\\ 입니다(절단 버전은 "
+"처음 몇 개만 반환합니다). 또한 기본적으로 결측 데이터를 다룰 수 없습니다."
+
+#: latent-variable-modelling/principal-component-analysis/algorithms-to-calculate-build-pca-models.rst
+msgid "Non-linear iterative partial least-squares (NIPALS)"
+msgstr "비선형 반복 부분 최소제곱(NIPALS)"
+
+#: latent-variable-modelling/principal-component-analysis/algorithms-to-calculate-build-pca-models.rst
+msgid ""
+"The non-linear iterative partial least squares (NIPALS) algorithm is a sequential method of "
+"computing the principal components. The calculation may be terminated early, when the user deems "
+"that enough components have been computed. Chemometrics software commonly uses the NIPALS "
+"algorithm as it has two main advantages: it handles missing data and calculates the components "
+"sequentially. General-purpose software uses the SVD when the data are complete."
+msgstr ""
+"비선형 반복 부분 최소제곱(NIPALS, *non-linear iterative partial least squares*) 알고리즘은 주성분을 차례로 계산하는 방법입니다. "
+"사용자가 성분을 충분히 계산했다고 판단하면 계산을 일찍 끝낼 수 있습니다. 화학계량학 소프트웨어는 흔히 NIPALS 알고리즘을 사용합니다. 결측 데이터를 다룰 수 있고 성분을 "
+"차례로 계산한다는 두 가지 주요 장점이 있기 때문입니다. 범용 소프트웨어는 데이터에 결측이 없을 때 SVD를 사용합니다."
+
+#: latent-variable-modelling/principal-component-analysis/algorithms-to-calculate-build-pca-models.rst
+msgid ""
+"The purpose of considering this algorithm here is three-fold:  it gives additional insight into "
+"what the loadings and scores mean; it shows how each component is independent of (orthogonal to) "
+"the other components, and it shows how the algorithm can handle missing data."
+msgstr ""
+"여기에서 이 알고리즘을 살펴보는 목적은 세 가지입니다. 로딩과 스코어가 무엇을 뜻하는지 더 깊이 이해하게 해 주고, 각 성분이 다른 성분들과 어떻게 독립인지(직교하는지) 보여 "
+"주며, 알고리즘이 결측 데이터를 어떻게 다룰 수 있는지 보여 줍니다."
+
+#: latent-variable-modelling/principal-component-analysis/algorithms-to-calculate-build-pca-models.rst
+msgid ""
+"The algorithm extracts each component sequentially, starting with the first component, direction "
+"of greatest variance, and then the second component, and so on."
+msgstr "이 알고리즘은 각 성분을 차례로 추출합니다. 분산이 가장 큰 방향인 첫 번째 성분부터 시작하여, 그다음에 두 번째 성분을 추출하는 식으로 이어 갑니다."
+
+#: latent-variable-modelling/principal-component-analysis/algorithms-to-calculate-build-pca-models.rst
+msgid ""
+"We will show the algorithm here for the :math:`a^\\text{th}` component, where :math:`a=1` for the "
+"first component. The matrix |X| that we deal with below is the :ref:`preprocessed "
+"<LVM_preprocessing>`, usually centered and scaled matrix, not the raw data."
+msgstr ""
+"여기서는 :math:`a^\\text{th}`\\ 번째 성분에 대한 알고리즘을 보여 주며, 첫 번째 성분에서는 :math:`a=1`\\ 입니다. 아래에서 다루는 행렬 |X|\\"
+" 는 원자료가 아니라 :ref:`전처리한 <LVM_preprocessing>` 행렬, 보통은 중심화하고 척도화한 행렬입니다."
+
+#: latent-variable-modelling/principal-component-analysis/algorithms-to-calculate-build-pca-models.rst
+msgid ""
+"The NIPALS algorithm starts by arbitrarily creating an initial column for :math:`\\mathbf{t}_a`. "
+"You can use a column of random numbers, or some people use a column from the |X| matrix; anything "
+"can be used as long as it is not a column of zeros."
+msgstr ""
+"NIPALS 알고리즘은 :math:`\\mathbf{t}_a`\\ 의 초기 열을 임의로 만드는 것으로 시작합니다. 난수로 이루어진 열을 사용할 수도 있고, 어떤 사람들은 행렬 "
+"|X|\\ 의 열 하나를 사용합니다. 모든 값이 0인 열만 아니면 무엇이든 사용할 수 있습니다."
+
+#: latent-variable-modelling/principal-component-analysis/algorithms-to-calculate-build-pca-models.rst
+msgid ""
+"Then we take every column in |X|, call it :math:`\\mathbf{X}_k`, and regress it onto this initial "
+"column :math:`\\mathbf{t}_a`;  store the regression coefficient as the entry in :math:`p_{k,a}`. "
+"What this means, and it is illustrated below, is that we perform an ordinary least squares "
+"regression (:math:`\\mathbf{y} = \\beta \\mathbf{x}`), except our |x|-variable is this column of "
+":math:`\\mathbf{t}_a` values, and our |y|-variable is the particular column from |X|."
+msgstr ""
+"그런 다음 |X|\\ 의 모든 열 각각을 :math:`\\mathbf{X}_k`\\ 라고 하고, 이를 이 초기 열 :math:`\\mathbf{t}_a`\\ 에 대해 "
+"회귀시킵니다. 회귀계수는 :math:`p_{k,a}` 항목에 저장합니다. 이것은 아래 그림에서 볼 수 있듯이 보통의 최소제곱 회귀(:math:`\\mathbf{y} = "
+"\\beta \\mathbf{x}`)를 한다는 뜻입니다. 다만 |x|-변수는 :math:`\\mathbf{t}_a` 값으로 이루어진 이 열이고, |y|-변수는 |X|\\ 의 "
+"해당 열입니다."
+
+#: latent-variable-modelling/principal-component-analysis/algorithms-to-calculate-build-pca-models.rst
+msgid ""
+"The matrix X with one column, x_k, outlined, beside the score vector t_a and above the loading "
+"vector p_a. An arrow runs from t_a through the outlined column to one entry of p_a."
+msgstr ""
+"한 열 x_k에 테두리를 두른 행렬 X. 그 옆에는 스코어 벡터 t_a가, 아래에는 로딩 벡터 p_a가 있습니다. 화살표가 t_a에서 나와 테두리를 두른 열을 지나 p_a의 한"
+" 항목으로 이어집니다."
+
+#: latent-variable-modelling/principal-component-analysis/algorithms-to-calculate-build-pca-models.rst
+msgid ""
+"For ordinary least squares, you will remember that the solution for this regression problem is "
+":math:`\\widehat{\\beta} = \\dfrac{\\mathbf{x'y}}{\\mathbf{x'x}}`. Using our notation, this means:"
+msgstr ""
+"보통의 최소제곱에서 이 회귀 문제의 해가 :math:`\\widehat{\\beta} = \\dfrac{\\mathbf{x'y}}{\\mathbf{x'x}}`\\ 라는 것을 "
+"기억할 것입니다. 우리의 표기법을 사용하면 다음과 같습니다."
+
+#: latent-variable-modelling/principal-component-analysis/algorithms-to-calculate-build-pca-models.rst
+msgid ""
+"This is repeated for each column in |X| until we fill the entire vector :math:`\\mathbf{p}_a`. "
+"This is shown in the illustration where each column from |X| is regressed, one at a time, on "
+":math:`\\mathbf{t}_a`, to calculate the loading entry, :math:`p_{k,a}`   In practice we don't do "
+"this one column at time; we can regress all columns in |X| in one go: :math:`\\mathbf{p}'_a = "
+"\\dfrac{1}{\\mathbf{t}'_a\\mathbf{t}_a} \\cdot \\mathbf{t}'_a \\mathbf{X}_a`, where "
+":math:`\\mathbf{t}_a` is an :math:`N \\times 1` column vector, and :math:`\\mathbf{X}_a` is an "
+":math:`N \\times K` matrix, explained more clearly in step 6."
+msgstr ""
+"벡터 :math:`\\mathbf{p}_a` 전체가 채워질 때까지 |X|\\ 의 각 열에 대해 이를 반복합니다. 그림은 이 과정을 보여 줍니다. |X|\\ 의 각 열을 한 번에"
+" 하나씩 :math:`\\mathbf{t}_a`\\ 에 대해 회귀시켜 로딩 항목 :math:`p_{k,a}`\\ 를 계산합니다. 실제로는 한 번에 한 열씩 계산하지 않습니다. "
+"|X|\\ 의 모든 열을 한꺼번에 회귀시킬 수 있습니다: :math:`\\mathbf{p}'_a = \\dfrac{1}{\\mathbf{t}'_a\\mathbf{t}_a} "
+"\\cdot \\mathbf{t}'_a \\mathbf{X}_a`. 여기서 :math:`\\mathbf{t}_a`\\ 는 :math:`N \\times 1` 열 벡터이고, "
+":math:`\\mathbf{X}_a`\\ 는 :math:`N \\times K` 행렬이며, 이 행렬은 단계 6에서 더 분명하게 설명합니다."
+
+#: latent-variable-modelling/principal-component-analysis/algorithms-to-calculate-build-pca-models.rst
+msgid ""
+"The loading vector :math:`\\mathbf{p}'_a` won't have unit length (magnitude) yet. So we simply "
+"rescale it to have magnitude of 1.0:"
+msgstr "로딩 벡터 :math:`\\mathbf{p}'_a`\\ 는 아직 단위 길이(크기)가 아닙니다. 따라서 크기가 1.0이 되도록 척도를 다시 조정합니다."
+
+#: latent-variable-modelling/principal-component-analysis/algorithms-to-calculate-build-pca-models.rst
+msgid ""
+"The next step is to regress every row in |X| onto this normalized loadings vector. As illustrated "
+"below, in our linear regression the rows in |X| are our |y|-variable each time, while the loadings"
+" vector is our |x|-variable. The regression coefficient becomes the score value for that "
+":math:`i^\\text{th}` row:"
+msgstr ""
+"다음 단계는 |X|\\ 의 모든 행을 정규화한 이 로딩 벡터에 대해 회귀시키는 것입니다. 아래 그림에서 볼 수 있듯이, 이 선형회귀에서는 매번 |X|\\ 의 행이 "
+"|y|-변수이고 로딩 벡터가 |x|-변수입니다. 회귀계수는 그 :math:`i^\\text{th}`\\ 번째 행의 스코어 값이 됩니다."
+
+#: latent-variable-modelling/principal-component-analysis/algorithms-to-calculate-build-pca-models.rst
+msgid ""
+"The matrix X with one row, x_i, outlined, beside the score vector t_a and above the loading vector"
+" p_a. An arrow runs from p_a through the outlined row to one entry of t_a."
+msgstr ""
+"한 행 x_i에 테두리를 두른 행렬 X. 그 옆에는 스코어 벡터 t_a가, 아래에는 로딩 벡터 p_a가 있습니다. 화살표가 p_a에서 나와 테두리를 두른 행을 지나 t_a의 한"
+" 항목으로 이어집니다."
+
+#: latent-variable-modelling/principal-component-analysis/algorithms-to-calculate-build-pca-models.rst
+msgid ""
+"where :math:`\\mathbf{x}_i` is a :math:`K \\times 1` column vector (row :math:`i` of |X| written "
+"as a column). We can combine these :math:`N` separate least-squares models and calculate them in "
+"one go to get the entire vector, :math:`\\mathbf{t}_a = \\dfrac{1}{\\mathbf{p}'_a\\mathbf{p}_a} "
+"\\cdot \\mathbf{X} \\mathbf{p}_a`, where :math:`\\mathbf{p}_a` is a :math:`K \\times 1` column "
+"vector."
+msgstr ""
+"여기서 :math:`\\mathbf{x}_i`\\ 는 :math:`K \\times 1` 열 벡터입니다(|X|\\ 의 행 :math:`i`\\ 를 열로 쓴 것). 이 "
+":math:`N`\\ 개의 개별 최소제곱 모형을 결합하여 한꺼번에 계산하면 벡터 전체를 얻을 수 있습니다: :math:`\\mathbf{t}_a = "
+"\\dfrac{1}{\\mathbf{p}'_a\\mathbf{p}_a} \\cdot \\mathbf{X} \\mathbf{p}_a`. 여기서 "
+":math:`\\mathbf{p}_a`\\ 는 :math:`K \\times 1` 열 벡터입니다."
+
+#: latent-variable-modelling/principal-component-analysis/algorithms-to-calculate-build-pca-models.rst
+msgid ""
+"We keep iterating steps 2, 3 and 4 until the change in vector :math:`\\mathbf{t}_a` from one "
+"iteration to the next is small (usually around :math:`1 \\times 10^{-6}` to :math:`1 \\times "
+"10^{-9}`). Most data sets require no more than 200 iterations before achieving convergence."
+msgstr ""
+"한 반복에서 다음 반복까지 벡터 :math:`\\mathbf{t}_a`\\ 의 변화가 작아질 때까지(보통 :math:`1 \\times 10^{-6}`\\ 에서 :math:`1"
+" \\times 10^{-9}` 정도) 단계 2, 3, 4를 계속 반복합니다. 대부분의 데이터 집합에서는 200번 이내의 반복으로 수렴합니다."
+
+#: latent-variable-modelling/principal-component-analysis/algorithms-to-calculate-build-pca-models.rst
+msgid ""
+"On convergence, the score vector and the loading vectors, :math:`\\mathbf{t}_a` and "
+":math:`\\mathbf{p}_a` are stored as the :math:`a^\\text{th}` column in matrix :math:`\\mathbf{T}` "
+"and :math:`\\mathbf{P}` respectively. We then deflate the |X| matrix. This crucial step removes "
+"the variability captured in this component (:math:`\\mathbf{t}_a` and :math:`\\mathbf{p}_a`) from "
+"|X|:"
+msgstr ""
+"수렴하면 스코어 벡터 :math:`\\mathbf{t}_a`\\ 와 로딩 벡터 :math:`\\mathbf{p}_a`\\ 를 각각 행렬 :math:`\\mathbf{T}`\\ "
+"와 :math:`\\mathbf{P}`\\ 의 :math:`a^\\text{th}`\\ 번째 열로 저장합니다. 그런 다음 행렬 |X|\\ 를 디플레이션합니다. 이 중요한 "
+"단계에서는 이 성분(:math:`\\mathbf{t}_a`\\ 와 :math:`\\mathbf{p}_a`)이 포착한 변동을 |X|\\ 에서 제거합니다."
+
+#: latent-variable-modelling/principal-component-analysis/algorithms-to-calculate-build-pca-models.rst
+msgid ""
+"For the first component, :math:`\\mathbf{X}_{a}` is just the preprocessed raw data. So we can see "
+"that the second component is actually calculated on the residuals :math:`\\mathbf{E}_1`, obtained "
+"after extracting the first component."
+msgstr ""
+"첫 번째 성분에서 :math:`\\mathbf{X}_{a}`\\ 는 전처리한 원자료일 뿐입니다. 따라서 두 번째 성분은 실제로는 첫 번째 성분을 추출한 뒤에 얻은 잔차 "
+":math:`\\mathbf{E}_1`\\ 에서 계산한다는 것을 알 수 있습니다."
+
+#: latent-variable-modelling/principal-component-analysis/algorithms-to-calculate-build-pca-models.rst
+msgid ""
+"This is called :index:`deflation <single: deflation>`, and nicely shows why each component is "
+"orthogonal to the others. Each subsequent component is only seeing variation remaining after "
+"removing all the others; there is no possibility that two components can explain the same type of "
+"variability."
+msgstr ""
+"이를 :index:`디플레이션 <single: deflation>`\\ (*deflation*)이라고 하며, 각 성분이 왜 다른 성분들과 직교하는지 잘 보여 줍니다. 그 뒤의 "
+"각 성분은 앞의 모든 성분을 제거하고 남은 변동만 보게 되므로, 두 성분이 같은 종류의 변동을 설명할 수는 없습니다."
+
+#: latent-variable-modelling/principal-component-analysis/algorithms-to-calculate-build-pca-models.rst
+msgid ""
+"After deflation we go back to step 1 and repeat the entire process for the next component. Just "
+"before accepting the new component we can use a test, such as a randomization test, or "
+":ref:`cross-validation <LVM_number_of_components>`, to decide whether to keep that component or "
+"not."
+msgstr ""
+"디플레이션을 한 뒤에는 단계 1로 돌아가 다음 성분에 대해 전체 과정을 반복합니다. 새로운 성분을 받아들이기 직전에, 무작위화 검정이나 :ref:`교차검증 "
+"<LVM_number_of_components>` 같은 검정을 사용하여 그 성분을 남길지 정할 수 있습니다."
+
+#: latent-variable-modelling/principal-component-analysis/algorithms-to-calculate-build-pca-models.rst
+msgid ""
+"The final reason for outlining the NIPALS algorithm is to show one way in which missing data can "
+"be handled. All that step 2 and step 4 are doing is a series of regressions. Let's take step 2 to "
+"illustrate, but the same idea holds for step 4. In step 2, we were regressing columns from |X| "
+"onto the score :math:`\\mathbf{t}_a`. We can visualize this for a hypothetical system below"
+msgstr ""
+"NIPALS 알고리즘을 설명하는 마지막 이유는 결측 데이터를 다룰 수 있는 한 가지 방법을 보여 주는 것입니다. 단계 2와 단계 4에서 하는 일은 일련의 회귀일 뿐입니다. 단계"
+" 2를 예로 들겠지만, 단계 4에도 같은 개념이 성립합니다. 단계 2에서는 |X|\\ 의 열을 스코어 :math:`\\mathbf{t}_a`\\ 에 대해 회귀시켰습니다. 가상의"
+" 시스템에서 이를 시각화하면 아래와 같습니다."
+
+#: latent-variable-modelling/principal-component-analysis/algorithms-to-calculate-build-pca-models.rst
+msgid ""
+"There are 3 missing observations (open circles), but despite this, the regression's slope can "
+"still be adequately determined. The slope is unlikely to change by very much if we did have the "
+"missing values. In practice though we have no idea where these open circles would fall, but the "
+"principle is the same: we calculate the slope coefficient just ignoring any missing entries. Both "
+"sums in the slope then run over the observed entries only, :math:`p_{k,a} = "
+"\\sum_{i\\,\\in\\,\\text{obs}}{t_{i,a}\\,x_{i,k}} \\,\\big/\\, "
+"\\sum_{i\\,\\in\\,\\text{obs}}{t_{i,a}^2}`, and likewise for the score in step 4. This works when "
+"a modest fraction of the entries is missing, and missing at random; the loadings and the scores "
+"are then no longer exactly orthogonal."
+msgstr ""
+"결측 관측값이 3개 있지만(속이 빈 원), 그래도 회귀의 기울기를 충분히 잘 정할 수 있습니다. 결측값을 알고 있었더라도 기울기는 크게 달라지지 않을 것입니다. 실제로는 이 "
+"속이 빈 원이 어디에 있을지 전혀 알 수 없지만 원리는 같습니다. 결측 항목을 무시하고 기울기 계수를 계산합니다. 그러면 기울기에 있는 두 합은 모두 관측된 항목에 대해서만 "
+"계산하며, :math:`p_{k,a} = \\sum_{i\\,\\in\\,\\text{obs}}{t_{i,a}\\,x_{i,k}} \\,\\big/\\, "
+"\\sum_{i\\,\\in\\,\\text{obs}}{t_{i,a}^2}`\\ 입니다. 단계 4의 스코어도 마찬가지입니다. 이 방법은 결측된 항목의 비율이 크지 않고, "
+"무작위로 결측되었을 때 잘 맞습니다. 이때 로딩들과 스코어들은 더 이상 정확히 직교하지 않습니다."
+
+#: latent-variable-modelling/principal-component-analysis/algorithms-to-calculate-build-pca-models.rst
+msgid ""
+"A scatter plot of x_k against t_a with a dashed line through the origin. The filled points lie "
+"close to the line, and so do the three open circles, which are the missing values."
+msgstr "원점을 지나는 파선이 있는, t_a에 대한 x_k의 산점도. 속이 찬 점들은 직선 가까이에 있으며, 결측값을 나타내는 속이 빈 원 세 개도 직선 가까이에 있습니다."
+
+#: latent-variable-modelling/principal-component-analysis/algorithms-to-calculate-build-pca-models.rst
+msgid "In summary:"
+msgstr "요약하면 다음과 같습니다."
+
+#: latent-variable-modelling/principal-component-analysis/algorithms-to-calculate-build-pca-models.rst
+msgid ""
+"The NIPALS algorithm computes one component at a time. With complete data, each component computed"
+" is equivalent to the :math:`\\mathbf{t}_a` and :math:`\\mathbf{p}_a` vectors that would have been"
+" found from an eigenvalue or singular value decomposition, apart from a possible change of sign."
+msgstr ""
+"NIPALS 알고리즘은 한 번에 성분을 하나씩 계산합니다. 결측이 없는 데이터에서는, 계산한 각 성분이 고윳값 분해나 특잇값 분해에서 구했을 "
+":math:`\\mathbf{t}_a` 벡터와 :math:`\\mathbf{p}_a` 벡터와 동등합니다. 다만 부호는 다를 수 있습니다."
+
+#: latent-variable-modelling/principal-component-analysis/algorithms-to-calculate-build-pca-models.rst
+msgid "The algorithm can handle missing data in |X|."
+msgstr "이 알고리즘은 |X|\\ 에 있는 결측 데이터를 다룰 수 있습니다."
+
+#: latent-variable-modelling/principal-component-analysis/algorithms-to-calculate-build-pca-models.rst
+msgid ""
+"The algorithm converges when the largest remaining eigenvalue is distinct. The rate is set by the "
+"ratio of successive eigenvalues, so convergence is slow when two components have nearly the same "
+"variance, and it is not guaranteed when data are missing."
+msgstr ""
+"이 알고리즘은 남아 있는 가장 큰 고윳값이 다른 고윳값들과 구별될 때 수렴합니다. 수렴 속도는 이웃한 고윳값의 비로 정해지므로, 두 성분의 분산이 거의 같으면 느리게 "
+"수렴합니다. 결측 데이터가 있으면 수렴이 보장되지 않습니다."
+
+#: latent-variable-modelling/principal-component-analysis/algorithms-to-calculate-build-pca-models.rst
+msgid "It is also known as the Power algorithm to calculate eigenvectors and eigenvalues."
+msgstr "이 알고리즘은 고유벡터와 고윳값을 계산하는 거듭제곱(*Power*) 알고리즘이라고도 합니다."
+
+#: latent-variable-modelling/principal-component-analysis/algorithms-to-calculate-build-pca-models.rst
+msgid "It works well for very large data sets."
+msgstr "매우 큰 데이터 집합에서도 잘 작동합니다."
+
+#: latent-variable-modelling/principal-component-analysis/algorithms-to-calculate-build-pca-models.rst
+msgid "It is used by chemometrics software, and by other packages when data are missing."
+msgstr "화학계량학 소프트웨어에서 사용하며, 다른 패키지에서도 결측 데이터가 있을 때 사용합니다."
+
+#: latent-variable-modelling/principal-component-analysis/algorithms-to-calculate-build-pca-models.rst
+msgid ""
+"Of interest: the early version of Google's search engine ranked web pages with the closely related"
+" power method, in a calculation called PageRank (Brin and Page, \"`The anatomy of a large-scale "
+"hypertextual web search engine <https://doi.org/10.1016/S0169-7552(98)00110-X>`_\", *Computer "
+"Networks and ISDN Systems*, **30**, 107-117, 1998)."
+msgstr ""
+"참고로, Google 검색 엔진의 초기 버전은 이와 밀접하게 관련된 거듭제곱법을 사용하여 웹페이지의 순위를 매겼으며, 이 계산을 PageRank라고 합니다(Brin and "
+"Page, \"`The anatomy of a large-scale hypertextual web search engine "
+"<https://doi.org/10.1016/S0169-7552(98)00110-X>`__\", *Computer Networks and ISDN Systems*, "
+"**30**, 107-117, 1998)."

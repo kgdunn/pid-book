@@ -1,0 +1,290 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid "PLS Exercises"
+msgstr "Übungen zur PLS"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid "The taste of cheddar cheese"
+msgstr "Der Geschmack von Cheddarkäse"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid "`Link to cheese data <https://openmv.net/info/cheddar-cheese>`_"
+msgstr "`Link zu den Käsedaten <https://openmv.net/info/cheddar-cheese>`__"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid ""
+"Description: This very simple case study considers the taste of mature cheddar cheese. There are 3"
+" measurements taken on each cheese: lactic acid, acetic acid and :math:`\\text{H}_2\\text{S}`."
+msgstr ""
+"Beschreibung: Diese sehr einfache Fallstudie betrachtet den Geschmack von gereiftem Cheddarkäse. "
+"An jedem Käse wurden 3 Messungen vorgenommen: Milchsäure, Essigsäure und "
+":math:`\\text{H}_2\\text{S}`."
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid "Import the data."
+msgstr "Importieren Sie die Daten."
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid "Plot a scatter plot matrix of the raw data:"
+msgstr "Erstellen Sie eine Streudiagramm-Matrix der Rohdaten:"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid "Scatterplot matrix of acetic acid, H2S, lactic acid and taste for the 30 cheeses"
+msgstr "Streudiagramm-Matrix von Essigsäure, H2S, Milchsäure und Geschmack für die 30 Käse"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid ""
+"Using this figure, how many components do you expect to have in a PCA model on the 3 |X| "
+"variables: ``Acetic``, ``H2S`` and ``Lactic``?"
+msgstr ""
+"Wie viele Komponenten erwarten Sie anhand dieser Abbildung in einem PCA-Modell der 3 |X|-Variablen"
+" ``Acetic`` (Essigsäure), ``H2S`` und ``Lactic`` (Milchsäure)?"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid "What would the loadings look like?"
+msgstr "Wie würden die Ladungen aussehen?"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid "Build a PCA model now to verify your answers."
+msgstr "Erstellen Sie nun ein PCA-Modell, um Ihre Antworten zu überprüfen."
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid ""
+"Before building the PLS model, how many components would you expect?  And what would the weights "
+"look like (:math:`\\mathbf{r}_1`, and :math:`\\mathbf{c}_1`)?"
+msgstr ""
+"Wie viele Komponenten würden Sie erwarten, bevor Sie das PLS-Modell erstellen? Und wie würden die "
+"Gewichte (:math:`\\mathbf{r}_1` und :math:`\\mathbf{c}_1`) aussehen?"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid "Build a PLS model and plot the :math:`\\mathbf{r:c}_1` bar plot. Interpret it."
+msgstr ""
+"Erstellen Sie ein PLS-Modell und zeichnen Sie das Balkendiagramm von :math:`\\mathbf{r:c}_1`. "
+"Interpretieren Sie es."
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid ""
+"Now plot the SPE plot; these are the SPE values for the projections onto the |X|-space. Any "
+"outliers apparent?"
+msgstr ""
+"Zeichnen Sie nun das SPE-Diagramm; es zeigt die SPE-Werte für die Projektionen auf den |X|-Raum. "
+"Sind Ausreißer erkennbar?"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid ""
+"Build a least squares model that regresses the ``Taste`` variable on to the other 3 |X| variables."
+msgstr ""
+"Erstellen Sie ein Kleinste-Quadrate-Modell mit einer Regression der Variable ``Taste`` (Geschmack)"
+" auf die anderen 3 |X|-Variablen."
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid ""
+"Report each coefficient :math:`\\pm 2 S_E(b_i)`. Which coefficients are significant in MLR? (The "
+"fitted model's ``conf_int()`` method gives the confidence intervals too.)"
+msgstr ""
+"Geben Sie jeden Koeffizienten mit :math:`\\pm 2 S_E(b_i)` an. Welche Koeffizienten sind bei der "
+"MLR signifikant? (Die Methode ``conf_int()`` des angepassten Modells gibt ebenfalls die "
+"Konfidenzintervalle aus.)"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid "Report the standard error and the :math:`R^2_y` value for this model."
+msgstr "Geben Sie den Standardfehler und den :math:`R^2_y`-Wert für dieses Modell an."
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid "Compare this to the PLS model's :math:`R^2_y` value."
+msgstr "Vergleichen Sie dies mit dem :math:`R^2_y`-Wert des PLS-Modells."
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid ""
+"Now build a PCR model using only 1 component, then using 2 components. Again calculate the "
+"standard error and :math:`R^2_y` values."
+msgstr ""
+"Erstellen Sie nun ein PCR-Modell mit nur 1 Komponente und dann eines mit 2 Komponenten. Berechnen "
+"Sie wieder den Standardfehler und die :math:`R^2_y`-Werte."
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid "Plot the observed |y| values against the predicted |y| values for the PLS model."
+msgstr ""
+"Tragen Sie für das PLS-Modell die beobachteten |y|-Werte gegen die vorhergesagten |y|-Werte auf."
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid ""
+"PLS models do not have a standard error, since the degrees of freedom are not as easily defined. "
+"But you can calculate the RMSEE (root mean square error of estimation) = "
+":math:`\\sqrt{\\dfrac{\\mathbf{e}'\\mathbf{e}}{N}}`. Compare the RMSEE values for all the models "
+"just built."
+msgstr ""
+"PLS-Modelle haben keinen Standardfehler, weil sich die Freiheitsgrade nicht so einfach definieren "
+"lassen. Sie können aber den RMSEE (englisch *root mean square error of estimation*, Wurzel aus dem"
+" mittleren quadratischen Schätzfehler) = :math:`\\sqrt{\\dfrac{\\mathbf{e}'\\mathbf{e}}{N}}` "
+"berechnen. Vergleichen Sie die RMSEE-Werte aller eben erstellten Modelle."
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid ""
+"Testing data that the model has not seen (e.g. 10 observations kept aside) give the root mean "
+"square error of prediction (RMSEP). With only 30 cheeses a single split is noisy, so compare it "
+"with the cross-validated error from ``PLS.select_n_components``."
+msgstr ""
+"Testdaten, die das Modell nicht gesehen hat (z. B. 10 zurückgehaltene Beobachtungen), ergeben die "
+"Wurzel aus dem mittleren quadratischen Vorhersagefehler (RMSEP, englisch *root mean square error "
+"of prediction*). Bei nur 30 Käsen schwankt das Ergebnis einer einzelnen Aufteilung stark; "
+"vergleichen Sie es daher mit dem kreuzvalidierten Fehler aus ``PLS.select_n_components``."
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid "Comparing the loadings from a PCA model to a PLS model"
+msgstr "Vergleich der Ladungen eines PCA-Modells mit denen eines PLS-Modells"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid ""
+"PLS explains both the |X| and |Y| spaces, as well as building a predictive model between the two "
+"spaces. In this question we explore two models: a PCA model and a PLS model on the same data set."
+msgstr ""
+"Die PLS erklärt sowohl den |X|-Raum als auch den |Y|-Raum und erstellt zugleich ein "
+"Vorhersagemodell zwischen den beiden Räumen. In dieser Frage untersuchen wir zwei Modelle für "
+"denselben Datensatz: ein PCA-Modell und ein PLS-Modell."
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid ""
+"The data are from the :ref:`plastic pellets troubleshooting example <LVM-process-troubleshooting-"
+"plastic-pellets>`."
+msgstr ""
+"Die Daten stammen aus dem :ref:`Beispiel zur Fehlersuche bei Kunststoffgranulat <LVM-process-"
+"troubleshooting-plastic-pellets>`."
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid ":math:`K = 6 + 1` designation of process outcome"
+msgstr ":math:`K = 6 + 1` Kennzeichnung des Prozessergebnisses"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid "`Link to raw materials data <https://openmv.net/info/raw-material-characterization>`_"
+msgstr "`Link zu den Rohstoffdaten <https://openmv.net/info/raw-material-characterization>`__"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid ""
+"Description: 3 of the 6 measurements are size values for the plastic pellets, while the other 3 "
+"are the outputs from thermogravimetric analysis (TGA), differential scanning calorimetry (DSC) and"
+" thermomechanical analysis (TMA), measured in a laboratory. These 6 measurements are thought to "
+"adequately characterize the raw material. Also provided is a designation ``Adequate`` or ``Poor`` "
+"that reflects the process engineer's opinion of the yield from that lot of materials."
+msgstr ""
+"Beschreibung: 3 der 6 Messgrößen sind Größenangaben für das Kunststoffgranulat, die anderen 3 sind"
+" Ergebnisse der thermogravimetrischen Analyse (TGA), der dynamischen Differenzkalorimetrie (DSC) "
+"und der thermomechanischen Analyse (TMA), gemessen in einem Labor. Man nimmt an, dass diese 6 "
+"Messgrößen den Rohstoff ausreichend charakterisieren. Außerdem gibt es eine Kennzeichnung "
+"``Adequate`` (ausreichend) oder ``Poor`` (schlecht), die wiedergibt, wie die Prozessingenieurin "
+"oder der Prozessingenieur die Ausbeute aus diesem Materiallos einschätzt."
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid ""
+"First code the ``Outcome`` column as 1 for ``Adequate`` and 0 for ``Poor``. Build a PCA model on "
+"all seven variables, including this 0-1 process outcome variable in the |X| space. Previously we "
+"omitted that variable from the model, this time include it."
+msgstr ""
+"Kodieren Sie zuerst die Spalte ``Outcome`` (Ergebnis) mit 1 für ``Adequate`` und 0 für ``Poor``. "
+"Erstellen Sie ein PCA-Modell für alle sieben Variablen, einschließlich dieser 0-1-Variable für das"
+" Prozessergebnis im |X|-Raum. Zuvor haben wir diese Variable im Modell weggelassen, nehmen Sie sie"
+" diesmal auf."
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid "How do the loadings look for the first, second and third components?"
+msgstr "Wie sehen die Ladungen für die erste, zweite und dritte Komponente aus?"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid ""
+"Now build a PLS model, where the |Y|-variable is the 0-1 process outcome variable. In the previous"
+" PCA model the loadings were oriented in the directions of greatest variance. For the PLS model "
+"the loadings must be oriented so that they *also* explain the |Y| variable and the relationship "
+"between |X| and |Y|. Interpret the PLS loadings in light of this fact."
+msgstr ""
+"Erstellen Sie nun ein PLS-Modell, bei dem die |Y|-Variable die 0-1-Variable für das "
+"Prozessergebnis ist. Im vorigen PCA-Modell waren die Ladungen in die Richtungen der größten "
+"Varianz ausgerichtet. Beim PLS-Modell müssen die Ladungen so ausgerichtet sein, dass sie *auch* "
+"die |Y|-Variable und den Zusammenhang zwischen |X| und |Y| erklären. Interpretieren Sie die PLS-"
+"Ladungen unter diesem Gesichtspunkt."
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid "How many components were required by cross-validation for the PLS model?"
+msgstr "Wie viele Komponenten waren laut Kreuzvalidierung für das PLS-Modell erforderlich?"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid "Explain why the PLS loadings are different to the PCA loadings."
+msgstr "Erklären Sie, warum sich die PLS-Ladungen von den PCA-Ladungen unterscheiden."
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid "Predicting final quality from on-line process data: LDPE system"
+msgstr "Vorhersage der Endqualität aus Online-Prozessdaten: das LDPE-System"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid "`Link to dataset website <https://openmv.net/info/LDPE>`_ and description of the data."
+msgstr ""
+"`Link zur Website des Datensatzes <https://openmv.net/info/LDPE>`__ und Beschreibung der Daten."
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid "Build a PCA model on the 14 |X|-variables and the first 50 observations."
+msgstr "Erstellen Sie ein PCA-Modell für die 14 |X|-Variablen und die ersten 50 Beobachtungen."
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid ""
+"Build a PCA model on the 5 |Y|-variables: ``Conv``, ``Mn``, ``Mw``, ``LCB``, and ``SCB``. Use only"
+" the first 50 observations"
+msgstr ""
+"Erstellen Sie ein PCA-Modell für die 5 |Y|-Variablen: ``Conv``, ``Mn``, ``Mw``, ``LCB`` und "
+"``SCB``. Verwenden Sie nur die ersten 50 Beobachtungen."
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid ""
+"Build a PLS model relating the |X| variables to the |Y| variables (using :math:`N=50`). How many "
+"components are required for each of these 3 models?"
+msgstr ""
+"Erstellen Sie ein PLS-Modell, das die |X|-Variablen mit den |Y|-Variablen in Beziehung setzt (mit "
+":math:`N=50`). Wie viele Komponenten sind für jedes dieser 3 Modelle erforderlich?"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid ""
+"Compare the loadings plot from PCA on the |Y| space to the weights plot (:math:`\\mathbf{c}_1` vs "
+":math:`\\mathbf{c}_2`) from the PLS model."
+msgstr ""
+"Vergleichen Sie das Ladungsdiagramm der PCA für den |Y|-Raum mit dem Gewichtsdiagramm "
+"(:math:`\\mathbf{c}_1` gegen :math:`\\mathbf{c}_2`) des PLS-Modells."
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid "What is the :math:`R^2_X` (not for |Y|) for the first few components?"
+msgstr "Wie groß ist :math:`R^2_X` (nicht für |Y|) für die ersten Komponenten?"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid ""
+"Now let's look at the interpretation between the |X| and |Y| space. Which plot would you use?"
+msgstr ""
+"Betrachten wir nun den Zusammenhang zwischen dem |X|-Raum und dem |Y|-Raum. Welches Diagramm "
+"würden Sie verwenden?"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid ""
+"Which variable(s) in |X| are strongly related to the conversion of the product (``Conv``)?  In "
+"other words, as an engineer, which of the 14 |X| variables would you consider adjusting to improve"
+" conversion."
+msgstr ""
+"Welche Variablen in |X| hängen stark mit dem Umsatz des Produkts (``Conv``, englisch *conversion*)"
+" zusammen? Anders gefragt: Welche der 14 |X|-Variablen würden Sie aus Ingenieursicht anpassen, um "
+"den Umsatz zu verbessern?"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid ""
+"Would these adjustments affect any other quality variables? How would they affect the other "
+"quality variables?"
+msgstr ""
+"Würden sich diese Anpassungen auf andere Qualitätsvariablen auswirken? Wie würden sie sich auf die"
+" anderen Qualitätsvariablen auswirken?"
+
+#: latent-variable-modelling/projection-to-latent-structures/pls-exercises.rst
+msgid ""
+"How would you adjust the quality variable called ``Mw`` (the weight average molecular weight)?"
+msgstr "Wie würden Sie die Qualitätsvariable ``Mw`` (die gewichtsmittlere Molmasse) anpassen?"

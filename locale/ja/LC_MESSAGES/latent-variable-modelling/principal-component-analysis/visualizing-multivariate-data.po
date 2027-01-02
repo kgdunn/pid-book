@@ -1,0 +1,89 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: latent-variable-modelling/principal-component-analysis/visualizing-multivariate-data.rst
+msgid "Visualizing multivariate data"
+msgstr "多変量データの可視化"
+
+#: latent-variable-modelling/principal-component-analysis/visualizing-multivariate-data.rst
+msgid ""
+"The data, collected in a matrix |X|, contains rows that represent an *object* of some sort. We "
+"usually call each row an *observation*. The observations in |X| could be a collection of "
+"measurements from a chemical process at a particular point in time, various properties of a final "
+"product, or properties from a sample of raw material. The columns in |X| are the values recorded "
+"for each observation. We call these the *variables*."
+msgstr ""
+"データは行列 |X| にまとめられ、その行は何らかの\\ **対象**\\ を表します。通常は、各行を\\ **観測**\\ と呼びます。\\ |X| "
+"の観測は、ある時点での化学プロセスの一連の測定値、最終製品のさまざまな特性、原料のサンプルの特性などです。\\ |X| の列は、各観測について記録された値です。これらを\\ **変数**\\ "
+"と呼びます。"
+
+#: latent-variable-modelling/principal-component-analysis/visualizing-multivariate-data.rst
+msgid ""
+"Which variables should you use, and how many observations do you require? We address this issue "
+"later. For now though we consider that you have your data organized in this manner:"
+msgstr "どの変数を使うべきでしょうか。観測はいくつ必要でしょうか。この問題は後で扱います。今のところは、データが次のように整理されているものとします。"
+
+#: latent-variable-modelling/principal-component-analysis/visualizing-multivariate-data.rst
+msgid "A rectangle labelled X, with N marked on its rows and K on its columns."
+msgstr "X と書かれた長方形。行の方向に N、列の方向に K と記されています。"
+
+#: latent-variable-modelling/principal-component-analysis/visualizing-multivariate-data.rst
+msgid ""
+"Consider the case of 2 variables, :math:`K=2` (left) and :math:`K=3` variables (right) for the "
+"room thermometers example :ref:`from earlier <LVM_room_temperature_example>`:"
+msgstr ""
+":ref:`前に出てきた <LVM_room_temperature_example>`\\ 部屋の温度計の例で、変数が 2 個の場合（\\ :math:`K=2`\\ 、左）と "
+":math:`K=3` 個の場合（右）を考えます。"
+
+#: latent-variable-modelling/principal-component-analysis/visualizing-multivariate-data.rst
+msgid "Two thermometers plotted against each other, and three of them as a data swarm"
+msgstr "二つの温度計を互いに対してプロットした図と、三つの温度計をデータの点の群れとして示した図"
+
+#: latent-variable-modelling/principal-component-analysis/visualizing-multivariate-data.rst
+msgid ""
+"Each point in the plot represents one *object*, also called an *observation*. There are about 150 "
+"observations in each plot here. We sometimes call these plots *data swarms*, but they are really "
+"just ordinary scatterplots that we saw in the :ref:`visualization section <SECTION-data-"
+"visualization>`. Notice how the variables are correlated with each other, there is a definite "
+"trend. If we want to explain this trend, we could draw a line through the cloud swarm that *best "
+"explains* the data. This is not the least squares line of the :ref:`regression section <SECTION-"
+"least-squares-modelling>`: there the distance from a point to the line is measured along :math:`y`"
+" only, while here it is measured perpendicular to the line, so no variable is singled out as the "
+"one to be predicted.  This line now represents our best summary and estimate of what the data "
+"points are describing. If we wanted to describe that relationship to our colleagues we could just "
+"give them the equation of the best-fit line."
+msgstr ""
+"プロットの各点は一つの\\ **対象**\\ を表し、\\ **観測**\\ とも呼ばれます。ここでは、各プロットに約 150 個の観測があります。このようなプロットを\\ "
+"**データの点の群れ**\\ と呼ぶこともありますが、実際には、\\ :ref:`可視化の章 <SECTION-data-visualization>`\\ "
+"で見た普通の散布図にすぎません。変数が互いに相関していて、はっきりした傾向があることに注目してください。この傾向を説明したければ、データを\\ **最もよく説明する**\\ "
+"直線を、点の群れを通るように引くことができます。これは、\\ :ref:`回帰の章 <SECTION-least-squares-modelling>`\\ "
+"の最小二乗直線ではありません。最小二乗直線では、点から直線までの距離を :math:`y` "
+"の方向だけで測りますが、ここでは直線に垂直に測ります。そのため、どの変数も、予測される変数として特別に扱われることはありません。この直線は、データの点が表しているものの、最も良い要約であり推定です。この関係を同僚に説明したければ、最もよく当てはまる直線の式を伝えるだけで済みます。"
+
+#: latent-variable-modelling/principal-component-analysis/visualizing-multivariate-data.rst
+msgid ""
+"Another effective way to visualize small multivariate data sets is to use a scatterplot matrix. "
+"Below is an example for :math:`K = 5` measurements on :math:`N=50` observations. Scatterplot "
+"matrices require :math:`K(K-1)/2` plots and can be enhanced with a univariate summary on the "
+"diagonal plots, and linear regressions and loess smoothers on the off-diagonals to indicate the "
+"level of correlation between any two variables. The diagonal here carries a smoothed density curve"
+" over a rug: a short tick for every value recorded. The rug is worth having alongside the curve, "
+"since it shows where the readings actually fall. Look at the ticks under ``Crispy`` and "
+"``Fracture``: they are evenly spaced, because those two variables take only a few distinct whole-"
+"number values, which a smooth curve on its own would hide."
+msgstr ""
+"小さな多変量データセットを可視化するもう一つの有効な方法は、散布図行列を使うことです。次に、\\ :math:`N=50` 個の観測について :math:`K = 5` "
+"個の測定をした例を示します。散布図行列には :math:`K(K-1)/2` 個のプロットが必要です。対角線上のプロットには単変量の要約を、対角線以外のプロットには線形回帰の直線や loess "
+"による平滑化曲線を加えて、任意の二つの変数の間の相関の程度を示すこともできます。ここでは対角線上に、平滑化した密度曲線と、その下のラグ（\\ *rug*\\ "
+"）、つまり記録された値ごとに引いた短い目盛り線を示しています。ラグは、測定値が実際にどこにあるかを示すので、曲線と並べて描く価値があります。\\ ``Crispy`` と ``Fracture``"
+" の下の目盛り線を見てください。等間隔に並んでいます。この二つの変数は、少数の異なる整数値しか取らないからです。滑らかな曲線だけでは、このことは隠れてしまいます。"
+
+#: latent-variable-modelling/principal-component-analysis/visualizing-multivariate-data.rst
+msgid "Scatterplot matrix of the five pastry quality attributes"
+msgstr "ペストリーの五つの品質特性の散布図行列"

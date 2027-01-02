@@ -3,7 +3,7 @@
 # Links read as sentences, "source VERB target"; the verbs allowed are listed in build_kg.py.
 
 # The book's commit this graph was last checked against: build_kg.py follows each citation from it.
-checked_against: 184fb7115fd09906682e135d061bca0aaa2aee02
+checked_against: 0217d8f86dd570b0e013bc7a52f562d6eaebd61e
 
 nodes:
 - id: experiment
@@ -2108,7 +2108,7 @@ nodes:
     level effects sum to zero, cell-means coding drops the intercept. Coefficients change meaning.'
   aliases: []
   book_label: profile-coding-intro
-  evidence: product-development-product-improvement/mixed-level-profile-case-study.rst:430
+  evidence: product-development-product-improvement/mixed-level-profile-case-study.rst:438
   quote: 'the choice fixes what each compound coefficient means:'
 - id: joint_f_test_of_a_categorical_interaction
   name: Joint F-test of a categorical interaction
@@ -2117,7 +2117,7 @@ nodes:
     F-test checks them all at once, showing the slopes differ without naming which level.
   aliases: []
   book_label: APPS_mixed_level_profile_case_study
-  evidence: product-development-product-improvement/mixed-level-profile-case-study.rst:578
+  evidence: product-development-product-improvement/mixed-level-profile-case-study.rst:610
   quote: 'compounds. The F-test is a single joint test of all five at once: it weighs the drop in the'
 - id: region_of_interest
   name: Region of interest
@@ -2702,16 +2702,16 @@ edges:
 - [split_plot_design, LIMITS, randomization, "product-development-product-improvement/mixed-level-profile-case-study.rst:63"]
 - [optimal_design, SUITED_TO, split_plot_design, "design-analysis-experiments/optimal-designs.rst:61"]
 - [split_plot_design, USES, factor, "product-development-product-improvement/mixed-level-profile-case-study.rst:65"]
-- [coding_schemes_for_a_categorical_factor, APPLIES_TO, categorical_factor, "product-development-product-improvement/mixed-level-profile-case-study.rst:418"]
-- [coding_schemes_for_a_categorical_factor, USES, indicator_variable, "product-development-product-improvement/mixed-level-profile-case-study.rst:353"]
+- [coding_schemes_for_a_categorical_factor, APPLIES_TO, categorical_factor, "product-development-product-improvement/mixed-level-profile-case-study.rst:426"]
+- [coding_schemes_for_a_categorical_factor, USES, indicator_variable, "product-development-product-improvement/mixed-level-profile-case-study.rst:361"]
 - [coding_schemes_for_a_categorical_factor, GENERALIZES, coding, "design-analysis-experiments/optimal-designs.rst:556"]
 - [joint_f_test_of_a_categorical_interaction, TESTS, interaction, "product-development-product-improvement/mixed-level-profile-case-study.rst:566"]
-- [joint_f_test_of_a_categorical_interaction, USES, categorical_factor, "product-development-product-improvement/mixed-level-profile-case-study.rst:563"]
+- [joint_f_test_of_a_categorical_interaction, USES, categorical_factor, "product-development-product-improvement/mixed-level-profile-case-study.rst:573"]
 - [joint_f_test_of_a_categorical_interaction, REQUIRES, degrees_of_freedom, "product-development-product-improvement/mixed-level-profile-case-study.rst:568"]
 - [standard_error, REQUIRES, noise_standard_deviation, "design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst:220"]
 - [pure_error, ESTIMATES, noise_standard_deviation, "design-analysis-experiments/general-approach-for-experimentation.rst:24"]
 - [blocking, LIMITS, pure_error, "design-analysis-experiments/general-approach-for-experimentation.rst:24"]
-- [standard_order, CONTRASTS_WITH, randomization, "design-analysis-experiments/design-analysis-experiments-exercises.rst:727"]
+- [standard_order, CONTRASTS_WITH, randomization, "design-analysis-experiments/design-analysis-experiments-exercises.rst:859"]
 - [constraint, LIMITS, steepest_ascent, "design-analysis-experiments/response-surface-methods.rst:872"]
 - [effect_sparsity, JUSTIFIES, screening, "design-analysis-experiments/fractional-factorial-designs/saturated-designs-for-screening.rst:156"]
 - [mixture_constraint, CAUSES, collinearity, "design-analysis-experiments/mixture-experiments.rst:56"]

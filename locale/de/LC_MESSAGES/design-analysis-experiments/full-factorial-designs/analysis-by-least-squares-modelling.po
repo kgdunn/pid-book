@@ -1,0 +1,256 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst
+msgid "Analysis by least squares modelling"
+msgstr "Auswertung mit der Methode der kleinsten Quadrate"
+
+#: design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst
+msgid ""
+"Let's review the :ref:`original system (the one with little interaction) <DOE-two-level-"
+"factorials>` and analyze the experimental data using a least squares model. We represent the "
+"original data here, with the baseline conditions:"
+msgstr ""
+"Kehren wir zum :ref:`ursprünglichen System (dem mit wenig Wechselwirkung) <DOE-two-level-"
+"factorials>` zurück und werten wir die Versuchsdaten mit einem Kleinste-Quadrate-Modell aus. Hier "
+"sind die ursprünglichen Daten zusammen mit den Bedingungen am Ausgangspunkt dargestellt:"
+
+#: design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst
+msgid "Experiment"
+msgstr "Versuch"
+
+#: design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst
+msgid "Baseline"
+msgstr "Ausgangspunkt"
+
+#: design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst
+msgid "**1.50**"
+msgstr "**1,50**"
+
+#: design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst
+msgid "|-| (1.25 g/L)"
+msgstr "|-| (1,25 g/L)"
+
+#: design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst
+msgid "|+| (1.75 g/L)"
+msgstr "|+| (1,75 g/L)"
+
+#: design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst
+msgid ""
+":factorial:`conversion`, the designed-experiments app, opens these four runs with their results, "
+"and fits this least squares model to them."
+msgstr ""
+":factorial:`conversion`, die App für die Versuchsplanung, öffnet diese vier Läufe mit ihren "
+"Ergebnissen und passt dieses Kleinste-Quadrate-Modell an sie an."
+
+#: design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst
+msgid ""
+"It is standard practice to represent the data from designed experiments in a centered and scaled "
+"form: :math:`\\dfrac{\\text{variable} - \\text{center point}}{\\text{range}/2}`. This gives the "
+"following values:"
+msgstr ""
+"Üblicherweise werden die Daten geplanter Versuche in zentrierter und skalierter Form dargestellt: "
+":math:`\\dfrac{\\text{variable} - \\text{center point}}{\\text{range}/2}`. Das ergibt die "
+"folgenden Werte:"
+
+#: design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst
+msgid ""
+"Similarly, :math:`T_{+} = +1` and :math:`S_{+} = +1`, while the center points (baseline "
+"experiment) would be :math:`T_{0} = 0` and :math:`S_{0} = 0`."
+msgstr ""
+"Entsprechend ist :math:`T_{+} = +1` und :math:`S_{+} = +1`, während die Zentralpunkte (der Versuch"
+" am Ausgangspunkt) bei :math:`T_{0} = 0` und :math:`S_{0} = 0` liegen."
+
+#: design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst
+msgid "We will propose a least squares model that describes this system:"
+msgstr "Wir schlagen ein Kleinste-Quadrate-Modell vor, das dieses System beschreibt:"
+
+#: design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst
+msgid ""
+"We have four parameters to estimate and four data points. This means when we fit the model to the "
+"data, we will have no residual error, because there are no degrees of freedom left. If we had "
+"replicate experiments, we would have degrees of freedom to estimate the error, but more on that "
+"later. Writing the above equation for each observation,"
+msgstr ""
+"Wir müssen vier Parameter schätzen und haben vier Datenpunkte. Wenn wir das Modell an die Daten "
+"anpassen, bleibt also kein Residualfehler, weil keine Freiheitsgrade übrig sind. Hätten wir "
+"Replikate der Versuche, so hätten wir Freiheitsgrade, um den Fehler zu schätzen; mehr dazu später."
+" Wenn wir die obige Gleichung für jede Beobachtung aufschreiben, erhalten wir"
+
+#: design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst
+msgid ""
+"Where the last line is a more compact representation. Notice then that the :ref:`matrices from "
+"linear regression <LS_multiple_X_MLR>` are:"
+msgstr ""
+"wobei die letzte Zeile eine kompaktere Darstellung ist. Die :ref:`Matrizen aus der linearen "
+"Regression <LS_multiple_X_MLR>` lauten dann:"
+
+#: design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst
+msgid ""
+"Some things to note are (1) the :index:`orthogonality` of the columns of :math:`\\mathbf{X}` and "
+"(2) the interpretation of these coefficients."
+msgstr ""
+"Beachtenswert sind (1) die :index:`Orthogonalität <orthogonality>` der Spalten von "
+":math:`\\mathbf{X}` und (2) die Interpretation dieser Koeffizienten."
+
+#: design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst
+msgid ""
+"Note how the :math:`\\mathbf{X}^T\\mathbf{X}` matrix has only zeros on the off-diagonals: it "
+"indicates that the columns of :math:`\\mathbf{X}` are orthogonal to each other and confirms, "
+"algebraically, what we knew intuitively. The change we made in temperature, :math:`T`, was "
+"independent of the changes we made in substrate concentration, :math:`S`. This means that we can "
+"separately calculate *and interpret* the slope coefficients in the model."
+msgstr ""
+"Beachten Sie, dass die Matrix :math:`\\mathbf{X}^T\\mathbf{X}` außerhalb der Diagonale nur Nullen "
+"hat: Das zeigt, dass die Spalten von :math:`\\mathbf{X}` orthogonal zueinander sind, und bestätigt"
+" algebraisch, was wir intuitiv wussten. Die Änderung der Temperatur :math:`T` war unabhängig von "
+"den Änderungen der Substratkonzentration :math:`S`. Das bedeutet, dass wir die "
+"Steigungskoeffizienten im Modell getrennt berechnen *und interpretieren* können."
+
+#: design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst
+msgid ""
+"What is the interpretation of, for example, :math:`b_T = -5`?  Recall, from the section on "
+":ref:`linear regression interpretation <MLR_coefficient_interpretation>`, that it is the effect of"
+" increasing the temperature by **1 unit**. In this case, the :math:`x_T` variable has been "
+"normalized, but this slope coefficient represents the effect of changing :math:`x_T` from 0 to 1, "
+"which in the original units of the variables is a change from 346 to 354 K, that is, an 8 K "
+"increase in temperature. It equally well represents the effect of changing :math:`x_T` from "
+":math:`-1` to 0: a change from 338 K to 346 K decreases conversion by 5%. Because the model has an"
+" interaction term, this holds at the baseline substrate level, :math:`x_S = 0`; at another "
+"substrate level the slope is :math:`b_T + b_{TS}x_S`."
+msgstr ""
+"Wie ist zum Beispiel :math:`b_T = -5` zu interpretieren? Aus dem Abschnitt über die "
+":ref:`Interpretation der linearen Regression <MLR_coefficient_interpretation>` wissen Sie, dass es"
+" der Effekt ist, wenn die Temperatur um **1 Einheit** erhöht wird. Hier wurde die Variable "
+":math:`x_T` normiert; dieser Steigungskoeffizient gibt den Effekt an, wenn :math:`x_T` von 0 auf 1"
+" geändert wird, und das ist in den ursprünglichen Einheiten der Variablen eine Änderung von 346 "
+"auf 354 K, also eine Temperaturerhöhung um 8 K. Ebenso gibt er den Effekt an, wenn :math:`x_T` von"
+" :math:`-1` auf 0 geändert wird: Eine Änderung von 338 K auf 346 K senkt den Umsatz um 5 %. Weil "
+"das Modell einen Wechselwirkungsterm hat, gilt dies am Ausgangspunkt der Substratkonzentration, "
+":math:`x_S = 0`; bei einer anderen Substratkonzentration ist die Steigung :math:`b_T + b_{TS}x_S`."
+
+#: design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst
+msgid ""
+"Similarly, the slope coefficient for :math:`b_S = -3` represents the expected decrease in "
+"conversion when :math:`S` is increased from 1.50 g/L to 1.75 g/L."
+msgstr ""
+"Entsprechend gibt der Steigungskoeffizient :math:`b_S = -3` die erwartete Abnahme des Umsatzes an,"
+" wenn :math:`S` von 1,50 g/L auf 1,75 g/L erhöht wird."
+
+#: design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst
+msgid ""
+"Now contrast these numbers with those in the :ref:`graphical analysis done previously <DOE-two-"
+"level-factorials-main-effects>` and repeated below. They are the same, as long as we are careful "
+"to interpret them as the change over **half the range**."
+msgstr ""
+"Vergleichen Sie diese Zahlen nun mit denen der :ref:`früheren grafischen Auswertung <DOE-two-"
+"level-factorials-main-effects>`, die unten wiederholt wird. Sie sind gleich, solange wir darauf "
+"achten, sie als Änderung über die **halbe Spannweite** zu interpretieren."
+
+#: design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst
+msgid ""
+"A square with the conversion at each corner, for temperature T at 338 K and 354 K on the "
+"horizontal axis and substrate concentration S at 1.25 and 1.75 g/L on the vertical axis: 69 at low"
+" T and low S, 60 at high T and low S, 64 at low T and high S, and 53 at high T and high S. Two "
+"ovals join the values at each temperature, and a note gives the effect of substrate concentration:"
+" 53 - 60 = -7 and 64 - 69 = -5, an average of -6% per 0.5 g/L, or -3% per 0.25 g/L. Two ovals join"
+" the values at each concentration, and a note gives the effect of temperature: 53 - 64 = -11 and "
+"60 - 69 = -9, an average of -10% per 16 K, or -5% per 8 K."
+msgstr ""
+"Ein Quadrat mit dem Umsatz an jeder Ecke, für die Temperatur T bei 338 K und 354 K auf der "
+"waagerechten Achse und die Substratkonzentration S bei 1,25 und 1,75 g/L auf der senkrechten "
+"Achse: 69 bei niedrigem T und niedrigem S, 60 bei hohem T und niedrigem S, 64 bei niedrigem T und "
+"hohem S und 53 bei hohem T und hohem S. Zwei Ovale verbinden die Werte bei jeder Temperatur, und "
+"eine Anmerkung nennt den Effekt der Substratkonzentration: 53 - 60 = -7 und 64 - 69 = -5, im "
+"Mittel -6 % je 0,5 g/L oder -3 % je 0,25 g/L. Zwei Ovale verbinden die Werte bei jeder "
+"Konzentration, und eine Anmerkung nennt den Effekt der Temperatur: 53 - 64 = -11 und 60 - 69 = -9,"
+" im Mittel -10 % je 16 K oder -5 % je 8 K."
+
+#: design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst
+msgid ""
+"The 61.5 term in the least squares model is the expected conversion at the baseline conditions. "
+"Notice from the least squares equations how it is just the average of the four experimental "
+"values: no run at the center is among the values the model was fitted to. The baseline itself was "
+"run in the :ref:`one-at-a-time example <DOE-COST-approach>`, and gave approximately 63%. With a "
+"single baseline run, that gap of 1.5 is consistent with the slight curvature of the surface "
+"plotted in the previous section, but does not establish it."
+msgstr ""
+"Der Term 61,5 im Kleinste-Quadrate-Modell ist der erwartete Umsatz bei den Bedingungen des "
+"Ausgangspunkts. Aus den Kleinste-Quadrate-Gleichungen ist zu erkennen, dass er einfach der "
+"Mittelwert der vier Versuchswerte ist: Unter den Werten, an die das Modell angepasst wurde, ist "
+"kein Lauf im Zentrum. Der Ausgangspunkt selbst wurde im :ref:`Beispiel, in dem ein Faktor nach dem"
+" anderen geändert wird, <DOE-COST-approach>` ausgeführt und ergab etwa 63 %. Bei einem einzigen "
+"Lauf am Ausgangspunkt passt dieser Abstand von 1,5 zu der leichten Krümmung der Fläche, die im "
+"vorigen Abschnitt dargestellt ist, weist sie aber nicht nach."
+
+#: design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst
+msgid ""
+"Let's return to the :ref:`system with high interaction <DOE-two-level-factorials-interaction-"
+"effects>` where the four outcome values in standard order were 77, 79, 81 and 89. Looking back, "
+"the baseline operation was :math:`T` = 395 K and :math:`S = \\frac{1.25 + 0.5}{2}` = 0.875 g/L; "
+"you should prove to yourself that the least squares model is"
+msgstr ""
+"Kehren wir zum :ref:`System mit starker Wechselwirkung <DOE-two-level-factorials-interaction-"
+"effects>` zurück, bei dem die vier Werte der Zielgröße in Standardreihenfolge 77, 79, 81 und 89 "
+"waren. Der Ausgangspunkt lag dort bei :math:`T` = 395 K und :math:`S = \\frac{1.25 + 0.5}{2}` = "
+"0,875 g/L. Überzeugen Sie sich selbst davon, dass das Kleinste-Quadrate-Modell wie folgt lautet:"
+
+#: design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst
+msgid ""
+"The interaction term can now be readily interpreted: it adds 1.5 units of conversion when "
+"temperature and substrate concentration are at the same level (both high or both low), and "
+"subtracts 1.5 units when they are at opposite levels. It is half the interaction of 3 calculated "
+"by hand in the previous section, because a coefficient is the change over half the range. If "
+":math:`T` is at the high level and :math:`S` is at the low level, then the least squares model "
+"shows that conversion is expected at :math:`81.5 + 2.5 - 3.5 - 1.5 = 79`. The interaction term has"
+" *decreased* conversion by 1.5 units."
+msgstr ""
+"Der Wechselwirkungsterm lässt sich nun leicht interpretieren: Er addiert 1,5 Einheiten Umsatz, "
+"wenn Temperatur und Substratkonzentration auf derselben Stufe liegen (beide hoch oder beide "
+"niedrig), und zieht 1,5 Einheiten ab, wenn sie auf entgegengesetzten Stufen liegen. Er ist die "
+"Hälfte der Wechselwirkung von 3, die im vorigen Abschnitt von Hand berechnet wurde, denn ein "
+"Koeffizient ist die Änderung über die halbe Spannweite. Liegt :math:`T` auf der hohen Stufe und "
+":math:`S` auf der niedrigen Stufe, so zeigt das Kleinste-Quadrate-Modell, dass ein Umsatz von "
+":math:`81.5 + 2.5 - 3.5 - 1.5 = 79` zu erwarten ist. Der Wechselwirkungsterm hat den Umsatz um 1,5"
+" Einheiten *verringert*."
+
+#: design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst
+msgid "Nonlinear response surface with the fitted least-squares surface below it"
+msgstr "Nichtlineare Wirkungsfläche mit der angepassten Kleinste-Quadrate-Fläche darunter"
+
+#: design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst
+msgid ""
+"Finally, out of interest, the nonlinear surface that was used to generate the experimental data "
+"for the interacting system is shaded in the illustration. In practice we never know what this "
+"surface looks like, but we estimate it with the least squares surface, which appears as the grid "
+"below the nonlinear surface (the figure's legend calls it a plane). Because of the interaction "
+"term this fitted surface is not a plane: it is twisted. The corners of the box are outer levels at"
+" which we ran the factorial experiments."
+msgstr ""
+"Zum Schluss, als interessante Ergänzung: Die nichtlineare Fläche, mit der die Versuchsdaten für "
+"das System mit Wechselwirkung erzeugt wurden, ist in der Abbildung schattiert. In der Praxis "
+"wissen wir nie, wie diese Fläche aussieht, aber wir schätzen sie mit der Kleinste-Quadrate-Fläche,"
+" die als Gitter unter der nichtlinearen Fläche zu sehen ist (die Legende der Abbildung nennt sie "
+"*plane*, also Ebene). Wegen des Wechselwirkungsterms ist diese angepasste Fläche keine Ebene: Sie "
+"ist verdreht. Die Ecken des Kastens sind die äußeren Stufen, auf denen wir die faktoriellen "
+"Versuche durchgeführt haben."
+
+#: design-analysis-experiments/full-factorial-designs/analysis-by-least-squares-modelling.rst
+msgid ""
+"The fitted surface passes exactly through the four corner values, because we have used the four "
+"values to estimate four model parameters. There are no degrees of freedom left, and the model's "
+"residuals are therefore zero. Obviously, the linear model will be less accurate away from the "
+"corner points when the true system is nonlinear, but it is a useful model over the region in which"
+" we will use it later in the :ref:`section on response surface methods <DOE-RSM>`."
+msgstr ""
+"Die angepasste Fläche verläuft genau durch die vier Eckwerte, weil wir die vier Werte verwendet "
+"haben, um vier Modellparameter zu schätzen. Es sind keine Freiheitsgrade übrig, und die Residuen "
+"des Modells sind daher null. Natürlich ist das lineare Modell abseits der Eckpunkte weniger genau,"
+" wenn das wahre System nichtlinear ist, aber es ist ein nützliches Modell in dem Bereich, in dem "
+"wir es später im :ref:`Abschnitt über Wirkungsflächenmethoden <DOE-RSM>` verwenden."

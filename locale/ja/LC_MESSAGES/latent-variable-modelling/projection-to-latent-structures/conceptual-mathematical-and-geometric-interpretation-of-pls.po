@@ -1,0 +1,276 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: latent-variable-modelling/projection-to-latent-structures/conceptual-mathematical-and-geometric-interpretation-of-pls.rst
+msgid "A conceptual explanation of PLS"
+msgstr "PLS の概念的な説明"
+
+#: latent-variable-modelling/projection-to-latent-structures/conceptual-mathematical-and-geometric-interpretation-of-pls.rst
+msgid ""
+"Now that you are comfortable with the concept of a latent variable using PCA and PCR, you can "
+"interpret PLS as a latent variable model, but one that has a different objective function. In PCA "
+"the objective function was to calculate each latent variable so that it best explains the "
+"available variance in :math:`\\mathbf{X}_a`, where the subscript :math:`a` refers to the matrix "
+":math:`\\mathbf{X}` *before* extracting the :math:`a^\\text{th}` component."
+msgstr ""
+"PCA と PCR を通じて潜在変数の考え方に慣れたので、PLS も潜在変数モデルとして解釈できます。ただし、目的関数が異なります。PCA の目的関数は、\\ "
+":math:`\\mathbf{X}_a` にある分散を最もよく説明するように、それぞれの潜在変数を計算することでした。ここで添字 :math:`a` は、\\ "
+":math:`a^\\text{th}` 番目の成分を抽出する\\ **前**\\ の行列 :math:`\\mathbf{X}` を指します。"
+
+#: latent-variable-modelling/projection-to-latent-structures/conceptual-mathematical-and-geometric-interpretation-of-pls.rst
+msgid ""
+"In PLS, we also find these latent variables, but we find them so they explain "
+":math:`\\mathbf{X}_a` well and explain :math:`\\mathbf{Y}_a` well, and so that these latent "
+"variables have a strong relationship between :math:`\\mathbf{X}_a` and :math:`\\mathbf{Y}_a`."
+msgstr ""
+"PLS でも同じように潜在変数を求めます。ただし、潜在変数が :math:`\\mathbf{X}_a` をよく説明し、\\ :math:`\\mathbf{Y}_a` もよく説明し、さらに "
+":math:`\\mathbf{X}_a` と :math:`\\mathbf{Y}_a` の間に強い関係をもつように求めます。"
+
+#: latent-variable-modelling/projection-to-latent-structures/conceptual-mathematical-and-geometric-interpretation-of-pls.rst
+msgid "In other words, each PLS component is a trade-off among three objectives:"
+msgstr "言い換えると、PLS の各成分は、次の三つの目的の間のトレードオフです。"
+
+#: latent-variable-modelling/projection-to-latent-structures/conceptual-mathematical-and-geometric-interpretation-of-pls.rst
+msgid "A good explanation of the |X|-space."
+msgstr "|X| 空間をよく説明すること。"
+
+#: latent-variable-modelling/projection-to-latent-structures/conceptual-mathematical-and-geometric-interpretation-of-pls.rst
+msgid "A good explanation of the |Y|-space."
+msgstr "|Y| 空間をよく説明すること。"
+
+#: latent-variable-modelling/projection-to-latent-structures/conceptual-mathematical-and-geometric-interpretation-of-pls.rst
+msgid "A strong relationship between the |X|- and |Y|-space."
+msgstr "|X| 空間と |Y| 空間の間に強い関係があること。"
+
+#: latent-variable-modelling/projection-to-latent-structures/conceptual-mathematical-and-geometric-interpretation-of-pls.rst
+msgid ""
+"None of the three is maximized on its own; the next section shows that it is their product which "
+"is maximized."
+msgstr "三つのうちのどれかが単独で最大化されるのではありません。次の節で、最大化されるのは三つの積であることを示します。"
+
+#: latent-variable-modelling/projection-to-latent-structures/conceptual-mathematical-and-geometric-interpretation-of-pls.rst
+msgid "A mathematical/statistical interpretation of PLS"
+msgstr "PLS の数学的・統計的な解釈"
+
+#: latent-variable-modelling/projection-to-latent-structures/conceptual-mathematical-and-geometric-interpretation-of-pls.rst
+msgid ""
+"We will get back to the :ref:`mathematical details later on <LVM_PLS_calculation>`, but we will "
+"consider our conceptual explanation above in terms of mathematical symbols."
+msgstr ":ref:`数学的な詳細は後で <LVM_PLS_calculation>`\\ 扱いますが、ここでは、上の概念的な説明を数学の記号で考えます。"
+
+#: latent-variable-modelling/projection-to-latent-structures/conceptual-mathematical-and-geometric-interpretation-of-pls.rst
+msgid ""
+"In PCA, the objective was to best explain :math:`\\mathbf{X}_a`. To do this we calculated scores, "
+"|T|, and loadings |P|, so that each component, :math:`\\mathbf{t}_a`, had the greatest variance, "
+"while keeping the loading direction, :math:`\\mathbf{p}_a`, constrained to a unit vector."
+msgstr ""
+"PCA の目的は、\\ :math:`\\mathbf{X}_a` を最もよく説明することでした。そのために、ローディングの方向 :math:`\\mathbf{p}_a` "
+"を単位ベクトルに制約したうえで、各成分 :math:`\\mathbf{t}_a` の分散が最大になるように、スコア |T| とローディング |P| を計算しました。"
+
+#: latent-variable-modelling/projection-to-latent-structures/conceptual-mathematical-and-geometric-interpretation-of-pls.rst
+msgid ""
+"The above was shown to be a concise mathematical way to state that these scores and loadings best "
+"explain |X|; no other loading direction will have greater variance of :math:`\\mathbf{t}_a`. (The "
+"scores have mean of zero, so their variance is proportional to :math:`\\mathbf{t}'_a "
+"\\mathbf{t}_a`)."
+msgstr ""
+"先に示したように、上の式は、これらのスコアとローディングが |X| を最もよく説明することを、数学的に簡潔に表したものです。\\ :math:`\\mathbf{t}_a` "
+"の分散がこれより大きくなるローディングの方向はありません。（スコアの平均はゼロなので、その分散は :math:`\\mathbf{t}'_a \\mathbf{t}_a` に比例します。）"
+
+#: latent-variable-modelling/projection-to-latent-structures/conceptual-mathematical-and-geometric-interpretation-of-pls.rst
+msgid ""
+"For PCA, for the :math:`a^\\text{th}` component, we can calculate the scores as follows (we are "
+"projecting the values in :math:`\\mathbf{X}_a` onto the loading direction :math:`\\mathbf{p}_a`):"
+msgstr ""
+"PCA の :math:`a^\\text{th}` 番目の成分のスコアは、次のように計算できます（\\ :math:`\\mathbf{X}_a` の値をローディングの方向 "
+":math:`\\mathbf{p}_a` に射影しています）。"
+
+#: latent-variable-modelling/projection-to-latent-structures/conceptual-mathematical-and-geometric-interpretation-of-pls.rst
+msgid ""
+"Now let's look at PLS. Earlier we said that PLS extracts a single set of scores, |T|, from |X| and"
+" |Y| simultaneously. That was a simplification.  PLS actually extracts two sets of scores, one set"
+" for |X| and another set for |Y|. We write these scores for each space as:"
+msgstr ""
+"次に PLS を見てみましょう。先に、PLS は |X| と |Y| から同時に 1 組のスコア |T| を抽出すると述べました。これは簡略化した説明です。PLS は実際には、\\ |X| "
+"のスコアと |Y| のスコアの 2 組を抽出します。それぞれの空間のスコアを次のように書きます。"
+
+#: latent-variable-modelling/projection-to-latent-structures/conceptual-mathematical-and-geometric-interpretation-of-pls.rst
+msgid ""
+"The objective of PLS is to extract these scores so that they have *maximal covariance*. Let's take"
+" a look at this. :ref:`Covariance was shown <LS_covariance>` to be:"
+msgstr ""
+"PLS の目的は、これらのスコアを、\\ **共分散が最大**\\ になるように抽出することです。これを見ていきましょう。\\ :ref:`共分散は、先に示したように "
+"<LS_covariance>`\\ 次の式で表されます。"
+
+#: latent-variable-modelling/projection-to-latent-structures/conceptual-mathematical-and-geometric-interpretation-of-pls.rst
+msgid ""
+"Using the fact that these scores have mean of zero, the covariance is proportional (with a "
+"constant scaling factor of :math:`1/(N-1)`) to :math:`\\mathbf{t}'_a \\mathbf{u}_a`. So in "
+"summary, each component in PLS is maximizing that covariance, or the dot product: "
+":math:`\\mathbf{t}'_a \\mathbf{u}_a`."
+msgstr ""
+"これらのスコアの平均はゼロなので、共分散は :math:`\\mathbf{t}'_a \\mathbf{u}_a` に比例します（比例定数は :math:`1/(N-1)`\\ "
+"）。まとめると、PLS の各成分は、この共分散、つまり内積 :math:`\\mathbf{t}'_a \\mathbf{u}_a` を最大にします。"
+
+#: latent-variable-modelling/projection-to-latent-structures/conceptual-mathematical-and-geometric-interpretation-of-pls.rst
+msgid ""
+"Now covariance is a hard number to interpret; a large covariance can come from a strong "
+"relationship, or *correlation*, between two vectors, or from large variances in either of them. So"
+" it is actually more informative to rewrite covariance in terms of :ref:`correlations "
+"<LS_correlation>` and variances:"
+msgstr ""
+"ところで、共分散は解釈しにくい数値です。共分散が大きいのは、二つのベクトルの関係、つまり\\ **相関**\\ "
+"が強いためかもしれませんし、どちらかのベクトルの分散が大きいためかもしれません。そこで、共分散を\\ :ref:`相関 <LS_correlation>`\\ "
+"と分散で書き直すほうが、多くのことが分かります。"
+
+#: latent-variable-modelling/projection-to-latent-structures/conceptual-mathematical-and-geometric-interpretation-of-pls.rst
+msgid ""
+"As this shows then, maximizing the covariance between :math:`\\mathbf{t}_a` and "
+":math:`\\mathbf{u}_a` is maximizing the product of the 3 objectives mentioned earlier:"
+msgstr ""
+"この式が示すように、\\ :math:`\\mathbf{t}_a` と :math:`\\mathbf{u}_a` の共分散を最大にすることは、先に述べた 3 つの目的の積を最大にすることです。"
+
+#: latent-variable-modelling/projection-to-latent-structures/conceptual-mathematical-and-geometric-interpretation-of-pls.rst
+msgid "The explanation of the |X|-space: given by :math:`\\sqrt{\\mathbf{t}'_a \\mathbf{t}_a}`"
+msgstr "|X| 空間の説明：\\ :math:`\\sqrt{\\mathbf{t}'_a \\mathbf{t}_a}` で与えられる"
+
+#: latent-variable-modelling/projection-to-latent-structures/conceptual-mathematical-and-geometric-interpretation-of-pls.rst
+msgid "The explanation of the |Y|-space: given by :math:`\\sqrt{\\mathbf{u}'_a \\mathbf{u}_a}`"
+msgstr "|Y| 空間の説明：\\ :math:`\\sqrt{\\mathbf{u}'_a \\mathbf{u}_a}` で与えられる"
+
+#: latent-variable-modelling/projection-to-latent-structures/conceptual-mathematical-and-geometric-interpretation-of-pls.rst
+msgid ""
+"The relationship between the |X|- and |Y|-space: given by "
+":math:`\\text{correlation}\\left(\\mathbf{t}_a, \\mathbf{u}_a\\right)`"
+msgstr "|X| 空間と |Y| 空間の関係：\\ :math:`\\text{correlation}\\left(\\mathbf{t}_a, \\mathbf{u}_a\\right)` で与えられる"
+
+#: latent-variable-modelling/projection-to-latent-structures/conceptual-mathematical-and-geometric-interpretation-of-pls.rst
+msgid ""
+"Maximizing a product does not maximize each of its factors. A PLS component gives up some of the "
+"variance it could explain in |X| (the PCA direction explains more), and some of the correlation it"
+" could have with |Y|, to make the product of the three as large as possible."
+msgstr ""
+"積を最大にしても、そのそれぞれの因数が最大になるわけではありません。PLS の成分は、三つの積をできるだけ大きくするために、\\ |X| で説明できたはずの分散の一部（PCA "
+"の方向のほうが多く説明します）と、\\ |Y| との間に得られたはずの相関の一部をあきらめます。"
+
+#: latent-variable-modelling/projection-to-latent-structures/conceptual-mathematical-and-geometric-interpretation-of-pls.rst
+msgid ""
+"These scores, :math:`\\mathbf{t}_a` and :math:`\\mathbf{u}_a`, are found subject to the "
+"constraints that :math:`\\mathbf{\\mathbf{w}'_a \\mathbf{w}_a} = 1.0` and "
+":math:`\\mathbf{\\mathbf{c}'_a \\mathbf{c}_a} = 1.0`. This is similar to PCA, where the loadings "
+":math:`\\mathbf{p}_a` were constrained to unit length. In this statement of the objective we "
+"constrain the weights for |X|, called :math:`\\mathbf{w}_a`, and the loadings for |Y|, called "
+":math:`\\mathbf{c}_a`, to unit length. The :ref:`NIPALS algorithm <LVM_PLS_calculation>` finds the"
+" same directions, but keeps only :math:`\\mathbf{w}_a` at unit length: it leaves "
+":math:`\\mathbf{c}_a` as the regression slopes of :math:`\\mathbf{Y}_a` on :math:`\\mathbf{t}_a`, "
+"so the :math:`\\mathbf{c}_a` and :math:`\\mathbf{u}_a` it reports differ from the unit-length "
+"versions by a scale factor."
+msgstr ""
+"これらのスコア :math:`\\mathbf{t}_a` と :math:`\\mathbf{u}_a` は、\\ :math:`\\mathbf{\\mathbf{w}'_a "
+"\\mathbf{w}_a} = 1.0` と :math:`\\mathbf{\\mathbf{c}'_a \\mathbf{c}_a} = 1.0` "
+"という制約のもとで求めます。これは、ローディング :math:`\\mathbf{p}_a` を単位長さに制約した PCA と似ています。この形で目的を表すときは、\\ "
+":math:`\\mathbf{w}_a` と呼ばれる |X| の重みと、\\ :math:`\\mathbf{c}_a` と呼ばれる |Y| のローディングを単位長さに制約します。\\ "
+":ref:`NIPALS アルゴリズム <LVM_PLS_calculation>`\\ でも同じ方向が求まりますが、単位長さに保つのは :math:`\\mathbf{w}_a` だけです。\\"
+" :math:`\\mathbf{c}_a` は、\\ :math:`\\mathbf{t}_a` に対する :math:`\\mathbf{Y}_a` "
+"の回帰の傾きのままにします。そのため、NIPALS アルゴリズムが出力する :math:`\\mathbf{c}_a` と :math:`\\mathbf{u}_a` "
+"は、単位長さにしたものとは定数倍だけ異なります。"
+
+#: latent-variable-modelling/projection-to-latent-structures/conceptual-mathematical-and-geometric-interpretation-of-pls.rst
+msgid ""
+"The above is the criterion that each component of the NIPALS algorithm satisfies, on the deflated "
+"matrices :math:`\\mathbf{X}_a` and :math:`\\mathbf{Y}_a`. A closely related variant, `known as "
+"SIMPLS <https://literature.learnche.org/item/79/simpls-an-alternative-approach-to-partial-least-"
+"squares-regression>`_, maximizes the same covariance without deflating |X| and |Y|, with the "
+"scores constrained to be orthogonal; the two give the same model for a single |y|-variable, and "
+"slightly different models for several."
+msgstr ""
+"以上が、NIPALS アルゴリズムの各成分が、デフレーションした行列 :math:`\\mathbf{X}_a` と :math:`\\mathbf{Y}_a` "
+"について満たす基準です。これと密接に関係する変種に `SIMPLS と呼ばれるもの <https://literature.learnche.org/item/79/simpls-an-"
+"alternative-approach-to-partial-least-squares-regression>`__\\ があります。SIMPLS は、\\ |X| と |Y| "
+"をデフレーションせずに、スコアが互いに直交するという制約のもとで、同じ共分散を最大にします。\\ |y| "
+"変数が一つのときは、二つの方法から同じモデルが得られ、複数のときは、わずかに異なるモデルが得られます。"
+
+#: latent-variable-modelling/projection-to-latent-structures/conceptual-mathematical-and-geometric-interpretation-of-pls.rst
+msgid "A geometric interpretation of PLS"
+msgstr "PLS の幾何学的な解釈"
+
+#: latent-variable-modelling/projection-to-latent-structures/conceptual-mathematical-and-geometric-interpretation-of-pls.rst
+msgid ""
+":ref:`As we did with PCA <LVM_PCA_geometric_interpretation>`, let's take a geometric look at the "
+"PLS model space. In the illustration below we happen to have :math:`K=3` variables in |X|, and "
+":math:`M=3` variables in |Y|. (In general :math:`K \\neq M`, but :math:`K=M=3` make explanation in"
+" the figures easier.)  Once the data are centered and scaled we have just shifted our coordinate "
+"system to the origin. Notice that there is one dot in |X| for each dot in |Y|. Each dot represents"
+" a row from the corresponding |X| and |Y| matrix."
+msgstr ""
+":ref:`PCA のときと同じように <LVM_PCA_geometric_interpretation>`\\ 、PLS のモデル空間を幾何学的に見てみましょう。下の図では、\\ |X| "
+"の変数が :math:`K=3` 個、\\ |Y| の変数が :math:`M=3` 個です。（一般には :math:`K \\neq M` ですが、\\ :math:`K=M=3` "
+"とすると図で説明しやすくなります。）データの中心化とスケーリングは、座標系を原点に移しただけです。\\ |X| の点の一つ一つに、\\ |Y| "
+"の点が一つずつ対応していることに注目してください。それぞれの点は、対応する |X| 行列と |Y| 行列の一つの行を表します。"
+
+#: latent-variable-modelling/projection-to-latent-structures/conceptual-mathematical-and-geometric-interpretation-of-pls.rst
+msgid ""
+"Two panels. Left: a centred swarm of points in the axes x1, x2 and x3. Right: a second centred "
+"swarm of points, in the axes y1, y2 and y3, which lies in a narrow band."
+msgstr "二つの図。左：軸 x1、x2、x3 の中の、中心化された点の群れ。右：軸 y1、y2、y3 の中の、中心化されたもう一つの点の群れ。細い帯の中に収まっている。"
+
+#: latent-variable-modelling/projection-to-latent-structures/conceptual-mathematical-and-geometric-interpretation-of-pls.rst
+msgid ""
+"We assume here that you understand how the scores are the perpendicular projection of each data "
+"point onto each direction vector (if not, please review the :ref:`relevant section "
+"<LVM_PCA_geometric_interpretation>` in the PCA section). In PLS though, the direction vectors, "
+":math:`\\mathbf{w}_1` and :math:`\\mathbf{c}_1`, are found and each observation is projected onto "
+"the direction. The point at which each observation lands is called the |X|-space score, "
+":math:`t_i`, or the |Y|-space score, :math:`u_i`. These scores are found so that the covariance "
+"between the :math:`t`-values and :math:`u`-values is maximized."
+msgstr ""
+"ここでは、スコアが各データ点から各方向ベクトルへの垂直な射影であることを理解しているものとします（そうでない場合は、PCA の\\ :ref:`該当する節 "
+"<LVM_PCA_geometric_interpretation>`\\ を復習してください）。一方 PLS では、方向ベクトル :math:`\\mathbf{w}_1` と "
+":math:`\\mathbf{c}_1` を求め、各観測をその方向に射影します。各観測が射影された点の位置を、\\ |X| 空間のスコア :math:`t_i`\\ 、または |Y| "
+"空間のスコア :math:`u_i` と呼びます。これらのスコアは、\\ :math:`t` の値と :math:`u` の値の共分散が最大になるように求めます。"
+
+#: latent-variable-modelling/projection-to-latent-structures/conceptual-mathematical-and-geometric-interpretation-of-pls.rst
+msgid ""
+"Two panels. Left: the swarm of points in the X-space with a line through the origin labelled 1st "
+"component (w1); perpendicular lines join two points to it, and one of them marks a score t_i. "
+"Right: the swarm of points in the Y-space with a line through the origin labelled 1st component "
+"(c1); a perpendicular line from one point marks a score u_i."
+msgstr ""
+"二つの図。左：X 空間の点の群れと、原点を通る直線。直線には「1st component (w1)」（第一成分）と書かれている。二つの点が垂線でこの直線と結ばれ、そのうちの一つがスコア t_i "
+"を示す。右：Y 空間の点の群れと、原点を通る直線。直線には「1st component (c1)」（第一成分）と書かれている。一つの点からの垂線がスコア u_i を示す。"
+
+#: latent-variable-modelling/projection-to-latent-structures/conceptual-mathematical-and-geometric-interpretation-of-pls.rst
+msgid ""
+"As :ref:`explained above <LVM-PLS-conceptual-interpretation>`, this means that the latent variable"
+" directions are oriented as a trade-off between explaining |X|, explaining |Y|, and having a "
+"strong relationship between |X| and |Y|."
+msgstr ""
+":ref:`上で説明したように <LVM-PLS-conceptual-interpretation>`\\ 、これは、潜在変数の方向が、\\ |X| を説明すること、\\ |Y| "
+"を説明すること、\\ |X| と |Y| の間に強い関係をもつことの間のトレードオフとして決まることを意味します。"
+
+#: latent-variable-modelling/projection-to-latent-structures/conceptual-mathematical-and-geometric-interpretation-of-pls.rst
+msgid ""
+"The second component is then found so that it is orthogonal to the first component in the |X| "
+"space (in the |Y|-space the directions :math:`\\mathbf{c}_1` and :math:`\\mathbf{c}_2` are in "
+"general not orthogonal). For this second component the points are first deflated, that is, the "
+"part along the first component is removed, and then projected onto :math:`\\mathbf{w}_2`; see the "
+":ref:`difference between W and R <LVM_PLS_W_and_R>`."
+msgstr ""
+"続いて、\\ |X| 空間で第一成分と直交するように第二成分を求めます（\\ |Y| 空間では、方向 :math:`\\mathbf{c}_1` と :math:`\\mathbf{c}_2` "
+"は一般に直交しません）。この第二成分では、まず点のデフレーションを行い、つまり第一成分に沿った部分を取り除き、それから :math:`\\mathbf{w}_2` に射影します。\\ "
+":ref:`W と R の違い <LVM_PLS_W_and_R>`\\ を参照してください。"
+
+#: latent-variable-modelling/projection-to-latent-structures/conceptual-mathematical-and-geometric-interpretation-of-pls.rst
+msgid ""
+"Two panels. Left: the X-space with the 1st component (w1), a 2nd component (w2) perpendicular to "
+"it, and a dotted rectangle that outlines the plane they span. Right: the Y-space with the 1st "
+"component (c1) and a 2nd component (c2) that crosses it at the origin."
+msgstr ""
+"二つの図。左：X 空間と、第一成分「1st component (w1)」、それに垂直な第二成分「2nd component (w2)」、そして二つの成分が張る平面の輪郭を示す点線の長方形。右：Y"
+" 空間と、第一成分「1st component (c1)」、そして原点でそれと交わる第二成分「2nd component (c2)」。"

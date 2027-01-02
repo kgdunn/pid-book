@@ -1,0 +1,109 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: latent-variable-modelling/principal-component-analysis/latent-variable-contribution-plots.rst
+msgid "Latent variable contribution plots"
+msgstr "잠재변수 기여도 그림"
+
+#: latent-variable-modelling/principal-component-analysis/latent-variable-contribution-plots.rst
+msgid ""
+"We have previously seen how :index:`contribution plots` are constructed for a :ref:`score value "
+"<LVM_interpreting_scores>` and for the :ref:`SPE <LVM-interpreting-SPE-residuals>`. This section "
+"repeats both and adds the contribution to |T2|. We break down the value, such as SPE, into its "
+"individual terms, one from each variable. Then we plot these |K| contribution values as a bar "
+"chart."
+msgstr ""
+"앞에서 :ref:`스코어 값 <LVM_interpreting_scores>`\\ 과 :ref:`SPE <LVM-interpreting-SPE-residuals>`\\ 에 대해 "
+":index:`기여도 그림 <contribution plots>`\\ 을 만드는 방법을 보았습니다. 이 절에서는 이 두 가지를 다시 다루고 |T2|\\ 에 대한 기여도를 "
+"추가합니다. SPE와 같은 값을, 변수마다 하나씩 있는 개별 항으로 나눕니다. 그런 다음 이 |K|\\ 개의 기여도 값을 막대 그림으로 나타냅니다."
+
+#: latent-variable-modelling/principal-component-analysis/latent-variable-contribution-plots.rst
+msgid ""
+"There are :math:`K` contribution terms for a score: :math:`t_{i,a} = \\mathbf{x}'_{i} "
+"\\mathbf{p}_a`:"
+msgstr "스코어에는 :math:`K`\\ 개의 기여도 항이 있습니다: :math:`t_{i,a} = \\mathbf{x}'_{i} \\mathbf{p}_a`."
+
+#: latent-variable-modelling/principal-component-analysis/latent-variable-contribution-plots.rst
+msgid ""
+"The contribution to |T2| is similar to a score contribution, except we sum the score contributions"
+" over all :math:`A` components, each weighted by :math:`t_{i,a}/s_a^2`, where :math:`s_a^2` is the"
+" variance of the :math:`a^\\text{th}` score. The :math:`K` contributions are the terms of the "
+"outer sum, and they add up to :math:`T^2_i`:"
+msgstr ""
+"|T2|\\ 에 대한 기여도는 스코어 기여도와 비슷합니다. 다만 스코어 기여도를 :math:`A`\\ 개의 성분 전체에 대해 더하며, 각각에 "
+":math:`t_{i,a}/s_a^2`\\ 을 가중치로 곱합니다. 여기서 :math:`s_a^2`\\ 은 :math:`a^\\text{th}`\\ 번째 스코어의 분산입니다. "
+":math:`K`\\ 개의 기여도는 바깥쪽 합의 항들이며, 모두 더하면 :math:`T^2_i`\\ 가 됩니다."
+
+#: latent-variable-modelling/principal-component-analysis/latent-variable-contribution-plots.rst
+msgid ""
+"For SPE = :math:`\\sqrt{\\mathbf{e}'_{i}\\mathbf{e}_{i}}`, where :math:`\\mathbf{e}'_{i} = "
+"\\mathbf{x}'_i - \\widehat{\\mathbf{x}}'_{i}`, the bars in the contribution plots are:"
+msgstr ""
+"SPE = :math:`\\sqrt{\\mathbf{e}'_{i}\\mathbf{e}_{i}}`\\ 이고 :math:`\\mathbf{e}'_{i} = "
+"\\mathbf{x}'_i - \\widehat{\\mathbf{x}}'_{i}`\\ 일 때, 기여도 그림의 막대는 다음과 같습니다."
+
+#: latent-variable-modelling/principal-component-analysis/latent-variable-contribution-plots.rst
+msgid ""
+"These are the signed residuals, :math:`e_{i,k} = (x_{i,k} - \\hat{x}_{i,k})`, and they are what "
+"``spe_contributions`` in ``process_improve`` returns. Their squares add up to the square of the "
+"SPE. Some software packages plot each bar as :math:`\\text{sign}(e_{i,k}) \\times e^2_{i,k}` "
+"instead: the squared values are the shares of :math:`\\text{SPE}^2` from each variable, and the "
+"sign shows whether the variable was above or below the model's prediction."
+msgstr ""
+"이것은 부호가 있는 잔차 :math:`e_{i,k} = (x_{i,k} - \\hat{x}_{i,k})`\\ 이며, ``process_improve``\\ 의 "
+"``spe_contributions``\\ 가 반환하는 값입니다. 이 값들의 제곱을 모두 더하면 SPE의 제곱이 됩니다. 일부 소프트웨어 패키지는 그 대신 각 막대를 "
+":math:`\\text{sign}(e_{i,k}) \\times e^2_{i,k}`\\ 로 그립니다. 제곱한 값은 :math:`\\text{SPE}^2` 가운데 각 변수가 "
+"차지하는 몫이고, 부호는 변수가 모형의 예측값보다 위에 있었는지 아래에 있었는지를 나타냅니다."
+
+#: latent-variable-modelling/principal-component-analysis/latent-variable-contribution-plots.rst
+msgid ""
+"The other point to mention here is that contributions are calculated *from* one point *to* another"
+" point. Most often, the *from* point is the model center or the model plane. So for SPE, the "
+"contributions are *from* the model plane *to* the :math:`i^\\text{th}` observation off the model "
+"plane. The score contributions are *from* the model center *to* the observation's projection on "
+"the (hyper)plane."
+msgstr ""
+"또 한 가지 언급할 점은 기여도를 한 점\\ **에서** 다른 점\\ **까지** 계산한다는 것입니다. 대부분의 경우 출발점은 모형의 중심이나 모형 평면입니다. 따라서 SPE의"
+" 기여도는 모형 평면\\ **에서** 모형 평면을 벗어나 있는 :math:`i^\\text{th}`\\ 번째 관측값\\ **까지**\\ 의 기여도입니다. 스코어 기여도는 모형의"
+" 중심\\ **에서** (초)평면 위에 투영된 관측값\\ **까지**\\ 의 기여도입니다."
+
+#: latent-variable-modelling/principal-component-analysis/latent-variable-contribution-plots.rst
+msgid ""
+"But sometimes we would like to know, as in the figure below, what the contributions are from one "
+"point to another. And these start and end points need not be an actual point; for a group of "
+"points we can use a suitable average of the points in the cluster. So there are point-to-point, "
+"point-to-group, group-to-point, and group-to-group contributions in the scores."
+msgstr ""
+"그러나 아래 그림과 같이 한 점에서 다른 점까지의 기여도를 알고 싶을 때도 있습니다. 이 출발점과 도착점은 실제 점이 아니어도 됩니다. 점이 여러 개 모인 그룹에는 군집에 있는"
+" 점들의 적절한 평균을 사용할 수 있습니다. 따라서 스코어의 기여도에는 점에서 점까지, 점에서 그룹까지, 그룹에서 점까지, 그룹에서 그룹까지의 기여도가 있습니다."
+
+#: latent-variable-modelling/principal-component-analysis/latent-variable-contribution-plots.rst
+msgid ""
+"Three score plots of t2 against t1, each with a dotted ellipse around the points. Left: an arrow "
+"from the model centre to one point outside the ellipse. Middle: four arrows from a circled group "
+"of points, one to each of four open points. Right: an arrow from one circled group of points to "
+"another circled group."
+msgstr ""
+"t1에 대한 t2의 스코어 그림 세 개. 각 그림에는 점들을 둘러싼 점선 타원이 있습니다. 왼쪽: 모형의 중심에서 타원 밖에 있는 한 점으로 향하는 화살표. 가운데: 원으로 "
+"둘러싼 점 그룹에서 속이 빈 점 네 개로 하나씩 향하는 화살표 네 개. 오른쪽: 원으로 둘러싼 한 점 그룹에서 원으로 둘러싼 다른 그룹으로 향하는 화살표."
+
+#: latent-variable-modelling/principal-component-analysis/latent-variable-contribution-plots.rst
+msgid ""
+"The calculation procedure is actually the same in all cases: for a group of points, collapse it "
+"down to the center point in the group, then calculate the point-to-point contribution. For "
+"component :math:`a`, the contribution of variable :math:`k` from point :math:`j` to point "
+":math:`i` is :math:`(x_{i,k} - x_{j,k})\\,p_{k,a}`, and these :math:`K` terms add up to "
+":math:`t_{i,a} - t_{j,a}`; a move in a score plot of two components has one such set of bars for "
+"each component. If the starting point is not specified, then the contribution will be from the "
+"model center, i.e. :math:`(t_a, t_b) = (0, 0)` to the point."
+msgstr ""
+"계산 절차는 사실 모든 경우에 같습니다. 점 그룹은 그 그룹의 중심점 하나로 줄인 다음, 점에서 점까지의 기여도를 계산합니다. 성분 :math:`a`\\ 에서, 점 "
+":math:`j`\\ 에서 점 :math:`i`\\ 까지에 대한 변수 :math:`k`\\ 의 기여도는 :math:`(x_{i,k} - x_{j,k})\\,p_{k,a}`\\ "
+"이며, 이 :math:`K`\\ 개의 항을 모두 더하면 :math:`t_{i,a} - t_{j,a}`\\ 가 됩니다. 두 성분의 스코어 그림에서의 이동에는 성분마다 이런 막대가"
+" 한 벌씩 있습니다. 출발점을 지정하지 않으면 기여도는 모형의 중심, 즉 :math:`(t_a, t_b) = (0, 0)`\\ 에서 그 점까지의 기여도입니다."

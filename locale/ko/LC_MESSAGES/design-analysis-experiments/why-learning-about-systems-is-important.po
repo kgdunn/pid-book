@@ -1,0 +1,230 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: design-analysis-experiments/why-learning-about-systems-is-important.rst
+msgid "Why learning about systems is important"
+msgstr "시스템에 대해 배우는 것이 중요한 이유"
+
+#: design-analysis-experiments/why-learning-about-systems-is-important.rst
+msgid ""
+"One of the important reasons why we must experiment is that it brings us increased knowledge and a"
+" better understanding of our system. That could lead to profit, or it could help us manufacture "
+"products more efficiently. Once we learn what really happens in our system, we can fix problems "
+"and optimize the system, because we have an improved understanding of cause and effect."
+msgstr ""
+"실험을 해야 하는 중요한 이유 가운데 하나는 실험을 통해 시스템에 대한 지식이 늘고 시스템을 더 잘 이해하게 된다는 것입니다. 이는 이익으로 이어질 수 있고, 제품을 더 "
+"효율적으로 제조하는 데 도움이 될 수도 있습니다. 시스템에서 실제로 무슨 일이 일어나는지 알게 되면 원인과 결과를 더 잘 이해하게 되므로, 문제를 해결하고 시스템을 최적화할 수"
+" 있습니다."
+
+#: design-analysis-experiments/why-learning-about-systems-is-important.rst
+msgid ""
+"As described :ref:`in the book by Box, Hunter and Hunter <DOE_references>`, learning from and "
+"improving a system is an iterative process. It usually follows this cycle:"
+msgstr ""
+":ref:`Box, Hunter, Hunter의 책 <DOE_references>`\\ 에서 설명하듯이, 시스템에 대해 배우고 시스템을 개선하는 것은 반복적인 과정입니다. 이 "
+"과정은 보통 다음 순환을 따릅니다."
+
+#: design-analysis-experiments/why-learning-about-systems-is-important.rst
+msgid "Make a conjecture (hypothesis), which we believe is true."
+msgstr "참이라고 믿는 추측(가설)을 세웁니다."
+
+#: design-analysis-experiments/why-learning-about-systems-is-important.rst
+msgid "If it is true, we expect certain consequences."
+msgstr "그 추측이 참이라면 어떤 결과가 나타날 것으로 예상합니다."
+
+#: design-analysis-experiments/why-learning-about-systems-is-important.rst
+msgid "Experiment and collect data. Are the consequences that we expected visible in the data?"
+msgstr "실험을 하여 데이터를 수집합니다. 예상한 결과가 데이터에 나타납니까?"
+
+#: design-analysis-experiments/why-learning-about-systems-is-important.rst
+msgid ""
+"If so, it may lead to the next hypothesis. If not, we formulate an alternative hypothesis. Or "
+"perhaps it is not so clear cut: we see the consequence, but not to the extent expected. Perhaps "
+"modifications are required in the experimental conditions."
+msgstr ""
+"나타난다면 다음 가설로 이어질 수 있습니다. 나타나지 않는다면 다른 가설을 세웁니다. 또는 그렇게 분명하지 않을 수도 있습니다. 결과가 나타나기는 하지만 예상한 정도에는 미치지"
+" 않는 경우입니다. 이때는 실험 조건을 수정해야 할 수도 있습니다."
+
+#: design-analysis-experiments/why-learning-about-systems-is-important.rst
+msgid ""
+"And so we go about learning. One of the most frequent reasons we experiment is to fix a problem "
+"with our process. This is called :index:`troubleshooting`. We can list several causes for the "
+"problem, change the factors, isolate the problem, and thereby learn more about our system while "
+"fixing the problem."
+msgstr ""
+"이런 방식으로 우리는 계속 배워 나갑니다. 실험을 하는 가장 흔한 이유 가운데 하나는 공정의 문제를 해결하는 것입니다. 이를 :index:`문제 해결 "
+"<troubleshooting>`\\ (*troubleshooting*)이라고 합니다. 문제의 원인이 될 수 있는 것을 여러 가지 나열하고, 요인을 바꾸고, 문제의 원인을 "
+"가려냅니다. 이렇게 문제를 해결하면서 시스템에 대해 더 많이 배웁니다."
+
+#: design-analysis-experiments/why-learning-about-systems-is-important.rst
+msgid "An engineering example"
+msgstr "공학 예제"
+
+#: design-analysis-experiments/why-learning-about-systems-is-important.rst
+msgid ""
+"Let's look at an example. We expect that compounds A and B should combine in the presence of a "
+"third chemical, C, to form a product D. An initial experiment shows very little of product D is "
+"produced. Our goal is to maximize the amount of D. Several factors are considered: temperature, "
+"reaction duration and pressure. Using a set of structured experiments, we can get an initial idea "
+"of which factors actually impact the amount of D produced. Perhaps these experiments show that "
+"only temperature and reaction duration are important and that pressure has little effect. Then we "
+"go ahead and adjust only those two factors, and we keep pressure low (to save money because we can"
+" now use a less costly, low-pressure reactor). We repeat several more systematic :ref:`response "
+"surface <DOE-RSM>` experiments to maximize our production goal."
+msgstr ""
+"예를 하나 살펴봅시다. 화합물 A와 B가 세 번째 화학 물질인 C가 있을 때 결합하여 제품 D를 만들 것으로 예상합니다. 첫 실험에서는 제품 D가 매우 적게 생성되었습니다. "
+"우리의 목표는 D의 양을 최대화하는 것입니다. 온도, 반응 시간, 압력의 여러 요인을 고려합니다. 체계적인 실험 묶음을 사용하면 어떤 요인이 D의 생성량에 실제로 영향을 주는지"
+" 처음으로 파악할 수 있습니다. 이 실험에서 온도와 반응 시간만 중요하고 압력의 효과는 작다는 것이 나타날 수 있습니다. 그러면 이 두 요인만 조정하고 압력은 낮게 "
+"유지합니다(이제 더 저렴한 저압 반응기를 사용할 수 있으므로 비용이 절약됩니다). 그런 다음 생산 목표를 최대화하기 위해 체계적인 :ref:`반응 표면 <DOE-RSM>` "
+"실험을 몇 차례 더 수행합니다."
+
+#: design-analysis-experiments/why-learning-about-systems-is-important.rst
+msgid ""
+"The iterations continue until we find the most economically profitable operating point. At each "
+"iteration we learn more about our system and how to improve it. The key point is this: you must "
+"disturb your system, and then observe it. This is the principle of causality, or *cause and "
+"effect*."
+msgstr ""
+"경제적으로 이익이 가장 큰 운전 조건을 찾을 때까지 이 과정을 반복합니다. 반복할 때마다 시스템과 그 개선 방법에 대해 더 많이 배웁니다. 핵심은 시스템에 자극을 준 다음 "
+"시스템을 관찰해야 한다는 것입니다. 이것이 인과성, 곧 **원인과 결과**\\ 의 원리입니다."
+
+#: design-analysis-experiments/why-learning-about-systems-is-important.rst
+msgid ""
+"It is only by *intentional manipulation* of our systems that we learn from them. Collecting "
+":index:`happenstance data`, (everyday) operating data, does not always help, because it is "
+"confounded by other events that occur at the same time. Everyday, happenstance data is limited by "
+"feedback control systems."
+msgstr ""
+"시스템에 대해 배우려면 시스템을 **의도적으로 조작**\\ 해야만 합니다. :index:`우연히 얻은 데이터 <happenstance data>`, 곧 (일상적인) 운전 "
+"데이터를 수집하는 것은 항상 도움이 되지는 않습니다. 동시에 일어나는 다른 사건과 교락되어 있기 때문입니다. 일상적으로 우연히 얻은 데이터는 되먹임 제어 시스템 때문에 "
+"제한됩니다."
+
+#: design-analysis-experiments/why-learning-about-systems-is-important.rst
+msgid "Feedback control"
+msgstr "되먹임 제어"
+
+#: design-analysis-experiments/why-learning-about-systems-is-important.rst
+msgid ""
+"Feedback control systems keep the region of operation to a small zone. Better yields or improved "
+"operation might exist beyond the bounds created by our automatic control systems. Due to safety "
+"concerns, and efficient manufacturing practices, we introduce automated feedback control systems "
+"to prevent deviating too far from a desired region of operation. As a result, data collected from "
+"such systems has low information quality."
+msgstr ""
+"되먹임 제어 시스템은 운전 영역을 좁은 구역 안에 유지합니다. 자동 제어 시스템이 만든 경계 너머에 더 나은 수율이나 더 나은 운전 상태가 있을 수도 있습니다. 안전 문제와 "
+"효율적인 제조 관행 때문에, 우리는 원하는 운전 영역에서 너무 멀리 벗어나지 않도록 자동 되먹임 제어 시스템을 도입합니다. 그 결과 이런 시스템에서 수집한 데이터에 들어 있는 "
+"정보는 질이 낮습니다."
+
+#: design-analysis-experiments/why-learning-about-systems-is-important.rst
+msgid ""
+"An example would be making eggs for breakfast. If you make eggs the same way each morning (a bit "
+"of butter, medium heat for 5 minutes, flip and cook it for 1 minute, then eat), you will never "
+"experience anything different. The egg you make this morning is going to taste very similar to one"
+" last year, because you never change the recipe. That's happenstance data."
+msgstr ""
+"아침 식사로 달걀을 요리하는 것이 한 예입니다. 매일 아침 똑같은 방법으로 달걀을 요리하면(버터를 조금 넣고, 중불에서 5분 동안 익히고, 뒤집어서 1분 동안 익힌 다음 먹기)"
+" 다른 것을 경험할 수 없습니다. 레시피를 바꾸지 않으므로 오늘 아침에 만드는 달걀은 작년에 만든 달걀과 맛이 매우 비슷할 것입니다. 이것이 우연히 얻은 데이터입니다."
+
+#: design-analysis-experiments/why-learning-about-systems-is-important.rst
+msgid "You must intentionally change the system to perturb it, and then observe it."
+msgstr "시스템을 의도적으로 바꾸어 자극을 준 다음 관찰해야 합니다."
+
+#: design-analysis-experiments/why-learning-about-systems-is-important.rst
+msgid "Another engineering example"
+msgstr "또 다른 공학 예제"
+
+#: design-analysis-experiments/why-learning-about-systems-is-important.rst
+msgid ""
+"Here's a great example from the book by Box, Hunter and Hunter. Consider the negative-slope "
+":ref:`relationship between pressure and yield <DOE-yield-pressure-impurity-correlation>`: as "
+"pressure increases, the yield drops. A line could be drawn through the points from the "
+"happenstance measurements, taken from the process at different times in the past. That line could "
+"be from a :ref:`least squares model <SECTION-least-squares-modelling>`. It is true that the "
+"observed pressure and yield are correlated, and a least squares line describes that association."
+msgstr ""
+"다음은 Box, Hunter, Hunter의 책에 나오는 좋은 예입니다. 기울기가 음수인 :ref:`압력과 수율의 관계 <DOE-yield-pressure-impurity-"
+"correlation>`\\ 를 생각해 봅시다. 압력이 높아지면 수율이 낮아집니다. 과거의 여러 시점에 공정에서 우연히 얻은 측정값의 점들을 지나는 직선을 그릴 수 있습니다. "
+"그 직선은 :ref:`최소제곱 모형 <SECTION-least-squares-modelling>`\\ 에서 얻은 것일 수 있습니다. 관찰된 압력과 수율에 상관관계가 있는 것은 "
+"사실이며, 최소제곱 직선은 그 연관성을 나타냅니다."
+
+#: design-analysis-experiments/why-learning-about-systems-is-important.rst
+msgid ""
+"The true mechanism in this system is that pressure is increased to remove the frothing that occurs"
+" in the reactor. Higher frothing occurs when there is an impurity in the raw material, so "
+"operators increase reactor pressure when they see frothing (i.e. high impurity). However, it is "
+"the high impurity that actually causes the lower yield, not the pressure itself. These "
+"relationships between yield, pressure and impurity levels are illustrated below, based on an "
+"adaptation from the book by Box, Hunter and Hunter, Chapter 14 (1st edition) or Chapter 10 (2nd "
+"edition)."
+msgstr ""
+"이 시스템의 실제 메커니즘은 반응기에서 발생하는 거품을 없애기 위해 압력을 높인다는 것입니다. 원재료에 불순물이 있으면 거품이 더 많이 발생하므로, 작업자는 거품이 보이면(즉,"
+" 불순물이 많으면) 반응기 압력을 높입니다. 그러나 실제로 수율을 낮추는 원인은 압력 자체가 아니라 많은 불순물입니다. 수율, 압력, 불순물 농도 사이의 이러한 관계를 아래 "
+"그림에 나타냈습니다. 이 그림은 Box, Hunter, Hunter의 책 14장(1판) 또는 10장(2판)의 내용을 바탕으로 합니다."
+
+#: design-analysis-experiments/why-learning-about-systems-is-important.rst
+msgid "Projections showing how yield, pressure and impurity are related"
+msgstr "수율, 압력, 불순물의 관계를 보여 주는 투영도"
+
+#: design-analysis-experiments/why-learning-about-systems-is-important.rst
+msgid ""
+"Pressure is correlated with the yield, but there is no cause-and-effect relationship between them."
+" The happenstance relationship only appears in the data because of the operating policy, causing "
+"them to be correlated, but it is not cause and effect. That is why happenstance data cannot be "
+"relied on to imply cause and effect. An experiment in which the pressure is changed from low to "
+"high, performed on the same batch of raw materials (i.e. at constant impurity level), will quickly"
+" reveal that there is no causal relationship between pressure and yield."
+msgstr ""
+"압력은 수율과 상관관계가 있지만 둘 사이에 인과관계는 없습니다. 이 우연한 관계는 운전 방침 때문에 둘 사이에 상관관계가 생겨 데이터에 나타난 것일 뿐, 원인과 결과의 관계가 "
+"아닙니다. 그래서 우연히 얻은 데이터로는 원인과 결과를 판단할 수 없습니다. 같은 원재료 배치를 사용하여(즉, 불순물 농도를 일정하게 하여) 압력을 낮은 값에서 높은 값으로 "
+"바꾸는 실험을 하면, 압력과 수율 사이에 인과관계가 없다는 것이 금방 드러납니다."
+
+#: design-analysis-experiments/why-learning-about-systems-is-important.rst
+msgid ""
+"Another problem with using happenstance data is that they are not taken in random order. Time-"
+"based effects, such as changes in the seasonal or daily temperatures, will affect a process. We "
+"are all well aware of slow changes: fridges and stoves degrade over time, cars need periodic "
+"maintenance. Even our human bodies follow this rule. If we do not randomize the order of "
+"experiments, we risk inferring a causal relationship when none actually exists."
+msgstr ""
+"우연히 얻은 데이터를 사용할 때의 또 다른 문제는 데이터를 무작위 순서로 얻은 것이 아니라는 점입니다. 계절이나 하루 중의 온도 변화처럼 시간에 따른 효과가 공정에 영향을 "
+"줍니다. 느리게 일어나는 변화는 누구나 잘 알고 있습니다. 냉장고와 가스레인지는 시간이 지나면 성능이 떨어지고, 자동차는 주기적으로 정비해야 합니다. 우리 몸도 이 규칙을 "
+"따릅니다. 실험 순서를 무작위화하지 않으면 실제로는 없는 인과관계가 있다고 추론할 위험이 있습니다."
+
+#: design-analysis-experiments/why-learning-about-systems-is-important.rst
+msgid ""
+"A designed, randomized experiment is the most direct and reliable way to establish that such a "
+"correlation is causal. You often hear people repeat the phrase that \"correlation does not imply "
+"causality\". That is true, but it is worth adding the other half: some observable association is "
+"usually present when there is a causal link, but the association on its own is not sufficient "
+"evidence of it. (The association need not be a linear correlation; a genuine causal effect can "
+"show near-zero linear correlation when the relationship is curved or when competing mechanisms "
+"offset each other.)"
+msgstr ""
+"이러한 상관관계가 인과관계임을 확인하는 가장 직접적이고 신뢰할 수 있는 방법은 무작위화한 계획된 실험입니다. \"상관관계는 인과관계를 의미하지 않는다\"는 말을 자주 들을 수 "
+"있습니다. 이 말은 사실이지만 나머지 절반도 덧붙일 만합니다. 인과관계가 있으면 보통 관찰 가능한 어떤 연관성이 나타나지만, 그 연관성만으로는 인과관계의 증거로 충분하지 않다는"
+" 것입니다. (이 연관성이 선형 상관관계일 필요는 없습니다. 관계가 곡선이거나 서로 경쟁하는 메커니즘이 상쇄되면, 실제 인과 효과가 있어도 선형 상관관계는 거의 0일 수 "
+"있습니다.)"
+
+#: design-analysis-experiments/why-learning-about-systems-is-important.rst
+msgid ""
+"In summary, do not rely on anecdotal \"evidence\" from colleagues. Always question the system, and"
+" always try to perturb the system intentionally. In practice you won't always be allowed to move "
+"the system too drastically, so later in this chapter we discuss :ref:`response surface methods "
+"<DOE-RSM>` and :ref:`evolutionary operation <DOE-EVOP>`, which can be implemented on-line in "
+"production processes."
+msgstr ""
+"요약하면, 동료에게서 전해 들은 일화적인 \"증거\"에 의존하지 마십시오. 항상 시스템에 의문을 가지고, 항상 시스템에 의도적으로 자극을 주려고 하십시오. 실제로는 시스템을 "
+"너무 크게 바꾸는 것이 허용되지 않는 경우도 있습니다. 그래서 이 장의 뒷부분에서는 생산 공정에서 운전 중에 적용할 수 있는 :ref:`반응 표면 방법 <DOE-RSM>`\\ "
+"과 :ref:`진화적 조업 <DOE-EVOP>`\\ 을 다룹니다."
+
+#: design-analysis-experiments/why-learning-about-systems-is-important.rst
+msgid ""
+"Designed experiments are an efficient way to extract information about a system: much information "
+"from few changes. That is why an experiment is usually worth its cost."
+msgstr "계획된 실험은 시스템에 대한 정보를 얻는 효율적인 방법입니다. 적은 변화로 많은 정보를 얻습니다. 그래서 실험은 대체로 비용을 들일 가치가 있습니다."

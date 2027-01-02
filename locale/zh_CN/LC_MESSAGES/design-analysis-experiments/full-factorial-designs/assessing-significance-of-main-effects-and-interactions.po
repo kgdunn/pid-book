@@ -1,0 +1,607 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst
+msgid "Assessing significance of main effects and interactions"
+msgstr "评估主效应和交互作用的显著性"
+
+#: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst
+msgid ""
+"When there are no :index:`replicate points <pair: replicates; experiments>`, then the number of "
+"parameters to estimate from a full factorial is :math:`2^k` from the :math:`2^k` observations. "
+"There are no degrees of freedom left to estimate the noise standard deviation, the run-to-run "
+"scatter of the response when every factor is held fixed. Its estimate is written :math:`S_E`, "
+"which the :ref:`least squares section <standard-error-section>` calls the model's standard error. "
+"Without :math:`S_E` the main effects and interactions have no standard errors (the estimated "
+"standard deviation of each one), and so no confidence intervals."
+msgstr ""
+"如果没有\\ :index:`重复实验点 <pair: replicates; experiments>`\\ ，那么完全析因设计要由 :math:`2^k` 个观测值估计 :math:`2^k`"
+" 个参数。这样就没有剩余的自由度来估计噪声标准差，即所有因子都固定不变时，各次实验之间响应的离散程度。它的估计值记为 :math:`S_E`\\ ，\\ :ref:`最小二乘一节 "
+"<standard-error-section>`\\ 称之为模型的标准误。没有 :math:`S_E`\\ ，主效应和交互作用就没有标准误（即它们各自的标准差估计值），因此也没有置信区间。"
+
+#: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst
+msgid ""
+"The noise standard deviation can be estimated if replicates are available. A replicate is one run "
+"repeated in full: system setup, running the experiment and measuring the result, which is why "
+"replicates are onerous. Taking two samples from one actual experiment and measuring :math:`y` "
+"twice is not a true replicate. That is only an estimate of the measurement error and analytical "
+"error. Other texts also call one complete pass through all the runs of a design a replicate; in "
+"this book a replicate is a single run, and a design that is run twice has every run replicated."
+msgstr ""
+"如果有重复实验，就可以估计噪声标准差。重复实验是指把一次实验完整地再做一遍：设置系统、进行实验并测量结果，因此重复实验很费力。从同一次实际实验中取两个样品，测量两次 :math:`y`\\ "
+"，并不是真正的重复实验。那只能估计测量误差和分析误差。其他教科书也把完整做完一个设计的全部实验称为一次重复；在本书中，一次重复实验是指单独的一次实验，而把一个设计做两遍，就是对其中每次实验都做了重复。"
+
+#: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst
+msgid ""
+"Furthermore, there are better ways to spend our experimental budget than replicating every run -- "
+"see the section on :ref:`screening designs <DOE-saturated-screening-designs>` later on. Only later"
+" in the overall experimental procedure should we run replicate experiments as a verification step "
+"and to assess the statistical significance of effects."
+msgstr ""
+"此外，与重复每次实验相比，实验预算还有更好的用途，参见后面关于\\ :ref:`筛选设计 <DOE-saturated-screening-designs>`\\ "
+"的一节。只有在整个实验过程的后期，才应进行重复实验，作为验证步骤，并用来评估效应的统计显著性。"
+
+#: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst
+msgid ""
+"There are three ways to judge whether a main effect or interaction is significant. The first two "
+"need no replicate runs: a Pareto plot ranks the effects, and :ref:`Lenth's method <DOE-lenth-"
+"method>`, together with the half-normal plot, adds an objective cutoff to that ranking. The third "
+"uses each effect's standard error, and becomes available once replicate runs, center points, or an"
+" external estimate of the noise supply some degrees of freedom."
+msgstr ""
+"判断一个主效应或交互作用是否显著，有三种方法。前两种不需要重复实验：帕累托图对效应进行排序；\\ :ref:`Lenth 方法 <DOE-lenth-method>`\\ "
+"与半正态图一起，为这种排序加上一个客观的界限。第三种方法使用每个效应的标准误；当重复实验、中心点或外部的噪声估计值提供了一些自由度时，就可以使用这种方法。"
+
+#: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst
+msgid "Pareto plot"
+msgstr "帕累托图"
+
+#: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst
+msgid ""
+"The Pareto plot ranks the effects but leaves the cutoff to the eye; the :ref:`next section <DOE-"
+"lenth-method>` adds an objective one. It is only meaningful when the factors are centered and "
+"scaled, so that the coefficients are directly comparable."
+msgstr ""
+"帕累托图对效应进行排序，但界限要靠目视确定；\\ :ref:`下一节 <DOE-lenth-method>`\\ "
+"将加上一个客观的界限。只有当各因子经过中心化和标度化，使各系数可以直接比较时，这种图才有意义。"
+
+#: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst
+msgid ""
+"A full factorial with :math:`2^k` experiments has :math:`2^k` parameters to estimate. Once these "
+"parameters have been calculated, for example, by using a :ref:`least squares model <DOE-analysis-"
+"by-least-squares>`, then plot as shown the absolute value of the model coefficients in sorted "
+"order, from largest magnitude to smallest, ignoring the intercept term. Significant coefficients "
+"are established by visual judgement -- establishing a visual cutoff by contrasting the small "
+"coefficients to the larger ones."
+msgstr ""
+"含 :math:`2^k` 次实验的完全析因设计有 :math:`2^k` 个参数需要估计。例如用\\ :ref:`最小二乘模型 <DOE-analysis-by-least-"
+"squares>`\\ 计算出这些参数之后，如图所示，忽略截距项，把模型系数的绝对值按从大到小的顺序绘制出来。显著的系数通过目视判断来确定，即把较小的系数与较大的系数进行对比，确定一个目视的界限。"
+
+#: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst
+msgid ""
+"The example below is from a :math:`2^4` full factorial (four factors, sixteen runs): the pilot "
+"plant experiment on a filtration rate in :ref:`Montgomery <DOE_references>` (Example 6.2 of the "
+"eighth edition), where the results for :math:`y` in standard order were :math:`y = "
+"\\left[45,71,48,65,68,60,80,65,43,100,45,104,75,86,70,96 \\right]`. The code fits the sixteen-"
+"parameter model by least squares and plots the sorted magnitudes of the fifteen coefficients, the "
+"intercept excluded."
+msgstr ""
+"下面的例子来自一个 :math:`2^4` 完全析因设计（四个因子，十六次实验）：\\ :ref:`Montgomery <DOE_references>` "
+"书中关于过滤速率的中试装置实验（第八版的例 6.2），其中 :math:`y` 的结果按标准顺序为 :math:`y = "
+"\\left[45,71,48,65,68,60,80,65,43,100,45,104,75,86,70,96 \\right]`\\ "
+"。代码用最小二乘法拟合含十六个参数的模型，并绘制排序后的十五个系数的大小，不包括截距。"
+
+#: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst
+msgid ""
+"A Pareto plot of the 15 terms of a two-level factorial in four factors, as horizontal bars of the "
+"size of each coefficient. From large to small: A, AC, AD, D and C, between 10.8 and 4.9, and then "
+"ten terms below 2.1. AC and four of the small terms are negative. A dashed line at 3.37 marks the "
+"margin of error, ME, and a dotted line at 6.85 the simultaneous margin of error, SME. A, AC, AD "
+"and D lie beyond both lines, and C lies between them."
+msgstr ""
+"四个因子的二水平析因设计中 15 个项的帕累托图，用水平条形表示每个系数的大小。从大到小依次为：A、AC、AD、D 和 C，介于 10.8 和 4.9 之间；然后是十个小于 2.1 的项。AC "
+"和其中四个较小的项为负。位于 3.37 的虚线表示误差限 ME（margin of error），位于 6.85 的点线表示同时误差限 SME（simultaneous margin of "
+"error）。A、AC、AD 和 D 超出这两条线，C 位于两条线之间。"
+
+#: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst
+msgid ""
+"Each bar is coloured by the *sign* of its effect: orange for a positive coefficient and blue for a"
+" negative one (the colourblind-safe Okabe-Ito pair), so the bar length shows the magnitude while "
+"its colour shows the direction. The two dashed and dotted vertical lines in the figure are the "
+"Lenth margins of error introduced in the :ref:`next section <DOE-lenth-method>`; they, not the "
+"colour, mark where significance begins."
+msgstr ""
+"每个条形按其效应的\\ **符号**\\ 着色：橙色表示正系数，蓝色表示负系数（这是对色觉障碍者友好的 Okabe-Ito "
+"配色），因此条形的长度表示大小，颜色表示方向。图中的虚线和点线这两条竖线，是\\ :ref:`下一节 <DOE-lenth-method>`\\ 介绍的 Lenth "
+"误差限；标示显著性从哪里开始的是这两条线，而不是颜色。"
+
+#: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst
+msgid ""
+"We would interpret that factors **A**, **C** and **D**, as well as the interactions of **AC** and "
+"**AD**, have a significant and causal effect on the response variable, :math:`y`. The main effect "
+"of **B** on the response :math:`y` is small, at least over the range that **B** was used in the "
+"experiment. Factor **B** can be omitted from future experimentation in this region, though it "
+"might be necessary to include it again if the system is operated at a very different point."
+msgstr ""
+"我们可以这样解释：因子 **A**\\ 、\\ **C** 和 **D**\\ ，以及交互作用 **AC** 和 **AD**\\ ，对响应变量 :math:`y` 有显著的、因果性的效应。\\ "
+"**B** 对响应 :math:`y` 的主效应很小，至少在实验中 **B** 所使用的范围内是这样。今后在这一区域进行实验时，可以省去因子 **B**\\ "
+"；不过，如果系统在非常不同的操作点上运行，可能需要重新纳入它。"
+
+#: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst
+msgid ""
+"The reason why we can compare the coefficients this way, which is not normally the case with least"
+" squares models, is that we have both centered and scaled the factor variables. If the centering "
+"is at typical baseline operation, and the range spanned by each factor is that expected over the "
+"typical operating range, then we can fairly compare each coefficient in the bar plot. Each bar "
+"represents the influence of that term on :math:`y` for a one-unit change in the factor, that is, a"
+" change over half its operating range."
+msgstr ""
+"之所以可以这样比较各个系数（对最小二乘模型来说，通常不能这样做），是因为我们对因子变量既做了中心化，又做了标度化。如果中心取在典型的基准操作处，并且每个因子所覆盖的范围就是典型操作中预期的范围，那么就可以公平地比较条形图中的各个系数。每个条形表示因子改变一个单位（即改变其操作范围的一半）时，该项对"
+" :math:`y` 的影响。"
+
+#: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst
+msgid ""
+"If the factors are not scaled appropriately, then this method will be error prone. The effects "
+"themselves are always estimated by least squares; what the Pareto plot adds is a ranking. For "
+":ref:`highly fractionated and saturated designs <DOE-saturated-screening-designs>`, where there "
+"are no degrees of freedom for a standard error, the Pareto plot and the Lenth's-method cutoff of "
+"the next section are the tools available."
+msgstr ""
+"如果因子没有适当地标度化，这种方法就容易出错。效应本身总是用最小二乘法估计的；帕累托图所增加的是排序。对于\\ :ref:`高度部分析因设计和饱和设计 <DOE-saturated-"
+"screening-designs>`\\ ，由于没有自由度来计算标准误，可用的工具就是帕累托图和下一节中 Lenth 方法的界限。"
+
+#: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst
+msgid "Lenth's method and the half-normal plot: an objective cutoff"
+msgstr "Lenth 方法与半正态图：客观的界限"
+
+#: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst
+msgid ""
+"The Pareto plot ranks the effects but leaves the cutoff to the eye. When the design is "
+"unreplicated, so there are no degrees of freedom for a standard error, we can still place an "
+"objective cutoff by using the idea of :index:`effect sparsity`: in most systems only a few of the "
+"many effects are real, and the rest scatter around zero at the size of the experimental noise. "
+"Those many near-zero effects can therefore be used to estimate the noise, and any effect standing "
+"well clear of that noise is judged significant."
+msgstr ""
+"帕累托图对效应进行排序，但界限要靠目视确定。如果设计没有重复实验，因而没有自由度来计算标准误，我们仍然可以利用\\ :index:`效应稀疏性 <effect sparsity>`\\ "
+"的思想来设定一个客观的界限：在大多数系统中，众多效应中只有少数几个是真实的，其余的都散布在零附近，其大小与实验噪声相当。因此，可以用这些众多接近零的效应来估计噪声，而任何明显高出该噪声的效应都判断为显著。"
+
+#: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst
+msgid ""
+":index:`Lenth's method <single: Lenth's method>` turns this into a number. Work with the estimated"
+" effects, here the model coefficients :math:`c_1, c_2, \\ldots, c_m`, excluding the intercept (for"
+" a :math:`2^4` factorial :math:`m = 15`). The steps are:"
+msgstr ""
+":index:`Lenth 方法 <single: Lenth's method>`\\ 把这一思想转化为一个数值。使用估计出的效应，在这里就是不包括截距的模型系数 :math:`c_1, "
+"c_2, \\ldots, c_m`\\ （对于 :math:`2^4` 析因设计，\\ :math:`m = 15`\\ ）。步骤如下："
+
+#: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst
+msgid ""
+"The :index:`pseudo standard error` (PSE) is a robust estimate of the standard error of an effect. "
+"The first median sets a rough scale, :math:`s_0`; the second median is then taken only over the "
+"effects small enough (within :math:`2.5\\, s_0`) to be plausibly noise, so that a few large, real "
+"effects cannot inflate it. The *margin of error* (ME) is the individual 95% cutoff: an effect "
+"whose magnitude exceeds the ME is significant on its own. The *simultaneous margin of error* (SME)"
+" allows for testing all :math:`m` effects at once. Its :math:`t`-value is taken at "
+":math:`\\gamma`, so that each noise effect stays below the SME with probability "
+":math:`0.95^{1/m}`, and all :math:`m` of them together, were they independent, with probability "
+"0.95. It is the stricter cutoff to use when scanning many effects at once. Lenth's rule sets the "
+"degrees of freedom for the :math:`t`-value to :math:`d = m/3`."
+msgstr ""
+":index:`伪标准误 <pseudo standard error>`\\ （PSE，\\ *pseudo standard error*\\ "
+"）是效应标准误的一个稳健估计值。第一个中位数给出一个粗略的尺度 :math:`s_0`\\ ；然后只对足够小（在 :math:`2.5\\, s_0` "
+"以内）、很可能是噪声的效应取第二个中位数，这样，少数几个较大的真实效应就不会使它偏大。\\ **误差限**\\ （ME，\\ *margin of error*\\ ）是单个效应的 95% "
+"界限：大小超过 ME 的效应，单独来看是显著的。\\ **同时误差限**\\ （SME，\\ *simultaneous margin of error*\\ ）考虑到了同时检验全部 "
+":math:`m` 个效应。它的 :math:`t` 值取在 :math:`\\gamma` 处，使每个噪声效应低于 SME 的概率为 :math:`0.95^{1/m}`\\ ，并且在全部 "
+":math:`m` 个噪声效应相互独立的情况下，它们同时低于 SME 的概率为 0.95。同时考察许多效应时，应使用这个更严格的界限。Lenth 的规则把 :math:`t` 值的自由度设为 "
+":math:`d = m/3`\\ 。"
+
+#: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst
+msgid ""
+"Applying this to the :math:`2^4` example above, reusing the ``coefficients`` computed for the "
+"Pareto plot:"
+msgstr "把这一方法应用于上面的 :math:`2^4` 例子，并再次使用为帕累托图计算的 ``coefficients``\\ ："
+
+#: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst
+msgid ""
+"The pseudo standard error is :math:`\\text{PSE} = 1.31`, so the margin of error is "
+":math:`\\text{ME} = 3.37`. Five effects exceed it, **A**, **C**, **D**, **AC** and **AD**, exactly"
+" the five the eye picked from the Pareto plot. The simultaneous margin of error is "
+":math:`\\text{SME} = 6.85`: **A**, **D**, **AC** and **AD** clear even that stricter bar, while "
+"**C** (:math:`|c_C| = 4.9`) sits between the two margins, significant individually but not once we"
+" allow for having scanned all fifteen effects."
+msgstr ""
+"伪标准误为 :math:`\\text{PSE} = 1.31`\\ ，因此误差限为 :math:`\\text{ME} = 3.37`\\ 。有五个效应超过它，即 **A**\\ 、\\ "
+"**C**\\ 、\\ **D**\\ 、\\ **AC** 和 **AD**\\ ，这正是从帕累托图中目视选出的那五个。同时误差限为 :math:`\\text{SME} = 6.85`\\ "
+"：\\ **A**\\ 、\\ **D**\\ 、\\ **AC** 和 **AD** 连这个更严格的界限也超过了，而 **C**\\ （\\ :math:`|c_C| = 4.9`\\ "
+"）位于两个误差限之间，单独来看是显著的，但考虑到我们考察了全部十五个效应之后，就不显著了。"
+
+#: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst
+msgid ""
+"The :index:`half-normal plot <pair: half-normal plot; experiments>` shows the same judgement "
+"graphically, and is one of the effects plots that JMP, Minitab and Stat-Ease offer for two-level "
+"designs. Order the effects by absolute value and plot them against the quantiles of the half-"
+"normal distribution at the plotting positions :math:`(i - 0.5)/m`. Noise effects fall along a "
+"straight line through the origin; the real effects break away to the upper right. A :index:`normal"
+" probability plot of effects <pair: normal probability plot of effects; experiments>`, which some "
+"software draws instead, plots the signed effects against normal quantiles. The real effects then "
+"leave the line of noise effects at both ends, positive ones at the upper right and negative ones "
+"at the lower left. The half-normal plot folds those two ends into one corner."
+msgstr ""
+":index:`半正态图 <pair: half-normal plot; experiments>`\\ 以图形方式给出同样的判断，它是 JMP、Minitab 和 Stat-Ease "
+"为二水平设计提供的效应图之一。把效应按绝对值排序，并在绘图位置 :math:`(i - 0.5)/m` "
+"处，将它们对半正态分布的分位数作图。噪声效应沿一条通过原点的直线分布；真实的效应则偏离直线，位于右上方。有些软件绘制的是\\ :index:`效应的正态概率图 <pair: normal "
+"probability plot of effects; experiments>`\\ "
+"，即将带符号的效应对正态分位数作图。这时，真实的效应在两端离开噪声效应所在的直线，正效应位于右上方，负效应位于左下方。半正态图则把这两端折到同一个角上。"
+
+#: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst
+msgid ""
+"Running the block draws the half-normal plot: the ten noise effects sit on a line through the "
+"origin, and **A**, **C**, **D**, **AC** and **AD** stand clear of it."
+msgstr "运行这段代码会绘制半正态图：十个噪声效应位于一条通过原点的直线上，而 **A**\\ 、\\ **C**\\ 、\\ **D**\\ 、\\ **AC** 和 **AD** 明显偏离该直线。"
+
+#: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst
+msgid ""
+"The same result is available directly from ``process_improve``. Note that ``analyze_experiment`` "
+"reports effects as high minus low (twice the model coefficient, the Box, Hunter and Hunter "
+"convention), so its ``PSE``, ``ME`` and ``SME`` come out at twice the values above; the "
+"significance decision is identical, because both the effects and the cutoff double."
+msgstr ""
+"用 ``process_improve`` 可以直接得到同样的结果。请注意，\\ ``analyze_experiment`` 报告的效应是高水平减去低水平（即模型系数的两倍，这是 "
+"Box、Hunter 和 Hunter 的约定），因此它的 ``PSE``\\ 、\\ ``ME`` 和 ``SME`` 都是上述数值的两倍；由于效应和界限都加倍，所以关于显著性的判断完全相同。"
+
+#: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst
+msgid ""
+"The pseudo-standard-error cutoff is from :index:`Lenth <single: Lenth, Russell>` (1989), \"`Quick "
+"and Easy Analysis of Unreplicated Factorials <https://doi.org/10.1080/00401706.1989.10488595>`_\","
+" *Technometrics*, **31**, 469-473. The half-normal plot of effects is due to :index:`Daniel "
+"<single: Daniel, Cuthbert>` (1959), \"`Use of Half-Normal Plots in Interpreting Factorial Two-"
+"Level Experiments <https://doi.org/10.1080/00401706.1959.10489866>`_\", *Technometrics*, **1**, "
+"311-341."
+msgstr ""
+"伪标准误界限出自 :index:`Lenth <single: Lenth, Russell>` (1989), \"`Quick and Easy Analysis of "
+"Unreplicated Factorials <https://doi.org/10.1080/00401706.1989.10488595>`__\", *Technometrics*, "
+"**31**, 469-473。效应的半正态图出自 :index:`Daniel <single: Daniel, Cuthbert>` (1959), \"`Use of Half-Normal"
+" Plots in Interpreting Factorial Two-Level Experiments "
+"<https://doi.org/10.1080/00401706.1959.10489866>`__\", *Technometrics*, **1**, 311-341。"
+
+#: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst
+msgid "Standard errors of the effects, from replicate runs or an external dataset"
+msgstr "由重复实验或外部数据集得到的效应标准误"
+
+#: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst
+msgid ""
+"It is often better to spend your experimental budget screening for additional factors rather than "
+"replicating experiments."
+msgstr "把实验预算用于筛选更多的因子，往往比用于重复实验更好。"
+
+#: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst
+msgid ""
+"If every run of the factorial has been replicated once, then the noise standard deviation can be "
+"estimated directly:"
+msgstr "如果析因设计的每次实验都重复了一次，就可以直接估计噪声标准差："
+
+#: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst
+msgid ""
+"Let :math:`y_{i,1}` and :math:`y_{i,2}` be the two response values for each of the "
+":math:`i^\\text{th}` runs, where :math:`i=1, 2, \\ldots, 2^k`."
+msgstr ""
+"设 :math:`y_{i,1}` 和 :math:`y_{i,2}` 是第 :math:`i^\\text{th}` 次实验的两个响应值，其中 :math:`i=1, 2, \\ldots, "
+"2^k`\\ 。"
+
+#: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst
+msgid ""
+"The mean response for the :math:`i^\\text{th}` run is :math:`\\overline{y}_i = 0.5\\,y_{i,1} + "
+"0.5\\,y_{i,2}`."
+msgstr "第 :math:`i^\\text{th}` 次实验的平均响应为 :math:`\\overline{y}_i = 0.5\\,y_{i,1} + 0.5\\,y_{i,2}`\\ 。"
+
+#: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst
+msgid ""
+"Denote the difference between them as :math:`d_i = y_{i,2} - y_{i,1}` (the sign does not matter)."
+msgstr "把两者之差记为 :math:`d_i = y_{i,2} - y_{i,1}`\\ （符号无关紧要）。"
+
+#: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst
+msgid ""
+"Each pair gives a variance estimate on a single degree of freedom, :math:`s_i^2 = \\dfrac{(y_{i,1}"
+" - \\overline{y}_i)^2 + (y_{i,2} - \\overline{y}_i)^2}{1} = \\dfrac{d_i^2}{2}`."
+msgstr ""
+"每一对给出一个自由度为一的方差估计值 :math:`s_i^2 = \\dfrac{(y_{i,1} - \\overline{y}_i)^2 + (y_{i,2} - "
+"\\overline{y}_i)^2}{1} = \\dfrac{d_i^2}{2}`\\ 。"
+
+#: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst
+msgid ""
+"Pooling these :math:`2^k` single-degree-of-freedom estimates means *averaging* them, giving "
+":math:`\\widehat{\\sigma}^2 = S_E^2 = \\dfrac{1}{2^k}\\displaystyle\\sum_{i=1}^{2^k}{s_i^2} = "
+"\\dfrac{1}{2^{k+1}}\\displaystyle\\sum_{i=1}^{2^k}{d_i^2}`, on :math:`2^k` degrees of freedom."
+msgstr ""
+"合并这 :math:`2^k` 个自由度为一的估计值，就是对它们取\\ **平均**\\ ，得到 :math:`\\widehat{\\sigma}^2 = S_E^2 = "
+"\\dfrac{1}{2^k}\\displaystyle\\sum_{i=1}^{2^k}{s_i^2} = "
+"\\dfrac{1}{2^{k+1}}\\displaystyle\\sum_{i=1}^{2^k}{d_i^2}`\\ ，自由度为 :math:`2^k`\\ 。"
+
+#: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst
+msgid ""
+"Each coefficient's ratio :math:`(b_i - \\beta_i) / S_E(b_i)`, with :math:`S_E(b_i) = S_E / "
+"\\sqrt{2^{k+1}}` for these :math:`2^{k+1}` runs, is then :math:`t`-distributed on those "
+":math:`2^k` degrees of freedom, which is what makes the confidence interval and significance test "
+"possible."
+msgstr ""
+"对于这 :math:`2^{k+1}` 次实验，\\ :math:`S_E(b_i) = S_E / \\sqrt{2^{k+1}}`\\ ，因此每个系数的比值 :math:`(b_i - "
+"\\beta_i) / S_E(b_i)` 服从自由度为上述 :math:`2^k` 的 :math:`t` 分布；正因为如此，才能计算置信区间和进行显著性检验。"
+
+#: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst
+msgid ""
+"The noise standard deviation can be estimated in a similar way if each run has more than one "
+"replicate. Note that replicating every run is expensive: as discussed in the :ref:`screening "
+"designs <DOE-saturated-screening-designs>` section, it is often more productive to spend those "
+"extra runs on additional factors than on replicating existing runs."
+msgstr ""
+"如果每次实验的重复多于一次，可以用类似的方法估计噪声标准差。请注意，重复每次实验的成本很高：正如\\ :ref:`筛选设计 <DOE-saturated-screening-designs>`\\"
+" 一节所讨论的，把这些额外的实验用于更多的因子，往往比重复已有的实验更有成效。"
+
+#: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst
+msgid ""
+"A factor can change the spread of the response and not only its average. This is called a "
+":index:`dispersion effect <pair: dispersion effect; experiments>`, and with replicated runs it "
+"shows as the replicates scattering more at one level of the factor than at the other."
+msgstr ""
+"一个因子不仅可以改变响应的平均值，还可以改变响应的离散程度。这称为\\ :index:`离散效应 <pair: dispersion effect; experiments>`\\ "
+"；如果有重复实验，它就表现为重复实验的结果在该因子的一个水平下比在另一个水平下更分散。"
+
+#: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst
+msgid ""
+"If there are more experiments than parameters to be estimated, then we have extra degrees of "
+"freedom. Having degrees of freedom implies we can estimate the noise standard deviation, "
+":math:`S_E`. Once :math:`S_E` has been found, we can also calculate the standard error for each "
+"model coefficient, and then confidence intervals can be constructed for each main effect and "
+"interaction. And because the columns of the model matrix are orthogonal, the estimate of each "
+"effect is uncorrelated with the others. This is because the variance-covariance matrix of the "
+"estimates is :math:`\\mathcal{V}\\left(\\mathbf{b}\\right) = "
+"\\left(\\mathbf{X}^T\\mathbf{X}\\right)^{-1}S_E^2`, and the off-diagonal elements in "
+":math:`\\mathbf{X}^T\\mathbf{X}` are zero, so the estimates are uncorrelated. The confidence "
+"interval for each coefficient is then :math:`b_i \\pm c_t \\sqrt{\\mathcal{V}(b_i)}`."
+msgstr ""
+"如果实验次数多于要估计的参数个数，就有额外的自由度。有了自由度，就可以估计噪声标准差 :math:`S_E`\\ 。求出 :math:`S_E` "
+"之后，还可以计算每个模型系数的标准误，进而为每个主效应和交互作用构造置信区间。而且，由于模型矩阵的各列是正交的，每个效应的估计值都与其他效应的估计值不相关。这是因为，估计值的方差-协方差矩阵为 "
+":math:`\\mathcal{V}\\left(\\mathbf{b}\\right) = "
+"\\left(\\mathbf{X}^T\\mathbf{X}\\right)^{-1}S_E^2`\\ ，而 :math:`\\mathbf{X}^T\\mathbf{X}` "
+"的非对角元素为零，所以各估计值不相关。于是，每个系数的置信区间为 :math:`b_i \\pm c_t \\sqrt{\\mathcal{V}(b_i)}`\\ 。"
+
+#: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst
+msgid ""
+"For an experiment with :math:`n` runs, and where we have coded our :math:`\\mathbf{X}` matrix to "
+"contain :math:`-1` and :math:`+1` elements, and when the columns of :math:`\\mathbf{X}` are "
+"orthogonal, the standard error for coefficient :math:`b_i` is :math:`S_E(b_i) = "
+"\\sqrt{\\mathcal{V}\\left(b_i\\right)} = \\sqrt{\\dfrac{S_E^2}{\\sum{x_i^2}}}`. Some examples:"
+msgstr ""
+"对于含 :math:`n` 次实验的实验设计，如果矩阵 :math:`\\mathbf{X}` 编码后由 :math:`-1` 和 :math:`+1` 元素组成，并且 "
+":math:`\\mathbf{X}` 的各列正交，那么系数 :math:`b_i` 的标准误为 :math:`S_E(b_i) = "
+"\\sqrt{\\mathcal{V}\\left(b_i\\right)} = \\sqrt{\\dfrac{S_E^2}{\\sum{x_i^2}}}`\\ 。下面是一些例子："
+
+#: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst
+msgid ""
+"A :math:`2^3` factorial in which every run has been replicated (each condition run twice) will "
+"have :math:`n=16` runs, so the standard error for each coefficient will be the same, at "
+":math:`S_E(b_i) = \\sqrt{\\dfrac{S_E^2}{16}} = \\dfrac{S_E}{4}`."
+msgstr ""
+"如果一个 :math:`2^3` 析因设计的每次实验都做了重复（每个条件做两次），则共有 :math:`n=16` 次实验，因此每个系数的标准误都相同，为 :math:`S_E(b_i) = "
+"\\sqrt{\\dfrac{S_E^2}{16}} = \\dfrac{S_E}{4}`\\ 。"
+
+#: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst
+msgid ""
+"A :math:`2^3` factorial with three additional runs at the center point would have the following "
+"least squares representation:"
+msgstr "如果一个 :math:`2^3` 析因设计在中心点增加三次实验，其最小二乘表示如下："
+
+#: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst
+msgid ""
+"And substituting in the values, using vector shortcut notation for :math:`\\mathbf{y}` and "
+":math:`\\mathbf{e}`:"
+msgstr "代入数值，并对 :math:`\\mathbf{y}` 和 :math:`\\mathbf{e}` 使用向量简写记号："
+
+#: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst
+msgid ""
+"Note that the center point runs do not change the orthogonality of the columns of "
+":math:`\\mathbf{X}` (verify this by writing out and computing the :math:`\\mathbf{X}^T\\mathbf{X}`"
+" matrix and observing that all off-diagonal entries are zeros). However, as we expect after having"
+" studied the section on :ref:`least squares modelling <SECTION-least-squares-modelling>`, "
+"additional runs decrease the variance of the model parameters, :math:`\\mathcal{V}(\\mathbf{b})`. "
+"In this case, there are :math:`n=2^3+3 = 11` runs and 8 parameters, which leaves 3 residual "
+"degrees of freedom. Two of them come from the spread of the three center runs and estimate the "
+"noise variance. The third is the difference between the average of the center runs and the average"
+" of the eight factorial runs, which is a check for curvature. The model's residual variance, "
+":math:`S_E^2 = \\dfrac{\\mathbf{e}^T\\mathbf{e}}{11 - 8}`, pools all three, so it estimates the "
+"noise variance only when there is no curvature; with curvature it is larger than the noise "
+"variance. However, the center points do not further reduce the variance of the parameters in "
+":math:`\\sqrt{\\dfrac{S_E^2}{\\sum{x_i^2}}}`, because the denominator is still :math:`2^k` "
+"(**except for the intercept term**, whose variance is reduced by the center points)."
+msgstr ""
+"请注意，中心点实验不会改变 :math:`\\mathbf{X}` 各列的正交性（可以写出并计算矩阵 :math:`\\mathbf{X}^T\\mathbf{X}`\\ "
+"，观察到所有非对角元素都为零，从而验证这一点）。不过，正如学过\\ :ref:`最小二乘建模 <SECTION-least-squares-modelling>`\\ "
+"一节之后所预期的那样，增加实验会减小模型参数的方差 :math:`\\mathcal{V}(\\mathbf{b})`\\ 。在本例中，共有 :math:`n=2^3+3 = 11` 次实验和 8"
+" 个参数，因此剩下 3 个残差自由度。其中两个来自三次中心点实验的离散程度，用来估计噪声方差。第三个是中心点实验的平均值与八次析因实验的平均值之差，用来检查是否存在弯曲。模型的残差方差 "
+":math:`S_E^2 = \\dfrac{\\mathbf{e}^T\\mathbf{e}}{11 - 8}` "
+"把这三者合并在一起，因此只有在没有弯曲时，它估计的才是噪声方差；如果存在弯曲，它就大于噪声方差。不过，中心点不会进一步减小 "
+":math:`\\sqrt{\\dfrac{S_E^2}{\\sum{x_i^2}}}` 中参数的方差，因为分母仍然是 :math:`2^k`\\ （\\ **截距项除外**\\ "
+"，中心点会减小它的方差）。"
+
+#: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst
+msgid ""
+"An external estimate of the noise, such as the standard deviation of earlier runs of the same "
+"system at fixed conditions, is used in the same way: its :math:`S_E` goes into the formula for "
+":math:`S_E(b_i)`, and the critical :math:`t`-value takes the degrees of freedom of that external "
+"estimate. This assumes the noise during the experiment is the same as when the external data were "
+"collected."
+msgstr ""
+"噪声的外部估计值，例如同一系统过去在固定条件下多次实验的标准差，使用方法相同：把它的 :math:`S_E` 代入 :math:`S_E(b_i)` 的公式，而临界 :math:`t` "
+"值采用该外部估计值的自由度。这种做法假设实验期间的噪声与收集外部数据时的噪声相同。"
+
+#: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst
+msgid ""
+"Once we obtain :math:`S_E` for our system and calculate the standard error of each coefficient, we"
+" can multiply it by the critical :math:`t`-value at the desired confidence level in order to "
+"calculate the confidence limit. However, it is customary to just report the standard error next to"
+" the coefficients, so that users can apply their own level of confidence. They also need the "
+"degrees of freedom of that standard error, because the critical :math:`t`-value depends on them. "
+"For example,"
+msgstr ""
+"得到系统的 :math:`S_E` 并计算出每个系数的标准误之后，就可以把它乘以所需置信水平下的临界 :math:`t` "
+"值，从而计算置信限。不过，习惯上只在系数旁边给出标准误，这样使用者可以采用自己的置信水平。他们还需要知道该标准误的自由度，因为临界 :math:`t` 值取决于自由度。例如，"
+
+#: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst
+msgid ""
+"Even though the confidence interval of the temperature effect would be :math:`11.5 - c_t \\times "
+"0.707 \\leq \\beta_T \\leq 11.5 + c_t \\times 0.707`, it is clear that at the 95% confidence "
+"level, the above representation shows the temperature effect is significant, while the catalyst "
+"effect is not. This holds for any number of degrees of freedom: :math:`c_t` is 3.18 with the 3 "
+"degrees of freedom of the design above, and it falls towards 1.96 only when there are many (2.31 "
+"with 8, 2.00 with 60)."
+msgstr ""
+"虽然温度效应的置信区间应为 :math:`11.5 - c_t \\times 0.707 \\leq \\beta_T \\leq 11.5 + c_t \\times 0.707`\\ "
+"，但从上面的表示可以清楚地看出，在 95% 置信水平下，温度效应是显著的，而催化剂效应不显著。无论自由度是多少，这一结论都成立：对于上述设计的 3 个自由度，\\ :math:`c_t` 为 "
+"3.18；只有当自由度很多时，它才向 1.96 减小（自由度为 8 时为 2.31，为 60 时为 2.00）。"
+
+#: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst
+msgid "Refitting the model after removing nonsignificant effects"
+msgstr "去除不显著的效应后重新拟合模型"
+
+#: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst
+msgid ""
+"After having established which effects are significant, we can exclude the nonsignificant effects "
+"and increase the degrees of freedom. (We do not have to recalculate the model parameters -- why?) "
+"The residuals will be nonzero now, so we can then estimate the noise standard deviation, "
+":math:`S_E`, and apply all the tools from least squares modelling to assess the residuals. Plots "
+"of the residuals in experimental order, against fitted values, q-q plots and all the other "
+"assessment tools from earlier are used, as usual."
+msgstr ""
+"确定哪些效应显著之后，可以排除不显著的效应，从而增加自由度。（不必重新计算模型参数，为什么？）这时残差不再为零，因此可以估计噪声标准差 :math:`S_E`\\ "
+"，并应用最小二乘建模的所有工具来评估残差。像往常一样，可以使用残差按实验顺序的图、残差对拟合值的图、q-q 图，以及前面介绍过的所有其他评估工具。"
+
+#: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst
+msgid ""
+"A :ref:`fan shape <LS-non-constant-error-variance>` in the residuals against the fitted values, "
+"with the noise growing as the response grows, points to a :index:`response transformation <pair: "
+"response transformation; experiments>`: fitting the model to a function of the response, such as "
+":math:`\\log y`, instead of :math:`y`. When the noise standard deviation grows in proportion to "
+"the response, the log scale makes the noise variance nearly constant. If the factors also act by "
+"scaling the response, their effects multiply on the original scale and add on the log scale, so "
+"the model needs fewer interaction terms."
+msgstr ""
+"如果残差对拟合值的图呈\\ :ref:`扇形 <LS-non-constant-error-variance>`\\ ，即噪声随响应的增大而增大，就提示应进行\\ :index:`响应变换 "
+"<pair: response transformation; experiments>`\\ ：不对 :math:`y` 拟合模型，而是对响应的某个函数（例如 :math:`\\log y`\\"
+" "
+"）拟合模型。当噪声标准差与响应成比例增大时，对数尺度可使噪声方差几乎恒定。如果各因子也是通过使响应按比例缩放而起作用的，那么它们的效应在原始尺度上相乘，在对数尺度上相加，因此模型所需的交互作用项较少。"
+
+#: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst
+msgid ""
+"As an example, consider a :math:`2^4` factorial (16 runs), the process development study of Box, "
+"Hunter and Hunter (*Statistics for Experimenters*, 1st edition, Wiley, 1978, Table 10.7), where "
+"the response values in standard order were :math:`y = [71, 61, 90, 82, 68, 61, 87, 80, 61, 50, 89,"
+" 83, 59, 51, 85, 78]`. Assessing the 15 effects with a Pareto plot, or with :ref:`Lenth's method "
+"<DOE-lenth-method>`, identifies **A**, **B**, **D** and **BD** as the significant ones. Now, "
+"omitting the nonsignificant effects, there are only five parameters to estimate, including the "
+"intercept, so the noise variance is estimated as :math:`S_E^2 = \\dfrac{39}{16-5} = 3.55`, with 11"
+" degrees of freedom. The :math:`S_E(b_i)` value for every coefficient, the intercept included, is "
+":math:`\\sqrt{\\dfrac{S_E^2}{16}} = 0.471`, and the critical :math:`t`-value at the 95% level is "
+"``scipy.stats.t.ppf(0.975, df=11)`` = 2.2. So the confidence intervals can be calculated to "
+"confirm that these are indeed significant effects. The same yardstick, :math:`2.2 \\times 0.471 = "
+"1.04`, is also exceeded by one of the omitted effects, :math:`b_C = -1.125`."
+msgstr ""
+"例如，考虑一个 :math:`2^4` 析因设计（16 次实验），即 Box、Hunter 和 Hunter 的过程开发研究（\\ *Statistics for Experimenters*\\"
+" ，第 1 版，Wiley，1978，表 10.7），其中响应值按标准顺序为 :math:`y = [71, 61, 90, 82, 68, 61, 87, 80, 61, 50, 89, 83,"
+" 59, 51, 85, 78]`\\ 。用帕累托图或\\ :ref:`Lenth 方法 <DOE-lenth-method>`\\ 评估 15 个效应，可以判定 **A**\\ 、\\ "
+"**B**\\ 、\\ **D** 和 **BD** 是显著的。现在略去不显著的效应，包括截距在内，只有五个参数需要估计，因此噪声方差的估计值为 :math:`S_E^2 = "
+"\\dfrac{39}{16-5} = 3.55`\\ ，自由度为 11。包括截距在内，每个系数的 :math:`S_E(b_i)` 值都是 "
+":math:`\\sqrt{\\dfrac{S_E^2}{16}} = 0.471`\\ ，而 95% 水平下的临界 :math:`t` 值为 ``scipy.stats.t.ppf(0.975,"
+" df=11)`` = 2.2。由此可以计算置信区间，确认这些效应确实是显著的。用同样的尺度 :math:`2.2 \\times 0.471 = 1.04` "
+"来衡量，被略去的效应中也有一个超过了它，即 :math:`b_C = -1.125`\\ 。"
+
+#: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst
+msgid ""
+":factorial:`significance`, the designed-experiments app, opens these 16 runs with their results, "
+"fitted with only **A**, **B**, **D** and **BD**."
+msgstr "实验设计应用 :factorial:`significance` 会打开这 16 次实验及其结果，并且只用 **A**\\ 、\\ **B**\\ 、\\ **D** 和 **BD** 进行拟合。"
+
+#: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst
+msgid ""
+"There is some circular reasoning here: postulate that one or more effects are zero and increase "
+"the degrees of freedom by removing those parameters in order to confirm the remaining effects are "
+"significant. Some general advice is to first exclude effects that are definitely small, and then "
+"retain medium-size effects in the model until you can confirm they are not significant."
+msgstr ""
+"这里有一点循环论证：先假定一个或多个效应为零，去除这些参数以增加自由度，再用来确认其余的效应是显著的。一般的建议是，首先排除那些肯定很小的效应，然后把中等大小的效应保留在模型中，直到能够确认它们不显著为止。"
+
+#: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst
+msgid "Variance of estimates from the COST approach versus the factorial approach"
+msgstr "COST 方法与析因方法所得估计值的方差"
+
+#: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst
+msgid "Comparison of effect-estimate variance for the COST and factorial approaches"
+msgstr "COST 方法与析因方法的效应估计值方差的比较"
+
+#: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst
+msgid ""
+"Finally, we end this section on factorials by illustrating their efficiency. Contrast the two "
+"cases: COST and the full factorial approach. For this analysis we define the main effect simply as"
+" the difference between the high and low values (normally we divide through by 2, but the results "
+"still hold). Define the variance of the measured :math:`y` value as :math:`\\sigma_y^2`."
+msgstr ""
+"最后，我们通过说明析因设计的效率来结束这一节。对比两种情形：COST（一次只改变一个变量）方法和完全析因方法。在这一分析中，我们把主效应简单地定义为高值与低值之差（通常还要除以 "
+"2，但结论仍然成立）。把测量值 :math:`y` 的方差定义为 :math:`\\sigma_y^2`\\ 。"
+
+#: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst
+msgid "COST approach"
+msgstr "COST 方法"
+
+#: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst
+msgid "Factorial approach"
+msgstr "析因方法"
+
+#: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst
+msgid "The main effect of :math:`T` is :math:`b_T = y_2 - y_1`."
+msgstr ":math:`T` 的主效应为 :math:`b_T = y_2 - y_1`\\ 。"
+
+#: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst
+msgid "The main effect is :math:`b_T = 0.5(y_2 - y_1) + 0.5(y_4 - y_3)`."
+msgstr "主效应为 :math:`b_T = 0.5(y_2 - y_1) + 0.5(y_4 - y_3)`\\ 。"
+
+#: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst
+msgid "The variance is :math:`\\mathcal{V}(b_T) = \\sigma_y^2 + \\sigma_y^2`."
+msgstr "方差为 :math:`\\mathcal{V}(b_T) = \\sigma_y^2 + \\sigma_y^2`\\ 。"
+
+#: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst
+msgid ""
+"The variance is :math:`\\mathcal{V}(b_T) = 0.25(\\sigma_y^2 + \\sigma_y^2) + 0.25(\\sigma_y^2 + "
+"\\sigma_y^2)`."
+msgstr "方差为 :math:`\\mathcal{V}(b_T) = 0.25(\\sigma_y^2 + \\sigma_y^2) + 0.25(\\sigma_y^2 + \\sigma_y^2)`\\ 。"
+
+#: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst
+msgid "So :math:`\\mathcal{V}(b_T) = 2\\sigma_y^2`."
+msgstr "因此，\\ :math:`\\mathcal{V}(b_T) = 2\\sigma_y^2`\\ 。"
+
+#: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst
+msgid "And :math:`\\mathcal{V}(b_T) = \\sigma_y^2`."
+msgstr "因此，\\ :math:`\\mathcal{V}(b_T) = \\sigma_y^2`\\ 。"
+
+#: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst
+msgid ""
+"The factorial uses all four runs to estimate :math:`b_T`, whereas the COST comparison uses only "
+"two, which accounts for the whole of this variance reduction. The point is that those same four "
+"runs *also* estimate :math:`b_S` to the same precision, and the interaction :math:`b_{TS}`, at no "
+"additional cost, whereas the COST approach cannot estimate the effect of interactions at all. To "
+"match that precision on both main effects, the COST approach needs six runs: each of its three "
+"conditions run twice. Interactions are important, especially as systems approach optima that lie "
+"on ridges (see the contour plots earlier in this section for an example)."
+msgstr ""
+"析因设计用全部四次实验来估计 :math:`b_T`\\ ，而 COST 的比较只用两次，方差的减小完全由此而来。关键在于，同样这四次实验\\ **还**\\ 以相同的精度估计了 "
+":math:`b_S`\\ ，并估计了交互作用 :math:`b_{TS}`\\ ，而不增加任何成本；COST 方法则根本无法估计交互作用的效应。要使两个主效应都达到同样的精度，COST "
+"方法需要六次实验，即三个条件各做两次。交互作用很重要，当系统接近位于山脊上的最优点时尤其如此（示例见本节前面的等高线图）。"
+
+#: design-analysis-experiments/full-factorial-designs/assessing-significance-of-main-effects-and-interactions.rst
+msgid "Factorial designs make each experimental observation work twice."
+msgstr "析因设计使每个实验观测值发挥两次作用。"

@@ -1,0 +1,740 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "An omnibus comparison across design families"
+msgstr "여러 설계 계열의 종합 비교"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"The :ref:`two-design comparison <DOE-dsd-omars-comparison>` made its point on a narrow contest. "
+"Widen it now to the six families a practitioner would actually shortlist for **five** factors on "
+"the same main-effects-and-quadratic model (eleven terms: an intercept, five linear, and five pure "
+"quadratic, with no two-factor interactions): a full :math:`2^5` factorial, a resolution-V "
+":math:`2^{5-1}` fractional factorial, a :ref:`central composite design "
+"<DOE_central_composite_designs>`, a :ref:`Box-Behnken design <DOE-box-behnken-designs>`, a "
+":ref:`definitive screening design <DOE-definitive-screening-designs>`, and an :ref:`OMARS design "
+"<DOE-omars-designs>`. The run counts differ, and we do not pad them to match: comparing designs at"
+" their natural sizes is the whole point. Every design here is confined to the coded range "
+":math:`[-1, 1]` on each factor, so the contest is like-for-like on one fixed experimental region. "
+"The fuller second-order story, with all the two-factor interactions, is where *strong* OMARS "
+"designs and composite designs really compete: Goos (2025) calls an OMARS design strong when its "
+"two-factor interactions are also orthogonal to one another and to the quadratic effects. The "
+"comparison below holds to main-effects-and-quadratics so it lines up with the rest of the chapter."
+" Holding the two-factor interactions out is an assumption: if they are in fact present, they bias "
+"the eleven estimated coefficients by the :ref:`alias matrix <DOE-alias-bias>`, and the table below"
+" records how large that bias can be for each design."
+msgstr ""
+"앞의 :ref:`두 설계의 비교 <DOE-dsd-omars-comparison>`\\ 는 좁은 범위에서 요점을 보여 주었습니다. 이제 범위를 넓혀, **다섯** 요인에 대해 "
+"실무자가 실제로 후보에 올릴 만한 여섯 계열을 같은 주효과 및 제곱항 모형(절편 하나, 일차 항 다섯 개, 순수 제곱항 다섯 개로 항이 열한 개이며, 두 요인 교호작용은 "
+"없음)에서 비교합니다. 완전 :math:`2^5` 요인 설계, 해상도 V의 :math:`2^{5-1}` 부분 요인 설계, :ref:`중심 합성 설계 "
+"<DOE_central_composite_designs>`, :ref:`Box-Behnken 설계 <DOE-box-behnken-designs>`, :ref:`확정 선별 설계 "
+"<DOE-definitive-screening-designs>`, :ref:`OMARS 설계 <DOE-omars-designs>`\\ 입니다. 실험 횟수는 서로 다르며, 횟수를"
+" 맞추려고 실험을 추가하지 않습니다. 각 설계를 본래의 크기로 비교하는 것이 바로 목적이기 때문입니다. 여기의 모든 설계는 각 요인을 코드화된 범위 :math:`[-1, 1]`"
+" 안에 두므로, 하나의 고정된 실험 영역에서 같은 조건으로 비교합니다. 두 요인 교호작용을 모두 포함하는 더 완전한 이차 모형에서는 **강한** OMARS 설계와 합성 설계가 "
+"실제 경쟁 상대가 됩니다. Goos(2025)는 두 요인 교호작용들이 서로 직교하고 제곱 효과와도 직교할 때 그 OMARS 설계를 강하다고 부릅니다. 아래의 비교는 이 장의 "
+"나머지 부분과 맞도록 주효과와 제곱항만 다룹니다. 두 요인 교호작용을 제외하는 것은 하나의 가정입니다. 교호작용이 실제로 존재한다면 추정된 열한 개의 계수는 :ref:`별칭 "
+"행렬 <DOE-alias-bias>`\\ 만큼 편향되며, 아래 표에는 설계마다 그 편향이 얼마나 커질 수 있는지가 적혀 있습니다."
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "Can the design fit the model?"
+msgstr "설계로 모형을 적합할 수 있을까요?"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"Start with the question that decides whether a design belongs in the contest at all: can it even "
+"fit the model?"
+msgstr "어떤 설계가 비교 대상이 될 수 있는지를 결정하는 질문부터 시작합니다. 그 설계로 모형을 적합할 수 있기는 할까요?"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "Which designs can fit the five-factor main-effects-and-quadratic model."
+msgstr "다섯 요인의 주효과 및 제곱항 모형을 적합할 수 있는 설계."
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "Design (5 factors)"
+msgstr "설계(요인 5개)"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "Runs"
+msgstr "실험 횟수"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "Fits the 11-term model?"
+msgstr "항이 11개인 모형을 적합할 수 있는가?"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "Residual degrees of freedom"
+msgstr "잔차 자유도"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "Full factorial, :math:`2^5` + 2 centre"
+msgstr "완전 요인 설계, :math:`2^5` + 중심점 2"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "no (rank 7)"
+msgstr "아니요(랭크 7)"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "27, reduced model only"
+msgstr "27, 축소 모형만 가능"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "Fractional, :math:`2^{5-1}` + 2 centre"
+msgstr "부분 요인 설계, :math:`2^{5-1}` + 중심점 2"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "11, reduced model only"
+msgstr "11, 축소 모형만 가능"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "CCD, face-centred"
+msgstr "CCD, 면 중심"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "yes"
+msgstr "예"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "Box-Behnken"
+msgstr "Box-Behnken"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"Both two-level factorials fail outright, and adding centre points does not rescue them. At two "
+"levels every :math:`x_i^2` column equals 1, and at the centre it equals 0, so all five quadratic "
+"columns are *identical*: the eleven-term model collapses to rank 7 (the intercept, five linear "
+"terms, and a single lumped curvature direction). The centre runs still earn their place, they "
+"supply an estimate of :math:`\\sigma^2`, a few residual degrees of freedom, a check on between-run"
+" drift, and a one-degree-of-freedom test for *overall* curvature, but they cannot tell the five "
+"quadratics apart. That single curvature signal is precisely the cue to augment the factorial with "
+"axial runs, which is how the face-centred composite design in the same table is born. The four "
+"remaining designs are full rank and carry the comparison from here."
+msgstr ""
+"두 수준 요인 설계는 둘 다 적합에 실패하며, 중심점을 더해도 해결되지 않습니다. 두 수준에서는 모든 :math:`x_i^2` 열이 1이고 중심에서는 0이므로, 다섯 개의 "
+"제곱항 열이 모두 **똑같습니다**. 그래서 항이 열한 개인 모형의 랭크는 7(절편, 일차 항 다섯 개, 그리고 하나로 뭉쳐진 곡률 방향)로 줄어듭니다. 그래도 중심점 실험은 "
+"쓸모가 있습니다. :math:`\\sigma^2`\\ 의 추정치, 몇 개의 잔차 자유도, 실험 사이의 드리프트에 대한 확인, **전체** 곡률에 대한 자유도가 하나인 검정을 "
+"제공하기 때문입니다. 그러나 다섯 제곱항을 서로 구별하지는 못합니다. 이 하나의 곡률 신호가 바로 요인 설계를 축점 실험으로 확장해야 한다는 표시이며, 같은 표에 있는 면 중심"
+" 합성 설계는 이렇게 만들어집니다. 나머지 네 설계는 완전 랭크(*full rank*)이며, 이제부터는 이 네 설계를 비교합니다."
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "Power to detect an effect"
+msgstr "효과를 탐지하는 검정력"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"**Lead with power, because it is what the experiment is for.** The figure below reads off the four"
+" designs' ability to flag a true effect of one noise standard deviation (:math:`\\delta = "
+"\\sigma`) at :math:`\\alpha = 0.05`."
+msgstr ""
+"**검정력부터 살펴봅니다. 실험의 목적이 바로 효과를 탐지하는 것이기 때문입니다.** 아래 그림은 :math:`\\alpha = 0.05`\\ 에서, 크기가 잡음 표준편차 "
+"하나인 참 효과(:math:`\\delta = \\sigma`)를 네 설계가 얼마나 잘 찾아내는지를 나타냅니다."
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"The four response-surface designs are built once here and reused for the table and the FDS panels "
+"that follow. ``process_improve`` builds the Box-Behnken design and the DSD directly, builds the "
+"face-centred CCD on a resolution-V half-fraction cube with ``cube=\"fractional\"`` (the standard "
+"five-factor CCD; the library's default cube is the full factorial), and builds the OMARS design "
+"with ``generate_omars``. We ask it for a twenty-five-run, five-factor member on the main-effects-"
+"and-quadratic model, selected for precision (A-optimality); the definitive screening design is the"
+" minimal member of the same foldover family, and the twenty-four design runs are folded around one"
+" centre run. It has the defining OMARS property, main effects orthogonal to every second-order "
+"term, which the library's ``is_omars`` verifier confirms. This is one member of a large family: "
+"the :ref:`OMARS catalogue <DOE-omars-designs>` holds many twenty-five-run members that place their"
+" runs differently and so score differently on the metrics below, and the generator returns the one"
+" its A-optimality search settles on."
+msgstr ""
+"네 개의 반응 표면 설계는 여기서 한 번 만들어, 뒤에 나오는 표와 FDS 그림에 다시 사용합니다. ``process_improve``\\ 는 Box-Behnken 설계와 "
+"DSD를 직접 만들고, 면 중심 CCD는 ``cube=\"fractional\"``\\ 을 지정하여 해상도 V의 절반 부분 설계인 정육면체 위에 만들며(이것이 다섯 요인의 표준"
+" CCD입니다. 이 라이브러리의 기본 정육면체는 완전 요인 설계입니다), OMARS 설계는 ``generate_omars``\\ 로 만듭니다. OMARS 설계로는 주효과 및 "
+"제곱항 모형에 대해 정밀도(A-최적성)를 기준으로 고른, 실험이 스물다섯 번이고 요인이 다섯 개인 설계를 요청합니다. 확정 선별 설계는 같은 접기 계열에서 가장 작은 "
+"설계입니다. 스물네 번의 설계 실험은 한 번의 중심점 실험을 중심으로 접혀 있습니다. 이 설계는 주효과가 모든 이차 항과 직교한다는 OMARS의 정의 성질을 가지며, "
+"라이브러리의 ``is_omars`` 확인 함수가 이를 확인합니다. 이것은 큰 계열에 속한 하나의 설계입니다. :ref:`OMARS 카탈로그 <DOE-omars-"
+"designs>`\\ 에는 실험이 스물다섯 번인 설계가 많이 있으며, 실험을 서로 다르게 배치하므로 아래 지표의 값도 서로 다릅니다. 생성 함수는 A-최적성 탐색으로 찾은 설계"
+" 하나를 돌려줍니다."
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"The designs are not padded with centre runs to equalise the comparison. The Box-Behnken design has"
+" six (the canonical 46-run design is forty design runs plus six centre runs) and the face-centred "
+"CCD has six, against one each for the definitive screening and OMARS designs. Six is more than the"
+" face-centred CCD needs for prediction: :ref:`Montgomery <DOE_references>` (section 11.4.2 of the "
+"eighth edition) gives two or three centre runs as sufficient for that design, and notes that more "
+"are sometimes run to estimate the experimental error. The centre runs set the pure-error degrees "
+"of freedom and steady the prediction variance near the centre of the region. In practice one might"
+" add two or three further centre runs for a firmer estimate of the noise; here each design is held"
+" to the count just given."
+msgstr ""
+"비교 조건을 같게 하려고 중심점 실험을 추가하지는 않았습니다. 중심점 실험은 Box-Behnken 설계에 여섯 번(표준적인 46회 설계는 설계 실험 마흔 번과 중심점 실험 여섯"
+" 번), 면 중심 CCD에 여섯 번 있고, 확정 선별 설계와 OMARS 설계에는 한 번씩 있습니다. 여섯 번은 면 중심 CCD가 예측에 필요로 하는 것보다 많습니다. "
+":ref:`Montgomery의 책 <DOE_references>`\\ (여덟 번째 판의 11.4.2절)은 이 설계에 중심점 실험 두세 번이면 충분하다고 하며, 실험 오차를 "
+"추정하기 위해 더 많이 수행하기도 한다고 설명합니다. 중심점 실험의 횟수는 순수 오차 자유도를 정하며, 영역의 중심 근처에서 예측 분산을 안정시킵니다. 실제로는 잡음을 더 "
+"확실하게 추정하려고 중심점 실험을 두세 번 더 추가할 수 있습니다. 여기서는 각 설계를 방금 말한 횟수로 유지합니다."
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"One consequence is worth keeping in view when reading the table: the six-versus-one difference in "
+"centre runs is itself part of the contrast, not a controlled-for constant. The extra centre "
+"replication lowers the larger designs' prediction variance near the centre and adds residual "
+"degrees of freedom, so some of that advantage comes from the replication rather than from where "
+"the non-centre points are placed."
+msgstr ""
+"표를 읽을 때 염두에 둘 점이 하나 있습니다. 중심점 실험이 여섯 번과 한 번으로 다른 것은 같게 통제한 조건이 아니라 그 자체가 비교되는 차이의 일부입니다. 중심점에서 "
+"반복실험이 더 많으면 큰 설계의 중심 근처 예측 분산이 낮아지고 잔차 자유도가 늘어납니다. 따라서 그 이점의 일부는 중심점이 아닌 점들을 어디에 배치했는지가 아니라 반복실험에서"
+" 나옵니다."
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"The power comes from ``evaluate_design``, given the eleven-term model as an explicit formula so "
+"the library scores exactly this model and not the full second-order one:"
+msgstr ""
+"검정력은 ``evaluate_design``\\ 으로 구합니다. 항이 열한 개인 모형을 명시적인 식으로 전달하여, 라이브러리가 완전한 이차 모형이 아니라 바로 이 모형을 "
+"평가하게 합니다."
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"Grouped bars of the power to detect a one-sigma main effect and a one-sigma quadratic effect, for "
+"each of the four response-surface designs"
+msgstr "네 개의 반응 표면 설계 각각에 대해, 크기가 시그마 하나인 주효과와 크기가 시그마 하나인 제곱 효과를 탐지하는 검정력을 나타낸 묶은 막대그래프"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"Power to detect a one-sigma main effect and a one-sigma quadratic effect, for the four response-"
+"surface designs on the five-factor model. Power broadly rises with the number of runs, and "
+"curvature is the harder target."
+msgstr ""
+"다섯 요인 모형에서 네 개의 반응 표면 설계가 크기가 시그마 하나인 주효과와 크기가 시그마 하나인 제곱 효과를 탐지하는 검정력. 검정력은 대체로 실험 횟수와 함께 높아지며, "
+"곡률이 더 탐지하기 어렵습니다."
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"The thirteen-run DSD is visibly underpowered: a :math:`0.42` chance on a one-sigma main effect and"
+" only :math:`0.15` on a quadratic of the same size. The run-richer designs all reach :math:`0.96` "
+"or more on main effects, and the Box-Behnken design, the largest at forty-six runs, has the "
+"strongest chance on curvature at :math:`0.82`, with the twenty-five-run OMARS design next at "
+":math:`0.53`. Power broadly rewards the larger designs, though not strictly in run order: on "
+"curvature the twenty-five-run OMARS design is ahead of the thirty-two-run CCD. That is the "
+"practical reading, and exactly what an efficiency score that normalises out the number of runs "
+"would have hidden."
+msgstr ""
+"실험이 열세 번인 DSD는 검정력이 눈에 띄게 부족합니다. 크기가 시그마 하나인 주효과를 탐지할 확률은 :math:`0.42`\\ 이고, 같은 크기의 제곱항을 탐지할 확률은 "
+":math:`0.15`\\ 에 불과합니다. 실험이 더 많은 설계는 모두 주효과에서 :math:`0.96` 이상이며, 실험이 마흔여섯 번으로 가장 큰 Box-Behnken 설계가"
+" 곡률을 탐지할 확률이 :math:`0.82`\\ 로 가장 높고, 실험이 스물다섯 번인 OMARS 설계가 :math:`0.53`\\ 으로 그다음입니다. 검정력은 대체로 큰 "
+"설계에 유리하지만 실험 횟수의 순서를 그대로 따르지는 않습니다. 곡률에서는 실험이 스물다섯 번인 OMARS 설계가 실험이 서른두 번인 CCD보다 앞섭니다. 이것이 실무적인 "
+"해석이며, 실험 횟수로 정규화하여 그 영향을 없애는 효율 점수에서는 바로 이 점이 드러나지 않았을 것입니다."
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"One caveat in the definitive screening design's favour, since its numbers look stark. A DSD is "
+"built on an assumption of effect sparsity, not for this nearly saturated eleven-term fit, which "
+"leaves two residual degrees of freedom: its design intent (Jones and Nachtsheim, 2011) is to "
+"project onto the few factors that turn out to be active and estimate their quadratics cleanly, "
+"rather than to test all five quadratics at once on thirteen runs. Held to the full model here it "
+"is being asked for more than it was built to give; the comparison keeps it on the same model as "
+"the others to make that trade-off visible, not to mark it a poor design."
+msgstr ""
+"확정 선별 설계의 수치가 뚜렷하게 낮아 보이므로, 이 설계에 유리한 주의 사항을 하나 적어 둡니다. DSD는 효과 희소성을 가정하여 만든 것이며, 잔차 자유도가 두 개만 남는 "
+"이 거의 포화된 열한 개 항의 적합을 위한 것이 아닙니다. DSD의 설계 의도(Jones와 Nachtsheim, 2011)는 열세 번의 실험으로 다섯 제곱항을 한꺼번에 검정하는"
+" 것이 아니라, 활성으로 드러난 소수의 요인으로 투영하여 그 요인들의 제곱항을 깨끗하게 추정하는 것입니다. 여기서 전체 모형을 적용하는 것은 이 설계의 목적을 넘는 것을 "
+"요구하는 셈입니다. 이 비교에서 다른 설계와 같은 모형을 적용한 것은 그 절충을 보여 주기 위한 것이지, 이 설계가 좋지 않다고 평가하기 위한 것이 아닙니다."
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "Quality metrics for the four designs"
+msgstr "네 설계의 품질 지표"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "Quality metrics for the four response-surface designs (five factors)."
+msgstr "네 개의 반응 표면 설계(다섯 요인)의 품질 지표."
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "Metric (arrow shows the preferred direction)"
+msgstr "지표(화살표는 바람직한 방향)"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ":math:`\\uparrow` Power, main effect at :math:`\\delta = \\sigma`"
+msgstr ":math:`\\uparrow` :math:`\\delta = \\sigma`\\ 에서 주효과의 검정력"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ":math:`\\uparrow` Power, quadratic at :math:`\\delta = \\sigma`"
+msgstr ":math:`\\uparrow` :math:`\\delta = \\sigma`\\ 에서 제곱항의 검정력"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ":math:`\\downarrow` Average prediction variance, :math:`\\sigma^2` units"
+msgstr ":math:`\\downarrow` 평균 예측 분산, :math:`\\sigma^2` 단위"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ":math:`\\downarrow` Maximum prediction variance, :math:`\\sigma^2` units"
+msgstr ":math:`\\downarrow` 최대 예측 분산, :math:`\\sigma^2` 단위"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ":math:`\\downarrow` Maximum scaled prediction variance :math:`G`"
+msgstr ":math:`\\downarrow` 최대 척도화 예측 분산 :math:`G`"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ":math:`\\downarrow` Summed coefficient variance :math:`A`"
+msgstr ":math:`\\downarrow` 계수 분산의 합 :math:`A`"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ":math:`\\uparrow\\ E`, smallest eigenvalue of :math:`\\mathbf{X}^T\\mathbf{X}`"
+msgstr ":math:`\\uparrow\\ E`, :math:`\\mathbf{X}^T\\mathbf{X}`\\ 의 가장 작은 고윳값"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ":math:`\\downarrow` Maximum :math:`|r|` among model terms"
+msgstr ":math:`\\downarrow` 모형 항들 사이의 최대 :math:`|r|`"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ":math:`\\downarrow` Maximum VIF"
+msgstr ":math:`\\downarrow` 최대 VIF"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ":math:`\\downarrow` Maximum alias :math:`|\\mathbf{A}|`, omitted interactions"
+msgstr ":math:`\\downarrow` 제외한 교호작용에 대한 최대 별칭 :math:`|\\mathbf{A}|`"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ":math:`\\uparrow` D-optimal information :math:`|\\mathbf{X}^T\\mathbf{X}|^{1/p}`"
+msgstr ":math:`\\uparrow` D-최적 정보량 :math:`|\\mathbf{X}^T\\mathbf{X}|^{1/p}`"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ":math:`\\uparrow` D-efficiency, per run (explained below the table)"
+msgstr ":math:`\\uparrow` 실험 한 번당 D-효율(표 아래에서 설명)"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"Let's focus on the last row first. Recall what D-efficiency measures: it takes the determinant of "
+"the information matrix :math:`\\mathbf{X}^T\\mathbf{X}`, raises it to the power :math:`1/p` to put"
+" it on a per-coefficient scale, and then divides by the run count :math:`N`, reported as a "
+"percentage. Dividing by :math:`N` measures information *per experiment*, not total information, "
+"and that single normalisation flips the ranking. One more point on the scale: for this absolute "
+"percentage, 100% would be a hypothetical orthogonal design (:math:`|\\mathbf{X}^T\\mathbf{X}| = "
+"N^p`), not the D-optimal design. That ceiling is out of reach for a model with pure-quadratic "
+"terms on the coded cube, since the squared columns cannot be made orthogonal to the intercept, "
+"which is why even the strongest designs here sit near 30 to 40%. (A separate *relative* "
+"D-efficiency convention instead takes the D-optimal design as 100%, so it is worth checking which "
+"one a given package reports.)"
+msgstr ""
+"먼저 마지막 행을 살펴봅시다. D-효율이 무엇을 재는지 다시 떠올려 보십시오. 정보 행렬 :math:`\\mathbf{X}^T\\mathbf{X}`\\ 의 행렬식을 구하고, "
+":math:`1/p` 제곱하여 계수 하나당 척도로 바꾼 다음, 실험 횟수 :math:`N`\\ 으로 나누어 백분율로 나타냅니다. :math:`N`\\ 으로 나누면 전체 정보량이"
+" 아니라 **실험 한 번당** 정보량을 재게 되며, 이 정규화 하나로 순위가 뒤집힙니다. 척도에 대해 한 가지 더 말하면, 이 절대 백분율에서 100%는 D-최적 설계가 아니라"
+" 가상의 직교 설계(:math:`|\\mathbf{X}^T\\mathbf{X}| = N^p`)에 해당합니다. 코드화된 정육면체에서 순수 제곱항이 있는 모형은 이 상한에 도달할 "
+"수 없습니다. 제곱한 열을 절편과 직교하게 만들 수 없기 때문입니다. 그래서 여기서 가장 좋은 설계들도 30~40% 근처에 있습니다. (이와 별개인 **상대** D-효율의 "
+"관례에서는 D-최적 설계를 100%로 봅니다. 따라서 사용하는 패키지가 어느 쪽을 보고하는지 확인할 가치가 있습니다.)"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"A small example shows the two conventions side by side, on three factors of its own: a face-"
+"centred central composite design with one centre run, and a D-optimal design with the same fifteen"
+" runs, both for the full quadratic model. With equal run counts, the relative D-efficiency of one "
+"design against the other is the ratio of their absolute D-efficiencies."
+msgstr ""
+"작은 예제로 두 관례를 나란히 볼 수 있습니다. 이 예제는 별도의 세 요인을 사용하며, 중심점 실험이 한 번인 면 중심 중심 합성 설계와 실험이 똑같이 열다섯 번인 D-최적 "
+"설계를 둘 다 완전한 이차 모형에 대해 비교합니다. 실험 횟수가 같으면, 한 설계의 다른 설계에 대한 상대 D-효율은 두 절대 D-효율의 비입니다."
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"On the absolute scale both designs sit near 45%, because no quadratic design on the cube reaches "
+"the orthogonal ceiling. On the relative scale the composite design reaches 97.3% of the best "
+"design that fifteen runs allow for this model. The absolute number compares designs on a fixed "
+"scale that no quadratic design attains; the relative number says how much a different choice of "
+"the same number of runs could gain."
+msgstr ""
+"절대 척도에서는 두 설계 모두 45% 근처입니다. 정육면체에서 이차 모형을 위한 어떤 설계도 직교 상한에 도달하지 못하기 때문입니다. 상대 척도에서 합성 설계는 이 모형에 대해"
+" 열다섯 번의 실험으로 얻을 수 있는 가장 좋은 설계의 97.3%에 이릅니다. 절대 수치는 이차 모형을 위한 어떤 설계도 도달하지 못하는 고정된 척도로 설계들을 비교합니다. "
+"상대 수치는 같은 횟수의 실험을 다르게 선택하면 얼마나 더 얻을 수 있는지를 알려 줍니다."
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"The two D rows make this concrete. The **unscaled** D-optimal information "
+":math:`|\\mathbf{X}^T\\mathbf{X}|^{1/p}` puts the Box-Behnken design highest at :math:`14.0` and "
+"the thirteen-run DSD lowest at :math:`5.19`, the ranking the real-unit rows broadly agree on. "
+"Divide that same determinant through by the run count and the row directly beneath it tells a "
+"different story: per-run D-efficiency puts the twenty-five-run OMARS and the thirteen-run DSD "
+"highest, at :math:`40.1\\,\\%` and :math:`39.9\\,\\%`, ahead of the forty-six-run Box-Behnken at "
+":math:`30.5\\,\\%`. The number is not wrong; it is answering a different question. Dividing by the"
+" run count measures information per experiment, so a design that spends few experiments scores "
+"well on this row even when, like the DSD, it carries the least total information and the weakest "
+"power. Scaled prediction variance carries the same concern, and for the same reason it has been "
+"questioned in the design literature (Anderson-Cook, Borror and Montgomery, 2009, and its published"
+" discussion; Goos and Núñez Ares, 2025)."
+msgstr ""
+"두 개의 D 행이 이를 구체적으로 보여 줍니다. **척도화하지 않은** D-최적 정보량 :math:`|\\mathbf{X}^T\\mathbf{X}|^{1/p}`\\ 에서는 "
+"Box-Behnken 설계가 :math:`14.0`\\ 으로 가장 높고 실험이 열세 번인 DSD가 :math:`5.19`\\ 로 가장 낮으며, 이는 실제 단위의 행들이 대체로 "
+"일치하는 순위입니다. 같은 행렬식을 실험 횟수로 나누면 바로 아래 행은 다른 결과를 보여 줍니다. 실험 한 번당 D-효율에서는 실험이 스물다섯 번인 OMARS 설계와 실험이 "
+"열세 번인 DSD가 :math:`40.1\\,\\%`\\ 와 :math:`39.9\\,\\%`\\ 로 가장 높아, :math:`30.5\\,\\%`\\ 인 실험 마흔여섯 번의 "
+"Box-Behnken 설계보다 앞섭니다. 이 수치가 틀린 것은 아니며, 다른 질문에 답하는 것입니다. 실험 횟수로 나누면 실험 한 번당 정보량을 재게 되므로, 실험을 적게 쓰는"
+" 설계는 DSD처럼 전체 정보량이 가장 적고 검정력이 가장 약하더라도 이 행에서 높은 점수를 받습니다. 척도화 예측 분산에도 같은 문제가 있으며, 같은 이유로 실험 설계 "
+"문헌에서 의문이 제기되었습니다(Anderson-Cook, Borror, Montgomery, 2009 및 함께 출판된 토론; Goos와 Núñez Ares, 2025)."
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"The quantities in real units, the average **unscaled prediction variance** in :math:`\\sigma^2`, "
+"the summed coefficient variance :math:`A`, and the power on curvature, all favour the larger Box-"
+"Behnken design, which is the reading that matches what the experiments can actually deliver."
+msgstr ""
+"실제 단위의 수량인 :math:`\\sigma^2` 단위의 평균 **척도화하지 않은 예측 분산**, 계수 분산의 합 :math:`A`, 곡률에 대한 검정력은 모두 더 큰 "
+"Box-Behnken 설계에 유리합니다. 이것이 실험으로 실제로 얻을 수 있는 것과 일치하는 해석입니다."
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"The two maximum-variance rows are maxima over the whole cube, searched for as in the :ref:`running"
+" comparison <DOE-worst-case-search>`: for three of these designs the maximum sits inside a face of"
+" the cube, where neither the sample nor the vertices land."
+msgstr ""
+"최대 분산을 나타내는 두 행은 정육면체 전체에서의 최댓값이며, :ref:`계속 사용하는 비교 예제 <DOE-worst-case-search>`\\ 에서와 같은 방법으로 "
+"탐색했습니다. 이 설계들 가운데 세 개에서는 최댓값이 정육면체의 면 안쪽에 있으며, 그곳에는 표본도 꼭짓점도 놓이지 않습니다."
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"The two rows report the worst case under each scaling, and they disagree most for the designs at "
+"the extremes of run count. In real :math:`\\sigma^2` units the thirteen-run DSD has the highest "
+"maximum (:math:`1.07`), the worst single-point prediction at the bench, while the OMARS design has"
+" the lowest (:math:`0.53`). The scaled maximum :math:`G`, which multiplies the worst-case variance"
+" by the run count, moves the DSD from worst to nearly best: it sits at :math:`13.9`, just above "
+"the OMARS design's :math:`13.2`, while the forty-six-run Box-Behnken, with a moderate unscaled "
+"maximum of :math:`0.84`, has the highest :math:`G` at :math:`38.8`. The reversal for the DSD and "
+"the Box-Behnken is the same per-run normalisation seen in the two D rows: information is divided "
+"by the run count and variance is multiplied by it, and either way the scaling rewards the design "
+"that spends fewer experiments. Read the unscaled maximum for the variance obtained at the bench, "
+"and the scaled :math:`G` to compare worst cases per experiment."
+msgstr ""
+"이 두 행은 각 척도에서 최악의 경우를 나타내며, 실험 횟수가 가장 적거나 가장 많은 설계에서 가장 크게 어긋납니다. 실제 :math:`\\sigma^2` 단위에서는 실험이 "
+"열세 번인 DSD의 최댓값이 가장 높아(:math:`1.07`) 실제 실험에서 한 점의 예측이 가장 나쁘고, OMARS 설계의 최댓값이 가장 낮습니다(:math:`0.53`)."
+" 최악의 경우 분산에 실험 횟수를 곱한 척도화 최댓값 :math:`G`\\ 에서는 DSD가 가장 나쁜 자리에서 거의 가장 좋은 자리로 옮겨 갑니다. DSD의 값은 "
+":math:`13.9`\\ 로 OMARS 설계의 :math:`13.2`\\ 보다 조금 높을 뿐이지만, 척도화하지 않은 최댓값이 :math:`0.84`\\ 로 중간 정도인 실험 "
+"마흔여섯 번의 Box-Behnken 설계는 :math:`G`\\ 가 :math:`38.8`\\ 로 가장 높습니다. DSD와 Box-Behnken 설계의 순위가 뒤바뀌는 것은 두"
+" D 행에서 본 것과 같은, 실험 한 번당 정규화 때문입니다. 정보량은 실험 횟수로 나누고 분산에는 실험 횟수를 곱하는데, 어느 쪽이든 이 척도화는 실험을 적게 쓰는 설계에 "
+"유리합니다. 실제 실험에서 얻는 분산을 보려면 척도화하지 않은 최댓값을 읽고, 실험 한 번당 최악의 경우를 비교하려면 척도화한 :math:`G`\\ 를 읽으십시오."
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "Aliasing from the omitted interactions"
+msgstr "제외한 교호작용에서 생기는 별칭"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"The alias row makes the cost of the reduced model explicit. The model fits no two-factor "
+"interactions, so any that are present bias the coefficients we keep, by the :ref:`alias matrix "
+"<DOE-alias-bias>`. The Box-Behnken and composite designs hold that bias at zero on this model "
+"(:math:`|\\mathbf{A}| = 0`): their quadratics are balanced against the omitted interactions, so a "
+"present interaction leaves the fitted coefficients untouched. The definitive screening and OMARS "
+"designs instead protect the main effects, whose alias is zero, but let a present interaction shift"
+" a quadratic by up to :math:`0.77` times the interaction's coefficient here for the OMARS design "
+"and :math:`1.09` times for the definitive screening design, and the intercept by up to "
+":math:`0.70` and :math:`0.43` times. Whether that matters is a question about the system rather "
+"than the design: it is the price of setting the interactions aside, and it is why a follow-up "
+"design is run once a screening study has flagged the active factors."
+msgstr ""
+"별칭 행은 축소 모형의 대가를 명시적으로 보여 줍니다. 모형은 두 요인 교호작용을 적합하지 않으므로, 존재하는 교호작용은 모형에 남긴 계수를 :ref:`별칭 행렬 <DOE-"
+"alias-bias>`\\ 만큼 편향시킵니다. Box-Behnken 설계와 합성 설계는 이 모형에서 그 편향을 0으로 유지합니다(:math:`|\\mathbf{A}| = "
+"0`). 이 설계들의 제곱항은 제외한 교호작용과 균형을 이루므로, 교호작용이 존재해도 적합된 계수는 영향을 받지 않습니다. 이와 달리 확정 선별 설계와 OMARS 설계는 "
+"주효과를 보호하여 주효과의 별칭은 0이지만, 교호작용이 존재하면 제곱항이 바뀔 수 있습니다. 그 크기는 여기서 교호작용 계수의 최대 :math:`0.77`\\ 배(OMARS "
+"설계)와 :math:`1.09`\\ 배(확정 선별 설계)이며, 절편은 각각 최대 :math:`0.70`\\ 배와 :math:`0.43`\\ 배만큼 바뀝니다. 이것이 문제가 "
+"되는지는 설계가 아니라 시스템에 달린 질문입니다. 이는 교호작용을 제쳐 둔 대가이며, 선별 연구에서 활성 요인을 찾은 뒤 후속 설계를 수행하는 이유입니다."
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"The pattern is easier to see than to tabulate. The figure below shows the absolute alias matrix "
+"for each design as a heatmap, the eleven fitted terms down the rows and the ten omitted two-factor"
+" interactions across the columns:"
+msgstr ""
+"이 패턴은 표보다 그림으로 보는 것이 쉽습니다. 아래 그림은 각 설계의 별칭 행렬의 절댓값을 히트맵으로 나타낸 것입니다. 행은 적합한 열한 개의 항이고, 열은 제외한 열 개의 "
+"두 요인 교호작용입니다."
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "Absolute alias-matrix heatmaps for the four candidate designs"
+msgstr "네 후보 설계의 별칭 행렬 절댓값 히트맵"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"Absolute alias matrix :math:`|\\mathbf{A}|` for the four designs (rows: the eleven fitted terms; "
+"columns: the ten omitted two-factor interactions). The Box-Behnken and composite designs hold "
+"every entry at zero on this model; the OMARS and definitive screening designs keep the main-effect"
+" rows at zero and carry the bias on the intercept and quadratic rows, up to :math:`0.77` and "
+":math:`1.09` respectively, both on a quadratic."
+msgstr ""
+"네 설계의 별칭 행렬의 절댓값 :math:`|\\mathbf{A}|`\\ (행: 적합한 열한 개의 항, 열: 제외한 열 개의 두 요인 교호작용). Box-Behnken 설계와 "
+"합성 설계는 이 모형에서 모든 값을 0으로 유지합니다. OMARS 설계와 확정 선별 설계는 주효과 행을 0으로 유지하고 편향은 절편 행과 제곱항 행에 나타나며, 그 최댓값은 "
+"각각 :math:`0.77`\\ 과 :math:`1.09`\\ 이고 둘 다 제곱항의 값입니다."
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"The same entanglement can also be shown as a correlation, which has no direction. The figure below"
+" shows the absolute correlation among the twenty model-effect columns, in three blocks separated "
+"by lines: the five main effects, the five quadratics, and the ten two-factor interactions the "
+"model leaves out. Pearson correlation centres each column, so the quadratics' positive mean does "
+"not inflate the values:"
+msgstr ""
+"같은 얽힘을 방향이 없는 상관으로도 나타낼 수 있습니다. 아래 그림은 모형 효과 열 스무 개 사이의 상관의 절댓값을 선으로 나눈 세 묶음으로 보여 줍니다. 다섯 개의 주효과, "
+"다섯 개의 제곱항, 그리고 모형에서 제외한 열 개의 두 요인 교호작용입니다. Pearson 상관은 각 열을 중심화하므로, 제곱항의 평균이 양수라는 점이 값을 부풀리지 않습니다."
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "Absolute correlation colour maps among model-effect columns for the four designs"
+msgstr "네 설계의 모형 효과 열 사이의 상관 절댓값을 색으로 나타낸 그림"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"Absolute correlation among the twenty model-effect columns, in three blocks (the main effects, the"
+" quadratics, and the two-factor interactions the model omits), separated by lines. The main-effect"
+" block is orthogonal to everything for every design. The main-effect and quadratic blocks are the "
+"fitted terms, so their worst off-diagonal is the table's maximum :math:`|r|` row (:math:`0.15`, "
+":math:`0.75`, :math:`0.31`, :math:`0.13`); the stronger correlations, :math:`0.83` for the OMARS "
+"design and :math:`0.50` for the definitive screening design, sit in the blocks that involve the "
+"omitted interactions, the same aliasing the matrix above measures."
+msgstr ""
+"모형 효과 열 스무 개 사이의 상관의 절댓값을 선으로 나눈 세 묶음(주효과, 제곱항, 모형에서 제외한 두 요인 교호작용)으로 나타낸 것입니다. 모든 설계에서 주효과 묶음은 "
+"나머지 모두와 직교합니다. 주효과 묶음과 제곱항 묶음은 적합한 항이므로, 그 비대각 값 가운데 가장 큰 것이 표의 최대 :math:`|r|` 행(:math:`0.15`, "
+":math:`0.75`, :math:`0.31`, :math:`0.13`)입니다. 더 강한 상관인 OMARS 설계의 :math:`0.83`\\ 과 확정 선별 설계의 "
+":math:`0.50`\\ 은 제외한 교호작용이 포함된 묶음에 있으며, 이는 위의 행렬이 나타내는 것과 같은 별칭입니다."
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "What the table compares"
+msgstr "표가 비교하는 것"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"It is worth being clear about what the table compares. The model is already settled: we have "
+"committed to the eleven-term main-effects-plus-quadratics model and are comparing point-placement "
+"strategies, the designs, for estimating its coefficients and predicting from it. The criteria "
+"split along exactly that line. For *estimation*, the determinant criterion :math:`D` (unscaled and"
+" per run) and the summed coefficient variance :math:`A` summarise the whole parameter set, and "
+":math:`E`-optimality adds the worst single coefficient direction, the smallest eigenvalue of "
+":math:`\\mathbf{X}^T\\mathbf{X}`. It is the coefficient-space counterpart to the maximum "
+"prediction variance; like :math:`A` and the prediction rows it places the DSD clearly last "
+"(:math:`E = 0.85`), though at the top it ranks the OMARS design marginally above the Box-Behnken "
+"(:math:`2.64` versus :math:`2.54`). For *prediction*, the average and maximum prediction variance "
+"are the working analogues of :math:`I`- and :math:`G`-optimality. A model-discrimination criterion"
+" such as :math:`T`-optimality has no place here: it is defined only against a second, rival model,"
+" measuring the lack of fit of one against the other, so once a single model is settled there is no"
+" rival curve to be far from."
+msgstr ""
+"표가 무엇을 비교하는지 분명히 해 둘 가치가 있습니다. 모형은 이미 정해져 있습니다. 주효과와 제곱항으로 이루어진 항이 열한 개인 모형을 선택했으며, 그 계수를 추정하고 그 "
+"모형으로 예측하기 위해 점을 배치하는 전략, 즉 설계들을 비교하고 있습니다. 기준들도 바로 이 선을 따라 나뉩니다. **추정**\\ 의 경우, 행렬식 기준 :math:`D`\\"
+" (척도화하지 않은 값과 실험 한 번당 값)와 계수 분산의 합 :math:`A`\\ 는 매개변수 집합 전체를 요약하고, :math:`E`-최적성은 여기에 가장 나쁜 하나의 계수"
+" 방향, 즉 :math:`\\mathbf{X}^T\\mathbf{X}`\\ 의 가장 작은 고윳값을 더합니다. 이것은 최대 예측 분산에 대응하는 계수 공간의 척도입니다. "
+":math:`A`\\ 나 예측 행들과 마찬가지로 DSD를 뚜렷하게 마지막에 놓지만(:math:`E = 0.85`), 위쪽에서는 OMARS 설계를 Box-Behnken 설계보다 "
+"약간 높게 놓습니다(:math:`2.64` 대 :math:`2.54`). **예측**\\ 의 경우, 평균 예측 분산과 최대 예측 분산은 :math:`I`-최적성과 "
+":math:`G`-최적성에 대응하는 실용적인 척도입니다. :math:`T`-최적성과 같은 모형 판별 기준은 여기에 해당하지 않습니다. 이 기준은 경쟁하는 두 번째 모형이 있을 "
+"때만 정의되며, 한 모형의 다른 모형에 대한 적합성 결여를 잽니다. 따라서 하나의 모형이 정해지면 멀리 떨어져야 할 경쟁 모형의 곡선이 없습니다."
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"Two design-specific cautions sit alongside this. The composite design here is **face-centred** "
+"(axial runs at :math:`\\pm 1`) so that it stays on the same :math:`[-1, 1]` region as the others; "
+"a rotatable CCD would place those runs at :math:`\\pm 2`, scoring much better only by quietly "
+"spending experiments on a region twice as wide, which is not a fair comparison and explains the "
+"face-centred design's weaker curvature precision (its :math:`|r| = 0.75` and VIF of :math:`3.20`)."
+" And the families overlap: a face-centred composite design built on a resolution-V fraction is "
+"itself a strong OMARS design (its two-factor interactions are orthogonal to one another and to the"
+" quadratic effects), while a definitive screening design is a special case within the OMARS "
+"family, so think of these as a spectrum."
+msgstr ""
+"이와 함께 특정 설계에 대한 주의 사항이 두 가지 있습니다. 여기의 합성 설계는 다른 설계와 같은 :math:`[-1, 1]` 영역에 머물도록 **면 중심**\\ (축점 실험이"
+" :math:`\\pm 1`\\ 에 있음)으로 했습니다. 회전 가능한 CCD는 축점 실험을 :math:`\\pm 2`\\ 에 두므로 점수가 훨씬 좋겠지만, 이는 오직 두 배 "
+"넓은 영역에 실험을 쓰기 때문이므로 공정한 비교가 아닙니다. 면 중심 설계에서 곡률의 정밀도가 더 낮은 것(:math:`|r| = 0.75`, VIF는 "
+":math:`3.20`)도 이것으로 설명됩니다. 또한 계열들은 서로 겹칩니다. 해상도 V 부분 설계 위에 만든 면 중심 합성 설계는 그 자체가 강한 OMARS 설계이고(두 요인"
+" 교호작용들이 서로 직교하고 제곱 효과와도 직교함), 확정 선별 설계는 OMARS 계열에 속하는 특수한 경우입니다. 따라서 이들을 하나의 연속된 스펙트럼으로 생각하십시오."
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "Two views of prediction variance"
+msgstr "예측 분산을 보는 두 가지 방법"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"The two views of prediction variance are worth seeing side by side, because the scaling by run "
+"count is exactly what leaves out the cost of running too few experiments."
+msgstr "예측 분산을 보는 두 가지 방법은 나란히 놓고 볼 가치가 있습니다. 실험을 너무 적게 할 때의 대가가 바로 실험 횟수로 척도화하는 과정에서 빠지기 때문입니다."
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"Reusing the four designs and the ``fds`` helper, the two panels are the same curves on the two "
+"scales:"
+msgstr "네 설계와 ``fds`` 보조 함수를 다시 사용하면, 두 그림은 같은 곡선을 두 가지 척도로 나타낸 것입니다."
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"Two panels of fraction-of-design-space curves for the four response-surface designs: prediction "
+"variance scaled by the run count on the left, unscaled on the right"
+msgstr "네 개의 반응 표면 설계의 설계 공간 비율 곡선을 나타낸 두 개의 그림: 왼쪽은 실험 횟수로 척도화한 예측 분산, 오른쪽은 척도화하지 않은 예측 분산"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"FDS curves for the four response-surface designs, scaled (left) and unscaled (right). Scaling by "
+"the run count lowers the small DSD's curve; in real :math:`\\sigma^2` units the DSD curve is the "
+"highest and the larger Box-Behnken design's is the lowest over most of the region."
+msgstr ""
+"네 개의 반응 표면 설계의 FDS 곡선으로, 왼쪽은 척도화한 것이고 오른쪽은 척도화하지 않은 것입니다. 실험 횟수로 척도화하면 작은 DSD의 곡선이 낮아집니다. 실제 "
+":math:`\\sigma^2` 단위에서는 영역의 대부분에서 DSD의 곡선이 가장 높고 더 큰 Box-Behnken 설계의 곡선이 가장 낮습니다."
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"Within either panel the rule from before still holds: a low and flat curve is what you want, and "
+"the right tail shows the worst case the sample found. The two panels differ only in how they put "
+"the designs on a common footing. The left panel is scaled, normalised by the number of runs, so it"
+" compares the designs per experiment; on that footing the thirteen-run DSD curve sits among the "
+"rest rather than far above them, and the lowest right tail belongs to the OMARS design. The "
+"table's :math:`G`, the maximum over the whole cube, puts it at :math:`13.2`, with the DSD just "
+"behind at :math:`13.9`. The right panel is unscaled, in real :math:`\\sigma^2` units, so it "
+"compares the variance actually obtained at the bench; there the DSD curve is the highest and the "
+"forty-six-run Box-Behnken the lowest over most of the region. The two views answer different "
+"questions, and they diverge because adding runs lowers the variance you obtain while leaving the "
+"per-run figure roughly fixed."
+msgstr ""
+"어느 그림에서든 앞에서 말한 규칙은 그대로 성립합니다. 낮고 평평한 곡선이 바람직하며, 오른쪽 꼬리는 표본에서 찾은 최악의 경우를 보여 줍니다. 두 그림은 설계들을 공통된 기준"
+" 위에 놓는 방법만 다릅니다. 왼쪽 그림은 실험 횟수로 정규화하여 척도화한 것이므로 설계들을 실험 한 번당으로 비교합니다. 이 기준에서는 실험이 열세 번인 DSD의 곡선이 다른"
+" 곡선들보다 훨씬 위가 아니라 그 사이에 있으며, 오른쪽 꼬리가 가장 낮은 것은 OMARS 설계입니다. 정육면체 전체에서의 최댓값인 표의 :math:`G`\\ 에서 이 설계의 "
+"값은 :math:`13.2`\\ 이고, DSD가 :math:`13.9`\\ 로 바로 뒤를 따릅니다. 오른쪽 그림은 척도화하지 않은 실제 :math:`\\sigma^2` "
+"단위이므로 실제 실험에서 얻는 분산을 비교합니다. 여기서는 영역의 대부분에서 DSD의 곡선이 가장 높고 실험이 마흔여섯 번인 Box-Behnken 설계의 곡선이 가장 낮습니다."
+" 두 가지 보는 방법은 서로 다른 질문에 답합니다. 실험을 추가하면 실제로 얻는 분산은 낮아지지만 실험 한 번당 수치는 거의 그대로이므로, 둘의 결과가 달라집니다."
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "A checklist for choosing among designs"
+msgstr "설계를 선택할 때의 점검 목록"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "Let the purpose of the experiment set the priorities."
+msgstr "우선순위는 실험의 목적에 따라 정하십시오."
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"**Screening** (which factors and effects matter): prioritise the power to detect a main effect, "
+"keep the correlations among any terms you might promote into the model low, and insist on a few "
+"residual degrees of freedom so that you can actually test significance. A saturated design with "
+"zero residual degrees of freedom fits its own data exactly and leaves *nothing* to estimate "
+":math:`\\sigma^2` with: no standard errors, no :math:`t`- or :math:`F`-tests, no power. Favour "
+"D-optimality here."
+msgstr ""
+"**선별**\\ (어떤 요인과 효과가 중요한가): 주효과를 탐지하는 검정력을 우선하고, 나중에 모형에 넣을 수도 있는 항들 사이의 상관을 낮게 유지하며, 유의성을 실제로 검정할"
+" 수 있도록 잔차 자유도를 몇 개 확보하십시오. 잔차 자유도가 0인 포화 설계는 자신의 데이터를 정확히 적합하므로 :math:`\\sigma^2`\\ 을 추정할 것이 "
+"**아무것도** 남지 않습니다. 표준오차도, :math:`t`-검정이나 :math:`F`-검정도, 검정력도 없습니다. 이 경우에는 D-최적성을 우선하십시오."
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"**Optimization / response surfaces** (map the surface and find the optimum): lead with the FDS "
+"plot and I-optimality (the average prediction variance over the region), then quadratic "
+"estimability, then how the design behaves when projected onto the subset of factors that turn out "
+"to be active. Favour a design whose FDS curve is low and flat."
+msgstr ""
+"**최적화 / 반응 표면**\\ (표면을 그리고 최적점을 찾음): 먼저 FDS 그림과 I-최적성(영역 전체의 평균 예측 분산)을 보고, 다음으로 제곱항의 추정 가능성을, "
+"그다음에 활성으로 드러난 요인들로 투영했을 때 설계가 어떤 성질을 갖는지를 보십시오. FDS 곡선이 낮고 평평한 설계를 우선하십시오."
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"Two rules of thumb close the loop. First, use **D for estimation and I for prediction**; they "
+"frequently disagree, so choose by what you will actually do with the model. Second, **compare "
+"D-efficiency only between designs of the same number of runs**: across different run counts it "
+"gives the larger design no credit for its extra runs, so a small design can score as high as a "
+"large one that estimates and predicts more precisely. Judge larger-versus-smaller on the "
+"quantities that carry real units: average coefficient variance, prediction variance, power, and "
+"the number of residual degrees of freedom."
+msgstr ""
+"마지막으로 두 가지 경험 법칙이 있습니다. 첫째, **추정에는 D, 예측에는 I**\\ 를 사용하십시오. 둘은 자주 어긋나므로, 모형으로 실제로 무엇을 할 것인지에 따라 "
+"선택하십시오. 둘째, **D-효율은 실험 횟수가 같은 설계끼리만 비교하십시오**. 실험 횟수가 다르면 D-효율은 더 큰 설계의 추가 실험을 전혀 인정하지 않습니다. 그래서 작은"
+" 설계가, 더 정밀하게 추정하고 예측하는 큰 설계만큼 높은 점수를 받을 수 있습니다. 큰 설계와 작은 설계를 비교할 때는 실제 단위가 있는 수량, 즉 평균 계수 분산, 예측 "
+"분산, 검정력, 잔차 자유도의 수로 판단하십시오."
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"Read the whole comparison as an illustration of the process, not as a ranking of the design "
+"families. The table orders these particular designs on one model and one region; it is not a claim"
+" that a family is best. That is clearest for the OMARS row: the catalogue holds many OMARS designs"
+" for five factors, of different run sizes and aliasing trade-offs, and the twenty-five-run design "
+"here is just the one the generator's A-optimality search returns, so its numbers describe that "
+"member rather than OMARS designs as a class. Change the member, the model, or the region and the "
+"rows shift. What carries from one study to the next is the method, building the information matrix"
+" and reading precision, separability, bias, and power from it."
+msgstr ""
+"이 비교 전체는 설계 계열의 순위가 아니라 비교 과정을 보여 주는 예로 읽으십시오. 표는 하나의 모형과 하나의 영역에서 이 특정 설계들의 순서를 매긴 것이며, 어떤 계열이 가장"
+" 좋다고 주장하는 것이 아닙니다. 이 점은 OMARS에서 가장 분명합니다. 카탈로그에는 다섯 요인에 대한 OMARS 설계가 많이 있고 실험 횟수와 별칭의 절충이 서로 다릅니다."
+" 여기서 사용한 실험 스물다섯 번의 설계는 생성 함수의 A-최적성 탐색이 돌려준 것일 뿐이므로, 그 수치는 OMARS 설계 전체가 아니라 그 설계 하나를 설명합니다. 설계, "
+"모형, 영역 가운데 하나를 바꾸면 행의 값도 달라집니다. 한 연구에서 다음 연구로 이어지는 것은 방법, 즉 정보 행렬을 구하고 거기에서 정밀도, 분리 가능성, 편향, 검정력을 "
+"읽는 것입니다."
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"`Factorial <https://factori.al/>`__, the designed-experiments app, builds this kind of comparison "
+"in the browser for other factors and models: it generates each design the factor count allows and "
+"reports the :ref:`nine measures <DOE-omars-metric-choice>`, with FDS curves and correlation colour"
+" maps."
+msgstr ""
+"실험계획 앱인 `Factorial <https://factori.al/>`__\\ 은 다른 요인과 모형에 대해서도 이런 비교를 브라우저에서 만듭니다. 요인 수에 맞는 각 설계를"
+" 생성하고, :ref:`아홉 가지 척도 <DOE-omars-metric-choice>`\\ 를 FDS 곡선 및 상관을 색으로 나타낸 그림과 함께 보고합니다."
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid "**Readings**"
+msgstr "**읽을거리**"
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"Box, Hunter and Hunter, *Statistics for Experimenters*, 2nd edition, for the factorial and "
+"response-surface groundwork."
+msgstr "Box, Hunter, Hunter, *Statistics for Experimenters*, 2판. 요인 설계와 반응 표면의 기초를 다룹니다."
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"Myers, Montgomery and Anderson-Cook, *Response Surface Methodology*, for prediction variance, the "
+"scaled prediction variance, and FDS plots."
+msgstr ""
+"Myers, Montgomery, Anderson-Cook, *Response Surface Methodology*. 예측 분산, 척도화 예측 분산, FDS 그림을 다룹니다."
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"Anderson-Cook, Borror and Montgomery, \"Response surface design evaluation and comparison\", "
+"*Journal of Statistical Planning and Inference*, **139**, 629--641, 2009 "
+"(`doi:10.1016/j.jspi.2008.04.004 <https://doi.org/10.1016/j.jspi.2008.04.004>`__), and its "
+"published discussion, for the fraction-of-design-space comparison and the case for judging designs"
+" on prediction variance."
+msgstr ""
+"Anderson-Cook, Borror, Montgomery, \"Response surface design evaluation and comparison\", *Journal"
+" of Statistical Planning and Inference*, **139**, 629--641, 2009(`doi:10.1016/j.jspi.2008.04.004 "
+"<https://doi.org/10.1016/j.jspi.2008.04.004>`__) 및 함께 출판된 토론. 설계 공간 비율을 이용한 비교와, 설계를 예측 분산으로 평가해야 "
+"한다는 주장을 다룹니다."
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"Goos and Núñez Ares, \"Response to Letter to the Editor\", *Technometrics*, **67**, 189--191, 2025"
+" (`doi:10.1080/00401706.2024.2379849 <https://doi.org/10.1080/00401706.2024.2379849>`__), on why "
+"absolute efficiencies and scaled prediction variance mislead when designs differ in run size, and "
+"why power and unscaled prediction variance are the comparisons that hold up."
+msgstr ""
+"Goos, Núñez Ares, \"Response to Letter to the Editor\", *Technometrics*, **67**, 189--191, "
+"2025(`doi:10.1080/00401706.2024.2379849 <https://doi.org/10.1080/00401706.2024.2379849>`__). 실험 "
+"횟수가 다른 설계를 비교할 때 절대 효율과 척도화 예측 분산이 왜 오해를 일으키는지, 그리고 검정력과 척도화하지 않은 예측 분산이 왜 믿을 만한 비교인지를 설명합니다."
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"Goos and Jones, *Optimal Design of Experiments: A Case Study Approach*, for the information-matrix"
+" view of the optimality criteria."
+msgstr ""
+"Goos, Jones, *Optimal Design of Experiments: A Case Study Approach*. 최적성 기준을 정보 행렬의 관점에서 다룹니다."
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"Jones and Nachtsheim, \"A Class of Three-Level Designs for Definitive Screening in the Presence of"
+" Second-Order Effects\", *Journal of Quality Technology*, **43**, 1--15, 2011 "
+"(`doi:10.1080/00224065.2011.11917841 <https://doi.org/10.1080/00224065.2011.11917841>`__), for the"
+" effect-sparsity and projection rationale behind definitive screening designs."
+msgstr ""
+"Jones, Nachtsheim, \"A Class of Three-Level Designs for Definitive Screening in the Presence of "
+"Second-Order Effects\", *Journal of Quality Technology*, **43**, 1--15, "
+"2011(`doi:10.1080/00224065.2011.11917841 <https://doi.org/10.1080/00224065.2011.11917841>`__). 확정 "
+"선별 설계의 바탕이 되는 효과 희소성과 투영의 근거를 다룹니다."
+
+#: design-analysis-experiments/comparing-design-families.rst
+msgid ""
+"Núñez Ares and Goos, \"Enumeration and Multicriteria Selection of Orthogonal Minimally Aliased "
+"Response Surface Designs\", *Technometrics*, **62**, 21--36, 2020 "
+"(`doi:10.1080/00401706.2018.1549103 <https://doi.org/10.1080/00401706.2018.1549103>`__), and the "
+"review by Goos, \"OMARS designs for factor screening and response surface experimentation in one "
+"step: A review\", *WIREs Computational Statistics*, **17**, e70018, 2025 (`doi:10.1002/wics.70018 "
+"<https://doi.org/10.1002/wics.70018>`__), for the OMARS family used in the comparison above."
+msgstr ""
+"Núñez Ares, Goos, \"Enumeration and Multicriteria Selection of Orthogonal Minimally Aliased "
+"Response Surface Designs\", *Technometrics*, **62**, 21--36, "
+"2020(`doi:10.1080/00401706.2018.1549103 <https://doi.org/10.1080/00401706.2018.1549103>`__) 및 "
+"Goos의 개관 논문 \"OMARS designs for factor screening and response surface experimentation in one step:"
+" A review\", *WIREs Computational Statistics*, **17**, e70018, 2025(`doi:10.1002/wics.70018 "
+"<https://doi.org/10.1002/wics.70018>`__). 위의 비교에서 사용한 OMARS 계열을 다룹니다."

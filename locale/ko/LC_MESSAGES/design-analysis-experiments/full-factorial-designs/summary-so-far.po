@@ -1,0 +1,107 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: design-analysis-experiments/full-factorial-designs/summary-so-far.rst
+msgid "Summary so far"
+msgstr "지금까지의 요약"
+
+#: design-analysis-experiments/full-factorial-designs/summary-so-far.rst
+msgid ""
+"The factorial experimental design is intentionally constructed so that each factor is independent "
+"of the others. There are :math:`2^k` experiments for :math:`k` factors."
+msgstr "요인 설계는 각 요인이 다른 요인과 독립이 되도록 의도적으로 구성됩니다. 요인이 :math:`k`\\ 개이면 실험은 :math:`2^k`\\ 회입니다."
+
+#: design-analysis-experiments/full-factorial-designs/summary-so-far.rst
+msgid ""
+"This implies the :math:`\\mathbf{X}^T\\mathbf{X}` matrix is easily constructed (a diagonal matrix,"
+" with a value of :math:`2^k` for each diagonal entry)."
+msgstr "따라서 행렬 :math:`\\mathbf{X}^T\\mathbf{X}`\\ 를 쉽게 만들 수 있습니다(대각 원소가 모두 :math:`2^k`\\ 인 대각 행렬입니다)."
+
+#: design-analysis-experiments/full-factorial-designs/summary-so-far.rst
+msgid ""
+"For a given number of runs, and with every factor kept between its low and high level, these "
+"coefficients have the lowest variance possible: :math:`(\\mathbf{X}^T\\mathbf{X})^{-1}S_E^2`."
+msgstr ""
+"실험 횟수가 정해져 있고 모든 요인을 낮은 수준과 높은 수준 사이에 둘 때, 이 계수들의 분산은 가능한 가장 작은 값인 "
+":math:`(\\mathbf{X}^T\\mathbf{X})^{-1}S_E^2`\\ 입니다."
+
+#: design-analysis-experiments/full-factorial-designs/summary-so-far.rst
+msgid ""
+"We have uncorrelated estimates of the slope coefficients in the model. That is, we can be sure the"
+" value of the coefficient is unrelated to the other values."
+msgstr "모형의 기울기 계수 추정치는 서로 상관이 없습니다. 즉, 한 계수의 값이 다른 계수의 값과 관련이 없다고 확신할 수 있습니다."
+
+#: design-analysis-experiments/full-factorial-designs/summary-so-far.rst
+msgid ""
+"However, we still need to take the usual care in *interpreting* the coefficients. The usual "
+"precaution, using the example below, is that the temperature coefficient :math:`b_T` is the effect"
+" of a one-unit change in the coded temperature, :math:`x_T`, holding all other variables constant."
+" That's not possible if :math:`b_{TS}`, the interaction between :math:`T` and :math:`S`, is "
+"significant: we cannot hold the :math:`TS` term constant while changing :math:`x_T`."
+msgstr ""
+"그러나 계수를 **해석**\\ 할 때는 여전히 일반적인 주의가 필요합니다. 아래 예에서 일반적인 주의 사항은, 온도 계수 :math:`b_T`\\ 가 다른 모든 변수를 일정하게"
+" 유지하면서 코드화된 온도 :math:`x_T`\\ 를 한 단위 바꾸었을 때의 효과라는 점입니다. :math:`T`\\ 와 :math:`S` 사이의 교호작용인 "
+":math:`b_{TS}`\\ 가 유의하면 이것은 불가능합니다. :math:`x_T`\\ 를 바꾸면서 :math:`TS` 항을 일정하게 유지할 수는 없기 때문입니다."
+
+#: design-analysis-experiments/full-factorial-designs/summary-so-far.rst
+msgid "y = b_0 + b_T x_T + b_S x_S + b_{TS} x_Tx_S + e"
+msgstr "y = b_0 + b_T x_T + b_S x_S + b_{TS} x_Tx_S + e"
+
+#: design-analysis-experiments/full-factorial-designs/summary-so-far.rst
+msgid ""
+"*We cannot interpret the main effects separately from the interaction effects* when we have "
+"significant interaction terms in the model.  Also, if you conclude the interaction term is "
+"significant, then you must also include all main factors that make up that interaction term in the"
+" model."
+msgstr ""
+"모형에 유의한 교호작용 항이 있으면 **주효과를 교호작용 효과와 분리하여 해석할 수 없습니다**. 또한 교호작용 항이 유의하다고 결론을 내리면, 그 교호작용 항을 이루는 모든 "
+"요인의 주효과도 모형에 포함해야 합니다."
+
+#: design-analysis-experiments/full-factorial-designs/summary-so-far.rst
+msgid ""
+"For another example, with an interpretation, please see Box, Hunter and Hunter (2nd edition), page"
+" 185."
+msgstr "해석이 함께 제시된 또 다른 예는 Box, Hunter, Hunter의 책(2판) 185쪽을 참고하십시오."
+
+#: design-analysis-experiments/full-factorial-designs/summary-so-far.rst
+msgid ""
+"Factorial designs use the collected data much more efficiently than one-at-a-time experimentation."
+" As shown in :ref:`the preceding section <DOE-COST-vs-factorial-efficiency>`, for two factors, the"
+" four runs of a factorial give each main effect with half the variance that the three runs of a "
+"COST approach give, and they give the interaction as well. The COST approach needs six runs, each "
+"of its three conditions run twice, to match that variance."
+msgstr ""
+"요인 설계는 한 번에 한 요인씩 바꾸는 실험보다 수집한 데이터를 훨씬 효율적으로 사용합니다. :ref:`앞 절 <DOE-COST-vs-factorial-"
+"efficiency>`\\ 에서 본 것처럼 요인이 두 개일 때 요인 설계의 네 번의 실험에서 얻는 각 주효과의 분산은 COST 방법(*change one single "
+"variable at a time*, 한 번에 한 변수만 바꾸기)의 세 번의 실험에서 얻는 분산의 절반이며, 교호작용도 함께 얻습니다. COST 방법으로 이와 같은 분산을 "
+"얻으려면 세 가지 조건을 각각 두 번씩, 모두 여섯 번 실험해야 합니다."
+
+#: design-analysis-experiments/full-factorial-designs/summary-so-far.rst
+msgid ""
+"A small or zero main effect from an :math:`x` variable that is also in no important interaction "
+"implies the :math:`y` response variable is insensitive to that :math:`x`, over the range that was "
+"studied. This is desirable in some situations. It means we can adjust that :math:`x` without "
+"affecting :math:`y`, sometimes stated as \"the :math:`y` is robust to changes in :math:`x`\"."
+msgstr ""
+"어떤 :math:`x` 변수의 주효과가 작거나 전혀 없고 그 변수가 중요한 교호작용에도 포함되지 않는다면, 조사한 범위에서 반응 변수 :math:`y`\\ 는 그 "
+":math:`x`\\ 에 민감하지 않다는 뜻입니다. 이것이 바람직한 상황도 있습니다. :math:`y`\\ 에 영향을 주지 않고 그 :math:`x`\\ 를 조정할 수 있다는 "
+"뜻이기 때문입니다. 이를 \":math:`y`\\ 는 :math:`x`\\ 의 변화에 강건하다\"라고 표현하기도 합니다."
+
+#: design-analysis-experiments/full-factorial-designs/summary-so-far.rst
+msgid "Example: analysis of systems with 4 factors"
+msgstr "예: 요인이 4개인 시스템의 분석"
+
+#: design-analysis-experiments/full-factorial-designs/summary-so-far.rst
+msgid ""
+"In the prior sections you have seen how to analyze experiments with 2 factors and 3 factors. The "
+"logic to analyze systems with 4 or more factors proceeds in exactly the same way. The video here "
+"shows how to go about this."
+msgstr ""
+"앞 절들에서 요인이 2개인 실험과 3개인 실험을 분석하는 방법을 보았습니다. 요인이 4개 이상인 시스템을 분석하는 논리도 똑같습니다. 여기 있는 동영상에서 그 방법을 보여 "
+"줍니다."

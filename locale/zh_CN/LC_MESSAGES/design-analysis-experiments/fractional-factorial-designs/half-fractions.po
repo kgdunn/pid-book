@@ -1,0 +1,128 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: design-analysis-experiments/fractional-factorial-designs/half-fractions.rst
+msgid "Half fractions"
+msgstr "半分式设计"
+
+#: design-analysis-experiments/fractional-factorial-designs/half-fractions.rst
+msgid ""
+"A half fraction has :math:`\\frac{1}{2}2^k = 2^{k-1}` runs. But which half of the runs do we omit?"
+" Let's use an example of a :math:`2^3` full factorial which has 8 experiments. The half-fraction "
+"would have 4 runs. Since 4 runs can be represented by a :math:`2^2` factorial, we start by writing"
+" down the usual :math:`2^2` factorial for any 2 factors (we will use **A** and **B** in this "
+"example, but you can use any 2 factors). Now create the :math:`3^\\text{rd}` factor as the product"
+" of the first two, **C** = **AB**."
+msgstr ""
+"半分式设计有 :math:`\\frac{1}{2}2^k = 2^{k-1}` 次实验。但应该省略哪一半实验呢？以 :math:`2^3` 完全析因设计为例，它有 8 次实验，其半分式有 4 "
+"次实验。由于 4 次实验可以用一个 :math:`2^2` 析因设计来表示，我们先为任意 2 个因子写出通常的 :math:`2^2` 析因设计（本例使用 **A** 和 **B**\\ "
+"，但您可以使用任意 2 个因子）。然后用前两个因子的乘积构造第三个（\\ :math:`3^\\text{rd}`\\ ）因子，即 **C** = **AB**\\ 。"
+
+#: design-analysis-experiments/fractional-factorial-designs/half-fractions.rst
+msgid "Experiment"
+msgstr "实验"
+
+#: design-analysis-experiments/fractional-factorial-designs/half-fractions.rst
+msgid ""
+"So this is our half-factorial designed experiment in 3 factors, but it only requires 4 experiments"
+" as shown by the open points in the figure. The experiments given by the solid points are not run."
+msgstr "这就是 3 个因子的半分式析因设计，它只需要 4 次实验，如图中的空心点所示。实心点所表示的实验不进行。"
+
+#: design-analysis-experiments/fractional-factorial-designs/half-fractions.rst
+msgid "Cube showing the four runs of a half-fraction in three factors"
+msgstr "立方体，显示三个因子的半分式设计的四次实验"
+
+#: design-analysis-experiments/fractional-factorial-designs/half-fractions.rst
+msgid ""
+"What have we lost by running only half of the full factorial? Let's write out the full design and "
+"matrix of all interactions, then construct the :math:`\\mathbf{X}` matrix for the least squares "
+"model."
+msgstr "只做完全析因设计的一半，我们失去了什么？让我们写出完整的设计以及所有交互作用的矩阵，然后构造最小二乘模型的 :math:`\\mathbf{X}` 矩阵。"
+
+#: design-analysis-experiments/fractional-factorial-designs/half-fractions.rst
+msgid "Intercept"
+msgstr "截距"
+
+#: design-analysis-experiments/fractional-factorial-designs/half-fractions.rst
+msgid ""
+"Before even constructing the :math:`\\mathbf{X}`-matrix, you can see that **A=BC**, and that "
+"**B=AC** and **C=AB** (this last association was intentional), and intercept **I=ABC**."
+msgstr ""
+"甚至在构造 :math:`\\mathbf{X}` 矩阵之前，就可以看出 **A=BC**\\ 、\\ **B=AC** 和 **C=AB**\\ （最后这个关系是有意设定的），以及截距 "
+"**I=ABC**\\ 。"
+
+#: design-analysis-experiments/fractional-factorial-designs/half-fractions.rst
+msgid "The least squares model would be:"
+msgstr "最小二乘模型为："
+
+#: design-analysis-experiments/fractional-factorial-designs/half-fractions.rst
+msgid ""
+"The :math:`\\mathbf{X}` matrix is not :ref:`orthogonal <DOE_orthogonality>` anymore, because one "
+"or more columns are exactly identical to another column, also known as :index:`collinearity`. "
+"Notice that 4 of the columns are the same as the other 4: we have perfect collinearity between 4 "
+"pairs of columns. Also note this system is underdetermined as there are more unknowns than "
+"equations."
+msgstr ""
+":math:`\\mathbf{X}` 矩阵不再是\\ :ref:`正交 <DOE_orthogonality>`\\ 的，因为有一列或多列与另一列完全相同，这也称为\\ :index:`共线性 "
+"<collinearity>`\\ 。请注意，其中 4 列与另外 4 列相同，即 4 对列之间存在完全共线性。还要注意，这个方程组是欠定的，因为未知数多于方程。"
+
+#: design-analysis-experiments/fractional-factorial-designs/half-fractions.rst
+msgid ""
+"For these reasons the least squares model cannot be solved by inverting the "
+":math:`\\mathbf{X}^T\\mathbf{X}` matrix. Prove it to yourself by using this code:"
+msgstr "由于这些原因，无法通过对 :math:`\\mathbf{X}^T\\mathbf{X}` 矩阵求逆来求解这个最小二乘模型。您可以用下面的代码自己验证："
+
+#: design-analysis-experiments/fractional-factorial-designs/half-fractions.rst
+msgid ""
+"To resolve this problem we can reformulate the model to obtain independent columns, grouping "
+"together the columns which are identical. There are now 4 equations and 4 unknowns:"
+msgstr "为了解决这个问题，可以改写模型，把相同的列合并在一起，从而得到相互独立的列。现在有 4 个方程和 4 个未知数："
+
+#: design-analysis-experiments/fractional-factorial-designs/half-fractions.rst
+msgid ""
+"Writing it this way clearly shows how the main effects and two-factor interactions are "
+"*confounded*."
+msgstr "这样写可以清楚地看出主效应与二因子交互作用是如何\\ **混杂**\\ （\\ *confounded*\\ ）在一起的。"
+
+#: design-analysis-experiments/fractional-factorial-designs/half-fractions.rst
+msgid ""
+":math:`b_A + b_{BC} = \\widehat{\\beta}_A \\rightarrow` **A + BC** : this implies the fitted "
+"coefficient :math:`\\widehat{\\beta}_A` estimates the sum of the **A** main effect and the **BC** "
+"interaction"
+msgstr ""
+":math:`b_A + b_{BC} = \\widehat{\\beta}_A \\rightarrow` **A + BC**\\ ：这意味着拟合系数 "
+":math:`\\widehat{\\beta}_A` 估计的是 **A** 的主效应与 **BC** 交互作用之和"
+
+#: design-analysis-experiments/fractional-factorial-designs/half-fractions.rst
+msgid ""
+"It means we cannot separate, for example, the effect of the **BC** interaction from the main "
+"effect of **A**: the least-squares coefficient is a sum of both these effects. Similarly for the "
+"other pairs. This is why we say the factor **A** is :index:`confounded` with the two-factor "
+"interaction **BC**. Factor **B** is confounded with **AC**, and factor **C** is confounded with "
+"**AB**. Also the intercept is not a pure estimate of the intercept; it is confounded with the "
+"3-factor interaction **ABC**."
+msgstr ""
+"这意味着，例如，我们无法把 **BC** 交互作用的效应与 **A** 的主效应分开：最小二乘系数是这两个效应之和。其他各对也是如此。因此我们说，因子 **A** 与二因子交互作用 **BC** "
+":index:`混杂 <confounded>`\\ 。因子 **B** 与 **AC** 混杂，因子 **C** 与 **AB** 混杂。截距也不是纯粹的截距估计值，它与 3 因子交互作用 "
+"**ABC** 混杂。"
+
+#: design-analysis-experiments/fractional-factorial-designs/half-fractions.rst
+msgid ""
+"This is what we have lost by running a half-fraction: the benefit of doing fewer experiments is "
+"paid by the price of confounding within the factors we estimate."
+msgstr "这就是采用半分式设计所失去的东西：实验次数减少了，代价是所估计的因子之间出现混杂。"
+
+#: design-analysis-experiments/fractional-factorial-designs/half-fractions.rst
+msgid ""
+"We introduce the terminology that **A** is an :index:`alias <pair: aliasing; experiments>` for "
+"**BC**, similarly that **B** is an alias for **AC**, *etc*, because we cannot separate these "
+"aliased effects."
+msgstr ""
+"这里引入一个术语：由于无法把这些效应分开，我们称 **A** 是 **BC** 的\\ :index:`别名 <pair: aliasing; experiments>`\\ ，同样，\\ "
+"**B** 是 **AC** 的别名，依此类推。"

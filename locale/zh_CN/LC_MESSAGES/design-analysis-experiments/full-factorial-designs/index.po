@@ -1,0 +1,42 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: design-analysis-experiments/full-factorial-designs/index.rst
+msgid "Full factorial designs"
+msgstr "完全析因设计"
+
+#: design-analysis-experiments/full-factorial-designs/index.rst
+msgid ""
+"In this section we learn how, and why, we should change more than one variable at a time. We will "
+"use factorial designs because"
+msgstr "本节介绍如何一次改变多个变量，以及为什么应该这样做。我们将使用析因设计，原因如下："
+
+#: design-analysis-experiments/full-factorial-designs/index.rst
+msgid "We can visually interpret these designs, and see where to run future experiments;"
+msgstr "这类设计可以直观地解读，并能看出今后应在哪里进行实验；"
+
+#: design-analysis-experiments/full-factorial-designs/index.rst
+msgid "These designs require relatively few experiments per factor studied; and"
+msgstr "对于所研究的每个因子，这类设计所需的实验相对较少；"
+
+#: design-analysis-experiments/full-factorial-designs/index.rst
+msgid "They are often building blocks for more complex designs."
+msgstr "它们常常是构成更复杂设计的基本单元。"
+
+#: design-analysis-experiments/full-factorial-designs/index.rst
+msgid ""
+"Most often we have two or more factors that affect our response variable, :math:`y`. In this "
+"section we consider the case when these factors are at two levels. Some examples would be to "
+"operate at low or high pH, select long operating times or short operating times, use catalyst A or"
+" B and use mixing system A or B. The general guidance is to choose the low and high values at the "
+"edges of normal operation. It is **not** wise to use the minimum and maximum values that each "
+"factor could possibly have; they will likely be too extreme."
+msgstr ""
+"大多数情况下，影响响应变量 :math:`y` 的因子有两个或更多。本节考虑这些因子各取两个水平的情形。例如：在低 pH 或高 pH 下操作，选择较长或较短的操作时间，使用催化剂 A 或 "
+"B，以及使用混合系统 A 或 B。一般的建议是，把低值和高值选在正常操作范围的边缘。使用每个因子可能取到的最小值和最大值是\\ **不**\\ 明智的，因为它们很可能过于极端。"

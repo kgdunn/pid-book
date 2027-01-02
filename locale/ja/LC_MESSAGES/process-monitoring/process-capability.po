@@ -1,0 +1,228 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: process-monitoring/process-capability.rst
+msgid "Process capability"
+msgstr "工程能力"
+
+#: process-monitoring/process-capability.rst
+msgid ""
+"This section is not about a particular monitoring chart, but is relevant to the topic of process "
+"monitoring."
+msgstr "この節は特定の管理図についてのものではありませんが、プロセス監視という主題に関係しています。"
+
+#: process-monitoring/process-capability.rst
+msgid "Centered processes"
+msgstr "規格の中心にあるプロセス"
+
+#: process-monitoring/process-capability.rst
+msgid ""
+"Purchasers of your product may request a :index:`process capability ratio` (PCR) for each of the "
+"quality attributes of your product. For example, your plastic product is characterized by its melt"
+" flow rate and melting point. A PCR value can be calculated for either property, using the "
+"definition below:"
+msgstr ""
+"製品の購入者は、製品の品質特性のそれぞれについて、\\ :index:`工程能力指数 <process capability ratio>`\\ （PCR、\\ *process "
+"capability ratio*\\ ）を求めることがあります。たとえば、あなたのプラスチック製品の特性が、メルトフローレートと融点で表されるとします。PCR "
+"の値は、次の定義を使って、どちらの特性についても計算できます。"
+
+#: process-monitoring/process-capability.rst
+msgid ""
+"Since the population standard deviation, :math:`\\sigma`, is not known, an estimate of it is used:"
+" the standard deviation of the individual measurements, for example :math:`\\overline{S}/a_n` from"
+" the :ref:`phase 1 subgroups <monitoring_shewhart_chart>`, and not the standard deviation of a "
+"subgroup mean, :math:`\\overline{S}/(a_n\\sqrt{n})`. Note that the :index:`lower specification "
+"limit` (LSL) and :index:`upper specification limit` (USL) are **not the same** as the lower "
+"control limit (LCL) and upper control limit (UCL) as were calculated for the Shewhart chart. The "
+"LSL and USL are the tolerance limits required by your customers, or set from your internal "
+"specifications."
+msgstr ""
+"母集団の標準偏差 :math:`\\sigma` は分からないので、その推定値を使います。使うのは個々の測定値の標準偏差で、たとえば\\ :ref:`フェーズ 1 の群 "
+"<monitoring_shewhart_chart>`\\ から求めた :math:`\\overline{S}/a_n` です。群の平均の標準偏差 "
+":math:`\\overline{S}/(a_n\\sqrt{n})` ではありません。\\ :index:`下方規格限界 <lower specification limit>`\\ "
+"（LSL）と\\ :index:`上方規格限界 <upper specification limit>`\\ "
+"（USL）は、シューハート管理図のために計算した下方管理限界（LCL）と上方管理限界（UCL）とは\\ **異なる**\\ ことに注意してください。LSL と USL "
+"は、顧客が要求する許容限界、または社内規格から定めた許容限界です。"
+
+#: process-monitoring/process-capability.rst
+msgid "Interpretation of the PCR:"
+msgstr "PCR の解釈では、次のことを仮定します。"
+
+#: process-monitoring/process-capability.rst
+msgid "assumes the property of interest follows a normal distribution"
+msgstr "対象とする特性が正規分布に従う"
+
+#: process-monitoring/process-capability.rst
+msgid ""
+"assumes the process is centered (i.e. your long term mean is halfway between the upper and lower "
+"specification limits)"
+msgstr "プロセスが規格の中心にある（すなわち、長期の平均が上方規格限界と下方規格限界のちょうど中間にある）"
+
+#: process-monitoring/process-capability.rst
+msgid "assumes the PCR value was calculated when the process was stable"
+msgstr "PCR の値が、プロセスが安定しているときに計算されている"
+
+#: process-monitoring/process-capability.rst
+msgid ""
+"The PCR compares the width of the specifications, :math:`\\text{USL} - \\text{LSL}`, with the "
+":index:`process width`, :math:`6\\sigma`. Let's see what that means by taking a look at a process "
+"with PCR=0.5 and then PCR=2.0. In the first case :math:`\\text{USL} - \\text{LSL} = 3\\sigma`. "
+"Since the interpretation of PCR assumes a :index:`centered process`, we can draw a diagram as "
+"shown below:"
+msgstr ""
+"PCR は、規格の幅 :math:`\\text{USL} - \\text{LSL}` を、\\ :index:`プロセスの幅 <process width>` :math:`6\\sigma`"
+" と比較します。PCR=0.5 のプロセスと、次に PCR=2.0 のプロセスを見て、その意味を確かめましょう。最初の場合は :math:`\\text{USL} - \\text{LSL} = "
+"3\\sigma` です。PCR の解釈では\\ :index:`プロセスが規格の中心にある <centered process>`\\ と仮定するので、下のような図を描くことができます。"
+
+#: process-monitoring/process-capability.rst
+msgid ""
+"A normal distribution curve of the viscosity, in centipoise, titled Process capability ratio = "
+"0.5. The curve is centred at 80 and spreads from about 50 to 110. Vertical lines mark the lower "
+"specification limit, LSL = 65, and the upper specification limit, USL = 95. Part of each tail of "
+"the curve lies outside the two limits."
+msgstr ""
+"粘度（センチポアズ）の正規分布の曲線。題は Process capability ratio = 0.5（工程能力指数）。曲線は 80 を中心とし、約 50 から 110 "
+"まで広がる。縦線は下方規格限界 LSL = 65 と上方規格限界 USL = 95 を示す。曲線の両側の裾の一部が、二つの限界の外にある。"
+
+#: process-monitoring/process-capability.rst
+msgid ""
+"The diagram is from a process with mean of 80 and where LSL=65 and USL=95. These specifications "
+"are fixed, set by our production guidelines. If the process variation is :math:`\\sigma = 10`, "
+"then this implies that PCR=0.5. Assuming further that our production is centered at the mean of "
+"80, we can calculate how much defective product is produced in the shaded region of the plot. "
+"Assuming a normal distribution:"
+msgstr ""
+"この図は、平均が 80 で、LSL=65、USL=95 のプロセスのものです。これらの規格は固定されていて、生産の指針によって定められています。プロセスのばらつきが :math:`\\sigma "
+"= 10` であれば、PCR=0.5 となります。さらに、生産が平均の 80 "
+"を中心としていると仮定すると、図の塗りつぶした領域から、不良品がどれだけできるかを計算できます。正規分布を仮定すると、次のようになります。"
+
+#: process-monitoring/process-capability.rst
+msgid ":math:`z` for LSL = :math:`(65 - 80)/10 = -1.5`"
+msgstr "LSL に対する :math:`z` = :math:`(65 - 80)/10 = -1.5`"
+
+#: process-monitoring/process-capability.rst
+msgid ":math:`z` for USL = :math:`(95 - 80)/10 = 1.5`"
+msgstr "USL に対する :math:`z` = :math:`(95 - 80)/10 = 1.5`"
+
+#: process-monitoring/process-capability.rst
+msgid ""
+"Shaded area probability = ``norm.cdf(-1.5) + (1 - norm.cdf(1.5))`` = 13.4% of production is out of"
+" the specification limits."
+msgstr "塗りつぶした領域の確率 = ``norm.cdf(-1.5) + (1 - norm.cdf(1.5))`` = 生産量の 13.4% が規格限界の外にある。"
+
+#: process-monitoring/process-capability.rst
+msgid ""
+"Contrast this to the case where PCR = 2.0 for the same system. To achieve that level of process "
+"capability, using the *same upper and lower specifications* we have to  reduce the standard "
+"deviation by a factor of 4, down to :math:`\\sigma = 2.5`.  The figure below illustrates that "
+"almost no off-specification product is produced for a centered process at PCR = 2.0. There is a "
+"width of :math:`12 \\sigma` units from the LSL to the USL, giving the process location (mean) "
+"ample room to drift left or right while creating very little additional off-specification product."
+msgstr ""
+"これを、同じシステムで PCR = 2.0 の場合と比べてみましょう。\\ **上方と下方の規格を変えずに**\\ この水準の工程能力を達成するには、標準偏差を 4 で割った値、すなわち "
+":math:`\\sigma = 2.5` まで下げる必要があります。下の図は、PCR = 2.0 で規格の中心にあるプロセスでは、規格外の製品がほとんどできないことを示しています。LSL から "
+"USL までの幅は :math:`12 \\sigma` あるので、プロセスの位置（平均）が左右にずれていく余地が十分にあり、ずれても規格外の製品はごくわずかしか増えません。"
+
+#: process-monitoring/process-capability.rst
+msgid ""
+"A normal distribution curve of the viscosity, in centipoise, titled Process capability ratio = 2. "
+"The curve is centred at 80 and spreads from about 72 to 88. Vertical lines mark the lower "
+"specification limit, LSL = 65, and the upper specification limit, USL = 95. The whole curve lies "
+"well inside the two limits."
+msgstr ""
+"粘度（センチポアズ）の正規分布の曲線。題は Process capability ratio = 2（工程能力指数）。曲線は 80 を中心とし、約 72 から 88 まで広がる。縦線は下方規格限界"
+" LSL = 65 と上方規格限界 USL = 95 を示す。曲線全体が、二つの限界の内側に余裕をもって収まっている。"
+
+#: process-monitoring/process-capability.rst
+msgid ""
+"You will probably come across the terminology C\\ :sub:`p`, especially when dealing with 6 sigma "
+"programs. This is the same as PCR for a centered process."
+msgstr "特に 6 シグマの活動に関わると、C\\ :sub:`p` という用語を目にすることがあるでしょう。規格の中心にあるプロセスでは、これは PCR と同じです。"
+
+#: process-monitoring/process-capability.rst
+msgid "Uncentered processes"
+msgstr "規格の中心からずれたプロセス"
+
+#: process-monitoring/process-capability.rst
+msgid ""
+"Processes are not very often centered between their upper and lower specification limits. So a "
+"measure of process capability for an uncentered process is defined:"
+msgstr "プロセスが上方規格限界と下方規格限界のちょうど中間にあることは、あまり多くありません。そこで、規格の中心からずれたプロセスについて、工程能力の尺度を次のように定義します。"
+
+#: process-monitoring/process-capability.rst
+msgid ""
+"The |xdb| term is the actual long-run average of the process. The centre line of a Shewhart chart "
+"can be used only if it was estimated from the data, and not if it was set to a desired target. "
+"Notice that |Cpk| is a one-sided ratio, only the side closest to the specification is reported. So"
+" even an excellent process with C\\ :sub:`p` = 2.0 that is running off-center will have a lower "
+"|Cpk|."
+msgstr ""
+"|xdb| "
+"の項は、プロセスの実際の長期平均です。シューハート管理図の中心線をこの値として使えるのは、中心線がデータから推定されている場合だけです。望ましい目標値に設定されている場合は使えません。\\ "
+"|Cpk| は片側の比であり、規格に最も近い側だけが報告されることに注意してください。そのため、C\\ :sub:`p` = 2.0 "
+"の優れたプロセスであっても、中心からずれて運転されていれば、\\ |Cpk| はそれより低くなります。"
+
+#: process-monitoring/process-capability.rst
+msgid ""
+"It is the |Cpk| value that is requested by your customer. Values of 1.33 are usually a minimum "
+"requirement, while 1.67 and higher are requested for health and safety-critical applications. A "
+"value of |Cpk| :math:`\\geq 2.0` is termed a six-sigma process, because the distance from the "
+"current operating point, |xdb|, to the closest specification is at least :math:`6\\sigma` units."
+msgstr ""
+"顧客が求めるのは |Cpk| の値です。普通は 1.33 が最低限の要求で、健康や安全に関わる重要な用途では 1.67 以上が求められます。\\ |Cpk| の値が :math:`\\geq "
+"2.0` のプロセスは、シックスシグマのプロセスと呼ばれます。現在の操作条件 |xdb| から最も近い規格までの距離が、少なくとも :math:`6\\sigma` あるからです。"
+
+#: process-monitoring/process-capability.rst
+msgid ""
+"You can calculate that a shift of :math:`1.5\\sigma` from process center will introduce only 3.4 "
+":index:`defects per million`. This shift would reduce your |Cpk| from 2.0 to 1.5."
+msgstr ""
+"計算すると、プロセスの中心から :math:`1.5\\sigma` ずれても、\\ :index:`百万個あたりの欠陥数 <defects per million>`\\ は 3.4 "
+"にしかならないことが分かります。このずれによって、\\ |Cpk| は 2.0 から 1.5 に下がります。"
+
+#: process-monitoring/process-capability.rst
+msgid ""
+"Both terms of |Cpk| are a distance, from the mean to one of the specification limits, measured in "
+"steps of :math:`3\\sigma`. If the mean moves, one distance grows by as much as the other shrinks. "
+"Their average stays the same, and that average is the PCR. |Cpk| is the smaller of the two, so it "
+"falls."
+msgstr ""
+"|Cpk| の二つの項は、どちらも平均から一方の規格限界までの距離を :math:`3\\sigma` "
+"を一歩として測ったものです。平均が動くと、一方の距離が増えた分だけ、もう一方の距離が減ります。二つの平均は変わらず、その平均が PCR です。\\ |Cpk| "
+"は二つのうち小さいほうなので、下がります。"
+
+#: process-monitoring/process-capability.rst
+msgid ""
+"Two normal distributions of the viscosity between the same specification limits, 65 and 95 cP, "
+"both with a standard deviation of 5. Left, the mean is 80: the distance to each limit is 15 / 15 ="
+" 1.00, so PCR and Cpk are both 1.00, and 0.3% of the production lies outside the limits. Right, "
+"the mean is 87: the distance to the lower limit is 22 / 15 = 1.47 and to the upper limit 8 / 15 = "
+"0.53. The PCR is still 1.00, Cpk is 0.53, and 5.5% lies outside, all of it above the upper limit."
+msgstr ""
+"同じ規格限界 65 と 95 cP の間にある、粘度の二つの正規分布。標準偏差はどちらも 5 です。左では平均が 80 で、それぞれの限界までの距離は 15 / 15 = 1.00 "
+"です。したがって PCR と Cpk はどちらも 1.00 で、生産量の 0.3% が限界の外にあります。右では平均が 87 で、下方規格限界までの距離は 22 / 15 = "
+"1.47、上方規格限界までの距離は 8 / 15 = 0.53 です。PCR は 1.00 のままですが、Cpk は 0.53 で、5.5% "
+"が限界の外にあり、そのすべてが上方規格限界を超えています。"
+
+#: process-monitoring/process-capability.rst
+msgid ""
+"The same spread, :math:`\\sigma = 5`, with the mean in the middle and at 87. Each step of a ruler "
+"is :math:`3\\sigma`. The PCR is 1.0 in both cases, while |Cpk| falls from 1.0 to 0.53."
+msgstr ""
+"ばらつきは同じ（\\ :math:`\\sigma = 5`\\ ）で、平均が中央にある場合と 87 にある場合。物差しの一目盛りは :math:`3\\sigma` です。PCR "
+"はどちらの場合も 1.0 ですが、\\ |Cpk| は 1.0 から 0.53 に下がります。"
+
+#: process-monitoring/process-capability.rst
+msgid ""
+"It must be emphasized that |Cpk| and C\\ :sub:`p` numbers are only useful for a process which is "
+"stable. Furthermore the assumption of normally distributed samples is also required to interpret "
+"the |Cpk| value."
+msgstr ""
+"強調しておかなければならないのは、\\ |Cpk| と C\\ :sub:`p` の値が役に立つのは、安定しているプロセスに対してだけだということです。さらに、\\ |Cpk| "
+"の値を解釈するには、サンプルが正規分布に従うという仮定も必要です。"

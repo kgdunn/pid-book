@@ -1,0 +1,1675 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "Least squares model analysis"
+msgstr "最小二乘模型分析"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"Once we have fitted the |b0| and |b1| terms using the data and the equations from :ref:`the prior "
+"section <LS_eqn_define-2-LS-b0-b1-result>`, it is of interest to know how well the model "
+"performed. That is what this section is about. In particular:"
+msgstr ""
+"利用数据和\\ :ref:`上一节 <LS_eqn_define-2-LS-b0-b1-result>`\\ 的公式拟合出 |b0| 项和 |b1| "
+"项之后，我们想知道模型的表现如何。这就是本节的内容。具体包括："
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "Analysis of variance: breaking down the data's variability into components"
+msgstr "方差分析：把数据的变异分解为各个组成部分"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "Confidence intervals for the model parameters, :math:`\\beta_0` and :math:`\\beta_1`"
+msgstr "模型参数 :math:`\\beta_0` 和 :math:`\\beta_1` 的置信区间"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "Prediction error estimates for the :math:`y`-variable"
+msgstr ":math:`y` 变量的预测误差估计值"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "We will also take a look at the interpretation of the software output."
+msgstr "我们还将讨论如何解释软件的输出。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"For the second and third parts, and for the p-value attached to the F-statistic in the first, we "
+"need to make a few assumptions about the data, and if the data follow those assumptions, then we "
+"can derive confidence intervals for the model parameters and prediction intervals for the "
+":math:`y`-variable."
+msgstr "对于第二和第三部分，以及第一部分中 F 统计量所附的 p 值，需要对数据作几个假设。如果数据符合这些假设，就可以推导出模型参数的置信区间和 :math:`y` 变量的预测区间。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "The variance breakdown"
+msgstr "方差的分解"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"Recall that :ref:`variability <univariate-about-variability>` is what makes our data interesting. "
+"Without variance (i.e. just flat lines) we would have nothing to do. The :index:`analysis of "
+"variance` is just a tool to show how much variability in the :math:`y`-variable is explained by:"
+msgstr ""
+"请回想一下，正是\\ :ref:`变异 <univariate-about-variability>`\\ 使数据变得有意义。如果没有方差（即只有水平的直线），就没有什么可做的了。\\ "
+":index:`方差分析 <analysis of variance>`\\ 只是一种工具，用来显示 :math:`y` 变量的变异有多少可以由以下各项解释："
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "Doing nothing (no model: this implies :math:`\\hat{y} = \\overline{y}`)"
+msgstr "什么都不做（没有模型：这意味着 :math:`\\hat{y} = \\overline{y}`\\ ）"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "The model (:math:`\\hat{y}_i = b_0 + b_1 x_i`)"
+msgstr "模型（\\ :math:`\\hat{y}_i = b_0 + b_1 x_i`\\ ）"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "How much variance is left over in the errors, :math:`e_i`"
+msgstr "误差 :math:`e_i` 中还剩下多少方差"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"These components must add up to the total variance we started with. By definition, the variance is"
+" computed about a mean, so the \"doing nothing\" case explains no variance: its prediction is the "
+"mean itself. So the total variance in vector :math:`y` is the sum of the other two components: the"
+" variance captured by the model, and the variance left in the errors. We show this next."
+msgstr ""
+"这些组成部分加起来，必须等于开始时的总方差。根据定义，方差是围绕平均值计算的，因此“什么都不做”的情况不解释任何方差：它的预测值就是平均值本身。所以，向量 :math:`y` "
+"的总方差是另外两个组成部分之和：模型捕获的方差，以及留在误差中的方差。下面来说明这一点。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"Using the accompanying figure, we see that geometrically, at any fixed value of :math:`x_i`, that "
+"any :math:`y` value above or below the least squares line, call it :math:`y_i` and shown with a "
+"circle, must obey the distance relationship:"
+msgstr ""
+"借助附图，从几何上可以看出，在任意固定的 :math:`x_i` 值处，位于最小二乘直线上方或下方的任意 :math:`y` 值（记为 :math:`y_i`\\ "
+"，用圆圈表示）都必须满足以下距离关系："
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"In the last step the cross term sums to zero, because :math:`\\sum_i{(\\hat{y}_i e_i)} = 0` and "
+":math:`\\sum_i{e_i} = 0` for a least squares model with an intercept."
+msgstr ""
+"在最后一步中，交叉项之和为零，因为对于带截距的最小二乘模型，\\ :math:`\\sum_i{(\\hat{y}_i e_i)} = 0`\\ ，并且 :math:`\\sum_i{e_i} ="
+" 0`\\ 。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"Geometric breakdown of the distance from y to the mean of y into a model component and a residual "
+"component"
+msgstr "把 y 到 y 平均值的距离从几何上分解为模型部分和残差部分"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"The total sum of squares (TSS) measures the total variation in the vector of :math:`y`-data. This "
+"is broken down into two components: the sum of squares due to regression, :math:`\\sum "
+"\\left(\\hat{y}_i - \\overline{y}\\right)^2`, called RegSS, and the sum of squares of the "
+"residuals (RSS), :math:`\\sum e_i^2 = e^T e`."
+msgstr ""
+"总平方和（TSS，\\ *total sum of squares*\\ ）度量 :math:`y` 数据向量的总变异。它被分解为两个组成部分：由回归引起的平方和 :math:`\\sum "
+"\\left(\\hat{y}_i - \\overline{y}\\right)^2`\\ ，称为 RegSS；以及残差平方和（RSS）\\ :math:`\\sum e_i^2 = e^T "
+"e`\\ 。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"It is convenient to write these sums of squares in table form, called an Analysis of Variance "
+"(:index:`ANOVA`) table:"
+msgstr "把这些平方和写成表格的形式很方便，这种表称为方差分析（\\ :index:`ANOVA <ANOVA>`\\ ）表："
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "Type of variance"
+msgstr "方差类型"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "Distance"
+msgstr "距离"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "Degrees of freedom"
+msgstr "自由度"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "Mean square"
+msgstr "均方"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "Regression"
+msgstr "回归"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ":math:`k-1` (:math:`k=2` in the examples so far)"
+msgstr ":math:`k-1`\\ （在目前的例子中 :math:`k=2`\\ ）"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "RegSS"
+msgstr "RegSS"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "Error"
+msgstr "误差"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "Total"
+msgstr "总计"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"Here :math:`k` is the number of parameters estimated in the model, so :math:`k = 2` for the model "
+":math:`\\hat{y}_i = b_0 + b_1 x_i`. The degrees of freedom follow from the distances in the second"
+" column. The total row uses :math:`n-1`, not :math:`n`, because the :math:`n` distances :math:`y_i"
+" - \\overline{y}` are computed from the estimated mean :math:`\\overline{y}`, which removes one "
+"degree of freedom (:ref:`seen earlier <univariate-variance>` when estimating a variance). The "
+"error row uses :math:`n-k`, since :math:`k` parameters were estimated to compute the "
+":math:`\\hat{y}_i`. The regression row gets the difference, :math:`(n-1) - (n-k) = k-1`, which is "
+"the number of predictor terms in the model (one, for a straight line). The degrees of freedom of "
+"the regression and error rows add up to the total row, as do the sums of squares."
+msgstr ""
+"这里 :math:`k` 是模型中估计的参数个数，因此对于模型 :math:`\\hat{y}_i = b_0 + b_1 x_i`\\ ，\\ :math:`k = 2`\\ "
+"。自由度由第二列中的距离得出。总计行使用 :math:`n-1` 而不是 :math:`n`\\ ，因为 :math:`n` 个距离 :math:`y_i - \\overline{y}` "
+"是由估计的平均值 :math:`\\overline{y}` 计算的，这会减少一个自由度（在估计方差时\\ :ref:`已经见过 <univariate-variance>`\\ ）。误差行使用 "
+":math:`n-k`\\ ，因为计算 :math:`\\hat{y}_i` 时估计了 :math:`k` 个参数。回归行得到两者之差 :math:`(n-1) - (n-k) = k-1`\\ "
+"，即模型中预测项的个数（对于直线为一个）。回归行与误差行的自由度相加等于总计行的自由度，平方和也是如此。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "The ratio of the two mean squares in the last column is called the :math:`F`-statistic:"
+msgstr "最后一列中两个均方之比称为 :math:`F` 统计量："
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"It compares the variance explained by the model against the variance left in the residuals. A "
+"value of :math:`F_0` near 1.0 says the model explains about as much per degree of freedom as the "
+"noise; a large :math:`F_0` says the model explains far more than could be expected from noise. "
+"Software packages report this number, together with the two degrees of freedom used to compute it,"
+" and a p-value; we will point it out in the software output :ref:`later in this section <LS-"
+"software-output>`."
+msgstr ""
+"它把模型解释的方差与残差中剩余的方差进行比较。\\ :math:`F_0` 的值接近 1.0，表示按每个自由度计算，模型所解释的与噪声大致相同；\\ :math:`F_0` "
+"的值很大，则表示模型所解释的远远超过噪声所能预期的程度。软件包会报告这个数值、用来计算它的两个自由度，以及一个 p 值；\\ :ref:`本节稍后 <LS-software-output>`\\ "
+"将在软件输出中指出它的位置。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "Interpreting the standard error"
+msgstr "解释标准误"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"The term :math:`S_E^2 = \\text{RSS}/(n-k)` is one way of quantifying the model's performance. The "
+"value :math:`S_E = \\sqrt{\\text{RSS}/(n-k)} = \\sqrt{(e^Te)/(n-k)}` is called the "
+":index:`standard error`. It is really just the standard deviation of the error term, accounting "
+"correctly for the degrees of freedom. It carries the units of the |y|-variable, so it can be "
+"compared directly against the accuracy that the application requires."
+msgstr ""
+":math:`S_E^2 = \\text{RSS}/(n-k)` 这一项是量化模型表现的一种方法。\\ :math:`S_E = \\sqrt{\\text{RSS}/(n-k)} = "
+"\\sqrt{(e^Te)/(n-k)}` 的值称为\\ :index:`标准误 <standard error>`\\ 。它实际上就是误差项的标准差，并且正确地考虑了自由度。它的单位与 |y| "
+"变量相同，因此可以直接与应用所要求的准确度进行比较。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"*Example*: Assume we have a model for predicting batch yield in kilograms from |x| = raw material "
+"purity, what does a standard error of 3.4 kg imply?"
+msgstr "**例**\\ ：假设有一个模型，根据 |x| = 原料纯度来预测以千克为单位的批次收率。标准误为 3.4 kg 意味着什么？"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"*Answer*: Recall if the assumption of normally distributed errors is correct, then this value of "
+"3.4 kg indicates that about two thirds of the yield prediction errors will lie within :math:`\\pm "
+"3.4` kg, and that 95% of the prediction errors will lie within :math:`\\pm 2 \\times 3.4` kg. We "
+"will quantify the prediction interval more precisely, but the standard error is a good "
+"approximation for the error of |y|."
+msgstr ""
+"**答案**\\ ：请回想一下，如果误差服从正态分布的假设正确，那么 3.4 kg 这个值表示，大约三分之二的收率预测误差位于 :math:`\\pm 3.4` kg 之内，95% 的预测误差位于"
+" :math:`\\pm 2 \\times 3.4` kg 之内。后面会更精确地量化预测区间，但标准误是 |y| 的误差的一个良好近似。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "Exercise"
+msgstr "练习"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "For two extreme cases:"
+msgstr "考虑两种极端情况："
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+":math:`y_i = e_i`, i.e. where :math:`b_0 = 0` and :math:`b_1 = 0`. In other words, our :math:`y_i`"
+" measurements are just random noise."
+msgstr ":math:`y_i = e_i`\\ ，即 :math:`b_0 = 0` 且 :math:`b_1 = 0`\\ 。换句话说，测量值 :math:`y_i` 只是随机噪声。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+":math:`y_i = b_0 + b_1 x_i + e_i`, for any values of :math:`b_0` and :math:`b_1`, that model fits "
+"the data perfectly, with no residuals."
+msgstr ":math:`y_i = b_0 + b_1 x_i + e_i`\\ ，其中 :math:`b_0` 和 :math:`b_1` 可取任意值，模型完全拟合数据，没有残差。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "Do the following in the space below:"
+msgstr "请在下面的空白处完成以下各项："
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "draw a generic plot"
+msgstr "画一张示意图"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "create an ANOVA table with fake values"
+msgstr "用虚构的数值编制一个 ANOVA 表"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "write down the value of the ratio :math:`\\dfrac{\\text{RegSS}}{\\text{TSS}}`"
+msgstr "写出比值 :math:`\\dfrac{\\text{RegSS}}{\\text{TSS}}`"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"also write down what happens to :math:`F_0 = \\dfrac{\\text{RegSS}/(k-1)}{\\text{RSS}/(n-k)}`, the"
+" ratio of the two mean squares, in each case"
+msgstr "并写出在每种情况下，两个均方之比 :math:`F_0 = \\dfrac{\\text{RegSS}/(k-1)}{\\text{RSS}/(n-k)}` 会怎样"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "From this exercise we learn that:"
+msgstr "从这个练习可以了解到："
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"The null model (:math:`y_i = e_i`) has ratio :math:`\\dfrac{\\text{RegSS}}{\\text{TSS}} = 0` when "
+":math:`b_1` is exactly zero. For measured noise the fitted slope is small but not exactly zero, so"
+" the ratio is small but not zero, about :math:`(k-1)/(n-1)` on average, and :math:`F_0` averages "
+"about 1."
+msgstr ""
+"当 :math:`b_1` 恰好为零时，零模型（\\ :math:`y_i = e_i`\\ ）的比值 :math:`\\dfrac{\\text{RegSS}}{\\text{TSS}} = "
+"0`\\ 。对于实际测得的噪声，拟合的斜率很小，但并不恰好为零，因此该比值很小但不为零，平均约为 :math:`(k-1)/(n-1)`\\ ，而 :math:`F_0` 平均约为 1。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"Models where the fit is perfect have :math:`\\text{RSS} = 0`, so the ratio "
+":math:`\\dfrac{\\text{RegSS}}{\\text{TSS}} = 1` and :math:`F_0` grows without bound. This ratio is"
+" called :math:`R^2`, and we will see why it is called that next."
+msgstr ""
+"完全拟合的模型有 :math:`\\text{RSS} = 0`\\ ，因此比值 :math:`\\dfrac{\\text{RegSS}}{\\text{TSS}} = 1`\\ ，而 "
+":math:`F_0` 无限增大。这个比值称为 :math:`R^2`\\ ，下面会看到这一名称的由来。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "Derivation of :math:`R^2`"
+msgstr ":math:`R^2` 的推导"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"As introduced by example in the previous part, :math:`R^2 = \\dfrac{\\text{RegSS}}{\\text{TSS}} = "
+"\\dfrac{\\sum_i{ \\left(\\hat{y}_i - \\overline{\\mathrm{y}}\\right)^2}}{\\sum_i{ \\left(y_i - "
+"\\overline{\\mathrm{y}}\\right)^2}}`: simply the ratio between the variation we can explain with "
+"the model (RegSS) and the total variation we started off with (TSS). We can also write that "
+":math:`R^2 = 1-\\dfrac{\\text{RSS}}{\\text{TSS}}`, based on the fact that TSS = RegSS + RSS."
+msgstr ""
+"正如上一部分用例子介绍的，\\ :math:`R^2 = \\dfrac{\\text{RegSS}}{\\text{TSS}} = \\dfrac{\\sum_i{ "
+"\\left(\\hat{y}_i - \\overline{\\mathrm{y}}\\right)^2}}{\\sum_i{ \\left(y_i - "
+"\\overline{\\mathrm{y}}\\right)^2}}`\\ ：它就是模型能够解释的变异（RegSS）与开始时的总变异（TSS）之比。根据 TSS = RegSS + "
+"RSS，也可以写成 :math:`R^2 = 1-\\dfrac{\\text{RSS}}{\\text{TSS}}`\\ 。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"From the above ratios it is straightforward to see that if :math:`R^2 = 0`, it requires that "
+":math:`\\hat{y}_i = \\overline{\\mathrm{y}}`: we are predicting just a flat line, the mean of the "
+"|y| data. On the other extreme, an :math:`R^2 = 1` implies that :math:`\\hat{y}_i = y_i`, we have "
+"perfect predictions for every data point."
+msgstr ""
+"由上述比值很容易看出，如果 :math:`R^2 = 0`\\ ，则必须有 :math:`\\hat{y}_i = \\overline{\\mathrm{y}}`\\ "
+"：预测的只是一条水平直线，即 |y| 数据的平均值。在另一个极端，\\ :math:`R^2 = 1` 意味着 :math:`\\hat{y}_i = y_i`\\ "
+"，即每个数据点的预测都完全准确。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"The nomenclature :math:`R^2` comes from the fact that, for a model with a single |x|-variable, it "
+"is the square of the correlation between |x| and |y|. (In the general case, with several "
+"|x|-variables, :math:`R^2` is the square of the correlation between |y| and :math:`\\hat{y}`.) "
+"Recall from the :ref:`correlation section <LS_correlation>` that"
+msgstr ""
+":math:`R^2` 这一名称来自如下事实：对于只有一个 |x| 变量的模型，它是 |x| 与 |y| 之间相关系数的平方。（在有多个 |x| 变量的一般情况下，\\ :math:`R^2` 是"
+" |y| 与 :math:`\\hat{y}` 之间相关系数的平方。）请回想\\ :ref:`相关一节 <LS_correlation>`\\ 中的公式"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"and can range in value from :math:`-1` to :math:`+1`. The :math:`R^2` ranges from 0 to +1, and is "
+"the square of :math:`r(x,y)`. :math:`R^2` is just a way to tell how far we are between predicting "
+"a flat line (no variation) and the extreme of being able to predict the model building data, "
+":math:`y_i`, exactly."
+msgstr ""
+"其取值范围从 :math:`-1` 到 :math:`+1`\\ 。\\ :math:`R^2` 的取值范围从 0 到 +1，它是 :math:`r(x,y)` 的平方。\\ "
+":math:`R^2` 只是一种方式，用来说明我们处于以下两个极端之间的什么位置：一端是预测出一条水平直线（没有变异），另一端是能够准确预测用于建立模型的数据 :math:`y_i`\\ 。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"The :math:`R^2` value is likely well known to anyone that has encountered least squares before. It"
+" is most widely used as an answer to the question \"*how good is my model*\". You have likely said"
+" or heard something like this before:"
+msgstr "接触过最小二乘法的人，很可能都熟悉 :math:`R^2` 值。它最常被用来回答“\\ **我的模型有多好**”这个问题。您很可能说过或听过类似下面的话："
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "\"the :math:`R^2` value is really high, 90%, so this is a good model\"."
+msgstr "“:math:`R^2` 值很高，达到 90%，所以这是一个好模型。”"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "\"Wow, that's a really low :math:`R^2`, this model can't be right - it's no good\"."
+msgstr "“这个 :math:`R^2` 真低，这个模型不可能是对的，它没有用。”"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"The next two subsections take that question apart: first what the :math:`R^2` value is measuring, "
+"and then which quantity answers the question you actually had in mind."
+msgstr "接下来的两个小节把这个问题拆开来讨论：首先说明 :math:`R^2` 值度量的是什么，然后说明哪个量能够回答您真正想问的问题。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "Two properties of :math:`R^2`"
+msgstr ":math:`R^2` 的两个性质"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"Two properties of :math:`R^2` mark out what it can and cannot report on. Both are for the "
+"straight-line model with an intercept, :math:`\\hat{y}_i = b_0 + b_1 x_i`, fitted by least "
+"squares."
+msgstr ""
+":math:`R^2` 的两个性质，界定了它能够说明什么、不能说明什么。这两个性质都针对用最小二乘法拟合的带截距的直线模型 :math:`\\hat{y}_i = b_0 + b_1 x_i`\\"
+" 。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"**The value is unchanged when the roles of the two variables are swapped.** Both the numerator and"
+" the denominator of :math:`r(x,y)` are symmetric in the two variables, so regressing |y| on |x| "
+"and regressing |x| on |y| return the same :math:`R^2`, even though the two models have different "
+"slopes and intercepts. Using the :ref:`11-point example <LS-class-example>` from this section:"
+msgstr ""
+"**两个变量的角色互换时，它的值不变。**\\ :math:`r(x,y)` 的分子和分母对两个变量都是对称的，因此 |y| 对 |x| 的回归与 |x| 对 |y| 的回归得到相同的 "
+":math:`R^2`\\ ，尽管两个模型的斜率和截距不同。使用本节中的\\ :ref:`11 个点的例子 <LS-class-example>`\\ ："
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"Drawing both lines on the same axes, :ref:`in the figure below <LS_R2_symmetry_figure>`, shows "
+"what the two models are doing differently. Each minimizes a different set of distances: vertical "
+"distances to the line when predicting |y| from |x|, and horizontal distances when predicting |x| "
+"from |y|. Both lines pass through :math:`(\\overline{x}, \\overline{y})`, and both report "
+":math:`R^2 = 0.6665`."
+msgstr ""
+"把两条直线画在同一坐标系中（\\ :ref:`见下图 <LS_R2_symmetry_figure>`\\ ），可以看出两个模型的不同之处。它们各自使一组不同的距离最小：由 |x| 预测 |y| "
+"时，是到直线的竖直距离；由 |y| 预测 |x| 时，是水平距离。两条直线都通过 :math:`(\\overline{x}, \\overline{y})`\\ ，并且都报告 "
+":math:`R^2 = 0.6665`\\ 。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "Two least squares lines on one scatter plot, both reporting the same R-squared"
+msgstr "同一散点图上的两条最小二乘直线，两者报告相同的 R²"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"The 11-point example with both least squares lines drawn. The solid line predicts |y| from |x| and"
+" minimizes the vertical distances; the dashed line predicts |x| from |y| and minimizes the "
+"horizontal ones. The slopes are 0.500 and 0.750 (the second rewritten in these axes), and both "
+"models report :math:`R^2 = 0.6665`."
+msgstr ""
+"11 个点的例子，画出了两条最小二乘直线。实线由 |x| 预测 |y|\\ ，使竖直距离最小；虚线由 |y| 预测 |x|\\ ，使水平距离最小。斜率分别为 0.500 和 "
+"0.750（第二个已换算到本图的坐标轴），两个模型都报告 :math:`R^2 = 0.6665`\\ 。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"**The value can be calculated before the model is fitted.** The last line of that code shows it: "
+":math:`R^2 = r(x,y)^2`, and the correlation is computed from the raw data columns alone. It does "
+"not require the slope, the intercept, or the residuals. This is not a coincidence of these "
+"particular numbers; it is what :math:`r(x,y)`, and therefore :math:`R^2`, is defined to measure: "
+"the strength of the *linear association* between two sequences of numbers."
+msgstr ""
+"**在拟合模型之前就可以计算出它的值。**\\ 该代码的最后一行说明了这一点：\\ :math:`R^2 = r(x,y)^2`\\ "
+"，而相关系数仅由原始数据列计算，不需要斜率、截距或残差。这并不是这些特定数字的巧合，而是 :math:`r(x,y)` 以及 :math:`R^2` 按定义所度量的内容：两个数列之间\\ "
+"**线性关联**\\ 的强度。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "Two boundaries on that second property are worth stating:"
+msgstr "关于第二个性质，有两个界限值得说明："
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"With more than one |x|-variable, :math:`R^2` is the square of the correlation between |y| and "
+":math:`\\hat{y}`, so the model does have to be fitted first."
+msgstr "当 |x| 变量多于一个时，\\ :math:`R^2` 是 |y| 与 :math:`\\hat{y}` 之间相关系数的平方，因此必须先拟合模型。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"The two expressions :math:`\\text{RegSS}/\\text{TSS}` and :math:`1 - \\text{RSS}/\\text{TSS}` "
+"agree only for a least squares fit with an intercept, evaluated on the same data used to fit it. "
+"Applied to new data the second expression is the one that is reported, and it can fall below zero:"
+" that happens when the model's predictions on the new data have larger squared errors than simply "
+"using :math:`\\overline{y}` of the new data."
+msgstr ""
+"只有对带截距的最小二乘拟合，并且在用于拟合的同一组数据上进行评估时，\\ :math:`\\text{RegSS}/\\text{TSS}` 与 :math:`1 - "
+"\\text{RSS}/\\text{TSS}` 这两个表达式才一致。应用于新数据时，报告的是第二个表达式，它可能小于零：当模型对新数据的预测误差平方大于直接使用新数据的 "
+":math:`\\overline{y}` 时，就会出现这种情况。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"A third property, that :math:`R^2` on the building data cannot decrease when a term is added to "
+"the model, is shown in the :ref:`MLR section <LS_R2_never_decreases>`. It is the reason the "
+":index:`adjusted R-squared <single: adjusted R-squared>` is sometimes reported instead, dividing "
+"each sum of squares by its degrees of freedom:"
+msgstr ""
+"第三个性质是，在模型中增加一项时，建模数据上的 :math:`R^2` 不会减小，\\ :ref:`MLR 一节 <LS_R2_never_decreases>`\\ "
+"对此作了说明。正因为如此，有时改为报告\\ :index:`调整后的 R² <single: adjusted R-squared>`\\ ，即把每个平方和除以它的自由度："
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"where :math:`k=2` for the case of estimating a model :math:`\\hat{y}_i = b_0 + b_1 x_i`, as there "
+"are 2 parameters."
+msgstr "其中，在估计模型 :math:`\\hat{y}_i = b_0 + b_1 x_i` 的情况下 :math:`k=2`\\ ，因为有 2 个参数。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "Matching the metric to the purpose of the model"
+msgstr "使度量指标与模型的用途相匹配"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"There are two common reasons for building a linear model, and each has a metric that reports on it"
+" directly:"
+msgstr "建立线性模型通常有两个理由，每个理由都有一个直接对应的指标："
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"**To learn about the system**, by interpreting the slope or the intercept. Here the "
+":ref:`confidence interval for that coefficient <LS-CI-for-model-parameters>` is the matching "
+"quantity. A rate constant reported as :math:`k = 0.81 \\pm 0.26\\,\\text{s}^{-1}` and the same "
+"rate constant reported as :math:`k = 0.81 \\pm 0.68\\,\\text{s}^{-1}` support quite different "
+"conclusions, and the interval is in units of :math:`\\text{s}^{-1}`, which is what the reactor "
+"design calculation requires."
+msgstr ""
+"**了解系统**\\ ，即解释斜率或截距。这时与之匹配的量是\\ :ref:`该系数的置信区间 <LS-CI-for-model-parameters>`\\ 。一个速率常数报告为 "
+":math:`k = 0.81 \\pm 0.26\\,\\text{s}^{-1}`\\ ，与同一速率常数报告为 :math:`k = 0.81 \\pm "
+"0.68\\,\\text{s}^{-1}`\\ ，所支持的结论大不相同；而且该区间的单位是 :math:`\\text{s}^{-1}`\\ ，这正是反应器设计计算所需要的。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"**To predict a new** :math:`y` **value**. Here the matching quantities are the :ref:`standard "
+"error <standard-error-section>`, :math:`S_E`, and the :ref:`prediction interval <LS-prediction-"
+"interval>`. Both are in the units of |y|: a prediction interval states the range, in kilograms or "
+"kPa, in which the next observation is expected to fall, and an :math:`R^2` of 0.78 does not."
+msgstr ""
+"**预测新的** :math:`y` **值**\\ 。这时与之匹配的量是\\ :ref:`标准误 <standard-error-section>` :math:`S_E` 和\\ "
+":ref:`预测区间 <LS-prediction-interval>`\\ 。两者的单位都与 |y| 相同：预测区间以千克或 kPa 给出下一个观测值预期所在的范围，而 :math:`R^2` "
+"为 0.78 并不能说明这一点。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"The :math:`S_E` calculated on the building data is a within-sample number. The standard deviation "
+"of the residuals on :ref:`testing data <LS_test_set_predictions_with_sklearn>`, or from cross-"
+"validation when no testing data can be set aside, is the same quantity computed on observations "
+"the model has not seen."
+msgstr ""
+"在建模数据上计算的 :math:`S_E` 是样本内的数值。\\ :ref:`测试数据 <LS_test_set_predictions_with_sklearn>`\\ "
+"上残差的标准差，或者在无法留出测试数据时由交叉验证得到的残差标准差，是同一个量，只是根据模型没有见过的观测计算得到的。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"A higher :math:`R^2` does correspond to a narrower confidence interval and a smaller standard "
+"error, and for the single-|x| model the connection is exact. Writing :math:`z = b_1 / S_E(b_1)`, "
+"which carries the sign of the slope, for the ratio reported in the software output, and "
+":math:`s_y` for the standard deviation of the :math:`y`-data:"
+msgstr ""
+"较高的 :math:`R^2` 确实对应较窄的置信区间和较小的标准误；对于只有一个 |x| 的模型，这种关系是精确的。把软件输出中报告的比值记为 :math:`z = b_1 / "
+"S_E(b_1)`\\ ，它带有斜率的符号，并把 :math:`y` 数据的标准差记为 :math:`s_y`\\ ："
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "where :math:`k = 2` for the straight-line model, so :math:`n-k = 9` in the example below."
+msgstr "其中，对于直线模型 :math:`k = 2`\\ ，因此在下面的例子中 :math:`n-k = 9`\\ 。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"Both relationships are *relative*. The first fixes the width of the slope's confidence interval as"
+" a fraction of the slope itself: at :math:`R^2 = 0.6665` and :math:`n = 11` we get :math:`z = "
+"4.24`, and with :math:`c_t = 2.26` the interval half-width is :math:`c_t/z = 53\\%` of "
+":math:`b_1`, matching the :math:`0.233 \\leq \\beta_1 \\leq 0.767` interval calculated in the "
+":ref:`subsection on confidence intervals for the coefficients <LS-CI-for-model-parameters>` below."
+" The second fixes :math:`S_E` as a fraction of the spread of the |y|-data: the same :math:`R^2` "
+"gives a standard error of 0.3 kPa on data with :math:`s_y = 0.5` kPa, and 3 kPa on data with "
+":math:`s_y = 5` kPa. That is why no threshold on :math:`R^2`, agreed ahead of time, can tell you "
+"whether a model is adequate: what counts as an acceptable :math:`S_E` is set by the application, "
+"not by the variance ratio."
+msgstr ""
+"这两个关系都是\\ **相对的**\\ 。第一个关系把斜率置信区间的宽度确定为斜率本身的一个比例：当 :math:`R^2 = 0.6665`\\ 、\\ :math:`n = 11` 时，得到 "
+":math:`z = 4.24`\\ ；取 :math:`c_t = 2.26`\\ ，区间半宽为 :math:`b_1` 的 :math:`c_t/z = 53\\%`\\ ，与下面\\ "
+":ref:`关于系数置信区间的小节 <LS-CI-for-model-parameters>`\\ 中计算的区间 :math:`0.233 \\leq \\beta_1 \\leq 0.767` "
+"一致。第二个关系把 :math:`S_E` 确定为 |y| 数据离散程度的一个比例：同样的 :math:`R^2`\\ ，在 :math:`s_y = 0.5` kPa 的数据上给出 0.3 "
+"kPa 的标准误，在 :math:`s_y = 5` kPa 的数据上则给出 3 kPa。因此，任何事先约定的 :math:`R^2` 阈值都不能说明模型是否足够好：可接受的 "
+":math:`S_E` 是由应用决定的，而不是由方差之比决定的。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"The :ref:`distillation tower model <LS_residuals_and_R2_with_sklearn>` built later in this section"
+" gives a worked instance: :math:`R^2 = 0.781` with :math:`s_y = 6.25` kPa produces :math:`S_E = "
+"2.94` kPa. Whether a spread of roughly :math:`\\pm 6` kPa on a predicted vapour pressure is usable"
+" is a question about the process, and the 0.781 by itself does not answer it."
+msgstr ""
+"本节后面建立的\\ :ref:`精馏塔模型 <LS_residuals_and_R2_with_sklearn>`\\ 给出了一个实例：在 :math:`s_y = 6.25` kPa 时，\\ "
+":math:`R^2 = 0.781` 对应 :math:`S_E = 2.94` kPa。蒸气压预测值约 :math:`\\pm 6` kPa 的离散程度是否可用，是一个关于过程的问题，仅凭 "
+"0.781 无法回答。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"One further point about the range of the data: :math:`R^2` depends on how widely the |x|-values "
+"were sampled. Collect data over a narrow band of |x|, and the TSS shrinks while the residual "
+"variance stays where it is, so :math:`R^2` drops even though the underlying relationship, the "
+"slope, and :math:`S_E` are unchanged. Two :math:`R^2` values from different data sets are "
+"therefore not comparable, while two :math:`S_E` values, in the units of |y|, are."
+msgstr ""
+"关于数据的范围，还有一点：\\ :math:`R^2` 取决于 |x| 值的取样范围有多宽。如果只在很窄的 |x| 区段内收集数据，TSS 会缩小，而残差方差保持不变，因此 :math:`R^2`"
+" 下降，尽管内在关系、斜率和 :math:`S_E` 都没有改变。所以，来自不同数据集的两个 :math:`R^2` 值不可比较，而两个以 |y| 的单位表示的 :math:`S_E` "
+"值则可以比较。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"Both effects can be shown together by simulating from a single model, :math:`y = 5 + 1.0 x + e`, "
+"and changing only two things: the size of the error, and how widely |x| was sampled. In the "
+":ref:`four panels below <LS_R2_versus_SE_figure>`, :math:`R^2` runs from 0.60 to 0.97 while the "
+"relationship being estimated never changes."
+msgstr ""
+"用同一个模型 :math:`y = 5 + 1.0 x + e` 进行模拟，并且只改变两件事，即误差的大小和 |x| 的取样范围，就可以同时说明这两种影响。在\\ :ref:`下面的四幅图 "
+"<LS_R2_versus_SE_figure>`\\ 中，\\ :math:`R^2` 从 0.60 到 0.97 不等，而所估计的关系始终没有改变。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"Four panels from the same model, showing R-squared and the standard error moving independently"
+msgstr "来自同一模型的四幅图，显示 R² 和标准误各自独立地变化"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"Four data sets simulated from :math:`y = 5 + 1.0 x + e`. The errors are scaled so that the "
+"realised standard error is exactly 1.0 kg in the top row and exactly 2.0 kg in the bottom row, and"
+" the two shaded panels, top right and bottom left, report the same :math:`R^2` of 0.90."
+msgstr ""
+"由 :math:`y = 5 + 1.0 x + e` 模拟的四个数据集。对误差进行了缩放，使实际得到的标准误在上排恰好为 1.0 kg，在下排恰好为 2.0 "
+"kg；右上和左下两幅带阴影的图报告相同的 :math:`R^2`\\ ，即 0.90。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "There are three comparisons to make in the figure:"
+msgstr "在这幅图中可以作三种比较："
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"**Along a row**, the prediction error is identical in the two panels while :math:`R^2` changes: "
+"0.97 and 0.90 in the top row, 0.90 and 0.60 in the bottom row. The panels differ only in the range"
+" of |x| that was sampled, so :math:`R^2` has moved with no change in how accurately either model "
+"predicts."
+msgstr ""
+"**沿同一排比较**\\ ，两幅图的预测误差相同，而 :math:`R^2` 改变：上排为 0.97 和 0.90，下排为 0.90 和 0.60。两幅图的区别仅在于 |x| 的取样范围，因此 "
+":math:`R^2` 发生了变化，而两个模型的预测准确度并没有改变。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"**Down a column**, the range of |x| is held the same and the size of the error is what differs: "
+"doubling the error takes :math:`R^2` from 0.97 to 0.90 on the left, and from 0.90 to 0.60 on the "
+"right. This is the comparison in which :math:`R^2` moves for the reason usually attached to it."
+msgstr ""
+"**沿同一列比较**\\ ，\\ |x| 的范围相同，不同的是误差的大小：误差加倍，使左列的 :math:`R^2` 从 0.97 降到 0.90，右列从 0.90 降到 "
+"0.60。在这种比较中，\\ :math:`R^2` 变化的原因正是人们通常所认为的原因。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"**Across the two shaded panels**, top right and bottom left, :math:`R^2` is 0.90 in both, and the "
+"prediction error in one is twice that in the other: :math:`S_E` = 1.0 kg against 2.0 kg."
+msgstr ""
+"**比较两幅带阴影的图**\\ ，即右上和左下，两者的 :math:`R^2` 都是 0.90，但其中一幅的预测误差是另一幅的两倍：\\ :math:`S_E` = 1.0 kg 与 2.0 "
+"kg。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"The slope is recovered in all four panels, between 0.96 and 1.00 kg per unit of |x|. The quantity "
+"to report when the purpose is to learn about the system is unaffected by either change."
+msgstr "四幅图都还原出了斜率，其值在每单位 |x| 0.96 至 1.00 kg 之间。当目的是了解系统时，应当报告的量不受这两种改变的影响。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"Both of the first two comparisons follow from what the ratio contains. :math:`R^2` is the share of"
+" the variation in |y| that the model accounts for, and the variation in |y| grows as the "
+"|x|-values are spread further apart. There are then two ways to raise it: reduce the error, or "
+"sample |x| over a wider range. Only the first changes what the model can predict. Read this way, "
+":math:`R^2` reports whether the range of |x| was wide enough for the trend to stand out against "
+"the error, which is a question about how the data were collected, rather than reporting how large "
+"the prediction error is."
+msgstr ""
+"前两种比较的结果，都可以由这个比值的构成得出。\\ :math:`R^2` 是模型所解释的变异在 |y| 的变异中所占的比例，而 |x| 值分布得越开，\\ |y| "
+"的变异就越大。因此有两种方法可以提高它：减小误差，或者在更宽的范围内对 |x| 取样。只有第一种方法会改变模型的预测能力。这样来看，\\ :math:`R^2` 说明的是 |x| "
+"的范围是否足够宽，使趋势能够从误差中显现出来，这是一个关于数据如何收集的问题，而不是说明预测误差有多大。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"The standard error is not open to that second reading. It is in kilograms here, and it stays at "
+"1.0 kg or 2.0 kg whether |x| was sampled over the full range or over the middle half of it, which "
+"is what makes it comparable between two data sets."
+msgstr ""
+"标准误则不会有这第二种解读。在这里它的单位是千克，无论 |x| 是在整个范围内取样，还是只在中间一半的范围内取样，它都保持为 1.0 kg 或 2.0 kg，因此可以在两个数据集之间进行比较。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"Two consequences follow for practical work. A model built on data from a narrow operating window "
+"will report a low :math:`R^2` even when the measurements are precise, which is a common situation "
+"with routine process data. Widening the range covered by an experiment raises :math:`R^2` on its "
+"own, with no change in the prediction error."
+msgstr ""
+"这对实际工作有两个影响。用来自狭窄操作窗口的数据建立的模型，即使测量很精确，也会报告较低的 :math:`R^2`\\ ，这在常规过程数据中很常见。扩大实验所覆盖的范围，本身就会提高 "
+":math:`R^2`\\ ，而预测误差并没有改变。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"This leaves :math:`R^2` with a clear and narrower reading: it reports how strongly |x| and |y| are"
+" linearly associated, on the data in hand. That is a useful thing to know, and it is a different "
+"question from either of the two purposes listed at the start of this subsection. The suitability "
+"of a model for a particular purpose is better assessed by:"
+msgstr ""
+"这样，\\ :math:`R^2` 就有了一个清楚但较窄的解读：它说明在现有数据上，\\ |x| 与 |y| "
+"的线性关联有多强。知道这一点是有用的，但它与本小节开头列出的两个目的中的任何一个都是不同的问题。要评估模型是否适合某一特定用途，更好的方法是依据："
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "your engineering judgment: does the *interpretation* of model parameters make sense?"
+msgstr "您的工程判断：对模型参数的\\ **解释**\\ 是否合理？"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"the :ref:`confidence intervals for the coefficients <LS-CI-for-model-parameters>`, the "
+":ref:`standard error <standard-error-section>` and the :ref:`prediction interval <LS-prediction-"
+"interval>`,"
+msgstr ""
+":ref:`系数的置信区间 <LS-CI-for-model-parameters>`\\ 、\\ :ref:`标准误 <standard-error-section>`\\ 和\\ "
+":ref:`预测区间 <LS-prediction-interval>`\\ ；"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"testing data, or cross-validation tools (we will see this topic later on), to see how well the "
+"model performs on new, unseen and unused observations."
+msgstr "测试数据或交叉验证工具（后面会讨论这一主题），以了解模型在新的、没有见过也没有使用过的观测上表现如何。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "Confidence intervals for the model parameters"
+msgstr "模型参数的置信区间"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"A good reference for this section is the book by Fox (Chapter 6), and the book by Draper and "
+"Smith."
+msgstr "本节的优秀参考文献是 Fox 的书（第 6 章），以及 Draper 和 Smith 的书。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"Up to this point we have made no assumptions about the data. In fact we can calculate the model "
+"estimates, |b0| and |b1| as well as predictions from the model without any assumptions on the "
+"data. It is only when we need additional information such as :index:`confidence intervals <pair: "
+"confidence interval; least squares>` for the coefficients and prediction error estimates that we "
+"must make assumptions."
+msgstr ""
+"到目前为止，我们没有对数据作任何假设。事实上，不对数据作任何假设，也可以计算模型的估计值 |b0| 和 |b1|\\ ，以及模型的预测值。只有当需要额外的信息时，例如系数的\\ "
+":index:`置信区间 <pair: confidence interval; least squares>`\\ 和预测误差的估计值，才必须作出假设。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"Recall the |b1| coefficient represents the average change in |y| associated with a 1-unit change "
+"in the |x|-variable. Let's say you are estimating a rate constant (kinetics) from a linear least "
+"squares model, a standard step in reactor design, you would want a measure of confidence of your "
+"coefficient. For example, if you calculate the rate constant as :math:`k = b_1 = 0.81 "
+"\\,\\text{s}^{-1}` you would benefit from knowing whether the 95% confidence interval was :math:`k"
+" = 0.81 \\pm 0.26 \\,\\text{s}^{-1}` or :math:`k = 0.81 \\pm 0.68 \\,\\text{s}^{-1}`. In the "
+"latter case the rate constant is known so imprecisely, anywhere from 0.13 to 1.49 "
+":math:`\\text{s}^{-1}`, that a reactor sized from the point estimate could be far from what is "
+"required. Point estimates of the least squares model parameters are satisfactory, but the "
+"confidence interval information is richer to interpret."
+msgstr ""
+"请回想一下，系数 |b1| 表示 |x| 变量每改变 1 个单位时 |y| "
+"的平均变化。假设您正在用线性最小二乘模型估计一个速率常数（动力学），这是反应器设计中的一个标准步骤，您会希望对该系数的可信程度有一个度量。例如，如果计算出速率常数为 :math:`k = b_1 "
+"= 0.81 \\,\\text{s}^{-1}`\\ ，那么知道 95% 置信区间是 :math:`k = 0.81 \\pm 0.26 \\,\\text{s}^{-1}` 还是 "
+":math:`k = 0.81 \\pm 0.68 \\,\\text{s}^{-1}`\\ ，会很有帮助。在后一种情况下，对速率常数的了解非常不精确，它可能是 0.13 到 1.49 "
+":math:`\\text{s}^{-1}` 之间的任何值，因此，根据点估计值确定尺寸的反应器可能与实际需要相差很远。最小二乘模型参数的点估计值是可以使用的，但置信区间提供的信息更丰富。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"We first take a look at some assumptions in least squares modelling, then return to deriving the "
+"confidence interval."
+msgstr "我们首先考察最小二乘建模中的一些假设，然后再回来推导置信区间。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "Assumptions required for analysis of the least squares model"
+msgstr "分析最小二乘模型所需的假设"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"Recall that the population (true) model is :math:`y_i = \\beta_0 + \\beta_1 x_i + \\epsilon_i` and"
+" :math:`b_0` and :math:`b_1` are our estimates of the model's coefficients, and "
+":math:`\\mathrm{e}` is the estimate of the true error :math:`\\epsilon`. Note we are assuming "
+"imperfect knowledge of the :math:`y_i` by lumping all errors into :math:`\\epsilon_i`. For "
+"example, measurement error, structural error (we are not sure the process follows a linear "
+"structure), inherent randomness, and so on."
+msgstr ""
+"请回想一下，总体（真实）模型为 :math:`y_i = \\beta_0 + \\beta_1 x_i + \\epsilon_i`\\ ，\\ :math:`b_0` 和 "
+":math:`b_1` 是模型系数的估计值，而 :math:`\\mathrm{e}` 是真实误差 :math:`\\epsilon` 的估计值。请注意，我们把所有误差都归入 "
+":math:`\\epsilon_i`\\ ，即假设对 :math:`y_i` 的了解是不完全的。这些误差包括测量误差、结构误差（我们不能确定过程服从线性结构）、固有的随机性等等。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"Furthermore, our derivation for the confidence intervals of |b0| and |b1| requires that we assume:"
+msgstr "此外，推导 |b0| 和 |b1| 的置信区间时，需要假设："
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"Linearity of the model, and that the values of |x| are fixed (have no error). This implies that "
+"the error captured by :math:`\\epsilon` is the error of |y|, since the :math:`\\beta_0 + \\beta_1 "
+"\\mathrm{x}` terms are fixed."
+msgstr ""
+"模型是线性的，并且 |x| 的值是固定的（没有误差）。这意味着 :math:`\\epsilon` 所包含的误差是 |y| 的误差，因为 :math:`\\beta_0 + \\beta_1 "
+"\\mathrm{x}` 这些项是固定的。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"In an engineering situation this would mean that your |x| variable has much less uncertainty than "
+"the |y| variable; and is often true in many situations."
+msgstr "在工程场合，这意味着 |x| 变量的不确定度远小于 |y| 变量；在许多情况下，这一点往往成立。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"The variance of |y| is the same (constant) at all values of |x|, known as the constant error "
+"variance assumption."
+msgstr "在 |x| 的所有取值处，\\ |y| 的方差都相同（恒定），这称为误差方差恒定假设。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"The variability of |y| can be non-constant in several practical cases (e.g. our measurement "
+"accuracy deteriorates at extreme high and low levels of |x|)."
+msgstr "在若干实际情况中，\\ |y| 的变异可能不恒定（例如，在 |x| 极高和极低的水平上，测量准确度会变差）。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"Illustration of constant error variance and normally distributed errors around the regression line"
+msgstr "示意图：回归直线周围误差方差恒定，且误差服从正态分布"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"Illustration of the constant error variance assumption and the normally distributed error "
+"assumption."
+msgstr "误差方差恒定假设和误差服从正态分布假设的示意图。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"The errors are normally distributed: :math:`\\epsilon_i \\sim \\mathcal{N}(0, "
+"\\sigma_\\epsilon^2)`. This also implies that :math:`y_i \\sim \\mathcal{N}(\\beta_0 + "
+"\\beta_1x_i, \\sigma_\\epsilon^2)` from the first linearity assumption. (The residuals :math:`e_i`"
+" are our estimates of the unobservable :math:`\\epsilon_i`, so this assumption is checked by "
+"examining the residuals.)"
+msgstr ""
+"误差服从正态分布：\\ :math:`\\epsilon_i \\sim \\mathcal{N}(0, \\sigma_\\epsilon^2)`\\ 。结合第一个假设，即线性假设，这也意味着 "
+":math:`y_i \\sim \\mathcal{N}(\\beta_0 + \\beta_1x_i, \\sigma_\\epsilon^2)`\\ 。（残差 :math:`e_i` "
+"是无法观测的 :math:`\\epsilon_i` 的估计值，因此通过检查残差来检验这一假设。）"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"Each error is independent of the other. This assumption is often violated in cases where the "
+"observations are taken in time order on slow moving processes (e.g. if you have a positive error "
+"now, your next sample is also likely to have a positive error). We will have more to say about "
+"this later when we check for independence with an :ref:`autocorrelation test <LS-autocorrelation-"
+"test>`."
+msgstr ""
+"各个误差相互独立。如果观测是按时间顺序取自变化缓慢的过程，这一假设往往不成立（例如，如果现在的误差为正，那么下一个样本的误差很可能也为正）。后面用\\ :ref:`自相关检验 <LS-"
+"autocorrelation-test>`\\ 检查独立性时，还会进一步讨论这一点。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"In addition to the fact that the |x| values are fixed, we also assume they are independent of the "
+"error. If the |x| value is fixed (i.e. measured without error), then it is already independent of "
+"the error."
+msgstr "除了 |x| 值是固定的这一点之外，我们还假设它们与误差相互独立。如果 |x| 值是固定的（即测量时没有误差），那么它就已经与误差相互独立。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"When the |x| values are not fixed, there are cases where the error gets larger as |x| gets "
+"smaller/larger."
+msgstr "当 |x| 值不固定时，有时误差会随着 |x| 变小或变大而增大。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"All :math:`y_i` values are independent of each other. This again is violated in cases where the "
+"data are collected in time order and the :math:`y_i` values are autocorrelated."
+msgstr "所有 :math:`y_i` 值相互独立。同样，如果数据是按时间顺序收集的，并且 :math:`y_i` 值存在自相关，这一假设就不成立。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"Derivation of the model's coefficients do not require these assumptions, only the derivation of "
+"the coefficient's confidence intervals require this."
+msgstr "推导模型的系数不需要这些假设，只有推导系数的置信区间才需要。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"Also, to read the model's :math:`S_E` as \"about 95% of the errors lie within :math:`\\pm 2 "
+"S_E`\", the errors must be normally distributed. As the estimated standard deviation of the "
+"errors, :math:`S_E` needs constant error variance, but not normality."
+msgstr ""
+"此外，要把模型的 :math:`S_E` 解读为“约 95% 的误差位于 :math:`\\pm 2 S_E` 之内”，误差必须服从正态分布。作为误差标准差的估计值，\\ :math:`S_E` "
+"需要误差方差恒定，但不需要正态性。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "Confidence intervals for :math:`\\beta_0` and :math:`\\beta_1`"
+msgstr ":math:`\\beta_0` 和 :math:`\\beta_1` 的置信区间"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"Recall from our discussions on :ref:`confidence intervals <univariate_confidence_intervals>` that "
+"we need to know the mean and variance of the population from which |b0| and |b1| come. Note that "
+":math:`\\beta_0` and :math:`\\beta_1` are fixed population values; it is our *estimates* |b0| and "
+"|b1| that vary from one data sample to the next, and so have a distribution. Specifically for the "
+"least squares case:"
+msgstr ""
+"请回想\\ :ref:`置信区间 <univariate_confidence_intervals>`\\ 一节的讨论：我们需要知道 |b0| 和 |b1| 所来自的总体的均值和方差。请注意，\\"
+" :math:`\\beta_0` 和 :math:`\\beta_1` 是固定的总体值；从一个数据样本到下一个数据样本发生变化、因而具有分布的，是我们的\\ **估计值** |b0| 和 "
+"|b1|\\ 。具体到最小二乘的情况："
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"Once we know those parameters, we can create a :math:`z`-value for |b0| and |b1|, and then "
+"calculate the confidence interval for :math:`\\beta_0` and :math:`\\beta_1`. So our quest now is "
+"to calculate :math:`\\mathcal{V}\\{b_0\\}` and :math:`\\mathcal{V}\\{b_1\\}`, and we will use the "
+"6 assumptions we made in the previous part."
+msgstr ""
+"知道这些参数之后，就可以为 |b0| 和 |b1| 构造 :math:`z` 值，然后计算 :math:`\\beta_0` 和 :math:`\\beta_1` "
+"的置信区间。因此，现在的任务是计算 :math:`\\mathcal{V}\\{b_0\\}` 和 :math:`\\mathcal{V}\\{b_1\\}`\\ ，其中将用到上一部分所作的 6 "
+"个假设。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"Start from the equations that define |b0| and |b1| :ref:`in the prior section "
+"<LS_eqn_define-2-LS-b0-b1-result>` where we showed that:"
+msgstr "从\\ :ref:`上一节 <LS_eqn_define-2-LS-b0-b1-result>`\\ 中定义 |b0| 和 |b1| 的公式开始，那里已经说明："
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"In going from the second line to the third, the :math:`\\overline{\\mathrm{y}}` term drops out. "
+"Expand the numerator: :math:`\\sum_i \\left(x_i - \\overline{\\mathrm{x}}\\right)\\left(y_i - "
+"\\overline{\\mathrm{y}}\\right) = \\sum_i \\left(x_i - \\overline{\\mathrm{x}}\\right)y_i - "
+"\\overline{\\mathrm{y}} \\sum_i \\left(x_i - \\overline{\\mathrm{x}}\\right)`, and the last sum is"
+" zero, since :math:`\\sum_i \\left(x_i - \\overline{\\mathrm{x}}\\right) = 0` by the definition of"
+" the mean. So :math:`\\overline{\\mathrm{y}}` is the average of all the :math:`y_i`, but here it "
+"multiplies a quantity that is identically zero, so it has no effect on :math:`b_1`."
+msgstr ""
+"从第二行到第三行时，\\ :math:`\\overline{\\mathrm{y}}` 项消失了。把分子展开：\\ :math:`\\sum_i \\left(x_i - "
+"\\overline{\\mathrm{x}}\\right)\\left(y_i - \\overline{\\mathrm{y}}\\right) = \\sum_i \\left(x_i -"
+" \\overline{\\mathrm{x}}\\right)y_i - \\overline{\\mathrm{y}} \\sum_i \\left(x_i - "
+"\\overline{\\mathrm{x}}\\right)`\\ ，其中最后一个和为零，因为由平均值的定义有 :math:`\\sum_i \\left(x_i - "
+"\\overline{\\mathrm{x}}\\right) = 0`\\ 。所以，\\ :math:`\\overline{\\mathrm{y}}` 虽然是所有 :math:`y_i` "
+"的平均值，但在这里它所乘的量恒等于零，因此对 :math:`b_1` 没有影响。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"That last form of expressing :math:`b_1` shows that every data point contributes a small amount to"
+" the coefficient :math:`b_1`. But notice how it is broken into 2 pieces: each term in the sum has "
+"a component due to :math:`m_i` and one due to :math:`y_i`. The :math:`m_i` term is a function of "
+"the x-data only, and since we assume the x's are measured without error, that term has no error. "
+"The :math:`y_i` component is the only part that has error."
+msgstr ""
+":math:`b_1` 的最后这种表达形式说明，每个数据点都对系数 :math:`b_1` 作出少量贡献。但请注意它如何分成 2 个部分：和式中的每一项都有一部分来自 :math:`m_i`\\ "
+"，一部分来自 :math:`y_i`\\ 。\\ :math:`m_i` 项只是 x 数据的函数；由于我们假设测量各 x 值时没有误差，该项也就没有误差。只有 :math:`y_i` "
+"这一部分有误差。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"Up to this point :math:`b_1` is a single number, computed from the data in hand. To describe how "
+"precise that number is, we change how we read the :math:`y_i`. We now treat each :math:`y_i` as "
+"one realisation of a random variable, drawn from :math:`y_i \\sim \\mathcal{N}(\\beta_0 + \\beta_1"
+" x_i, \\sigma_\\epsilon^2)` (assumptions 1 to 3). Imagine repeating the experiment: hold every "
+":math:`x_i` at exactly the same setting, take a fresh measurement of each :math:`y_i`, and "
+"recompute :math:`b_1`. Each repeat gives a slightly different :math:`b_1`. The expectation "
+":math:`\\mathcal{E}\\{b_1\\}` and variance :math:`\\mathcal{V}\\{b_1\\}` below describe the "
+"distribution of :math:`b_1` over those hypothetical repeats. Because the :math:`x_i` are held "
+"fixed, the weights :math:`m_i` are constants that carry no error, and the only randomness enters "
+"through the :math:`y_i`."
+msgstr ""
+"到目前为止，\\ :math:`b_1` 是根据现有数据计算出的单个数值。为了描述这个数值有多精确，我们改变对 :math:`y_i` 的看法。现在把每个 :math:`y_i` "
+"看作一个随机变量的一次实现，它抽取自 :math:`y_i \\sim \\mathcal{N}(\\beta_0 + \\beta_1 x_i, \\sigma_\\epsilon^2)`\\ "
+"（假设 1 至 3）。设想重复进行这个实验：使每个 :math:`x_i` 保持在完全相同的设置，对每个 :math:`y_i` 重新测量，并重新计算 :math:`b_1`\\ "
+"。每次重复都会得到略有不同的 :math:`b_1`\\ 。下面的期望 :math:`\\mathcal{E}\\{b_1\\}` 和方差 "
+":math:`\\mathcal{V}\\{b_1\\}`\\ ，描述的是 :math:`b_1` 在这些假想的重复中的分布。由于 :math:`x_i` 保持固定，权重 :math:`m_i` "
+"是没有误差的常数，唯一的随机性来自 :math:`y_i`\\ 。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"Left: 50 fitted lines around the dashed true line, close together at the mean of x and further "
+"apart at both ends. Right: the 50 confidence intervals for the slope, one above the other, with "
+"the true slope of 0.5 as a dashed vertical line. Three of the intervals, in orange, do not reach "
+"it."
+msgstr ""
+"左图：50 条拟合直线分布在虚线表示的真实直线周围，在 x 的平均值处靠得很近，在两端则分得较开。右图：斜率的 50 个置信区间，上下依次排列，竖直虚线表示真实斜率 "
+"0.5。其中三个区间（橙色）没有达到这条线。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"The same experiment, repeated. Each set of new :math:`y` values gives another line (left) and "
+"another 95% confidence interval for the slope (right). An interval that misses the true slope is "
+"orange."
+msgstr "同一个实验，重复多次。每组新的 :math:`y` 值都给出另一条直线（左图）和另一个斜率的 95% 置信区间（右图）。没有包含真实斜率的区间用橙色表示。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "So we can write:"
+msgstr "因此可以写出："
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "where :math:`j` is an index for all data points used to build the least squares model."
+msgstr "其中 :math:`j` 是建立最小二乘模型所用的全部数据点的索引。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"The expectation line evaluates to :math:`\\mathcal{E}\\{b_1\\} = \\sum_i m_i\\left(\\beta_0 + "
+"\\beta_1 x_i\\right) = \\beta_1`, because :math:`\\sum_i m_i = 0` and :math:`\\sum_i m_i x_i = 1`."
+" So :math:`b_1` is an unbiased estimate of :math:`\\beta_1` when the linear model is correct and "
+"the errors have zero mean (assumptions 1 and 3)."
+msgstr ""
+"期望一行的计算结果为 :math:`\\mathcal{E}\\{b_1\\} = \\sum_i m_i\\left(\\beta_0 + \\beta_1 x_i\\right) = "
+"\\beta_1`\\ ，因为 :math:`\\sum_i m_i = 0`\\ ，并且 :math:`\\sum_i m_i x_i = 1`\\ "
+"。因此，当线性模型正确且误差的均值为零时（假设 1 和 3），\\ :math:`b_1` 是 :math:`\\beta_1` 的无偏估计值。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"Two rules take us from the first line to the variance line. First, a constant multiplying a random"
+" variable comes out of the variance as its square, :math:`\\mathcal{V}\\{m_i y_i\\} = m_i^2 "
+"\\mathcal{V}\\{y_i\\}`, in the same way that :math:`\\mathcal{E}\\{m_i y_i\\} = m_i "
+"\\mathcal{E}\\{y_i\\}` for the expectation. Second, the variance of a sum equals the sum of the "
+"individual variances when every pair of terms has zero :ref:`covariance <LS_covariance>`, that is,"
+" when the terms are uncorrelated. Assumption 6, that the :math:`y_i` are independent of one "
+"another, ensures this. The cross-covariance terms are then zero, so no products between different "
+":math:`y_i` appear. If the :math:`y_i` were correlated, for example data collected in time order, "
+"those cross terms would not vanish and this step would not hold."
+msgstr ""
+"从第一行到方差一行，用到了两条规则。第一，随机变量所乘的常数，从方差中提出来时要取平方，即 :math:`\\mathcal{V}\\{m_i y_i\\} = m_i^2 "
+"\\mathcal{V}\\{y_i\\}`\\ ；这与期望的情况 :math:`\\mathcal{E}\\{m_i y_i\\} = m_i \\mathcal{E}\\{y_i\\}` "
+"类似。第二，当每一对项的\\ :ref:`协方差 <LS_covariance>`\\ 都为零，即各项互不相关时，和的方差等于各个方差之和。假设 6，即各 :math:`y_i` "
+"相互独立，保证了这一点。这样，交叉协方差项为零，因此不出现不同 :math:`y_i` 之间的乘积。如果 :math:`y_i` "
+"是相关的，例如按时间顺序收集的数据，这些交叉项就不会消失，这一步也就不成立。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"The last two lines use assumption 2, the constant error variance: every "
+":math:`\\mathcal{V}\\{y_i\\}` has the same value, so it factors out of the sum to leave "
+":math:`\\mathcal{V}\\{b_1\\} = \\mathcal{V}\\{y_i\\} \\sum_i m_i^2`. The remaining sum collapses "
+"because :math:`\\sum_i m_i^2 = \\dfrac{\\sum_i (x_i - \\overline{\\mathrm{x}})^2}{\\left(\\sum_j "
+"(x_j - \\overline{\\mathrm{x}})^2\\right)^2} = \\dfrac{1}{\\sum_j (x_j - "
+"\\overline{\\mathrm{x}})^2}`."
+msgstr ""
+"最后两行使用假设 2，即误差方差恒定：每个 :math:`\\mathcal{V}\\{y_i\\}` 的值都相同，因此可以从和式中提出来，得到 "
+":math:`\\mathcal{V}\\{b_1\\} = \\mathcal{V}\\{y_i\\} \\sum_i m_i^2`\\ 。剩下的和式可以化简，因为 :math:`\\sum_i"
+" m_i^2 = \\dfrac{\\sum_i (x_i - \\overline{\\mathrm{x}})^2}{\\left(\\sum_j (x_j - "
+"\\overline{\\mathrm{x}})^2\\right)^2} = \\dfrac{1}{\\sum_j (x_j - \\overline{\\mathrm{x}})^2}`\\ 。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "**Questions**:"
+msgstr "**问题**\\ ："
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"So now apart from the numerator term, how could you decrease the error in your model's |b1| "
+"coefficient?"
+msgstr "那么，除了分子项之外，怎样才能减小模型系数 |b1| 的误差？"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "Use samples that are far from the mean of the |x|-data."
+msgstr "使用离 |x| 数据的平均值较远的样本。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "Use more samples."
+msgstr "使用更多的样本。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "What do we use for the numerator term :math:`\\mathcal{V}\\{y_i\\}`?"
+msgstr "分子项 :math:`\\mathcal{V}\\{y_i\\}` 应当用什么？"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"This term represents the variance of the :math:`y_i` values at a given point :math:`x_i`. It is "
+"the variance of :math:`y_i` about its true value on the line (the error variance), not the spread "
+"of the :math:`y_i` about their overall average :math:`\\overline{\\mathrm{y}}`. If you took "
+"repeated measurements at a fixed :math:`x_i`, it is the variance you would see around the average "
+"of those repeats; with no replicates we estimate it by pooling the residuals about the fitted "
+"line. If (a) there is no evidence of :index:`lack-of-fit` (which can be :ref:`tested formally "
+"<DOE-lack-of-fit>` when the design has replicated points), and (b) if |y| has the same error at "
+"all levels of |x|, then we can write that :math:`\\mathcal{V}\\{y_i\\}` = "
+":math:`\\mathcal{V}\\{e_i\\}  = \\dfrac{\\sum{e_i^2}}{n-k}`, where :math:`n` is the number of data"
+" points used, and :math:`k` is the number of coefficients estimated (2 in this case). The "
+":math:`n-k` quantity is the degrees of freedom."
+msgstr ""
+"该项表示在给定的点 :math:`x_i` 处 :math:`y_i` 值的方差。它是 :math:`y_i` 围绕直线上真实值的方差（误差方差），而不是 :math:`y_i` 围绕其总平均值 "
+":math:`\\overline{\\mathrm{y}}` 的离散程度。如果在固定的 :math:`x_i` "
+"处进行重复测量，它就是在这些重复测量的平均值周围所看到的方差；在没有重复的情况下，我们通过合并拟合直线周围的残差来估计它。如果 (a) 没有\\ :index:`失拟 <lack-of-"
+"fit>`\\ 的证据（当设计中有重复点时，可以进行\\ :ref:`正式检验 <DOE-lack-of-fit>`\\ ），并且 (b) 在 |x| 的所有水平上 |y| "
+"的误差都相同，那么可以写成 :math:`\\mathcal{V}\\{y_i\\}` = :math:`\\mathcal{V}\\{e_i\\}  = "
+"\\dfrac{\\sum{e_i^2}}{n-k}`\\ ，其中 :math:`n` 是所用数据点的个数，\\ :math:`k` 是所估计系数的个数（在这里为 2）。\\ "
+":math:`n-k` 这个量就是自由度。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"Now for the variance of :math:`b_0 = \\overline{\\mathrm{y}} - b_1 \\overline{\\mathrm{x}}`. The "
+"only terms with error are :math:`b_1`, and :math:`\\overline{\\mathrm{y}}`. So we can derive that:"
+msgstr ""
+"现在来看 :math:`b_0 = \\overline{\\mathrm{y}} - b_1 \\overline{\\mathrm{x}}` 的方差。有误差的项只有 :math:`b_1` 和"
+" :math:`\\overline{\\mathrm{y}}`\\ 。因此可以推导出："
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "**Summary of important equations**"
+msgstr "**重要公式小结**"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "For convenience we will define some short-hand notation, which is common in least squares:"
+msgstr "为方便起见，我们定义一些在最小二乘法中常用的简写记号："
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"You will see that :math:`S_E` is an estimate of the standard deviation of the error (residuals), "
+"while :math:`S_E(b_0)` and :math:`S_E(b_1)` are the standard deviations of estimates for |b0| and "
+"|b1| respectively."
+msgstr ""
+"可以看到，\\ :math:`S_E` 是误差（残差）标准差的估计值，而 :math:`S_E(b_0)` 和 :math:`S_E(b_1)` 分别是估计值 |b0| 和 |b1| 的标准差。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"Now it is straight forward to construct **confidence intervals for the least squares model "
+"parameters**. You will also realize that we have to use the :math:`t`-distribution, because we are"
+" using an estimate of the variance."
+msgstr "现在就可以直接构造\\ **最小二乘模型参数的置信区间**\\ 。您还会意识到，必须使用 :math:`t` 分布，因为我们使用的是方差的估计值。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "**Example**"
+msgstr "**示例**"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"Returning :ref:`back to our ongoing example <LS-class-example>`, we can calculate the confidence "
+"interval for :math:`\\beta_0` and :math:`\\beta_1`. We calculated earlier already that |b0| = 3.0 "
+"and |b1| = 0.5. Using these values we can calculate the standard error:"
+msgstr ""
+"回到\\ :ref:`一直使用的例子 <LS-class-example>`\\ ，我们可以计算 :math:`\\beta_0` 和 :math:`\\beta_1` 的置信区间。前面已经计算出"
+" |b0| = 3.0，\\ |b1| = 0.5。利用这些值，可以计算标准误："
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"Use that :math:`S_E` value to calculate the confidence intervals for :math:`\\beta_0` and "
+":math:`\\beta_1`, and use that :math:`c_t = 2.26` at the 95% confidence level. You can calculate "
+"this value with ``scipy.stats.t.ppf(0.975, df=n-2)``. There are :math:`n-2` degrees of freedom, "
+"the number of degrees of freedom used to calculate :math:`S_E`."
+msgstr ""
+"用这个 :math:`S_E` 值计算 :math:`\\beta_0` 和 :math:`\\beta_1` 的置信区间，并使用 95% 置信水平下的 :math:`c_t = 2.26`\\ "
+"。这个值可以用 ``scipy.stats.t.ppf(0.975, df=n-2)`` 计算。自由度为 :math:`n-2`\\ ，即计算 :math:`S_E` 时所用的自由度。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"First calculate the :math:`S_E` value and the standard errors for the |b0| and |b1|. Substitute "
+"these into the equation for the confidence interval and calculate:"
+msgstr "首先计算 :math:`S_E` 值，以及 |b0| 和 |b1| 的标准误。把它们代入置信区间的公式并计算："
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "The 95% confidence interval for :math:`\\beta_0`:"
+msgstr ":math:`\\beta_0` 的 95% 置信区间："
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "The confidence interval for :math:`\\beta_1`:"
+msgstr ":math:`\\beta_1` 的置信区间："
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"The plot shows the effect of varying the slope parameter, :math:`b_1`, from its lower bound to its"
+" upper bound. Notice that the line always passes through the mean of the data "
+":math:`(\\overline{x}, \\overline{y})`."
+msgstr "该图显示了斜率参数 :math:`b_1` 从其下界变化到上界时的影响。请注意，直线始终通过数据的平均值 :math:`(\\overline{x}, \\overline{y})`\\ 。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"A scatter plot of 11 points, y against x, with three straight lines that cross at a star at the "
+"mean of the data, x = 9 and y = 7.5. The solid line is the least squares fit, from y = 3 at x = 0 "
+"to y = 10 at x = 14. The dotted line, with the slope at its lower bound, is flatter. The dashed "
+"line, with the slope at its upper bound, is steeper."
+msgstr ""
+"11 个点的散点图，y 对 x，图中有三条直线，在数据的平均值（x = 9，y = 7.5）处的星号上相交。实线是最小二乘拟合，从 x = 0 处的 y = 3 到 x = 14 处的 y = "
+"10。点线的斜率取下界，较平缓。虚线的斜率取上界，较陡。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"In many cases the confidence interval for the intercept is not of any value because the data for "
+"|x| is so far away from zero, or the true value of the intercept is not of concern for us."
+msgstr "在许多情况下，截距的置信区间没有什么用处，因为 |x| 的数据离零很远，或者我们并不关心截距的真实值。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "Prediction error estimates for the y-variable"
+msgstr "y 变量的预测误差估计值"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"Apart from understanding the error in the model's coefficient, we also would like an estimate of "
+"the error when predicting :math:`\\hat{y}_i` from the model, :math:`y_i = b_0 + b_1 x_i + e_i` for"
+" a new value of :math:`x_i`. This is known as the :index:`prediction interval`, or "
+":index:`prediction error interval`."
+msgstr ""
+"除了了解模型系数的误差之外，当用模型 :math:`y_i = b_0 + b_1 x_i + e_i` 对新的 :math:`x_i` 值预测 :math:`\\hat{y}_i` "
+"时，我们还希望得到误差的估计值。这称为\\ :index:`预测区间 <prediction interval>`\\ ，或\\ :index:`预测误差区间 <prediction error "
+"interval>`\\ 。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "A naive first attempt"
+msgstr "初步的简单尝试"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"We might expect the error is related to the average size of the residuals. After all, :ref:`our "
+"assumptions we made earlier <LS-assumptions>` showed the standard error of the residuals was the "
+"standard error of the |y|: :math:`S_E^2 = \\mathcal{V}\\left\\{e_i\\right\\} = "
+"\\mathcal{V}\\left\\{y_i\\right\\} = \\dfrac{\\sum{e_i^2}}{n-k}`."
+msgstr ""
+"我们可能会预期，该误差与残差的平均大小有关。毕竟，\\ :ref:`前面所作的假设 <LS-assumptions>`\\ 表明，残差的标准误就是 |y| 的标准误：\\ :math:`S_E^2"
+" = \\mathcal{V}\\left\\{e_i\\right\\} = \\mathcal{V}\\left\\{y_i\\right\\} = "
+"\\dfrac{\\sum{e_i^2}}{n-k}`\\ 。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "Histogram of residuals centered at zero, beside a normal q-q plot of the same residuals"
+msgstr "以零为中心的残差直方图，旁边是同一组残差的正态 q-q 图"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"A typical histogram of the residuals is shown here. The residuals of a model with an intercept "
+"always average zero; whether they are normally distributed has to be checked, for example with the"
+" q-q plot in the right panel. So we could expect to write our prediction error as "
+":math:`\\hat{y}_\\text{new} = \\left(b_0 + b_1 x_\\text{new}\\right) \\pm c \\cdot S_E`, where "
+":math:`c` is the number of standard deviations around the average residual, for example we could "
+"have set :math:`c=2`, approximating the 95% confidence limit."
+msgstr ""
+"这里显示的是一个典型的残差直方图。带截距的模型，其残差的平均值总是为零；而残差是否服从正态分布则必须检查，例如使用右图中的 q-q 图。因此，我们可能会预期把预测误差写成 "
+":math:`\\hat{y}_\\text{new} = \\left(b_0 + b_1 x_\\text{new}\\right) \\pm c \\cdot S_E`\\ ，其中 "
+":math:`c` 是在残差平均值两侧所取的标准差的倍数，例如可以取 :math:`c=2`\\ ，来近似 95% 置信限。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"But there is something wrong with that error estimate. It says that our prediction error is "
+"constant at any value of :math:`x_i`, even at values far outside the range where we built the "
+"model. This is a naive estimate of the prediction error. We have forgotten that coefficients "
+":math:`b_0` and :math:`b_1` have error, and that error must be propagated into "
+":math:`\\hat{y}_\\text{new}`."
+msgstr ""
+"但是，这个误差估计值有问题。它表示预测误差在任意 :math:`x_i` 值处都是恒定的，即使该值远在建立模型所用的范围之外。这是对预测误差的一个过于简单的估计。我们忘记了系数 "
+":math:`b_0` 和 :math:`b_1` 有误差，而这一误差必须传播到 :math:`\\hat{y}_\\text{new}` 中。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"This estimate is however a reasonable guess for the prediction interval when you only know the "
+"model's :math:`S_E` and don't have access to a calculator or computer to calculate the proper "
+"prediction interval, shown next. The proper interval adds two terms to :math:`S_E^2`: one that "
+"shrinks as the number of observations grows, and one that grows with the distance of "
+":math:`x_\\text{new}` from the average |x|. It also replaces :math:`c` with a critical value from "
+"the :math:`t`-distribution with :math:`n-k` degrees of freedom, which is larger than the normal "
+"value, by more when :math:`n` is small. Near the center of the data, with many observations, both "
+"terms are small, the two critical values are close, and the naive interval is close to the proper "
+"one. Away from the center it is too narrow, and increasingly so the further out you predict."
+msgstr ""
+"不过，如果您只知道模型的 :math:`S_E`\\ ，又没有计算器或计算机可用来计算下面介绍的正确预测区间，那么这个估计值是对预测区间的一个合理猜测。正确的区间在 :math:`S_E^2` "
+"的基础上增加两项：一项随着观测数的增加而缩小，另一项随着 :math:`x_\\text{new}` 与 |x| 平均值的距离增大而增大。它还用自由度为 :math:`n-k` 的 "
+":math:`t` 分布的临界值代替 :math:`c`\\ ，该临界值大于正态分布的值，并且 :math:`n` "
+"越小，两者相差越多。在靠近数据中心且观测很多时，这两项都很小，两个临界值也很接近，因此简单区间接近正确的区间。离开中心时，简单区间过窄，并且预测点离得越远，过窄的程度越大。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "A better attempt to construct prediction intervals for the least squares model"
+msgstr "构造最小二乘模型预测区间的更好方法"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"A good reference for this section is Draper and Smith, *Applied Regression Analysis*, page 79."
+msgstr "本节的优秀参考文献是 Draper 和 Smith 的 *Applied Regression Analysis*\\ ，第 79 页。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"The derivation for the :index:`prediction interval` is similar to that for |b1|. We require an "
+"estimate for the variance of the predicted |y| at a given value of |x|. Let's fix our |x| value at"
+" :math:`x_*` and since :math:`b_0 = \\overline{\\mathrm{y}} - b_1 \\overline{\\mathrm{x}}`, we can"
+" write the prediction at this fixed |x| value as :math:`\\hat{y}_* = b_0 + b_1 x_* = "
+"\\overline{\\mathrm{y}} + b_1(x_* - \\overline{\\mathrm{x}})`."
+msgstr ""
+":index:`预测区间 <prediction interval>`\\ 的推导与 |b1| 的推导类似。我们需要在给定的 |x| 值处，估计 |y| 预测值的方差。把 |x| 值固定在 "
+":math:`x_*`\\ ；由于 :math:`b_0 = \\overline{\\mathrm{y}} - b_1 \\overline{\\mathrm{x}}`\\ ，可以把这个固定 "
+"|x| 值处的预测写成 :math:`\\hat{y}_* = b_0 + b_1 x_* = \\overline{\\mathrm{y}} + b_1(x_* - "
+"\\overline{\\mathrm{x}})`\\ 。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"You may read the reference texts for the interesting derivation of this variance. However, this is"
+" only the variance of the fitted line at :math:`x_*`: how far the estimated average |y| at "
+":math:`x_*` would move if the model were rebuilt on a fresh set of data. A single new observation "
+"at :math:`x_*`, written :math:`y_\\text{new}`, also carries its own error, of variance "
+":math:`S_E^2`, and that is usually the larger part of the variance of its prediction error:"
+msgstr ""
+"这一方差的推导很有意思，您可以阅读参考书。不过，它只是拟合直线在 :math:`x_*` 处的方差：即如果用一组新的数据重新建立模型，\\ :math:`x_*` 处 |y| "
+"平均值的估计会移动多少。在 :math:`x_*` 处的单个新观测，记为 :math:`y_\\text{new}`\\ ，还带有它自身的误差，其方差为 :math:`S_E^2`\\ "
+"，这通常是其预测误差的方差中较大的一部分："
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+":math:`\\mathcal{V}\\{y_\\text{new} - \\hat{y}_*\\} = S_E^2\\left(1 + \\dfrac{1}{n} + \\dfrac{(x_*"
+" - \\overline{\\mathrm{x}})^2}{\\sum_j{\\left( x_j - \\overline{\\mathrm{x}} "
+"\\right)^2}}\\right)`, where :math:`j` is the index for all points used to build the least squares"
+" model."
+msgstr ""
+":math:`\\mathcal{V}\\{y_\\text{new} - \\hat{y}_*\\} = S_E^2\\left(1 + \\dfrac{1}{n} + \\dfrac{(x_*"
+" - \\overline{\\mathrm{x}})^2}{\\sum_j{\\left( x_j - \\overline{\\mathrm{x}} "
+"\\right)^2}}\\right)`\\ ，其中 :math:`j` 是建立最小二乘模型所用的全部点的索引。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"We may construct a prediction interval in the standard manner. The quantity being bracketed is the"
+" new observation itself, :math:`y_\\text{new}`: the difference :math:`y_\\text{new} - \\hat{y}_*` "
+"is normally distributed with mean zero and the variance :math:`\\mathcal{V}\\{y_\\text{new} - "
+"\\hat{y}_*\\}` given above. This holds when the new observation follows the same model as the data"
+" used to build it, with an independent error of the same variance, and when the errors are "
+"normally distributed; the prediction interval contains one raw error, so it is more sensitive to "
+"non-normal errors than the intervals for the coefficients, which average over all :math:`n` "
+"observations. We will use an estimate of this variance since we do not know the population "
+"variance. This requires we use the :math:`t`-distribution with :math:`n-k` degrees of freedom, at "
+"a given degree of confidence, e.g. 95%."
+msgstr ""
+"我们可以用标准的方式构造预测区间。所界定的量是新观测本身，即 :math:`y_\\text{new}`\\ ：差值 :math:`y_\\text{new} - \\hat{y}_*` "
+"服从正态分布，均值为零，方差为上面给出的 :math:`\\mathcal{V}\\{y_\\text{new} - \\hat{y}_*\\}`\\ "
+"。这一点成立的条件是：新观测与建立模型所用的数据服从同一个模型，其误差独立且方差相同，并且误差服从正态分布。预测区间包含一个原始误差，因此它比系数的区间对非正态误差更敏感，因为系数的区间是对全部 "
+":math:`n` 个观测取平均的。由于不知道总体方差，我们将使用这一方差的估计值。这就要求在给定的置信程度（例如 95%）下，使用自由度为 :math:`n-k` 的 :math:`t` 分布。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"This is a prediction interval for a new observation, :math:`y_\\text{new}`, at a new |x| value, "
+":math:`x_*`. For example, if :math:`\\hat{y}_*` = 20 at a given value of :math:`x_*`, and if "
+":math:`c_t \\sqrt{\\mathcal{V}\\{y_\\text{new} - \\hat{y}_*\\}}` = 5, then you will usually see "
+"written in reports and documents that, the prediction was :math:`20 \\pm 5`. A more correct way of"
+" expressing this concept is to say the actual observation at the value of :math:`x_*` will lie "
+"within a bound from 15 to 25, with 95% confidence."
+msgstr ""
+"这是在新的 |x| 值 :math:`x_*` 处，新观测 :math:`y_\\text{new}` 的预测区间。例如，如果在给定的 :math:`x_*` 值处 "
+":math:`\\hat{y}_*` = 20，并且 :math:`c_t \\sqrt{\\mathcal{V}\\{y_\\text{new} - \\hat{y}_*\\}}` = "
+"5，那么在报告和文件中通常会看到这样的写法：预测值为 :math:`20 \\pm 5`\\ 。对这一概念更正确的表述是：在 :math:`x_*` 值处，实际观测值以 95% 的置信度位于 15"
+" 到 25 的界限之内。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "Implications of the prediction error of a new |y|"
+msgstr "新 |y| 的预测误差的含义"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"Let's understand the interpretation of :math:`\\mathcal{V}\\{y_\\text{new} - \\hat{y}_*\\} = S_E^2"
+" \\left(1 + \\dfrac{1}{n} + \\dfrac{(x_* - \\overline{\\mathrm{x}})^2}{\\sum_j{\\left( x_j - "
+"\\overline{\\mathrm{x}} \\right)^2}}\\right)` as the variance of the prediction error, "
+":math:`y_\\text{new} - \\hat{y}_*`, at the given value of :math:`x_*`. Using the previous example "
+"where we calculated the least squares line, now:"
+msgstr ""
+"我们来理解 :math:`\\mathcal{V}\\{y_\\text{new} - \\hat{y}_*\\} = S_E^2 \\left(1 + \\dfrac{1}{n} + "
+"\\dfrac{(x_* - \\overline{\\mathrm{x}})^2}{\\sum_j{\\left( x_j - \\overline{\\mathrm{x}} "
+"\\right)^2}}\\right)` 的含义，它是在给定的 :math:`x_*` 值处，预测误差 :math:`y_\\text{new} - \\hat{y}_*` "
+"的方差。使用前面计算过最小二乘直线的例子："
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"Now let's say our :math:`x_\\text{new}` happens to be :math:`\\overline{\\mathrm{x}}`, the center "
+"point of our data. Write down the upper and lower value of the prediction bounds for the "
+"corresponding :math:`\\hat{y}`, given that :math:`c_t = 2.26` at the 95% confidence level."
+msgstr ""
+"假设 :math:`x_\\text{new}` 恰好为 :math:`\\overline{\\mathrm{x}}`\\ ，即数据的中心点。已知 95% 置信水平下 :math:`c_t = "
+"2.26`\\ ，请写出对应的 :math:`\\hat{y}` 的预测界限的上限值和下限值。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"The LB = :math:`\\hat{y}_* - c_t \\sqrt{\\mathcal{V}\\{y_\\text{new} - \\hat{y}_*\\}} = 7.50 - "
+"2.26 \\times \\sqrt{(1.237)^2  \\left(1+\\dfrac{1}{11} + 0\\right)} = 7.50 - 2.26  \\times 1.292 ="
+" 7.50 - 2.92 = 4.58`"
+msgstr ""
+"下界（LB）= :math:`\\hat{y}_* - c_t \\sqrt{\\mathcal{V}\\{y_\\text{new} - \\hat{y}_*\\}} = 7.50 - 2.26"
+" \\times \\sqrt{(1.237)^2  \\left(1+\\dfrac{1}{11} + 0\\right)} = 7.50 - 2.26  \\times 1.292 = "
+"7.50 - 2.92 = 4.58`"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"The UB = :math:`\\hat{y}_* + c_t \\sqrt{\\mathcal{V}\\{y_\\text{new} - \\hat{y}_*\\}} = 7.50 + "
+"2.26 \\times \\sqrt{(1.237)^2  \\left(1+\\dfrac{1}{11} + 0\\right)} = 7.50 + 2.26 \\times 1.292 = "
+"7.50 + 2.92 = 10.42`"
+msgstr ""
+"上界（UB）= :math:`\\hat{y}_* + c_t \\sqrt{\\mathcal{V}\\{y_\\text{new} - \\hat{y}_*\\}} = 7.50 + 2.26"
+" \\times \\sqrt{(1.237)^2  \\left(1+\\dfrac{1}{11} + 0\\right)} = 7.50 + 2.26 \\times 1.292 = 7.50"
+" + 2.92 = 10.42`"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"Now move left and right, away from :math:`\\overline{\\mathrm{x}}`, and mark the prediction "
+"intervals. What general shape do they have?"
+msgstr "现在从 :math:`\\overline{\\mathrm{x}}` 向左和向右移动，并标出预测区间。它们大致呈什么形状？"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"The prediction bounds are curved: the term :math:`(x_* - \\overline{\\mathrm{x}})^2` under the "
+"square root is smallest at the center of the model and grows as :math:`x_*` moves away from "
+":math:`\\overline{\\mathrm{x}}` in either direction. The narrowest prediction interval therefore "
+"occurs at the center of the model, and the interval widens progressively as one moves away from "
+"the model center. This is illustrated in the figure and makes intuitive sense as well."
+msgstr ""
+"预测界限是弯曲的：平方根下的 :math:`(x_* - \\overline{\\mathrm{x}})^2` 项在模型中心处最小，并随着 :math:`x_*` 向任一方向离开 "
+":math:`\\overline{\\mathrm{x}}` 而增大。因此，最窄的预测区间出现在模型中心，离模型中心越远，区间越宽。图中显示了这一点，直观上也容易理解。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"The variance is :math:`S_E^2` times the sum of three terms, and only the last one depends on "
+":math:`x_*`:"
+msgstr "该方差是 :math:`S_E^2` 乘以三项之和，其中只有最后一项取决于 :math:`x_*`\\ ："
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "the 1 is the error of the new observation itself;"
+msgstr "1 是新观测自身的误差；"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ":math:`1/n` is the uncertainty in the level of the line;"
+msgstr ":math:`1/n` 是直线高低位置的不确定度；"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+":math:`(x_* - \\overline{\\mathrm{x}})^2 / \\sum_j{(x_j - \\overline{\\mathrm{x}})^2}` is the "
+"uncertainty in the slope of the line. It is zero at the center of the model, and grows with the "
+"square of the distance from it."
+msgstr ""
+":math:`(x_* - \\overline{\\mathrm{x}})^2 / \\sum_j{(x_j - \\overline{\\mathrm{x}})^2}` "
+"是直线斜率的不确定度。它在模型中心处为零，并随着到中心距离的平方而增大。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"The :ref:`naive interval <LS_naive_prediction_interval>`, :math:`\\hat{y}_* \\pm 2 S_E`, has the "
+"first term only. Its width is a constant, here :math:`\\pm 2 \\times 1.237 = \\pm 2.47`: it does "
+"not show that a prediction far from the center is more uncertain than one at the center."
+msgstr ""
+":ref:`简单区间 <LS_naive_prediction_interval>` :math:`\\hat{y}_* \\pm 2 S_E` 只有第一项。它的宽度是常数，在这里为 "
+":math:`\\pm 2 \\times 1.237 = \\pm 2.47`\\ ：它没有显示出，远离中心处的预测比中心处的预测更不确定。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"Left: 11 points with the least squares line and two intervals around it. The true prediction "
+"interval is narrowest at the mean of x, where it is plus and minus 2.92, and wider on both sides: "
+"plus and minus 3.62 at x = 17. The naive interval is plus and minus 2.47 at both places. Right: "
+"the three terms of the variance as bars. At the mean of x they are 1, 0.091 and 0, and at x = 17 "
+"they are 1, 0.091 and 0.582."
+msgstr ""
+"左图：11 个点、最小二乘直线及其周围的两个区间。真实预测区间在 x 的平均值处最窄，为正负 2.92，向两侧变宽：在 x = 17 处为正负 3.62。简单区间在这两处都是正负 "
+"2.47。右图：用条形表示方差的三项。在 x 的平均值处，它们为 1、0.091 和 0；在 x = 17 处，它们为 1、0.091 和 0.582。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"The true prediction interval gets wider away from the mean of x, because the third term grows. The"
+" naive interval has the first term only, so its width is the same at every x."
+msgstr "离 x 的平均值越远，真实预测区间越宽，因为第三项增大。简单区间只有第一项，因此它的宽度在每个 x 处都相同。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "Interpretation of software output"
+msgstr "解释软件输出"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"To complete this section we show how to interpret the output from computer software packages. Most"
+" packages have very standardized output, and you should make sure that whatever package you use, "
+"that you can interpret the estimates of the parameters, their confidence intervals and get a "
+"feeling for the model's performance."
+msgstr "作为本节的结尾，我们说明如何解释计算机软件包的输出。大多数软件包的输出都非常标准化。无论使用哪个软件包，您都应确保自己能够解释参数的估计值及其置信区间，并对模型的表现有所了解。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"The following code fits the :ref:`example <LS-class-example>` we have been using in this section "
+"with the ``OLS`` class of ``process_improve``, and prints the summary of the model. The "
+"``statsmodels`` version follows below."
+msgstr ""
+"下面的代码使用 ``process_improve`` 的 ``OLS`` 类，拟合本节一直使用的\\ :ref:`例子 <LS-class-example>`\\ ，并打印模型的摘要。\\ "
+"``statsmodels`` 的版本在后面给出。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"Make sure you can calculate the following values using the equations developed so far, based on "
+"the above software output:"
+msgstr "根据上面的软件输出，请确保您能够用到目前为止推导出的公式计算下列数值："
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "The intercept term |b0| = 3.00009."
+msgstr "截距项 |b0| = 3.00009。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "The slope term |b1| = 0.50009."
+msgstr "斜率项 |b1| = 0.50009。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"The standard error of the model, :math:`S_E` = 1.237, using :math:`n-k = 11 - 2 = 9` degrees of "
+"freedom."
+msgstr "模型的标准误 :math:`S_E` = 1.237，使用的自由度为 :math:`n-k = 11 - 2 = 9`\\ 。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"Using the standard error, calculate the standard error for the intercept = :math:`S_E(b_0) = "
+"1.12475`."
+msgstr "利用标准误，计算截距的标准误 = :math:`S_E(b_0) = 1.12475`\\ 。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"Using the standard error, calculate the standard error for the slope = :math:`S_E(b_1) = 0.11791`."
+msgstr "利用标准误，计算斜率的标准误 = :math:`S_E(b_1) = 0.11791`\\ 。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"The :math:`z`-value for the |b0| term is 2.66735 (the printout calls this the ``t value``, but in "
+"our notes we have called this :math:`z = \\dfrac{b_0 - \\beta_0}{S_E(b_0)}`, evaluated here for "
+"the hypothesis :math:`\\beta_0 = 0`, so it is :math:`b_0 / S_E(b_0)`. It follows the "
+":math:`t`-distribution with :math:`n-k = 9` degrees of freedom, and is compared with the critical "
+"value :math:`c_t` of that distribution)."
+msgstr ""
+"|b0| 项的 :math:`z` 值为 2.66735（打印输出中称之为 ``t value``\\ ，但在本书中我们称之为 :math:`z = \\dfrac{b_0 - "
+"\\beta_0}{S_E(b_0)}`\\ ，这里是针对假设 :math:`\\beta_0 = 0` 计算的，因此它等于 :math:`b_0 / S_E(b_0)`\\ 。它服从自由度为 "
+":math:`n-k = 9` 的 :math:`t` 分布，并与该分布的临界值 :math:`c_t` 进行比较）。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "The :math:`z`-value for the |b1| term is 4.24146 (see the above comment again)."
+msgstr "|b1| 项的 :math:`z` 值为 4.24146（同样参见上面的说明）。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"The two probability values, ``Pr(>|t|)``, for |b0| and |b1| should be familiar to you; each is the"
+" probability of observing a :math:`z`-value (called ``t value`` in the output above) at least as "
+"far from zero as the one calculated, *if the true coefficient were zero*. A small number is "
+"evidence the coefficient differs from zero; equivalently, the confidence interval for that "
+"coefficient does not contain zero."
+msgstr ""
+"您应当熟悉 |b0| 和 |b1| 的两个概率值 ``Pr(>|t|)``\\ ；每个值都是\\ **在真实系数为零的情况下**\\ ，观测到的 :math:`z` 值（在上面的输出中称为 ``t"
+" value``\\ ）离零至少与计算值一样远的概率。较小的数值表明有证据认为该系数不为零；等价地说，该系数的置信区间不包含零。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"You can construct the confidence interval for :math:`\\beta_0` or :math:`\\beta_1` from the "
+"estimate, its reported standard error and the critical value :math:`c_t` of the "
+":math:`t`-distribution. For example, if you want 99% confidence limits, then look up the 99% "
+"values for the :math:`t`-distribution using :math:`n-k` degrees of freedom, in this case it would "
+"be ``scipy.stats.t.ppf((1-0.99)/2, df=9)``, which is :math:`\\pm 3.25`. So the 99% confidence "
+"limits for the slope coefficient would be :math:`[0.5 - 3.25 \\times 0.1179; 0.5 + 3.25 \\times "
+"0.1179] = [0.12; 0.88]`."
+msgstr ""
+"可以用估计值、所报告的标准误以及 :math:`t` 分布的临界值 :math:`c_t`\\ ，构造 :math:`\\beta_0` 或 :math:`\\beta_1` "
+"的置信区间。例如，如果需要 99% 置信限，就用 :math:`n-k` 个自由度查找 :math:`t` 分布的 99% 值，在本例中为 "
+"``scipy.stats.t.ppf((1-0.99)/2, df=9)``\\ ，即 :math:`\\pm 3.25`\\ 。因此，斜率系数的 99% 置信限为 :math:`[0.5 - "
+"3.25 \\times 0.1179; 0.5 + 3.25 \\times 0.1179] = [0.12; 0.88]`\\ 。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "The :math:`R^2 = 0.6665` value."
+msgstr ":math:`R^2 = 0.6665` 值。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"The line ``F-statistic: 17.99 on 1 and 9 DF`` is the ratio of mean squares from the :ref:`ANOVA "
+"table <LS-ANOVA-table>`: :math:`F_0 = \\dfrac{\\text{RegSS}/(k-1)}{\\text{RSS}/(n-k)}` on "
+":math:`k-1 = 1` and :math:`n-k = 9` degrees of freedom, with its p-value alongside. That p-value "
+"tests the hypothesis that all the slope coefficients are zero. With one :math:`x`-variable this is"
+" the same test as the one on |b1|: :math:`F_0 = 4.24146^2 = 17.99`, with the same p-value of "
+"0.00217."
+msgstr ""
+"``F-statistic: 17.99 on 1 and 9 DF`` 这一行是 :ref:`ANOVA 表 <LS-ANOVA-table>`\\ 中的均方之比：\\ :math:`F_0 ="
+" \\dfrac{\\text{RegSS}/(k-1)}{\\text{RSS}/(n-k)}`\\ ，自由度为 :math:`k-1 = 1` 和 :math:`n-k = 9`\\ "
+"，旁边是它的 p 值。这个 p 值检验的假设是所有斜率系数都为零。在只有一个 :math:`x` 变量时，它与对 |b1| 的检验是同一个检验：\\ :math:`F_0 = 4.24146^2 "
+"= 17.99`\\ ，p 值同样为 0.00217。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"Be able to calculate the residuals: :math:`e_i = y_i - \\hat{y}_i = y_i - b_0 - b_1 x_i`. We "
+"expect the median of the residuals to be around 0, and the rest of the summary of the residuals "
+"gives a feeling for how far the residuals range about zero."
+msgstr ""
+"要能够计算残差：\\ :math:`e_i = y_i - \\hat{y}_i = y_i - b_0 - b_1 x_i`\\ 。我们预期残差的中位数在 0 "
+"附近，而残差摘要的其余部分可以让人了解残差在零周围的分布范围有多大。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "Using ``statsmodels``, you can run the following code:"
+msgstr "使用 ``statsmodels`` 时，可以运行下面的代码："
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "which produces the following output:"
+msgstr "它产生下面的输出："
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "As for the first output, we can see at a glance:"
+msgstr "与第一个输出一样，可以一目了然地看到："
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "The intercept term |b0| = 3.0001."
+msgstr "截距项 |b0| = 3.0001。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "The slope term |b1| = 0.5001."
+msgstr "斜率项 |b1| = 0.5001。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"The standard error of the model, :math:`S_E` = 1.237, using :math:`n-k = 11 - 2 = 9` degrees of "
+"freedom. The summary output table does not show the standard error, but you can get it from "
+"``np.sqrt(results.scale)``, where ``results`` is the Python object from fitting the linear model."
+msgstr ""
+"模型的标准误 :math:`S_E` = 1.237，使用的自由度为 :math:`n-k = 11 - 2 = 9`\\ 。摘要输出表中不显示标准误，但可以由 "
+"``np.sqrt(results.scale)`` 得到，其中 ``results`` 是拟合线性模型得到的 Python 对象。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"Using the standard error, calculate the standard error for the intercept = :math:`S_E(b_0) = "
+"1.1247`, which is reported directly in the table."
+msgstr "利用标准误，计算截距的标准误 = :math:`S_E(b_0) = 1.1247`\\ ，表中直接报告了该值。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"Using the standard error, calculate the standard error for the slope = :math:`S_E(b_1) = 0.1179`, "
+"which is reported directly in the table."
+msgstr "利用标准误，计算斜率的标准误 = :math:`S_E(b_1) = 0.1179`\\ ，表中直接报告了该值。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"The :math:`z`-value for the |b0| term is 2.667 (``statsmodels`` calls this ``t`` in the printout, "
+"but in our notes we have called this :math:`z = \\dfrac{b_0 - \\beta_0}{S_E(b_0)}`, evaluated here"
+" for the hypothesis :math:`\\beta_0 = 0`, so it is :math:`b_0 / S_E(b_0)`. It follows the "
+":math:`t`-distribution with :math:`n-k = 9` degrees of freedom, and is compared with the critical "
+"value :math:`c_t` of that distribution)."
+msgstr ""
+"|b0| 项的 :math:`z` 值为 2.667（\\ ``statsmodels`` 在打印输出中称之为 ``t``\\ ，但在本书中我们称之为 :math:`z = \\dfrac{b_0"
+" - \\beta_0}{S_E(b_0)}`\\ ，这里是针对假设 :math:`\\beta_0 = 0` 计算的，因此它等于 :math:`b_0 / S_E(b_0)`\\ "
+"。它服从自由度为 :math:`n-k = 9` 的 :math:`t` 分布，并与该分布的临界值 :math:`c_t` 进行比较）。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "The :math:`z`-value for the |b1| term is 4.241 (see the above comment again)."
+msgstr "|b1| 项的 :math:`z` 值为 4.241（同样参见上面的说明）。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"The two probability values, ``P>|t|``, for |b0| and |b1| should be familiar to you; each is the "
+"probability of observing a :math:`z`-value (called ``t`` in the output above) at least as far from"
+" zero as the one calculated, *if the true coefficient were zero*. A small number is evidence the "
+"coefficient differs from zero; equivalently, the confidence interval for that coefficient does not"
+" contain zero."
+msgstr ""
+"您应当熟悉 |b0| 和 |b1| 的两个概率值 ``P>|t|``\\ ；每个值都是\\ **在真实系数为零的情况下**\\ ，观测到的 :math:`z` 值（在上面的输出中称为 "
+"``t``\\ ）离零至少与计算值一样远的概率。较小的数值表明有证据认为该系数不为零；等价地说，该系数的置信区间不包含零。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"You can construct the confidence interval for :math:`\\beta_0` or :math:`\\beta_1` from the "
+"estimate, its reported standard error and the critical value :math:`c_t` of the "
+":math:`t`-distribution. For example, if you want 99% confidence limits, then look up the 99% "
+"values for the :math:`t`-distribution using :math:`n-k` degrees of freedom, in this case it would "
+"be ``from scipy.stats import t; t.ppf(1-(1-0.99)/2, df=9)``, which is :math:`\\pm 3.25`. So the "
+"99% confidence limits for the slope coefficient would be :math:`[0.5 - 3.25 \\times 0.1179; 0.5 + "
+"3.25 \\times 0.1179] = [0.117; 0.883]`. However, the table output gives you the 95% confidence "
+"interval. Under the column ``0.025`` and ``0.975`` (leaving 2.5% in the lower and upper tail "
+"respectively). For the slope coefficient, for example, this interval is [0.233; 0.767]. If you "
+"desire, for example, the 99% confidence interval, you can adjust the code: "
+"``print(results.summary(alpha=1-0.99))``"
+msgstr ""
+"可以用估计值、所报告的标准误以及 :math:`t` 分布的临界值 :math:`c_t`\\ ，构造 :math:`\\beta_0` 或 :math:`\\beta_1` "
+"的置信区间。例如，如果需要 99% 置信限，就用 :math:`n-k` 个自由度查找 :math:`t` 分布的 99% 值，在本例中为 ``from scipy.stats import t;"
+" t.ppf(1-(1-0.99)/2, df=9)``\\ ，即 :math:`\\pm 3.25`\\ 。因此，斜率系数的 99% 置信限为 :math:`[0.5 - 3.25 "
+"\\times 0.1179; 0.5 + 3.25 \\times 0.1179] = [0.117; 0.883]`\\ 。不过，输出表给出的是 95% 置信区间，位于 ``0.025`` 和"
+" ``0.975`` 两列之下（在下侧尾部和上侧尾部各留 2.5%）。例如，对于斜率系数，这个区间为 [0.233; 0.767]。如果需要其他区间，例如 99% 置信区间，可以修改代码：\\ "
+"``print(results.summary(alpha=1-0.99))``"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "The :math:`R^2 = 0.667` value."
+msgstr ":math:`R^2 = 0.667` 值。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "Be able to calculate the residuals: :math:`e_i = y_i - \\hat{y}_i = y_i - b_0 - b_1 x_i`."
+msgstr "要能够计算残差：\\ :math:`e_i = y_i - \\hat{y}_i = y_i - b_0 - b_1 x_i`\\ 。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "Visualizing the fit"
+msgstr "把拟合结果可视化"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"Returning to the larger distillation example from the :ref:`prior section "
+"<LS_single_x_sklearn_distillation>`, the seaborn library has a useful function, ``regplot``, that "
+"draws the scatter plot of the raw data, overlays the least squares line, and shades the confidence"
+" interval for the regression line in a single call. Note which band this is: it is the interval "
+"for the *average* predicted |y| at each |x|, and it is narrower than the :ref:`prediction interval"
+" <LS-prediction-interval>` for a single new observation, which carries the extra :math:`S_E^2` "
+"term. Software packages differ in which of the two they shade by default, so it is worth checking."
+msgstr ""
+"回到\\ :ref:`上一节 <LS_single_x_sklearn_distillation>`\\ 中较大的精馏例子。seaborn 库有一个有用的函数 ``regplot``\\ "
+"，只需调用一次，就能绘制原始数据的散点图，叠加最小二乘直线，并用阴影显示回归直线的置信区间。请注意这是哪一种带：它是每个 |x| 处 |y| 的\\ **平均**\\ "
+"预测值的区间，比单个新观测的\\ :ref:`预测区间 <LS-prediction-interval>`\\ 窄，因为后者多了 :math:`S_E^2` "
+"这一项。不同的软件包默认用阴影显示的是两者中的哪一种，并不一致，因此值得检查。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"A common upgrade is the ``jointplot``, which adds a histogram (or kernel density estimate) of each"
+" variable to the margins of the plot:"
+msgstr "常见的改进是使用 ``jointplot``\\ ，它在图的边缘为每个变量增加直方图（或核密度估计）："
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid "Residuals, standard error and :math:`R^2` for the model"
+msgstr "模型的残差、标准误和 :math:`R^2`"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"Once the ``OLS`` model object has been fitted, the residuals on the building data are obtained by "
+"subtracting the predictions from the observed values. Two simple summaries of the residuals are "
+"useful: their average absolute size, and their standard deviation. Both are \"smaller is better\","
+" and the standard deviation is the model's standard error :math:`S_E`."
+msgstr ""
+"拟合 ``OLS`` 模型对象之后，用观测值减去预测值，就得到建模数据上的残差。残差有两个简单而有用的概括量：平均绝对值和标准差。两者都是越小越好，其中标准差就是模型的标准误 "
+":math:`S_E`\\ 。"
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"We continue with the model fitted in the :ref:`prior section <LS_single_x_sklearn_distillation>`:"
+msgstr "继续使用\\ :ref:`上一节 <LS_single_x_sklearn_distillation>`\\ 中拟合的模型："
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"The :math:`R^2` value can be read off directly from the model object, using its ``.score(...)`` "
+"method:"
+msgstr "使用模型对象的 ``.score(...)`` 方法，可以直接读出 :math:`R^2` 值："
+
+#: least-squares-modelling/least-squares-model-analysis.rst
+msgid ""
+"As set out in the :ref:`subsection on matching the metric to the purpose "
+"<LS_metric_matched_to_purpose>`, a high :math:`R^2` value is not a measure of prediction accuracy:"
+" it reports how strongly :math:`x` and :math:`y` are linearly associated. Here the model returns "
+":math:`R^2 = 0.781` on the building data, with :math:`S_E = 2.94` kPa against a spread of "
+":math:`s_y = 6.25` kPa in the vapour pressure column. The prediction quality on **new** data is a "
+"more demanding test, and that is what we turn to in the :ref:`next section "
+"<LS_test_set_predictions_with_sklearn>`."
+msgstr ""
+"正如\\ :ref:`关于使指标与用途相匹配的小节 <LS_metric_matched_to_purpose>`\\ 所说明的，较高的 :math:`R^2` "
+"值并不是预测准确度的度量：它说明的是 :math:`x` 与 :math:`y` 的线性关联有多强。在这里，模型在建模数据上给出 :math:`R^2 = 0.781`\\ ，\\ "
+":math:`S_E = 2.94` kPa，而蒸气压一列的离散程度为 :math:`s_y = 6.25` kPa。在\\ **新**\\ 数据上的预测质量是更严格的检验，\\ "
+":ref:`下一节 <LS_test_set_predictions_with_sklearn>`\\ 将讨论这一内容。"

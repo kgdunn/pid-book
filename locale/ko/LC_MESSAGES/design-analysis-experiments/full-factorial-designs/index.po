@@ -1,0 +1,44 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: design-analysis-experiments/full-factorial-designs/index.rst
+msgid "Full factorial designs"
+msgstr "완전 요인 설계"
+
+#: design-analysis-experiments/full-factorial-designs/index.rst
+msgid ""
+"In this section we learn how, and why, we should change more than one variable at a time. We will "
+"use factorial designs because"
+msgstr "이 절에서는 한 번에 둘 이상의 변수를 바꾸는 방법과 그렇게 해야 하는 이유를 배웁니다. 요인 설계를 사용하는 이유는 다음과 같습니다."
+
+#: design-analysis-experiments/full-factorial-designs/index.rst
+msgid "We can visually interpret these designs, and see where to run future experiments;"
+msgstr "이 설계는 시각적으로 해석할 수 있고, 다음 실험을 어디에서 해야 할지 알 수 있습니다."
+
+#: design-analysis-experiments/full-factorial-designs/index.rst
+msgid "These designs require relatively few experiments per factor studied; and"
+msgstr "이 설계는 조사하는 요인 하나당 필요한 실험의 수가 비교적 적습니다."
+
+#: design-analysis-experiments/full-factorial-designs/index.rst
+msgid "They are often building blocks for more complex designs."
+msgstr "이 설계는 더 복잡한 설계를 구성하는 기본 단위가 되는 경우가 많습니다."
+
+#: design-analysis-experiments/full-factorial-designs/index.rst
+msgid ""
+"Most often we have two or more factors that affect our response variable, :math:`y`. In this "
+"section we consider the case when these factors are at two levels. Some examples would be to "
+"operate at low or high pH, select long operating times or short operating times, use catalyst A or"
+" B and use mixing system A or B. The general guidance is to choose the low and high values at the "
+"edges of normal operation. It is **not** wise to use the minimum and maximum values that each "
+"factor could possibly have; they will likely be too extreme."
+msgstr ""
+"대부분의 경우 반응 변수 :math:`y`\\ 에 영향을 주는 요인은 두 개 이상입니다. 이 절에서는 이러한 요인에 두 수준이 있는 경우를 다룹니다. 예를 들면 낮은 pH 또는"
+" 높은 pH에서 운전하기, 긴 운전 시간 또는 짧은 운전 시간 선택하기, 촉매 A 또는 B 사용하기, 혼합 장치 A 또는 B 사용하기입니다. 일반적으로는 정상 운전 범위의 양쪽"
+" 끝에 있는 값을 낮은 값과 높은 값으로 선택하는 것이 좋습니다. 각 요인이 가질 수 있는 최솟값과 최댓값을 사용하는 것은 현명하지 **않습니다**. 그런 값은 너무 극단적일 "
+"가능성이 높습니다."

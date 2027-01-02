@@ -1,0 +1,901 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid "Multi-response optimization: the sweet spot and desirability"
+msgstr "Optimierung mehrerer Zielgrößen: zulässiger Bereich und Erwünschtheit"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"The :ref:`response surface section <DOE-RSM>` optimized a single number. That number was profit, "
+"and choosing it settled the trade-offs in advance: energy costs, raw material costs and product "
+"value were folded into one figure before any modelling began. Working with one response is what "
+"makes the contour plots and the path of steepest ascent straightforward."
+msgstr ""
+"Im :ref:`Abschnitt über Wirkungsflächen <DOE-RSM>` wurde eine einzige Zahl optimiert. Diese Zahl "
+"war der Gewinn, und mit ihrer Wahl waren die Kompromisse schon vorab festgelegt: Energiekosten, "
+"Rohstoffkosten und Produktwert wurden zu einer Größe zusammengefasst, bevor überhaupt ein Modell "
+"angepasst wurde. Weil mit nur einer Zielgröße gearbeitet wird, sind die Konturdiagramme und der "
+"Pfad des steilsten Anstiegs so unkompliziert."
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"Sometimes that folding is not available. The costs may not be known well enough to combine the "
+"outcomes credibly, or a response may be a specification to be met rather than a quantity to be "
+"traded, such as a purity that a customer contract fixes at 90%. In those cases the responses are "
+"carried separately, each with its own model, and the settings are chosen with all of them in view "
+"at once."
+msgstr ""
+"Manchmal ist dieses Zusammenfassen nicht möglich. Die Kosten sind vielleicht nicht gut genug "
+"bekannt, um die Ergebnisse glaubwürdig zu kombinieren, oder eine Zielgröße ist eine Spezifikation,"
+" die eingehalten werden muss, und keine Größe, die man gegen andere abwägt, etwa eine Reinheit, "
+"die ein Kundenvertrag auf 90 % festlegt. In solchen Fällen werden die Zielgrößen getrennt "
+"behandelt, jede mit ihrem eigenen Modell, und die Einstellungen werden so gewählt, dass alle "
+"Zielgrößen zugleich berücksichtigt sind."
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"This section covers three ways of doing that. The first is to find the region of factor space "
+"where every response meets its specification, which is commonly called the *sweet spot*. The "
+"second is to convert each response to a score between 0 and 1 and combine those scores into a "
+"single quantity that can be optimized, which is the *desirability* approach. The third optimizes "
+"one principal response with the others held within their limits. They answer different questions, "
+"and the last part of this section compares them against the fold-into-one-number approach the "
+"response surface section used."
+msgstr ""
+"Dieser Abschnitt behandelt drei Wege dafür. Der erste besteht darin, den Bereich des Faktorraums "
+"zu finden, in dem jede Zielgröße ihre Spezifikation einhält; er wird üblicherweise *zulässiger "
+"Bereich* (*Sweet Spot*) genannt. Der zweite rechnet jede Zielgröße in eine Bewertung zwischen 0 "
+"und 1 um und fasst diese Bewertungen zu einer einzigen Größe zusammen, die sich optimieren lässt; "
+"das ist der Ansatz der *Erwünschtheit*. Der dritte optimiert eine Hauptzielgröße und hält die "
+"anderen innerhalb ihrer Grenzen. Die drei Wege beantworten verschiedene Fragen, und der letzte "
+"Teil dieses Abschnitts vergleicht sie mit dem Ansatz aus dem Abschnitt über Wirkungsflächen, alles"
+" zu einer Zahl zusammenzufassen."
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid "Continuing the bioreactor example"
+msgstr "Fortsetzung des Bioreaktor-Beispiels"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"The :ref:`response surface section <DOE-RSM>` finished by identifying :math:`T` = 343 K and "
+":math:`S` = 1.60 g/L as the place to run the next experiments. We take that as the centre of a new"
+" central composite design, with the same half-ranges as before, 4 K in temperature and 0.2 g/L in "
+"substrate concentration, and axial points :math:`\\sqrt{2} = 1.41` coded units out."
+msgstr ""
+"Am Ende des :ref:`Abschnitts über Wirkungsflächen <DOE-RSM>` wurde :math:`T` = 343 K und :math:`S`"
+" = 1,60 g/L als die Stelle bestimmt, an der die nächsten Versuche durchgeführt werden sollen. Wir "
+"nehmen sie als Zentrum eines neuen zentral zusammengesetzten Versuchsplans mit denselben halben "
+"Spannweiten wie zuvor, 4 K bei der Temperatur und 0,2 g/L bei der Substratkonzentration, und mit "
+"Axialpunkten im Abstand von :math:`\\sqrt{2} = 1.41` kodierten Einheiten."
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"This time a second response is recorded alongside profit: the purity of the product stream, as a "
+"percentage. Purity was being traded away inside the profit calculation; measuring it separately "
+"makes that trade explicit. The nine runs, in coded and actual units:"
+msgstr ""
+"Diesmal wird neben dem Gewinn eine zweite Zielgröße erfasst: die Reinheit des Produktstroms in "
+"Prozent. Innerhalb der Gewinnberechnung wurde bereits Reinheit zugunsten des Gewinns aufgegeben; "
+"wenn man sie getrennt misst, wird dieser Kompromiss sichtbar. Die neun Versuchsläufe in kodierten "
+"und realen Einheiten:"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid "Experiment"
+msgstr "Versuch"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid "T (actual)"
+msgstr "T (real)"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid "S (actual)"
+msgstr "S (real)"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid "Profit [$/day]"
+msgstr "Gewinn [US-Dollar/Tag]"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid "Purity [%]"
+msgstr "Reinheit [%]"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid "339.0 K"
+msgstr "339,0 K"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid "1.40 g/L"
+msgstr "1,40 g/L"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid "90.3"
+msgstr "90,3"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid "347.0 K"
+msgstr "347,0 K"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid "82.3"
+msgstr "82,3"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid "1.80 g/L"
+msgstr "1,80 g/L"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid "95.3"
+msgstr "95,3"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid "87.2"
+msgstr "87,2"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid "343.0 K"
+msgstr "343,0 K"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid "1.60 g/L"
+msgstr "1,60 g/L"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid "89.8"
+msgstr "89,8"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid "-1.41"
+msgstr "-1,41"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid "1.32 g/L"
+msgstr "1,32 g/L"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid "83.9"
+msgstr "83,9"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid "+1.41"
+msgstr "+1,41"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid "348.7 K"
+msgstr "348,7 K"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid "83.7"
+msgstr "83,7"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid "1.88 g/L"
+msgstr "1,88 g/L"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid "90.9"
+msgstr "90,9"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid "337.3 K"
+msgstr "337,3 K"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid "95.4"
+msgstr "95,4"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"Factorial, the designed-experiments app, opens these nine runs with their :factorial:`profit "
+"<multi-response-profit>` or their :factorial:`purity <multi-response-purity>` results, one "
+"response at a time."
+msgstr ""
+"Factorial, die App für die Versuchsplanung, öffnet diese neun Läufe mit ihren Ergebnissen für den "
+":factorial:`Gewinn <multi-response-profit>` oder die :factorial:`Reinheit <multi-response-"
+"purity>`, jeweils eine Zielgröße auf einmal."
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"Every figure in this section is reproducible with `process_improve "
+"<https://github.com/kgdunn/process-improve>`_ (``pip install 'process-improve[all]'``). Each block"
+" imports what it needs and reuses variables defined in the blocks before it, so paste them in "
+"order."
+msgstr ""
+"Alle Abbildungen in diesem Abschnitt lassen sich mit `process_improve "
+"<https://github.com/kgdunn/process-improve>`__ (``pip install 'process-improve[all]'``) "
+"reproduzieren. Jeder Codeblock importiert, was er braucht, und verwendet Variablen aus den Blöcken"
+" davor weiter; fügen Sie die Blöcke also der Reihe nach ein."
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"Each response gets its own model, and there is no requirement that the two models contain the same"
+" terms. Fitting them on the coded factors keeps the coefficients comparable within a model, for "
+"the reasons given in the section on :ref:`least squares analysis of a factorial <DOE-analysis-by-"
+"least-squares>`:"
+msgstr ""
+"Jede Zielgröße erhält ihr eigenes Modell, und die beiden Modelle müssen nicht dieselben Terme "
+"enthalten. Wenn man sie mit den kodierten Faktoren anpasst, bleiben die Koeffizienten innerhalb "
+"eines Modells vergleichbar; die Gründe dafür stehen im Abschnitt über die :ref:`Auswertung eines "
+"faktoriellen Versuchsplans mit der Methode der kleinsten Quadrate <DOE-analysis-by-least-"
+"squares>`:"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"The signs on :math:`x_T` are opposite. Profit rises with temperature; purity falls with it, "
+"because the product degrades thermally. That is what makes this a trade-off rather than a matter "
+"of reading two plots and finding they agree."
+msgstr ""
+"Die Vorzeichen bei :math:`x_T` sind entgegengesetzt. Der Gewinn steigt mit der Temperatur; die "
+"Reinheit sinkt mit ihr, weil sich das Produkt thermisch zersetzt. Deshalb ist hier ein Kompromiss "
+"nötig, und es genügt nicht, zwei Diagramme abzulesen und festzustellen, dass sie übereinstimmen."
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"Two contour plots over the same axes, temperature from about 337 to 349 K and substrate "
+"concentration from about 1.3 to 1.9 g/L, each with the nine experimental runs marked: four corner "
+"points, four axial points and a centre point. In the left plot, titled Profit [dollars per day], "
+"the contours are closed curves from 705 to 740, with the highest contour near 346.5 K and 1.57 "
+"g/L. In the right plot, titled Purity [%], the contours run from 95.0 at the left to 80.0 at the "
+"lower right: the purity decreases as the temperature increases."
+msgstr ""
+"Zwei Konturdiagramme mit denselben Achsen, der Temperatur von etwa 337 bis 349 K und der "
+"Substratkonzentration von etwa 1,3 bis 1,9 g/L, in denen jeweils die neun Versuchsläufe markiert "
+"sind: vier Eckpunkte, vier Axialpunkte und ein Zentralpunkt. Im linken Diagramm mit dem Titel "
+"Profit [dollars per day] (Gewinn, in US-Dollar pro Tag) sind die Konturlinien geschlossene Kurven "
+"von 705 bis 740, mit der höchsten Konturlinie nahe 346,5 K und 1,57 g/L. Im rechten Diagramm mit "
+"dem Titel Purity [%] (Reinheit) reichen die Konturlinien von 95,0 links bis 80,0 rechts unten: Die"
+" Reinheit nimmt mit steigender Temperatur ab."
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"The two fitted response surfaces over the same factor space, with the nine experimental runs "
+"marked. Profit is highest towards the middle and right of the temperature range; purity is highest"
+" at the left. The two surfaces disagree about where to operate."
+msgstr ""
+"Die beiden angepassten Wirkungsflächen über demselben Faktorraum, mit den neun markierten "
+"Versuchsläufen. Der Gewinn ist in der Mitte und rechts im Temperaturbereich am höchsten, die "
+"Reinheit links. Nach den beiden Flächen wäre der Prozess an verschiedenen Stellen zu betreiben."
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid "Optimizing either response on its own makes the conflict concrete."
+msgstr "Optimiert man jede Zielgröße für sich, wird der Konflikt konkret."
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"Within the region studied, profit is highest at :math:`T` = 346.7 K and :math:`S` = 1.56 g/L, "
+"reaching $740 per day. At that setting the fitted purity is 85.5%. Purity is highest at :math:`T` "
+"= 339.0 K and :math:`S` = 1.80 g/L, reaching 95.2%, where the fitted profit is $720 per day."
+msgstr ""
+"Im untersuchten Bereich ist der Gewinn bei :math:`T` = 346,7 K und :math:`S` = 1,56 g/L am "
+"höchsten und erreicht 740 US-Dollar pro Tag. Bei dieser Einstellung beträgt die Reinheit nach dem "
+"angepassten Modell 85,5 %. Die Reinheit ist bei :math:`T` = 339,0 K und :math:`S` = 1,80 g/L am "
+"höchsten und erreicht 95,2 %; dort beträgt der Gewinn nach dem angepassten Modell 720 US-Dollar "
+"pro Tag."
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"So each response, optimized alone, lands on a setting the other one would reject. Neither single-"
+"response answer is usable."
+msgstr ""
+"Jede Zielgröße führt also, allein optimiert, zu einer Einstellung, die für die andere nicht "
+"annehmbar wäre. Keine der beiden Lösungen für eine einzelne Zielgröße ist brauchbar."
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid "The sweet spot"
+msgstr "Der zulässige Bereich"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"Suppose the requirements are that profit must be at least $725 per day for the unit to be worth "
+"running, and purity must be at least 90% to meet the customer specification. Each requirement "
+"divides the factor space in two: the settings that meet it, and those that do not. The region "
+"where every requirement is met at once is the :index:`sweet spot`."
+msgstr ""
+"Angenommen, die Anforderungen lauten: Der Gewinn muss mindestens 725 US-Dollar pro Tag betragen, "
+"damit sich der Betrieb der Anlage lohnt, und die Reinheit muss mindestens 90 % betragen, um die "
+"Kundenspezifikation einzuhalten. Jede Anforderung teilt den Faktorraum in zwei Teile: die "
+"Einstellungen, die sie erfüllen, und die übrigen. Der Bereich, in dem alle Anforderungen zugleich "
+"erfüllt sind, ist der :index:`zulässige Bereich <sweet spot>`."
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"Drawing it is a matter of putting both boundaries on the same axes and shading the intersection."
+msgstr ""
+"Um ihn zu zeichnen, trägt man beide Grenzen in dieselben Achsen ein und schattiert die "
+"Schnittmenge."
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"A contour plot titled The sweet spot: where both specifications are met at once, over temperature "
+"from 339 to 347 K and substrate concentration from 1.40 to 1.80 g/L. Faint contours of the two "
+"responses lie under two heavy lines: profit = 725 dollars per day and purity = 90%. The region "
+"where both specifications are met is shaded: it lies on the left of the plot, bounded by the "
+"purity line on its right and by the profit line above and below. A star near 339.8 K and 1.64 g/L,"
+" inside the shaded region, is labelled highest overall desirability."
+msgstr ""
+"Ein Konturdiagramm mit dem Titel The sweet spot: where both specifications are met at once (der "
+"zulässige Bereich, in dem beide Spezifikationen zugleich eingehalten werden), mit der Temperatur "
+"von 339 bis 347 K und der Substratkonzentration von 1,40 bis 1,80 g/L. Schwache Konturlinien der "
+"beiden Zielgrößen liegen unter zwei dicken Linien: Gewinn = 725 US-Dollar pro Tag und Reinheit = "
+"90 %. Der Bereich, in dem beide Spezifikationen eingehalten werden, ist schattiert: Er liegt links"
+" im Diagramm und wird rechts von der Reinheitslinie sowie oben und unten von der Gewinnlinie "
+"begrenzt. Ein Stern nahe 339,8 K und 1,64 g/L, innerhalb des schattierten Bereichs, ist mit "
+"highest overall desirability (höchste Gesamterwünschtheit) beschriftet."
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"The sweet spot. The two heavy lines are the specification limits, one per response, and the shaded"
+" region is where both are satisfied. The star marks the setting of highest overall desirability, "
+"defined in the next subsection."
+msgstr ""
+"Der zulässige Bereich. Die beiden dicken Linien sind die Spezifikationsgrenzen, eine je Zielgröße,"
+" und im schattierten Bereich sind beide eingehalten. Der Stern markiert die Einstellung mit der "
+"höchsten Gesamterwünschtheit, die im nächsten Unterabschnitt definiert wird."
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"About 40% of the region studied satisfies both requirements. That is the useful output here: not a"
+" single point, but a set of settings among which the operator can choose on other grounds, such as"
+" which is easiest to hold steady, which is furthest from a safety limit, or which the unit happens"
+" to be running at already."
+msgstr ""
+"Etwa 40 % des untersuchten Bereichs erfüllen beide Anforderungen. Das ist hier das nützliche "
+"Ergebnis: nicht ein einzelner Punkt, sondern eine Menge von Einstellungen, unter denen das "
+"Betriebspersonal nach anderen Gesichtspunkten wählen kann, zum Beispiel, welche sich am "
+"leichtesten konstant halten lässt, welche am weitesten von einer Sicherheitsgrenze entfernt ist "
+"oder bei welcher die Anlage ohnehin schon läuft."
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"Two properties of the sweet spot are worth stating plainly. It does not rank the settings inside "
+"it: every point in the shaded region meets both specifications, and the plot says nothing about "
+"which is preferable. And it can be empty. Tightening the requirements to a profit of at least $735"
+" per day and a purity of at least 94% leaves no region at all:"
+msgstr ""
+"Zwei Eigenschaften des zulässigen Bereichs sind festzuhalten. Er ordnet die Einstellungen in "
+"seinem Inneren nicht nach ihrer Güte: Jeder Punkt im schattierten Bereich hält beide "
+"Spezifikationen ein, und das Diagramm sagt nichts darüber aus, welcher vorzuziehen ist. Und er "
+"kann leer sein. Verschärft man die Anforderungen auf einen Gewinn von mindestens 735 US-Dollar pro"
+" Tag und eine Reinheit von mindestens 94 %, so bleibt überhaupt kein Bereich übrig:"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"An empty sweet spot is an answer, not a failure of the method. It says that within the region "
+"studied the requirements cannot be met together, and the next step is a decision rather than a "
+"calculation: relax one of the requirements, or widen the factor ranges and run more experiments, "
+"or change something about the process that the current factors do not describe."
+msgstr ""
+"Ein leerer zulässiger Bereich ist eine Antwort und kein Versagen der Methode. Er besagt, dass die "
+"Anforderungen im untersuchten Bereich nicht gemeinsam erfüllt werden können. Der nächste Schritt "
+"ist dann eine Entscheidung und keine Berechnung: eine der Anforderungen lockern, oder die "
+"Spannweiten der Faktoren vergrößern und weitere Versuche durchführen, oder etwas am Prozess "
+"ändern, das die bisherigen Faktoren nicht beschreiben."
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid "Desirability"
+msgstr "Erwünschtheit"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"The sweet spot treats each requirement as pass or fail. Desirability instead grades how well a "
+"response does, on a scale from 0 to 1, and then combines the grades. The approach originates with "
+"Harrington (1965). The functions used here are those of :index:`Derringer <single: Derringer, "
+"George>` and :index:`Suich <single: Suich, Ronald>` (1980), who modified his."
+msgstr ""
+"Beim zulässigen Bereich gilt jede Anforderung als erfüllt oder nicht erfüllt. Die Erwünschtheit "
+"bewertet dagegen auf einer Skala von 0 bis 1, wie gut eine Zielgröße abschneidet, und fasst diese "
+"Bewertungen dann zusammen. Der Ansatz geht auf Harrington (1965) zurück. Die hier verwendeten "
+"Funktionen sind die von :index:`Derringer <single: Derringer, George>` und :index:`Suich <single: "
+"Suich, Ronald>` (1980), die Harringtons Funktionen abgewandelt haben."
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"For a response to be maximized, pick the value below which the result is of no use, and the value "
+"at or above which nothing further is gained. Call them :math:`L` and :math:`U`. The *individual "
+"desirability* :math:`d` is then 0 below :math:`L`, 1 above :math:`U`, and ramps between them:"
+msgstr ""
+"Für eine Zielgröße, die maximiert werden soll, wählt man den Wert, unter dem das Ergebnis nicht zu"
+" gebrauchen ist, und den Wert, ab dem kein weiterer Nutzen entsteht. Nennen wir sie :math:`L` und "
+":math:`U`. Die *individuelle Erwünschtheit* :math:`d` ist dann 0 unterhalb von :math:`L` und 1 "
+"oberhalb von :math:`U`, und dazwischen steigt sie als Rampe an:"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"The exponent :math:`w` is the :index:`weight <pair: weight; desirability>`. At :math:`w = 1` the "
+"ramp is a straight line. Above 1 the ramp is pushed towards the top end, so only values close to "
+":math:`U` score well. Below 1 the ramp rises steeply near :math:`L`, so a response only part of "
+"the way into the range already scores well. A response to be minimized uses the same expression "
+"with the ends exchanged. A response with a target value uses two ramps back to back, rising from "
+":math:`L` to the target and falling from the target to :math:`U`, and can carry a different weight"
+" on each side."
+msgstr ""
+"Der Exponent :math:`w` ist das :index:`Gewicht <pair: weight; desirability>`. Bei :math:`w = 1` "
+"ist die Rampe eine gerade Linie. Bei Werten über 1 verschiebt sich die Rampe zum oberen Ende hin, "
+"sodass nur Werte nahe :math:`U` gut bewertet werden. Bei Werten unter 1 steigt die Rampe in der "
+"Nähe von :math:`L` steil an, sodass ein Wert, der erst einen Teil dieser Spanne erreicht hat, "
+"bereits gut bewertet wird. Für eine Zielgröße, die minimiert werden soll, verwendet man denselben "
+"Ausdruck mit vertauschten Enden. Für eine Zielgröße mit einem Zielwert verwendet man zwei "
+"aneinandergesetzte Rampen, die von :math:`L` bis zum Zielwert ansteigen und vom Zielwert bis "
+":math:`U` abfallen; auf jeder Seite kann ein anderes Gewicht gelten."
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"Three plots of the desirability, d, from 0 to 1, against the purity in percent. In the plot titled"
+" Maximize the desirability is 0 up to a purity of 90%, rises in a straight line to 1 at 96%, and "
+"stays at 1 above that. In the plot titled Target, at 93% the desirability is 0 up to 90%, rises in"
+" a straight line to 1 at 93%, falls in a straight line to 0 at 96%, and stays at 0 above that. The"
+" plot titled Effect of the weight repeats the first plot for three weights: with a weight of 1 the"
+" rise is a straight line, with a weight of 0.3 the curve rises steeply just above 90% and then "
+"levels off, and with a weight of 3 the curve stays low at first and rises steeply just below 96%."
+msgstr ""
+"Drei Diagramme der Erwünschtheit, d, von 0 bis 1, in Abhängigkeit von der Reinheit in Prozent. Im "
+"Diagramm mit dem Titel Maximize (maximieren) ist die Erwünschtheit bis zu einer Reinheit von 90 % "
+"gleich 0, steigt geradlinig auf 1 bei 96 % und bleibt darüber bei 1. Im Diagramm mit dem Titel "
+"Target, at 93 % (Zielwert) ist die Erwünschtheit bis 90 % gleich 0, steigt geradlinig auf 1 bei "
+"93 %, fällt geradlinig auf 0 bei 96 % und bleibt darüber bei 0. Das Diagramm mit dem Titel Effect "
+"of the weight (Effekt des Gewichts) wiederholt das erste Diagramm für drei Gewichte: Bei einem "
+"Gewicht von 1 ist der Anstieg eine gerade Linie, bei einem Gewicht von 0,3 steigt die Kurve knapp "
+"über 90 % steil an und flacht dann ab, und bei einem Gewicht von 3 bleibt die Kurve zunächst "
+"niedrig und steigt knapp unter 96 % steil an."
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"Individual desirability for purity. Left: a maximize goal, scoring 0 at or below 90% and 1 at or "
+"above 96%. Middle: a target goal at 93%. Right: the effect of the weight on a maximize goal, at "
+":math:`w` = 0.3, 1 and 3."
+msgstr ""
+"Individuelle Erwünschtheit der Reinheit. Links: Ziel Maximieren, mit Bewertung 0 bei höchstens "
+"90 % und 1 bei mindestens 96 %. Mitte: Zielwert bei 93 %. Rechts: der Effekt des Gewichts beim "
+"Ziel Maximieren, für :math:`w` = 0,3, 1 und 3."
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"For this example the ramps run from each specification limit to a round value near the best the "
+"region can deliver: profit from $725 to $740 per day, purity from 90% to 96%. Setting :math:`L` at"
+" the specification limit means a setting that misses the specification scores zero, which ties the"
+" desirability to the sweet-spot boundary already drawn."
+msgstr ""
+"In diesem Beispiel verlaufen die Rampen von der jeweiligen Spezifikationsgrenze bis zu einem "
+"runden Wert nahe dem Besten, was im Bereich erreichbar ist: beim Gewinn von 725 bis 740 US-Dollar "
+"pro Tag, bei der Reinheit von 90 % bis 96 %. Da :math:`L` auf der Spezifikationsgrenze liegt, "
+"erhält eine Einstellung, die die Spezifikation verfehlt, die Bewertung null. Damit ist die "
+"Erwünschtheit an die bereits gezeichnete Grenze des zulässigen Bereichs gebunden."
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"The individual desirabilities are combined into an *overall desirability* :math:`D`, the geometric"
+" mean of the individual values:"
+msgstr ""
+"Die individuellen Erwünschtheiten werden zu einer *Gesamterwünschtheit* :math:`D` zusammengefasst,"
+" dem geometrischen Mittel der einzelnen Werte:"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"The exponents :math:`r_i` are the :index:`importances <pair: importance; desirability>`, and they "
+"set how much each response counts relative to the others. With all of them equal, :math:`D` is the"
+" unweighted geometric mean that Derringer and Suich use. The weight :math:`w` and the importance "
+":math:`r` are easy to confuse, so it is worth separating them: the weight shapes one response's "
+"own ramp, and the importance sets how heavily that response's grade counts when the grades are "
+"combined."
+msgstr ""
+"Die Exponenten :math:`r_i` sind die :index:`Wichtigkeiten <pair: importance; desirability>`; sie "
+"legen fest, wie stark jede Zielgröße im Vergleich zu den anderen zählt. Sind sie alle gleich, so "
+"ist :math:`D` das ungewichtete geometrische Mittel, das Derringer und Suich verwenden. Das Gewicht"
+" :math:`w` und die Wichtigkeit :math:`r` sind leicht zu verwechseln, deshalb lohnt es sich, sie "
+"auseinanderzuhalten: Das Gewicht formt die Rampe einer einzelnen Zielgröße, und die Wichtigkeit "
+"legt fest, wie stark die Bewertung dieser Zielgröße beim Zusammenfassen zählt."
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"The geometric mean has a consequence that is the whole reason for using it rather than an average."
+" If any single :math:`d_i` is zero, :math:`D` is zero, whatever the others are. A setting that "
+"misses one specification outright cannot be compensated for by doing well elsewhere. An arithmetic"
+" mean would allow exactly that compensation."
+msgstr ""
+"Das geometrische Mittel hat eine Folge, und sie ist der eigentliche Grund, es anstelle eines "
+"Durchschnitts zu verwenden. Ist ein einziges :math:`d_i` null, so ist auch :math:`D` null, gleich "
+"welche Werte die anderen haben. Eine Einstellung, die eine Spezifikation klar verfehlt, lässt sich"
+" nicht durch gute Werte an anderer Stelle ausgleichen. Ein arithmetisches Mittel würde genau "
+"diesen Ausgleich zulassen."
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"The overall desirability is highest at :math:`T` = 339.8 K and :math:`S` = 1.64 g/L, where the "
+"fitted profit is $732 per day and the fitted purity is 93.5%. Neither response is at its own best "
+"there. Profit could reach $740 and purity could reach 95.2%, but not at the same setting, and this"
+" is the compromise the chosen ramps and importances imply."
+msgstr ""
+"Die Gesamterwünschtheit ist bei :math:`T` = 339,8 K und :math:`S` = 1,64 g/L am höchsten; dort "
+"beträgt der Gewinn nach dem Modell 732 US-Dollar pro Tag und die Reinheit 93,5 %. Keine der beiden"
+" Zielgrößen erreicht dort ihren eigenen Bestwert. Der Gewinn könnte 740 US-Dollar und die Reinheit"
+" 95,2 % erreichen, aber nicht bei derselben Einstellung; dies ist der Kompromiss, der sich aus den"
+" gewählten Rampen und Wichtigkeiten ergibt."
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"One detail about the region being searched. The search runs over the coded cube, from :math:`-1` "
+"to :math:`+1` on each factor, which is the region the four corner runs span. The axial runs of "
+"this central composite design sit further out, at 1.41 coded units, so the experiment covers a "
+"little more ground than the cube. Passing ``search_bounds=(-alpha, alpha)`` searches that wider "
+"region instead. For this optimum it makes no difference, because it is already inside the cube, "
+"but it matters for an optimum that sits on the cube face."
+msgstr ""
+"Eine Einzelheit zum durchsuchten Bereich: Die Suche läuft über den kodierten Würfel, bei jedem "
+"Faktor von :math:`-1` bis :math:`+1`; das ist der Bereich, den die vier Läufe an den Eckpunkten "
+"aufspannen. Die axialen Läufe dieses zentral zusammengesetzten Versuchsplans liegen weiter außen, "
+"bei 1,41 kodierten Einheiten, sodass der Versuch einen etwas größeren Bereich abdeckt als der "
+"Würfel. Mit ``search_bounds=(-alpha, alpha)`` wird stattdessen dieser größere Bereich durchsucht. "
+"Für dieses Optimum macht das keinen Unterschied, weil es bereits im Inneren des Würfels liegt; für"
+" ein Optimum auf einer Seitenfläche des Würfels ist es dagegen wichtig."
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"A filled contour plot titled Overall desirability, and the setting that maximizes it, over "
+"temperature from 339 to 347 K and substrate concentration from 1.40 to 1.80 g/L. The overall "
+"desirability, D, is above zero only in a region at the left of the plot, below about 344 K and "
+"between about 1.43 and 1.80 g/L. It rises towards a star near 339.8 K and 1.64 g/L, where it is "
+"about 0.5. Over the rest of the plot it is zero."
+msgstr ""
+"Ein ausgefülltes Konturdiagramm mit dem Titel Overall desirability, and the setting that maximizes"
+" it (Gesamterwünschtheit und die Einstellung, die sie maximiert), mit der Temperatur von 339 bis "
+"347 K und der Substratkonzentration von 1,40 bis 1,80 g/L. Die Gesamterwünschtheit, D, ist nur in "
+"einem Bereich links im Diagramm größer als null, unterhalb von etwa 344 K und zwischen etwa 1,43 "
+"und 1,80 g/L. Sie steigt zu einem Stern nahe 339,8 K und 1,64 g/L hin an, wo sie etwa 0,5 beträgt."
+" Im übrigen Diagramm ist sie null."
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"Overall desirability across the region. The flat pale area is where at least one response misses "
+"its specification, so :math:`D` = 0. The star marks the maximum. Compare the boundary of the "
+"coloured area with the sweet spot drawn earlier: they are the same boundary, because each ramp was"
+" started at its specification limit."
+msgstr ""
+"Gesamterwünschtheit über den Bereich. Die gleichmäßig blasse Fläche ist der Teil, in dem "
+"mindestens eine Zielgröße ihre Spezifikation verfehlt, sodass :math:`D` = 0. Der Stern markiert "
+"das Maximum. Vergleichen Sie die Grenze der farbigen Fläche mit dem zuvor gezeichneten zulässigen "
+"Bereich: Es ist dieselbe Grenze, weil jede Rampe an ihrer Spezifikationsgrenze beginnt."
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"Because the ramps and importances are choices, it is worth seeing how much the answer depends on "
+"them. Counting profit three times as heavily as purity, and then the reverse:"
+msgstr ""
+"Da die Rampen und Wichtigkeiten frei gewählt sind, lohnt es sich anzusehen, wie stark das Ergebnis"
+" von ihnen abhängt. Zuerst zählt der Gewinn dreimal so stark wie die Reinheit, dann umgekehrt:"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"Both answers stay inside the sweet spot, and both move in the direction the importance would "
+"suggest: favouring profit raises the temperature and gives up purity, and favouring purity does "
+"the reverse. The spread between the two, about 2 K in temperature, is a measure of how much the "
+"choice of importances matters here. The purity-weighted answer lies on the face of the cube that "
+"was searched, so the search bound limits it: searched out to the axial runs, it moves to 338.5 K "
+"and the spread becomes 2.6 K. Note that the value of :math:`D` cannot be compared across different"
+" importance settings, since the exponents that define it have changed."
+msgstr ""
+"Beide Ergebnisse bleiben im zulässigen Bereich, und beide verschieben sich in die Richtung, die "
+"die Wichtigkeit erwarten lässt: Bevorzugt man den Gewinn, steigt die Temperatur und die Reinheit "
+"sinkt; bevorzugt man die Reinheit, ist es umgekehrt. Der Abstand zwischen beiden, etwa 2 K in der "
+"Temperatur, ist ein Maß dafür, wie stark sich die Wahl der Wichtigkeiten hier auswirkt. Das "
+"Ergebnis mit stärker gewichteter Reinheit liegt auf einer Seitenfläche des durchsuchten Würfels, "
+"wird also durch die Suchgrenze beschränkt: Sucht man bis zu den axialen Läufen, so verschiebt es "
+"sich auf 338,5 K, und der Abstand wird zu 2,6 K. Beachten Sie, dass der Wert von :math:`D` bei "
+"verschiedenen Wichtigkeiten nicht vergleichbar ist, da sich die Exponenten geändert haben, die ihn"
+" definieren."
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid "One principal response, the others as constraints"
+msgstr "Eine Hauptzielgröße, die anderen als Nebenbedingungen"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"A third route optimizes one response, the principal one, and treats each of the others as a "
+"constraint that must stay within its limit. On the overlaid contour plot of the :ref:`sweet spot "
+"<DOE-sweet-spot>` this is the setting inside the purity boundary with the highest profit contour. "
+"Unlike the sweet spot it returns one setting, and unlike desirability it needs no ramps or "
+"importances, only a choice of which response leads."
+msgstr ""
+"Ein dritter Weg optimiert eine Zielgröße, die Hauptzielgröße, und behandelt jede der anderen als "
+"Nebenbedingung, die innerhalb ihrer Grenze bleiben muss. Im überlagerten Konturdiagramm des "
+":ref:`zulässigen Bereichs <DOE-sweet-spot>` ist das die Einstellung innerhalb der Reinheitsgrenze "
+"mit der höchsten Konturlinie des Gewinns. Anders als der zulässige Bereich liefert dieser Weg eine"
+" einzige Einstellung, und anders als die Erwünschtheit braucht er weder Rampen noch Wichtigkeiten,"
+" sondern nur die Entscheidung, welche Zielgröße die Hauptzielgröße ist."
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"With profit as the principal response and purity held at 90% or more, the answer is :math:`T` = "
+"342.9 K and :math:`S` = 1.61 g/L, with a fitted profit of $738 per day. The fitted purity sits "
+"exactly on its limit, because the best profit setting breaks that limit (its fitted purity is "
+"85.5%), so the optimizer raises profit until the purity constraint stops it. The chosen setting "
+"therefore has no margin: about half of single runs there would be expected to fall below 90%. "
+"Stating the limit with a margin, for example by requiring the lower prediction bound for purity to"
+" be at least 90%, keeps the setting inside it. The desirability optimum, by comparison, gave up "
+"$5.5 per day of profit for a fitted purity of 93.5%, 3.5 points above the 90% limit."
+msgstr ""
+"Mit dem Gewinn als Hauptzielgröße und einer Reinheit von mindestens 90 % lautet das Ergebnis "
+":math:`T` = 342,9 K und :math:`S` = 1,61 g/L, mit einem Gewinn nach dem Modell von 738 US-Dollar "
+"pro Tag. Die Reinheit nach dem Modell liegt genau auf ihrer Grenze, denn die Einstellung mit dem "
+"besten Gewinn verletzt diese Grenze (dort beträgt die Reinheit nach dem Modell 85,5 %); der "
+"Optimierer erhöht den Gewinn also, bis die Nebenbedingung für die Reinheit ihn aufhält. Die "
+"gewählte Einstellung hat daher keinen Spielraum: Bei etwa der Hälfte der einzelnen Läufe wäre dort"
+" eine Reinheit unter 90 % zu erwarten. Legt man die Grenze mit einem Spielraum fest, zum Beispiel "
+"indem man verlangt, dass die untere Grenze des Vorhersageintervalls der Reinheit mindestens 90 % "
+"beträgt, so bleibt die Einstellung innerhalb der Grenze. Zum Vergleich: Beim Optimum der "
+"Erwünschtheit wurde auf 5,5 US-Dollar Gewinn pro Tag verzichtet, und dafür betrug die Reinheit "
+"nach dem Modell 93,5 %, also 3,5 Prozentpunkte über der Grenze von 90 %."
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid "How well is the optimum known?"
+msgstr "Wie genau ist das Optimum bekannt?"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"The settings above come from fitted models, and the fitted values at those settings carry the same"
+" uncertainty as any other prediction from a least squares model. The :ref:`prediction interval "
+"<LS-prediction-interval>` at the optimum is the relevant quantity, since it covers a future single"
+" run rather than the long-run mean."
+msgstr ""
+"Die obigen Einstellungen stammen aus angepassten Modellen, und die angepassten Werte bei diesen "
+"Einstellungen haben dieselbe Unsicherheit wie jede andere Vorhersage aus einem Kleinste-Quadrate-"
+"Modell. Die maßgebliche Größe ist das :ref:`Vorhersageintervall <LS-prediction-interval>` am "
+"Optimum, da es sich auf einen einzelnen künftigen Lauf bezieht und nicht auf den langfristigen "
+"Mittelwert."
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"Both prediction intervals stay on the acceptable side of their specifications, so the optimum is "
+"not merely predicted to pass but is expected to pass on a single future run. Each is a separate "
+"interval, from a fit with 3 residual degrees of freedom, so the confidence that both responses "
+"fall inside their intervals on the same run is below that of either interval alone. The profit "
+"interval is the tighter case: its lower bound of $727 per day sits only about $2 above the $725 "
+"specification. A setting whose interval straddled a specification limit would be predicted to meet"
+" it while being quite capable of missing it in practice, which is a different situation from the "
+"point estimate alone."
+msgstr ""
+"Beide Vorhersageintervalle bleiben auf der annehmbaren Seite ihrer Spezifikationen. Das Optimum "
+"hält die Spezifikationen also nicht nur nach der Vorhersage ein, sondern dies ist auch bei einem "
+"einzelnen künftigen Lauf zu erwarten. Jedes Intervall gilt für sich, aus einer Anpassung mit 3 "
+"Freiheitsgraden der Residuen; die Konfidenz dafür, dass beide Zielgrößen im selben Lauf innerhalb "
+"ihrer Intervalle liegen, ist daher geringer als bei jedem der Intervalle allein. Beim Gewinn ist "
+"es knapper: Die untere Grenze seines Intervalls von 727 US-Dollar pro Tag liegt nur etwa 2 US-"
+"Dollar über der Spezifikation von 725 US-Dollar. Bei einer Einstellung, deren Intervall eine "
+"Spezifikationsgrenze einschließt, würde man vorhersagen, dass sie die Spezifikation einhält, "
+"obwohl sie diese in der Praxis durchaus verfehlen kann; das ist eine andere Situation, als die "
+"Punktschätzung allein vermuten lässt."
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"As with any response surface result, the optimum is a prediction and the :ref:`next step is to run"
+" it <DOE-general-approach>`. A confirmation run at the chosen settings, compared against these "
+"intervals, is what turns the prediction into a result."
+msgstr ""
+"Wie bei jedem Ergebnis aus einer Wirkungsfläche ist das Optimum eine Vorhersage, und der "
+":ref:`nächste Schritt ist, es durch einen Versuch zu prüfen <DOE-general-approach>`. Erst ein "
+"Bestätigungslauf bei den gewählten Einstellungen, verglichen mit diesen Intervallen, macht aus der"
+" Vorhersage ein Ergebnis."
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid "Comparing the four approaches"
+msgstr "Die vier Ansätze im Vergleich"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid "Four ways of handling several responses have now appeared in this chapter."
+msgstr "In diesem Kapitel sind nun vier Wege vorgekommen, mit mehreren Zielgrößen umzugehen."
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid "Approach"
+msgstr "Ansatz"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid "What it needs"
+msgstr "Was er benötigt"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid "What it gives back"
+msgstr "Was er liefert"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid "Combine into one response, such as profit"
+msgstr "Zu einer Zielgröße zusammenfassen, zum Beispiel Gewinn"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid "The relative value of each outcome, in common units, known before the analysis"
+msgstr "Den relativen Wert jedes Ergebnisses, in gemeinsamen Einheiten, vor der Auswertung bekannt"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"A single response, so the ordinary tools apply unchanged: contours, steepest ascent, a single "
+"optimum"
+msgstr ""
+"Eine einzige Zielgröße, sodass die üblichen Werkzeuge unverändert gelten: Konturdiagramme, "
+"steilster Anstieg, ein einziges Optimum"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid "Sweet spot"
+msgstr "Zulässiger Bereich"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid "A specification limit for each response"
+msgstr "Eine Spezifikationsgrenze für jede Zielgröße"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid "A region of acceptable settings, with no ranking inside it; can be empty"
+msgstr "Einen Bereich annehmbarer Einstellungen ohne Rangfolge in seinem Inneren; er kann leer sein"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid "A ramp for each response, and an importance for each"
+msgstr "Eine Rampe und eine Wichtigkeit für jede Zielgröße"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid "A single setting, and a surface that ranks every point in the region"
+msgstr ""
+"Eine einzige Einstellung und eine Fläche, die jeden Punkt des Bereichs in eine Rangfolge bringt"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid "Principal response with constraints"
+msgstr "Hauptzielgröße mit Nebenbedingungen"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid "A choice of which response leads, and a limit for each of the others"
+msgstr "Die Wahl der Hauptzielgröße und eine Grenze für jede der anderen"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid "A single setting, which can sit exactly on a limit, with no margin"
+msgstr "Eine einzige Einstellung, die genau auf einer Grenze liegen kann, ohne Spielraum"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"The four differ in where the judgement is placed rather than in how much of it is required. "
+"Combining into one response puts the judgement in the cost model, before any data are seen. The "
+"sweet spot puts it in the specification limits, and then stops, leaving the final choice within "
+"the region to the operator. Desirability puts it in the ramps and importances, and carries it "
+"through to a single recommended setting. A principal response with constraints puts it in the "
+"choice of which response leads."
+msgstr ""
+"Die vier Ansätze unterscheiden sich darin, an welcher Stelle die Abwägung stattfindet, und nicht "
+"darin, wie viel davon nötig ist. Beim Zusammenfassen zu einer Zielgröße steckt sie im "
+"Kostenmodell, bevor irgendwelche Daten vorliegen. Beim zulässigen Bereich steckt sie in den "
+"Spezifikationsgrenzen; der Ansatz hört dort auf und überlässt die endgültige Wahl innerhalb des "
+"Bereichs dem Betriebspersonal. Bei der Erwünschtheit steckt sie in den Rampen und Wichtigkeiten "
+"und wird bis zu einer einzigen empfohlenen Einstellung durchgeführt. Bei einer Hauptzielgröße mit "
+"Nebenbedingungen steckt sie in der Wahl der Hauptzielgröße."
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"Which fits depends on what is available and on what is wanted. When the costs are genuinely known,"
+" combining into one response uses that knowledge and keeps the analysis simple. When the "
+"requirements are contractual limits rather than values to be traded, the sweet spot matches the "
+"question being asked. When a single recommendation is needed and the relative priorities can be "
+"stated, desirability provides one, at the cost of making those priorities explicit and, as shown "
+"above, of an answer that moves when they change. When one response clearly matters most and the "
+"others only need to stay within limits, optimizing the principal response under those limits "
+"matches that ranking, though the setting can sit exactly on one of the limits."
+msgstr ""
+"Welcher Ansatz passt, hängt davon ab, was verfügbar ist und was gewünscht wird. Wenn die Kosten "
+"wirklich bekannt sind, nutzt das Zusammenfassen zu einer Zielgröße dieses Wissen und hält die "
+"Auswertung einfach. Wenn die Anforderungen vertragliche Grenzen sind und keine Werte, die man "
+"gegeneinander abwägt, entspricht der zulässige Bereich der gestellten Frage. Wenn eine einzige "
+"Empfehlung gebraucht wird und sich die relativen Prioritäten angeben lassen, liefert die "
+"Erwünschtheit eine solche Empfehlung. Dafür müssen diese Prioritäten offengelegt werden, und das "
+"Ergebnis verschiebt sich, wie oben gezeigt, wenn sie sich ändern. Wenn eine Zielgröße klar die "
+"wichtigste ist und die anderen nur innerhalb von Grenzen bleiben müssen, entspricht es dieser "
+"Rangfolge, die Hauptzielgröße unter diesen Grenzen zu optimieren; die Einstellung kann allerdings "
+"genau auf einer der Grenzen liegen."
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"Nothing prevents using more than one. Drawing the sweet spot before running the optimizer costs "
+"one plot and shows whether a compromise exists at all, which is worth knowing before interpreting "
+"any single recommended setting."
+msgstr ""
+"Man kann auch mehr als einen Ansatz verwenden. Den zulässigen Bereich zu zeichnen, bevor man den "
+"Optimierer startet, kostet ein Diagramm und zeigt, ob es überhaupt einen Kompromiss gibt; das "
+"sollte man wissen, bevor man eine einzelne empfohlene Einstellung interpretiert."
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid "References and readings"
+msgstr "Literatur und weiterführende Lektüre"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"George Derringer and Ronald Suich, \"`Simultaneous Optimization of Several Response Variables "
+"<https://doi.org/10.1080/00224065.1980.11980968>`_\", *Journal of Quality Technology*, **12**, "
+"214-219, 1980. The paper that introduced the desirability functions used here."
+msgstr ""
+"George Derringer und Ronald Suich, \"`Simultaneous Optimization of Several Response Variables "
+"<https://doi.org/10.1080/00224065.1980.11980968>`__\", *Journal of Quality Technology*, **12**, "
+"214-219, 1980. Der Aufsatz, in dem die hier verwendeten Erwünschtheitsfunktionen eingeführt "
+"wurden."
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"E. C. Harrington, Jr., \"The Desirability Function\", *Industrial Quality Control*, **21** (10), "
+"494-498, 1965. The paper that introduced the desirability approach, with exponential functions in "
+"place of the ramps."
+msgstr ""
+"E. C. Harrington, Jr., \"The Desirability Function\", *Industrial Quality Control*, **21** (10), "
+"494-498, 1965. Der Aufsatz, in dem der Ansatz der Erwünschtheit eingeführt wurde, mit "
+"Exponentialfunktionen anstelle der Rampen."
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"George Derringer, \"A Balancing Act: Optimizing a Product's Properties\", *Quality Progress*, "
+"**27**, 51-58, 1994. A later, less formal account by the same author, with guidance on choosing "
+"the weights and importances."
+msgstr ""
+"George Derringer, \"A Balancing Act: Optimizing a Product's Properties\", *Quality Progress*, "
+"**27**, 51-58, 1994. Eine spätere, weniger formale Darstellung desselben Autors, mit Hinweisen zur"
+" Wahl der Gewichte und Wichtigkeiten."
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"Raymond Myers, Douglas Montgomery and Christine Anderson-Cook, *Response Surface Methodology*, the"
+" chapter on multiple response optimization, which covers both the overlaid contour and "
+"desirability approaches, and the constrained-optimization alternative."
+msgstr ""
+"Raymond Myers, Douglas Montgomery und Christine Anderson-Cook, *Response Surface Methodology*, das"
+" Kapitel über die Optimierung mehrerer Zielgrößen. Es behandelt sowohl das überlagerte "
+"Konturdiagramm als auch die Erwünschtheit sowie als Alternative die Optimierung unter "
+"Nebenbedingungen."
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid "Summary"
+msgstr "Zusammenfassung"
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"Several responses can be handled by folding them into one number, by finding the region where all "
+"of them meet specification, by grading each one and optimizing the combined grade, or by "
+"optimizing one principal response with the others as constraints. Each moves the judgement to a "
+"different place; none removes it."
+msgstr ""
+"Mit mehreren Zielgrößen kann man umgehen, indem man sie zu einer Zahl zusammenfasst, indem man den"
+" Bereich sucht, in dem alle ihre Spezifikation einhalten, indem man jede einzeln bewertet und die "
+"zusammengefasste Bewertung optimiert, oder indem man eine Hauptzielgröße optimiert und die anderen"
+" als Nebenbedingungen behandelt. Jeder Ansatz verlegt die Abwägung an eine andere Stelle; keiner "
+"macht sie überflüssig."
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"The sweet spot is the set of settings meeting every specification at once. It ranks nothing inside"
+" it, and it can be empty, which is a useful finding rather than a failure."
+msgstr ""
+"Der zulässige Bereich ist die Menge der Einstellungen, die alle Spezifikationen zugleich "
+"einhalten. Er stellt keine Rangfolge in seinem Inneren auf, und er kann leer sein; das ist eine "
+"nützliche Erkenntnis und kein Versagen."
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"Individual desirability grades one response from 0 to 1 between a pair of limits, with a weight "
+"controlling the shape of the ramp. Overall desirability is the geometric mean of the individual "
+"grades, weighted by importances, so that a single failed specification drives the overall value to"
+" zero."
+msgstr ""
+"Die individuelle Erwünschtheit bewertet eine Zielgröße zwischen zwei Grenzen von 0 bis 1, wobei "
+"ein Gewicht die Form der Rampe steuert. Die Gesamterwünschtheit ist das geometrische Mittel der "
+"einzelnen Bewertungen, gewichtet mit den Wichtigkeiten, sodass eine einzige verfehlte "
+"Spezifikation den Gesamtwert auf null bringt."
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"The weight shapes one response's own ramp; the importance sets how heavily that response counts "
+"against the others. They are different parameters."
+msgstr ""
+"Das Gewicht formt die Rampe einer einzelnen Zielgröße; die Wichtigkeit legt fest, wie stark diese "
+"Zielgröße gegenüber den anderen zählt. Es sind verschiedene Parameter."
+
+#: design-analysis-experiments/multi-response-optimization.rst
+msgid ""
+"The recommended setting is a prediction. Report the prediction interval for each response at that "
+"setting, and confirm it with a run before treating it as established."
+msgstr ""
+"Die empfohlene Einstellung ist eine Vorhersage. Geben Sie für jede Zielgröße das "
+"Vorhersageintervall bei dieser Einstellung an, und bestätigen Sie die Einstellung durch einen "
+"Versuchslauf, bevor Sie sie als gesichert betrachten."

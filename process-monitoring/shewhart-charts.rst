@@ -99,6 +99,15 @@ The next hurdle is :math:`\sigma`. Define :math:`s_k` to be the standard deviati
 
 ..	See Devore, page 683
 
+With one measurement per time point there are no subgroups (:math:`n=1`), and so no :math:`s_k`. Estimate
+:math:`\sigma` from the :index:`moving range` instead, which is the absolute difference between each value
+and the one before it: :math:`\widehat{\sigma} = \overline{MR}/1.128`. Here :math:`\overline{MR}` is the
+average moving range, and 1.128 is the average distance between two values from a normal distribution with
+:math:`\sigma = 1`. A slow drift in the phase 1 data inflates this estimate less than it inflates the
+standard deviation of all the values. Positive autocorrelation makes the estimate too small, because
+successive values are then close together: see the section on :ref:`autocorrelated data
+<monitoring_autocorrelated_data>`.
+
 More generally, using the :math:`\Gamma(...)` function, for example ``math.gamma(...)`` in Python, you can reproduce the above :math:`a_n` values.
 
 .. math::

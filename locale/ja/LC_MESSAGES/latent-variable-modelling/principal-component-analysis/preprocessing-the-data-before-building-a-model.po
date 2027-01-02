@@ -1,0 +1,250 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: latent-variable-modelling/principal-component-analysis/preprocessing-the-data-before-building-a-model.rst
+msgid "Preprocessing the data before building a model"
+msgstr "モデルを構築する前のデータの前処理"
+
+#: latent-variable-modelling/principal-component-analysis/preprocessing-the-data-before-building-a-model.rst
+msgid ""
+"The previous sections of this chapter considered the interpretation of a PCA latent variable "
+"model. From this section onwards we return to filling important gaps in our knowledge. There are 3"
+" major steps to building any latent variable model:"
+msgstr ""
+"この章のこれまでの節では、PCA の潜在変数モデルの解釈を扱いました。この節からは、まだ説明していない重要な事項に戻ります。どのような潜在変数モデルを構築する場合にも、3 つの主な段階があります。"
+
+#: latent-variable-modelling/principal-component-analysis/preprocessing-the-data-before-building-a-model.rst
+msgid "Preprocessing the data"
+msgstr "データを前処理する"
+
+#: latent-variable-modelling/principal-component-analysis/preprocessing-the-data-before-building-a-model.rst
+msgid "Building the latent variable model in the :ref:`algorithms section <LVM_algorithms_for_PCA>`"
+msgstr ":ref:`アルゴリズムの節 <LVM_algorithms_for_PCA>`\\ で、潜在変数モデルを構築する"
+
+#: latent-variable-modelling/principal-component-analysis/preprocessing-the-data-before-building-a-model.rst
+msgid ""
+":ref:`Testing the model <LVM_testing_PCA_models>`, including testing for the number of components "
+"to use."
+msgstr ":ref:`モデルをテストする <LVM_testing_PCA_models>`\\ （使う成分の数のテストも含む）"
+
+#: latent-variable-modelling/principal-component-analysis/preprocessing-the-data-before-building-a-model.rst
+msgid "We discuss the first step in this section, and the next two steps after that."
+msgstr "この節では最初の段階を説明し、その後に次の二つの段階を説明します。"
+
+#: latent-variable-modelling/principal-component-analysis/preprocessing-the-data-before-building-a-model.rst
+msgid ""
+"There are a number of possibilities for data preprocessing. We mainly discuss centering and "
+"scaling in this section, but outline a few other tools first. These steps are usually univariate, "
+"i.e. they are applied separately to each column in the raw data matrix |Xraw|. We call the matrix "
+"of preprocessed data |X|, this is the matrix that is then presented to the algorithm to build the "
+"latent variable model. Latent variable algorithms seldom work on the raw data."
+msgstr ""
+"データの前処理にはいろいろな方法があります。この節では主に中心化とスケーリングを説明しますが、その前にほかのいくつかの道具を概説します。これらの処理は通常、単変量です。つまり、生データの行列 "
+"|Xraw| の各列に別々に適用します。前処理したデータの行列を |X| "
+"と呼びます。潜在変数モデルを構築するアルゴリズムに渡すのは、この行列です。潜在変数のアルゴリズムを生データにそのまま使うことは、ほとんどありません。"
+
+#: latent-variable-modelling/principal-component-analysis/preprocessing-the-data-before-building-a-model.rst
+msgid "**Transformations**"
+msgstr "**変換**"
+
+#: latent-variable-modelling/principal-component-analysis/preprocessing-the-data-before-building-a-model.rst
+msgid ""
+"The columns in |Xraw| can be transformed: log, square-root and various powers (-1, -0.5, 0.5, 2) "
+"are popular options. These are used to reduce the effect of extreme measurements (e.g. log "
+"transforms), or because the transformed variable is known to be more correlated with the other "
+"variables. An example of this is in a distillation column: the inverse of the absolute temperature"
+" is known, from first-principles modelling (the Clausius-Clapeyron relationship), to be linearly "
+"related to the logarithm of the vapour pressure. Using the untransformed variable will lead to an "
+"adequate model, but the transformed variable, e.g. using the inverse temperature, can lead to a "
+"better model."
+msgstr ""
+"|Xraw| "
+"の列は変換することができます。対数、平方根、さまざまなべき乗（-1、-0.5、0.5、2）がよく使われます。変換を使うのは、極端な測定値の影響を小さくするため（対数変換など）、あるいは、変換した変数のほうがほかの変数との相関が高いと分かっているためです。その一例が蒸留塔に見られます。絶対温度の逆数が蒸気圧の対数と線形の関係にあることが、第一原理モデリング（Clausius-"
+"Clapeyron の関係式）から知られています。変換していない変数を使っても十分なモデルは得られますが、温度の逆数のように変換した変数を使うと、より良いモデルが得られることがあります。"
+
+#: latent-variable-modelling/principal-component-analysis/preprocessing-the-data-before-building-a-model.rst
+msgid ""
+"The tools we considered earlier on visualization and univariate distributions (histograms) can "
+"help assess which variables require transformation. But one's knowledge of the system is the most "
+"useful guide for knowing which transformations to apply. Note: latent variable models do not "
+"require each column in |Xraw| to be normally distributed: any type of quantitative variable may be"
+" used."
+msgstr ""
+"可視化と単変量の分布（ヒストグラム）のところで扱った道具は、どの変数に変換が必要かを判断するのに役立ちます。しかし、どの変換を適用すべきかを知るうえで最も役に立つ手がかりは、システムについての知識です。なお、潜在変数モデルでは、\\"
+" |Xraw| の各列が正規分布に従う必要はありません。どのような種類の量的変数でも使えます。"
+
+#: latent-variable-modelling/principal-component-analysis/preprocessing-the-data-before-building-a-model.rst
+msgid "**Expanding the X-matrix**"
+msgstr "**X 行列の拡張**"
+
+#: latent-variable-modelling/principal-component-analysis/preprocessing-the-data-before-building-a-model.rst
+msgid ""
+"Additional columns can and should be added to the |X|-matrix.  This is frequently done in "
+"engineering systems where we can augment |Xraw| with columns containing heat, mass, and energy "
+"balances. It might be useful to add certain dimensionless numbers or other quantities that can be "
+"derived from the raw data."
+msgstr ""
+"|X| 行列には列を追加することができ、また追加すべきです。これは工学システムではよく行われ、熱収支、物質収支、エネルギー収支を含む列を |Xraw| "
+"に加えることができます。特定の無次元数や、生データから導けるほかの量を加えることも、役に立つかもしれません。"
+
+#: latent-variable-modelling/principal-component-analysis/preprocessing-the-data-before-building-a-model.rst
+msgid ""
+"Another step that is applied, usually to experimental data, is to add square and cross terms. For "
+"example, if 3 of the columns in |Xraw| were from a factorial designed experiment with center "
+"points, then augment |Xraw| with columns containing interaction terms: :math:`x_1x_2, \\,\\, "
+"x_1x_3, \\,\\, x_2x_3`. If face points or axial points (such as from a central composite design) "
+"were used, then also add the square terms to estimate the quadratic effects: :math:`x_1^2, \\,\\, "
+"x_2^2, \\,\\, x_3^2`. Form the square and cross terms from the centered (or coded :math:`-1` to "
+":math:`+1`) variables, then center and scale the new columns like any other: the square of a raw "
+"variable that is far from zero is almost perfectly correlated with the variable itself. When "
+"studying experimental data with latent variable methods (PCA or PLS), also add columns related to "
+"measured disturbance variables, often called :index:`covariates`, and :index:`blocking` variables "
+"- you won't know if they are important if they are not included."
+msgstr ""
+"もう一つの処理は、通常は実験データに適用するもので、二乗項と交差項を加えることです。たとえば、\\ |Xraw| の列のうち 3 "
+"列が、中心点を含む要因計画の実験から得られたものであれば、交互作用項 :math:`x_1x_2, \\,\\, x_1x_3, \\,\\, x_2x_3` を含む列を |Xraw| "
+"に加えます。面心点や（中心複合計画などの）軸点を使った場合は、二次の効果を推定するために、二乗項 :math:`x_1^2, \\,\\, x_2^2, \\,\\, x_3^2` "
+"も加えます。二乗項と交差項は、中心化した変数（または :math:`-1` から :math:`+1` "
+"にコード化した変数）から作り、その新しい列を、ほかの列と同じように中心化してスケーリングします。ゼロから遠く離れた生の変数の二乗は、その変数自体とほぼ完全に相関するからです。潜在変数の手法（PCA"
+" や PLS）で実験データを調べるときには、測定した外乱変数（しばしば\\ :index:`共変量 <covariates>`\\ と呼ばれます）に関する列と、\\ :index:`ブロック "
+"<blocking>`\\ 変数も加えます。含めなければ、それらが重要かどうかは分かりません。"
+
+#: latent-variable-modelling/principal-component-analysis/preprocessing-the-data-before-building-a-model.rst
+msgid ""
+"The *general rule* is: add as many columns into |Xraw| as possible for the initial analysis. You "
+"can always prune out the columns later on if they are shown to be uninformative."
+msgstr "**一般的な規則**\\ は、最初の解析では、できるだけ多くの列を |Xraw| に加えることです。情報をもたないと分かった列は、後からいつでも取り除くことができます。"
+
+#: latent-variable-modelling/principal-component-analysis/preprocessing-the-data-before-building-a-model.rst
+msgid "**Dealing with outliers**"
+msgstr "**外れ値の扱い**"
+
+#: latent-variable-modelling/principal-component-analysis/preprocessing-the-data-before-building-a-model.rst
+msgid ""
+"Users often go through a phase of pruning outliers prior to building a latent variable model.  "
+"There are often *uninteresting* outliers, for example when a temperature sensor goes off-line and "
+"provides a default reading of 0.0 instead of its usual values in the range of 300 to 400 K.  The "
+"automated tools used to do this are known by names such as :index:`trimming <single: trimming>` "
+"and :index:`winsorizing <single: winsorizing>`. Trimming removes the upper and lower "
+":math:`\\alpha` percent of each column's values. Winsorizing keeps those observations, but "
+"replaces their values with the value at that percentile. But care should be taken with these "
+"automated approaches, since the most interesting observations are often in the outliers."
+msgstr ""
+"潜在変数モデルを構築する前に、外れ値を取り除く段階を設けることがよくあります。\\ **興味の対象にならない**\\ 外れ値も多くあります。たとえば、温度センサーがオフラインになり、通常の 300"
+" から 400 K の範囲の値ではなく、既定値の 0.0 を示す場合です。これを行う自動化された道具は、\\ :index:`トリミング <single: trimming>`\\ （\\ "
+"*trimming*\\ ）や\\ :index:`ウィンザー化 <single: winsorizing>`\\ （\\ *winsorizing*\\ "
+"）といった名前で知られています。トリミングは、各列の値のうち、上側と下側の :math:`\\alpha` "
+"パーセントを取り除きます。ウィンザー化は、それらの観測を残しますが、その値を、該当するパーセンタイルの値に置き換えます。ただし、最も興味深い観測が外れ値の中にあることが多いので、こうした自動化された方法は注意して使う必要があります。"
+
+#: latent-variable-modelling/principal-component-analysis/preprocessing-the-data-before-building-a-model.rst
+msgid ""
+"The course of action when removing outliers is to always mark their values as missing just for "
+"that variable in |Xraw|, rather than removing the entire row in |Xraw|. We do this because we can "
+"use the algorithms to calculate the latent variable model when missing data are present within a "
+"row."
+msgstr ""
+"外れ値を取り除くときは、\\ |Xraw| の行全体を削除するのではなく、必ず |Xraw| "
+"のその変数の値だけを欠測とします。このようにするのは、行の中に欠測データがあっても、アルゴリズムを使って潜在変数モデルを計算できるからです。"
+
+#: latent-variable-modelling/principal-component-analysis/preprocessing-the-data-before-building-a-model.rst
+msgid "**Centering**"
+msgstr "**中心化**"
+
+#: latent-variable-modelling/principal-component-analysis/preprocessing-the-data-before-building-a-model.rst
+msgid ""
+":index:`Centering <single: centering>` moves the origin of the coordinate system to a new "
+"reference point, usually the mean of each of the :math:`K` variables (i.e. in "
+":math:`K`-dimensional space). Mean centering is effective and commonly used: after mean centering "
+"the mean of every column in |X| will be exactly 0.0. An example of mean centering was given in the"
+" :ref:`food texture example <LVM_food_texture_example>`."
+msgstr ""
+":index:`中心化 <single: centering>`\\ は、座標系の原点を新しい基準点に移します。基準点は通常、\\ :math:`K` 個の変数それぞれの平均です（つまり、\\ "
+":math:`K` 次元空間の中の点です）。平均による中心化は効果的で、よく使われます。平均による中心化の後は、\\ |X| のどの列の平均も正確に 0.0 "
+"になります。平均による中心化の例は、\\ :ref:`食品の食感の例 <LVM_food_texture_example>`\\ で示しました。"
+
+#: latent-variable-modelling/principal-component-analysis/preprocessing-the-data-before-building-a-model.rst
+msgid ""
+"As we learned in the section on :ref:`univariate data analysis <SECTION-univariate-review>`, the "
+"mean has a low resistance to outliers: any large outlier will distort the value of the mean. So "
+"users often resort to trimming their data and then mean centering. Centering each column around "
+"its median is a robust alternative: :index:`median centering <single: centering, about median>` "
+"avoids the trimming step, and simultaneously highlights any outliers. It has a consequence, "
+"though. The columns, and so the scores, no longer have a mean of exactly zero, while the variances"
+" of the scores and the |T2| limits in this chapter assume that they do. The examples in this book,"
+" and ``MCUVScaler`` in ``process_improve``, center about the mean."
+msgstr ""
+":ref:`単変量データ解析 <SECTION-univariate-review>`\\ "
+"のところで学んだように、平均は外れ値に対する抵抗性が低く、大きな外れ値があると平均の値がゆがみます。そのため、データをトリミングしてから、平均による中心化を行うことがよくあります。各列をその中央値で中心化するのは、頑健な代替法です。\\"
+" :index:`中央値による中心化 <single: centering, about median>`\\ "
+"では、トリミングの段階が不要になり、同時に外れ値が目立つようになります。ただし、それに伴う結果もあります。列の平均も、したがってスコアの平均も、正確にはゼロでなくなります。一方、この章のスコアの分散と"
+" |T2| の限界は、平均がゼロであると仮定しています。本書の例と、\\ ``process_improve`` の ``MCUVScaler`` では、平均で中心化します。"
+
+#: latent-variable-modelling/principal-component-analysis/preprocessing-the-data-before-building-a-model.rst
+msgid ""
+"The paper by `Bro and Smilde on centering and scaling "
+"<https://literature.learnche.org/item/36/centering-and-scaling-in-component-analysis>`_ (*Journal "
+"of Chemometrics*, **17**, 16-33, 2003) describes the two steps differently. Centering is a "
+"projection step, which fits a model that includes offsets. Scaling changes how the model is "
+"fitted: it is a way to use a weighted least squares objective, so it sets how much each column "
+"counts."
+msgstr ""
+"`中心化とスケーリングに関する Bro と Smilde の論文 <https://literature.learnche.org/item/36/centering-and-scaling-"
+"in-component-analysis>`__ (*Journal of Chemometrics*, **17**, 16-33, 2003) "
+"は、この二つの段階を違った形で説明しています。中心化は射影の段階で、オフセットを含むモデルを当てはめます。スケーリングは、モデルの当てはめ方を変えます。これは重み付き最小二乗の目的関数を使う一つの方法であり、各列をどの程度重視するかを決めます。"
+
+#: latent-variable-modelling/principal-component-analysis/preprocessing-the-data-before-building-a-model.rst
+msgid "**Scaling**"
+msgstr "**スケーリング**"
+
+#: latent-variable-modelling/principal-component-analysis/preprocessing-the-data-before-building-a-model.rst
+msgid ""
+":index:`Scaling <single: scaling>` is an important step in latent variable modelling. Scaling can "
+"be seen as a way of assigning weights, or relative importance, to each column in |Xraw|. If we "
+"don't know much about our data, then it is common to assign an equal weight to each column. We can"
+" do this by simply dividing each column by its standard deviation. After this scaling each column "
+"will have variance (and standard deviation) of exactly 1.0. This allows each column an equal "
+"opportunity of contributing to the model."
+msgstr ""
+":index:`スケーリング <single: scaling>`\\ は、潜在変数モデリングの重要な段階です。スケーリングは、\\ |Xraw| "
+"の各列に重み、すなわち相対的な重要度を割り当てる方法と見ることができます。データについてあまり知らない場合は、各列に等しい重みを割り当てるのが一般的です。それには、各列をその標準偏差で割るだけで済みます。このスケーリングの後は、各列の分散（と標準偏差）が正確に"
+" 1.0 になります。これにより、どの列にも、モデルに寄与する機会が等しく与えられます。"
+
+#: latent-variable-modelling/principal-component-analysis/preprocessing-the-data-before-building-a-model.rst
+msgid ""
+"This sort of scaling is called unit-variance scaling. When combined with mean centering you will "
+"see the terminology that the data have been :index:`autoscaled`."
+msgstr ""
+"この種のスケーリングを、単位分散スケーリングと呼びます。平均による中心化と組み合わせたときには、データを\\ :index:`オートスケーリング <autoscaled>`\\ "
+"した、という言い方を目にします。"
+
+#: latent-variable-modelling/principal-component-analysis/preprocessing-the-data-before-building-a-model.rst
+msgid ""
+"Imagine a variable that is mostly constant, just noise. It will have a small standard deviation. "
+"When dividing by the standard deviation we artificially inflate its variance to the level of the "
+"other, truly-varying variables. These noisy, uninformative variables can be removed from |Xraw|, "
+"or they can simply be multiplied by a smaller weight, so that their variance after preprocessing "
+"is less than 1.0. After unit-variance scaling, such a variable has small loading coefficients in "
+"the components that describe the correlated variables, and a component almost to itself, with an "
+"eigenvalue near 1.0 and a loading near 1.0 in size. That is how it is discovered during model "
+"investigation, if not sooner."
+msgstr ""
+"ほぼ一定で、ノイズだけの変数を考えてください。その標準偏差は小さくなります。標準偏差で割ると、その分散を、本当に変動しているほかの変数と同じ水準まで人為的に膨らませることになります。このような、ノイズが多く情報のない変数は、\\"
+" |Xraw| から取り除くか、単に小さめの重みを掛けて、前処理後の分散が 1.0 "
+"より小さくなるようにします。単位分散スケーリングをした後では、このような変数は、相関する変数を記述する成分では小さなローディングの係数をもち、ほぼその変数だけの成分が一つ現れます。その成分の固有値は"
+" 1.0 に近く、ローディングの大きさも 1.0 に近くなります。それより前に見つからなくても、モデルを調べる段階で、このようにして見つかります。"
+
+#: latent-variable-modelling/principal-component-analysis/preprocessing-the-data-before-building-a-model.rst
+msgid ""
+"One could use the median absolute deviation (MAD) instead of the standard deviation to scale the "
+"columns. Bro and Smilde (pages 23 and 24 of the paper referenced earlier) note that scaling "
+"usually has a much smaller influence on the fitted model than centering, as long as the scaling is"
+" reasonable, so the choice between these two is seldom critical."
+msgstr ""
+"列のスケーリングには、標準偏差の代わりに中央絶対偏差（MAD）を使うこともできます。Bro と Smilde（先に参照した論文の 23 ページと 24 "
+"ページ）は、スケーリングが妥当である限り、当てはめたモデルへの影響は通常、中心化よりもはるかに小さいと述べています。したがって、この二つのどちらを選ぶかが決定的に重要になることは、めったにありません。"

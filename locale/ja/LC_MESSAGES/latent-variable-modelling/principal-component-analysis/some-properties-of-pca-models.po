@@ -1,0 +1,177 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: latent-variable-modelling/principal-component-analysis/some-properties-of-pca-models.rst
+msgid "Some properties of PCA models"
+msgstr "PCA モデルのいくつかの性質"
+
+#: latent-variable-modelling/principal-component-analysis/some-properties-of-pca-models.rst
+msgid ""
+"We summarize various properties of the PCA model, most have been described in the previous "
+"sections. Some are only of theoretical interest, but others are more practical."
+msgstr "PCA モデルのさまざまな性質をまとめます。ほとんどは前の節までに説明したものです。理論的な興味だけのものもありますが、より実用的なものもあります。"
+
+#: latent-variable-modelling/principal-component-analysis/some-properties-of-pca-models.rst
+msgid ""
+"The model is defined by the direction vectors, or loadings vectors, called :math:`\\mathbf{p}_1, "
+"\\mathbf{p}_2, \\ldots, \\mathbf{p}_A`; each are a :math:`K \\times 1` vector, and can be "
+"collected into a single matrix, :math:`\\mathbf{P}`, a :math:`K \\times A` loadings matrix."
+msgstr ""
+"モデルは、\\ :math:`\\mathbf{p}_1, \\mathbf{p}_2, \\ldots, \\mathbf{p}_A` "
+"と呼ばれる方向ベクトル、すなわちローディングベクトルによって定義されます。それぞれは :math:`K \\times 1` のベクトルで、一つの行列 :math:`\\mathbf{P}`\\ "
+"、つまり :math:`K \\times A` のローディング行列にまとめることができます。"
+
+#: latent-variable-modelling/principal-component-analysis/some-properties-of-pca-models.rst
+msgid ""
+"These vectors form a line for one component, a plane for 2 components, and a hyperplane for 3 or "
+"more components. This line, plane or hyperplane define the latent variable model."
+msgstr "これらのベクトルは、成分が一つなら直線を、2 つなら平面を、3 つ以上なら超平面を作ります。この直線、平面、または超平面が、潜在変数モデルを定義します。"
+
+#: latent-variable-modelling/principal-component-analysis/some-properties-of-pca-models.rst
+msgid ""
+"An equivalent interpretation of the model plane is that these direction vectors are oriented in "
+"such a way that the scores have maximal variance for that component. No other directions of the "
+"loading vector (i.e. no other hyperplane) will give a greater variance."
+msgstr ""
+"モデル平面の等価な解釈は、これらの方向ベクトルが、その成分のスコアの分散が最大になる向きになっている、というものです。ローディングベクトルをほかのどの方向にしても（つまり、ほかのどの超平面でも）、それより大きな分散は得られません。"
+
+#: latent-variable-modelling/principal-component-analysis/some-properties-of-pca-models.rst
+msgid ""
+"This plane is calculated with respect to a given data set, |X|, an :math:`N \\times K` matrix, so "
+"that the direction vectors best-fit the data. We can say then that with one component, the best "
+"estimate of the original matrix |X| is:"
+msgstr ""
+"この平面は、与えられたデータセット |X|\\ （\\ :math:`N \\times K` "
+"の行列）に対して、方向ベクトルがデータに最もよく当てはまるように計算されます。したがって、一つの成分を使うとき、元の行列 |X| の最も良い推定値は、次のようになります。"
+
+#: latent-variable-modelling/principal-component-analysis/some-properties-of-pca-models.rst
+msgid ""
+"where :math:`\\mathbf{E}_1` is the residual matrix after fitting one component. The estimate for "
+"|X| will have smaller residuals if we fit a second component:"
+msgstr "ここで :math:`\\mathbf{E}_1` は、一つの成分を当てはめた後の残差行列です。第二の成分を当てはめると、\\ |X| の推定値の残差はさらに小さくなります。"
+
+#: latent-variable-modelling/principal-component-analysis/some-properties-of-pca-models.rst
+msgid "In general we can illustrate this:"
+msgstr "一般には、次のように図示できます。"
+
+#: latent-variable-modelling/principal-component-analysis/some-properties-of-pca-models.rst
+msgid ""
+"The matrix X drawn as a sum: a tall score vector t1 with a wide loading vector p1, plus t2 with "
+"p2, plus further terms, plus a residual matrix E of the same size as X."
+msgstr ""
+"行列 X を和として描いた図。縦に長いスコアベクトル t1 と横に長いローディングベクトル p1 の積に、t2 と p2 の積、さらに続く項、そして X と同じ大きさの残差行列 E を足したもの。"
+
+#: latent-variable-modelling/principal-component-analysis/some-properties-of-pca-models.rst
+msgid ""
+"The loadings vectors are of unit length: :math:`\\| \\mathbf{p}_a \\| = \\sqrt{\\mathbf{p}'_a "
+"\\mathbf{p}_a} = 1.0`"
+msgstr "ローディングベクトルは単位長さをもちます：\\ :math:`\\| \\mathbf{p}_a \\| = \\sqrt{\\mathbf{p}'_a \\mathbf{p}_a} = 1.0`"
+
+#: latent-variable-modelling/principal-component-analysis/some-properties-of-pca-models.rst
+msgid ""
+"The loading vectors are independent or orthogonal to one another: :math:`\\mathbf{p}'_i "
+"\\mathbf{p}_j  = 0.0` for :math:`i \\neq j`; in other words :math:`\\mathbf{p}_i \\perp "
+"\\mathbf{p}_j`."
+msgstr ""
+"ローディングベクトルは互いに独立、すなわち直交しています。\\ :math:`i \\neq j` のとき :math:`\\mathbf{p}'_i \\mathbf{p}_j  = 0.0` "
+"です。言い換えると :math:`\\mathbf{p}_i \\perp \\mathbf{p}_j` です。"
+
+#: latent-variable-modelling/principal-component-analysis/some-properties-of-pca-models.rst
+msgid ""
+"Orthonormal matrices have the property that :math:`\\mathbf{P}'\\mathbf{P} = \\mathbf{I}_A`, an "
+"identity matrix of size :math:`A \\times A`."
+msgstr ""
+"正規直交行列には、\\ :math:`\\mathbf{P}'\\mathbf{P} = \\mathbf{I}_A` という性質があります。これは、大きさが :math:`A \\times "
+"A` の単位行列です。"
+
+#: latent-variable-modelling/principal-component-analysis/some-properties-of-pca-models.rst
+msgid ""
+"These last 3 properties imply that :math:`\\mathbf{P}` is an orthonormal matrix. From matrix "
+"algebra and geometry you will recall that when all :math:`K` components are kept, |P| is a rigid "
+"rotation matrix (possibly with a reflection): we are rotating our real-world data in |X| to a new "
+"set of values, the scores, and distances and angles between observations are preserved. With "
+":math:`A < K` the data are first projected onto the model plane and then rotated. Practically, "
+"this means that by looking at our data in the score space, points which are close together in the "
+"original :math:`K` variables will be close to each other in the scores, :math:`\\mathbf{T}`, now "
+"reduced to :math:`A` variables. The converse does not hold: points that are close in the scores "
+"can differ in their distance off the plane, which is what the SPE measures."
+msgstr ""
+"この最後の 3 つの性質から、\\ :math:`\\mathbf{P}` は正規直交行列であることが分かります。行列代数と幾何学で習ったように、\\ :math:`K` "
+"個の成分をすべて残す場合、\\ |P| は剛体回転の行列です（鏡映を伴うこともあります）。つまり、\\ |X| "
+"の現実の世界のデータを、新しい値の組であるスコアへ回転させているのであり、観測の間の距離と角度は保たれます。\\ :math:`A < K` "
+"の場合は、データをまずモデル平面に射影し、それから回転させます。実際上、これは、データをスコアの空間で見たとき、元の :math:`K` 個の変数で近くにある点は、\\ :math:`A` "
+"個の変数に減らしたスコア :math:`\\mathbf{T}` "
+"でも互いに近くにある、ということを意味します。逆は成り立ちません。スコアが近い点でも、平面からの距離は異なることがあり、それを測るのが SPE です。"
+
+#: latent-variable-modelling/principal-component-analysis/some-properties-of-pca-models.rst
+msgid ""
+"The variance of the :math:`\\mathbf{t}_1` vector is at least as large as the variance of the "
+":math:`\\mathbf{t}_2` vector. This is because we intentionally find the components in this manner."
+" In our notation: :math:`s_1 \\geq s_2 \\geq \\ldots \\geq s_A`, where :math:`s_a` is the standard"
+" deviation of the :math:`a^\\text{th}` score."
+msgstr ""
+"ベクトル :math:`\\mathbf{t}_1` の分散は、ベクトル :math:`\\mathbf{t}_2` "
+"の分散以上です。これは、成分を意図的にそのように求めるからです。本書の記号で書くと、\\ :math:`s_1 \\geq s_2 \\geq \\ldots \\geq s_A` です。ここで "
+":math:`s_a` は :math:`a^\\text{th}` 番目のスコアの標準偏差です。"
+
+#: latent-variable-modelling/principal-component-analysis/some-properties-of-pca-models.rst
+msgid ""
+"The maximum number of components that can be extracted is the smaller of :math:`N-1` or :math:`K` "
+"for mean-centered data; but usually we will extract only :math:`A \\ll K` number of components. If"
+" we do extract all components, :math:`A^* = \\min(N-1, K)`, then our loadings matrix, |P|, merely "
+"rotates our original coordinate system to a new system without error."
+msgstr ""
+"平均による中心化をしたデータから抽出できる成分の数は、最大で :math:`N-1` と :math:`K` の小さいほうです。ただし、通常は :math:`A \\ll K` "
+"個の成分だけを抽出します。すべての成分 :math:`A^* = \\min(N-1, K)` を抽出した場合、ローディング行列 |P| "
+"は、元の座標系を誤差なしで新しい座標系へ回転させるだけです。"
+
+#: latent-variable-modelling/principal-component-analysis/some-properties-of-pca-models.rst
+msgid ""
+"The eigenvalue decomposition of :math:`\\mathbf{X}'\\mathbf{X}` gives the loadings, |P|, as the "
+"eigenvectors, and the eigenvalue for each eigenvector is the sum of squares of the score vector, "
+":math:`\\mathbf{t}'_a \\mathbf{t}_a = (N-1) s_a^2`, where :math:`s_a^2` is the variance of that "
+"score."
+msgstr ""
+":math:`\\mathbf{X}'\\mathbf{X}` の固有値分解では、ローディング |P| が固有ベクトルとして得られます。各固有ベクトルの固有値は、スコアベクトルの平方和 "
+":math:`\\mathbf{t}'_a \\mathbf{t}_a = (N-1) s_a^2` です。ここで :math:`s_a^2` はそのスコアの分散です。"
+
+#: latent-variable-modelling/principal-component-analysis/some-properties-of-pca-models.rst
+msgid ""
+"The singular value decomposition of |X| is given by :math:`\\mathbf{X} = \\mathbf{U \\Sigma V}'`, "
+"so :math:`\\mathbf{V}' = \\mathbf{P}'` and :math:`\\mathbf{U\\Sigma} = \\mathbf{T}`, showing the "
+"equivalence between PCA and this method."
+msgstr ""
+"|X| の特異値分解は :math:`\\mathbf{X} = \\mathbf{U \\Sigma V}'` で与えられます。したがって :math:`\\mathbf{V}' = "
+"\\mathbf{P}'`\\ 、\\ :math:`\\mathbf{U\\Sigma} = \\mathbf{T}` となり、PCA とこの方法が等価であることが分かります。"
+
+#: latent-variable-modelling/principal-component-analysis/some-properties-of-pca-models.rst
+msgid ""
+"If the columns of |X| are mean-centered and there are no missing values, then the mean of each "
+"score vector is 0.0, which allows us to calculate the variance of each score simply from "
+":math:`\\mathbf{t}'_a \\mathbf{t}_a / (N-1)`."
+msgstr ""
+"|X| の列が平均で中心化されていて、欠測値がなければ、各スコアベクトルの平均は 0.0 です。そのため、各スコアの分散は、単に :math:`\\mathbf{t}'_a "
+"\\mathbf{t}_a / (N-1)` から計算できます。"
+
+#: latent-variable-modelling/principal-component-analysis/some-properties-of-pca-models.rst
+msgid ""
+"Notice that some score values are positive and others negative. Each loading direction, "
+":math:`\\mathbf{p}_a`, must point in the direction that best explains the data; but this direction"
+" is not unique, since :math:`-\\mathbf{p}_a` also meets this criterion. If we did select "
+":math:`-\\mathbf{p}_a` as the direction, then the scores would just be :math:`-\\mathbf{t}_a` "
+"instead. This does not matter too much, because :math:`(-\\mathbf{t}_a)(-\\mathbf{p}'_a) = "
+"\\mathbf{t}_a \\mathbf{p}'_a`, which is used to calculate the predicted |X| and the residuals. But"
+" this phenomenon can lead to a confusing situation for newcomers when different computer packages "
+"give different-looking loading plots and score plots for the same data set."
+msgstr ""
+"スコアの値には正のものも負のものもあることに注意してください。各ローディングの方向 :math:`\\mathbf{p}_a` "
+"は、データを最もよく説明する方向を向いていなければなりません。しかし、\\ :math:`-\\mathbf{p}_a` もこの基準を満たすので、この方向は一意ではありません。方向として "
+":math:`-\\mathbf{p}_a` を選んだ場合は、スコアが代わりに :math:`-\\mathbf{t}_a` になるだけです。このことはあまり問題になりません。\\ "
+":math:`(-\\mathbf{t}_a)(-\\mathbf{p}'_a) = \\mathbf{t}_a \\mathbf{p}'_a` が成り立ち、\\ |X| "
+"の予測値と残差の計算に使われるのはこの積だからです。しかし、同じデータセットに対して、ソフトウェアによって見た目の異なるローディングプロットとスコアプロットが得られると、この現象は初めて学ぶ人を混乱させることがあります。"

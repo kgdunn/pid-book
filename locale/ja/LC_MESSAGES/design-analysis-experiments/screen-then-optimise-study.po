@@ -1,0 +1,450 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid "A worked screen-then-optimise study: six factors on a reactor with a heat limit"
+msgstr "スクリーニングの後に最適化する研究の実例：発熱に限度のある反応器での六つの因子"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"Screening and optimising ask different questions of a process, so a study that does both can "
+"design each stage for its own question. The screen has to separate the few factors that matter "
+"from those that do not, in as few runs as possible. The optimisation has to predict well wherever "
+"the best settings might lie, and that region is not always the cube a classical design fills: a "
+"limit the process must respect can cut a corner off it."
+msgstr ""
+"スクリーニングと最適化は、プロセスに対して異なる問いを立てます。そのため、両方を行う研究では、それぞれの問いに合わせて各段階を計画できます。スクリーニングでは、できるだけ少ない実験で、重要な少数の因子をそうでない因子から区別しなければなりません。最適化では、最良の設定がありそうな場所であればどこでも、よく予測できなければなりません。そして、その領域は、古典的な計画が満たす立方体であるとは限りません。プロセスが守るべき限度によって、立方体の角が切り取られることがあるからです。"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"This section runs both stages on a simulated reactor whose true behaviour is known, so the "
+"recommended settings can be scored against the best ones available. It uses 36 runs in three "
+"steps:"
+msgstr ""
+"この節では、模擬反応器で両方の段階を実施します。この反応器の真の挙動は分かっているので、推奨された設定を、実現できる最良の設定と比べて採点できます。36 回の実験を、次の三段階で使います。"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"a 17-run :ref:`definitive screening design <DOE-definitive-screening-designs>` in six factors, "
+"analysed with the :ref:`staged analysis <DOE-analysing-economical-designs>`;"
+msgstr ""
+"六つの因子についての 17 回の\\ :ref:`決定的スクリーニング計画 <DOE-definitive-screening-designs>`\\ 。\\ :ref:`段階的分析 <DOE-"
+"analysing-economical-designs>`\\ で解析します。"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"a 16-run :ref:`optimal design <DOE-optimal-designs>` in the three factors that matter, built "
+"inside a heat-release limit;"
+msgstr "重要な三つの因子についての 16 回の\\ :ref:`最適計画 <DOE-optimal-designs>`\\ 。発熱限度の内側で作成します。"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"three confirmation runs at the settings with the highest overall :ref:`desirability <DOE-"
+"desirability>`."
+msgstr "総合\\ :ref:`満足度 <DOE-desirability>`\\ が最も高い設定での、三回の確認実験。"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid "The process and the question"
+msgstr "プロセスと問い"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"A catalytic reaction is run in batches in a stirred, jacketed reactor. The yield of product is to "
+"be as high as possible, and the impurity must stay below 2.0%, the level at which a batch is "
+"rejected. Six factors might matter:"
+msgstr ""
+"触媒反応を、撹拌機とジャケットの付いた反応器で、バッチごとに行います。製品の収率はできるだけ高くしたいのですが、不純物は 2.0% "
+"未満に保たなければなりません。この水準に達したバッチは不合格になります。影響する可能性のある因子は六つです。"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid "Factor"
+msgstr "因子"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid "Low"
+msgstr "低"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid "High"
+msgstr "高"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid "Temperature :math:`T`, °C"
+msgstr "温度 :math:`T`\\ 、°C"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid "Reaction time :math:`t`, min"
+msgstr "反応時間 :math:`t`\\ 、min"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid "Catalyst loading :math:`C`, mol%"
+msgstr "触媒量 :math:`C`\\ 、mol%"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid "Pressure :math:`P`, bar"
+msgstr "圧力 :math:`P`\\ 、bar"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid "Stirrer speed :math:`S`, rpm"
+msgstr "撹拌速度 :math:`S`\\ 、rpm"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid "Feed molar ratio :math:`R`"
+msgstr "供給モル比 :math:`R`"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"The screening runs are made in a laboratory reactor and the optimisation runs in the pilot "
+"reactor, where one more limit applies. The heat a batch releases grows with the volume of the "
+"reacting mass, while the heat the cooling jacket removes grows with the jacket's area, and for "
+"vessels of the same shape the area per unit of volume falls as the vessel gets larger. A recipe "
+"that the laboratory reactor cools easily can therefore release heat faster than the pilot "
+"reactor's jacket can remove it."
+msgstr ""
+"スクリーニングの実験は実験室の反応器で、最適化の実験はパイロット反応器で行います。パイロット反応器には、もう一つの限度があります。一つのバッチが放出する熱は反応物の体積とともに増え、冷却ジャケットが取り除く熱はジャケットの面積とともに増えます。同じ形の容器では、容器が大きくなるほど、単位体積あたりの面積は小さくなります。そのため、実験室の反応器では簡単に冷却できるレシピでも、パイロット反応器では、ジャケットが取り除けるよりも速く熱が放出されることがあります。"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"The heat released rises with both temperature and catalyst loading. Over the corner of the factor "
+"ranges where it exceeds the jacket's capacity, the plant engineers approximate the limit by a "
+"straight line,"
+msgstr "放出される熱は、温度と触媒量のどちらが上がっても増えます。因子の範囲の一つの角では、発熱がジャケットの能力を超えます。工場の技術者は、この限度を次の直線で近似しています。"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"with :math:`T` in °C and :math:`C` in mol%. At 200 °C the catalyst loading cannot exceed 1.5 mol%,"
+" while at 187.5 °C and below every loading in the range is allowed."
+msgstr ""
+"ここで、\\ :math:`T` の単位は °C、\\ :math:`C` の単位は mol% です。200 °C では、触媒量は 1.5 mol% を超えることができません。一方、187.5 "
+"°C 以下では、範囲内のどの触媒量も許されます。"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid "A simulator in place of the reactor"
+msgstr "反応器の代わりとなるシミュレーター"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"The simulator's true models are written out in the code below, in coded units, where each factor "
+"runs from :math:`-1` at its low setting to :math:`+1` at its high setting. Only temperature, "
+"reaction time and catalyst loading affect the responses; pressure, stirrer speed and feed ratio do"
+" not. Each batch adds noise with a standard deviation of 0.5 percentage points on the yield and "
+"0.05 percentage points on the impurity. The simulator gives both reactors the same chemistry, so "
+"the heat limit is the only difference between them."
+msgstr ""
+"シミュレーターの真のモデルは、下のコードにコード化単位で書いてあります。各因子は、低い設定の :math:`-1` から高い設定の :math:`+1` "
+"まで変わります。応答に影響するのは温度、反応時間、触媒量だけで、圧力、撹拌速度、供給比は影響しません。各バッチにはノイズが加わります。その標準偏差は、収率で 0.5 パーセントポイント、不純物で "
+"0.05 パーセントポイントです。シミュレーターでは両方の反応器の化学反応が同じなので、両者の違いは発熱限度だけです。"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"The analysis sees only the simulated measurements; the true models are used once, at the end, to "
+"score the answer. Every figure in this section is reproducible with ``process_improve``. Each "
+"block imports what it needs and reuses variables from the blocks before it, so paste them in "
+"order."
+msgstr ""
+"解析に使うのは、模擬的に得た測定値だけです。真のモデルは、最後に一度だけ、答えを採点するために使います。この節の図はすべて ``process_improve`` "
+"で再現できます。各ブロックは必要なものをインポートし、それより前のブロックの変数を再利用するので、順番どおりに貼り付けてください。"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid "Finding the factors that matter, in seventeen runs"
+msgstr "十七回の実験で重要な因子を見つける"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"A definitive screening design with fake factors tests each main effect against an error estimate "
+"that no quadratic or interaction effect can bias. The smallest definitive screening design for six"
+" factors has 13 runs, a conference matrix of order 6, its sign-flipped copy and a centre run, and "
+"leaves no column for a fake factor. Asking for 17 runs builds the design from a conference matrix "
+"of order 8 instead, and the two columns that no factor is assigned to are the *fake factors*. The "
+"foldover makes every main-effect column, the fake ones included, orthogonal to every quadratic and"
+" interaction column, so with no third-order effects present the fake factors pick up only noise. "
+"They give the analysis 2 degrees of freedom for error before anything is assumed about which "
+"effects are active."
+msgstr ""
+"ダミー因子をもつ決定的スクリーニング計画では、各主効果を、二次効果や交互作用効果によって偏ることのない誤差の推定値と比べて検定します。六つの因子に対する最小の決定的スクリーニング計画は 13 "
+"回の実験からなります。6 次のカンファレンス行列、その符号を反転した写し、そして中心点の実験一回です。この計画には、ダミー因子のための列が残りません。17 回の実験を指定すると、代わりに 8 "
+"次のカンファレンス行列から計画が作られ、どの因子にも割り当てられない二つの列が\\ **ダミー因子**\\ （\\ *fake factors*\\ "
+"）になります。折り重ねによって、ダミー因子の列も含めたすべての主効果の列が、すべての二乗項の列および交互作用の列と直交します。したがって、三次の効果がなければ、ダミー因子が拾うのはノイズだけです。ダミー因子は、どの効果が有効かについて何も仮定しないうちに、誤差の自由度を"
+" 2 だけ解析に与えます。"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"The staged analysis tests the main effects first, against the fake-factor error estimate. It then "
+"pools the inactive main effects into that estimate and searches for second-order terms. With "
+"strong heredity, the setting used here, that search is restricted to the factors whose main "
+"effects are active: a quadratic or interaction may enter only if the main effects of its factors "
+"are active. Both responses are analysed, since the second experiment has to model both."
+msgstr ""
+"段階的分析では、まず主効果を、ダミー因子による誤差の推定値と比べて検定します。次に、有効でない主効果をその推定値に併合し、二次の項を探索します。ここで使う設定である強い遺伝性のもとでは、この探索は主効果が有効な因子に限られます。二乗項や交互作用がモデルに入ることができるのは、その項に含まれる因子の主効果がすべて有効な場合だけです。二つ目の実験では両方の応答をモデル化しなければならないので、両方の応答を解析します。"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"Both responses separate the factors the same way. Temperature, reaction time and catalyst loading "
+"have p-values below 0.003, and pressure, stirrer speed and feed ratio have p-values of 0.11 or "
+"more. The second-order terms selected are exactly those in the simulator's models, a check that "
+"only a simulation allows."
+msgstr ""
+"どちらの応答でも、因子は同じように分かれます。温度、反応時間、触媒量の p 値は 0.003 より小さく、圧力、撹拌速度、供給比の p 値は 0.11 "
+"以上です。選ばれた二次の項は、シミュレーターのモデルにある項とちょうど一致します。このような確認は、シミュレーションでしかできません。"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"That result depends on the heredity setting. Strong heredity suits this screen: it has six "
+"candidate factors, only 17 runs, and three main effects that are large. The same data without "
+"heredity:"
+msgstr ""
+"この結果は、遺伝性の設定に左右されます。このスクリーニングには、強い遺伝性が適しています。候補となる因子が六つあるのに対して実験は 17 "
+"回しかなく、大きな主効果が三つあるからです。同じデータを、遺伝性を求めずに解析すると、次のようになります。"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"For the yield, the search now picks two terms in the stirrer speed, which the simulator does not "
+"have, and misses the curvature in reaction time and in catalyst loading. The impurity model is the"
+" same."
+msgstr "収率については、シミュレーターにはない、撹拌速度を含む二つの項が選ばれるようになり、反応時間と触媒量の曲率は見落とされます。不純物のモデルは同じです。"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"For the team, the second experiment needs three factors instead of six, and pressure, stirrer "
+"speed and feed ratio can be held wherever is most convenient."
+msgstr "研究チームにとって、これは、二つ目の実験に必要な因子が六つではなく三つであることを意味します。圧力、撹拌速度、供給比は、最も都合のよい値に保つことができます。"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"That experiment fits the full quadratic model in the three active factors, 10 coefficients, rather"
+" than only the terms the screen selected. The screen had few runs to spare for second-order terms,"
+" and modelling the curvature is what the second experiment is for."
+msgstr ""
+"二つ目の実験では、スクリーニングで選ばれた項だけではなく、有効な三つの因子の完全な二次モデル（係数は 10 "
+"個）を当てはめます。スクリーニングには、二次の項に回せる実験がほとんどありませんでした。曲率をモデル化することこそが、二つ目の実験の目的です。"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid "Building the second design inside the heat limit"
+msgstr "発熱限度の内側で二つ目の計画を作成する"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"When a limit cuts a corner off the region, a classical response surface design laid out on the "
+"full cube either puts runs where the process cannot go, or, shrunk until it fits, leaves part of "
+"the allowed region unexplored. An optimal design is built for the stated model inside the region "
+"that remains, as the :ref:`constrained two-factor example <DOE-constrained-optimal-example>` "
+"showed. A face-centred central composite design (CCD) keeps every run inside the factor ranges, "
+"but two of its cube corners lie beyond the heat limit."
+msgstr ""
+"限度によって領域の角が切り取られている場合、立方体全体に配置した古典的な応答曲面計画では、プロセスが到達できない場所に実験が置かれます。領域に収まるまで縮小すれば、今度は、許される領域の一部が調べられずに残ります。最適計画は、\\"
+" :ref:`制約のある二因子の例 <DOE-constrained-optimal-example>`\\ "
+"で示したように、指定したモデルに対して、残った領域の内側で作成されます。面心中心複合計画（CCD）では、どの実験も因子の範囲内にありますが、立方体の頂点のうち二つは発熱限度を超えています。"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"Three of the seventeen screening runs lie beyond the limit too, which was acceptable in the "
+"laboratory reactor."
+msgstr "十七回のスクリーニング実験のうち三回も限度を超えていますが、実験室の反応器ではそれで問題ありませんでした。"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"Three 16-run designs are built for the quadratic model in :math:`T`, :math:`t` and :math:`C`, each"
+" by optimising a different criterion, and 16 runs leave 6 degrees of freedom for error. Two of the"
+" criteria use the *prediction variance*: the variance of the fitted model's prediction at a point,"
+" in units of the noise variance (:ref:`prediction variance <DOE-judging-and-comparing-designs>`)."
+msgstr ""
+":math:`T`\\ 、\\ :math:`t`\\ 、\\ :math:`C` の二次モデルに対して、16 回の計画を三つ作成します。それぞれ異なる基準を最適化したもので、16 "
+"回の実験により、誤差の自由度が 6 残ります。基準のうち二つは\\ **予測分散**\\ "
+"を使います。これは、ある点での当てはめたモデルの予測値の分散を、ノイズの分散を単位として表したものです（\\ :ref:`予測分散 <DOE-judging-and-comparing-"
+"designs>`\\ ）。"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"**D-optimal** makes the joint confidence region of the 10 coefficients as small as possible. Its "
+"measure, the D-efficiency, is :math:`100\\,|\\mathbf{X}^T\\mathbf{X}|^{1/p}/N` for :math:`p` "
+"coefficients and :math:`N` runs; higher is better."
+msgstr ""
+"**D 最適**\\ では、10 個の係数の同時信頼領域をできるだけ小さくします。その尺度である D 効率は、係数の数を :math:`p`\\ 、実験回数を :math:`N` とすると "
+":math:`100\\,|\\mathbf{X}^T\\mathbf{X}|^{1/p}/N` で、大きいほど良い値です。"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid "**I-optimal** makes the prediction variance averaged over the region as small as possible."
+msgstr "**I 最適**\\ では、領域全体で平均した予測分散をできるだけ小さくします。"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid "**G-optimal** makes the largest prediction variance in the region as small as possible."
+msgstr "**G 最適**\\ では、領域内で最大の予測分散をできるだけ小さくします。"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"Each design is judged over the region it was built in, which ``evaluate_design`` reads from the "
+"design. All three have 16 runs, so their prediction variances compare directly, without scaling by"
+" the run count."
+msgstr ""
+"各計画は、それを作成したときの領域で評価します。\\ ``evaluate_design`` は、この領域を計画から読み取ります。三つの計画はどれも 16 "
+"回の実験からなるので、実験回数によるスケール化をしなくても、予測分散を直接比較できます。"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"Each design is best on the measure its own criterion optimises, and none is best on all three, so "
+"the choice depends on what the design is for. Here the fitted models will be searched across the "
+"whole region for the best settings, so what matters is how well they predict on average over the "
+"region. That is the measure the I-optimal design minimises, and it is the design the team runs. A "
+"team that had to bound the worst prediction anywhere in the region would run the G-optimal design "
+"instead, and one that wanted the coefficients themselves, the D-optimal design."
+msgstr ""
+"各計画は、自身の基準が最適化する尺度では最も優れていますが、三つの尺度すべてで最も優れた計画はありません。したがって、どれを選ぶかは計画の目的によって決まります。ここでは、当てはめたモデルを使って領域全体から最良の設定を探すので、重要なのは、領域全体で平均してどれだけよく予測できるかです。これは"
+" I 最適計画が最小化する尺度であり、チームが実施するのもこの計画です。領域のどこであっても最悪の予測を一定の範囲に抑えなければならないチームなら G 最適計画を、係数そのものを知りたいチームなら"
+" D 最適計画を実施するでしょう。"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"The :ref:`fraction-of-design-space plot <DOE-fds-plot>` shows how each design's prediction "
+"variance is distributed over the region, not only its average and its maximum."
+msgstr ":ref:`計画空間の割合プロット <DOE-fds-plot>`\\ は、各計画の予測分散の平均と最大値だけでなく、それが領域の中でどのように分布しているかを示します。"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"Fraction-of-design-space curves for the D-, I- and G-optimal designs. The I-optimal curve is the "
+"lowest from the left end until the far right, where it rises above the other two. The D- and "
+"G-optimal curves nearly coincide until the last few percent of the region."
+msgstr ""
+"D 最適計画、I 最適計画、G 最適計画の、計画空間の割合を示す曲線。I 最適の曲線は、左端から右端の近くまで最も低く、右端で他の二つより上に出る。D 最適と G "
+"最適の曲線は、領域の最後の数パーセントまでほぼ重なっている。"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"Fraction-of-design-space curves of the three 16-run designs, each judged over the region inside "
+"the heat limit. The I-optimal curve is the lowest everywhere except at the far right, where it "
+"rises above the other two to the largest maximum: the design accepts a larger worst case, in a "
+"small part of the region, for a lower prediction variance everywhere else. The D- and G-optimal "
+"curves nearly coincide until the last few percent of the region, where the G-optimal design keeps "
+"its maximum lowest."
+msgstr ""
+"三つの 16 回の計画について、計画空間の割合を示す曲線。どの計画も、発熱限度の内側の領域で評価している。I "
+"最適の曲線は、右端を除いて、どこでも最も低い。右端では他の二つより上に出て、三つの中で最も大きい最大値に達する。この計画は、領域の小さな部分で最悪の場合が大きくなることを受け入れる代わりに、それ以外のすべての場所で予測分散を小さくしている。D"
+" 最適と G 最適の曲線は、領域の最後の数パーセントまでほぼ重なっており、そこで G 最適計画の最大値が最も低く保たれる。"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"The plot below sets the face-centred CCD beside the I-optimal design, in the plane of temperature "
+"and catalyst loading."
+msgstr "下の図では、面心 CCD と I 最適計画を、温度と触媒量の平面に並べて示します。"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"Two plots of catalyst loading against temperature. Left, the 17 runs of a face-centred central "
+"composite design, two of them in the shaded corner beyond the heat limit. Right, the 16 runs of "
+"the I-optimal design, none beyond the limit and three on it."
+msgstr ""
+"触媒量を温度に対して示した二つの図。左は面心中心複合計画の 17 回の実験で、そのうち二回は、発熱限度を超えた網掛けの角にある。右は I 最適計画の 16 "
+"回の実験で、限度を超えるものはなく、三回が限度の線上にある。"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"The face-centred CCD (left) and the I-optimal design (right) in the plane of temperature and "
+"catalyst loading, with the reaction time shown by the marker shape. Two of the CCD's cube corners "
+"lie beyond the heat limit (vermilion). The I-optimal design keeps every run inside the limit and "
+"places three on it, where the next part of the study finds the best settings. Runs at the same "
+"temperature and loading are drawn side by side, the shortest reaction time on the left, and "
+"repeated runs are counted above their marker."
+msgstr ""
+"温度と触媒量の平面で見た、面心 CCD（左）と I 最適計画（右）。反応時間は印の形で示す。CCD の立方体の頂点のうち二つは、発熱限度を超えている（朱色）。I "
+"最適計画では、すべての実験が限度の内側に収まり、三回は限度の線上にある。研究の次の段階で最良の設定が見つかるのも、この線上である。温度と触媒量が同じ実験は、反応時間が最も短いものを左にして横に並べて描き、反復した実験は印の上に回数を示す。"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid "Choosing the settings inside the limit, and confirming them"
+msgstr "限度の内側で設定を選び、確認する"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"When a response improves towards the corner a limit removes, the best allowed settings lie on the "
+"limit itself, and an optimiser confined to the allowed region finds them there. The reactor is run"
+" at the 16 settings of the I-optimal design and a quadratic model is fitted to each response."
+msgstr ""
+"限度によって切り取られた角に向かって応答が良くなる場合、許される最良の設定は限度の線上にあります。探索を許される領域に限った最適化プログラムは、そこに最良の設定を見つけます。I 最適計画の 16 "
+"個の設定で反応器を運転し、各応答に二次モデルを当てはめます。"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"The residual standard deviations are close to the simulator's noise, 0.5 and 0.05 percentage "
+"points, so both quadratic models fit as closely as the noise allows. A real study would make the "
+"same comparison with the spread of replicate runs."
+msgstr ""
+"残差の標準偏差は、シミュレーターのノイズである 0.5 と 0.05 "
+"パーセントポイントに近い値です。つまり、どちらの二次モデルも、ノイズが許す限りデータによく当てはまっています。実際の研究であれば、反復した実験のばらつきを使って、同じ比較を行います。"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"The two goals are graded with desirability ramps from 0 to 1: the yield from 0 at 70% to 1 at 80%,"
+" and the impurity from 1 at 1.6% to 0 at the 2.0% rejection level. The overall desirability is the"
+" geometric mean of the two grades, so settings predicted to reach the rejection level score zero, "
+"whatever their yield. Passing the I-optimal design's region to the optimiser keeps its search "
+"inside the heat limit."
+msgstr ""
+"二つの目標は、0 から 1 までの満足度の傾斜で評価します。収率は 70% で 0、80% で 1 とし、不純物は 1.6% で 1、不合格となる水準の 2.0% で 0 "
+"とします。総合満足度は二つの評価点の幾何平均なので、不合格の水準に達すると予測される設定は、収率がどうであっても得点がゼロになります。I "
+"最適計画の領域を最適化プログラムに渡すと、探索は発熱限度の内側に保たれます。"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid "The recommended settings lie on the heat limit, and the figure below shows why."
+msgstr "推奨された設定は発熱限度の線上にあります。下の図はその理由を示します。"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"Left, a contour plot of the fitted yield over temperature and catalyst loading, rising towards the"
+" grey corner beyond the heat limit, with a star on the limit line. Right, the yield, impurity and "
+"overall desirabilities against reaction time; the overall desirability peaks at 20.4 min."
+msgstr ""
+"左は、温度と触媒量に対する収率の当てはめ値の等高線図。収率は発熱限度を超えた灰色の角に向かって上昇し、限度の線上に星印がある。右は、収率の満足度、不純物の満足度、総合満足度を反応時間に対して示した図。総合満足度は"
+" 20.4 min で最大になる。"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"Why the study recommends these settings. Left: the fitted yield at the recommended reaction time, "
+"drawn where the heat limit allows. It rises towards the grey corner beyond the limit, so the best "
+"allowed settings, the star, lie on the limit. Right: along the reaction time, at the recommended "
+"temperature and loading, a longer reaction raises the yield desirability and lowers the impurity "
+"desirability. Their geometric mean, the overall desirability, peaks where the two balance."
+msgstr ""
+"この研究がこれらの設定を推奨する理由。左：推奨された反応時間での収率の当てはめ値。発熱限度が許す範囲だけを描いてある。収率は、限度を超えた灰色の角に向かって上昇するので、許される最良の設定（星印）は限度の線上にある。右：推奨された温度と触媒量で、反応時間に沿って見たもの。反応時間が長いほど、収率の満足度は上がり、不純物の満足度は下がる。両者の幾何平均である総合満足度は、二つが釣り合うところで最大になる。"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"A recommended setting is a prediction, and confirmation runs test it where it will be used. Three "
+"batches are run at the recommended settings, and each observation is compared with the 95% "
+"prediction interval for a single new run: the interval that covers one future batch rather than "
+"the long-run mean (:ref:`How well is the optimum known? <DOE-uncertainty-at-the-optimum>`)."
+msgstr ""
+"推奨された設定は予測であり、確認実験では、それを実際に使う場所で検証します。推奨された設定で三つのバッチを実施し、それぞれの観測値を、新しい一回の実験に対する 95% "
+"予測区間と比べます。これは、長期的な平均ではなく、将来の一つのバッチを対象とする区間です（\\ :ref:`最適点はどの程度正確に分かっているか <DOE-uncertainty-at-the-"
+"optimum>`\\ ）。"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"All six observations fall inside their intervals, so the models predict batches at the recommended"
+" settings as well as their fit to the 16 runs implied."
+msgstr "六つの観測値はすべて、それぞれの区間の中に入っています。したがって、推奨された設定でのバッチに対するモデルの予測は、16 回の実験への当てはまりから期待されるとおりの良さです。"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid "How close the study comes to the best settings"
+msgstr "研究の結果は最良の設定にどれだけ近いか"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"The 36 runs found settings with 99.2% of the best overall desirability the reactor allows inside "
+"the heat limit. The best settings come from giving the simulator's true models, rather than the "
+"fitted ones, to the same optimiser with the same goals and region; both sets of settings are then "
+"scored on the true responses."
+msgstr ""
+"36 回の実験で見つかった設定の総合満足度は、発熱限度の内側で反応器が達成できる最良の値の 99.2% "
+"でした。最良の設定は、当てはめたモデルの代わりにシミュレーターの真のモデルを、同じ目標と同じ領域で、同じ最適化プログラムに与えて求めます。そのうえで、両方の設定を真の応答で採点します。"
+
+#: design-analysis-experiments/screen-then-optimise-study.rst
+msgid ""
+"Both sets of settings lie on the heat limit, a few degrees apart along it, and the true yields and"
+" impurities they give differ by far less than the batch-to-batch noise. For someone running the "
+"reactor, the two recipes could not be told apart from a handful of batches."
+msgstr ""
+"どちらの設定も発熱限度の線上にあり、その線に沿って数度しか離れていません。二つの設定での真の収率と真の不純物の差は、バッチ間のノイズよりはるかに小さくなります。反応器を運転する人が、少数のバッチからこの二つのレシピを見分けることはできないでしょう。"
