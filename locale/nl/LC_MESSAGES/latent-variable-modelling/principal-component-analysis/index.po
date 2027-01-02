@@ -13,9 +13,7 @@ msgstr "Hoofdcomponentenanalyse (PCA)"
 
 #: latent-variable-modelling/principal-component-analysis/index.rst
 msgid "Principal component analysis, PCA, builds a model for a matrix of data."
-msgstr ""
-"Hoofdcomponentenanalyse (PCA, Engels *principal component analysis*) bouwt een model voor een "
-"matrix met gegevens."
+msgstr "Hoofdcomponentenanalyse (PCA) bouwt een model voor een matrix met gegevens."
 
 #: latent-variable-modelling/principal-component-analysis/index.rst
 msgid ""

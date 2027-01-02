@@ -127,9 +127,8 @@ msgid ""
 "Also plot the SPE line plot. Brush the outlier in the SPE plot and find its location in the score "
 "plot."
 msgstr ""
-"Maak ook de lijngrafiek van de SPE (Engels *squared prediction error*, gekwadrateerde "
-"voorspellingsfout). Markeer de uitschieter in de SPE-grafiek met brushing en zoek de plaats ervan "
-"in de scoregrafiek."
+"Maak ook de lijngrafiek van de SPE. Markeer de uitschieter in de SPE-grafiek met brushing en zoek "
+"de plaats ervan in de scoregrafiek."
 
 #: latent-variable-modelling/principal-component-analysis/pca-exercises.rst
 msgid "Why does this point have a large SPE value?"
@@ -828,8 +827,8 @@ msgid ""
 "falls from 16.2 to 8.2."
 msgstr ""
 "Het gemiddelde van elke kolom schuift 9/59 van de afstand op naar de waarde van B758, en de "
-"standaardafwijkingen van olie en dichtheid, waarvoor B758 meer dan twee standaardafwijkingen van "
-"het gemiddelde ligt, nemen met 29% en 24% toe. Na deze voorbewerking ligt B758 dichter bij het "
+"standaardafwijkingen van Oil en Density, waarvoor B758 meer dan twee standaardafwijkingen van het "
+"gemiddelde ligt, nemen met 29% en 24% toe. Na deze voorbewerking ligt B758 dichter bij het "
 "middelpunt: de gekwadrateerde afstand tot het middelpunt daalt van 16,2 naar 8,2."
 
 #: latent-variable-modelling/principal-component-analysis/pca-exercises.rst
