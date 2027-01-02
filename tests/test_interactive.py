@@ -789,9 +789,13 @@ def test_interaction_gives_the_effects_of_the_text(tmp_path_factory):
         assert (system["main"] / 2, system["interaction"] / 2) == pytest.approx((b[1], b[3]))
         at = np.array([1, 0.3, -0.6, -0.18])
         np.testing.assert_allclose(system["surface"], [*system["y"], at @ b])
-    assert [got["small"][k] for k in ("low", "high", "main")] == [-9, -11, -10]
     assert [got["large"][k] for k in ("low", "high", "main", "interaction")] == [2, 8, 5, 3]
-    assert got["none"]["interaction"] == 0
+    assert [got[k]["interaction"] for k in ("none", "small", "large")] == [0, 1, 3]
+    # Only the interaction changes: the main effects are those of the text.
+    for system in got.values():
+        low_low, high_low, low_high, high_high = system["y"]
+        assert system["main"] == 5
+        assert (low_high + high_high - low_low - high_low) / 2 == 7
 
 
 def test_half_fraction_adds_the_alias_to_the_coefficient(tmp_path_factory):

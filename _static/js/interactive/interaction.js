@@ -6,9 +6,11 @@ import { tour } from "./play.js";
 import { clamp, drag, frame, redrawOn } from "./plot.js";
 import { contours, drawContours } from "./surface.js";
 
-/** The conversion [%] of the four runs in standard order: (T, S) = (low, low), (high, low), (low, high), (high, high). */
-export const SYSTEMS = { small: [69, 60, 64, 53], large: [77, 79, 81, 89], none: [77, 79, 81, 83] };
-const Y = [45, 100];
+/** The conversion [%] of the four runs in standard order: (T, S) = (low, low), (high, low), (low, high), (high, high).
+ *  The large interaction is the system of the text. The other two have the same main effects, 5% for T and 7% for S, so that
+ *  only the interaction changes: with another system the lines changed places too, and the contours their direction. */
+export const SYSTEMS = { none: [76, 81, 83, 88], small: [76, 80, 82, 88], large: [77, 79, 81, 89] };
+const Y = [64, 100];
 
 /** The effect of T at each level of S, their average, and half their difference. */
 export function effects([ll, hl, lh, hh]) {
@@ -20,7 +22,7 @@ export const model = ([ll, hl, lh, hh]) => (t, s) => (ll * (1 - t) * (1 - s) + h
 
 export default function (stage) {
   const choice = (key, name) => `<button type="button" class="choice" data-system="${key}">${name}</button>`;
-  stage.innerHTML = `<div class="pid-tool__buttons">${choice("small", "Small interaction")}${choice("large", "Large interaction")}${choice("none", "No interaction")}</div>
+  stage.innerHTML = `<div class="pid-tool__buttons">${choice("none", "No interaction")}${choice("small", "Small interaction")}${choice("large", "Large interaction")}</div>
     <div class="pid-tool__pair">
       <div class="pid-tool__plot"><p class="pid-tool__invite" aria-hidden="true">Touch or click to take over</p>
         <canvas class="lines" data-main tabindex="0" role="application" aria-label="Conversion against temperature, one line for each substrate concentration. The up and down arrow keys move the chosen run, and left and right choose another."></canvas>
@@ -34,11 +36,11 @@ export default function (stage) {
         <button type="button" class="pid-tool__play"></button></div>
     </div>`;
   const find = (s) => stage.querySelector(s), lines = find(".lines"), map = find(".map");
-  let y = [...SYSTEMS.small], chosen = 3, plot, stop = () => {};
+  let y = [...SYSTEMS.none], chosen = 3, plot, stop = () => {};
 
   function draw() {
     const v = y.map(Math.round), e = effects(v);  // the sums use the numbers that are shown
-    plot = frame(lines, { x: [-0.5, 1.5], y: Y, xTicks: [[0, "low"], [1, "high"]], yTicks: [50, 60, 70, 80, 90] });
+    plot = frame(lines, { x: [-0.5, 1.5], y: Y, xTicks: [[0, "low"], [1, "high"]], yTicks: [70, 80, 90] });
     const { c } = plot;
     for (const [from, colour, name] of [[0, c.accent, "low S"], [2, c.ochre, "high S"]]) {
       plot.line([[0, y[from]], [1, y[from + 1]]], colour, 3);
@@ -69,7 +71,7 @@ export default function (stage) {
     put("interaction", e.interaction, `half the difference: (${written(e.high, 0)} − ${sign(e.low)}) / 2`);
     for (const b of stage.querySelectorAll("[data-system]")) b.setAttribute("aria-pressed", SYSTEMS[b.dataset.system].every((s, k) => s === v[k]));
   }
-  const put = (numbers) => { y = numbers; draw(); }, set = (k, value) => { y = y.map((v, i) => (i === k ? clamp(Math.round(value), 47, 97) : Math.round(v))); chosen = k; draw(); };
+  const put = (numbers) => { y = numbers; draw(); }, set = (k, value) => { y = y.map((v, i) => (i === k ? clamp(Math.round(value), 66, 97) : Math.round(v))); chosen = k; draw(); };
   const spot = (k) => [plot.px(k % 2), plot.py(y[k])];
   for (const b of stage.querySelectorAll("[data-system]")) b.addEventListener("click", () => { stop(); stop = glide([...y], SYSTEMS[b.dataset.system], put); });
   drag(lines, {
@@ -77,7 +79,7 @@ export default function (stage) {
     move(k, _, py) { stop(); set(k, plot.iy(py)); },
   });
   arrows(lines, (dx, dy) => { stop(); dy ? set(chosen, y[chosen] + dy) : (chosen = (chosen + dx + 4) % 4); });
-  tour(stage, [SYSTEMS.small, SYSTEMS.large, SYSTEMS.none], {
+  tour(stage, [SYSTEMS.none, SYSTEMS.small, SYSTEMS.large, SYSTEMS.small], {
     now: () => y, put, move: 2400, hold: 2600,
     where: () => ({ x: spot(3)[0], y: spot(3)[1], above: true }), end: () => put(y.map(Math.round)),
   });

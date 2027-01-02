@@ -378,15 +378,15 @@ const TOOLS = {
 
   async interaction(at) {
     const { tool, check } = at, { same, text } = says(at), lines = tool.locator("canvas.lines"), all = () => Promise.all(["low", "high", "main", "interaction"].map((k) => text(`output.${k}`)));
-    for (const [system, want] of [["large", ["+2%", "+8%", "+5%", "+3%"]], ["small", ["−9%", "−11%", "−10%", "−1%"]], ["none", ["+2%", "+2%", "+2%", "0%"]]]) {
+    for (const [system, want] of [["large", ["+2%", "+8%", "+5%", "+3%"]], ["small", ["+4%", "+6%", "+5%", "+1%"]], ["none", ["+5%", "+5%", "+5%", "0%"]]]) {
       await choose(at, `[data-system=${system}]`);
       await at.page.waitForTimeout(800);
       same(await all(), want, `the effects of the system "${system}"`);
     }
-    const { width, height } = await lines.boundingBox(), spot = (x, y) => ({ x: 34 + ((x + 0.5) / 2) * (width - 44), y: 10 + (1 - (y - 45) / 55) * (height - 36) });
-    await lines.dragTo(lines, { sourcePosition: spot(1, 83), targetPosition: spot(1, 63) });
+    const { width, height } = await lines.boundingBox(), spot = (x, y) => ({ x: 34 + ((x + 0.5) / 2) * (width - 44), y: 10 + (1 - (y - 64) / 36) * (height - 36) });
+    await lines.dragTo(lines, { sourcePosition: spot(1, 88), targetPosition: spot(1, 70) });
     const change = Number((await text("output.interaction")).replace("−", "-").replace("%", ""));
-    check(Math.abs(change + 10) <= 1, `a run that is dragged down by 20 changes the interaction to ${change}%`);
+    check(Math.abs(change + 9) <= 1, `a run that is dragged down by 18 changes the interaction to ${change}%`);
     const [high, low] = [await text(".high-sum"), await text(".low-sum")].map((s) => s.match(/\d+/g).map(Number)).map(([a, b]) => a - b);
     check(Math.abs((high - low) / 2 - change) < 0.01, "the printed sums of the interaction");
   },
