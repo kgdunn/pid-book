@@ -878,3 +878,158 @@ def test_mixture_keeps_the_sum_and_the_ratio(tmp_path_factory):
         assert sum(new) == pytest.approx(1)
         assert new[others[0]] * blend[others[1]] == pytest.approx(new[others[1]] * blend[others[0]])
         assert round(sum(map(float, case["shown"])), 9) == 1
+
+
+def test_the_eigenvalues_agree_with_numpy(tmp_path_factory):
+    rng = np.random.default_rng(1)
+    made = [(m + m.T).tolist() for m in (rng.standard_normal((k, k)) for k in (2, 3, 5, 8))]
+    got = run(
+        tmp_path_factory,
+        "matrix",
+        f"console.log(JSON.stringify({json.dumps(made)}.map(tool.eigen)));",
+    )
+    for matrix, pairs in zip(made, got, strict=True):
+        values, vectors = np.linalg.eigh(matrix)
+        np.testing.assert_allclose([p["value"] for p in pairs], values[::-1], atol=1e-9)
+        np.testing.assert_allclose(
+            np.abs([p["vector"] for p in pairs]), np.abs(vectors.T[::-1]), atol=1e-7
+        )
+
+
+def test_first_component_divides_the_variance(tmp_path_factory):
+    lines = [[1, 0, 0], [0.6, 0.64, 0.48], [0.48, -0.6, 0.64]]
+    got = run(
+        tmp_path_factory,
+        "first-component",
+        f"""import {{ components }} from "./tools/matrix.js";
+        const best = components(tool.SWARM).map((c) => c.vector);
+        console.log(JSON.stringify({{ x: tool.SWARM, best, one: {json.dumps(lines)}.map((w) => tool.divide([w])),
+          first: tool.divide(best.slice(0, 1)), both: tool.divide(best.slice(0, 2)), view: tool.look(0.62, 0.36) }}));""",
+    )
+    x = np.array(got["x"])
+    np.testing.assert_allclose(
+        x, figure_script("interactive_tool_figures.py", "pca").swarm(), atol=1e-9
+    )
+    values, vectors = np.linalg.eigh(np.cov(x.T))
+    np.testing.assert_allclose(np.abs(got["best"]), np.abs(vectors.T[::-1]), atol=1e-6)
+    assert got["first"]["own"] == pytest.approx([values[2]])
+    assert got["both"]["own"] == pytest.approx([values[2], values[1]])
+    assert got["both"]["left"] == pytest.approx(values[0])
+    for w, part in zip(lines, got["one"], strict=True):
+        scores = x @ w
+        residuals = x - np.outer(scores, w)
+        assert part["own"] == pytest.approx([scores.var(ddof=1)])
+        assert part["left"] == pytest.approx((residuals**2).sum() / (len(x) - 1), abs=1e-3)
+        assert part["own"][0] < got["first"]["own"][0]
+        assert part["total"] == pytest.approx(3, abs=0.005)
+    np.testing.assert_allclose(
+        np.array(got["view"]) @ np.transpose(got["view"]), np.eye(3), atol=1e-12
+    )
+    np.testing.assert_allclose(np.cross(got["view"][0], got["view"][1]), got["view"][2], atol=1e-12)
+
+
+def test_contributions_are_those_of_the_text(tmp_path_factory):
+    got = run(
+        tmp_path_factory,
+        "contributions",
+        """const of = (n, a) => tool.terms(tool.observation(n), a);
+        console.log(JSON.stringify({ food: tool.FOOD, loadings: tool.MODEL.map((m) => m.vector), values: tool.MODEL.map((m) => m.value),
+          t33: of(33, 0), t36: of(36, 0), shown: Array.from({ length: 50 }, (_, i) => [0, 1].map((a) => ({ exact: of(i + 1, a), shown: tool.adding(of(i + 1, a)) }))) }));""",
+    )
+    food = np.array(got["food"])
+    assert food.shape == (50, 5)
+    assert food[32].tolist() == [15.5, 3125, 7, 33, 92]
+    assert food[35].tolist() == [21.2, 2570, 14, 13, 105]
+    np.testing.assert_allclose(food.mean(axis=0), [17.2, 2857.6, 11.52, 20.86, 128.18], atol=0.05)
+    assert np.round(got["loadings"][0], 2).tolist() == [0.46, -0.48, 0.53, -0.5, 0.15]
+    assert np.round(got["loadings"][1], 2).tolist() == [-0.37, 0.36, 0.2, -0.22, 0.8]
+    assert np.round(np.array(got["values"]) / 5, 2).tolist() == [0.61, 0.26]
+    np.testing.assert_allclose(got["t33"], [-0.489, -1.028, -1.355, -1.12, -0.178], atol=6e-4)
+    assert sum(got["t33"]) == pytest.approx(-4.171, abs=6e-4)
+    assert sum(got["t36"]) == pytest.approx(3.6, abs=0.05)
+    # What is printed adds up, and is the value within a hundredth.
+    for case in (c for pair in got["shown"] for c in pair):
+        assert round(sum(case["shown"]), 2) == round(sum(case["exact"]) + 1e-12, 2)
+        np.testing.assert_allclose(case["shown"], case["exact"], atol=0.01)
+
+
+def test_t2_and_spe_agree_with_the_model_of_the_text(tmp_path_factory):
+    stats = pytest.importorskip("scipy.stats")
+    got = run(
+        tmp_path_factory,
+        "t2-and-spe",
+        "console.log(JSON.stringify({ room: tool.ROOM, model: tool.MODEL, judged: tool.ROOM.map(tool.judge) }));",
+    )
+    room, model = np.array(got["room"]), got["model"]
+    assert room[:2].tolist() == [[295.2, 297.0, 295.8, 296.3], [296.2, 296.4, 296.2, 296.3]]
+    x = (room - room.mean(axis=0)) / room.std(axis=0, ddof=1)
+    p = np.linalg.svd(x)[2][0]
+    p *= np.sign(p.sum())
+    t, n = x @ p, len(x)
+    spe = np.linalg.norm(x - np.outer(t, p), axis=1)
+    np.testing.assert_allclose(model["loading"], p, atol=1e-9)
+    np.testing.assert_allclose([j["spe"] for j in got["judged"]], spe, atol=0.0051)
+    np.testing.assert_allclose(
+        [j["t2"] for j in got["judged"]], (t / t.std(ddof=1)) ** 2, atol=0.01
+    )
+    assert (spe.argmax() + 1, round(spe.max(), 2)) == (51, 3.44)
+    m, v = (spe**2).mean(), (spe**2).var(ddof=1)
+    assert np.sqrt(v / (2 * m) * stats.chi2.ppf(0.95, 2 * m**2 / v)) == pytest.approx(
+        model["spe"], abs=0.005
+    )
+    assert (n + 1) / n * stats.f.ppf(0.95, 1, n - 1) == pytest.approx(model["t2"], abs=6e-4)
+    # Every thermometer is within 1.5 standard deviations, and yet the observation is above the limit.
+    spike = got["judged"][130]
+    assert max(map(abs, spike["x"])) < 1.5
+    assert spike["spe"] > model["spe"]
+    assert spike["t2"] < model["t2"]
+
+
+def test_pca_and_pls_take_their_directions(tmp_path_factory):
+    got = run(
+        tmp_path_factory,
+        "pca-and-pls",
+        "console.log(JSON.stringify({ data: tool.DATA, peaks: tool.PEAKS, at: tool.PEAKS.map((a) => tool.at(a)) }));",
+    )
+    data = np.array(got["data"])
+    np.testing.assert_allclose(
+        data, figure_script("interactive_tool_figures.py", "pca").two_predictors(), atol=1e-9
+    )
+    x, y = data[:, :2], data[:, 2]
+    np.testing.assert_allclose(
+        np.corrcoef(data.T)[np.triu_indices(3, 1)], [0.6, 0.8, 0.2], atol=0.005
+    )
+    pca, pls, least = np.linalg.eigh(x.T @ x)[1][:, -1], x.T @ y, np.linalg.solve(x.T @ x, x.T @ y)
+    expected = [np.degrees(np.arctan(v[1] / v[0])) for v in (pca, least, pls)]
+    np.testing.assert_allclose(got["peaks"], expected, atol=0.51)
+    for place in got["at"]:
+        scores = x @ place["w"]
+        assert place["sd"] == pytest.approx(scores.std(ddof=1))
+        assert place["r"] == pytest.approx(np.corrcoef(scores, y)[0, 1])
+        assert place["covariance"] == pytest.approx(abs(np.cov(scores, y)[0, 1]))
+
+
+def test_components_come_from_the_library(tmp_path_factory):
+    got = run(
+        tmp_path_factory,
+        "components",
+        """import { NOISE, SETS } from "./tools/components-data.js";
+        console.log(JSON.stringify({ NOISE, SETS, true: tool.TRUE, counts: [1, 2].map((way) => NOISE.map((_, i) => tool.counts(i, way))) }));""",
+    )
+    sets = np.array(got["SETS"])
+    assert sets.shape == (6, 20, 3, 7)
+    assert (np.diff(sets[:, :, [0, 2]], axis=-1) >= 0).all()  # R2 and the row-wise Q2 never fall
+    found = [row[got["true"] - 1] for row in got["counts"][0]]
+    assert found == [20, 20, 15, 6, 0, 0]
+    assert all(row[-1] == 20 for row in got["counts"][1])
+    pytest.importorskip("process_improve")
+    spec = importlib.util.spec_from_file_location(
+        "make_components_data", ROOT / "tools" / "make_components_data.py"
+    )
+    script = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(script)
+    assert script.NOISE == got["NOISE"]
+    for level, seed in ((1, 0), (4, 7)):
+        np.testing.assert_allclose(
+            script.one((seed, script.NOISE[level])), sets[level, seed], atol=1
+        )

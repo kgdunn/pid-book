@@ -70,11 +70,15 @@ As an example from the :ref:`food texture data <LVM_food_texture_example>` from 
 
 The model itself reports :math:`t_{33,1} = -4.17`; the small gap comes from rounding the loadings to two decimals. The :math:`K=5` terms that contribute to this value are illustrated as a bar plot, where the sum of the bar heights add up to :math:`-4.17`:
 
-.. image:: ../../figures/examples/food-texture/pca-on-food-texture-score-t1-contribution-for-obs-33.png
-	:alt: Contribution of each variable to the first score of observation 33, all negative
-	:scale: 55
-	:width: 750px
-	:align: center
+.. interactive:: contributions
+	:ask: Tap a pastry. Which variables put it there?
+
+	.. figure:: ../../figures/pca/pastry-scores-and-contributions.png
+		:align: center
+		:width: 900px
+		:alt: Three panels. Left: the score plot of 50 pastries, t1 with 61% of the variation across and t2 with 26% up; pastry 33 is at the far left and pastry 36 at the far right. Middle: the contributions to t1 of pastry 33, which are all negative: oil -0.49, density -1.03, crispy -1.35, fracture -1.12 and hardness -0.18, together -4.17. Right: those of pastry 36: oil +1.15, density +1.11, crispy +0.74, fracture +0.72 and hardness -0.11, together 3.61.
+
+		Two pastries in the score plot, and what each variable contributes to their scores :math:`t_1`.
 
 ``score_contributions`` computes those :math:`K` terms, one row per observation:
 

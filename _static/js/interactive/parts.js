@@ -114,3 +114,6 @@ export function glide(from, to, put) {
   })(start);
   return () => cancelAnimationFrame(request);
 }
+
+/** The angle of a line, from -90 to 90 degrees: a line has no front. */
+export const clampAngle = (angle) => ((((angle + 90) % 180) + 180) % 180) - 90;
