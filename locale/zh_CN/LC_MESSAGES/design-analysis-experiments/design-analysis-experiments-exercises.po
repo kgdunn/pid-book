@@ -1,0 +1,2737 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Process Improvement Using Data\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "Exercises"
+msgstr "习题"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "Question"
+msgstr "问题"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"These readings are to illustrate the profound effect that designed experiments have had in some "
+"areas."
+msgstr "这些阅读材料旨在说明设计实验在某些领域产生的深远影响。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"`Application of Statistical Design of Experiments Methods in Drug Discovery "
+"<https://dx.doi.org/10.1016/S1359-6446(04)03086-7>`_ and `using DOE for high-throughput screening "
+"to locate new drug compounds <https://dx.doi.org/10.1016/1359-6446(96)10025-8>`_."
+msgstr ""
+"`Application of Statistical Design of Experiments Methods in Drug Discovery "
+"<https://dx.doi.org/10.1016/S1359-6446(04)03086-7>`__\\ ，以及\\ `用实验设计进行高通量筛选以寻找新的药物化合物 "
+"<https://dx.doi.org/10.1016/1359-6446(96)10025-8>`__\\ 。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"High traffic websites offer a unique opportunity to perform testing and optimization. This is "
+"because each visitor to the site is independent of the others (randomized), and these tests can be"
+" run in parallel. Read more in this `brief writeup <https://youtube.googleblog.com/2009/08/look-"
+"inside-1024-recipe-multivariate.html>`_ on how Google uses testing tools to optimize YouTube, one "
+"of their web properties. The post calls this a multivariate test, the term in web testing for what"
+" this chapter calls a factorial experiment in several factors. This test ran 1,024 combinations; a"
+" fractional factorial is used when the full set of combinations is too large to run."
+msgstr ""
+"高流量网站为测试和优化提供了独特的机会。这是因为网站的每位访问者都与其他访问者相互独立（随机化），而且这些测试可以并行进行。关于 Google 如何使用测试工具来优化其网站之一 "
+"YouTube，请阅读这篇\\ `简短的介绍 <https://youtube.googleblog.com/2009/08/look-inside-1024-recipe-"
+"multivariate.html>`__\\ 。这篇文章称之为多变量测试（\\ *multivariate test*\\ "
+"），这是网络测试中的术语，对应于本章所说的含多个因子的析因实验。该测试运行了 1,024 种组合；当全部组合的数量太大而无法全部进行时，则使用部分析因设计。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"See three chemical engineering examples of factorial designs in Box, Hunter, and Hunter: Chapter "
+"11 (1st edition), or page 173 to 183 in the second edition."
+msgstr "化学工程中析因设计的三个例子，参见 Box、Hunter 和 Hunter 的书：第 11 章（第 1 版），或第二版第 173 至 183 页。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Your family runs a small business selling low dollar value products over the web. They want to "
+"improve sales. There is a known effect from the day of the week, so to avoid that effect they run "
+"the following designed experiment every Tuesday for the past eight weeks. The first factor of "
+"interest is whether to provide free shipping over $30 or over $50. The second factor is whether or"
+" not the purchaser must first create a profile (user name, password, address, etc) before "
+"completing the transaction. At the low level of this factor no profile is needed: the purchaser "
+"can complete the transaction without one."
+msgstr ""
+"您的家人经营一家小企业，在网上销售低价产品。他们希望提高销售额。已知星期几会有影响，为了避免这种影响，在过去八周中，他们每个星期二都进行下面的设计实验。第一个感兴趣的因子是：满 30 "
+"美元免运费，还是满 50 美元免运费。第二个因子是：购买者在完成交易之前，是否必须先创建个人资料（用户名、密码、地址等）。在该因子的低水平上，不需要个人资料：购买者没有个人资料也可以完成交易。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "These are the data collected:"
+msgstr "收集到的数据如下："
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "Date"
+msgstr "日期"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "Free shipping over ..."
+msgstr "满……免运费"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "Profile required before transaction"
+msgstr "交易前需要个人资料"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "Total sales made"
+msgstr "总销售额"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "05 January 2010"
+msgstr "2010 年 1 月 05 日"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "Yes"
+msgstr "是"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "12 January 2010"
+msgstr "2010 年 1 月 12 日"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "No"
+msgstr "否"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "19 January 2010"
+msgstr "2010 年 1 月 19 日"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "26 January 2010"
+msgstr "2010 年 1 月 26 日"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "02 February 2010"
+msgstr "2010 年 2 月 02 日"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "09 February 2010"
+msgstr "2010 年 2 月 09 日"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "16 February 2010"
+msgstr "2010 年 2 月 16 日"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "23 February 2010"
+msgstr "2010 年 2 月 23 日"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"You can check your analysis with :factorial:`web-sales`, the designed-experiments app, which opens"
+" these eight days with their sales."
+msgstr "您可以用实验设计应用 :factorial:`web-sales` 核对您的分析，它会打开这八天及其销售额。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "Calculate the average response from replicate experiments to calculate the 4 corner points."
+msgstr "计算重复实验的平均响应，得到 4 个顶点处的值。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "Calculate and interpret the main effects in the design."
+msgstr "计算并解释该设计中的主效应。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "Show the interaction plot for the 2 factors."
+msgstr "画出这 2 个因子的交互作用图。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Confidence intervals for each effect are covered in :ref:`the section on assessing significance "
+"<DOE-replicate_points>`; for now, would you say there is an interaction effect here?  How would "
+"you interpret the interaction (whether there is one or not)?"
+msgstr ""
+"每个效应的置信区间在\\ :ref:`评估显著性的一节 <DOE-replicate_points>`\\ "
+"中介绍；就目前而言，您认为这里存在交互作用效应吗？您如何解释这个交互作用（无论它是否存在）？"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "What is the recommendation to increase sales?"
+msgstr "对于提高销售额，您有什么建议？"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Calculate the main effects and interactions by hand using a least squares model. You may confirm "
+"your result using software, but your answer should not just be the computer software output."
+msgstr "用最小二乘模型手工计算主效应和交互作用。您可以用软件确认结果，但答案不应只是计算机软件的输出。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "Solution"
+msgstr "解答"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"This is a :math:`2^2` factorial system with a replicate at each point. Average the :ref:`replicate"
+" points <DOE-replicate_points>` and then calculate the main effects and other terms for this "
+"system. You will get the same result if you analyze it as two separate factorials and then average"
+" the results - it's just more work that way though."
+msgstr ""
+"这是一个 :math:`2^2` 析因系统，每个点都有一次重复实验。先对\\ :ref:`重复点 <DOE-replicate_points>`\\ "
+"求平均，再计算该系统的主效应和其他项。如果把它作为两个单独的析因设计来分析，再对结果求平均，也会得到相同的结果，只是那样做工作量更大。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "The experiment results in standard form with 4 corner points:"
+msgstr "按标准形式列出 4 个顶点处的实验结果："
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "Average sales"
+msgstr "平均销售额"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"where :math:`\\mathbf{A}` = free shipping over $30 (low level) and $50 (high level), and let "
+":math:`\\mathbf{B} = -1` if no profile is required, or :math:`+1` if a profile is required before "
+"completing the transaction."
+msgstr ""
+"其中 :math:`\\mathbf{A}` = 满 30 美元（低水平）和满 50 美元（高水平）免运费；如果不需要个人资料，则令 :math:`\\mathbf{B} = -1`\\ "
+"，如果在完成交易之前需要个人资料，则令其为 :math:`+1`\\ 。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"The main effect for free shipping (**A**) is = :math:`\\tfrac{1}{2}(3610 - 3500 + 2505 - 3120) = "
+"\\dfrac{-505}{2} = -252.50`"
+msgstr ""
+"免运费（\\ **A**\\ ）的主效应 = :math:`\\tfrac{1}{2}(3610 - 3500 + 2505 - 3120) = \\dfrac{-505}{2} = "
+"-252.50`"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"This indicates that sales decrease by $252.50, on average, when going from free shipping over $30 "
+"to $50. One might expect, within reason, that higher sales are made when the free shipping value "
+"is higher (people add purchases so they reach the free shipping limit). That is shown by the small"
+" increase in sales, $110, from raising the threshold to $50 when no profile is required. However "
+"when a profile is required, we see the opposite: a drop in sales!"
+msgstr ""
+"这表明，免运费门槛从 30 美元提高到 50 美元时，销售额平均减少 252.50 "
+"美元。人们也许会预期，在合理的范围内，免运费门槛较高时销售额也较高（人们会多买一些，以达到免运费的限额）。不需要个人资料时，把门槛提高到 50 美元，销售额小幅增加了 110 "
+"美元，就体现了这一点。然而，需要个人资料时，我们看到的情况正好相反：销售额下降了！"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"The main effect of creating a profile  :math:`\\mathbf{B} = \\tfrac{1}{2}(3120 - 3500 + 2505 - "
+"3610) = \\dfrac{-1485}{2} = -742.50`"
+msgstr ""
+"创建个人资料的主效应 :math:`\\mathbf{B} = \\tfrac{1}{2}(3120 - 3500 + 2505 - 3610) = \\dfrac{-1485}{2} = "
+"-742.50`"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Indicating that sales drop by $742.50 on average when requiring a profile before completing the "
+"transaction vs not requiring a profile. The drop in sales is less when offering free shipping over"
+" $30 than when free shipping is for $50 or more in purchases."
+msgstr "这表明，在完成交易之前要求提供个人资料，与不要求相比，销售额平均下降 742.50 美元。满 30 美元免运费时，销售额的下降幅度小于满 50 美元或以上才免运费时的下降幅度。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Not required for this question, but one of the best ways to visualize a small factorial, or a "
+"subset of a larger factorial, is with a cube plot:"
+msgstr "本题不要求这样做，但要直观地表示小型析因设计，或者较大析因设计的一个子集，立方图是最好的方法之一："
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"A square with one sales value at each corner. The horizontal direction is the purchase amount "
+"above which shipping is free, 30 dollars on the left and 50 dollars on the right. The vertical "
+"direction is whether a profile is required before completing the purchase, No at the bottom and "
+"Yes at the top. Without a profile the sales are 3500 at 30 dollars and 3610 at 50 dollars. With a "
+"profile required they are 3120 at 30 dollars and 2505 at 50 dollars."
+msgstr ""
+"一个正方形，每个顶点处标有一个销售额。水平方向为免运费的购买金额门槛，左侧为 30 美元，右侧为 50 美元。竖直方向为完成购买之前是否需要个人资料，下方为 No（否），上方为 "
+"Yes（是）。不需要个人资料时，30 美元处的销售额为 3500，50 美元处为 3610。需要个人资料时，30 美元处为 3120，50 美元处为 2505。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "The interaction plot which visually shows the main effects described above is:"
+msgstr "直观地显示上述主效应的交互作用图如下："
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"An interaction plot titled Effect on sales, in two panels. In the left panel the sales are plotted"
+" against the purchase amount for free shipping, 30 and 50 dollars: the line for no profile "
+"required rises from 3500 to 3610, and the line for profile required falls from 3120 to 2505. In "
+"the right panel the sales are plotted against whether a profile is required, No and Yes: the line "
+"for free shipping over 30 dollars falls from 3500 to 3120, and the line for free shipping over 50 "
+"dollars falls from 3610 to 2505. The two lines are not parallel in either panel."
+msgstr ""
+"标题为 Effect on sales（对销售额的影响）的交互作用图，分为两幅。左图显示销售额随免运费的购买金额（30 和 50 美元）的变化：不需要个人资料的线从 3500 上升到 "
+"3610，需要个人资料的线从 3120 下降到 2505。右图显示销售额随是否需要个人资料（No 和 Yes，即否和是）的变化：满 30 美元免运费的线从 3500 下降到 3120，满 50 "
+"美元免运费的线从 3610 下降到 2505。在两幅图中，两条线都不平行。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"The interaction term can be calculated in two ways, both giving the same answer. Only one way is "
+"shown here:"
+msgstr "交互作用项可以用两种方法计算，两者得到相同的答案。这里只展示一种方法："
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "**A** at high **B**: -$615.00"
+msgstr "**B** 为高水平时的 **A**\\ ：-615.00 美元"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "**A** at low **B**: $ 110.00"
+msgstr "**B** 为低水平时的 **A**\\ ：110.00 美元"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "**AB** interaction = :math:`\\tfrac{1}{2}\\left(-615 - 110\\right) = \\dfrac{-725}{2} =  - 362.50`"
+msgstr "**AB** 交互作用 = :math:`\\tfrac{1}{2}\\left(-615 - 110\\right) = \\dfrac{-725}{2} =  - 362.50`"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"This interaction term is larger than one of the main effects, and it is roughly 10% of the daily "
+"sales values, so I would judge it to be important."
+msgstr "这个交互作用项大于其中一个主效应，约为每日销售额的 10%，因此我认为它是重要的。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"The replicate at each corner lets us check that judgement against the noise, as the section on "
+":ref:`replicate points <DOE-replicate_points>` shows. The four pairs give a pooled standard "
+"deviation of $127, with 4 degrees of freedom, so the 95% margin for an effect is about $250. The "
+"**B** effect (-742.5) and the **AB** interaction (-362.5) are clear of that margin; the **A** "
+"effect (-252.5) is at its edge."
+msgstr ""
+"每个顶点处的重复实验使我们可以对照噪声来检验这一判断，做法见\\ :ref:`重复点 <DOE-replicate_points>`\\ 一节。四对数据给出的合并标准差为 127 美元，有 4 "
+"个自由度，因此一个效应的 95% 误差限约为 250 美元。\\ **B** 效应（-742.5）和 **AB** 交互作用（-362.5）明显超出该误差限；\\ **A** "
+"效应（-252.5）则处于其边缘。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"In part 2 we showed the main effect of requiring a profile is to decrease sales. The strong "
+"negative interaction term here indicates that sales are even further reduced when free shipping is"
+" over $50, rather than $30. Maybe it's because customers \"give up\" making their purchase when "
+"free shipping is at a higher amount *and*  they need to create a profile - perhaps they figure "
+"this isn't worth it. If they get free shipping over $30, the penalty of creating a profile is not "
+"as great anymore. This last effect might be considered counterintuitive - but I'm not an expert on"
+" why people buy stuff."
+msgstr ""
+"在第 2 部分中，我们说明了要求个人资料的主效应是使销售额下降。这里很强的负交互作用项表明，当免运费门槛为 50 美元而不是 30 美元时，销售额下降得更多。这也许是因为，当免运费的金额较高，\\"
+" **而且**\\ 还需要创建个人资料时，顾客就“放弃”购买，他们可能觉得这样不值得。如果满 30 "
+"美元就免运费，创建个人资料带来的不利影响就没有那么大了。最后这个效应也许可以说是违反直觉的，不过我并不是研究人们为什么买东西的专家。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"In general, an interaction term indicates that the usual main effects are increased or decreased "
+"more or less than they would have been when acting on their own."
+msgstr "一般来说，交互作用项表明，通常的主效应与它们单独起作用时相比，增大或减小的程度有所不同。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Sales can be definitely increased by not requiring the user to create a profile before completing "
+"the transaction (creating a profile is a strong deterrent to increasing sales, whether free "
+"shipping over $30 or $50 is offered). The effect of free shipping when not requiring a profile is "
+"small. The raw data for the case when no profile was required (below), show slightly higher sales "
+"when free shipping over $50 is offered. Further experimentation to assess if this is significant "
+"or not would be required."
+msgstr ""
+"在完成交易之前不要求用户创建个人资料，肯定可以提高销售额（无论是满 30 美元还是满 50 "
+"美元免运费，创建个人资料都会明显妨碍销售额的提高）。不要求个人资料时，免运费的效应很小。不要求个人资料时的原始数据（见下）显示，满 50 "
+"美元免运费时的销售额略高。要评估这是否显著，还需要做进一步的实验。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "Total sales made that day"
+msgstr "当天的总销售额"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"A least squares model can be calculated from the average of each replicate. Then there are 4 "
+"observations and 4 unknowns. Using the design matrix, in standard order, we can set up the "
+"following least squares model:"
+msgstr "可以根据每组重复实验的平均值计算最小二乘模型。这样就有 4 个观测值和 4 个未知数。利用按标准顺序排列的设计矩阵，可以建立下面的最小二乘模型："
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"And solving the regression coefficients (note the orthogonality in the "
+":math:`\\mathbf{X}^T\\mathbf{X}` matrix):"
+msgstr "求解回归系数（注意 :math:`\\mathbf{X}^T\\mathbf{X}` 矩阵的正交性）："
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "The final model is :math:`y = 3184 - 126 x_\\mathrm{A} - 371 x_\\mathrm{B} - 181 x_\\mathrm{AB}`."
+msgstr "最终模型为 :math:`y = 3184 - 126 x_\\mathrm{A} - 371 x_\\mathrm{B} - 181 x_\\mathrm{AB}`\\ 。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Compare the values in the :math:`\\mathbf{X}^T\\mathbf{y}` vector to the calculations for the main"
+" effects and interactions to see the similarity. The least squares model parameters are half the "
+"size of the main effects and interactions reported above, because of how the parameters are "
+"interpreted in the least squares model."
+msgstr ""
+"把 :math:`\\mathbf{X}^T\\mathbf{y}` "
+"向量中的数值与主效应和交互作用的计算过程相比较，可以看出它们的相似之处。最小二乘模型的参数是上面给出的主效应和交互作用的一半，这是由最小二乘模型中参数的解释方式决定的。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Particularly the effect of requiring a profile, :math:`x_B`, is to reduce sales by :math:`2 "
+"\\times $371 = $ 742`."
+msgstr "特别是，要求个人资料的效应 :math:`x_B` 使销售额减少 :math:`2 \\times $371 = $ 742`\\ 。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "More readings:"
+msgstr "更多阅读材料："
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"It is worth reading this paper by Bisgaard to see how the same tools shown in this book were used "
+"to solve a real industrial problem: :ref:`designed experiments <SECTION-design-analysis-"
+"experiments>`, :ref:`autocorrelation plots <LS-autocorrelation-test>`, :ref:`data visualization "
+"<SECTION-data-visualization>`, and :ref:`quality control charts <SECTION-process-monitoring>`. "
+"Also he describes how the very real pressure from managers, time-constraints and interactions with"
+" team-members impacted the work."
+msgstr ""
+"Bisgaard 的这篇论文值得一读，从中可以看到如何用本书介绍的同样工具来解决一个实际的工业问题：\\ :ref:`设计实验 <SECTION-design-analysis-"
+"experiments>`\\ 、\\ :ref:`自相关图 <LS-autocorrelation-test>`\\ 、\\ :ref:`数据可视化 <SECTION-data-"
+"visualization>`\\ 和\\ :ref:`质量控制图 <SECTION-process-monitoring>`\\ "
+"。他还描述了来自管理者的切实压力、时间限制以及与团队成员的相互配合如何影响这项工作。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"\"`The Quality Detective: A Case Study <https://dx.doi.org/10.1098/rsta.1989.0006>`_\" (and "
+"discussion), *Philosophical Transactions of the Royal Society A*, **327**, 499-511, 1989."
+msgstr ""
+"\"`The Quality Detective: A Case Study <https://dx.doi.org/10.1098/rsta.1989.0006>`__\"（及其讨论），\\ "
+"*Philosophical Transactions of the Royal Society A*, **327**, 499-511, 1989。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"George Box, The R. A. Fisher Memorial Lecture, 1988, \"`Quality Improvement - An Expanding Domain "
+"for the Application of Scientific Method <https://dx.doi.org/10.1098/rsta.1989.0017>`_\", "
+"*Philosophical Transactions of the Royal Society - A*, **327**: pages 617-630, 1989."
+msgstr ""
+"George Box, The R. A. Fisher Memorial Lecture, 1988, \"`Quality Improvement - An Expanding Domain "
+"for the Application of Scientific Method <https://dx.doi.org/10.1098/rsta.1989.0017>`__\", "
+"*Philosophical Transactions of the Royal Society - A*, **327**\\ ：第 617-630 页，1989。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"This is a tutorial-type question: all the sub-questions build on each other. All questions deal "
+"with a hypothetical bioreactor system, and we are investigating four factors:"
+msgstr "这是一道教程式的题目：后面的各个小题都以前面的小题为基础。所有问题都围绕一个假想的生物反应器系统，我们研究四个因子："
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "**A** = feed rate: slow or medium"
+msgstr "**A** = 进料速率：慢速或中速"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "**B** = initial inoculant size (300g or 700g)"
+msgstr "**B** = 初始接种量（300g 或 700g）"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "**C** = feed substrate concentration (40 g/L or 60 g/L)"
+msgstr "**C** = 进料底物浓度（40 g/L 或 60 g/L）"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "**D** = dissolved oxygen set-point (4mg/L or 6 mg/L)"
+msgstr "**D** = 溶解氧设定值（4mg/L 或 6 mg/L）"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"The 16 experiments from a full factorial, :math:`2^4`, were randomly run, and the yields from the "
+"bioreactor, :math:`y`, are reported here in standard order:  y = [60, 59, 63, 61, 69, 61, 94, 93, "
+"56, 63, 70, 65, 44, 45, 78, 77]."
+msgstr ""
+"完全析因设计 :math:`2^4` 的 16 次实验是按随机顺序进行的，生物反应器的收率 :math:`y` 在这里按标准顺序给出：y = [60, 59, 63, 61, 69, 61, "
+"94, 93, 56, 63, 70, 65, 44, 45, 78, 77]。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"You can check your analysis with :factorial:`bioreactor`, the designed-experiments app, which "
+"opens these 16 runs with their yields."
+msgstr "您可以用实验设计应用 :factorial:`bioreactor` 核对您的分析，它会打开这 16 次实验及其收率。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "Calculate the 15 main effects and interactions and the intercept, using computer software."
+msgstr "使用计算机软件计算 15 个主效应和交互作用，以及截距。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Use a Pareto-plot to identify the significant effects. What would be your advice to your "
+"colleagues to improve the yield?"
+msgstr "用帕累托图找出显著的效应。为了提高收率，您会给同事什么建议？"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "Refit the model using only the significant terms identified in the second question."
+msgstr "只用第二个小题中找出的显著项，重新拟合模型。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "Explain why you don't actually have to recalculate the least squares model parameters."
+msgstr "解释为什么实际上不必重新计算最小二乘模型的参数。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Estimate the noise standard deviation and the standard errors of the coefficients, and confirm "
+"that the coefficients are indeed significant at the 95% level."
+msgstr "估计噪声标准差和各系数的标准误，并确认这些系数在 95% 水平上确实显著。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Write down the exact settings for **A**, **B**, **C**, and **D** you would provide to the graduate"
+" student running a half-fraction in 8 runs for this system."
+msgstr "一名研究生将对该系统进行 8 次实验的半分式设计。写出您会提供给他的 **A**\\ 、\\ **B**\\ 、\\ **C** 和 **D** 的具体设置。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Before the half-fraction experiments are even run you can calculate which variables will be "
+"confounded (aliased) with each other. Report the confounding pattern for these main effects and "
+"for these two-factor interactions. Your answer should be in this format:"
+msgstr "甚至在进行半分式实验之前，就可以计算出哪些变量会彼此混杂（互为别名）。请给出这些主效应和这些二因子交互作用的混杂模式。答案应采用以下格式："
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "Generator ="
+msgstr "生成元 ="
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "Defining relationship ="
+msgstr "定义关系 ="
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "Confounding pattern:"
+msgstr "混杂模式："
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Now use the 8 yield values corresponding to your half fraction, and calculate as many parameters "
+"(intercept, main effects, interactions) as you can."
+msgstr "现在使用与您的半分式设计相对应的 8 个收率值，计算尽可能多的参数（截距、主效应、交互作用）。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "Report their numeric values."
+msgstr "给出它们的数值。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Compare your parameters from this half-fraction (8 runs) to those from the full factorial (16 "
+"runs). Was much lost by running the half fraction?"
+msgstr "把由这个半分式设计（8 次实验）得到的参数与由完全析因设计（16 次实验）得到的参数进行比较。只做半分式设计，损失大吗？"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "What was the resolution of the half-fraction?"
+msgstr "该半分式设计的分辨度是多少？"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"What is the projectivity of this half-fraction? And what does this mean in light of the fact that "
+"factor **A** was shown to be unimportant?"
+msgstr "该半分式设计的投影性是多少？考虑到因子 **A** 已被证明不重要，这意味着什么？"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Suppose you need an estimate of factor **C** that is not aliased with **ABD**. Obviously in this "
+"problem, the foldover set of experiments to run would be the *other half-fraction*. Use the "
+":ref:`foldover method for de-aliasing a single main effect <DOE-foldover-designs>` to show that "
+"the other 8 experiments to de-alias factor **C** would just be the other 8 experiments not "
+"included in your first half-fraction."
+msgstr ""
+"假设您需要因子 **C** 的一个不与 **ABD** 互为别名的估计值。在本题中，要进行的那组折叠实验显然就是\\ **另一个半分式**\\ 。用\\ :ref:`消除单个主效应别名的折叠方法 "
+"<DOE-foldover-designs>`\\ 说明，为消除因子 **C** 的别名而进行的另外 8 次实验，正是您的第一个半分式中没有包括的那另外 8 次实验。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Using the computer code (at the end of the question), we found the complete model for all effects "
+"and interaction as:"
+msgstr "使用计算机代码（见本题末尾），我们得到包含所有效应和交互作用的完整模型："
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"The Pareto plot shows the important main effects are **B**, **C**, **D** and these two-factor "
+"interactions: **BC** and **CD**."
+msgstr "帕累托图显示，重要的主效应是 **B**\\ 、\\ **C**\\ 、\\ **D**\\ ，重要的二因子交互作用是 **BC** 和 **CD**\\ 。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "The advice to improve yield would be to:"
+msgstr "为了提高收率，建议如下："
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "**A**: use either the slow or medium feedrate, whichever has the better process economics"
+msgstr "**A**\\ ：使用慢速或中速进料，选择过程经济性较好的一种"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "**B**: operate with the larger inoculant size: 700g"
+msgstr "**B**\\ ：使用较大的接种量：700g"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "**C**: use a higher feed concentration 60 g/L"
+msgstr "**C**\\ ：使用较高的进料浓度 60 g/L"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "**D**: use the lower dissolved oxygen set point of 4 mg/L"
+msgstr "**D**\\ ：使用较低的溶解氧设定值 4 mg/L"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "**BC**: in this case the **BC** interaction works in our favour (high :math:`\\times` high)"
+msgstr "**BC**\\ ：在这里，\\ **BC** 交互作用对我们有利（高 :math:`\\times` 高）"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"**CD**: the **CD** interaction also works in our favour, since -5.25 :math:`\\times` (+1) "
+":math:`\\times` (-1) leads to an increased yield."
+msgstr "**CD**\\ ：\\ **CD** 交互作用也对我们有利，因为 -5.25 :math:`\\times` (+1) :math:`\\times` (-1) 使收率提高。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"At these conditions the expected yield is in the region of 93 to 94% (runs 7 and 8 from the "
+"standard order)."
+msgstr "在这些条件下，预期收率约为 93 至 94%（标准顺序中的实验 7 和 8）。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Sorted magnitude of every effect in the bioreactor factorial, with B, BC, CD, C and D standing out"
+msgstr "生物反应器析因设计中每个效应的大小，按大小排序，其中 B、BC、CD、C 和 D 明显突出"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"The model does not have to be refitted because the columns in matrix :math:`\\mathbf{X}` are "
+"orthogonal, so each coefficient estimate is unaffected by which other terms are kept in, or "
+"dropped from, the model."
+msgstr "不必重新拟合模型，因为矩阵 :math:`\\mathbf{X}` 的各列是正交的，所以，无论模型中保留或去掉哪些其他项，每个系数的估计值都不受影响。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"By dropping out the insignificant coefficients and keeping only the 5 parameters from the Pareto "
+"plus the intercept, we have 6 parameters, 16 data points, so 10 degrees of freedom. The residual "
+"vector is found from :math:`\\mathbf{e} = \\mathbf{y} - \\hat{\\mathbf{y}}`, where "
+":math:`\\hat{\\mathbf{y}} = \\underbrace{\\mathbf{X}_{\\text{sub}}}_{16 \\times 6}  "
+"\\underbrace{\\mathbf{b}_\\text{sub}}_{6 \\times 1}`."
+msgstr ""
+"去掉不显著的系数，只保留帕累托图中的 5 个参数和截距，这样就有 6 个参数、16 个数据点，因此有 10 个自由度。残差向量由 :math:`\\mathbf{e} = \\mathbf{y} "
+"- \\hat{\\mathbf{y}}` 求得，其中 :math:`\\hat{\\mathbf{y}} = "
+"\\underbrace{\\mathbf{X}_{\\text{sub}}}_{16 \\times 6}  \\underbrace{\\mathbf{b}_\\text{sub}}_{6 "
+"\\times 1}`\\ 。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"The subset matrix of :math:`\\mathbf{X}_{\\text{sub}}` is found by sub-sampling from the full "
+":math:`16 \\times 16` matrix; similarly for the coefficient vector :math:`\\mathbf{b}`. From this "
+"we can calculate:"
+msgstr ""
+"子矩阵 :math:`\\mathbf{X}_{\\text{sub}}` 是从完整的 :math:`16 \\times 16` 矩阵中抽取相应的列得到的；系数向量 "
+":math:`\\mathbf{b}` 也是如此。由此可以计算："
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"The noise standard deviation is estimated as :math:`S_E = 3.1`, which is pretty tight, considering"
+" the ranges of y-values in the data set"
+msgstr "噪声标准差的估计值为 :math:`S_E = 3.1`\\ ，考虑到数据集中 y 值的变化范围，这个值相当小"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "The critical :math:`t`-value for the 95% confidence level = 2.23"
+msgstr "95% 置信水平的临界 :math:`t` 值 = 2.23"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"The variances of the parameters in the model are the diagonal of "
+":math:`\\left(\\mathbf{X}^T\\mathbf{X}\\right)^{-1}S_E^2`, and :math:`\\mathbf{X}^T\\mathbf{X} = "
+"16\\mathbf{I}` because the columns are orthogonal. So :math:`S_E(b_i) = "
+"\\sqrt{\\dfrac{3.1^2}{16}}` = 0.78."
+msgstr ""
+"模型中各参数的方差是 :math:`\\left(\\mathbf{X}^T\\mathbf{X}\\right)^{-1}S_E^2` 的对角元素，并且由于各列正交，\\ "
+":math:`\\mathbf{X}^T\\mathbf{X} = 16\\mathbf{I}`\\ 。因此 :math:`S_E(b_i) = "
+"\\sqrt{\\dfrac{3.1^2}{16}}` = 0.78。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"The confidence intervals for the five coefficients are below. None includes zero. An effect is "
+"twice its coefficient, so its standard error is :math:`2 \\times 0.78 = 1.57` and its interval is "
+"twice as wide."
+msgstr "五个系数的置信区间如下。没有一个区间包含 0。一个效应是其系数的两倍，因此它的标准误为 :math:`2 \\times 0.78 = 1.57`\\ ，其区间的宽度也是两倍。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"A half-fraction of a :math:`2^4` factorial has 8 experiments. We can generate the levels for 3 of "
+"the factors, **A**, **B** and **C** from a full factorial in these 8 runs. The generating term for"
+" the fourth factor **D** is best set to the highest-order interaction, the **ABC** term."
+msgstr ""
+":math:`2^4` 析因设计的半分式有 8 次实验。在这 8 次实验中，可以由完全析因设计生成 3 个因子 **A**\\ 、\\ **B** 和 **C** 的水平。第四个因子 **D** "
+"的生成项最好设为最高阶的交互作用，即 **ABC** 项。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Using that concept, we would ask the graduate student to run these 8 experiments in *random "
+"order*:"
+msgstr "按照这一思路，我们会请研究生按\\ **随机顺序**\\ 进行以下 8 次实验："
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "Experiment"
+msgstr "实验"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "Feed rate"
+msgstr "进料速率"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "Inoculant size"
+msgstr "接种量"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "Feed concentration"
+msgstr "进料浓度"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "DO set point"
+msgstr "溶解氧设定值"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "Slow"
+msgstr "慢速"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "4 mg/L"
+msgstr "4 mg/L"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "Medium"
+msgstr "中速"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "6 mg/L"
+msgstr "6 mg/L"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+":factorial:`bioreactor-half-fraction`, the designed-experiments app, opens these eight runs with "
+"their yields."
+msgstr "实验设计应用 :factorial:`bioreactor-half-fraction` 会打开这八次实验及其收率。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "Generator = **D = ABC**"
+msgstr "生成元 = **D = ABC**"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "Defining relationship =  **I = ABCD**"
+msgstr "定义关系 = **I = ABCD**"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Selecting the rows from the full factorial design which correspond to the 8 runs from the half "
+"factorial we get :math:`y = [60, 63, 70, 61, 44, 61, 94, 77]` corresponding to the table order in "
+"part 4."
+msgstr ""
+"从完全析因设计中选出与半分式设计的 8 次实验相对应的行，得到 :math:`y = [60, 63, 70, 61, 44, 61, 94, 77]`\\ ，其顺序与第 4 部分的表相对应。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Then forming the :math:`\\mathbf{X}` matrix from the table in part 4 we solve for the parameters "
+"as follows:"
+msgstr "然后根据第 4 部分的表构造 :math:`\\mathbf{X}` 矩阵，求解各参数如下："
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+":math:`\\widehat{b}_\\mathbf{A} = -0.75 \\rightarrow` **A + BCD** (previous estimate for **A**  "
+"was -0.625)"
+msgstr ":math:`\\widehat{b}_\\mathbf{A} = -0.75 \\rightarrow` **A + BCD**\\ （之前 **A** 的估计值为 -0.625）"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+":math:`\\widehat{b}_\\mathbf{B} = 9.25 \\rightarrow` **B + ACD** (previous estimate for **B**  was"
+" 9.0)"
+msgstr ":math:`\\widehat{b}_\\mathbf{B} = 9.25 \\rightarrow` **B + ACD**\\ （之前 **B** 的估计值为 9.0）"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+":math:`\\widehat{b}_\\mathbf{C} = 2.75 \\rightarrow` **C + ABD** (previous estimate for **C**  was"
+" 4.0)"
+msgstr ":math:`\\widehat{b}_\\mathbf{C} = 2.75 \\rightarrow` **C + ABD**\\ （之前 **C** 的估计值为 4.0）"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+":math:`\\widehat{b}_\\mathbf{D} = -2.75 \\rightarrow` **D + ABC** (previous estimate for **D**  "
+"was -3.875)"
+msgstr ":math:`\\widehat{b}_\\mathbf{D} = -2.75 \\rightarrow` **D + ABC**\\ （之前 **D** 的估计值为 -3.875）"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+":math:`\\widehat{b}_\\mathbf{AB} = -5.75 \\rightarrow` **AB + CD** (previous estimate for **AB**  "
+"was insignificant, while **CD** was -5.25)"
+msgstr ""
+":math:`\\widehat{b}_\\mathbf{AB} = -5.75 \\rightarrow` **AB + CD**\\ （之前 **AB** 的估计值不显著，而 **CD** "
+"的估计值为 -5.25）"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+":math:`\\widehat{b}_\\mathbf{AC} = 0.75 \\rightarrow` **AC + BD** (previous estimates for both "
+"**AC** and **BD**  were insignificant)"
+msgstr ":math:`\\widehat{b}_\\mathbf{AC} = 0.75 \\rightarrow` **AC + BD**\\ （之前 **AC** 和 **BD** 的估计值都不显著）"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+":math:`\\widehat{b}_\\mathbf{AD} = 7.25 \\rightarrow` **AD + BC** (previous estimate for **AD**  "
+"was insignificant, while **BC** was 6.375)"
+msgstr ""
+":math:`\\widehat{b}_\\mathbf{AD} = 7.25 \\rightarrow` **AD + BC**\\ （之前 **AD** 的估计值不显著，而 **BC** "
+"的估计值为 6.375）"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"You can verify for yourself that each coefficient from the half fraction is just the sum of the "
+"coefficients of its aliased terms in the full factorial. For example, "
+":math:`\\widehat{b}_\\mathbf{AD} = 7.25 \\rightarrow` **AD + BC** = 0.875 + 6.375 = 7.25."
+msgstr ""
+"您可以自己验证：半分式设计的每个系数，正好等于完全析因设计中互为别名的各项的系数之和。例如，\\ :math:`\\widehat{b}_\\mathbf{AD} = 7.25 "
+"\\rightarrow` **AD + BC** = 0.875 + 6.375 = 7.25。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"So these estimates from the half-fraction are comparable to the estimates from the full factorial."
+msgstr "因此，由半分式设计得到的这些估计值与由完全析因设计得到的估计值相近。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"The defining relationship **I = ABCD** has a single word, of length 4, so the half-fraction has "
+"resolution IV: main effects are aliased with three-factor interactions, and two-factor "
+"interactions with each other."
+msgstr "定义关系 **I = ABCD** 只有一个字，长度为 4，因此该半分式设计的分辨度为 IV：主效应与三因子交互作用互为别名，二因子交互作用彼此互为别名。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Its projectivity is :math:`R - 1 = 3`: dropping any one factor leaves a full :math:`2^3` factorial"
+" in the other three. Since factor **A** was shown to be unimportant, the 8 runs are a full "
+"factorial in **B**, **C** and **D**, and the **AB + CD** and **AD + BC** estimates can be read as "
+"**CD** and **BC**: -5.75 and 7.25, close to the full factorial's -5.25 and 6.375."
+msgstr ""
+"它的投影性为 :math:`R - 1 = 3`\\ ：去掉任何一个因子，就剩下其他三个因子的完全 :math:`2^3` 析因设计。由于因子 **A** 已被证明不重要，这 8 次实验就是 "
+"**B**\\ 、\\ **C** 和 **D** 的完全析因设计，\\ **AB + CD** 和 **AD + BC** 的估计值可以解读为 **CD** 和 **BC** "
+"的估计值：-5.75 和 7.25，接近完全析因设计的 -5.25 和 6.375。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"To de-alias **C**, re-run the 8 experiments with only the signs of column **C** flipped, leaving "
+"column **D** as it was. Every new run then has :math:`D = -ABC`, so the new runs are exactly the 8"
+" experiments of the other half-fraction, :math:`I = -ABCD`. Analysed together, the 16 runs are the"
+" full factorial, in which **C** is aliased with nothing."
+msgstr ""
+"要消除 **C** 的别名，请重新进行这 8 次实验，只把 **C** 列的符号反转，而 **D** 列保持原样。这样，每次新实验都满足 :math:`D = -ABC`\\ "
+"，因此新的实验正好就是另一个半分式 :math:`I = -ABCD` 的 8 次实验。把这 16 次实验放在一起分析，就是完全析因设计，其中 **C** 不与任何效应互为别名。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "**Python code for this question**"
+msgstr "**本题的 Python 代码**"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Your group is developing a new product, but have been struggling to get the product's stability, "
+"measured in days, to the level required. You are aiming for a stability value of 50 days or more. "
+"Four factors have been considered:"
+msgstr "您的团队正在开发一种新产品，但一直难以使产品的稳定性（以天数衡量）达到所要求的水平。您的目标是使稳定性达到 50 天或更长。已经考虑了四个因子："
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "**A** = monomer concentration:  30% or 50%"
+msgstr "**A** = 单体浓度：30% 或 50%"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "**B** = acid concentration: 4% or 8%"
+msgstr "**B** = 酸浓度：4% 或 8%"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "**C** = catalyst level: 2% or 3%"
+msgstr "**C** = 催化剂用量：2% 或 3%"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "**D** = temperature: 393K or 423K"
+msgstr "**D** = 温度：393K 或 423K"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "These eight experiments have been run so far:"
+msgstr "到目前为止，已经进行了以下八次实验："
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "Order"
+msgstr "顺序"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "Stability"
+msgstr "稳定性"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"You can check your analysis with :factorial:`product-stability`, the designed-experiments app, "
+"which opens these eight runs with their results."
+msgstr "您可以用实验设计应用 :factorial:`product-stability` 核对您的分析，它会打开这八次实验及其结果。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "Where would you run the next experiment to get the stability to 50 days or more?"
+msgstr "为了使稳定性达到 50 天或更长，您会在哪里进行下一次实验？"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"The eight runs are a half fraction with **D** = **ABC**. Each main effect is therefore confounded "
+"with a three-factor interaction, and the two-factor interactions are confounded in pairs."
+msgstr "这八次实验是 **D** = **ABC** 的半分式设计。因此，每个主效应都与一个三因子交互作用混杂，而二因子交互作用两两混杂。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"The monomer and the acid concentration have the largest effects, and both are negative. The "
+":ref:`path of steepest ascent <DOE-RSM-coding-and-path>` lowers them together, lowers the catalyst"
+" a little, and hardly changes the temperature."
+msgstr "单体浓度和酸浓度的效应最大，而且都是负的。\\ :ref:`最陡上升路径 <DOE-RSM-coding-and-path>`\\ 同时降低这两者，略微降低催化剂用量，而温度几乎不变。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"The model reaches 50 days at 2.4 coded units from the centre, well outside the region of the eight"
+" runs, so that prediction is an extrapolation. Run the next experiment part of the way there, for "
+"example at 25% monomer, 4.0% acid, 2.3% catalyst and 411 K, where the model predicts 42 days. If "
+"the result agrees, take the next step along the path. If it is clearly lower, the surface is "
+"curved, and a new set of runs around the best point shows in which direction to continue."
+msgstr ""
+"模型在距中心 2.4 个编码单位处达到 50 天，这远在八次实验的区域之外，因此该预测属于外推。下一次实验应在通往该点的途中进行，例如单体 25%、酸 4.0%、催化剂 2.3%、温度 411 "
+"K，模型在此处的预测值为 42 天。如果结果与预测相符，就沿着路径再走一步。如果结果明显较低，则说明曲面是弯曲的，围绕最佳点再做一组新的实验，就能看出应朝哪个方向继续。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"The following diagram shows data from a central composite design. The factorial runs were at the "
+"usual :math:`\\pm 1` levels, the axial runs at :math:`\\pm\\sqrt{2} = \\pm 1.41` coded units (a "
+"rotatable design), and there were 4 runs at the center point."
+msgstr ""
+"下图显示一个中心复合设计的数据。析因部分的实验位于通常的 :math:`\\pm 1` 水平，轴向点实验位于 :math:`\\pm\\sqrt{2} = \\pm 1.41` "
+"个编码单位处（可旋转设计），中心点处有 4 次实验。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Calculate the parameters for a suitable quadratic model in these factors. Show your matrices for "
+":math:`\\mathbf{X}` and :math:`\\mathbf{y}`."
+msgstr "为这些因子的一个合适的二次模型计算参数。写出您的 :math:`\\mathbf{X}` 和 :math:`\\mathbf{y}` 矩阵。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Draw a response surface plot of **A** *vs* **B** over a suitably wide range beyond the "
+"experimental region."
+msgstr "画出 **A** 与 **B** 的响应曲面图，所取的范围应适当地宽于实验区域。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "Where would you move **A** and **B** if your objective is to increase the response value?"
+msgstr "如果您的目标是增大响应值，您会把 **A** 和 **B** 移到哪里？"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "Report your answer in coded units."
+msgstr "用编码单位给出答案。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Report your answer in real-world units, if the full factorial portion of the experiments was run "
+"at:"
+msgstr "用实际单位给出答案，假定实验的完全析因部分是在以下设置下进行的："
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "**A** = *stirrer speed*, 200rpm and 340 rpm"
+msgstr "**A** = **搅拌转速**\\ ，200rpm 和 340 rpm"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "**B** = *stirring time*, 30 minutes and 40 minutes"
+msgstr "**B** = **搅拌时间**\\ ，30 分钟和 40 分钟"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"A central composite design in two factors, A on the horizontal axis and B on the vertical axis, "
+"with the response written at each of the 12 runs. The four corners of the square: 234 at low A and"
+" low B, 252 at high A and low B, 273 at low A and high B, and 231 at high A and high B. The four "
+"axial points, outside the square: 249 on the left, 243 on the right, 243 at the bottom and 240 at "
+"the top. Four runs at the centre: 261, 258, 258 and 267."
+msgstr ""
+"两个因子的中心复合设计，A 为横轴，B 为纵轴，12 次实验的每一次都标有响应值。正方形的四个顶点：A 低、B 低处为 234，A 高、B 低处为 252，A 低、B 高处为 273，A 高、B "
+"高处为 231。正方形之外的四个轴向点：左侧为 249，右侧为 243，下方为 243，上方为 240。中心处的四次实验：261、258、258 和 267。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"You can check your model with :factorial:`ccd-stirrer-question`, the designed-experiments app, "
+"which opens these twelve runs with their results."
+msgstr "您可以用实验设计应用 :factorial:`ccd-stirrer-question` 核对您的模型，它会打开这十二次实验及其结果。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"In Python, you can use the ``numpy.vstack(...)`` or ``numpy.column_stack(...)`` functions to build"
+" up your :math:`\\mathbf{X}` matrix row-by-row or column-by-column, and ``numpy.meshgrid(...)`` to"
+" create the grid of points for a surface plot. The code in the solution to the :ref:`chemical "
+"reaction exercise <DOE-exercise-chemical-reaction>` shows how to draw the contours of a fitted "
+"model."
+msgstr ""
+"在 Python 中，可以用函数 ``numpy.vstack(...)`` 或 ``numpy.column_stack(...)`` 逐行或逐列地构造 :math:`\\mathbf{X}` "
+"矩阵，并用 ``numpy.meshgrid(...)`` 生成绘制曲面图所需的网格点。\\ :ref:`化学反应习题 <DOE-exercise-chemical-reaction>`\\ "
+"的解答中的代码展示了如何绘制拟合模型的等高线。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"The model is :math:`y = b_0 + b_A x_A + b_B x_B + b_{AB} x_A x_B + b_{AA} x_A^2 + b_{BB} x_B^2`."
+msgstr "模型为 :math:`y = b_0 + b_A x_A + b_B x_B + b_{AB} x_A x_B + b_{AA} x_A^2 + b_{BB} x_B^2`\\ 。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"A contour plot of the fitted response over A, stirrer speed, and B, stirring time, both from minus"
+" 3 to plus 3 in coded units. The contours are long and narrow, and run from the lower right to the"
+" upper left. The twelve runs are marked around the centre. An arrow from the centre runs along the"
+" ridge to the upper left, to A at minus 2.3 and B at plus 2.0, and the predicted response rises "
+"slowly along it, from 261 to 273."
+msgstr ""
+"拟合响应对 A（搅拌转速）和 B（搅拌时间）的等高线图，两者都以编码单位表示，从负 3 到正 "
+"3。等高线又长又窄，从右下方延伸到左上方。十二次实验标在中心周围。一个箭头从中心出发，沿山脊指向左上方，到达 A 为负 2.3、B 为正 2.0 处，预测响应沿箭头缓慢上升，从 261 升到 "
+"273。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"The surface is a :ref:`rising ridge <DOE-RSM-canonical-analysis>`: one eigenvalue is close to "
+"zero, and the stationary point is far outside the region of the runs. There is no best setting to "
+"read off. Instead, move along the ridge: lower the stirrer speed and lengthen the stirring time "
+"*together*. Changing either one alone by a coded unit leaves the ridge, and the model then "
+"predicts a lower response than at the centre."
+msgstr ""
+"该曲面是一个\\ :ref:`上升山脊 <DOE-RSM-canonical-analysis>`\\ ：有一个特征值接近 "
+"0，并且驻点远在各次实验的区域之外。没有可以直接读出的最佳设置。应当沿着山脊移动：\\ **同时**\\ "
+"降低搅拌转速并延长搅拌时间。单独把其中任何一个改变一个编码单位，都会离开山脊，这时模型预测的响应低于中心处的响应。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"A next run two coded units along the ridge is at 164 rpm and 42 minutes. The predicted gain over "
+"the centre is 8 units, against a residual standard deviation of 5.4, so replicate that run before "
+"you conclude that the move helped."
+msgstr "沿山脊移动两个编码单位，下一次实验位于 164 rpm 和 42 分钟处。预测的响应比中心处高 8 个单位，而残差标准差为 5.4，因此，在断定这一移动有效之前，应对该实验进行重复。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "A full :math:`2^3` factorial was run as shown:"
+msgstr "进行了一个完全的 :math:`2^3` 析因设计，如下所示："
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "Larry"
+msgstr "Larry"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "Terry"
+msgstr "Terry"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"What would be the D-optimal objective function value for the usual full :math:`2^3` factorial "
+"model?"
+msgstr "对于通常的完全 :math:`2^3` 析因模型，D-最优目标函数的值是多少？"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"If instead experiment 2 was run at (A,B,C) = (45%, 200, Larry), and experiment 3 run at (A, B, C) "
+"= (35%, 400, Larry); what would be the D-optimal objective function value?"
+msgstr ""
+"如果实验 2 改为在 (A,B,C) = (45%, 200, Larry) 处进行，实验 3 改为在 (A, B, C) = (35%, 400, Larry) 处进行，那么 "
+"D-最优目标函数的值是多少？"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "What is the ratio between the two objective function values?"
+msgstr "这两个目标函数值之比是多少？"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"The D-optimal objective function is to maximize the determinant of the information matrix, "
+":math:`\\text{det}\\left(\\mathbf{X}^T\\mathbf{X}\\right)`."
+msgstr "D-最优的目标函数是使信息矩阵的行列式 :math:`\\text{det}\\left(\\mathbf{X}^T\\mathbf{X}\\right)` 最大化。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Since this is a full factorial in 3 factors, with all runs perfectly at the :math:`-1` and "
+":math:`+1` levels, then the determinant is the product of the diagonal entries and is :math:`8^8 ="
+" 16777216`. In Python, this is ``numpy.linalg.det(8 * numpy.eye(8))``."
+msgstr ""
+"由于这是 3 个因子的完全析因设计，并且所有实验都恰好位于 :math:`-1` 和 :math:`+1` 水平，所以行列式就是对角元素的乘积，即 :math:`8^8 = 16777216`\\"
+" 。在 Python 中，它是 ``numpy.linalg.det(8 * numpy.eye(8))``\\ 。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Assuming the columns in :math:`\\mathbf{X}` are in the order of [intercept, **A**, **B**, **C**, "
+"**AB**, **AC**, **BC**, **ABC**], then row 2 in matrix :math:`\\mathbf{X}` would be :math:`[1, "
+"0.5, -1.356, -1, -0.678, -0.5, 1.356, 0.678]` and row 3 would be :math:`[1, -0.5, 0.867, -1, "
+"-0.433, 0.5, -0.867, 0.433]`"
+msgstr ""
+"假定 :math:`\\mathbf{X}` 的各列按 [截距、\\ **A**\\ 、\\ **B**\\ 、\\ **C**\\ 、\\ **AB**\\ 、\\ **AC**\\ 、\\ "
+"**BC**\\ 、\\ **ABC**] 的顺序排列，那么矩阵 :math:`\\mathbf{X}` 的第 2 行为 :math:`[1, 0.5, -1.356, -1, -0.678, "
+"-0.5, 1.356, 0.678]`\\ ，第 3 行为 :math:`[1, -0.5, 0.867, -1, -0.433, 0.5, -0.867, 0.433]`"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "The determinant with these two rows replaced is now :math:`6.430 \\times 10^6`."
+msgstr "替换这两行之后，行列式变为 :math:`6.430 \\times 10^6`\\ 。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"The ratio is :math:`\\frac{6.430 \\times 10^6}{16777216} = 0.38`. The determinant is a product "
+"over the :math:`p = 8` parameters of the model, so two designs with the same number of runs are "
+"compared on the scale of the :ref:`D-efficiency <DOE-orthogonal-coding>`, which takes its "
+":math:`1/p` power: :math:`0.38^{1/8} = 0.89`. On that scale the two off-target runs cost about "
+"11%."
+msgstr ""
+"比值为 :math:`\\frac{6.430 \\times 10^6}{16777216} = 0.38`\\ 。行列式是对模型的 :math:`p = 8` "
+"个参数的乘积，因此，比较两个实验次数相同的设计时，要采用\\ :ref:`D-效率 <DOE-orthogonal-coding>`\\ 的尺度，即取行列式的 :math:`1/p` 次幂：\\ "
+":math:`0.38^{1/8} = 0.89`\\ 。在该尺度上，两次偏离目标的实验造成的损失约为 11%。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"In your start-up company you are investigating treatment options for reducing the contamination "
+"level of soil that has been soaked with hydrocarbon products. You have two different heaps of "
+"contaminated soil from two different sites. You expect your treatment method to work on any soil "
+"type though."
+msgstr "您的初创公司正在研究各种处理方案，以降低被烃类产品浸透的土壤的污染水平。您有来自两个不同地点的两堆受污染的土壤。不过，您希望您的处理方法适用于任何类型的土壤。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Your limited line of credit allows only 9 experiments, even though you have identified at least 6 "
+"factors which you expect to have an effect on the treatment."
+msgstr "您有限的信贷额度只允许进行 9 次实验，尽管您已经找出至少 6 个预计会影响处理效果的因子。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Write out the set of experiments that you believe will allow you to learn the most relevant "
+"information, given your limited budget. Explain your thinking, and present your answer with 7 "
+"columns: 6 columns showing the settings for the 6 factors and one column for the heap from which "
+"the test sample should be taken. There should be 9 rows in your table."
+msgstr "写出在预算有限的情况下，您认为能够使您获得最相关信息的一组实验。说明您的思路，并用 7 列给出答案：6 列为 6 个因子的设置，一列为测试样品应取自哪一堆土壤。您的表应有 9 行。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "What is the projectivity and resolution of your design?"
+msgstr "您的设计的投影性和分辨度是多少？"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"When given a constraint on the number of experiments, we would like to examine the highest number "
+"of factors, but with the lowest tradeoff in the associated resolution."
+msgstr "当实验次数受到约束时，我们希望考察尽可能多的因子，同时使相应的分辨度损失最小。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"There are 6 factors to examine. As stated, we would like our treatment method to work on *any* "
+"contaminated soil sample, however we have testing soil only from 2 sites. This is a blocking "
+"variable, since we might expect differences due to the site where the soil came from, but we want "
+"it to have the least possible effect on our results."
+msgstr ""
+"需要考察 6 个因子。如题所述，我们希望处理方法适用于\\ **任何**\\ 受污染的土壤样品，但我们只有来自 2 "
+"个地点的测试土壤。这是一个区组变量，因为我们可能预期土壤的来源地点会造成差异，但又希望它对结果的影响尽可能小。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"An alternative way to view this problem is to assume that the heap of soil is an extra, seventh "
+"factor in the experiment. This latter interpretation makes it easier to use the trade-off table."
+msgstr "看待这个问题的另一种方式，是假定土堆是实验中额外的第七个因子。采用后一种解释，更容易使用权衡表。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Using the :ref:`trade-off table <DOE_design_trade_off_BHH_272>`, and looking down the column with "
+"7 factors, we are constrained to the cell with 8 experiments, since the next cell down has 16 "
+"experiments, which is too many. So a :math:`2^{7-4}_\\text{III}` design would be most appropriate."
+msgstr ""
+"使用\\ :ref:`权衡表 <DOE_design_trade_off_BHH_272>`\\ ，沿 7 个因子的那一列向下看，我们只能选择 8 次实验的单元格，因为再往下一个单元格有 16 "
+"次实验，次数太多了。因此，\\ :math:`2^{7-4}_\\text{III}` 设计最为合适。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"We would write out our usual :math:`2^3` full factorial, then assign **D=AB**, **E=AC**, **F=BC** "
+"and **G=ABC**. With six factors and the heap, all seven columns of the eight-run design are in "
+"use, so the heap is confounded with two-factor interactions whichever column it takes. We put it "
+"on the **ABC** column by convention, where it is aliased with **AF**, **BE** and **CD**; no column"
+" offers better protection."
+msgstr ""
+"我们写出通常的 :math:`2^3` 完全析因设计，然后令 **D=AB**\\ 、\\ **E=AC**\\ 、\\ **F=BC** 和 **G=ABC**\\ "
+"。六个因子加上土堆，用完了八次实验的设计的全部七列，因此，无论土堆占用哪一列，它都与二因子交互作用混杂。按照惯例，我们把它放在 **ABC** 列，在那里它与 **AF**\\ 、\\ "
+"**BE** 和 **CD** 互为别名；没有哪一列能提供更好的保护。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"We can run a 9th experiment. In this case, I would put all variables at the center point (if they "
+"are continuous), and use a 50/50 blend of the two soil samples. Also, I would run this experiment "
+"first, to iron out any experimental protocol issues that I did not think of; rather discover them "
+"on this first run, which can be discarded in the analysis later on."
+msgstr ""
+"我们还可以做第 9 次实验。在这种情况下，我会把所有变量都设在中心点（如果它们是连续的），并使用两种土壤样品的 50/50 "
+"混合物。此外，我会最先进行这次实验，以便解决我没有想到的实验方案上的问题；最好在这第一次实验中就发现这些问题，而这次实验可以在以后的分析中舍弃。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Alternatively, if I'm confident with my experimental procedure, I can choose to do experiment 9 "
+"last, if at all, as a replicate of any interesting previous experiment that gives an unexpected "
+"(good or bad) result."
+msgstr "或者，如果我对自己的实验步骤有把握，也可以选择最后再做实验 9（如果还要做的话），用它来重复之前某个值得关注、得到意外结果（好或坏）的实验。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "A table for the experiments would be:"
+msgstr "实验的表如下："
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "Heap 1"
+msgstr "土堆 1"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "Heap 2"
+msgstr "土堆 2"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"The design has resolution :math:`R = 3`, from the trade-off table. The projectivity is :math:`R-1 "
+"= 2`."
+msgstr "由权衡表可知，该设计的分辨度为 :math:`R = 3`\\ 。投影性为 :math:`R-1 = 2`\\ 。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"A factorial experiment was run to investigate the settings that minimize the production of an "
+"unwanted side product. The two factors being investigated are called **A** and **B**  for "
+"simplicity, but are:"
+msgstr "进行了一个析因实验，以研究哪些设置能使一种不希望有的副产物的生成量最小。为简单起见，所研究的两个因子称为 **A** 和 **B**\\ ，它们是："
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "**A** = reaction temperature: low level was 420 K, and high level was 440 K"
+msgstr "**A** = 反应温度：低水平为 420 K，高水平为 440 K"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "**B** = amount of surfactant: low level was 10 kg, high level was 12 kg"
+msgstr "**B** = 表面活性剂的用量：低水平为 10 kg，高水平为 12 kg"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"A full factorial experiment was run, randomly, on the same batch of raw materials, in the same "
+"reactor. The system was run on two different days though, and the operator on day 2 was a "
+"different person. The recorded amount, in grams, of the side product was:"
+msgstr "完全析因实验按随机顺序进行，使用同一批原料和同一个反应器。不过，实验是在两个不同的日子进行的，第 2 天的操作人员是另一个人。记录到的副产物的量（以克为单位）为："
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "Run order"
+msgstr "实验顺序"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "Day"
+msgstr "第几天"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "Side product formed"
+msgstr "生成的副产物"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "10 kg"
+msgstr "10 kg"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "12 kg"
+msgstr "12 kg"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "11 kg"
+msgstr "11 kg"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"You can check your analysis with :factorial:`side-product`, the designed-experiments app, which "
+"opens these six runs with their results, each on its day."
+msgstr "您可以用实验设计应用 :factorial:`side-product` 核对您的分析，它会打开这六次实验及其结果，并标明每次实验在哪一天进行。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "What might have been the reason(s) for including experiments 5 and 6?"
+msgstr "加入实验 5 和 6 的原因可能是什么？"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Was the blocking for a potential day-to-day effect implemented correctly in the design?  Please "
+"show your calculations."
+msgstr "针对可能存在的日间效应，该设计中的区组划分是否正确？请写出您的计算过程。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Write out a model that will predict the amount of side product formed. The model should use coded "
+"values of **A** and **B**.  Also write out the :math:`\\mathbf{X}` matrix and :math:`\\mathbf{y}` "
+"vector that can be used to estimate the model coefficients using the equation :math:`\\mathbf{b} ="
+" \\left(\\mathbf{X'X}\\right)^{-1}\\mathbf{X'y}`."
+msgstr ""
+"写出一个预测副产物生成量的模型。模型应使用 **A** 和 **B** 的编码值。另外，写出 :math:`\\mathbf{X}` 矩阵和 :math:`\\mathbf{y}` "
+"向量，以便用公式 :math:`\\mathbf{b} = \\left(\\mathbf{X'X}\\right)^{-1}\\mathbf{X'y}` 估计模型系数。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Solve for the coefficients of your linear model, either by using :math:`\\mathbf{b} = "
+"\\left(\\mathbf{X'X}\\right)^{-1}\\mathbf{X'y}` directly, or by some other method."
+msgstr "求解您的线性模型的系数，可以直接使用 :math:`\\mathbf{b} = \\left(\\mathbf{X'X}\\right)^{-1}\\mathbf{X'y}`\\ ，也可以使用其他方法。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Assuming the blocking for the day-to-day effect was implemented correctly, does your model show "
+"whether this was an important effect on the response or not?  Explain your answer."
+msgstr "假定针对日间效应的区组划分是正确的，您的模型能否说明它对响应来说是不是一个重要的效应？请解释您的答案。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"You have permission to run two further experiments to find an operating point that reduces the "
+"unwanted side product. Where would you place your next two runs, and show how you select these "
+"values. Please give your answer in the original units of **A** and **B**."
+msgstr "您获准再进行两次实验，以找到一个能减少不希望有的副产物的操作点。您会把接下来的两次实验安排在哪里？请说明您是如何选择这些值的。请用 **A** 和 **B** 的原始单位给出答案。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"As you move along the response surface, performing new experiments to approach the optimum, how do"
+" you know when you are reaching an optimum? How does your experimental strategy change? Please "
+"give specific details, and any model equations that might help illustrate your answer."
+msgstr "当您沿着响应曲面移动，并进行新的实验以接近最优点时，您如何知道自己正在到达最优点？您的实验策略会有什么变化？请给出具体细节，以及任何有助于说明您的答案的模型方程。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Experiments 5 and 6 from the standard order might have been included as baseline experiments, "
+"since they appear at the center point for factors **A** and **B**."
+msgstr "标准顺序中的实验 5 和 6 可能是作为基准实验加入的，因为它们位于因子 **A** 和 **B** 的中心点。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"These two runs give 2 degrees of freedom as well. Had both been run on the same day, the one from "
+"the repeat would estimate the pure error, which helps with estimating confidence intervals on the "
+"least squares parameters. Here the repeats are on different days, so their difference of 19 g "
+"mixes the noise with the day-to-day (and operator) difference."
+msgstr ""
+"这两次实验还提供 2 个自由度。如果两次实验都在同一天进行，那么来自重复的那一个自由度就可以估计纯误差，这有助于估计最小二乘参数的置信区间。而在这里，重复是在不同的日子进行的，因此，它们之间 19"
+" g 的差值把噪声与日间（以及操作人员之间）的差异混在了一起。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Center points also check for curvature: the two center runs average 205.5 g, against an average of"
+" 246.0 g for the four corner runs. That difference of 40.5 g is not small next to the coefficients"
+" found in part 4."
+msgstr "中心点还可以用来检查弯曲：两次中心点实验的平均值为 205.5 g，而四次顶点实验的平均值为 246.0 g。与第 4 部分求得的系数相比，这 40.5 g 的差值并不小。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Also, since one of them was performed first, it could have been used to establish the experimental"
+" workflow. In other words, the experiment was used to see how to run the experiment the first "
+"time. If things go horribly wrong, then this data point can just be discarded. If we had started "
+"with a corner of the factorial, we would have had to repeat that experiment if it failed, or if it"
+" succeeded, had a duplicate experiment at the one corner but not the others."
+msgstr ""
+"此外，由于其中一次是最先进行的，它也可以用来建立实验流程。换句话说，这次实验是用来了解第一次应如何进行实验的。如果出了严重的问题，可以直接舍弃这个数据点。如果我们从析因设计的一个顶点开始，那么，实验一旦失败，就必须重做；如果成功，就会在这一个顶点有重复的实验，而其他顶点没有。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Finally, it could also have been used to assess the effect of the operators, since runs 5 and 6 "
+"are identical, though in this case runs 5 and 6 are on different days, with a different operator "
+"on each, so it is the day-to-day difference being measured here."
+msgstr "最后，它还可以用来评估操作人员的影响，因为实验 5 和 6 完全相同；不过在本例中，实验 5 和 6 是在不同的日子进行的，每天的操作人员也不同，因此这里测得的是日间差异。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Yes. If we consider the day effect to be a new factor, **C**, then we could treat runs 1 to 4 as a"
+" half fraction in 3 factors. The least disruptive generator would be **C = AB**. Using this we can"
+" see that runs 1 and 4 should be run on one day, and runs 2 and 3 on the next day: this is what "
+"was done. The center points can be run on either day, and in this case one was run on each day."
+msgstr ""
+"是的。如果把日间效应看作一个新因子 **C**\\ ，就可以把实验 1 至 4 看作 3 个因子的半分式设计。影响最小的生成元是 **C = AB**\\ 。由此可以看出，实验 1 和 4 "
+"应在同一天进行，实验 2 和 3 应在下一天进行：实际上就是这样做的。中心点可以在任何一天进行，在本例中每天各做了一次。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Using this generator confounds the interaction effect, **AB** with the day-to-day (and operator-"
+"to-operator) effect. The four factorial runs on their own cannot clear up that confounding."
+msgstr "使用这个生成元，会使交互作用效应 **AB** 与日间（以及操作人员之间）的效应混杂。仅凭四次析因实验，无法消除这种混杂。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "The model would have the form:"
+msgstr "模型的形式为："
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "The matrices and vectors to solve this least squares model are:"
+msgstr "求解这个最小二乘模型的矩阵和向量为："
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Using the above matrices we can calculate :math:`\\mathbf{b} = "
+"\\left(\\mathbf{X'X}\\right)^{-1}\\mathbf{X'y}`, even by hand!"
+msgstr "利用上面的矩阵可以计算 :math:`\\mathbf{b} = \\left(\\mathbf{X'X}\\right)^{-1}\\mathbf{X'y}`\\ ，甚至用手工就可以算出来！"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"The above least squares solution shows the two main effects are large: their coefficients are 112 "
+"and 67.5 per coded unit. Relative to these two, the interaction term of :math:`b_{AB} = 22.5` is "
+"small. From the four factorial runs it is the **AB** interaction plus half the day-to-day "
+"difference (which is confounded with the operator difference), so a small value does not show that"
+" each part is small."
+msgstr ""
+"上面的最小二乘解表明，两个主效应都很大：它们的系数分别为每编码单位 112 和 67.5。与这两者相比，交互作用项 :math:`b_{AB} = 22.5` 较小。由四次析因实验得到的这个值，是"
+" **AB** 交互作用加上日间差异的一半（日间差异与操作人员的差异混杂），因此，数值较小并不能说明其中每一部分都小。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"The center runs, one on each day, give the only separate estimate of the day-to-day difference: "
+":math:`196 - 215 = -19` g, day 1 minus day 2. That puts the **AB** coefficient at :math:`22.5 + "
+"19/2 = 32.0`. Both numbers rest on one pair of runs, with no replicate within a day, so neither "
+"can be judged against the noise."
+msgstr ""
+"中心点实验每天各一次，它们给出了日间差异的唯一单独估计值：\\ :math:`196 - 215 = -19` g，即第 1 天减去第 2 天。由此得到 **AB** 的系数为 "
+":math:`22.5 + 19/2 = 32.0`\\ 。这两个数都只依据一对实验，而且同一天内没有重复实验，因此都无法对照噪声来判断。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"A new run in **A** and **B** would be at *lower* values of **A** and **B**, since we want to "
+"reduce the side product. We will make a move from the baseline point by reducing factor **A** by 1"
+" unit, and then ratio that with the necessary change in **B** to go down the direction of steepest"
+" descent:"
+msgstr ""
+"由于我们希望减少副产物，\\ **A** 和 **B** 的新实验应位于 **A** 和 **B** 的\\ **较低**\\ 值处。我们从基准点出发，把因子 **A** 降低 1 "
+"个单位，再按比例求出 **B** 所需的变化，以便沿最陡下降的方向移动："
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Note that :math:`\\Delta_B \\neq \\Delta x_B`. The former is the range for factor **B**, the "
+"latter is the amount by which we change factor **B** from the baseline. One such step from the "
+"baseline is at:"
+msgstr "请注意，\\ :math:`\\Delta_B \\neq \\Delta x_B`\\ 。前者是因子 **B** 的范围，后者是因子 **B** 相对于基准的变化量。从基准出发这样走一步，到达："
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "**B** = :math:`11 - 0.60` = 10.4 kg"
+msgstr "**B** = :math:`11 - 0.60` = 10.4 kg"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"That point is on the edge of the region already studied, 0.4 kg from run 1, so a run there would "
+"add little. With only two runs available, we place them further along the same direction, at 1.5 "
+"and 2 steps from the baseline:"
+msgstr ""
+"该点位于已研究区域的边界上，距实验 1 只有 0.4 kg，因此在那里做实验得到的新信息很少。由于只能再做两次实验，我们沿同一方向把它们放得更远，分别位于距基准 1.5 步和 2 步处："
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"**A** = 415 K and **B** = :math:`11 - 1.5 \\times 0.60` = 10.1 kg, where the model predicts 34 g"
+msgstr "**A** = 415 K，\\ **B** = :math:`11 - 1.5 \\times 0.60` = 10.1 kg，模型在此处的预测值为 34 g"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "**A** = 410 K and **B** = :math:`11 - 2 \\times 0.60` = 9.8 kg, where the model predicts -19 g"
+msgstr "**A** = 410 K，\\ **B** = :math:`11 - 2 \\times 0.60` = 9.8 kg，模型在此处的预测值为 -19 g"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"A negative mass is impossible, so at the second point the planar model gives the direction to move"
+" in, not a prediction. The curvature found in part 1 is a second reason to read these "
+"extrapolations with care."
+msgstr "质量不可能为负，因此在第二个点处，平面模型给出的是移动的方向，而不是预测。第 1 部分中发现的弯曲，是需要谨慎看待这些外推结果的第二个理由。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "An optimum is present in a factorial experiment if you notice that:"
+msgstr "如果您注意到以下情况，就说明析因实验中存在最优点："
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "interaction terms start to become large,"
+msgstr "交互作用项开始变大，"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"the center point in the factorial has higher/lower values than any of the corner points (remember "
+"that with an optimum you are at the peak or in the valley)"
+msgstr "析因设计中心点的值高于/低于任何一个顶点的值（请记住，在最优点处，您位于山顶或谷底）"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"the curvature estimate, the average of the corner runs minus the average of the center runs, "
+":math:`\\bar{y}_F - \\bar{y}_C`, becomes large relative to the main effects and to the noise."
+msgstr "弯曲的估计值，即顶点实验的平均值减去中心点实验的平均值 :math:`\\bar{y}_F - \\bar{y}_C`\\ ，与主效应和噪声相比变得很大。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"The experimental strategy changes by including axial points into the factorial design. The "
+"factorial with center points gives only that single curvature estimate, the sum of the quadratic "
+"coefficients; the axial runs allow one to calculate each quadratic term in the model:"
+msgstr "实验策略的变化，是在析因设计中加入轴向点。带中心点的析因设计只能给出单独一个弯曲估计值，即各二次项系数之和；轴向点实验则可以计算模型中的每个二次项："
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "*Adapted from Box, Hunter and Hunter*"
+msgstr "**改编自 Box、Hunter 和 Hunter**"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"A liquid polymer formulation is being made that is applied as a polish to wood surfaces. The group"
+" responsible for the product have identified 3 elements to the formulation that have an effect on "
+"the liquid polish's final quality attributes (FQAs)."
+msgstr ""
+"正在研制一种液体聚合物配方，用作木材表面的上光剂。负责该产品的小组确定了配方中对液体上光剂的最终质量属性（FQA，\\ *final quality attributes*\\ ）有影响的 3 "
+"个要素。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"**A**: amount of reactive monomer in the recipe (10% at the low level and 30% at the high level)"
+msgstr "**A**\\ ：配方中活性单体的用量（低水平为 10%，高水平为 30%）"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "**B**: the amount of chain length regulator (1% at the low level and 4% at the high level)"
+msgstr "**B**\\ ：链长调节剂的用量（低水平为 1%，高水平为 4%）"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"**C**: the type of chain length regulator (regulator P at the :math:`-` level or regulator Q at "
+"the :math:`+` level)"
+msgstr "**C**\\ ：链长调节剂的类型（\\ :math:`-` 水平为调节剂 P，\\ :math:`+` 水平为调节剂 Q）"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"The :ref:`analysis of two-level factorials <DOE-two-level-factorials>` focused on the case where "
+"our :math:`y`-variable is continuous, but it could also be *descriptive*. In this question we also"
+" see what happens when we have more than one :math:`y`-variable."
+msgstr ""
+":ref:`二水平析因设计的分析 <DOE-two-level-factorials>`\\ 着重讨论了 :math:`y` 变量为连续变量的情形，但它也可以是\\ **描述性的**\\ "
+"。在本题中，我们还会看到有多个 :math:`y` 变量时的情况。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ":math:`y_1` = Milky appearance: either *Yes* or *No*"
+msgstr ":math:`y_1` = 乳白色外观：\\ **是**\\ 或\\ **否**"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ":math:`y_2` = Viscous: either *Yes* or *No*"
+msgstr ":math:`y_2` = 黏稠：\\ **是**\\ 或\\ **否**"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ":math:`y_3` = Yellow colour: either *No* or *Slightly*"
+msgstr ":math:`y_3` = 黄色：\\ **否**\\ 或\\ **略微**"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"The following table captures the 8 experiments in standard order, although the experiments were "
+"run in a randomized order."
+msgstr "下表按标准顺序列出 8 次实验，不过这些实验是按随机化的顺序进行的。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "Slightly"
+msgstr "略微"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"You can check your reading of the table with Factorial, the designed-experiments app, which opens "
+"these eight runs with each answer entered as 1 (Yes, or Slightly) or 0 (No): the :factorial:`milky"
+" appearance <polish-milky>`, the :factorial:`viscosity <polish-viscous>` and the "
+":factorial:`yellow colour <polish-yellow>`."
+msgstr ""
+"您可以用实验设计应用 Factorial 核对您对该表的解读。它会打开这八次实验，其中每个答案都输入为 1（是，或略微）或 0（否）：\\ :factorial:`乳白色外观 <polish-"
+"milky>`\\ 、\\ :factorial:`黏度 <polish-viscous>`\\ 和\\ :factorial:`黄色 <polish-yellow>`\\ 。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "What is the cause of a milky appearance?"
+msgstr "造成乳白色外观的原因是什么？"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "What causes a more viscous product?"
+msgstr "是什么使产品更黏稠？"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "What is the cause of a slight yellow appearance?"
+msgstr "造成略微发黄的原因是什么？"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Which conditions would you use to create a product that was *not* milky, was of low viscosity, and"
+" had no yellowness?"
+msgstr "要制造\\ **不**\\ 呈乳白色、黏度低且不发黄的产品，您会使用哪些条件？"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Which conditions would you use to create a product that was *not* milky, was of low viscosity, and"
+" had some yellowness?"
+msgstr "要制造\\ **不**\\ 呈乳白色、黏度低且带有一些黄色的产品，您会使用哪些条件？"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Tables are often frowned on by people, but the reality is they are sometimes one of the best forms"
+" of visualizing data. In this example we see:"
+msgstr "人们往往不喜欢表格，但实际上，表格有时是使数据可视化的最佳形式之一。在这个例子中，我们看到："
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"The milky appearance is caused by low levels of **A** = amount of reactive monomer (10% in this "
+"recipe), since milky appearance is correlated with that column."
+msgstr "乳白色外观是由低水平的 **A** = 活性单体用量（在该配方中为 10%）造成的，因为乳白色外观与该列相关。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"A more viscous product is caused by low levels of **B** = amount of chain length regulator (1% in "
+"this recipe), since the change in signs in **B** match the viscous column."
+msgstr "产品更黏稠是由低水平的 **B** = 链长调节剂用量（在该配方中为 1%）造成的，因为 **B** 的符号变化与黏稠那一列相一致。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"The yellow appearance is due to an interaction: in this case only when using chain length "
+"regulator Q *and* when using high levels of reactive monomer in the recipe (30%) do we see the "
+"yellow appearance."
+msgstr "黄色外观是由交互作用造成的：在本例中，只有使用链长调节剂 Q，\\ **并且**\\ 配方中活性单体的用量处于高水平（30%）时，才会出现黄色外观。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "Such a product can be obtained by using"
+msgstr "使用以下条件可以得到这样的产品："
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "**A** = high amount of reactive monomer in the recipe (30%)"
+msgstr "**A** = 配方中活性单体的用量高（30%）"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "**B** = high amounts of chain length regulator (4%)"
+msgstr "**B** = 链长调节剂的用量高（4%）"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "**C** = use chain length regulator P"
+msgstr "**C** = 使用链长调节剂 P"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "These correspond to conditions in experiment 4."
+msgstr "这些条件对应于实验 4。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "**C** = use chain length regulator Q"
+msgstr "**C** = 使用链长调节剂 Q"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "These correspond to conditions in experiment 8."
+msgstr "这些条件对应于实验 8。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"In each case the response follows the factor, or the pair of factors, in every one of the eight "
+"runs, across all settings of the other factors, and the run order was randomized, so a causal "
+"reading is well supported."
+msgstr "在每种情况下，全部八次实验的响应都随该因子（或该对因子）而变化，在其他因子的所有设置下都是如此，而且实验顺序是随机化的，因此有充分的依据作出因果解释。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Using a :math:`2^3` factorial design in 3 variables (**A** = temperature, **B** = pH and **C** = "
+"agitation rate), the conversion, :math:`y`, from a chemical reaction was recorded."
+msgstr "使用 3 个变量（\\ **A** = 温度，\\ **B** = pH，\\ **C** = 搅拌速率）的 :math:`2^3` 析因设计，记录了一个化学反应的转化率 :math:`y`\\ 。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"You can check your analysis with :factorial:`chemical-reaction`, the designed-experiments app, "
+"which opens these eight runs with their results."
+msgstr "您可以用实验设计应用 :factorial:`chemical-reaction` 核对您的分析，它会打开这八次实验及其结果。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "Show a cube plot for the recorded data."
+msgstr "用立方图表示记录到的数据。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "Estimate the main effects and interactions by hand."
+msgstr "手工估计主效应和交互作用。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "Interpret any results from part 2."
+msgstr "解释第 2 部分得到的结果。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Show that a least squares model for the full factorial agrees with the effects and interactions "
+"calculated by hand."
+msgstr "说明完全析因设计的最小二乘模型与手工计算的效应和交互作用一致。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Approximately, at what conditions (given in real-world units), would you run the next experiment "
+"to improve conversion. Give your settings in coded units, then unscale and uncenter them to get "
+"real-world units."
+msgstr "为了提高转化率，您大致会在什么条件下（用实际单位表示）进行下一次实验？先用编码单位给出您的设置，再取消标度和中心化，换算成实际单位。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "A cube plot for the data from these 8 runs is:"
+msgstr "由这 8 次实验的数据得到的立方图为："
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"A cube plot with one response value at each of its 8 corners. The axes are temperature, 140 to 160"
+" °C from left to right, pH, 7 to 8 from bottom to top, and agitation rate, 45 to 55 rpm from front"
+" to back. On the front face: 72 at the bottom left, 73 at the bottom right, 66 at the top left and"
+" 87 at the top right. On the back face: 70 at the bottom left, 73 at the bottom right, 67 at the "
+"top left and 87 at the top right."
+msgstr ""
+"立方图，8 个顶点处各标有一个响应值。坐标轴为：温度，从左到右为 140 至 160 °C；pH，从下到上为 7 至 8；搅拌速率，从前到后为 45 至 55 rpm。前面：左下为 72，右下为 "
+"73，左上为 66，右上为 87。后面：左下为 70，右下为 73，左上为 67，右上为 87。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"In this plot temperature, **A**, increases from left to right, pH, **B**, from bottom to top, and "
+"agitation rate, **C**, from front to back."
+msgstr "在这幅图中，温度 **A** 从左到右增大，pH **B** 从下到上增大，搅拌速率 **C** 从前到后增大。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "The main effects and interactions are:"
+msgstr "主效应和交互作用为："
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"**A effect**: There are 4 estimates of :math:`A = \\displaystyle \\frac{(73-72) + (87-66) + "
+"(73-70) + (87-67)}{4} = \\frac{45}{4} = \\bf{11.25}`"
+msgstr ""
+"**A 效应**\\ ：有 4 个估计值，\\ :math:`A = \\displaystyle \\frac{(73-72) + (87-66) + (73-70) + (87-67)}{4}"
+" = \\frac{45}{4} = \\bf{11.25}`"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"**B effect**: There are 4 estimates of :math:`B = \\displaystyle \\frac{(66-72) + (87-73) + "
+"(67-70) + (87-73)}{4} = \\frac{19}{4} = \\bf{4.75}`"
+msgstr ""
+"**B 效应**\\ ：有 4 个估计值，\\ :math:`B = \\displaystyle \\frac{(66-72) + (87-73) + (67-70) + (87-73)}{4}"
+" = \\frac{19}{4} = \\bf{4.75}`"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"**C effect**: Again 4 estimates of :math:`C = \\displaystyle \\frac{(70-72) + (73-73) + (67-66) + "
+"(87-87)}{4} = \\frac{-1}{4} = \\bf{-0.25}`"
+msgstr ""
+"**C 效应**\\ ：同样有 4 个估计值，\\ :math:`C = \\displaystyle \\frac{(70-72) + (73-73) + (67-66) + "
+"(87-87)}{4} = \\frac{-1}{4} = \\bf{-0.25}`"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"**AB interaction**: There are 2 estimates of :math:`AB`. Recall that an interaction is half the "
+"difference between the effect of one factor at the high level of the other and its effect at the "
+"low level. Consider the change in :math:`A` when"
+msgstr ""
+"**AB 交互作用**\\ ：\\ :math:`AB` 有 2 个估计值。回想一下，交互作用是一个因子在另一个因子处于高水平时的效应与处于低水平时的效应之差的一半。考虑 :math:`A` "
+"在以下情形中的变化："
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ":math:`B_\\text{high}` (at :math:`C` high) = 87 - 67 = 20"
+msgstr ":math:`B_\\text{high}`\\ （\\ :math:`C` 为高水平时）= 87 - 67 = 20"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ":math:`B_\\text{low}` (at :math:`C` high) = 73-70 = 3"
+msgstr ":math:`B_\\text{low}`\\ （\\ :math:`C` 为高水平时）= 73-70 = 3"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "First estimate = [(20) - (3)]/2 = 8.5"
+msgstr "第一个估计值 = [(20) - (3)]/2 = 8.5"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ":math:`B_\\text{high}` (at :math:`C` low) = 87 - 66 = 21"
+msgstr ":math:`B_\\text{high}`\\ （\\ :math:`C` 为低水平时）= 87 - 66 = 21"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ":math:`B_\\text{low}` (at :math:`C` low) = 73 - 72 = +1"
+msgstr ":math:`B_\\text{low}`\\ （\\ :math:`C` 为低水平时）= 73 - 72 = +1"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "Second estimate = [(21) - (1)]/2 = 10"
+msgstr "第二个估计值 = [(21) - (1)]/2 = 10"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "Average **AB** interaction = (8.5 + 10)/2 = **9.25**"
+msgstr "**AB** 交互作用的平均值 = (8.5 + 10)/2 = **9.25**"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "You can interchange :math:`A` and :math:`B` and still get the same result."
+msgstr "您可以把 :math:`A` 和 :math:`B` 互换，仍会得到相同的结果。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"**AC interaction**: There are 2 estimates of :math:`AC`.  Consider the change in :math:`C` when"
+msgstr "**AC 交互作用**\\ ：\\ :math:`AC` 有 2 个估计值。考虑 :math:`C` 在以下情形中的变化："
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ":math:`A_\\text{high}` (at :math:`B` high) = 87 - 87 = 0"
+msgstr ":math:`A_\\text{high}`\\ （\\ :math:`B` 为高水平时）= 87 - 87 = 0"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ":math:`A_\\text{low}` (at :math:`B` high) = 67 - 66 = 1"
+msgstr ":math:`A_\\text{low}`\\ （\\ :math:`B` 为高水平时）= 67 - 66 = 1"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "First estimate = [(0) - (+1)]/2 = -0.5"
+msgstr "第一个估计值 = [(0) - (+1)]/2 = -0.5"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ":math:`A_\\text{high}` (at :math:`B` low) = 73 - 73 = 0"
+msgstr ":math:`A_\\text{high}`\\ （\\ :math:`B` 为低水平时）= 73 - 73 = 0"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ":math:`A_\\text{low}` (at :math:`B` low) = 70 - 72 = -2"
+msgstr ":math:`A_\\text{low}`\\ （\\ :math:`B` 为低水平时）= 70 - 72 = -2"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "Second estimate = [(0) - (-2)]/2 = 1"
+msgstr "第二个估计值 = [(0) - (-2)]/2 = 1"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "Average **AC** interaction = (-0.5 + 1)/2 = **0.25**"
+msgstr "**AC** 交互作用的平均值 = (-0.5 + 1)/2 = **0.25**"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "You can interchange :math:`A` and :math:`C` and still get the same result."
+msgstr "您可以把 :math:`A` 和 :math:`C` 互换，仍会得到相同的结果。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"**BC interaction**: There are 2 estimates of :math:`BC`: 0 (at high **A**) and 1.5 (at low **A**),"
+" giving an average BC interaction of **0.75**."
+msgstr ""
+"**BC 交互作用**\\ ：\\ :math:`BC` 有 2 个估计值：0（\\ **A** 为高水平时）和 1.5（\\ **A** 为低水平时），因此 BC 交互作用的平均值为 "
+"**0.75**\\ 。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "**ABC interaction**: There is only a single estimate:"
+msgstr "**ABC 交互作用**\\ ：只有一个估计值："
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ":math:`AB` effect at high :math:`C` = 8.5"
+msgstr ":math:`C` 为高水平时的 :math:`AB` 效应 = 8.5"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ":math:`AB` effect at low :math:`C` = 10"
+msgstr ":math:`C` 为低水平时的 :math:`AB` 效应 = 10"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ":math:`ABC` interaction = [(8.5) - (10)] / 2 = **-0.75**"
+msgstr ":math:`ABC` 交互作用 = [(8.5) - (10)] / 2 = **-0.75**"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"You can calculate this also by considering the :math:`AC` effect at the two levels of :math:`B`"
+msgstr "也可以通过考虑 :math:`AC` 效应在 :math:`B` 的两个水平上的值来计算"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Or, you can calculate this by considering the :math:`BC` effect at the two levels of :math:`A`."
+msgstr "或者，可以通过考虑 :math:`BC` 效应在 :math:`A` 的两个水平上的值来计算。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "All 3 approaches give the same result."
+msgstr "这 3 种方法都得到相同的结果。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Temperature, **A**, and pH, **B**, interact strongly: the **AB** interaction of 9.25 is nearly as "
+"large as the main effect of **A** and about twice that of **B**, so the two factors are read "
+"together. At pH 8 raising the temperature from 140 °C to 160 °C raises the conversion by about 20 "
+"percentage points; at pH 7 it adds only 1 to 3 points. Raising the pH from 7.0 to 8.0 adds 14 "
+"points at 160 °C, and lowers the conversion by 3 to 6 points at 140 °C. Conversion is highest when"
+" both factors are at their high levels."
+msgstr ""
+"温度 **A** 与 pH **B** 之间有很强的交互作用：\\ **AB** 交互作用为 9.25，几乎与 **A** 的主效应一样大，约为 **B** "
+"的主效应的两倍，因此这两个因子要放在一起解读。在 pH 8 时，把温度从 140 °C 提高到 160 °C，转化率提高约 20 个百分点；在 pH 7 时，只提高 1 至 3 个百分点。把 pH"
+" 从 7.0 提高到 8.0，在 160 °C 时使转化率提高 14 个百分点，在 140 °C 时则使转化率降低 3 至 6 个百分点。当两个因子都处于高水平时，转化率最高。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"The main effects are averages over those two cases: 11.25 points for temperature and 4.75 points "
+"for pH. Neither average describes a setting that was run."
+msgstr "主效应是这两种情况的平均值：温度为 11.25 个百分点，pH 为 4.75 个百分点。这两个平均值都不对应任何实际进行过的设置。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"The agitation rate, **C**, has a negligible effect. There are no interactions involving agitation "
+"rate either (the **BC** and **AC** interactions are both small), so we can safely drop the "
+"agitation, factor **C**, from future consideration in this system."
+msgstr ""
+"搅拌速率 **C** 的效应可以忽略。也没有涉及搅拌速率的交互作用（\\ **BC** 和 **AC** 交互作用都很小），因此，今后研究该系统时，可以放心地不再考虑搅拌速率，即因子 "
+"**C**\\ 。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"A least squares model was found by solving for :math:`\\mathbf{b} = "
+"\\left(\\mathbf{X}'\\mathbf{X}\\right)^{-1}\\mathbf{X}'\\mathbf{y}`, where"
+msgstr "通过求解 :math:`\\mathbf{b} = \\left(\\mathbf{X}'\\mathbf{X}\\right)^{-1}\\mathbf{X}'\\mathbf{y}` 得到最小二乘模型，其中"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "which solved for :math:`\\mathbf{b}` gives the expected model:"
+msgstr "求解 :math:`\\mathbf{b}` 得到预期的模型："
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"that agrees with the hand-calculations (where the effects are double those from the least squares "
+"model)."
+msgstr "它与手工计算的结果一致（手工计算的效应是最小二乘模型中的两倍）。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"The experiments can be run at any level of agitation, so it makes sense to use the current "
+"midpoint of 50 rpm. We are then left with selecting **A** and **B**."
+msgstr "实验可以在任何搅拌水平下进行，因此使用目前的中点 50 rpm 是合理的。这样，只需要选择 **A** 和 **B**\\ 。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Since we want to increase conversion, we would want to go in any direction that has higher levels "
+"of **A** and **B**. I would tentatively select **A** = 1.5 and **B** as 1.5 in coded units. I used"
+" the following code and figure to help my decision (we will see how to select the new point more "
+"formally in the section on :ref:`response surface methods<DOE-RSM>`)."
+msgstr ""
+"由于我们希望提高转化率，所以要朝 **A** 和 **B** 的水平更高的方向移动。我会暂时选择 **A** = 1.5，\\ **B** 也取 "
+"1.5，采用编码单位。我用下面的代码和图来帮助作出决定（在\\ :ref:`响应曲面方法 <DOE-RSM>`\\ 一节中，我们会看到如何更正式地选择新的点）。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Predicted conversion contours in A and B, with the four factorial runs and the next run at A = B ="
+" 1.5"
+msgstr "预测转化率对 A 和 B 的等高线图，标出了四次析因实验，以及位于 A = B = 1.5 的下一次实验"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "In real-world units these points correspond to:"
+msgstr "用实际单位表示，这些点对应于："
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ":math:`B_\\text{actual} = 1.5 \\times 0.5 + 7.5` = 8.25 pH units."
+msgstr ":math:`B_\\text{actual} = 1.5 \\times 0.5 + 7.5` = 8.25 个 pH 单位。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"The model predicts a conversion of 96.8% there. The point lies outside the cube of the "
+"experiments, so this prediction is an extrapolation, which the next run tests."
+msgstr "模型预测此处的转化率为 96.8%。该点位于各次实验构成的立方体之外，因此这个预测属于外推，要由下一次实验来检验。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "Why do we block groups of experiments?"
+msgstr "为什么要把实验划分成区组？"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Write a :math:`2^3` factorial design in two blocks of 4 runs, so that no main effect or 2 factor "
+"interaction is confounded with block differences."
+msgstr "写出一个分为两个区组、每组 4 次实验的 :math:`2^3` 析因设计，使主效应和 2 因子交互作用都不与区组差异混杂。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"When performing experiments in groups, for example, half the experiments are run on day one and "
+"the others on day 2, we must block the experiments we choose to run on each day, so that the day-"
+"to-day difference, which is present in the results either way, is not mixed with the effects we "
+"want to estimate. In other words, we must choose in a careful way the half group of runs we place "
+"on day 1 and day 2."
+msgstr ""
+"当成组地进行实验时，例如一半实验在第一天进行，另一半在第 2 "
+"天进行，我们必须对安排在每一天的实验划分区组，使日间差异（它无论如何都会出现在结果中）不会与我们要估计的效应混在一起。换句话说，必须仔细地选择放在第 1 天和第 2 天的那半组实验。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Blocking applies in many other cases: sometimes we have to use two batches of raw materials to do "
+"an experiment, because there is not enough for the full factorial. We block so that the difference"
+" between the raw-material batches is confounded with an interaction we are willing to give up, "
+"instead of with the main effects."
+msgstr "划分区组也适用于许多其他情况：有时不得不用两批原料来做实验，因为一批原料不够做完全析因设计。我们划分区组，使各批原料之间的差异与一个我们愿意放弃的交互作用混杂，而不是与主效应混杂。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Or to run the experiments efficiently in a short time, we choose to do them in parallel in two "
+"different reactors. Here we must block against the reactor effect."
+msgstr "或者，为了在短时间内高效地完成实验，我们选择在两个不同的反应器中并行进行实验。这时必须针对反应器的影响划分区组。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"For a :math:`2^3` system we have factors **A**, **B** and **C**. To keep the main effects and the "
+"two-factor interactions clear of the difference between the blocks, we assign the blocks to the "
+"highest-order interaction, the **ABC** interaction."
+msgstr ""
+"对于 :math:`2^3` 系统，有因子 **A**\\ 、\\ **B** 和 **C**\\ 。为了使主效应和二因子交互作用不受区组之间差异的影响，我们把区组分配给最高阶的交互作用，即 "
+"**ABC** 交互作用。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "Writing out the design in standard order:"
+msgstr "按标准顺序写出该设计："
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"This table indicates we should do all experiments in column **ABC** with a |-| in one block, and "
+"the experiments with a |+| should be done in the second block. In this case no main effect or two-"
+"factor interaction is confounded with the block difference; only the **ABC** interaction is."
+msgstr ""
+"该表表明，应把 **ABC** 列中为 |-| 的所有实验放在一个区组中，而把为 |+| 的实验放在第二个区组中。这样，没有任何主效应或二因子交互作用与区组差异混杂，只有 **ABC** "
+"交互作用与之混杂。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Another way you can interpret blocking is as follows. Consider the block to be a new factor in "
+"your experiment, call it factor **D**, where **D** at the low level corresponds to experiments in "
+"the first block, and **D** at the high level would be experiments in the second block."
+msgstr "还可以这样来理解划分区组。把区组看作实验中的一个新因子，称为因子 **D**\\ ，其中 **D** 的低水平对应于第一个区组中的实验，\\ **D** 的高水平对应于第二个区组中的实验。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"But we can only run 8 experiments, so we use the :ref:`trade-off table "
+"<DOE_design_trade_off_BHH_272>`, and see the layout that will cause least disruption is to assign "
+"**D = ABC**. This gives the same experimental layout as the table in this solution."
+msgstr ""
+"但我们只能进行 8 次实验，因此使用\\ :ref:`权衡表 <DOE_design_trade_off_BHH_272>`\\ ，可以看到影响最小的安排是令 **D = ABC**\\ "
+"。这样得到的实验安排与本解答中的表相同。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Factors related to the shrinkage of parts produced by injection molding are being investigated. "
+"The following factors have been identified by the engineer responsible:"
+msgstr "正在研究与注塑成型零件的收缩有关的因子。负责的工程师确定了以下因子："
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "**A** = mold temperature"
+msgstr "**A** = 模具温度"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "**B** = moisture content"
+msgstr "**B** = 含水量"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "**C** = holding pressure"
+msgstr "**C** = 保压压力"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "**D** = cavity thickness"
+msgstr "**D** = 型腔厚度"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "**E** = booster pressure"
+msgstr "**E** = 增压压力"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "**F** = cycle time"
+msgstr "**F** = 成型周期"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "**G** = gate size"
+msgstr "**G** = 浇口尺寸"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"You can check your analysis with :factorial:`injection-molding`, the designed-experiments app, "
+"which opens these eight runs with their results."
+msgstr "您可以用实验设计应用 :factorial:`injection-molding` 核对您的分析，它会打开这八次实验及其结果。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "How many experiments would have been required for a full factorial experiment?"
+msgstr "如果采用完全析因实验，需要进行多少次实验？"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"What type of fractional factorial is this (i.e. is it a half fraction, quarter fraction ...)?"
+msgstr "这是哪一类部分析因设计（即，它是半分式、四分之一分式，还是……）？"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Identify all the generators used to create this design. The :ref:`trade-off table "
+"<DOE_design_trade_off_BHH_272>` will help."
+msgstr "找出用来构造该设计的所有生成元。\\ :ref:`权衡表 <DOE_design_trade_off_BHH_272>`\\ 会有所帮助。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "Write out the complete defining relationship."
+msgstr "写出完整的定义关系。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "What is the resolution of this design?"
+msgstr "该设计的分辨度是多少？"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "Use a least squares approach to calculate a model that fits these 8 experiments."
+msgstr "用最小二乘法计算一个拟合这 8 次实验的模型。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"What effects would you judge to be significant in this system?  The engineer will accept your "
+"advice and disregard the other factors, and spend the rest of the experimental budget only on the "
+"factors deemed significant."
+msgstr "您认为该系统中哪些效应是显著的？工程师会接受您的建议，不再考虑其他因子，并把剩余的实验预算只用于被认为显著的因子。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "What are these effects aliased with (use your defining relationship to find this)."
+msgstr "这些效应与哪些效应互为别名（用您的定义关系来找出）？"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "Why is it necessary to know the confounding pattern for a fractional factorial design."
+msgstr "对于部分析因设计，为什么有必要知道混杂模式？"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"There are 7 factors in this experiment, so a full factorial would require :math:`2^7 = 128` "
+"experiments."
+msgstr "该实验中有 7 个因子，因此完全析因设计需要 :math:`2^7 = 128` 次实验。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "This is a one-sixteenth fraction, 8/128 = 1/16."
+msgstr "这是十六分之一分式，8/128 = 1/16。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Since there are 7 factors in 8 runs, the :ref:`DOE tradeoff table <DOE_design_trade_off_BHH_272>` "
+"indicates the possible generators are **D = AB**, **E = AC**, **F = BC** and **G = ABC**. However,"
+" that doesn't mean the experiments were generated with exactly those factors. For example, these "
+"experiments could have interchanged the **A** and **B** columns, in which case factors **E** and "
+"**F** would be different."
+msgstr ""
+"由于 8 次实验中有 7 个因子，\\ :ref:`实验设计权衡表 <DOE_design_trade_off_BHH_272>`\\ 表明，可能的生成元是 **D = AB**\\ 、\\ "
+"**E = AC**\\ 、\\ **F = BC** 和 **G = ABC**\\ 。不过，这并不意味着这些实验就是用这些因子生成的。例如，这些实验可能对调了 **A** 列和 **B** "
+"列，这时因子 **E** 和 **F** 就会不同。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"However, when checking the columns in our table against these generators we see that the "
+"experiments were derived from exactly these same generators. It is customary to record the "
+"generators in the form **I = ...**, so our generators are:"
+msgstr "然而，把表中的各列与这些生成元对照，可以看到这些实验正是由这些生成元得到的。习惯上把生成元写成 **I = ...** 的形式，因此我们的生成元为："
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"The defining relationship is the product of all possible generator combinations. Since there are 4"
+" generators, there are :math:`2^4` words in the defining relationship. As in the :ref:`example of "
+"a highly fractionated design <DOE-highly-fractionated-designs>`, the defining relationship is:"
+msgstr ""
+"定义关系是所有可能的生成元组合的乘积。由于有 4 个生成元，定义关系中有 :math:`2^4` 个字。与\\ :ref:`高度部分析因设计的示例 <DOE-highly-"
+"fractionated-designs>`\\ 中一样，定义关系为："
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"It is a resolution III design, by noting the shortest word in the defining relationship is of "
+"length 3 (and verified in the :ref:`trade-off table <DOE_design_trade_off_BHH_272>`)."
+msgstr "这是一个分辨度为 III 的设计，因为定义关系中最短的字长度为 3（可以用\\ :ref:`权衡表 <DOE_design_trade_off_BHH_272>`\\ 验证）。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"The least squares model would be found by setting |-| = :math:`-1` and |+| = :math:`+1` in the "
+"table above as the :math:`\\mathbf{X}` matrix, and adding an additional column of 1's to account "
+"for the intercept. This gives a total of 8 columns in the matrix. The "
+":math:`\\mathbf{X}^T\\mathbf{X}` will be diagonal, with 8's on the diagonal. The "
+":math:`\\mathbf{y}` vector is just the table of results above."
+msgstr ""
+"要得到最小二乘模型，在上表中令 |-| = :math:`-1`\\ 、\\ |+| = :math:`+1`\\ ，作为 :math:`\\mathbf{X}` 矩阵，并增加一列 1 "
+"以表示截距。这样，矩阵共有 8 列。\\ :math:`\\mathbf{X}^T\\mathbf{X}` 是对角矩阵，对角元素为 8。\\ :math:`\\mathbf{y}` "
+"向量就是上表中的结果。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"From this we calculate :math:`\\mathbf{b} = \\left(\\mathbf{X}^T\\mathbf{X}\\right)^{-1} "
+"\\mathbf{X}^T\\mathbf{y}` (Python code is given at the end)."
+msgstr ""
+"由此计算 :math:`\\mathbf{b} = \\left(\\mathbf{X}^T\\mathbf{X}\\right)^{-1} \\mathbf{X}^T\\mathbf{y}`\\"
+" （Python 代码见末尾）。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Judged with :ref:`Lenth's method <DOE-lenth-method>`, only effect **C** is significant: the pseudo"
+" standard error of the seven coefficients is 0.525, so the margin of error is ME = 1.98, which "
+"**C** (5.05) clears and **E** (-1.45) does not. Effects **E** and, to a smaller extent, **A** are "
+"the next largest, and an engineer may keep them as candidates for the next experiments."
+msgstr ""
+"用 :ref:`Lenth 方法 <DOE-lenth-method>`\\ 判断，只有效应 **C** 是显著的：七个系数的伪标准误为 0.525，因此误差限为 ME = 1.98；\\ "
+"**C**\\ （5.05）超过了它，而 **E**\\ （-1.45）没有超过。其次较大的是效应 **E**\\ ，再其次是程度较小的 **A**\\ "
+"，工程师可以把它们保留为接下来的实验的候选因子。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "However, these main effects are aliased with:"
+msgstr "然而，这些主效应与以下效应互为别名："
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "**C** (multiply **C** by every word in the defining relationship)"
+msgstr "**C**\\ （用 **C** 乘以定义关系中的每个字）"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "**E** (reporting only the 2 factor interactions)"
+msgstr "**E**\\ （只列出 2 因子交互作用）"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "**A** (reporting only the 2 factor interactions)"
+msgstr "**A**\\ （只列出 2 因子交互作用）"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"It is necessary to know the confounding pattern because it helps to interpret the coefficients. "
+"For example, we see that factor **C** is aliased with the **AE** interaction, and factors **A** "
+"and **E** are the next largest effects. We cannot be sure though if that large coefficient for "
+"**C** is due purely to **C**, or if it is also due to the **AE** interaction."
+msgstr ""
+"有必要知道混杂模式，因为它有助于解释各个系数。例如，我们看到因子 **C** 与 **AE** 交互作用互为别名，而因子 **A** 和 **E** 的效应是接下来最大的。但是，我们无法确定 "
+"**C** 的系数之所以大，完全是由于 **C**\\ ，还是也由于 **AE** 交互作用。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"We can uncouple that coefficient only by adding runs, for example a :ref:`foldover <DOE-foldover-"
+"designs>` on **C** or an :ref:`optimal augmentation <DOE-augmenting-a-design>`."
+msgstr ""
+"只有增加实验，才能把该系数拆分开来，例如对 **C** 进行\\ :ref:`折叠 <DOE-foldover-designs>`\\ ，或者进行\\ :ref:`最优扩充 <DOE-"
+"augmenting-a-design>`\\ 。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"The Python code for this question is given below. It fits the model, applies Lenth's method, and "
+"draws the Pareto plot to determine the most important coefficients."
+msgstr "本题的 Python 代码如下。它拟合模型，应用 Lenth 方法，并绘制帕累托图以确定最重要的系数。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "Sorted magnitude of the seven main effects, with C much larger than the rest, then E and A"
+msgstr "七个主效应的大小，按大小排序，C 远大于其他效应，其次是 E 和 A"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"One student's experiment project was understanding effects related to the preparation of uncooked,"
+" breaded chicken strips."
+msgstr "一名学生的实验项目，是了解与烹制生的裹面包屑鸡柳有关的各种效应。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "The student investigated these 3 factors in a full factorial design :math:`^\\ast`:"
+msgstr "该学生用完全析因设计研究了这 3 个因子 :math:`^\\ast`\\ ："
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "**D** = duration: low level at 15 minutes; and high level = 22 minutes."
+msgstr "**D** = 烹制时间：低水平为 15 分钟；高水平 = 22 分钟。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"**R** = position of oven rack: low level = use middle rack; high level = use low oven rack (this "
+"coding, *though unusual*, was used because the lower rack applies more heat to the food)."
+msgstr "**R** = 烤箱中烤架的位置：低水平 = 使用中层烤架；高水平 = 使用下层烤架（这种编码\\ **虽然不常见**\\ ，但之所以采用它，是因为下层烤架给食物的热量更多）。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"**P** = preheated oven or not: low level = short preheat (30 seconds); high level = complete "
+"preheating."
+msgstr "**P** = 烤箱是否预热：低水平 = 短时预热（30 秒）；高水平 = 完全预热。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+":math:`^\\ast` The student actually investigated 4 factors, but found the effect of oven "
+"temperature to be negligible!"
+msgstr ":math:`^\\ast` 该学生实际上研究了 4 个因子，但发现烤箱温度的效应可以忽略！"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"The response variable was :math:`y` = taste, the average of several tasters, with higher values "
+"being more desirable."
+msgstr "响应变量为 :math:`y` = 口味，即几位品尝者评分的平均值，数值越高越好。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "Taste"
+msgstr "口味"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"You can check your analysis with :factorial:`breaded-chicken`, the designed-experiments app, which"
+" opens these eight runs with their results."
+msgstr "您可以用实验设计应用 :factorial:`breaded-chicken` 核对您的分析，它会打开这八次实验及其结果。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "A full factorial model, using the usual coding, was calculated from these 8 experiments:"
+msgstr "由这 8 次实验，采用通常的编码，计算出一个完全析因模型："
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "What is the physical interpretation of the :math:`+2.5 x_\\text{D}` term in the model?"
+msgstr "模型中的 :math:`+2.5 x_\\text{D}` 项有什么物理意义？"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"From the above table, at what real-world conditions should you run the system to get the highest "
+"taste level?"
+msgstr "根据上表，应在什么实际条件下运行该系统，才能使口味最好？"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Does your previous answer match the above model equation?  Explain, in particular, how the non-"
+"zero *two factor* interaction term affects taste, and whether the interaction term reinforces the "
+"taste response variable, or counteracts it, when the settings you identified in part 2 are used."
+msgstr ""
+"您对前一问的答案与上面的模型方程一致吗？请特别说明：使用您在第 2 部分中找出的设置时，不为零的\\ **二因子**\\ "
+"交互作用项如何影响口味，以及该交互作用项对口味这一响应变量起增强作用还是抵消作用。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"If you decided to investigate this system, but only had time to run 4 experiments, write out the "
+"fractional factorial table that would use factors **D** and **R** as your main effects and "
+"confound factor **P** on the **DR** interaction."
+msgstr "假如您决定研究这个系统，但只有时间进行 4 次实验，请写出相应的部分析因设计表：以因子 **D** 和 **R** 作为主效应，并使因子 **P** 与 **DR** 交互作用混杂。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Now add to your table the response column for taste, extracting the relevant experiments from the "
+"above table."
+msgstr "现在从上表中提取相关的实验，在您的表中加上口味这一响应列。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Next, write out the model equation and estimate the 4 model parameters from your reduced set of "
+"experiments. Compare and comment on your model coefficients, relative to the full model equation "
+"from all 8 experiments."
+msgstr "接下来，写出模型方程，并用缩减后的这组实验估计 4 个模型参数。把您的模型系数与由全部 8 次实验得到的完整模型方程进行比较，并加以评论。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"A 3.5 minute increase in cooking time, half the range from 15 to 22 minutes, raises the taste by "
+"2.5 units on average."
+msgstr "烹制时间增加 3.5 分钟，即从 15 分钟到 22 分钟这一范围的一半，口味平均提高 2.5 个单位。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "22 minutes, middle oven rack, with complete preheating."
+msgstr "22 分钟，中层烤架，完全预热。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Yes: the **D** and **P** coefficients are positive, so their high levels raise the taste, and the "
+"**R** coefficient is negative, so its low level, the middle rack, raises the taste. The **DR** "
+"interaction has a negative coefficient. This reinforces (improves) the taste, because with **D** ="
+" |+| and **R** = |-| the product :math:`x_\\text{D} x_\\text{R} = -1`, so the **DR** term *adds* "
+"to the taste. This term also makes physical sense: if **D** = |+| and **R** = |+|, then the taste "
+"deteriorates, likely due to the food being overcooked. Similarly, if **D** = |-| and **R** = |-|, "
+"then the chicken is undercooked."
+msgstr ""
+"是的：\\ **D** 和 **P** 的系数为正，因此它们的高水平使口味提高；\\ **R** 的系数为负，因此它的低水平，即中层烤架，使口味提高。\\ **DR** "
+"交互作用的系数为负。它增强（改善）了口味，因为当 **D** = |+| 且 **R** = |-| 时，乘积 :math:`x_\\text{D} x_\\text{R} = -1`\\ ，所以"
+" **DR** 项使口味\\ **提高**\\ 。这一项在物理上也说得通：如果 **D** = |+| 且 **R** = |+|\\ ，口味就会变差，很可能是因为食物烤过了头。同样，如果 "
+"**D** = |-| 且 **R** = |-|\\ ，鸡肉就没有烤熟。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"With **P = DR**, the four runs are experiments 5, 2, 3 and 8 of the full factorial. In standard "
+"order of **D** and **R** they have :math:`y = 3, 9, 3, 7`, and the model is :math:`y = 5.5 + 2.5 "
+"x_D - 0.5 x_R - 0.5 x_P`. The defining relationship **I = DRP** aliases each coefficient with "
+"another term of the full model. The **D** and **R** coefficients are unchanged, because their "
+"aliases, **RP** and **DP**, are zero. The **P** coefficient is **P**:math:`_\\text{original}` + "
+"**DR**:math:`_\\text{original}` :math:`= +0.25 - 0.75 = -0.5`, and the intercept is "
+":math:`b_{0,\\text{original}}` + **DRP**:math:`_\\text{original}` :math:`= 5.75 - 0.25 = 5.5`."
+msgstr ""
+"令 **P = DR** 时，这四次实验就是完全析因设计中的实验 5、2、3 和 8。按 **D** 和 **R** 的标准顺序，它们的响应为 :math:`y = 3, 9, 3, 7`\\ "
+"，模型为 :math:`y = 5.5 + 2.5 x_D - 0.5 x_R - 0.5 x_P`\\ 。定义关系 **I = DRP** 使每个系数都与完整模型中的另一项互为别名。\\ "
+"**D** 和 **R** 的系数不变，因为它们的别名 **RP** 和 **DP** 为 0。\\ **P** 的系数为 **P**:math:`_\\text{original}` + "
+"**DR**:math:`_\\text{original}` :math:`= +0.25 - 0.75 = -0.5`\\ ，截距为 "
+":math:`b_{0,\\text{original}}` + **DRP**:math:`_\\text{original}` :math:`= 5.75 - 0.25 = 5.5`\\ 。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+":factorial:`breaded-chicken-half-fraction`, the designed-experiments app, opens these four runs "
+"with their results."
+msgstr "实验设计应用 :factorial:`breaded-chicken-half-fraction` 会打开这四次实验及其结果。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Your company is developing a microgel-hydrogel composite, used for controlled drug delivery with a"
+" magnetic field. A previous employee did the experimental work but she has since left the company."
+" You have been asked to analyze the existing experimental data."
+msgstr "您的公司正在开发一种微凝胶与水凝胶的复合材料，用于借助磁场控制药物释放。一位以前的员工完成了实验工作，但她已经离开公司。现在请您分析已有的实验数据。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "Response variable: :math:`y` = sodium fluorescein (SF) released [mg], per gram of gel"
+msgstr "响应变量：\\ :math:`y` = 每克凝胶释放的荧光素钠（SF，\\ *sodium fluorescein*\\ ）[mg]"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "The data collected, in the original units:"
+msgstr "收集到的数据，采用原始单位："
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "**M** = microgel weight [%]"
+msgstr "**M** = 微凝胶重量 [%]"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "**H** = hydrogel weight [%]"
+msgstr "**H** = 水凝胶重量 [%]"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"You can check your analysis with :factorial:`microgel`, the designed-experiments app, which opens "
+"these ten runs with their results."
+msgstr "您可以用实验设计应用 :factorial:`microgel` 核对您的分析，它会打开这十次实验及其结果。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "What was likely the reason the experimenter added experiments 5 and 6?"
+msgstr "实验者加入实验 5 和 6 的原因可能是什么？"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Why might the experimenter have added experiments 7, 8, 9 and 10 after the first six?  Provide a "
+"rough sketch of the design, and all necessary calculations to justify your answer."
+msgstr "在前六次实验之后，实验者为什么可能又加入了实验 7、8、9 和 10？请画出该设计的草图，并给出说明您的答案所需的全部计算。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"What is the name of the type of experimental design chosen by the employee for *all 10 experiments"
+" in the table*?"
+msgstr "该员工为\\ **表中全部 10 次实验**\\ 所选择的实验设计类型，名称是什么？"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Using these data, you wish to estimate a nonlinear approximation of the response surface using a "
+"model with quadratic terms. Write out the equation of such a model that can be calculated from "
+"these 10 experiments (*also read the next question*)."
+msgstr "您希望利用这些数据，用含二次项的模型来估计响应曲面的非线性近似。写出可以由这 10 次实验计算出的这种模型的方程（\\ **也请阅读下一问**\\ ）。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "Write out"
+msgstr "写出"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "the :math:`\\mathbf{X}` matrix,"
+msgstr ":math:`\\mathbf{X}` 矩阵，"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "the corresponding symbolic entries in :math:`\\mathbf{b}`"
+msgstr ":math:`\\mathbf{b}` 中相应的各个符号元素，"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "and the :math:`\\mathbf{y}` vector"
+msgstr "以及 :math:`\\mathbf{y}` 向量"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"that you would use to solve the equation :math:`\\mathbf{b} = \\left(\\mathbf{X}^T \\mathbf{X} "
+"\\right)^{-1} \\mathbf{X}^T \\mathbf{y}` to obtain the parameter estimates of the model you "
+"proposed in the previous part. You must use data from all 10 experiments."
+msgstr ""
+"您将用它们求解方程 :math:`\\mathbf{b} = \\left(\\mathbf{X}^T \\mathbf{X} \\right)^{-1} \\mathbf{X}^T "
+"\\mathbf{y}`\\ ，以得到您在上一部分中提出的模型的参数估计值。必须使用全部 10 次实验的数据。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"How many degrees of freedom will be available to estimate the noise standard deviation and the "
+"confidence intervals?"
+msgstr "有多少自由度可用来估计噪声标准差和置信区间？"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"These are centerpoint (baseline) runs. They may have been run for some of the following reasons:"
+msgstr "这些是中心点（基准）实验。进行这些实验可能有以下几种原因："
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"To give degrees of freedom for estimating the noise standard deviation and then confidence "
+"intervals for the slopes."
+msgstr "提供自由度，用来估计噪声标准差，进而估计斜率的置信区间。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "Trial runs, though they were not done first, so that's unlikely."
+msgstr "试验性的实验，不过它们不是最先进行的，因此不太可能是这个原因。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "To obtain baseline values for later response surface optimization."
+msgstr "为以后的响应曲面优化获取基准值。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "To test the factorial model."
+msgstr "检验析因模型。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "To assess repeatability at the center point."
+msgstr "评估中心点处的重复性。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"There might be one or more days that elapsed between the runs, so this assesses the robustness of "
+"the model over time"
+msgstr "各次实验之间可能相隔了一天或多天，因此可以用来评估模型随时间的稳健性"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"To test for curvature: if the average of the centerpoints, 86.5, is very different from the "
+"model's intercept, :math:`b_0 = 0.25(119+93+154+89) = 113.75`, as it is in this case, then there "
+"is evidence of curvature."
+msgstr ""
+"检验弯曲：如果中心点的平均值 86.5 与模型的截距 :math:`b_0 = 0.25(119+93+154+89) = 113.75` 相差很大（本例就是如此），那么就有弯曲的证据。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"It's clear that there is evidence of curvature, also, it is feasible the employee was wanting to "
+"optimize the response variable. In that case, she would likely use response surface techniques of "
+"climbing the path of steepest ascent."
+msgstr "显然有弯曲的证据；此外，该员工很可能希望优化响应变量。如果是这样，她很可能会使用响应曲面方法，沿最陡上升路径移动。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"In this model, the presence of curvature at the center point has already been shown. Also a quick "
+"calculation from the 4 corner points shows a large two-factor interaction, :math:`b_{MH} = (119 - "
+"93 - 154 + 89)/4 = -9.75`, compared with the main effects' coefficients :math:`b_M = -22.75` and "
+":math:`b_H = 7.75`."
+msgstr ""
+"对于这个模型，中心点处存在弯曲已经得到说明。此外，由 4 个顶点快速计算可知，二因子交互作用很大，\\ :math:`b_{MH} = (119 - 93 - 154 + 89)/4 = "
+"-9.75`\\ ，而主效应的系数为 :math:`b_M = -22.75` 和 :math:`b_H = 7.75`\\ 。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Using response surface methods with only the linear terms will be misleading in this case. That's "
+"why the employee decided to add the extra experiments; they are the axial experiments to support "
+"quadratic terms."
+msgstr "在这种情况下，使用只含线性项的响应曲面方法会产生误导。正因为如此，该员工决定增加额外的实验；它们是用来支持二次项的轴向点实验。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "Central composite design, with the full factorial experiment, in two factors."
+msgstr "中心复合设计，包含完全析因实验，有两个因子。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"In coded units :math:`x_M = (M - 6)/2` and :math:`x_H = (H - 13)/3`, so the four axial runs are at"
+" :math:`\\pm 1.4` coded units. With the columns ordered as the terms of the model above, and the "
+"runs in the order of the table:"
+msgstr ""
+"在编码单位下，\\ :math:`x_M = (M - 6)/2`\\ ，\\ :math:`x_H = (H - 13)/3`\\ ，因此四次轴向点实验位于 :math:`\\pm 1.4` "
+"个编码单位处。各列按上面模型中各项的顺序排列，各次实验按表中的顺序排列："
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"There are 4 degrees of freedom (10 observations, 6 parameters), one of them pure error, from the "
+"two center runs."
+msgstr "有 4 个自由度（10 个观测值，6 个参数），其中一个是来自两次中心点实验的纯误差自由度。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"The four axial runs were made after the first six. If the two groups of runs are treated as "
+"blocks, a block term takes one more degree of freedom, leaving 3. Both center runs are in the "
+"first group; a center run in the axial group would have allowed a direct check for a shift between"
+" them."
+msgstr ""
+"四次轴向点实验是在前六次实验之后进行的。如果把这两组实验看作区组，区组项会再占用一个自由度，剩下 3 "
+"个。两次中心点实验都在第一组中；如果轴向点组中也有一次中心点实验，就可以直接检查两组之间是否有偏移。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Biological drugs are rapidly growing in importance in the treatment of certain diseases, such as "
+"cancers and arthritis, since they are designed to target very specific sites in the human body. "
+"This can result in treating diseases with minimal side effects. Such drugs differ from traditional"
+" drugs in the way they are manufactured -- they are produced during the complex reactions that "
+"take place in live cell culture. The cells are grown in bioreactors; the product is then harvested"
+" from the culture, purified and packaged."
+msgstr ""
+"生物药物在治疗某些疾病（例如癌症和关节炎）方面的重要性正在迅速提高，因为它们被设计成针对人体中非常特定的部位。这样就有可能在副作用最小的情况下治疗疾病。这类药物与传统药物的制造方式不同：它们是在活细胞培养中发生的复杂反应过程中产生的。细胞在生物反应器中生长；然后从培养物中收获产品，并进行纯化和包装。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Raising the yield of the cell culture lowers the cost of each dose. Your group has run an initial "
+"set of experiments to learn more about the system and find better operating conditions to boost "
+"the yield. The following factors were chosen in the usual factorial manner:"
+msgstr "提高细胞培养的收率可以降低每一剂的成本。您的团队已经进行了一组初步实验，以便更多地了解该系统，并找到更好的操作条件来提高收率。以下因子是按通常的析因方式选定的："
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"**G** = glucose substrate choice: a binary factor, either **Gm** at the low level code or **Gp** "
+"at the high level."
+msgstr "**G** = 葡萄糖底物的选择：一个二元因子，低水平编码为 **Gm**\\ ，高水平为 **Gp**\\ 。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"**A** = agitation level: low level = 10 rpm and high level = 20 rpm, but can only be set at "
+"integer values."
+msgstr "**A** = 搅拌水平：低水平 = 10 rpm，高水平 = 20 rpm，但只能设为整数值。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"**T** = growth temperature: 30°C at the low level, or 36°C at the high level, and can only be set "
+"at integer values in the future, with a maximum value of 40°C."
+msgstr "**T** = 生长温度：低水平为 30°C，高水平为 36°C；今后只能设为整数值，最大值为 40°C。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"**C** = starting culture concentration: low level = 1100 and high level = 1400, and can only be "
+"adjusted in multiples of 50 units and within a range of 1000 to 2000 units."
+msgstr "**C** = 初始培养物浓度：低水平 = 1100，高水平 = 1400；只能以 50 个单位的倍数调整，并且限于 1000 至 2000 个单位的范围内。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"A fractional factorial in 8 runs at the above settings, created by aliasing **C = GAT**, gave the "
+"following model in coded units:"
+msgstr "在上述设置下进行了 8 次实验的部分析因设计，它由别名关系 **C = GAT** 构造，得到以下采用编码单位的模型："
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"The aim is to find the next experiment that will improve the yield, measured in milligrams, the "
+"most."
+msgstr "目标是找到能使收率（以毫克计）提高最多的下一次实验。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"What settings might have been used for the *baseline conditions* for this factorial experiment?"
+msgstr "对于这个析因实验，其\\ **基准条件**\\ 可能采用了什么设置？"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Using the method of steepest ascent, state all reasonable assumptions you need to find the "
+"experimental conditions for **all 4 factors** for the next experiment. Give these 4 conditions in "
+"both the real-world units, as well as in the usual coded units of the experiment. Note however "
+"that your manager has seen that temperature has a strong effect on yield, and he has requested the"
+" next experiment be run at 40°C."
+msgstr ""
+"使用最陡上升法，说明为找出下一次实验中\\ **全部 4 个因子**\\ 的实验条件所需的所有合理假设。这 4 "
+"个条件既要用实际单位给出，也要用实验通常的编码单位给出。但请注意，您的经理已经看到温度对收率有很强的影响，他要求下一次实验在 40°C 下进行。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "Report the expected yield at these proposed experimental conditions."
+msgstr "给出在这些拟定的实验条件下的预期收率。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Baseline conditions are at **G** = **Gm** or **Gp** (either would work), **A** at 15 rpm, **T** at"
+" 33 °C, and **C** at 1250 concentration units."
+msgstr "基准条件为：\\ **G** = **Gm** 或 **Gp**\\ （两者都可以），\\ **A** 为 15 rpm，\\ **T** 为 33 °C，\\ **C** 为 1250 个浓度单位。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"It is a four factor experiment, with 8 runs. Its defining relationship, **I = GATC**, has a single"
+" word of length 4, so it is a resolution IV design."
+msgstr "这是一个四因子实验，共有 8 次实验。它的定义关系 **I = GATC** 只有一个长度为 4 的字，因此它是分辨度为 IV 的设计。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"We assume that we can ignore all 2fi and 3fi - i.e. that they are small. Specifically, this "
+"implies that the 3.5 coefficient is for **C** and not for the product of :math:`x_\\text{G} "
+"x_\\text{A} x_\\text{T}`"
+msgstr ""
+"我们假设可以忽略所有的 2fi（二因子交互作用，\\ *two-factor interaction*\\ ）和 3fi（三因子交互作用，\\ *three-factor "
+"interaction*\\ ），即假设它们很小。具体来说，这意味着系数 3.5 属于 **C**\\ ，而不属于乘积 :math:`x_\\text{G} x_\\text{A} "
+"x_\\text{T}`"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Fix temperature at 40°C, implying that :math:`T^\\text{(next)} = 40\\text{°C}` and "
+":math:`x_\\text{T}^\\text{(next)} = \\frac{40-33}{3} = 2.33`."
+msgstr ""
+"把温度固定在 40°C，这意味着 :math:`T^\\text{(next)} = 40\\text{°C}`\\ ，并且 :math:`x_\\text{T}^\\text{(next)} ="
+" \\frac{40-33}{3} = 2.33`\\ 。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "Factor **G** must be run at the highest level possible, i.e. **G = Gp**"
+msgstr "因子 **G** 必须取尽可能高的水平，即 **G = Gp**"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Factor **A** must be run at a lower level, specifically :math:`\\Delta x_\\text{A} = -0.25 \\times"
+" 2.33 = -0.583` coded units, or a deviation of -2.9 rpm from the baseline. Since we have to use "
+"integer values, that implies :math:`A^\\text{(next)} = 12` rpm and "
+":math:`x_\\text{A}^\\text{(next)} = \\frac{12-15}{5} = -0.6`."
+msgstr ""
+"因子 **A** 必须取较低的水平，具体为 :math:`\\Delta x_\\text{A} = -0.25 \\times 2.33 = -0.583` 个编码单位，即相对于基准偏离 "
+"-2.9 rpm。由于必须使用整数值，这意味着 :math:`A^\\text{(next)} = 12` rpm，并且 :math:`x_\\text{A}^\\text{(next)} = "
+"\\frac{12-15}{5} = -0.6`\\ 。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Factor **C** must be run at a higher level, specifically :math:`\\Delta x_\\text{C} = 3.5/4 "
+"\\times 2.33 = 2.04` coded units, or a deviation of +306 in actual units from the baseline. Since "
+"we have to round to the closest 50, that implies :math:`C^\\text{(next)} = 1550` concentration "
+"units and :math:`x_\\text{C}^\\text{(next)} = \\frac{1550-1250}{150} = +2`."
+msgstr ""
+"因子 **C** 必须取较高的水平，具体为 :math:`\\Delta x_\\text{C} = 3.5/4 \\times 2.33 = 2.04` "
+"个编码单位，即以实际单位计，相对于基准偏离 +306。由于必须取最接近的 50 的倍数，这意味着 :math:`C^\\text{(next)} = 1550` 个浓度单位，并且 "
+":math:`x_\\text{C}^\\text{(next)} = \\frac{1550-1250}{150} = +2`\\ 。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"The predicted yield can be found by substituting the coded values into the model equation, "
+"choosing to either use or ignore the small interactions:"
+msgstr "把编码值代入模型方程，就可以求得预测的收率；可以选择使用或者忽略较小的交互作用："
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "With the interactions:"
+msgstr "包含交互作用时："
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"In this resolution IV design each two-factor interaction is aliased with another: **GA** with "
+"**TC**, **GT** with **AC**, and **AT** with **GC**. The prediction with interactions is therefore "
+"not unique: attributing the three coefficients to **TC**, **AC** and **GC** instead gives 43.4."
+msgstr ""
+"在这个分辨度为 IV 的设计中，每个二因子交互作用都与另一个二因子交互作用互为别名：\\ **GA** 与 **TC**\\ 、\\ **GT** 与 **AC**\\ 、\\ **AT** 与 "
+"**GC**\\ 。因此，包含交互作用的预测并不唯一：如果改为把这三个系数归于 **TC**\\ 、\\ **AC** 和 **GC**\\ ，得到的是 43.4。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "Without interactions:"
+msgstr "不包含交互作用时："
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"The proposed run is 2.33 coded units from the baseline in **T** and 2 coded units in **C**, about "
+"twice as far as any run of the experiment, so the prediction of 42.5 to 43.9 mg is an "
+"extrapolation, which the run itself tests."
+msgstr ""
+"拟定的实验在 **T** 上距基准 2.33 个编码单位，在 **C** 上距基准 2 个编码单位，大约是析因实验中任何一次实验的距离的两倍，因此，42.5 至 43.9 mg "
+"的预测属于外推，要由这次实验本身来检验。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"A coating process has been studied with a factorial design with center points in two factors, both"
+" coded to the usual :math:`-1` to :math:`+1` range: :math:`x_1` is the line speed and :math:`x_2` "
+"is the drying temperature. Two responses were measured on every run, and the following models were"
+" fitted:"
+msgstr ""
+"用带中心点的析因设计研究了一个涂布过程，它有两个因子，都编码到通常的 :math:`-1` 至 :math:`+1` 范围：\\ :math:`x_1` 是生产线速度，\\ :math:`x_2`"
+" 是干燥温度。每次实验都测量了两个响应，并拟合了以下模型："
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ":math:`\\hat{y}_1` = coating yield [%] = :math:`80 + 6 x_1 + 2 x_2`"
+msgstr ":math:`\\hat{y}_1` = 涂布收率 [%] = :math:`80 + 6 x_1 + 2 x_2`"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ":math:`\\hat{y}_2` = unit cost [$/kg] = :math:`50 + 8 x_1 - 3 x_2`"
+msgstr ":math:`\\hat{y}_2` = 单位成本 [美元/kg] = :math:`50 + 8 x_1 - 3 x_2`"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid "The yield must be at least 84%, and the unit cost must be no more than $56/kg."
+msgstr "收率必须至少为 84%，单位成本不得超过 56 美元/kg。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Where in the region is the yield highest, and where is the cost lowest? Show that no single "
+"setting achieves both."
+msgstr "在该区域内，收率在哪里最高，成本在哪里最低？说明没有任何一个设置能同时达到这两者。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Two settings are proposed: :math:`R` at :math:`(x_1, x_2) = (+0.5, +1)` and :math:`S` at "
+":math:`(x_1, x_2) = (+1, +1)`. Does each one meet both requirements? What does the :ref:`sweet "
+"spot <DOE-sweet-spot>` tell you about which to prefer?"
+msgstr ""
+"提出了两个设置：\\ :math:`R` 位于 :math:`(x_1, x_2) = (+0.5, +1)`\\ ，\\ :math:`S` 位于 :math:`(x_1, x_2) = "
+"(+1, +1)`\\ 。它们是否各自都满足两项要求？关于应选择哪一个，\\ :ref:`合格区域 <DOE-sweet-spot>`\\ 能告诉您什么？"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Using a :ref:`desirability <DOE-desirability>` ramp that runs from 84% to 90% for the yield, and "
+"from $56/kg down to $44/kg for the cost, calculate the individual desirabilities and the overall "
+"desirability at :math:`R` and at :math:`S`. Which setting does this prefer, and why does it differ"
+" from what the yield alone suggests?"
+msgstr ""
+"采用\\ :ref:`合意性 <DOE-desirability>`\\ 斜坡，收率从 84% 到 90%，成本从 56 美元/kg 降到 44 美元/kg，计算 :math:`R` 和 "
+":math:`S` 处的单个合意性和总合意性。按照合意性，哪个设置更好？为什么它与只看收率时得出的结论不同？"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"A third setting :math:`P` at :math:`(x_1, x_2) = (+1, 0)` gives a yield of 86% and a cost of "
+"$58/kg. Calculate its overall desirability and explain the result."
+msgstr "第三个设置 :math:`P` 位于 :math:`(x_1, x_2) = (+1, 0)`\\ ，收率为 86%，成本为 58 美元/kg。计算它的总合意性，并解释结果。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Both models are planar, so each response is extreme at a corner of the region. The yield rises "
+"with both factors, so it is highest at :math:`(+1, +1)`, giving :math:`80 + 6 + 2 = 88\\%`. The "
+"cost falls as :math:`x_1` decreases and as :math:`x_2` increases, so it is lowest at :math:`(-1, "
+"+1)`, giving :math:`50 - 8 - 3 = 39` $/kg. These are different corners: at :math:`(+1, +1)` the "
+"cost is :math:`50 + 8 - 3 = 55` $/kg, and at :math:`(-1, +1)` the yield is only :math:`80 - 6 + 2 "
+"= 76\\%`, which fails the 84% requirement. Line speed helps the yield and hurts the cost, so no "
+"setting can be best for both."
+msgstr ""
+"两个模型都是平面形的，因此每个响应的极值都出现在区域的顶点处。收率随两个因子的增大而提高，因此它在 :math:`(+1, +1)` 处最高，为 :math:`80 + 6 + 2 = "
+"88\\%`\\ 。成本随 :math:`x_1` 的减小和 :math:`x_2` 的增大而下降，因此它在 :math:`(-1, +1)` 处最低，为 :math:`50 - 8 - 3 = "
+"39` 美元/kg。这是两个不同的顶点：在 :math:`(+1, +1)` 处，成本为 :math:`50 + 8 - 3 = 55` 美元/kg；而在 :math:`(-1, +1)` "
+"处，收率只有 :math:`80 - 6 + 2 = 76\\%`\\ ，达不到 84% 的要求。提高生产线速度对收率有利，而对成本不利，因此没有任何设置能使两者都最优。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"At :math:`R = (+0.5, +1)`: yield :math:`= 80 + 3 + 2 = 85\\%` and cost :math:`= 50 + 4 - 3 = 51` "
+"$/kg. At :math:`S = (+1, +1)`: yield :math:`= 88\\%` and cost :math:`= 55` $/kg. Both settings "
+"meet both requirements, so both lie inside the sweet spot. That is all the sweet spot has to say: "
+"it marks out the acceptable region but does not rank the settings within it."
+msgstr ""
+"在 :math:`R = (+0.5, +1)` 处：收率 :math:`= 80 + 3 + 2 = 85\\%`\\ ，成本 :math:`= 50 + 4 - 3 = 51` 美元/kg。在"
+" :math:`S = (+1, +1)` 处：收率 :math:`= 88\\%`\\ ，成本 :math:`= 55` "
+"美元/kg。两个设置都满足两项要求，因此都位于合格区域内。合格区域所能说明的就是这些：它标出可以接受的区域，但不对其中的设置进行排序。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"The yield is being maximized, so :math:`d_1 = (y_1 - 84)/(90 - 84)`. The cost is being minimized, "
+"so :math:`d_2 = (56 - y_2)/(56 - 44)`. The overall desirability is the geometric mean, :math:`D = "
+"\\sqrt{d_1 d_2}`, with equal importance on each."
+msgstr ""
+"收率要最大化，因此 :math:`d_1 = (y_1 - 84)/(90 - 84)`\\ 。成本要最小化，因此 :math:`d_2 = (56 - y_2)/(56 - 44)`\\ "
+"。总合意性是几何平均值 :math:`D = \\sqrt{d_1 d_2}`\\ ，两者的重要性相同。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"At :math:`R`: :math:`d_1 = 1/6 = 0.167` and :math:`d_2 = 5/12 = 0.417`, so :math:`D = "
+"\\sqrt{(1/6)(5/12)} = 0.264`."
+msgstr ""
+"在 :math:`R` 处：\\ :math:`d_1 = 1/6 = 0.167`\\ ，\\ :math:`d_2 = 5/12 = 0.417`\\ ，因此 :math:`D = "
+"\\sqrt{(1/6)(5/12)} = 0.264`\\ 。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"At :math:`S`: :math:`d_1 = 4/6 = 0.667` and :math:`d_2 = 1/12 = 0.083`, so :math:`D = "
+"\\sqrt{(4/6)(1/12)} = 0.236`."
+msgstr ""
+"在 :math:`S` 处：\\ :math:`d_1 = 4/6 = 0.667`\\ ，\\ :math:`d_2 = 1/12 = 0.083`\\ ，因此 :math:`D = "
+"\\sqrt{(4/6)(1/12)} = 0.236`\\ 。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"Desirability prefers :math:`R`, even though :math:`S` has the higher yield. The cost at :math:`S`,"
+" $55/kg, is only $1/kg inside its limit, which leaves :math:`d_2` very small. The geometric mean "
+"penalises that imbalance: a setting that is barely acceptable on one response scores poorly "
+"overall however well it does on the other. Note that this ranking follows from the ramps chosen; "
+"different limits would give a different answer, which is why the ramps have to be stated."
+msgstr ""
+"按照合意性，\\ :math:`R` 更好，尽管 :math:`S` 的收率更高。\\ :math:`S` 处的成本为 55 美元/kg，只比限度低 1 美元/kg，因此 :math:`d_2` "
+"很小。几何平均值会对这种不平衡给予惩罚：如果一个设置在一个响应上只是勉强可以接受，那么无论它在另一个响应上表现多好，总得分都会很低。请注意，这一排序取决于所选的斜坡；限度不同，答案也会不同，因此必须说明所用的斜坡。"
+
+#: design-analysis-experiments/design-analysis-experiments-exercises.rst
+msgid ""
+"At :math:`P` the cost of $58/kg is above the $56/kg limit, so :math:`d_2 = 0` and therefore "
+":math:`D = \\sqrt{d_1 \\times 0} = 0`, whatever the yield does. :math:`P` lies outside the sweet "
+"spot, and the overall desirability records that as a zero rather than as a low score. This is the "
+"property that makes the geometric mean the usual choice here: an arithmetic mean would have given "
+":math:`P` a score of :math:`(0.333 + 0)/2 = 0.167`, letting a good yield partly excuse a product "
+"that cannot be sold at that cost."
+msgstr ""
+"在 :math:`P` 处，58 美元/kg 的成本高于 56 美元/kg 的限度，因此 :math:`d_2 = 0`\\ ，从而 :math:`D = \\sqrt{d_1 \\times "
+"0} = 0`\\ ，与收率如何无关。\\ :math:`P` 位于合格区域之外，总合意性把这一点记录为 0，而不是一个较低的分数。正是这一性质，使几何平均值成为这里通常的选择：算术平均值会给 "
+":math:`P` 打出 :math:`(0.333 + 0)/2 = 0.167` 的分数，使较好的收率在一定程度上掩盖了产品在该成本下无法销售这一事实。"
