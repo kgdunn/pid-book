@@ -132,6 +132,25 @@ msgstr ""
 
 #: univariate-review/confidence-intervals.rst
 msgid ""
+"Three panels of 40 confidence intervals for a mean, drawn as horizontal lines one below the other,"
+" with a dashed vertical line at the true mean of 21. The intervals come from the same 40 samples, "
+"at a level of 80%, 95% and 99%. The higher the level, the wider the intervals, and the fewer of "
+"them miss the true mean: 190, 49 and 7 of 1000."
+msgstr ""
+"平均の信頼区間を 40 個ずつ示した三つのパネル。区間は上から下へ並ぶ水平の線で、真の平均 21 の位置は垂直の破線で描かれています。どのパネルの区間も同じ 40 "
+"個の標本から求めたもので、信頼水準は 80%、95%、99% です。信頼水準が高いほど、区間は広くなり、真の平均を含まない区間は少なくなります。その数は、1000 個のうち 190 個、49 "
+"個、7 個です。"
+
+#: univariate-review/confidence-intervals.rst
+msgid ""
+"The same 40 samples of nine values at three levels of confidence. The samples are simulated, so "
+"the true mean is known: it is 21. The top interval is that of the nine viscosity measurements."
+msgstr ""
+"9 個の値からなる同じ 40 個の標本を、三つの信頼水準で示しています。標本はシミュレーションで作ったものなので、真の平均は分かっていて、21 です。一番上の区間は、9 "
+"個の粘度の測定値から求めたものです。"
+
+#: univariate-review/confidence-intervals.rst
+msgid ""
 "What happens if the level of confidence changes?  Calculate the viscosity confidence intervals for"
 " 90%, 95%, 99%."
 msgstr "信頼水準が変わると、どうなるでしょうか。90%、95%、99% について、粘度の信頼区間を計算してください。"

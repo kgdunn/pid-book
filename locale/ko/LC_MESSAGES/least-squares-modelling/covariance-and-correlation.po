@@ -532,6 +532,22 @@ msgstr ""
 
 #: least-squares-modelling/covariance-and-correlation.rst
 msgid ""
+"Four heat maps of the same correlations between 27 variables. In the order of the file the dark "
+"cells lie scattered. In clusters by 1 - r, and by 1 - |r|, they form blocks along the diagonal, "
+"and by 1 - |r| the largest block also holds the variables with strong negative correlations. By r "
+"with VapourPressure the map has dark red corners at the top left and the bottom right, and dark "
+"blue ones in the other two corners."
+msgstr ""
+"변수 27개 사이의 같은 상관계수를 나타낸 히트맵 네 개. 파일에 나오는 순서에서는 짙은 색 칸이 여기저기 흩어져 있습니다. 1 - r에 따른 군집 순서와 1 - |r|에 따른"
+" 군집 순서에서는 짙은 색 칸이 대각선을 따라 블록을 이루며, 1 - |r|에서는 가장 큰 블록에 강한 음의 상관을 가진 변수들도 들어 있습니다. VapourPressure와의"
+" r에 따른 순서에서는 히트맵의 왼쪽 위와 오른쪽 아래 구석이 짙은 빨간색이고, 나머지 두 구석은 짙은 파란색입니다."
+
+#: least-squares-modelling/covariance-and-correlation.rst
+msgid "The same 351 correlations of the distillation column in four orders."
+msgstr "증류탑 데이터의 같은 상관계수 351개를 네 가지 순서로 나타낸 그림."
+
+#: least-squares-modelling/covariance-and-correlation.rst
+msgid ""
 "The flotation cell heat map was left in the order the variables appear in the file. With five "
 "variables there is little for a reordering to reveal, and the labels are easier to find when they "
 "stay where the data set puts them."

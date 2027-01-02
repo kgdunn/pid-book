@@ -86,6 +86,29 @@ msgstr "从上面的图可以看出，这些平均值的分布很快就呈现出
 
 #: univariate-review/normal-distribution-and-checking-for-normality.rst
 msgid ""
+"The same happens with a biased die. The average of :math:`n` throws has the same mean as one "
+"throw, and its standard deviation is that of one throw divided by :math:`\\sqrt{n}`."
+msgstr "不公平的骰子也是如此。掷 :math:`n` 次所得平均值的平均值与只掷一次时相同，其标准差则等于只掷一次时的标准差除以 :math:`\\sqrt{n}`\\ 。"
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"Twelve distributions in three rows: a fair die, a die that shows mostly 1, and a die that shows "
+"only 1 and 4. The columns are one throw, and the average of 2, 5 and 20 throws, with the curve of "
+"a normal distribution over the averages. The distributions of one throw have three different "
+"shapes. For 20 throws all three are narrow, have the shape of the normal distribution and follow "
+"the curve."
+msgstr ""
+"排成三行的十二个分布：一个公平的骰子、一个大多掷出 1 的骰子，以及一个只掷出 1 和 4 的骰子。各列依次为掷一次的点数，以及掷 2 次、5 次和 20 "
+"次的平均值，平均值的分布上叠加了正态分布曲线。只掷一次时，三个分布的形状各不相同。掷 20 次时，三个分布都很窄，呈现出正态分布的形状，并与曲线吻合。"
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"Three dice, and the distribution of the average of 2, 5 and 20 throws. The curve is the normal "
+"distribution with the same mean and standard deviation."
+msgstr "三个骰子，以及掷 2 次、5 次和 20 次的平均值的分布。曲线是具有相同平均值和标准差的正态分布。"
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
 "What is the engineering significance of this averaging process (which is really just a weighted "
 "sum)?  Many of the quantities we measure are bulk properties, such as viscosity, density, or "
 "particle size. We can conceptually imagine that the bulk property measured is the combination of "
@@ -452,13 +475,13 @@ msgstr "我们常常不能确定是否可以假设一个数据样本服从正态
 msgid ""
 "Before we look at this method, we need to introduce the concept of the inverse :index:`cumulative "
 "distribution` function (inverse CDF). Recall the **cumulative distribution** is the area "
-"underneath the distribution function, :math:`p(z)`, which goes from :math:`-\\infty` to :math:`z`."
-" For example, the area from :math:`-\\infty` to :math:`z=-1` is about 16%, as we showed earlier, "
-"and we can use the ``norm.cdf()`` function to verify that."
+"underneath the density function, :math:`p(z)`, which goes from :math:`-\\infty` to :math:`z`. For "
+"example, the area from :math:`-\\infty` to :math:`z=-1` is about 16%, as we showed earlier, and we"
+" can use the ``norm.cdf()`` function to verify that."
 msgstr ""
-"在介绍这种方法之前，需要先引入逆\\ :index:`累积分布 <cumulative distribution>`\\ 函数（inverse CDF）的概念。回想一下，\\ **累积分布**\\"
-" 是分布函数 :math:`p(z)` 下方从 :math:`-\\infty` 到 :math:`z` 的面积。例如，如前所示，从 :math:`-\\infty` 到 :math:`z=-1`"
-" 的面积约为 16%，可以用 ``norm.cdf()`` 函数来验证。"
+"在介绍这种方法之前，需要先引入逆\\ :index:`累积分布 <cumulative distribution>`\\ 函数（逆 CDF）的概念。回想一下，\\ **累积分布**\\ 是密度函数"
+" :math:`p(z)` 下方从 :math:`-\\infty` 到 :math:`z` 的面积。例如，正如前面所示，从 :math:`-\\infty` 到 :math:`z=-1` "
+"的面积约为 16%，我们可以用 ``norm.cdf()`` 函数来验证这一点。"
 
 #: univariate-review/normal-distribution-and-checking-for-normality.rst
 msgid ""
@@ -610,6 +633,28 @@ msgid ""
 "the q-q plot (right) quickly confirms it is definitely not normal, particularly, that the right-"
 "tail is too heavy."
 msgstr "尽管 :math:`F` 分布样本的直方图（左）看起来像正态分布，q-q 图（右）却很快证实它肯定不是正态分布，特别是右侧尾部过重。"
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"The way in which the points leave the line shows how the data differ from the normal distribution."
+msgstr "各点偏离直线的方式，显示出数据与正态分布有怎样的不同。"
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"Histograms, and q-q plots below them, of four samples of 50 standardized values. A, uniform: the "
+"points form an S, above the line at the left end and below it at the right end. B, normal: the "
+"points follow the line, and all of them lie inside the envelope. C, long right tail: the points "
+"form a curve that lies above the line at both ends and below it in the middle. D, two long tails: "
+"the points lie below the line at the left end and above it at the right end."
+msgstr ""
+"四个样本的直方图，以及各直方图下方的 q-q 图，每个样本有 50 个标准化后的值。A，均匀分布：各点形成 S "
+"形，在左端位于直线上方，在右端位于直线下方。B，正态分布：各点沿着直线分布，并且全部位于包络线之内。C，右侧长尾：各点形成一条曲线，在两端位于直线上方，在中间位于直线下方。D，两侧长尾：各点在左端位于直线下方，在右端位于直线上方。"
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"Four samples of 50 values. The dashed lines show the 95% confidence envelope, and the points "
+"outside it are orange."
+msgstr "四个样本，每个有 50 个值。虚线表示 95% 置信包络线，位于包络线之外的点为橙色。"
 
 #: univariate-review/normal-distribution-and-checking-for-normality.rst
 msgid "Introduction to confidence intervals from the normal distribution"

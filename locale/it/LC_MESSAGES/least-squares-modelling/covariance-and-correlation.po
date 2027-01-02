@@ -617,6 +617,25 @@ msgstr ""
 
 #: least-squares-modelling/covariance-and-correlation.rst
 msgid ""
+"Four heat maps of the same correlations between 27 variables. In the order of the file the dark "
+"cells lie scattered. In clusters by 1 - r, and by 1 - |r|, they form blocks along the diagonal, "
+"and by 1 - |r| the largest block also holds the variables with strong negative correlations. By r "
+"with VapourPressure the map has dark red corners at the top left and the bottom right, and dark "
+"blue ones in the other two corners."
+msgstr ""
+"Quattro mappe di calore delle stesse correlazioni tra 27 variabili. Nell'ordine del file le celle "
+"scure sono sparse. Ordinando per gruppi in base a 1 - r, e in base a 1 - |r|, le celle scure "
+"formano blocchi lungo la diagonale, e con 1 - |r| il blocco più grande contiene anche le variabili"
+" con forti correlazioni negative. Ordinando in base a r con VapourPressure, la mappa ha gli angoli"
+" in alto a sinistra e in basso a destra di colore rosso scuro, e gli altri due di colore blu "
+"scuro."
+
+#: least-squares-modelling/covariance-and-correlation.rst
+msgid "The same 351 correlations of the distillation column in four orders."
+msgstr "Le stesse 351 correlazioni della colonna di distillazione in quattro ordinamenti."
+
+#: least-squares-modelling/covariance-and-correlation.rst
+msgid ""
 "The flotation cell heat map was left in the order the variables appear in the file. With five "
 "variables there is little for a reordering to reveal, and the labels are easier to find when they "
 "stay where the data set puts them."

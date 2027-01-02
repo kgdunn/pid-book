@@ -91,6 +91,32 @@ msgstr ""
 
 #: univariate-review/normal-distribution-and-checking-for-normality.rst
 msgid ""
+"The same happens with a biased die. The average of :math:`n` throws has the same mean as one "
+"throw, and its standard deviation is that of one throw divided by :math:`\\sqrt{n}`."
+msgstr ""
+"偏りのあるさいころでも、同じことが起こります。\\ :math:`n` 回投げたときの目の平均の分布は、一回投げたときの分布と平均が同じで、標準偏差は、一回投げたときの標準偏差を "
+":math:`\\sqrt{n}` で割ったものになります。"
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"Twelve distributions in three rows: a fair die, a die that shows mostly 1, and a die that shows "
+"only 1 and 4. The columns are one throw, and the average of 2, 5 and 20 throws, with the curve of "
+"a normal distribution over the averages. The distributions of one throw have three different "
+"shapes. For 20 throws all three are narrow, have the shape of the normal distribution and follow "
+"the curve."
+msgstr ""
+"十二個の分布を三行に並べた図。行は、公正なさいころ、主に 1 が出るさいころ、1 と 4 だけが出るさいころ。列は、一回投げたときの目と、2 回、5 回、20 "
+"回投げたときの目の平均で、平均の分布には正規分布の曲線を重ねてある。一回投げたときの分布は、三つの異なる形をしている。20 "
+"回投げたときの分布は、三つとも幅が狭く、正規分布の形になり、曲線に沿っている。"
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"Three dice, and the distribution of the average of 2, 5 and 20 throws. The curve is the normal "
+"distribution with the same mean and standard deviation."
+msgstr "三つのさいころと、2 回、5 回、20 回投げたときの目の平均の分布。曲線は、平均と標準偏差が同じ正規分布です。"
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
 "What is the engineering significance of this averaging process (which is really just a weighted "
 "sum)?  Many of the quantities we measure are bulk properties, such as viscosity, density, or "
 "particle size. We can conceptually imagine that the bulk property measured is the combination of "
@@ -474,14 +500,13 @@ msgstr "データの標本が正規分布に従うと仮定してよいかどう
 msgid ""
 "Before we look at this method, we need to introduce the concept of the inverse :index:`cumulative "
 "distribution` function (inverse CDF). Recall the **cumulative distribution** is the area "
-"underneath the distribution function, :math:`p(z)`, which goes from :math:`-\\infty` to :math:`z`."
-" For example, the area from :math:`-\\infty` to :math:`z=-1` is about 16%, as we showed earlier, "
-"and we can use the ``norm.cdf()`` function to verify that."
+"underneath the density function, :math:`p(z)`, which goes from :math:`-\\infty` to :math:`z`. For "
+"example, the area from :math:`-\\infty` to :math:`z=-1` is about 16%, as we showed earlier, and we"
+" can use the ``norm.cdf()`` function to verify that."
 msgstr ""
-"この方法を見る前に、逆\\ :index:`累積分布 <cumulative distribution>`\\ 関数（inverse CDF）の概念を紹介する必要があります。\\ "
-"**累積分布**\\ とは、分布関数 :math:`p(z)` の下の、\\ :math:`-\\infty` から :math:`z` "
-"までの面積であったことを思い出してください。たとえば、先に示したように、\\ :math:`-\\infty` から :math:`z=-1` までの面積は約 16% で、これは "
-"``norm.cdf()`` 関数を使って確かめることができます。"
+"この方法を見る前に、逆\\ :index:`累積分布 <cumulative distribution>`\\ 関数（逆 CDF）の概念を紹介する必要があります。\\ **累積分布**\\ "
+"とは、密度関数 :math:`p(z)` の下の、\\ :math:`-\\infty` から :math:`z` までの面積であることを思い出してください。たとえば、\\ "
+":math:`-\\infty` から :math:`z=-1` までの面積は、前に示したように約 16% です。これは ``norm.cdf()`` 関数を使って確かめることができます。"
 
 #: univariate-review/normal-distribution-and-checking-for-normality.rst
 msgid ""
@@ -643,6 +668,28 @@ msgid ""
 msgstr ""
 ":math:`F` 分布から取ったサンプルのヒストグラム（左）は、見た目には正規分布のようですが、q-q "
 "プロット（右）を見ると、正規分布ではないことがすぐにはっきりします。特に、右の裾が重すぎます。"
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"The way in which the points leave the line shows how the data differ from the normal distribution."
+msgstr "点が直線からどのように離れていくかを見ると、データが正規分布とどのように異なるかが分かります。"
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"Histograms, and q-q plots below them, of four samples of 50 standardized values. A, uniform: the "
+"points form an S, above the line at the left end and below it at the right end. B, normal: the "
+"points follow the line, and all of them lie inside the envelope. C, long right tail: the points "
+"form a curve that lies above the line at both ends and below it in the middle. D, two long tails: "
+"the points lie below the line at the left end and above it at the right end."
+msgstr ""
+"標準化した 50 個の値からなる四つの標本のヒストグラムと、その下に並べた q-q プロット。A、一様分布：点は S "
+"字形を描き、左端では直線より上、右端では直線より下にある。B、正規分布：点は直線に沿い、すべて包絡線の内側にある。C、右の長い裾：点は曲線を描き、両端では直線より上、中央では直線より下にある。D、両側の長い裾：点は左端では直線より下、右端では直線より上にある。"
+
+#: univariate-review/normal-distribution-and-checking-for-normality.rst
+msgid ""
+"Four samples of 50 values. The dashed lines show the 95% confidence envelope, and the points "
+"outside it are orange."
+msgstr "50 個の値からなる四つの標本。破線は 95% の信頼包絡線を示し、その外側にある点はオレンジ色です。"
 
 #: univariate-review/normal-distribution-and-checking-for-normality.rst
 msgid "Introduction to confidence intervals from the normal distribution"
