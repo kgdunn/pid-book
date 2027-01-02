@@ -563,8 +563,9 @@ msgid ""
 "Write down the exact settings for **A**, **B**, **C**, and **D** you would provide to the graduate"
 " student running a half-fraction in 8 runs for this system."
 msgstr ""
-"Schreiben Sie die genauen Einstellungen für **A**, **B**, **C** und **D** auf, die Sie der "
-"Doktorandin geben würden, die für dieses System eine Halbfraktion mit 8 Läufen durchführt."
+"Schreiben Sie die genauen Einstellungen für **A**, **B**, **C** und **D** auf, die Sie einer "
+"Person im Promotionsstudium geben würden, die für dieses System eine Halbfraktion mit 8 Läufen "
+"durchführt."
 
 #: design-analysis-experiments/design-analysis-experiments-exercises.rst
 msgid ""
@@ -786,7 +787,7 @@ msgid ""
 "Using that concept, we would ask the graduate student to run these 8 experiments in *random "
 "order*:"
 msgstr ""
-"Nach diesem Prinzip würden wir die Doktorandin bitten, diese 8 Versuche in *zufälliger "
+"Nach diesem Prinzip würden wir diese Person bitten, die folgenden 8 Versuche in *zufälliger "
 "Reihenfolge* durchzuführen:"
 
 #: design-analysis-experiments/design-analysis-experiments-exercises.rst
@@ -2626,13 +2627,12 @@ msgid ""
 "One student's experiment project was understanding effects related to the preparation of uncooked,"
 " breaded chicken strips."
 msgstr ""
-"Im Versuchsprojekt einer Studentin ging es darum, Effekte bei der Zubereitung von rohen, panierten"
-" Hähnchenstreifen zu verstehen."
+"In einem studentischen Versuchsprojekt ging es darum, Effekte bei der Zubereitung von rohen, "
+"panierten Hähnchenstreifen zu verstehen."
 
 #: design-analysis-experiments/design-analysis-experiments-exercises.rst
 msgid "The student investigated these 3 factors in a full factorial design :math:`^\\ast`:"
-msgstr ""
-"Die Studentin untersuchte diese 3 Faktoren in einem vollfaktoriellen Versuchsplan :math:`^\\ast`:"
+msgstr "Untersucht wurden diese 3 Faktoren in einem vollfaktoriellen Versuchsplan :math:`^\\ast`:"
 
 #: design-analysis-experiments/design-analysis-experiments-exercises.rst
 msgid "**D** = duration: low level at 15 minutes; and high level = 22 minutes."
@@ -2660,8 +2660,8 @@ msgid ""
 ":math:`^\\ast` The student actually investigated 4 factors, but found the effect of oven "
 "temperature to be negligible!"
 msgstr ""
-":math:`^\\ast` Die Studentin untersuchte eigentlich 4 Faktoren, fand aber, dass der Effekt der "
-"Ofentemperatur vernachlässigbar ist!"
+":math:`^\\ast` Eigentlich wurden 4 Faktoren untersucht, der Effekt der Ofentemperatur erwies sich "
+"aber als vernachlässigbar!"
 
 #: design-analysis-experiments/design-analysis-experiments-exercises.rst
 msgid ""

@@ -80,7 +80,8 @@ def numbers(text: str, language: str) -> list[str]:
 
 def spelled_out(english: str) -> set[str]:
     """The numbers a paragraph has as words, in digits: "9" for nine or ninth, "1" for January."""
-    words = re.findall(r"[a-z]+", english.lower())
+    found = re.findall(r"[a-z]+", english.lower())
+    words = {word.removeprefix("non").removesuffix("s") for word in found}  # nonzero, a row of ones
     return {
         str(names.index(word))
         for word in words

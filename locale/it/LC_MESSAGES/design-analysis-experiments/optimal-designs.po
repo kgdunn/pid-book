@@ -49,7 +49,7 @@ msgstr ""
 " di un piano\" occorre introdurre un oggetto, la matrice di informazione, che si usa in tutto il "
 "resto di questa sezione (e nella sezione su come :ref:`valutare e confrontare i piani <DOE-"
 "judging-and-comparing-designs>`). La :ref:`seconda sezione <DOE-definitive-screening-designs>` "
-"tratta poi i piani di screening definitivi, e la :ref:`terza <DOE-omars-designs>` la famiglia "
+"tratta poi i piani di screening definitivo, e la :ref:`terza <DOE-omars-designs>` la famiglia "
 "OMARS a cui appartengono: piani strutturati ed economici che svolgono il lavoro di un esperimento "
 "di screening e di un esperimento per superfici di risposta con un'unica serie di prove."
 

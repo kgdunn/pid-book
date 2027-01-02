@@ -89,7 +89,7 @@ msgid ""
 "runs to a highly fractionated factorial, :math:`2^{k-p}`."
 msgstr ""
 "In diesem Abschnitt geht es also um die Kompromisse beim Übergang von einem vollfaktoriellen "
-"Versuchsplan mit :math:`2^k` Läufen zu einem hochfraktionierten faktoriellen Versuchsplan, "
+"Versuchsplan mit :math:`2^k` Läufen zu einem stark fraktionierten faktoriellen Versuchsplan, "
 ":math:`2^{k-p}`."
 
 #: design-analysis-experiments/fractional-factorial-designs/highly-fractionated-designs.rst

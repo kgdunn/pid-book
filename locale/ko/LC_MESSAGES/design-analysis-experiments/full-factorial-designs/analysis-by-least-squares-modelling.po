@@ -85,7 +85,7 @@ msgid ""
 "independent of the changes we made in substrate concentration, :math:`S`. This means that we can "
 "separately calculate *and interpret* the slope coefficients in the model."
 msgstr ""
-":math:`\\mathbf{X}^T\\mathbf{X}` 행렬의 비대각 원소가 모두 영이라는 점에 주목하십시오. 이는 :math:`\\mathbf{X}`\\ 의 열들이 서로 "
+":math:`\\mathbf{X}^T\\mathbf{X}` 행렬의 비대각 원소가 모두 0이라는 점에 주목하십시오. 이는 :math:`\\mathbf{X}`\\ 의 열들이 서로 "
 "직교한다는 뜻이며, 직관적으로 알고 있던 것을 대수적으로 확인해 줍니다. 온도 :math:`T`\\ 의 변화는 기질 농도 :math:`S`\\ 의 변화와 독립적이었습니다. "
 "따라서 모형의 기울기 계수를 따로따로 계산하고 **해석**\\ 할 수 있습니다."
 

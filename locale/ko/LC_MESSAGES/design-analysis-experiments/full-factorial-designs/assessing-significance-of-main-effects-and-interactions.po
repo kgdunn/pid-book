@@ -495,7 +495,7 @@ msgid ""
 "of the residuals in experimental order, against fitted values, q-q plots and all the other "
 "assessment tools from earlier are used, as usual."
 msgstr ""
-"어떤 효과가 유의한지 확인한 다음에는 유의하지 않은 효과를 제외하여 자유도를 늘릴 수 있습니다. (모형 모수를 다시 계산할 필요는 없습니다. 왜 그럴까요?) 이제 잔차가 영이 "
+"어떤 효과가 유의한지 확인한 다음에는 유의하지 않은 효과를 제외하여 자유도를 늘릴 수 있습니다. (모형 모수를 다시 계산할 필요는 없습니다. 왜 그럴까요?) 이제 잔차가 0이 "
 "아니므로 잡음의 표준편차 :math:`S_E`\\ 를 추정할 수 있고, 최소제곱 모형화의 모든 도구를 사용하여 잔차를 평가할 수 있습니다. 평소처럼 실험 순서에 따른 잔차 "
 "그림, 적합값에 대한 잔차 그림, q-q 그림과 앞에서 설명한 다른 모든 평가 도구를 사용합니다."
 

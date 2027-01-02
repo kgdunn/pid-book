@@ -48,19 +48,19 @@ msgid ""
 "ones."
 msgstr ""
 "어떤 요인에 그 자신을 곱하면 항등원, 즉 절편 열이 됩니다: **A** :math:`\\times` **A = I**, **B** :math:`\\times` **B = "
-"I** 등. 앞에서 적은 설계를 살펴보면 이것이 이해될 것입니다. 어떤 열이든 그 자신을 곱하면 모든 원소가 일(*one*)인 열이 됩니다."
+"I** 등. 앞에서 적은 설계를 살펴보면 이것이 이해될 것입니다. 어떤 열이든 그 자신을 곱하면 모든 원소가 1인 열이 됩니다."
 
 #: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
 msgid ""
 "A factor multiplied by a column of ones is equal to itself. For example: **D** :math:`\\times` **I"
 " = D**"
-msgstr "어떤 요인에 모든 원소가 일인 열을 곱하면 그 요인 자신이 됩니다. 예: **D** :math:`\\times` **I = D**"
+msgstr "어떤 요인에 모든 원소가 1인 열을 곱하면 그 요인 자신이 됩니다. 예: **D** :math:`\\times` **I = D**"
 
 #: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
 msgid ""
 "The intercept **I** is simply a column of ones, which is what the intercept column is. And for "
 "emphasis: **I** :math:`\\times` **I = I**."
-msgstr "절편 **I**\\ 는 단순히 모든 원소가 일인 열이며, 이것이 바로 절편 열입니다. 다시 강조하면 **I** :math:`\\times` **I = I**\\ 입니다."
+msgstr "절편 **I**\\ 는 단순히 모든 원소가 1인 열이며, 이것이 바로 절편 열입니다. 다시 강조하면 **I** :math:`\\times` **I = I**\\ 입니다."
 
 #: design-analysis-experiments/fractional-factorial-designs/generators-defining-relationships-blocking.rst
 msgid ""
