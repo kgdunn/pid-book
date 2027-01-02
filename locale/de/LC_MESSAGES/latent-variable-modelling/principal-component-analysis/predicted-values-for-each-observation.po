@@ -26,7 +26,7 @@ msgstr ""
 
 #: latent-variable-modelling/principal-component-analysis/predicted-values-for-each-observation.rst
 msgid ""
-"Referring to the illustration and assume we have a PCA model with a single component, the best "
+"Referring to the illustration and assuming we have a PCA model with a single component, the best "
 "estimate of observation :math:`\\mathbf{x}_i` is the point along the direction vector, |p1|, where"
 " the original observation is projected. Recall that the distance along that direction vector was "
 ":math:`t_{i,1}`, but the actual point along |p1| is a vector, and it is our best estimate of the "

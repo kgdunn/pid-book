@@ -13,7 +13,7 @@ msgstr "リンキングとブラッシングによる潜在変数モデルの可
 
 #: latent-variable-modelling/principal-component-analysis/visualization-latent-variable-models-with-linking-and-brushing.rst
 msgid ""
-":index:`Linking <pair: linking; latent variable modelling>` is when the same data point(s), are "
+":index:`Linking <pair: linking; latent variable modelling>` is when the same data point(s) are "
 "highlighted in two or more plots. This is used to highlight outliers or interesting points in a "
 "multivariate data set. The points could be highlighted in terms of colour and/or shape."
 msgstr ""

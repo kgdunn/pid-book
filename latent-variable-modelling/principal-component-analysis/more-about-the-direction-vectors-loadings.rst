@@ -13,7 +13,7 @@ But these direction vectors are also our link to the latent-variable coordinate 
 .. math::
 	\text{Loadings, a $K \times A$ matrix:}\qquad\qquad \mathbf{P} = \begin{bmatrix} \mathbf{p}_1 & \mathbf{p}_2 & \ldots & \mathbf{p}_A \end{bmatrix}
 
-Once this hyperplane is mapped out, then we start to consider how each of the observations lie on this hyperplane. We start to be more and more interested in this reduced dimensional plane, because it is an :math:`A`-dimensional plane, where :math:`A` is often much smaller than :math:`K`. Returning back to the case of the thermometers in a room: we had 4 thermometers (:math:`K=4`), but only one latent variable, :math:`A=1`. Rather than concern ourselves with the original 4 measurements, we only focus on the single column of score values, since this single variable is the best summary possible of the 4 original variables.
+Once this hyperplane is mapped out, then we start to consider how each of the observations lies on this hyperplane. We start to be more and more interested in this reduced dimensional plane, because it is an :math:`A`-dimensional plane, where :math:`A` is often much smaller than :math:`K`. Returning back to the case of the thermometers in a room: we had 4 thermometers (:math:`K=4`), but only one latent variable, :math:`A=1`. Rather than concern ourselves with the original 4 measurements, we only focus on the single column of score values, since this single variable is the best summary possible of the 4 original variables.
 
 How do we get the score value(s)? We use the :ref:`equation from the prior section <LVM_eqn_LVM-score-values>` (repeated here). It is the multiplication of the pre-processed data by the loadings vectors:
 

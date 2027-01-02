@@ -417,7 +417,7 @@ observations (:ref:`which observations a limit judges <LVM-Hotellings-T2-judged-
 What we learned:
 
 * Identifying outliers; removing them and refitting the model.
-* Variability in a process can very often be interpreted. The :math:`R^2` and :math:`Q^2` values for each component show which part of the variability in the system is due the particular phenomenon modelled by that component.
+* Variability in a process can very often be interpreted. The :math:`R^2` and :math:`Q^2` values for each component show which part of the variability in the system is due to the particular phenomenon modelled by that component.
 * Splitting the data into a model-building portion (the first 100 wafers) and a held-out portion (the remaining 84) is what tells you whether the structure the model has captured generalises beyond the period it was fit on; about 5% of the held-out wafers are expected above a 95% limit by chance, so a rate well beyond that, or a run of consecutive wafers above the limit, is the warning that the process has shifted.
 
 

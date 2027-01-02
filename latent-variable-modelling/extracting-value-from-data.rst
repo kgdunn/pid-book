@@ -148,7 +148,7 @@ Issues faced with engineering data
 
 **Size of the data**
 
-	The most outstanding feature of the above data sets is their large size, both in terms of the number of rows and columns. This is primarily because data acquisition and data storage has become cheap.
+	The most outstanding feature of the above data sets is their large size, both in terms of the number of rows and columns. This is primarily because data acquisition and data storage have become cheap.
 
 	The number of rows isn't too big of a deal: we can sub-sample the data, use parallel processors on our computers or distributed computing (for example, on rented cloud machines) to deal with this. The bigger problem is the number of columns in the data arrays. A data set with :math:`K` columns can be visualized using :math:`K(K-1)/2` :ref:`scatterplots <LVM_visualization_scatterplot_matrix>`, one for each pair of variables;  this is manageable for :math:`K < 8`, but the quadratic number of combinations prevents us from using scatterplot matrices to visualize this data, especially when :math:`K>10`.
 
@@ -200,9 +200,9 @@ Issues faced with engineering data
 	*	are able to rapidly extract the relevant information from a large quantity of data
 	*	deal with missing data
 	*	deal with 3-D and higher dimensional data sets
-	*	be able to combine data on the same object, that is stored in different data tables
+	*	are able to combine data on the same object that is stored in different data tables
 	*	handle collinearity in the data
 	*	separate the signal from the noise when the signal to noise ratio is low
 	*	assume measurement error in all the recorded data.
 
-Latent variable methods are a suitable tool that meet these requirements.
+Latent variable methods are a suitable tool that meets these requirements.

@@ -588,8 +588,8 @@ msgstr "Individuare i valori anomali, rimuoverli e adattare di nuovo il modello.
 #: latent-variable-modelling/principal-component-analysis/pca-exercises.rst
 msgid ""
 "Variability in a process can very often be interpreted. The :math:`R^2` and :math:`Q^2` values for"
-" each component show which part of the variability in the system is due the particular phenomenon "
-"modelled by that component."
+" each component show which part of the variability in the system is due to the particular "
+"phenomenon modelled by that component."
 msgstr ""
 "La variabilità di un processo si può interpretare molto spesso. I valori di :math:`R^2` e di "
 ":math:`Q^2` di ogni componente mostrano quale parte della variabilità del sistema è dovuta al "

@@ -141,7 +141,7 @@ msgstr "二つの図。左：点の群れと二つの成分の直線。二つの
 #: latent-variable-modelling/principal-component-analysis/geometric-explanation-of-pca.rst
 msgid ""
 "What that means is that once we have settled on a direction for the second component, we calculate"
-" the scores values by perpendicularly projecting each observation towards this second direction "
+" the score values by perpendicularly projecting each observation towards this second direction "
 "vector. The score values for the second component are the locations along this line. As before, "
 "there will be some positive and some negative score values. This completes our second component:"
 msgstr ""

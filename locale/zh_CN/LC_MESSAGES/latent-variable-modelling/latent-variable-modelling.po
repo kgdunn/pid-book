@@ -53,7 +53,7 @@ msgstr "概论"
 
 #: latent-variable-modelling/latent-variable-modelling.rst
 msgid ""
-"A collection of important latent variable publications are collected at "
+"A collection of important latent variable publications is available at "
 "https://literature.learnche.org"
 msgstr "一批重要的潜变量文献收集在 https://literature.learnche.org"
 

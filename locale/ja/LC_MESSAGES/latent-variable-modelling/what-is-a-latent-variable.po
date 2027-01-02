@@ -202,7 +202,7 @@ msgstr "潜在変数は、調べている系の背後にある現象を、何ら
 
 #: latent-variable-modelling/what-is-a-latent-variable.rst
 msgid ""
-"After calculating the latent variables in a system, we can use these fewer number of variables, "
+"After calculating the latent variables in a system, we can use this smaller number of variables, "
 "instead of the :math:`K` columns of raw data. This is because the actual measurements are "
 "*correlated* with the latent variable."
 msgstr "系の潜在変数を計算すれば、生データの :math:`K` 列の代わりに、それより少ない数のこれらの変数を使うことができます。実際の測定値が潜在変数と\\ **相関**\\ しているからです。"

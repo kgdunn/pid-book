@@ -312,7 +312,7 @@ These readings cover a variety of topics in the area of latent variable methods.
 General
 ~~~~~~~
 
-* A collection of important latent variable publications are collected at https://literature.learnche.org
+* A collection of important latent variable publications is available at https://literature.learnche.org
 
 * John MacGregor, Honglu Yu, Salvador García-Muñoz, Jesus Flores-Cerrillo, "`Data-Based Latent Variable Methods for Process Analysis, Monitoring and Control <https://literature.learnche.org/item/15/data-based-latent-variable-methods-for-process-analysis-monitoring-and-control>`_". *Computers and Chemical Engineering*, **29**, 1217-1223, 2005.
 
