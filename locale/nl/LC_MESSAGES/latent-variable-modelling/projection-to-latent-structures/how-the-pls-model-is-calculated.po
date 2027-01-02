@@ -138,8 +138,8 @@ msgid ""
 "Then we deflate. Deflation removes variability already explained from :math:`\\mathbf{X}_a` and "
 ":math:`\\mathbf{Y}_a`. Deflation proceeds as follows:"
 msgstr ""
-"Daarna volgt de deflatie. Deflatie verwijdert de variabiliteit die al is verklaard uit "
-":math:`\\mathbf{X}_a` en :math:`\\mathbf{Y}_a`. De deflatie gaat als volgt:"
+"Daarna volgt de deflatie. Deflatie verwijdert uit :math:`\\mathbf{X}_a` en :math:`\\mathbf{Y}_a` "
+"de variabiliteit die al is verklaard. De deflatie gaat als volgt:"
 
 #: latent-variable-modelling/projection-to-latent-structures/how-the-pls-model-is-calculated.rst
 msgid "**Step 1: Calculate a loadings vector for the X space**"

@@ -74,9 +74,9 @@ msgid ""
 "vector y. Principal component regression: X leads, by PCA, to the N by A score matrix T, which "
 "leads, by MLR, to y."
 msgstr ""
-"Twee blokschema's. Meervoudige lineaire regressie: de N bij K matrix X leidt via MLR tot de N bij "
-"1 vector y. Hoofdcomponentenregressie: X leidt via PCA tot de N bij A scorematrix T, die via MLR "
-"tot y leidt."
+"Twee blokschema's. Meervoudige lineaire regressie: de N-bij-K-matrix X leidt via MLR tot de "
+"N-bij-1-vector y. Hoofdcomponentenregressie: X leidt via PCA tot de N-bij-A-scorematrix T, die via"
+" MLR tot y leidt."
 
 #: latent-variable-modelling/projection-to-latent-structures/advantages-of-projection-to-latent-structures.rst
 msgid ""
