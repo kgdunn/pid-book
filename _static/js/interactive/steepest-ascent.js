@@ -90,12 +90,14 @@ export default function (stage) {
     const reach = place.axial ? 2.6 : 1.5, [x, y] = [[T - reach * hT, T + reach * hT], [S - reach * hS, S + reach * hS]], fitted = (t, s) => model((t - T) / hT, (s - S) / hS);
     const ends = runs.map((r) => r.y), low = Math.min(...ends), step = [5, 10, 20, 50, 100].find((v) => (Math.max(...ends) - low) / v < 7) ?? 200;
     plot.ctx.save(); plot.ctx.beginPath(); plot.ctx.rect(px(X[0]), py(Y[1]), px(X[1]) - px(X[0]), py(Y[0]) - py(Y[1])); plot.ctx.clip();
-    for (const [name, taken] of before) {  // what the experimenter did before
+    plot.ctx.globalAlpha = 0.5;  // what the experimenter did before, in its own colors, behind what the tool shows now
+    for (const [name, taken] of before) {
       const was = PLACES[name], { runs: made, arrow: way } = analyse(was);
       square(was, color(name), 2); arrow([was.T, was.S], along(was, way, taken), color(name), 2);
       for (const r of made) plot.dot(r.T, r.S, color(name), 5);
       for (let k = 0; k <= taken; k++) plot.dot(...along(was, way, k), color(name), 5);
     }
+    plot.ctx.globalAlpha = 1;
     drawContours(plot, contours(fitted, Array.from({ length: 30 }, (_, i) => (Math.floor(low / step) - 4 + i) * step), x, y, 30), own, { width: 1.25, where: (line) => line.reduce((p, q) => (q[0] < p[0] ? q : p)) });
     const added = key === "axial" ? runs.filter((r) => !r.t || !r.s) : runs;  // the axial runs are added to the square that is there
     if (added === runs) square(place, own, 2.5);
